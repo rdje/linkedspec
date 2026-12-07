@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile Rust observed result shapes.
+Reconcile Rust compiled slot positions with static and observed queries.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.4.1 reconciles Rust static defaults across action branches.
+JULIA-STARTUP-READING.2.16.8.4.2 reconciles Rust observed slot and final result shapes.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.4.2 checks Rust observed shapes across compatible lifecycle and action returns.
+JULIA-STARTUP-READING.2.16.8.4.3 restores Rust slot correlation across filtered parent matchers.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.4.2 — Reconciles Rust observed action and lifecycle shapes and insufficient entry evidence.
 - JULIA-STARTUP-READING.2.16.8.4.1 — Reports common Rust action defaults and keeps explicit repetition arrays.
 - JULIA-STARTUP-READING.2.16.8.3.5 — Admits eligible Lua structural matchers and reconciles partial ordered results.
 - JULIA-STARTUP-READING.2.16.8.3.4 — Binds Lua slot observations to compiled positions across filtering.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8.4.2 checks Rust observed shapes across compatible l
 - JULIA-STARTUP-READING.2.16.9.4 — Preserves the Perl miss and cursor while preventing a false slot-identity diagnostic.
 - JULIA-STARTUP-READING.2.16.9.9 — Retains Rust regex-only AND misses and the local cursor.
 - JULIA-STARTUP-READING.2.16.9.8 — Retains Lua and LuaJIT regex-only AND miss values and cursors after LX.
-- JULIA-STARTUP-READING.2.16.9.7 — Retains Dart regex-only AND miss values and cursors after LX.
 
 ## History
 

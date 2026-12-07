@@ -803,9 +803,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/runtests.jl` lines 3965-5014; `julia/test/semantic_index_call_core_test.jl` lines 1-408; `julia/test/semantic_index_call_staged_test.jl` lines 1-42
   Baseline evidence: 1500 fragments / 56276 bytes; ordered range SHA-256 `7b47b4f02251fe40d23d847a2eabb47ae6de844ac0f3ba3979aa55b132fcf209`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Finished parser/corpus and call-core consumers. The staged prefix stops at line42.
-  Knowledge: Corpus and call-core cards retain the main396/core79 and105 fixture results. The exact narrative below preserves all owner updates.
-  Findings: No new defect or closure. The narrative epoch below preserves custom-parser, AST boundary, grouped-regex and fixture coverage limits.
+  Findings: Exact source coverage, consumer checks and limits are in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.44 - finish main tests and read semantic call core`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.44`.
@@ -821,9 +819,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/semantic_index_call_staged_test.jl` lines 43-311; `julia/test/semantic_index_compilation_foundation_test.jl` lines 1-329; `julia/test/semantic_index_query_kernel_test.jl` lines 1-264; `julia/test/semantic_index_query_public_test.jl` lines 1-293; `julia/test/semantic_index_query_traversal_test.jl` lines 1-196; `julia/test/semantic_index_runtime_observation_routes_test.jl` lines 1-149
   Baseline evidence: 1500 fragments / 59750 bytes; ordered range SHA-256 `eddbaaf9a7df865c269b3d8f30cafa8c4e50cf03ef4e0a4da7eccdfea7c02588`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Read staged and compilation owners, query validation and traversal, and the observation route prefix through line149. Exact counts remain in the narrative epoch below.
-  Knowledge: Append bounded consumer evidence to semantic authority, staged-call, kernel, traversal and public-query homes. Public-query home records the exact six-suite759 replay; source-reading coverage retains the all95-source/52-scope reconstruction. Shared budget .82 qualifications remain authoritative.
-  Findings: No new defect or repair closure. The exact narrative preserves proof limits, callback evidence and book synchronization.
+  Findings: Exact source coverage, consumer checks and limits are in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.45 - read semantic compilation and query consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.45`.
@@ -875,9 +871,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/source_emitter_test.jl` lines 66-594; `julia/test/spec_loader_test.jl` lines 1-172; `julia/test/staged_ast_enrichment_contract_test.jl` lines 1-799
   Baseline evidence: 1500 fragments / 55261 bytes; ordered range SHA-256 `b4a720ab1e7e8c8f73e6a1d8df05b7a51e6cba6a31b02dca402fab037749b602`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Emitter tests execute eight accepted corpus fixtures and all ten family routes in isolated Julia hosts, compare minimal plan/native values, derive cursor policy, reject four plan mutations and enforce old-format rejection before corrupt payload decoding. Deterministic Unicode/hex identities, missing-entry and malformed-payload diagnostics are distinct. Loader consumes name/resolution/file-kind/UTF-8 fixtures, compiles a function-bearing source and preserves engine identity and structured failure stages. Staged helpers define inert markers, registry/recursive authority and fresh-seed fixtures. Three complete testsets pin neutral/v1 compatibility, exclusive typed assignment lowering and four detached marker carriers; the production-route test begins at736 and remains partial through799.
-  Knowledge: Append complete emitter/loader consumer evidence to generated-v2 and native-resolution homes; append bounded marker/production-prefix reading to staged marker and carrier homes. Generated-v2 home records the exact208-assertion replay and three neutral checks. Existing diagnostic, registry, recognition and authority repair cards remain authoritative.
-  Findings: No new confirmed defect or closure. Eight emitted corpus fixtures are the governed accepted subset, not a fresh105-fixture generated run. Ten-family outputs compare generated execution with native results. The legacy v1 resolver rejects general-v2 jobs while the separate seeded enrichment route owns them. Prefix replay runs staged1–734 with only the enclosing testset closed by the harness; it excludes the partially read production-route test and all unread suffixes. No completed production-carrier or491-assertion staged-suite proof is claimed here.
+  Findings: Exact emitter, loader and staged-carrier evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.48 - read emitter loader and staged marker consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.48`.
@@ -1829,7 +1823,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `active`
   Goal: Recur and repair Rust default/observed shape gaps.
   Dependencies: .8.1/.2.
-  Children: .4.1 static defaults, .4.2 observed result shapes.
+  Children: .4.1 static defaults, .4.2 observed shapes, .4.3-.4.5 slot correlation.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.1`
   Status: `done`
@@ -1852,9 +1846,42 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.2`
-  Status: `active`
+  Status: `done`
   Goal: Reconcile Rust execution shapes with compatible native actions and lifecycle exits.
   Dependencies: .4.1.
+  Activation commit: `63d6625106f49bc4dc1fa8297f0ecf23af4a8ac7`.
+  Verification tier: `focused`
+  Focused checks: Native observations, public queries, frozen responses and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve compatible slot shapes, conservative final evidence and complete repetition defaults.
+  Verification: 15 RED/22 control shapes across 13 native cases. Four focused tests, neutral contract and four book assertions pass.
+  Commit: `JULIA-STARTUP-READING.2.16.8.4.2: reconcile Rust observed result shapes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Early returns and misses inherit incompatible defaults.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Observation copies the first edge and static entry shape.
+  - [x] **FIX** — Compare compatible returns and require minimum entry evidence.
+  - [x] **ADDRESSED (verified)** — Ambiguous slot and result shapes report unknown.
+  - [x] **NO REGRESSION** — Native results, complete repeats and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated. Topology repairs have owners.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.4.3`
+  Status: `active`
+  Goal: Restore Rust static and observed correlation across filtered matchers.
+  Dependencies: .4.2. Before .2.16.2.
+  Evidence: Native Child[1] on y returns 7. Compiled Child has x,y. Static correlation compares the retained y with compiled position 0 and rejects the index.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.4.4`
+  Status: `pending`
+  Goal: Admit Rust direct-edge slot events through exact compiled evidence.
+  Dependencies: .4.3. Before .2.16.2.
+  Evidence: Top -> Child returns 7 on x and emits Child[0]; the indexed-only observation rejects it.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.4.5`
+  Status: `pending`
+  Goal: Admit genuine Rust structural slot observations.
+  Dependencies: .4.4. Before .2.16.2.
+  Evidence: Regex-only AND on ab returns "done" and emits Top[0]/[1]. The graph has no action edge for these valid structural matches.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5`
   Status: `pending`

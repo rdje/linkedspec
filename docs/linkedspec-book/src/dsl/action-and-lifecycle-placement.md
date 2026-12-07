@@ -203,6 +203,53 @@ number, input `x` returns `null` at cursor 1. Its one slot event has number
 shape, and the final event has `unknown` shape. Input `xx` completes the
 repetition and has an observed result shape of an array of numbers.
 
+### Observed result shapes in Rust
+
+The static default of this rule is an array of strings from `E`.
+On input `a`, the action returns the string `"first"` before `E`.
+The observed slot carries a string shape, and the final shape is
+`unknown` because both paths are possible in the static graph.
+
+```rust
+use linkedspec_core::{compiler::compile, validation::validate};
+use linkedspec_runtime::engine::{Engine, ExecutionOptions};
+use linkedspec_runtime::semantic_index::{
+    SemanticIndex, SemanticIndexOptions, SemanticQuery, SemanticQueryOperation,
+    SemanticSourceDetail,
+};
+use linkedspec_runtime::spec_parser::parse_spec_with_user_functions;
+use linkedspec_runtime::RuntimeSemanticObservationSink;
+use std::{cell::RefCell, rc::Rc};
+
+fn main() {
+    let source = r#"Top::AND
+ /a/ -> Top[0] { return("first") }
+ E { return(["done"]) }
+"#;
+    let parsed = parse_spec_with_user_functions(source).unwrap();
+    validate(&parsed).unwrap();
+    let engine = Engine::new(compile(&parsed).unwrap());
+    let events = Rc::new(RefCell::new(Vec::new()));
+    let captured = Rc::clone(&events);
+    let options = ExecutionOptions::new().with_semantic_observation_sink(
+        RuntimeSemanticObservationSink::new(move |event| captured.borrow_mut().push(event)),
+    );
+    assert_eq!(engine.execute_value("a", &options).unwrap(), "first");
+    let base = SemanticIndex::from_utf8(
+        source.as_bytes(),
+        SemanticIndexOptions::new("observed-shapes.spec", SemanticSourceDetail::None),
+    )
+    .unwrap();
+    let observed = base.with_execution_observation(&events.borrow()).unwrap();
+    let mut request = SemanticQuery::new(SemanticQueryOperation::List);
+    request.record_kinds = vec!["execution".into(), "event".into()];
+    let records = observed.query(&request).records;
+    assert_eq!(records[0].facts["result_shape"]["kind"], "unknown");
+    assert_eq!(records[1].facts["value_shape"]["kind"], "string");
+    assert_eq!(records[2].facts["value_shape"]["kind"], "unknown");
+}
+```
+
 ### Direct edges in Perl and Lua observations
 
 ```spec

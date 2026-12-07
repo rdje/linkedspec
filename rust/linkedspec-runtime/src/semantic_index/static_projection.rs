@@ -1191,7 +1191,7 @@ fn expression_shape(expression: &Expr) -> Value {
     }
 }
 
-fn common_shape(mut shapes: impl Iterator<Item = Value>) -> Value {
+pub(super) fn common_shape(mut shapes: impl Iterator<Item = Value>) -> Value {
     let Some(first) = shapes.next() else {
         return value_shape("unknown");
     };

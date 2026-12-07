@@ -1,7 +1,8 @@
 //! Immutable runtime projection derived from one completed typed observation.
 
 use super::static_projection::{
-    SemanticRecord, SemanticStaticProjection, canonicalize, record, relation,
+    SemanticRecord, SemanticStaticProjection, canonicalize, common_shape, record, relation,
+    value_shape,
 };
 use super::{SemanticIndexError, SemanticSnapshotState};
 use crate::{
@@ -86,7 +87,7 @@ pub(super) fn build(
             Some(((owner.name.clone()?, item.order), item.clone()))
         })
         .collect::<BTreeMap<_, _>>();
-    let mut edge_for_selection = BTreeMap::new();
+    let mut edges_by_selection: BTreeMap<_, Vec<_>> = BTreeMap::new();
     for selection in static_projection
         .relations
         .iter()
@@ -101,9 +102,10 @@ pub(super) fn build(
         let Some(owner_id) = edge.owner_id.as_ref() else {
             continue;
         };
-        edge_for_selection
+        edges_by_selection
             .entry((owner_id.clone(), selection.to_id.clone()))
-            .or_insert_with(|| edge.clone());
+            .or_default()
+            .push(edge);
     }
 
     let Some(result_rule) = rule_by_name.get(&result_event.rule_label) else {
@@ -120,24 +122,48 @@ pub(super) fn build(
             "Observed final result does not belong to the selected entry rule",
         ));
     }
-    let result_shape = required_shape(result_rule, "Final result rule has no value shape")?;
+    let entry_records = static_projection
+        .records
+        .iter()
+        .filter(|item| item.owner_id.as_deref() == Some(result_rule.id.as_str()));
+    let mut result_shapes = vec![required_shape(
+        result_rule,
+        "Final result rule has no value shape",
+    )?];
+    let mut has_exit = false;
+    for lifecycle in entry_records
+        .clone()
+        .filter(|item| item.kind == "lifecycle")
+    {
+        has_exit |= lifecycle.facts["marker"] == "E";
+        result_shapes.push(required_shape(lifecycle, "Lifecycle has no value shape")?);
+    }
+    let repetition = result_rule.facts["is_repetition"] == true;
+    let action_may_preempt_exit = has_exit && !repetition;
+    if action_may_preempt_exit {
+        // Blind actions can return without a slot-selection event.
+        for edge in
+            entry_records.filter(|item| item.kind == "edge" && item.facts["ownership"] == "blind")
+        {
+            result_shapes.push(required_shape(edge, "Blind edge has no value shape")?);
+        }
+    }
+    let minimum_entry_slots = if result_rule.facts["edge_ownership"] == "action" {
+        if repetition {
+            result_rule.facts["rep_min"].as_u64().unwrap_or_default()
+        } else if !has_exit || result_rule.facts["family"] == "and" {
+            1
+        } else {
+            0
+        }
+    } else {
+        0
+    };
 
     let mut projection = static_projection.clone();
     projection.snapshot.has_execution = true;
-    projection.records.push(record(
-        EXECUTION_ID,
-        "execution",
-        Some("caller observation".to_string()),
-        Some(SPEC_ID.to_string()),
-        0,
-        None,
-        json!({
-            "input_identity": input_identity,
-            "status": "succeeded",
-            "result_shape": result_shape,
-        }),
-    ));
-
+    let mut entry_slots = 0;
+    let mut result_shape = value_shape("unknown");
     for (order, event) in observation.iter().enumerate() {
         let (name, source, value_shape, evidence_id) = match event.event_kind {
             RuntimeSemanticObservationEventKind::RegexSlotSelected => {
@@ -157,16 +183,28 @@ pub(super) fn build(
                         "Observed regex slot '{target_rule}[{regex_index}]' does not exist in the semantic index"
                     )));
                 };
-                let Some(edge) = edge_for_selection.get(&(rule.id.clone(), slot.id.clone())) else {
+                let Some(edges) = edges_by_selection.get(&(rule.id.clone(), slot.id.clone()))
+                else {
                     return Err(invalid(format!(
                         "Observed selecting rule '{}' does not select regex slot '{target_rule}[{regex_index}]'",
                         event.rule_label
                     )));
                 };
+                let shapes = edges
+                    .iter()
+                    .map(|edge| required_shape(edge, "Observed selection edge has no value shape"))
+                    .collect::<Result<Vec<_>, _>>()?;
+                let slot_shape = common_shape(shapes.into_iter());
+                if rule.id == result_rule.id {
+                    entry_slots += 1;
+                    if action_may_preempt_exit {
+                        result_shapes.push(slot_shape.clone());
+                    }
+                }
                 (
                     "slot selected",
                     slot.source.clone(),
-                    required_shape(edge, "Observed selection edge has no value shape")?,
+                    slot_shape,
                     slot.id.clone(),
                 )
             }
@@ -175,6 +213,9 @@ pub(super) fn build(
                     return Err(invalid(
                         "Rule-result event must be the final observation event",
                     ));
+                }
+                if entry_slots >= minimum_entry_slots {
+                    result_shape = common_shape(result_shapes.drain(..));
                 }
                 (
                     "rule result",
@@ -208,6 +249,19 @@ pub(super) fn build(
         ));
     }
 
+    projection.records.push(record(
+        EXECUTION_ID,
+        "execution",
+        Some("caller observation".to_string()),
+        Some(SPEC_ID.to_string()),
+        0,
+        None,
+        json!({
+            "input_identity": input_identity,
+            "status": "succeeded",
+            "result_shape": result_shape,
+        }),
+    ));
     canonicalize(&mut projection);
     Ok(projection)
 }

@@ -7,6 +7,7 @@ answers:
   - "what does Rust with_execution_observation do"
   - "does a semantic query execute the Rust parser"
   - "where does exact Rust runtime regex slot identity come from"
+  - "how does Rust infer compatible observed action and lifecycle shapes"
   - "how is the Rust semantic runtime input identity hashed"
   - "are Rust semantic observations separate from trace and diagnostics"
   - "does a Rust observer panic preserve exact identity"
@@ -74,6 +75,24 @@ entry rule. The cloned model gains one execution plus ordered event records and 
 static evidence ids, then canonicalizes. Caller-supplied positions are retained as typed values; this projector
 does not possess input bytes to re-verify a digest or replay the observed execution. This source reading does not
 claim fresh execution of the seven historical native tests. Current neutral 6/20/128 remains green.
+
+## December 7 observed result shapes
+
+At `63d662510`, native `graph.spec` on input `a` returns the string `"first"`
+but the execution and final event copy the array of strings declared by `E`.
+Early `I`, `LE`, and blind returns, misses below the minimum action count,
+and shared target slots reproduce the other shape disagreements.
+`JULIA-STARTUP-READING.2.16.8.4.2` compares the shapes of compatible selecting
+edges and folds the static default with lifecycle and early action returns.
+Fewer observed entry slots than required give `unknown`. Ordinary choice
+can run a known `E` even with no selected slot.
+
+The same native probe found separate topology issues scheduled before the
+broader proof. `.4.3` owns filtered `Child[1]`, which runs correctly for `y`
+but fails static projection because `project_regex_slots` compares the
+filtered `/y/` row to the compiled `/x/` at position 0. `.4.4` owns direct
+edges whose real slot events lack an indexed relation. `.4.5` owns structural
+self-slot events from regex-only AND rules.
 
 ## September 7 complete event/sink definition reading
 

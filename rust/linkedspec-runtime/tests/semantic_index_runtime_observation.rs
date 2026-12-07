@@ -294,6 +294,15 @@ fn runtime_derivation_is_immutable_and_matches_the_twentieth_digest() {
     assert!(base.query_neutral(&request).records.is_empty());
 }
 
+fn shape_kind_path(mut shape: &Value) -> String {
+    let mut kinds = Vec::new();
+    while !shape.is_null() {
+        kinds.push(shape["kind"].as_str().expect("shape kind"));
+        shape = &shape["element"];
+    }
+    kinds.join("/")
+}
+
 #[test]
 fn static_rule_default_considers_every_action_branch() {
     let cases = [
@@ -406,14 +415,174 @@ fn static_rule_default_considers_every_action_branch() {
         .expect("construct static action shape index");
         let response = index.query(&request);
         assert!(response.ok, "{label} static query");
-        let mut shape = &response.records[0].facts["value_shape"];
-        let mut kinds = Vec::new();
-        while !shape.is_null() {
-            kinds.push(shape["kind"].as_str().expect("shape kind"));
-            shape = &shape["element"];
-        }
-        actual_shapes.push((label, kinds.join("/")));
+        actual_shapes.push((
+            label,
+            shape_kind_path(&response.records[0].facts["value_shape"]),
+        ));
         expected_shapes.push((label, expected_shape.to_string()));
+    }
+    assert_eq!(actual_shapes, expected_shapes);
+}
+
+#[test]
+fn observed_result_shapes_consider_compatible_returns() {
+    let repeated_action = "Top::OR{2}\n /x/ -> Top[0] { return(7) }\n";
+    let repeat_with_exit = format!("{repeated_action} E {{ return([\"done\"]) }}\n");
+    let single_action = "Top::|\n /x/ -> Top[0] { return(7) }\n";
+    let single_with_exit = format!("{single_action} E {{ return([\"done\"]) }}\n");
+    let shared_slot =
+        "Top::|\n -> Child[0] { return(\"one\") }\n -> Child[0] { return(7) }\nChild:OR /a/\n";
+    let agreeing_slot = shared_slot.replace(r#""one""#, "1");
+    let cases = [
+        (
+            "action preempts E",
+            include_str!("../../../capability_conformance/semantic_introspection/graph.spec"),
+            "a",
+            json!("first"),
+            &["string"][..],
+            "unknown",
+        ),
+        (
+            "agreeing action and E",
+            "Top::AND\n /a/ -> Top[0] { return(\"one\") }\n E { return(\"done\") }\n",
+            "a",
+            json!("one"),
+            &["string"],
+            "string",
+        ),
+        (
+            "I preempts E",
+            "Top::|\n I { return(true) }\n /x/ -> Top[0] { return(7) }\n E { return([\"done\"]) }\n",
+            "x",
+            json!(true),
+            &[],
+            "unknown",
+        ),
+        (
+            "LE preempts E",
+            "Top::OR{2}\n /x/ -> Top[0] { return(7) }\n LE { return(true) }\n E { return([\"done\"]) }\n",
+            "xx",
+            json!(true),
+            &["number"],
+            "unknown",
+        ),
+        (
+            "repeat below minimum",
+            repeated_action,
+            "x",
+            Value::Null,
+            &["number"],
+            "unknown",
+        ),
+        (
+            "repeat below minimum with E",
+            &repeat_with_exit,
+            "x",
+            Value::Null,
+            &["number"],
+            "unknown",
+        ),
+        (
+            "complete repeat",
+            repeated_action,
+            "xx",
+            json!([7, 7]),
+            &["number", "number"],
+            "array/number",
+        ),
+        (
+            "complete repeat with E",
+            &repeat_with_exit,
+            "xx",
+            json!(["done"]),
+            &["number", "number"],
+            "array/string",
+        ),
+        (
+            "choice miss",
+            single_action,
+            "z",
+            Value::Null,
+            &[],
+            "unknown",
+        ),
+        (
+            "choice miss with E",
+            &single_with_exit,
+            "z",
+            json!(["done"]),
+            &[],
+            "array/string",
+        ),
+        (
+            "disagreeing shared slot",
+            shared_slot,
+            "a",
+            json!("one"),
+            &["unknown"],
+            "unknown",
+        ),
+        (
+            "agreeing shared slot",
+            &agreeing_slot,
+            "a",
+            json!(1),
+            &["number"],
+            "number",
+        ),
+        (
+            "blind action preempts E",
+            "Top::AND\n => Child { return(7) }\n E { return([\"done\"]) }\nChild:\n I { return(\"sub\") }\n",
+            "x",
+            json!(7),
+            &[],
+            "unknown",
+        ),
+    ];
+    let request = runtime_query_case()["request"].clone();
+    let mut actual_shapes = Vec::new();
+    let mut expected_shapes = Vec::new();
+    for (label, source, input, value, slot_shapes, final_shape) in cases {
+        let parsed = parse_spec_with_user_functions(source).expect("parse observed shapes");
+        validate(&parsed).expect("validate observed shapes");
+        let engine = Engine::new(compile(&parsed).expect("compile observed shapes"));
+        let (actual, events) = observed(|options| {
+            engine
+                .execute_value(input, options)
+                .expect("execute observed shapes")
+        });
+        assert_eq!(actual, value, "{label} native result");
+        let base = SemanticIndex::from_utf8(
+            source.as_bytes(),
+            SemanticIndexOptions::new("observed-shapes.spec", SemanticSourceDetail::Text),
+        )
+        .expect("construct static index");
+        let response = base
+            .with_execution_observation(&events)
+            .expect("derive observed index")
+            .query_neutral(&request);
+        assert!(response.ok, "{label} observed query");
+        assert_eq!(
+            response.records.len(),
+            slot_shapes.len() + 2,
+            "{label} records"
+        );
+
+        let shapes = response.records.iter().map(|record| {
+            let key = if record.kind == "execution" {
+                "result_shape"
+            } else {
+                "value_shape"
+            };
+            shape_kind_path(&record.facts[key])
+        });
+        let expected = [final_shape]
+            .into_iter()
+            .chain(slot_shapes.iter().copied())
+            .chain([final_shape])
+            .map(str::to_owned);
+        actual_shapes.push((label, shapes.collect::<Vec<_>>()));
+        expected_shapes.push((label, expected.collect::<Vec<_>>()));
     }
     assert_eq!(actual_shapes, expected_shapes);
 }

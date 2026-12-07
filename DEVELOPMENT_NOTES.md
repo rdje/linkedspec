@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — reconcile Rust observed result shapes
+
+Rust observations now compare compatible slot and final return evidence.
+Thirteen native cases cover early exits, shared slots and missed minima.
+Filtered, direct and structural slots have separate repair owners.
+
 ## 2026-12-07 — reconcile Rust default action shapes
 
 Rust static projection compares complete edge descriptors. Native
