@@ -27,7 +27,7 @@ pub use query::{
 use crate::source_emitter::{
     GENERATED_SOURCE_CONTRACT, GENERATED_SOURCE_FORMAT, classify_generated_rule_family,
 };
-use crate::spec_parser::parse_spec_with_user_functions;
+use crate::spec_parser::parse_spec_with_user_functions_and_regex_spans;
 use linkedspec_core::ast::SpecFile;
 use linkedspec_core::compiler::compile;
 use linkedspec_core::error::{LinkedSpecError, PortableDiagnostic};
@@ -359,13 +359,14 @@ impl SemanticIndex {
         let source_map = SemanticSourceMap::new(&source_text);
         let content_digest = sha256_identity(&source_bytes);
         let mut parsed = None;
+        let mut regex_spans = Vec::new();
         let mut validated = false;
         let mut compiled = None;
         let mut compilation_diagnostic = None;
         let mut entry_selection = None;
         let mut generated_plan = None;
 
-        match parse_spec_with_user_functions(&source_text) {
+        match parse_spec_with_user_functions_and_regex_spans(&source_text) {
             Err(message) => {
                 compilation_diagnostic = Some(PortableDiagnostic::new(
                     "semantic_index_parse_failed",
@@ -373,8 +374,9 @@ impl SemanticIndex {
                     message,
                 ));
             }
-            Ok(spec) => {
+            Ok((spec, spans)) => {
                 parsed = Some(spec.clone());
+                regex_spans = spans;
                 match validate(&spec) {
                     Err(error) => {
                         compilation_diagnostic = Some(portable_failure(
@@ -446,6 +448,7 @@ impl SemanticIndex {
             content_digest: &content_digest,
             snapshot,
             parsed: parsed.as_ref(),
+            regex_spans: &regex_spans,
             compiled: compiled.as_ref(),
             diagnostic: compilation_diagnostic.as_ref(),
             entry_selection: entry_selection.as_ref(),

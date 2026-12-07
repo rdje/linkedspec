@@ -17,7 +17,7 @@ docs/linkedspec-book/src/development/documentation-workflow.md	REPO-HYGIENE.30	0
 docs/linkedspec-book/src/development/local-ci-and-regression.md	LUA-STARTUP-READING.2.1.23	cfae1dabb978524f3455fe63d26eebe99d3f0547cd9e69003b7970c9c8d77c5d
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
 docs/linkedspec-book/src/development/regression-fixtures.md	PERL-TRACE-UNICODE-SINK.2	4f14736b6398814f58830da04ecd9107ad161dbf4a28d5a67988a419c452429e
-docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	JULIA-STARTUP-READING.2.16.8.4.5	63028563e86d7ed299a87b26e7f2fb3ce6003a8d128240b01634d938511a993b
+docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	JULIA-STARTUP-READING.2.16.8.4.6	1a504a76ac56ac520396cdff3c2e01fc597cf835dcc44e79a6311413de9b02f7
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279
 docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	JULIA-STARTUP-READING.2.5.3	864fea6ccb888ef52135484ed128d0c32638e5473575dd67e1f81917646cd0fa
@@ -41,7 +41,7 @@ docs/linkedspec-book/src/public-api/integration-rust.md	SUPPORTING-SOURCE-READIN
 docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b707048024addf7702807fcc36d20c9d074ce1e25802c188c534a01e3e11fe2f
 docs/linkedspec-book/src/public-api/native-spec-loading.md	LUA-STARTUP-READING.2.1.15	eddbf32de00f16c72f0332d8f01a0b5118760b5beadd34502c1e83cfc48a8124
 docs/linkedspec-book/src/public-api/plugin-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fe00a325064037455df8ffcdc611d5838df9001c5783a350c7900b1ab62ccff9
-docs/linkedspec-book/src/public-api/semantic-introspection.md	JULIA-STARTUP-READING.2.16.8.4.5	7e440f719045b9eb26247a28df3fca2b8616f6dee4e53afd80f79612ced485de
+docs/linkedspec-book/src/public-api/semantic-introspection.md	JULIA-STARTUP-READING.2.16.8.4.6	de3df9cc9f236fca89a1d7b334ee3a9c442dcb5ee61a413df52887d1db8446dd
 docs/linkedspec-book/src/public-api/trace-api.md	PERL-TRACE-UNICODE-SINK.1	d516c325f2befdd0e2820d5734f6fce36cc332b04f0eb2703197f1168d81b5d6
 docs/linkedspec-book/src/specs-and-corpora/ebnf-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e74d2266f2c28d1a5425a94c60718548eb26cc83ed700fe4478cd23593ab1868
 docs/linkedspec-book/src/specs-and-corpora/lispish-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	06cc2056aaddd80631878f99b75922c062f3e441562eed9233592cbae60d3c55

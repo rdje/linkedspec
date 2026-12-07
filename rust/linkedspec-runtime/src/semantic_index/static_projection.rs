@@ -13,6 +13,7 @@ use serde::Serialize;
 use serde_json::{Value, json};
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet};
+use std::ops::Range;
 
 const SPEC_ID: &str = "spec:0";
 const SOURCE_ID: &str = "source:0";
@@ -124,7 +125,7 @@ struct ScannedRule<'a> {
 #[derive(Debug)]
 struct ScannedMember<'a> {
     range: SourceRange,
-    regex: Option<ScannedRegex<'a>>,
+    regexes: Vec<ScannedRegex<'a>>,
     edges: Vec<ScannedEdge<'a>>,
     lifecycle: Option<&'a str>,
 }
@@ -134,6 +135,8 @@ struct ScannedRegex<'a> {
     pattern: &'a str,
     flags: String,
     line: usize,
+    range: SourceRange,
+    has_blind_edge: bool,
 }
 
 #[derive(Debug)]
@@ -169,6 +172,7 @@ pub(super) struct BuildInput<'a> {
     pub(super) content_digest: &'a str,
     pub(super) snapshot: SemanticSnapshot,
     pub(super) parsed: Option<&'a SpecFile>,
+    pub(super) regex_spans: &'a [Range<usize>],
     pub(super) compiled: Option<&'a CompiledSpec>,
     pub(super) diagnostic: Option<&'a PortableDiagnostic>,
     pub(super) entry_selection: Option<&'a SemanticEntrySelection>,
@@ -181,6 +185,7 @@ pub(super) fn build(input: BuildInput<'_>) -> Result<SemanticStaticProjection, S
         source_map: input.source_map,
         logical_name: input.logical_name,
         content_digest: input.content_digest,
+        regex_spans: input.regex_spans,
     };
     let mut projection = if let (Some(parsed), Some(compiled)) = (input.parsed, input.compiled) {
         build_compiled(
@@ -203,6 +208,7 @@ struct ProjectionContext<'a> {
     source_map: &'a SemanticSourceMap,
     logical_name: &'a str,
     content_digest: &'a str,
+    regex_spans: &'a [Range<usize>],
 }
 
 fn build_compiled(
@@ -213,7 +219,7 @@ fn build_compiled(
     entry_selection: Option<&SemanticEntrySelection>,
     generated_plan: Option<&SemanticGeneratedPlanInput>,
 ) -> Result<SemanticStaticProjection, SemanticIndexError> {
-    let scans = scan_rules(context.source_text, parsed)?;
+    let scans = scan_rules(context, parsed)?;
     let scans_by_label = scans
         .iter()
         .map(|scan| (scan.label, scan))
@@ -309,9 +315,9 @@ fn build_compiled(
 
         let regex_slots = project_regex_slots(scan, compiled_rule)?;
         let mut compiled_slot_ids = BTreeMap::new();
-        for (slot_order, (compiled_index, member, regex)) in regex_slots.iter().enumerate() {
+        for (slot_order, (compiled_index, regex)) in regex_slots.iter().enumerate() {
             let slot_id = format!("regex:{id}:{slot_order}");
-            let source = register_source(&mut projection, context, &slot_id, member.range)?;
+            let source = register_source(&mut projection, context, &slot_id, regex.range)?;
             record_sources.insert(slot_id.clone(), Some(source.clone()));
             compiled_slot_ids.insert(*compiled_index, slot_id.clone());
             projection.records.push(record(
@@ -574,7 +580,7 @@ fn build_failed(
         ordered_step_counts: BTreeMap::new(),
     };
     let scans = if let Some(parsed) = parsed {
-        scan_rules(context.source_text, parsed)?
+        scan_rules(context, parsed)?
     } else {
         Vec::new()
     };
@@ -861,47 +867,57 @@ fn project_edges<'a>(
 fn project_regex_slots<'a>(
     scan: &'a ScannedRule<'a>,
     compiled: &CompiledRule,
-) -> Result<Vec<(usize, &'a ScannedMember<'a>, &'a ScannedRegex<'a>)>, SemanticIndexError> {
-    // The scanner retains the first regex on a physical member line. Its
-    // compiled position is independent of which matchers the graph publishes.
-    let mut first_slot_by_line = BTreeMap::new();
-    for slot in &compiled.regex_slots {
-        first_slot_by_line
-            .entry(slot.line)
-            .or_insert(slot.regex_index);
-    }
-    scan.members
+) -> Result<Vec<(usize, &'a ScannedRegex<'a>)>, SemanticIndexError> {
+    let authored = scan
+        .members
         .iter()
-        .filter_map(|member| {
-            let regex = member.regex.as_ref()?;
-            let retained = member.edges.is_empty()
+        .flat_map(|member| member.regexes.iter().map(move |regex| (member, regex)))
+        .collect::<Vec<_>>();
+    if authored.len() != compiled.regex_slots.len() {
+        return Err(correlation_error(
+            "authored and compiled regex-slot counts differ",
+            &compiled.label,
+        )
+        .with_field("authored_slots", authored.len())
+        .with_field("compiled_slots", compiled.regex_slots.len()));
+    }
+
+    let mut retained_anchors = BTreeMap::<usize, bool>::new();
+    for edge in compiled
+        .acode_dispatch
+        .iter()
+        .filter(|edge| edge.has_parent_regex)
+    {
+        *retained_anchors.entry(edge.regex_idx).or_default() |=
+            edge.child_label == compiled.label && !edge.selector_kind.is_unindexed();
+    }
+
+    let mut slots = Vec::new();
+    for ((member, regex), slot) in authored.into_iter().zip(&compiled.regex_slots) {
+        let index = slot.regex_index;
+        if slot.line != regex.line
+            || compiled.regex_patterns.get(index).map(String::as_str) != Some(regex.pattern)
+        {
+            return Err(correlation_error(
+                "authored and compiled regex-slot identities differ",
+                &compiled.label,
+            )
+            .with_field("slot", index));
+        }
+        let retained = if member.regexes.len() == 1 {
+            member.edges.is_empty()
                 || member
                     .edges
                     .iter()
-                    .any(|edge| edge.target == compiled.label && edge.target_index.is_some());
-            retained.then_some((member, regex))
-        })
-        .map(|(member, regex)| {
-            let index = first_slot_by_line
-                .get(&regex.line)
-                .copied()
-                .ok_or_else(|| {
-                    correlation_error(
-                        "authored regex slot has no compiled declaration",
-                        &compiled.label,
-                    )
-                    .with_field("line", regex.line)
-                })?;
-            if compiled.regex_patterns.get(index).map(String::as_str) != Some(regex.pattern) {
-                return Err(correlation_error(
-                    "authored and compiled regex-slot identities differ",
-                    &compiled.label,
-                )
-                .with_field("slot", index));
-            }
-            Ok((index, member, regex))
-        })
-        .collect()
+                    .any(|edge| edge.target == compiled.label && edge.target_index.is_some())
+        } else {
+            !regex.has_blind_edge && retained_anchors.get(&index).copied().unwrap_or(true)
+        };
+        if retained {
+            slots.push((index, regex));
+        }
+    }
+    Ok(slots)
 }
 
 fn project_lifecycles<'a>(
@@ -932,11 +948,13 @@ fn lifecycle_block<'a>(compiled: &'a CompiledRule, marker: &str) -> Option<&'a C
 }
 
 fn scan_rules<'a>(
-    source: &'a str,
+    context: &ProjectionContext<'a>,
     parsed: &'a SpecFile,
 ) -> Result<Vec<ScannedRule<'a>>, SemanticIndexError> {
+    let source = context.source_text;
     let lines = line_ranges(source);
-    parsed
+    let mut spans = context.regex_spans.iter();
+    let scans = parsed
         .rules
         .iter()
         .map(|rule| {
@@ -956,7 +974,7 @@ fn scan_rules<'a>(
                     .filter(|element| element.line == line)
                     .collect::<Vec<_>>();
                 let range = member_range(source, &lines, line)?;
-                members.push(scan_member(source, range, &elements));
+                members.push(scan_member(source, range, &elements, &mut spans)?);
             }
             Ok(ScannedRule {
                 label: rule.header.label.as_str(),
@@ -964,27 +982,52 @@ fn scan_rules<'a>(
                 members,
             })
         })
-        .collect()
+        .collect::<Result<Vec<_>, _>>()?;
+    if spans.next().is_some() {
+        return Err(correlation_error(
+            "unused authored regex declarations",
+            SPEC_ID,
+        ));
+    }
+    Ok(scans)
 }
 
 fn scan_member<'a>(
     source: &'a str,
     range: SourceRange,
     elements: &[&'a BodyElement],
-) -> ScannedMember<'a> {
+    spans: &mut std::slice::Iter<'_, Range<usize>>,
+) -> Result<ScannedMember<'a>, SemanticIndexError> {
     let text = &source[range.start..range.end];
-    let regex = elements.iter().find_map(|element| match &element.kind {
-        BodyElementKind::Regex { pattern, .. } => Some(ScannedRegex {
-            pattern,
-            flags: leading_regex_flags(text),
-            line: element.line,
-        }),
-        _ => None,
-    });
+    let mut regexes = Vec::new();
     let mut edges = Vec::new();
     let mut lifecycle = None;
-    for element in elements {
+    for (index, element) in elements.iter().enumerate() {
         match &element.kind {
+            BodyElementKind::Regex { pattern, .. } => {
+                let span = spans
+                    .next()
+                    .filter(|span| source.get((*span).clone()) == Some(element.source.as_str()))
+                    .ok_or_else(|| {
+                        correlation_error(
+                            "parsed regex has no matching source range",
+                            &element.source,
+                        )
+                        .with_field("line", element.line)
+                    })?;
+                regexes.push(ScannedRegex {
+                    pattern,
+                    flags: String::new(),
+                    line: element.line,
+                    range: SourceRange {
+                        start: span.start,
+                        end: span.end,
+                    },
+                    has_blind_edge: elements
+                        .get(index + 1)
+                        .is_some_and(|next| matches!(next.kind, BodyElementKind::BlindEdge { .. })),
+                });
+            }
             BodyElementKind::ActionEdge { targets, .. } => {
                 edges.extend(targets.iter().map(|target| ScannedEdge {
                     target: target.label.as_str(),
@@ -1010,12 +1053,17 @@ fn scan_member<'a>(
             _ => {}
         }
     }
-    ScannedMember {
+    // A single declaration still cites its full member, including an action.
+    if let [regex] = regexes.as_mut_slice() {
+        regex.range = range;
+        regex.flags = leading_regex_flags(text);
+    }
+    Ok(ScannedMember {
         range,
-        regex,
+        regexes,
         edges,
         lifecycle,
-    }
+    })
 }
 
 fn line_ranges(source: &str) -> Vec<SourceRange> {

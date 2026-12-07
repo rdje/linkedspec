@@ -9,10 +9,13 @@ use crate::engine::Engine;
 use crate::staged_parser_registry;
 use linkedspec_core::ast::{CallableSignature, FunctionDefinition, SourceSpan, SpecFile};
 use linkedspec_core::compiler::{compile, compile_with_trace_emitter};
-use linkedspec_core::parser::{parse_spec, parse_spec_with_trace_emitter};
+use linkedspec_core::parser::{
+    parse_spec, parse_spec_with_regex_spans, parse_spec_with_trace_emitter,
+};
 use linkedspec_core::trace::{TraceConfig, TraceEmitter, TraceLevel};
 use linkedspec_core::validation::{validate, validate_with_trace_emitter};
 use std::collections::BTreeMap;
+use std::ops::Range;
 
 use serde_json::{Map, Value};
 
@@ -41,14 +44,64 @@ struct StagedFunctionMetadata<'a> {
 /// Parse a full LinkedSpec source string, including top-level user-function
 /// definitions, without hand-parsing that DSL in Rust.
 pub fn parse_spec_with_user_functions(source: &str) -> Result<SpecFile, String> {
+    parse_rules_with_user_functions(source, |stripped| {
+        parse_spec(stripped)
+            .map(|spec| (spec, ()))
+            .map_err(|error| error.to_string())
+    })
+    .map(|(spec, ())| spec)
+}
+
+pub(crate) fn parse_spec_with_user_functions_and_regex_spans(
+    source: &str,
+) -> Result<(SpecFile, Vec<Range<usize>>), String> {
+    parse_rules_with_user_functions(source, |stripped| {
+        let (spec, mut spans) =
+            parse_spec_with_regex_spans(stripped).map_err(|error| error.to_string())?;
+        if source.len() != stripped.len() {
+            // Function masking preserves scalar offsets and line breaks. A
+            // masked Unicode scalar can occupy fewer bytes than the original.
+            let mut offsets = stripped
+                .char_indices()
+                .map(|(index, _)| index)
+                .zip(source.char_indices().map(|(index, _)| index))
+                .chain(std::iter::once((stripped.len(), source.len())))
+                .peekable();
+            for span in &mut spans {
+                for boundary in [&mut span.start, &mut span.end] {
+                    while offsets
+                        .peek()
+                        .is_some_and(|(offset, _)| *offset < *boundary)
+                    {
+                        offsets.next();
+                    }
+                    let Some(&(_, original)) =
+                        offsets.peek().filter(|(offset, _)| *offset == *boundary)
+                    else {
+                        return Err(format!(
+                            "regex declaration offset {boundary} is not a source scalar boundary"
+                        ));
+                    };
+                    *boundary = original;
+                }
+            }
+        }
+        Ok((spec, spans))
+    })
+}
+
+fn parse_rules_with_user_functions<T>(
+    source: &str,
+    parse_rules: impl FnOnce(&str) -> Result<(SpecFile, T), String>,
+) -> Result<(SpecFile, T), String> {
     let nodes = parse_user_function_definition_asts(source)?;
     let (functions, spans) = function_definitions_from_nodes(&nodes, source, None)?;
 
     let stripped = strip_function_definition_spans(source, &spans)?;
-    let mut spec = parse_spec(&stripped)
+    let (mut spec, metadata) = parse_rules(&stripped)
         .map_err(|err| format!("rule parse after function extraction failed: {err}"))?;
     spec.functions = functions;
-    Ok(spec)
+    Ok((spec, metadata))
 }
 
 /// Parse a full LinkedSpec source string with explicit trace configuration.

@@ -565,6 +565,21 @@ resolves to the same `second=/y/` range. These ranges also apply when the
 two declarations share a rule-body line. A regex operand inside a lifecycle
 block stays in the block's expression.
 
+### Multiple Rust matchers on one line
+
+```spec
+Top::|
+ -> Child[1] { return(7) }
+
+Child:OR /x/ second=/y/
+```
+
+Input `y` selects `Child[1]` and returns `7`. A static query at `text`
+detail gives `regex:rule:Child:0` the `/x/` excerpt and `regex:rule:Child:1`
+the `second=/y/` excerpt. The observed selection points to the exact
+second range. Separate positions also distinguish repeated literals such
+as `/x/ /x/`.
+
 ## Method-chain action edges
 
 Short helper-only action edges can be written as method chains.

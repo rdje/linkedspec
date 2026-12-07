@@ -12,6 +12,7 @@ answers:
   - "can Rust explain entry selection for a single rule or a spec with functions"
   - "how does Rust correlate filtered compiled matchers to public regex slots"
   - "why does Rust omit regex declarations that share a source line"
+  - "how does Rust retain the byte range of each grouped regex declaration"
 date: 2026-09-07
 status: current private static foundation consumed through admitted public static/runtime query
 tags: [rust, semantic-introspection, records, relations, source-map, diagnostics, privacy, immutability]
@@ -128,3 +129,21 @@ Both the grouped form and a separate-line control return 7 and emit
 then rejects the native event. The separate-line form publishes both slots
 and derives the observed index. `scan_member` retains only the first
 parsed regex per physical line, omitting later declarations and their spans.
+
+## December 8 grouped declaration ranges
+
+At `fc7684991`, public queries fail across five grouped cases while native
+execution returns 7 and records the intended matcher. `.4.6` captures
+each declaration's byte range from the parser's exact remaining source.
+The function-extraction mask retains scalar positions, so offsets are
+mapped back to the original bytes before static projection. The projector
+correlates declarations with compiled slots in authored order. For grouped
+lines, each published slot gets its own range and cross-rule action anchors
+filter only their owning matcher. Single-regex member excerpts keep their
+prior granularity.
+
+`grouped_regex_declarations_keep_distinct_source_ranges` covers separate
+ranges for duplicate patterns, a named Unicode declaration with CRLF,
+same-line and multiline lifecycle decoys, Unicode function masking, and a
+filtered matcher between two retained slots. It runs the native parser
+and verifies that the observed event points to the exact static range.

@@ -16,6 +16,7 @@ use crate::rule_block::{outer_block_end, skip_delimited_literal_bytes, skip_rege
 use crate::trace::{TraceConfig, TraceEmitter, TraceLevel};
 use crate::unicode_rule_label::take_rule_label_prefix;
 use rgx_core::Regex;
+use std::ops::Range;
 
 /// Keep borrowed complete source available for lexical lookahead without joining
 /// the rest of the file for every block. Offsets also preserve closing-line origins.
@@ -44,12 +45,16 @@ impl<'a> SourceLines<'a> {
         }
     }
 
-    fn block_start(&self, line: usize, rest: &str) -> Option<usize> {
+    fn suffix_start(&self, line: usize, rest: &str) -> Option<usize> {
         let text = *self.lines.get(line)?;
         let prefix = text
             .strip_suffix(rest)
             .or_else(|| text.trim_end().strip_suffix(rest.trim_end()))?;
-        Some(self.offsets[line] + prefix.len() + rest.find('{')?)
+        Some(self.offsets[line] + prefix.len())
+    }
+
+    fn block_start(&self, line: usize, rest: &str) -> Option<usize> {
+        Some(self.suffix_start(line, rest)? + rest.find('{')?)
     }
 }
 
@@ -62,6 +67,22 @@ impl<'a> std::ops::Deref for SourceLines<'a> {
 
 /// Parse a `.spec` source string into a `SpecFile` AST.
 pub fn parse_spec(source: &str) -> Result<SpecFile> {
+    parse_spec_inner(source, &mut None)
+}
+
+/// Parse with exact regex declaration byte ranges in authored order for the
+/// semantic index. The serializable AST is the same as in `parse_spec`.
+#[doc(hidden)]
+pub fn parse_spec_with_regex_spans(source: &str) -> Result<(SpecFile, Vec<Range<usize>>)> {
+    let mut spans = Vec::new();
+    let spec = parse_spec_inner(source, &mut Some(&mut spans))?;
+    Ok((spec, spans))
+}
+
+fn parse_spec_inner(
+    source: &str,
+    regex_spans: &mut Option<&mut Vec<Range<usize>>>,
+) -> Result<SpecFile> {
     // Retain CR in CRLF lines so block capture can reconstruct authored text.
     let lines = SourceLines::new(source);
     let len = lines.len();
@@ -80,13 +101,15 @@ pub fn parse_spec(source: &str) -> Result<SpecFile> {
             // header rest can consume its continuation lines as one element.
             if !rest.is_empty() {
                 let mut inline_i = header.line.saturating_sub(1);
-                if let Some(parsed_inline) = parse_inline_body(&rest, &lines, &mut inline_i)? {
+                if let Some(parsed_inline) =
+                    parse_inline_body(&rest, &lines, &mut inline_i, regex_spans)?
+                {
                     inline_elements = parsed_inline;
                     body_start_i = body_start_i.max(inline_i);
                 }
             }
 
-            let (mut body, next_i) = collect_body(&lines, body_start_i)?;
+            let (mut body, next_i) = collect_body(&lines, body_start_i, regex_spans)?;
             if !inline_elements.is_empty() {
                 inline_elements.extend(body);
                 body = inline_elements;
@@ -316,6 +339,7 @@ fn parse_inline_body(
     rest: &str,
     lines: &SourceLines<'_>,
     i: &mut usize,
+    regex_spans: &mut Option<&mut Vec<Range<usize>>>,
 ) -> Result<Option<Vec<BodyElement>>> {
     let mut elements = Vec::new();
     let mut remaining = rest.trim_start().to_string();
@@ -341,6 +365,7 @@ fn parse_inline_body(
             break;
         };
         check_fluent_block_remainder(&element, &remainder)?;
+        capture_regex_span(lines, remaining_origin_i, &trimmed, &element, regex_spans)?;
         // The remainder can start on a consumed block's closing line, while
         // the caller's cursor must stay beyond every fully consumed line.
         *i = (*i).max(element_i);
@@ -359,7 +384,11 @@ fn parse_inline_body(
     })
 }
 
-fn collect_body(lines: &SourceLines<'_>, start: usize) -> Result<(Vec<BodyElement>, usize)> {
+fn collect_body(
+    lines: &SourceLines<'_>,
+    start: usize,
+    regex_spans: &mut Option<&mut Vec<Range<usize>>>,
+) -> Result<(Vec<BodyElement>, usize)> {
     let mut body = Vec::new();
     let mut i = start;
     let len = lines.len();
@@ -383,7 +412,7 @@ fn collect_body(lines: &SourceLines<'_>, start: usize) -> Result<(Vec<BodyElemen
 
         // Try to parse body elements from this line. A single line may
         // contain multiple elements (e.g., `/x/ I { code }`).
-        let mut elements = parse_body_elements(lines, &mut i)?;
+        let mut elements = parse_body_elements(lines, &mut i, regex_spans)?;
         collect_action_edge_fluent_continuation_lines(lines, &mut i, &mut elements)?;
         if elements.is_empty() {
             // Unrecognized — capture as raw (validator will catch issues)
@@ -435,7 +464,11 @@ fn collect_action_edge_fluent_continuation_lines(
 
 /// Parse body elements starting at line `i`. A single line may contain multiple
 /// elements (e.g., `/x/ I { code }`). Advances `i` past consumed lines.
-fn parse_body_elements(lines: &SourceLines<'_>, i: &mut usize) -> Result<Vec<BodyElement>> {
+fn parse_body_elements(
+    lines: &SourceLines<'_>,
+    i: &mut usize,
+    regex_spans: &mut Option<&mut Vec<Range<usize>>>,
+) -> Result<Vec<BodyElement>> {
     let mut elements = Vec::new();
     let line = lines[*i];
 
@@ -460,6 +493,7 @@ fn parse_body_elements(lines: &SourceLines<'_>, i: &mut usize) -> Result<Vec<Bod
             elements.is_empty(),
         )? {
             check_fluent_block_remainder(&element, &rest)?;
+            capture_regex_span(lines, remaining_origin_i, &trimmed, &element, regex_spans)?;
             *i = (*i).max(element_i);
             remaining_origin_i = block_remainder_origin(remaining_origin_i, element_i, &rest);
             elements.push(element);
@@ -484,6 +518,27 @@ fn parse_body_elements(lines: &SourceLines<'_>, i: &mut usize) -> Result<Vec<Bod
     }
 
     Ok(elements)
+}
+
+fn capture_regex_span(
+    lines: &SourceLines<'_>,
+    line: usize,
+    remainder: &str,
+    element: &BodyElement,
+    spans: &mut Option<&mut Vec<Range<usize>>>,
+) -> Result<()> {
+    if let Some(spans) = spans.as_deref_mut()
+        && matches!(element.kind, BodyElementKind::Regex { .. })
+    {
+        let start = lines
+            .suffix_start(line, remainder)
+            .ok_or_else(|| LinkedSpecError::Parse {
+                line: element.line,
+                message: "could not locate parsed regex declaration in source".to_string(),
+            })?;
+        spans.push(start..start + element.source.len());
+    }
+    Ok(())
 }
 
 // Dedicated attached controls already consume their blocks. Validate generic

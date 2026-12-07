@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — project grouped Rust regex declarations
+
+Rust static and observed queries retain each matcher on a shared line
+with its own source range and exact compiled position.
+
 ## 2026-12-08 — observe eligible Rust structural slots
 
 Rust observations include structural matches with exact source. Incomplete

@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — project grouped Rust regex declarations
+
+The parser captures exact regex offsets for semantic queries. The projector
+uses authored and compiled occurrence order and retains the existing ranges
+for single-regex members. Unicode function masking preserves original offsets.
+
 ## 2026-12-08 — observe eligible Rust structural slots
 
 Structural evidence follows the native AND steps, action-free choice and

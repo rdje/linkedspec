@@ -308,9 +308,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing rule/control/source-emitter/semantic-capture suites; public native/generated-plan callback diagnostic; neutral semantic checker; source/prior-task/history preservation, Knowledge, memory, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and confirmed-defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Runtime parse selects an entry and owns invocation-local state and enrichment. See the exact archived narrative.
-  Knowledge: Semantic capture and generated-route cards now qualify their historical broad passthrough claims. docs/knowledge/julia-semantic-observer-action-failure-wrapping.md owns causal source locations, exact 24-route replay, return-type distinction and focused suite commands.
-  Findings: Confirmed .2.6/.2.6.1/.2.6.2 own original semantic callback error propagation and supported-route proof. Native/traced parse wraps the Child slot sentinel in RuntimeInterpreterException; plan/traced-plan wraps it again in GeneratedSourceException. Direct, blind-child and final-result controls preserve identity. Actual enabled trace closure, original backtrace and fresh emitted defect reproduction remain unmeasured; Dart .2.8 remains separate.
+  Findings: .2.6 owns observer error propagation. Exact authority and controls remain in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.14 - read rule execution and own observer passthrough repair`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.14`.
@@ -1918,13 +1916,27 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.6`
-  Status: `active`
+  Status: `done`
   Goal: Project each Rust regex declaration on shared physical lines.
   Dependencies: .4.5. Before .2.16.2.
-  Evidence: `Top -> Child[1]` over `Child:OR /a/ /b/` returns 7 on b and emits Child[1]. The index publishes one slot and rejects the observation. Separate-line control publishes both slots and derives the index. `scan_member` takes the first parsed regex only. Exact source, flags and edge ownership need grouped controls.
+  Activation commit: `fc7684991ac5b0565fca37bdaeeee1090f3fa08d`.
+  Verification tier: `focused`
+  Focused checks: Native declarations, compiled slots, frozen queries, parser and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve positional ownership and exact per-declaration excerpts and spans.
+  Verification: Five RED groups; six repaired cases, fourteen focused tests, neutral contract and eight book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.4.6: project grouped Rust regex declarations`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native selects the second matcher while the index omits it.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static scanning takes only the first regex on the line.
+  - [x] **FIX** — Capture authored regex ranges and match compiled occurrences in order.
+  - [x] **ADDRESSED (verified)** — Grouped, duplicate, Unicode and filtered slots cite their own ranges.
+  - [x] **NO REGRESSION** — Native results, single-member graphs and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.7`
-  Status: `pending`
+  Status: `active`
   Goal: Project Rust's typed named action selectors and exact resolved slots.
   Dependencies: .4.6. Before .2.16.2. Coordinate startup .70.1.
   Evidence: `Child[second]` in the named-selector book example emits Child[1] and returns 7. The graph labels it direct and rejects its event; numeric twin Child[1] passes. The source heuristic accepts numeric selectors only.

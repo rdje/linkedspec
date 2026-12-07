@@ -898,6 +898,118 @@ fn structural_observations_follow_native_slots_and_ordered_completion() {
 }
 
 #[test]
+fn grouped_regex_declarations_keep_distinct_source_ranges() {
+    let mut slot_query = SemanticQuery::new(SemanticQueryOperation::List);
+    slot_query.record_kinds = vec!["regex_slot".into()];
+    slot_query.source.detail = SemanticSourceDetail::Text;
+    let mut event_query = SemanticQuery::new(SemanticQueryOperation::Get);
+    event_query.subjects = vec!["event:execution:0:0".into()];
+    event_query.source.detail = SemanticSourceDetail::Text;
+
+    let mut actual = Vec::new();
+    let mut expected = Vec::new();
+    for (child, input, compiled_slot, excerpts, newline) in [
+        ("Child:OR /a/ /b/", "b", 1, ["/a/", "/b/"], "\n"),
+        ("Child:OR\n /x/ /x/", "x", 1, ["/x/", "/x/"], "\n"),
+        (
+            "Child:OR /é/ second = /β/",
+            "β",
+            1,
+            ["/é/", "second = /β/"],
+            "\r\n",
+        ),
+        (
+            "Child:OR /a/ I { set(decoy, \"/b/\") } /b/",
+            "b",
+            1,
+            ["/a/", "/b/"],
+            "\n",
+        ),
+        (
+            "Child:OR /a/ /x/ -> Other[0] { return(5) } /b/",
+            "b",
+            2,
+            ["/a/", "/b/"],
+            "\n",
+        ),
+        (
+            "fn ignored(value) { return(\"雪\") }\n\nChild:OR\n I {\n  set(decoy, \"/b/\")\n } /a//b/",
+            "b",
+            1,
+            ["/a/", "/b/"],
+            "\n",
+        ),
+    ] {
+        let source =
+            format!("Top::|\n -> Child[{compiled_slot}] {{ return(7) }}\n{child}\nOther:OR /q/\n")
+                .replace('\n', newline);
+        let parsed = parse_spec_with_user_functions(&source).expect("parse grouped declarations");
+        validate(&parsed).expect("validate grouped declarations");
+        let engine = Engine::new(compile(&parsed).expect("compile grouped declarations"));
+        let (value, events) = observed(|options| {
+            engine
+                .execute_value(input, options)
+                .expect("execute grouped selector")
+        });
+        assert_eq!(value, json!(7), "{child}");
+        assert_eq!(events[0].regex_index, Some(compiled_slot));
+        let base = SemanticIndex::from_utf8(
+            source.as_bytes(),
+            SemanticIndexOptions::new("grouped-matcher.spec", SemanticSourceDetail::Text),
+        )
+        .expect("construct grouped regex index");
+        let slots = base.query(&slot_query);
+        assert!(slots.ok);
+        let ranges = slots
+            .records
+            .iter()
+            .filter(|row| row.owner_id.as_deref() == Some("rule:Child"))
+            .map(|row| {
+                let source = row.source.as_ref().expect("grouped source");
+                (
+                    row.id.clone(),
+                    source.excerpt.clone().unwrap(),
+                    source.span.clone().unwrap(),
+                )
+            })
+            .collect::<Vec<_>>();
+        let derived = base
+            .with_execution_observation(&events)
+            .map(|index| {
+                let response = index.query(&event_query);
+                assert!(response.ok);
+                response.records[0].source.clone().unwrap().span.unwrap()
+            })
+            .map_err(|error| error.code);
+        actual.push((ranges, derived));
+
+        let starts = [
+            source.find(excerpts[0]).unwrap(),
+            source.rfind(excerpts[1]).unwrap(),
+        ];
+        let expected_spans = [0, 1].map(|index| {
+            let start = starts[index];
+            let end = start + excerpts[index].len();
+            base.source_span_for_bytes(start, end)
+                .expect("exact authored token range")
+        });
+        expected.push((
+            [0, 1]
+                .map(|index| {
+                    (
+                        format!("regex:rule:Child:{index}"),
+                        excerpts[index].to_string(),
+                        expected_spans[index].clone(),
+                    )
+                })
+                .to_vec(),
+            Ok(expected_spans[1].clone()),
+        ));
+    }
+    assert_eq!(actual, expected);
+}
+
+#[test]
 fn failed_execution_never_claims_a_completed_rule_result() {
     let (options, events) = observing_options();
     let options = options.with_entry_rule("Missing");

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Project Rust regex declarations that share a source line.
+Correlate Rust named selectors with their typed compiled targets.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.4.5 admits eligible Rust structural slot events.
+JULIA-STARTUP-READING.2.16.8.4.6 projects individual Rust regex declarations on shared lines.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.4.6 restores Rust same-line regex slot coverage.
+JULIA-STARTUP-READING.2.16.8.4.7 restores named Rust selector relationships and observations.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.4.6 — Preserves exact Rust source spans and indices for grouped regex declarations.
 - JULIA-STARTUP-READING.2.16.8.4.5 — Admits Rust structural slots and reconciles partial ordered results.
 - JULIA-STARTUP-READING.2.16.8.4.4 — Accepts exact Rust direct slot events while preserving authored dispatch queries.
 - JULIA-STARTUP-READING.2.16.8.4.3 — Correlates compiled Rust matcher positions to public slots across filtering.
@@ -24,7 +25,6 @@ JULIA-STARTUP-READING.2.16.8.4.6 restores Rust same-line regex slot coverage.
 - JULIA-STARTUP-READING.2.16.8.3.3 — Accepts exact Lua direct slot events and rejects unrelated selectors.
 - JULIA-STARTUP-READING.2.16.8.3.2 — Reconciles compatible Lua returns and slot shapes on both hosts.
 - JULIA-STARTUP-READING.2.16.8.3.1 — Reports common Lua static defaults and retains repetition arrays on both hosts.
-- JULIA-STARTUP-READING.2.16.8.9 — Publishes separate Perl regex ranges for declarations sharing a line.
 - JULIA-STARTUP-READING.2.16.8.8 — Correlates compiled and published Perl regex indices across filtered matchers.
 - JULIA-STARTUP-READING.2.16.8.7 — Keeps Perl named regex source and resolved selection in static and observed queries.
 - JULIA-STARTUP-READING.2.16.8.6 — Admits native direct-edge slot events while preserving static queries and topology validation.
