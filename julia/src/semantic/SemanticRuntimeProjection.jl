@@ -89,17 +89,7 @@ function _build_semantic_runtime_projection(
         record["name"] => record for record in records if
         record["kind"] == "rule" && record["name"] isa String
     )
-    slot_by_key = Dict{Tuple{String,Int},Dict{String,Any}}()
-    for record in records
-        record["kind"] == "regex_slot" || continue
-        owner_id = record["owner_id"]
-        owner = owner_id isa String ? get(record_by_id, owner_id, nothing) : nothing
-        owner_name = owner === nothing ? nothing : owner["name"]
-        order = record["order"]
-        if owner_name isa String && order isa Int
-            slot_by_key[(owner_name, order)] = record
-        end
-    end
+    slot_ids = Dict{Tuple{String,Int},String}(static_projection.compiled_slot_ids)
     edge_for_selection = Dict{Tuple{String,String},Dict{String,Any}}()
     for selection in relations
         selection["kind"] == "selects_regex" || continue
@@ -174,8 +164,8 @@ function _build_semantic_runtime_projection(
             ))
             target_rule = event.target_rule::String
             regex_index = event.regex_index::Int
-            slot = get(slot_by_key, (target_rule, regex_index), nothing)
-            slot === nothing && throw(_invalid_semantic_observation(
+            slot_id = get(slot_ids, (_semantic_static_rule_id(target_rule), regex_index), nothing)
+            slot_id === nothing && throw(_invalid_semantic_observation(
                 string(
                     "Observed regex slot '",
                     target_rule,
@@ -186,7 +176,7 @@ function _build_semantic_runtime_projection(
             ))
             edge = get(
                 edge_for_selection,
-                (rule["id"]::String, slot["id"]::String),
+                (rule["id"]::String, slot_id),
                 nothing,
             )
             edge === nothing && throw(_invalid_semantic_observation(
@@ -201,12 +191,12 @@ function _build_semantic_runtime_projection(
                 ),
             ))
             name = "slot selected"
-            source = slot["source"]
+            source = record_by_id[slot_id]["source"]
             value_shape = _required_semantic_observation_shape(
                 edge,
                 "Observed selection edge has no value shape",
             )
-            evidence_id = slot["id"]
+            evidence_id = slot_id
         else
             if offset != length(observation)
                 throw(_invalid_semantic_observation(
@@ -255,7 +245,8 @@ function _build_semantic_runtime_projection(
         ),
         source_refs,
         records,
-        relations,
+        relations;
+        compiled_slot_ids = static_projection.compiled_slot_ids,
     )
 end
 

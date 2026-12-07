@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — correlate observed Julia regex slots
+
+Julia's immutable static projection retains the compiled-to-public slot map.
+Runtime observation reuses it and validates the existing selecting edge.
+Duplicate sources keep exact evidence, and an unreported parent slot cannot
+borrow the evidence of a published sibling.
+
 ## 2026-12-07 — correlate mixed Julia regex slots
 
 The static projector checks authored regexes against compiled slot metadata.

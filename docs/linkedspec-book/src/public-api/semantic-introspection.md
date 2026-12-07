@@ -2555,6 +2555,40 @@ response = semantic_query(
 ]
 ```
 
+An observation's slot index is the compiler's zero-based position in the
+target rule. A preceding cross-rule parent matcher can shift that position.
+Observed evidence still uses the published ID of the exact structural slot.
+
+```julia
+using LinkedSpecJulia
+
+source = """
+Top::
+ /a/ -> Child { return(match_text()) }
+ /b/ -> Top[1] { return(match_text()) }
+Child::
+ /a/
+"""
+base = semantic_index(source; logical_name = "observed-mixed.spec",
+                      source_detail_ceiling = SemanticSourceTextDetail)
+compiled = compile_spec(parse_spec_with_staged_user_function_definitions(source))
+events = RuntimeSemanticObservationEvent[]
+result = runtime_execute(LinkedSpecRuntimeEngine(compiled), "b";
+                         semantic_observation_sink = event -> push!(events, event))
+@assert result.value == "b" && events[1].regex_index == 1
+
+observed = with_execution_observation(base, events)
+request = SemanticQuery(
+    SemanticQueryRelationsOperation;
+    subjects = ("execution:0",),
+    relation_kinds = ("observed_as",),
+    source = SemanticQuerySource(detail = SemanticSourceTextDetail),
+)
+selection = first(semantic_query(observed, request).relations)
+@assert selection.evidence_ids == ("regex:rule:Top:0",)
+@assert selection.source.excerpt == "/b/ -> Top[1] { return(match_text()) }"
+```
+
 For canonical `ab\n`, typed and raw-neutral query produce the exact twentieth response digest
 `36897041c6f71b95b577ce7b38f42d3649c6adffc6c37c069944a90f6eb65887`. The new derivation suite passes 157
 assertions; all eleven semantic suites compose at 1,286 and complete Julia reaches 8,828 package assertions plus

@@ -55,6 +55,7 @@ struct _SemanticStaticProjection <: _AbstractSemanticStaticProjection
     source_refs::_SemanticStaticObject
     records::_SemanticStaticArray
     relations::_SemanticStaticArray
+    compiled_slot_ids::Tuple{Vararg{Pair{Tuple{String,Int},String}}}
 end
 
 struct _SemanticStaticSourceRange
@@ -430,7 +431,10 @@ function _build_compiled_semantic_static_projection(
     )
 
     _semantic_static_canonicalize!(records, relations)
-    return _semantic_static_projection(snapshot, source_refs, records, relations)
+    return _semantic_static_projection(
+        snapshot, source_refs, records, relations;
+        compiled_slot_ids = Tuple(sort!(collect(slot_ids); by = first)),
+    )
 end
 
 function _build_failed_semantic_static_projection(
@@ -1459,13 +1463,15 @@ function _semantic_static_projection(
     snapshot::SemanticSnapshot,
     source_refs::AbstractDict,
     records::AbstractVector,
-    relations::AbstractVector,
+    relations::AbstractVector;
+    compiled_slot_ids = (),
 )
     return _SemanticStaticProjection(
         snapshot,
         _semantic_static_freeze(source_refs),
         _semantic_static_freeze(records),
         _semantic_static_freeze(relations),
+        compiled_slot_ids,
     )
 end
 

@@ -1577,9 +1577,9 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Correlate public structural slots with typed compiled occurrences.
   Dependencies: Startup .3/.4/.5 and .1.28.
   Evidence: `docs/knowledge/julia-semantic-static-correlation-gaps.md`.
-  Children: .1 static repair, .2 carrier proof, .3 same-line slots, .4 observations.
+  Children: .1 static, .2 carrier proof, .3 same-line, .4 observed IDs, .5 observed shapes.
   Acceptance: Preserve authored source, runtime indices and public record identities.
-  Verification: .1 focused. .2 follows .3/.4.
+  Verification: .1/.4 focused. .2 follows .3/.5.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.1`
@@ -1603,7 +1603,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 - ID: `JULIA-STARTUP-READING.2.16.2`
   Status: `deferred`
   Goal: Recur mixed-slot semantic construction through supported carriers and transport.
-  Dependencies: .2.16.1/.3/.4 and startup prerequisites.
+  Dependencies: .2.16.1/.3-.5 and startup prerequisites.
   Acceptance: Prove typed/raw-neutral, reconstructed/generated/observed and MCP routes, census counterparts, sync book/Knowledge and run canonical public proof.
   Verification: `pending`
   Commit: `pending`
@@ -1617,10 +1617,29 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.4`
-  Status: `pending`
-  Goal: Resolve observed compiled indices to public regex-slot records.
+  Status: `done`
+  Activation commit: `d9e2218d9beb253a0bd4b10b974b6feae42e1c44`.
   Dependencies: .2.16.1.
-  Acceptance: Genuine mixed-slot events produce exact evidence. See mixed-slot Knowledge card.
+  Verification tier: `focused`
+  Focused checks: Native observation, static graphs, neutral and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Genuine mixed-slot events produce exact evidence.
+  Verification: 6 RED/25 controls; 47 new and 699 direct Julia assertions. Frozen digest and book.
+  Commit: `JULIA-STARTUP-READING.2.16.4: resolve observed compiled regex slots`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native slots reject or acquire another slot's evidence.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Observation uses public order as a compiled index.
+  - [x] **FIX** — Retain and reuse immutable compiled-index associations.
+  - [x] **ADDRESSED (verified)** — Observed IDs and source spans are exact.
+  - [x] **NO REGRESSION** — Native event shape and frozen response pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+
+- ID: `JULIA-STARTUP-READING.2.16.5`
+  Status: `pending`
+  Goal: Project truthful observed shapes for edges sharing a selected slot.
+  Dependencies: .2.16.4.
+  Acceptance: Preserve agreed shapes and avoid unsupported certainty. See mixed-slot Knowledge card.
   Verification: `pending`
   Commit: `pending`
 
@@ -2187,7 +2206,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.4` | `pending` | Correlate runtime events with the same published slots. |
+| 1 | `JULIA-STARTUP-READING.2.16.5` | `pending` | Correlate observed shape with all indistinguishable edges. |
 
 ## Decisions
 

@@ -2311,8 +2311,10 @@ selectors resolve to the published occurrence, including duplicate patterns and
 forward references. Source construction, native execution and queries pass
 focused checks. Julia `.2.16.2` owns independent carrier verification.
 Julia `.2.16.3` owns the remaining same-line case, where a second authored regex
-can be omitted. Julia `.2.16.4` owns runtime observation, where an event can be
-rejected when its compiled slot index differs from its public record order.
+can be omitted. Julia's runtime observations now use the same compiled-slot
+mapping, so the evidence points to the exact public occurrence and source.
+Julia `.2.16.5` owns the remaining case where two actions selecting the same
+slot have different return shapes and an observation reports the first one.
 
 **Julia entry explanations:** Julia returns the selected rule and two ordered
 steps for every successful entry selection. This includes single-rule specs

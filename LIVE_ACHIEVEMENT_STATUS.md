@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Correlate Julia runtime observation indices with static semantic slot records.
+Derive Julia observed shapes from all edges compatible with the same event.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.1 correlates mixed static regex slots and selector relations.
+JULIA-STARTUP-READING.2.16.4 resolves observed compiled indices to public regex-slot records.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.4 verifies a genuine mixed-slot runtime event against its published slot.
+JULIA-STARTUP-READING.2.16.5 reproduces conflicting shapes behind an identical observed slot.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.4 — Preserves exact observed slot evidence across filtered compiled indices.
 - JULIA-STARTUP-READING.2.16.1 — Correlates mixed static slots and resolves selectors to exact authored occurrences.
 - JULIA-STARTUP-READING.2.4.1 — Rejects malformed handles and source digests at the MCP schema boundary.
 - JULIA-STARTUP-READING.2.5.3 — Rejects malformed progressive IDs and top names during action compilation.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.4 verifies a genuine mixed-slot runtime event against
 - JULIA-STARTUP-READING.2.2.1 — Preserves complete switch bodies and rejects duplicate defaults.
 - DART-STARTUP-READING.2.21.1 — Detaches JSON rejection evidence and handles unsupported native values.
 - SUPPORTING-SOURCE-READING.2.16.3 — Records the private RGX return receipt and exact LinkedSpec adoption commit.
-- SUPPORTING-SOURCE-READING.2.16.2 — Adopts the published RGX fix and verifies the normal matcher.
 
 ## History
 

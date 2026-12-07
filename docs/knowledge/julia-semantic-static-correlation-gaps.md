@@ -11,11 +11,12 @@ answers:
   - how do Julia semantic selectors resolve compiled slots to public IDs
   - why does Julia semantic introspection omit regexes that share a line
   - why does Julia observation reject a real mixed regex slot event
+  - why can Julia report the first edge's return shape for another edge
 date: 2026-12-07
-status: mixed static order and entry explanations repaired; same-line and observed identity defects scheduled
+status: mixed slot identity repaired; same-line and shared-target shape repairs scheduled
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
-reverify: "Run the December 7 focused static query command below. The original managed controls describe their historical checkout."
+reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
 ---
 
 ## Mixed structural slot and parent matcher order
@@ -60,25 +61,51 @@ bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history
 bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py
 ```
 
-### Remaining typed source and observation defects
+### Remaining typed source defect
 
-- **.2.16.3, same-line regexes.** With `Top::` followed by ` /b/ /c/`, the
-  compiler retains both patterns and the public index reports only b with
-  excerpt `/b/ /c/`. Replacing the line with
-  ` /b/ /a/ -> Child { return(match_text()) }` and declaring Child's `/a/`
-  yields two compiled patterns and zero public Top slots. The static scanner
-  stores one regex per physical line and applies the line's edge ownership
-  to it. Repair needs occurrence-level source ranges and typed ownership.
-- **.2.16.4, observed slot identity.** With Top rules
-  `/a/ -> Child { return(match_text()) }` and
-  `/b/ -> Top[1] { return(match_text()) }`, plus Child's `/a/`,
-  `runtime_execute` on b succeeds and emits Top slot1. The source-built
-  index publishes b as `regex:rule:Top:0`. Pass the events from
-  `semantic_observation_sink` to `with_execution_observation` and it returns
-  `semantic_index_invalid_observation` for the genuine Top[1] event.
-  `SemanticRuntimeProjection.jl` builds the lookup with each public record's
-  order and probes it with the event's compiled index. Fix that bridge before
-  the independent .2.16.2 carrier pass.
+.2.16.3 owns same-line regexes. With `Top::` followed by ` /b/ /c/`, the
+compiler retains both patterns and the public index reports only b with
+excerpt `/b/ /c/`. Replacing the line with
+` /b/ /a/ -> Child { return(match_text()) }` and declaring Child's `/a/`
+yields two compiled patterns and zero public Top slots. The static scanner
+stores one regex per physical line and applies the line's edge ownership
+to it. Repair needs occurrence-level source ranges and typed ownership.
+
+### December 7 observed slot repair
+
+With Top's `/a/ -> Child { return(match_text()) }` followed by
+`/b/ -> Top[1] { return(match_text()) }`, b succeeds and emits a Top[1]
+event. The public slot ID is `regex:rule:Top:0`. At `d9e2218d9`
+observation derivation looked up that compiled index using the public
+record order. It rejected the self event and a second duplicate, credited
+one duplicate to its sibling and accepted a hidden parent as public slot0.
+The focused suite distinguishes each result using genuine native events,
+including exact Unicode source byte ranges and the parent rejection.
+
+.2.16.4 retains the same immutable association used by static selector
+relations. The observed selection now uses the right public slot and verifies
+the selecting edge. At the baseline six assertions fail and 25 controls pass.
+The repair passes 47 new and 699 existing focused assertions, including the
+frozen twentieth response. The neutral oracle and the book example pass.
+Generated/emitted and broader route proof stays under .2.16.2.
+
+```bash
+bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT=pwd(); for test in ("semantic_index_static_graph_test", "semantic_index_query_kernel_test", "semantic_index_runtime_observation_test", "semantic_index_runtime_projection_test"); include("julia/test/$test.jl"); end'
+```
+
+### Remaining shared-target observation shape defect
+
+.2.16.5 owns a value-shape error for two edges from the same rule into the
+same slot. Run `Top::` with `/x/ -> Child[0] { return("one") }` and
+`/y/ -> Child[0] { return(7) }`, and use `/c/` in Child. Native execution
+on x returns a string and on y returns 7. Both slot events are equal.
+Both observed slot records report string. Swapping the actions makes
+both report number. A control with numeric returns 7 and 9 reports number
+in both cases. The observation event identifies executing rule, target rule
+and compiled slot. The projector's `get!` retains the first edge with that
+identity and uses its shape. The repair must preserve agreed facts and avoid
+making a concrete shape claim when the retained evidence cannot distinguish
+the edges. The slot identity and source remain well defined in all three pairs.
 
 ## Conditional entry explanations at the reading checkpoint
 

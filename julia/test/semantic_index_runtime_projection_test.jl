@@ -151,6 +151,69 @@ end
         @test isempty(semantic_query(base, request).records)
     end
 
+    @testset "Observed compiled indices resolve to exact mixed structural sources" begin
+        self = "Top::\n /a/ -> Child { return(match_text()) }\n" *
+               " /b/ -> Top[1] { return(match_text()) }\nChild::\n /a/\n"
+        cross = "Top::\n /x/ -> Töp[1] { return(match_text()) }\n" *
+                " /y/ -> Töp[2] { return(match_text()) }\n /z/ -> Töp[0] { return(match_text()) }\n" *
+                "Töp::\n /a/ -> Child { return(match_text()) }\n first = /é/\n second = /é/\nChild::\n /a/\n"
+        request = SemanticQuery(
+            SemanticQueryRelationsOperation;
+            subjects = ("execution:0",),
+            relation_kinds = ("observed_as",),
+            source = SemanticQuerySource(detail = SemanticSourceTextDetail),
+        )
+        for (source, input, target, compiled_slot, public_slot, excerpt) in (
+            (self, "b", "Top", 1, "regex:rule:Top:0", "/b/ -> Top[1] { return(match_text()) }"),
+            (cross, "x", "Töp", 1, "regex:rule:T%C3%B6p:0", "first = /é/"),
+            (cross, "y", "Töp", 2, "regex:rule:T%C3%B6p:1", "second = /é/"),
+            (cross, "z", "Töp", 0, nothing, nothing),
+        )
+            @testset "Input $input, $target slot $compiled_slot" begin
+                base = semantic_index(source; logical_name = "observed-mixed.spec",
+                                      source_detail_ceiling = SemanticSourceTextDetail)
+                compiled = _julia_runtime_observation_compile(source)
+                run, events = _julia_runtime_observation_capture() do sink
+                    runtime_execute(LinkedSpecRuntimeEngine(compiled), input;
+                                    semantic_observation_sink = sink)
+                end
+                @test run.value == input
+                @test length(events) == 2
+                @test events[1].event_kind == RuntimeSemanticRegexSlotSelected
+                @test (events[1].rule_label, events[1].target_rule, events[1].regex_index) ==
+                      ("Top", target, compiled_slot)
+                derived = try
+                    with_execution_observation(base, events)
+                catch error
+                    error
+                end
+                @test !semantic_snapshot(base).has_execution
+                if public_slot === nothing
+                    @test derived isa SemanticIndexError
+                    if derived isa SemanticIndexError
+                        @test derived.code == "semantic_index_invalid_observation"
+                        @test occursin("Observed regex slot 'Töp[0]' does not exist", derived.message)
+                    end
+                else
+                    @test derived isa SemanticIndex
+                    if derived isa SemanticIndex
+                        @test semantic_snapshot(derived).has_execution
+                        response = semantic_query(derived, request)
+                        @test response == semantic_query_neutral(derived, to_json(request))
+                        @test length(response.relations) == 2
+                        first_event, final_event = response.relations
+                        @test first_event.evidence_ids == (public_slot,)
+                        @test final_event.evidence_ids == ("rule:Top",)
+                        @test first_event.source.excerpt == excerpt
+                        authored = findfirst(excerpt, source)
+                        @test (first_event.source.span.start_byte, first_event.source.span.end_byte) ==
+                              (first(authored) - 1, last(authored))
+                    end
+                end
+            end
+        end
+    end
+
     @testset "malformed foreign reordered and duplicate-final events reject" begin
         base = _julia_runtime_projection_base()
         valid = _julia_runtime_projection_events()
