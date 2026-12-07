@@ -347,9 +347,17 @@ function parse_spec(
     source_id::AbstractString = "inline",
     trace::Union{Nothing,LinkedSpecTraceEmitter} = nothing,
 )
-    source_text = String(source)
+    return _parse_spec_with_trace(String(source), String(source_id), trace, nothing)
+end
+
+function _parse_spec_with_trace(
+    source_text::String,
+    source_id::String,
+    trace::Union{Nothing,LinkedSpecTraceEmitter},
+    regex_columns,
+)
     if trace === nothing
-        return _parse_spec(source_text, String(source_id))
+        return _parse_spec(source_text, source_id, regex_columns)
     end
 
     scope = enter_trace_scope!(
@@ -360,7 +368,7 @@ function parse_spec(
     )
     exit_details = "status=error error=unknown"
     try
-        spec = _parse_spec(source_text, String(source_id))
+        spec = _parse_spec(source_text, source_id, regex_columns)
         trace_decision!(
             trace,
             "julia_frontend:parse_spec:result",
@@ -386,7 +394,7 @@ function parse_spec(
     end
 end
 
-function _parse_spec(source::String, source_id::String)
+function _parse_spec(source::String, source_id::String, regex_columns)
     lines = split(source, '\n'; keepempty = true)
     rules = Rule[]
     index = _skip_blanks_and_comments(lines, 1)
@@ -401,7 +409,7 @@ function _parse_spec(source::String, source_id::String)
 
             if !isempty(rest)
                 inline_cursor = _LineCursor(header.line)
-                parsed_inline = _parse_inline_body(rest, header.line, lines, inline_cursor)
+                parsed_inline = _parse_inline_body(rest, header.line, lines, inline_cursor, regex_columns)
                 if parsed_inline !== nothing
                     inline_elements = parsed_inline
                     if inline_cursor.index > body_start_index
@@ -410,7 +418,7 @@ function _parse_spec(source::String, source_id::String)
                 end
             end
 
-            collected = _collect_body(lines, body_start_index)
+            collected = _collect_body(lines, body_start_index, regex_columns)
             push!(rules, Rule(header = header, body = vcat(inline_elements, collected.body)))
             index = collected.next_index
             continue
@@ -531,7 +539,7 @@ function _parse_bounded(raw::AbstractString)
     return _BoundedMode(match_result.captures[1], min_value, max_value)
 end
 
-function _parse_inline_body(rest::AbstractString, line_number::Int, lines, cursor::_LineCursor)
+function _parse_inline_body(rest::AbstractString, line_number::Int, lines, cursor::_LineCursor, regex_columns)
     elements = BodyElement[]
     remaining = strip(rest)
 
@@ -547,7 +555,8 @@ function _parse_inline_body(rest::AbstractString, line_number::Int, lines, curso
             trimmed,
             lines,
             element_cursor,
-            line_number;
+            line_number,
+            regex_columns;
             allow_bare_edge = isempty(elements),
         )
         if parsed === nothing
@@ -568,7 +577,7 @@ function _parse_inline_body(rest::AbstractString, line_number::Int, lines, curso
     return isempty(elements) ? nothing : elements
 end
 
-function _collect_body(lines, start::Int)
+function _collect_body(lines, start::Int, regex_columns)
     body = BodyElement[]
     cursor = _LineCursor(start)
 
@@ -585,7 +594,7 @@ function _collect_body(lines, start::Int)
             break
         end
 
-        elements = _parse_body_elements(lines, cursor)
+        elements = _parse_body_elements(lines, cursor, regex_columns)
         _collect_action_edge_fluent_continuation_lines(lines, cursor, elements)
         if isempty(elements)
             push!(body, BodyElement(RawBodyElementKind(trimmed), trimmed, line_number))
@@ -627,7 +636,7 @@ function _collect_action_edge_fluent_continuation_lines(lines, cursor::_LineCurs
     return nothing
 end
 
-function _parse_body_elements(lines, cursor::_LineCursor)
+function _parse_body_elements(lines, cursor::_LineCursor, regex_columns)
     elements = BodyElement[]
     line = String(lines[cursor.index])
     line_number = cursor.index
@@ -645,7 +654,8 @@ function _parse_body_elements(lines, cursor::_LineCursor)
             trimmed,
             lines,
             element_cursor,
-            line_number;
+            line_number,
+            regex_columns;
             allow_bare_edge = isempty(elements),
         )
         if parsed === nothing
@@ -672,38 +682,38 @@ function _parse_body_elements(lines, cursor::_LineCursor)
     return elements
 end
 
+function _parsed_regex_element(kind, token, trimmed, lines, line_number, regex_columns)
+    if regex_columns !== nothing
+        line = rstrip(lines[line_number])
+        if endswith(line, trimmed)
+            # The function shell preserves scalar columns when masking authored text.
+            push!(get!(Vector{Int}, regex_columns, line_number), length(line) - length(trimmed))
+        end
+    end
+    return _ParsedElement(BodyElement(kind, token, line_number), _drop_prefix(trimmed, token), false)
+end
+
 function _parse_single_element(
     trimmed::AbstractString,
     lines,
     cursor::_LineCursor,
-    line_number::Int;
+    line_number::Int,
+    regex_columns;
     allow_bare_edge::Bool,
 )
     named_regex_match = match(_NAMED_REGEX_PATTERN, trimmed)
     if named_regex_match !== nothing
-        full_match = named_regex_match.match
-        return _ParsedElement(
-            BodyElement(
-                RegexBodyElementKind(
-                    named_regex_match.captures[2];
-                    slot_id = strip(named_regex_match.captures[1]),
-                ),
-                full_match,
-                line_number,
-            ),
-            _drop_prefix(trimmed, full_match),
-            false,
+        kind = RegexBodyElementKind(
+            named_regex_match.captures[2];
+            slot_id = strip(named_regex_match.captures[1]),
         )
+        return _parsed_regex_element(kind, named_regex_match.match, trimmed, lines, line_number, regex_columns)
     end
 
     regex_match = match(_REGEX_PATTERN, trimmed)
     if regex_match !== nothing
-        full_match = regex_match.match
-        return _ParsedElement(
-            BodyElement(RegexBodyElementKind(regex_match.captures[1]), full_match, line_number),
-            _drop_prefix(trimmed, full_match),
-            false,
-        )
+        kind = RegexBodyElementKind(regex_match.captures[1])
+        return _parsed_regex_element(kind, regex_match.match, trimmed, lines, line_number, regex_columns)
     end
 
     action_prefix = _parse_action_edge_prefix(trimmed)

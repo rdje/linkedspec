@@ -273,9 +273,9 @@ function to_json(plan::SemanticGeneratedPlanInput)
     )
 end
 
-function _build_semantic_compilation_outcome(source_text::String, options::SemanticIndexOptions)
+function _build_semantic_compilation_outcome(source_text::String, options::SemanticIndexOptions, regex_columns)
     parsed = try
-        parse_spec_with_staged_user_function_definitions(source_text)
+        _parse_spec_with_staged_user_function_definitions(source_text, "inline", nothing, nothing, regex_columns)
     catch error
         _semantic_is_fatal_exception(error) && rethrow()
         return _failed_semantic_compilation_outcome(

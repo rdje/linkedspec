@@ -335,7 +335,8 @@ function to_json(span::SemanticSourceSpan)
 end
 
 function _build_semantic_index(source_text, source_bytes, options)
-    compilation_outcome = _build_semantic_compilation_outcome(source_text, options)
+    regex_columns = Dict{Int,Vector{Int}}()
+    compilation_outcome = _build_semantic_compilation_outcome(source_text, options, regex_columns)
     source_map = _SemanticSourceMap(source_text)
     content_digest = "sha256:$(bytes2hex(SHA.sha256(source_bytes)))"
     snapshot = _semantic_snapshot(
@@ -349,6 +350,7 @@ function _build_semantic_index(source_text, source_bytes, options)
         content_digest,
         snapshot,
         compilation_outcome,
+        regex_columns,
     )
     return SemanticIndex(
         _SEMANTIC_INDEX_CONSTRUCTION_TOKEN,

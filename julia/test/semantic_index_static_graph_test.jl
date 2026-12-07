@@ -314,6 +314,57 @@ end
         end
     end
 
+    @testset "Same-line regexes retain occurrence-level source" begin
+        for (name, source, patterns, expected) in (
+            ("standalone", "Top::\n /b/ /c/\n", ["b", "c"],
+             [(2, "/b/", 1, "b"), (2, "/c/", 1, "c")]),
+            ("cross-rule parent", "Top::\n /b/ " * parent * "\n" * children, ["b", "a"],
+             [(2, "/b/", 1, "b")]),
+            ("named Unicode duplicates", "Top::\n first = /é/ /é/\n", ["é", "é"],
+             [(2, "first = /é/", 1, "é"), (2, "/é/", 2, "é")]),
+            ("inline header", "Top:: /b/ /c/\n", ["b", "c"],
+             [(1, "/b/", 1, "b"), (1, "/c/", 1, "c")]),
+            ("action string decoy", "Top::\n /b/ I { return(\"/c/\") } /c/\n", ["b", "c"],
+             [(2, "/b/", 1, "b"), (2, "/c/", 2, "c")]),
+            ("after multiline action", "Top::\n I {\n  return(\"/c/\")\n } /b/ /c/\n", ["b", "c"],
+             [(4, "/b/", 1, "b"), (4, "/c/", 1, "c")]),
+            ("CRLF", "Top::\r\n /b/ /c/\r\n", ["b", "c"],
+             [(2, "/b/", 1, "b"), (2, "/c/", 1, "c")]),
+            ("staged function", "fn unused(value) { return(\"é\") }\n\nTop:: /b/ /c/\n", ["b", "c"],
+             [(3, "/b/", 1, "b"), (3, "/c/", 1, "c")]),
+            ("self-indexed second regex", "Top::\n /b/ /b/ -> Top[1] { return(match_text()) }\n", ["b", "b"],
+             [(2, "/b/", 1, "b"), (2, "/b/", 2, "b")]),
+        )
+            @testset "$name" begin
+                compiled = compile_spec(parse_spec_with_staged_user_function_definitions(source))
+                @test compiled.rules_by_label["Top"].regex_patterns == patterns
+                index = semantic_index(source; options...)
+                listed = query(index, "list"; record_kinds = ["regex_slot"])
+                @test listed["ok"]
+                records = filter(record -> record["owner_id"] == "rule:Top", listed["records"])
+                @test length(records) == length(expected)
+                lines = split(source, '\n')
+                for (offset, (record, (line, excerpt, occurrence, pattern))) in enumerate(zip(records, expected))
+                    @test record["id"] == "regex:rule:Top:$(offset - 1)"
+                    @test record["facts"]["pattern"] == pattern
+                    @test record["source"]["excerpt"] == excerpt
+                    token = findall(excerpt, lines[line])[occurrence]
+                    line_byte = sum((ncodeunits(part) + 1 for part in lines[1:(line - 1)]); init = 0)
+                    span = record["source"]["span"]
+                    @test (span["start_byte"], span["end_byte"]) ==
+                          (line_byte + first(token) - 1, line_byte + last(token))
+                    @test (span["start_line"], span["start_column"]) ==
+                          (line, length(SubString(lines[line], 1, prevind(lines[line], first(token)))) + 1)
+                end
+                if name == "self-indexed second regex"
+                    selection = query(index, "relations"; subjects = ["edge:rule:Top:0"],
+                                      relation_kinds = ["selects_regex"])
+                    @test [relation["to_id"] for relation in selection["relations"]] == ["regex:rule:Top:1"]
+                end
+            end
+        end
+    end
+
     @testset "Indexed selectors use the published duplicate occurrence" begin
         target = "Top::\n /a/ -> Child { return(match_text()) }\n first = /a/\n second = /a/\n" * children
         selector = "Selector::\n /x/ -> Top[1] { return(match_text()) }\n" *

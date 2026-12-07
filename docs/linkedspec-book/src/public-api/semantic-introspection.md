@@ -2278,9 +2278,9 @@ position used by selectors but has no structural slot record of its own.
 The query resolves a numeric selector through the compiled position to the
 published slot ID. Duplicate patterns retain distinct source references.
 A cross-rule edge selecting an unreported parent matcher still reports its rule dispatch.
-The source scanner groups authored members by line, so a line with more than
-one regex can give incomplete slot records. Write one regex per authored line
-to query every structural occurrence.
+When several regexes share a line, each structural slot has its own token
+range. A standalone regex beside a parent matcher stays visible. A member
+with one regex keeps its full authored member as the source reference.
 
 ```julia
 using LinkedSpecJulia
@@ -2315,6 +2315,28 @@ lookup = SemanticQuery(
 slot = only(to_json(semantic_query(index, lookup))["records"])
 @assert slot["facts"]["pattern"] == "b"
 @assert slot["source"]["excerpt"] == "/b/"
+```
+
+The same-line form keeps both exact UTF-8 token ranges, including any
+authored slot name.
+
+```julia
+using LinkedSpecJulia
+
+index = semantic_index(
+    "Top:: first = /é/ /é/\n";
+    logical_name = "same-line.spec",
+    source_detail_ceiling = SemanticSourceTextDetail,
+)
+request = SemanticQuery(
+    SemanticQueryListOperation;
+    record_kinds = ("regex_slot",),
+    source = SemanticQuerySource(; detail = SemanticSourceTextDetail),
+)
+records = semantic_query(index, request).records
+@assert [record.id for record in records] == ["regex:rule:Top:0", "regex:rule:Top:1"]
+@assert [record.source.excerpt for record in records] == ["first = /é/", "/é/"]
+@assert [record.source.span.start_column for record in records] == [7, 19]
 ```
 
 Julia explains each successful entry selection, including single-rule specs

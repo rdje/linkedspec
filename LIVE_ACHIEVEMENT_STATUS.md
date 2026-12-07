@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Preserve separate source and compiled identities for Julia regexes sharing one line.
+Derive sound whole-rule result shapes in Julia semantic queries.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.5 derives supported slot-event shapes for shared targets.
+JULIA-STARTUP-READING.2.16.3 preserves separate source ranges for same-line structural regexes.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.3 reproduces omitted same-line slots and traces their source spans.
+JULIA-STARTUP-READING.2.16.6 audits rule-family, lifecycle and query evidence for inconsistent result shapes.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.3 — Publishes separate same-line regex slots with their exact authored token spans.
 - JULIA-STARTUP-READING.2.16.5 — Reports only shapes shared by all edges compatible with a slot event.
 - JULIA-STARTUP-READING.2.16.4 — Preserves exact observed slot evidence across filtered compiled indices.
 - JULIA-STARTUP-READING.2.16.1 — Correlates mixed static slots and resolves selectors to exact authored occurrences.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.3 reproduces omitted same-line slots and traces their
 - JULIA-STARTUP-READING.2.11.1 — Rejects invalid input_slice signatures before operand effects.
 - JULIA-STARTUP-READING.2.1.1 — Rejects retired selectors inside explicit and contextual callable bodies.
 - JULIA-STARTUP-READING.2.2.1 — Preserves complete switch bodies and rejects duplicate defaults.
-- DART-STARTUP-READING.2.21.1 — Detaches JSON rejection evidence and handles unsupported native values.
 
 ## History
 

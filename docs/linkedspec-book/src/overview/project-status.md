@@ -2310,9 +2310,9 @@ parent matcher retains its authored source and structural order. Numeric
 selectors resolve to the published occurrence, including duplicate patterns and
 forward references. Source construction, native execution and queries pass
 focused checks. Julia `.2.16.2` owns independent carrier verification.
-Julia `.2.16.3` owns the remaining same-line case, where a second authored regex
-can be omitted. Julia's runtime observations now use the same compiled-slot
-mapping, so the evidence points to the exact public occurrence and source.
+Julia reports separate token ranges for structural regexes sharing a line,
+including named Unicode duplicates. Runtime observations use the same
+compiled-slot mapping to find the exact public occurrence and source.
 Julia reports `unknown` when compatible selecting edges disagree on a slot
 event's value shape. A shape shared by all compatible edges stays visible.
 Whole-rule results can still inherit the first declared edge's shape when

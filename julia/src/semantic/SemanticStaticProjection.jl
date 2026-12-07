@@ -71,11 +71,19 @@ end
 
 struct _SemanticStaticScannedMember
     range::_SemanticStaticSourceRange
-    regex::Union{Nothing,BodyElement}
+    line_range::_SemanticStaticSourceRange
+    regexes::Tuple
     regex_flags::String
     edges::Tuple
     lifecycle::Union{Nothing,String}
     lifecycle_has_payload::Bool
+end
+
+struct _SemanticStaticProjectedRegexSlot
+    source::_SemanticStaticSourceRange
+    pattern::String
+    flags::String
+    compiled_index::Int
 end
 
 struct _SemanticStaticScannedRule
@@ -106,6 +114,7 @@ function _build_semantic_static_projection(
     content_digest::String,
     snapshot::SemanticSnapshot,
     outcome::_SemanticCompilationOutcome,
+    regex_columns,
 )
     if outcome.parsed !== nothing && outcome.compiled !== nothing
         return _build_compiled_semantic_static_projection(
@@ -117,7 +126,8 @@ function _build_semantic_static_projection(
             outcome.parsed,
             outcome.compiled,
             outcome.entry,
-            outcome.generated_plan,
+            outcome.generated_plan;
+            regex_columns = regex_columns,
         )
     end
     return _build_failed_semantic_static_projection(
@@ -140,7 +150,8 @@ function _build_compiled_semantic_static_projection(
     parsed::SpecFile,
     compiled::CompiledSpec,
     entry::Union{Nothing,SemanticEntrySelection},
-    generated_plan::Union{Nothing,SemanticGeneratedPlanInput},
+    generated_plan::Union{Nothing,SemanticGeneratedPlanInput};
+    regex_columns = Dict{Int,Vector{Int}}(),
 )
     scans = _semantic_static_scan_rules(source_text, parsed)
     scans_by_label = Dict(scan.label => scan for scan in scans)
@@ -199,7 +210,7 @@ function _build_compiled_semantic_static_projection(
         )
         record_sources[rule_id] = rule_source
         projected_edges = _semantic_static_project_edges(scan, compiled_rule)
-        regex_slots = _semantic_static_project_regex_slots(scan, compiled_rule)
+        regex_slots = _semantic_static_project_regex_slots(scan, compiled_rule, source_text, regex_columns)
         lifecycles = _semantic_static_project_lifecycles(scan, compiled_rule)
         repetition = _semantic_static_neutral_repetition(parsed_rule.header.mode)
         rep_minimum, rep_maximum = _semantic_static_neutral_bounds(parsed_rule.header.mode)
@@ -227,14 +238,14 @@ function _build_compiled_semantic_static_projection(
             ),
         ))
 
-        for (slot_offset, (member, compiled_index)) in enumerate(regex_slots)
+        for (slot_offset, slot) in enumerate(regex_slots)
             slot_order = slot_offset - 1
             slot_id = "regex:$rule_id:$slot_order"
-            slot_ids[(rule_id, compiled_index)] = slot_id
+            slot_ids[(rule_id, slot.compiled_index)] = slot_id
             source = _semantic_static_register_source!(
                 source_refs,
                 slot_id,
-                member.range,
+                slot.source,
                 source_text,
                 source_map,
                 logical_name,
@@ -250,8 +261,8 @@ function _build_compiled_semantic_static_projection(
                 source = source,
                 facts = Dict{String,Any}(
                     "authored_index" => slot_order,
-                    "pattern" => (member.regex.kind::RegexBodyElementKind).pattern,
-                    "flags" => member.regex_flags,
+                    "pattern" => slot.pattern,
+                    "flags" => slot.flags,
                     "combined_owner_ids" => Any[rule_id],
                     "target_shape" => _semantic_static_value_shape("regex_slot"),
                 ),
@@ -762,33 +773,65 @@ end
 function _semantic_static_project_regex_slots(
     scan::_SemanticStaticScannedRule,
     compiled::CompiledRule,
+    source::String,
+    regex_columns,
 )
-    first_slot_by_line = Dict{Int,CompiledRegexSlotMetadata}()
-    for slot in compiled.regex_slots
-        get!(first_slot_by_line, slot.line, slot)
+    retained_parents = Dict{Int,Bool}()
+    for edge in compiled.action_edges
+        edge.has_parent_regex || continue
+        self_indexed = only(edge.targets).label == compiled.label && edge.selector_kind != "unindexed"
+        retained_parents[edge.regex_index] = get(retained_parents, edge.regex_index, false) || self_indexed
     end
-    slots = Tuple{_SemanticStaticScannedMember,Int}[]
+    slots = _SemanticStaticProjectedRegexSlot[]
+    compiled_offset = 0
     for member in scan.members
-        authored = member.regex
-        authored === nothing && continue
-        regex = authored.kind::RegexBodyElementKind
-        slot = get(first_slot_by_line, authored.line, nothing)
-        if slot === nothing || slot.slot_id != regex.slot_id ||
-           !checkbounds(Bool, compiled.regex_patterns, slot.regex_index + 1) ||
-           compiled.regex_patterns[slot.regex_index + 1] != regex.pattern
-            throw(_semantic_static_correlation_error(
-                "Authored and compiled regex-slot identities differ",
-                compiled.label;
-                fields = Dict{String,Any}("slot" => length(slots)),
-            ))
+        for (member_offset, authored) in enumerate(member.regexes)
+            compiled_offset += 1
+            compiled_index = compiled_offset - 1
+            regex = authored.kind::RegexBodyElementKind
+            slot = get(compiled.regex_slots, compiled_offset, nothing)
+            if slot === nothing || slot.regex_index != compiled_index ||
+               slot.line != authored.line || slot.slot_id != regex.slot_id ||
+               get(compiled.regex_patterns, compiled_offset, nothing) != regex.pattern
+                throw(_semantic_static_correlation_error(
+                    "Authored and compiled regex-slot identities differ",
+                    compiled.label;
+                    fields = Dict{String,Any}("slot" => length(slots)),
+                ))
+            end
+            get(retained_parents, compiled_index, true) || continue
+            if length(member.regexes) == 1
+                range = member.range
+                flags = member.regex_flags
+            else
+                columns = get(regex_columns, authored.line, ())
+                range = _semantic_static_regex_token_range(source, member, authored, columns, member_offset, compiled.label)
+                flags = ""
+            end
+            push!(slots, _SemanticStaticProjectedRegexSlot(range, regex.pattern, flags, compiled_index))
         end
-        retained = isempty(member.edges) || any(
-            edge -> edge.target == compiled.label && edge.target_index !== nothing,
-            member.edges,
-        )
-        retained && push!(slots, (member, slot.regex_index))
     end
     return Tuple(slots)
+end
+
+function _semantic_static_regex_token_range(source, member, authored, columns, member_offset, label)
+    if length(columns) != length(member.regexes)
+        throw(_semantic_static_correlation_error(
+            "Authored regex occurrences lack source columns",
+            label;
+            fields = Dict{String,Any}("line" => authored.line),
+        ))
+    end
+    start = nextind(source, member.line_range.start + 1, columns[member_offset]) - 1
+    range = _SemanticStaticSourceRange(start, start + ncodeunits(authored.source))
+    if range.stop > member.line_range.stop || _semantic_static_source_slice(source, range) != authored.source
+        throw(_semantic_static_correlation_error(
+            "Authored regex occurrence source differs",
+            label;
+            fields = Dict{String,Any}("line" => authored.line),
+        ))
+    end
+    return range
 end
 
 function _semantic_static_project_lifecycles(
@@ -871,6 +914,7 @@ function _semantic_static_scan_rule(
         _semantic_static_scan_member(
             source,
             _semantic_static_member_range(source, lines, line),
+            lines[line],
             grouped[line],
             rule.header.mode,
         ) for line in ordered_lines
@@ -885,20 +929,19 @@ end
 function _semantic_static_scan_member(
     source::String,
     range::_SemanticStaticSourceRange,
+    line_range::_SemanticStaticSourceRange,
     elements::Vector{BodyElement},
     mode::RuleMode,
 )
     text = _semantic_static_source_slice(source, range)
-    regex = nothing
-    flags = ""
+    regexes = BodyElement[]
     edges = _SemanticStaticScannedEdge[]
     lifecycle = nothing
     lifecycle_has_payload = false
     for element in elements
         kind = element.kind
         if kind isa RegexBodyElementKind
-            regex === nothing && (regex = element)
-            flags = _semantic_static_leading_regex_flags(text)
+            push!(regexes, element)
         elseif kind isa ActionEdgeBodyElementKind
             for target in kind.targets
                 push!(edges, _SemanticStaticScannedEdge(
@@ -934,8 +977,9 @@ function _semantic_static_scan_member(
     end
     return _SemanticStaticScannedMember(
         range,
-        regex,
-        flags,
+        line_range,
+        Tuple(regexes),
+        isempty(regexes) ? "" : _semantic_static_leading_regex_flags(text),
         Tuple(edges),
         lifecycle,
         lifecycle_has_payload,

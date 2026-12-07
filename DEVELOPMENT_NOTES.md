@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — preserve Julia regex slots sharing a line
+
+Semantic construction records scalar token columns in the existing staged
+parse and checks exact original-source bytes. The projector pairs each
+occurrence with its native compiled slot and uses typed parent ownership.
+
 ## 2026-12-07 — report supported Julia observed slot shapes
 
 Observation collects the static shapes for all edges sharing an event's

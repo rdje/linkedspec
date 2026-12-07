@@ -161,17 +161,20 @@ function parse_spec_with_staged_user_function_definitions(
     parser_spec_source = nothing,
     trace::Union{Nothing,LinkedSpecTraceEmitter} = nothing,
 )
+    return _parse_spec_with_staged_user_function_definitions(
+        source, source_id, parser_spec_source, trace, nothing,
+    )
+end
+
+function _parse_spec_with_staged_user_function_definitions(
+    source, source_id, parser_spec_source, trace, regex_columns,
+)
     nodes = parse_user_function_definition_asts(
         source;
         parser_spec_source = parser_spec_source,
         trace = trace,
     )
-    return parse_spec_with_staged_user_function_definition_asts(
-        source,
-        nodes;
-        source_id = source_id,
-        trace = trace,
-    )
+    return _parse_spec_with_user_function_definition_asts(source, nodes, source_id, trace, regex_columns)
 end
 
 const _DEFAULT_USER_FUNCTION_DEFINITION_AST_PARSER =

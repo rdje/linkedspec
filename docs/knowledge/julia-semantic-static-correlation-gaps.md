@@ -14,7 +14,7 @@ answers:
   - why can Julia report the first edge's return shape for another edge
   - why can Julia report a string rule result after a numeric action returned
 date: 2026-12-07
-status: mixed slot identity and shared-target slot shapes repaired; same-line and whole-rule repairs scheduled
+status: mixed and same-line slot identity and shared-target shapes repaired; whole-rule repair scheduled
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
 reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
@@ -62,15 +62,28 @@ bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history
 bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py
 ```
 
-### Remaining typed source defect
+### December 7 same-line source repair
 
-.2.16.3 owns same-line regexes. With `Top::` followed by ` /b/ /c/`, the
-compiler retains both patterns and the public index reports only b with
-excerpt `/b/ /c/`. Replacing the line with
+.2.16.3 owns same-line regexes. At `532f17811`, with `Top::` followed by
+` /b/ /c/`, the compiler retained both patterns and the public index
+reported only b with excerpt `/b/ /c/`. Replacing the line with
 ` /b/ /a/ -> Child { return(match_text()) }` and declaring Child's `/a/`
-yields two compiled patterns and zero public Top slots. The static scanner
-stores one regex per physical line and applies the line's edge ownership
-to it. Repair needs occurrence-level source ranges and typed ownership.
+yielded two compiled patterns and zero public Top slots. The static scanner
+kept one regex for the line and applied every edge on it to that occurrence.
+
+Semantic construction now collects parser token columns by physical line in
+the normal staged parse. The shell's masking preserves scalar columns. The
+projector converts those positions to exact original UTF-8 token ranges,
+checks the authored token bytes, and matches each occurrence against its
+compiled slot. Typed action edges identify which matcher they own. Same-line
+neighbors stay visible, self-indexed matchers retain their slot, and a member
+with one regex keeps its full source reference. The public AST and query
+schemas retain their existing fields.
+
+The static replay above exposes 22 failures and 30 controls across the seven
+initial cases. The repair passes 113 new assertions including CRLF and
+regexes after a multiline action, plus 2,104 existing focused parser,
+projection, query and observation assertions. The book example runs.
 
 ### December 7 observed slot repair
 

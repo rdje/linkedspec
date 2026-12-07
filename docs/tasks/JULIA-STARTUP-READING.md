@@ -1578,7 +1578,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Evidence: `docs/knowledge/julia-semantic-static-correlation-gaps.md`.
   Children: .1 static, .2 carrier proof, .3 same-line, .4 observed IDs, .5 slot shapes, .6 rule shapes.
   Acceptance: Preserve authored source, runtime indices and public record identities.
-  Verification: .1/.4/.5 focused. .2 follows .3/.6.
+  Verification: .1/.3-.5 focused. .2 follows .6.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.1`
@@ -1608,12 +1608,23 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.3`
-  Status: `pending`
-  Goal: Preserve every structural regex sharing an authored line.
+  Status: `done`
+  Activation commit: `532f178110fa8ef75612700f015356258784e064`.
   Dependencies: .2.16.1.
-  Acceptance: Exact token spans and parent ownership. See mixed-slot Knowledge card.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Native source retention, graph, queries, observation, neutral and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Exact token spans and parent ownership for same-line regexes.
+  Verification: 22 RED/30 controls, then 113 new and 2104 direct Julia assertions.
+  Commit: `JULIA-STARTUP-READING.2.16.3: preserve same-line structural regex slots`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Same-line regex records and endpoints disappear.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static scans keep one matcher per line.
+  - [x] **FIX** — Retain parser coordinates and typed compiled occurrences.
+  - [x] **ADDRESSED (verified)** — Slots and token ranges agree.
+  - [x] **NO REGRESSION** — Native parser and frozen query fixtures pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.4`
   Status: `done`
@@ -1702,11 +1713,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 - ID: `JULIA-STARTUP-READING.2.18`
   Status: `pending`
-  Goal: Derive semantic direct/indexed edge identity from the authored typed selector.
-  Dependencies: Startup .3/.4/.5 and .1.29 diagnostic intake; coordinate .2.15/.2.16 without conflating different source-correlation failures.
-  Evidence: SemanticStaticProjection886 and1046-1053 searches whole-member text for a target/index substring. A regex or action-string Child[0] can make an unindexed compiled edge project as indexed with regex_slot target shape and a selects_regex relation. Plain and actual numeric-selector controls distinguish spelling from resolved slot zero.
-  Children: .2.18.1 typed selector/source projection repair; .2.18.2 supported-route/public proof.
-  Acceptance: Preserve authored selector kind separately from resolved regex index; unrelated regex/action/comment text must not change edge form, target shape or relations. Keep compiler validation and exact source ranges; add independent RED/GREEN controls rather than accepting matching but wrong oracle responses.
+  Goal: Project direct/indexed edges from typed authored selectors.
+  Dependencies: Startup .3/.4/.5, .1.29. Coordinate .2.15/.2.16.
+  Evidence: `docs/knowledge/julia-semantic-authored-selector-gap.md`.
+  Children: .1 typed projection, .2 carrier/public proof.
+  Acceptance: Preserve authored kind, resolved index, sources and compiler diagnostics. Prove unrelated text leaves relations intact.
   Verification: `pending` repair; native typed/public counterexamples established in .1.29.
   Commit: `pending`
 
@@ -2224,8 +2235,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.3` | `pending` | Preserve distinct structural regex occurrences on one line. |
-| 2 | `JULIA-STARTUP-READING.2.16.6` | `pending` | Audit and repair whole-rule value-shape inference. |
+| 1 | `JULIA-STARTUP-READING.2.16.6` | `pending` | Audit and repair whole-rule value-shape inference. |
 
 ## Decisions
 

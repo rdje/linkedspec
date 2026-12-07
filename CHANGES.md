@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — preserve Julia regex slots sharing a line
+
+Julia semantic queries report each same-line structural regex with its own
+source range. An adjacent cross-rule parent matcher keeps its edge ownership.
+
 ## 2026-12-07 — report supported Julia observed slot shapes
 
 Julia reports a concrete slot-event shape only when the compatible edges
