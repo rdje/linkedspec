@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — reconcile Perl observed result shapes
+
+Perl's derived execution and slot records now use compatible action and
+lifecycle shapes. Ambiguous exits and insufficient selections give unknown.
+
 ## 2026-12-07 — reconcile Perl default action shapes
 
 Perl static rule facts report an unknown default when action branch shapes

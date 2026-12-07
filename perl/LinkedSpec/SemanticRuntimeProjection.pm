@@ -33,11 +33,12 @@ sub build {
   next unless ref($owner) eq 'HASH' && defined($owner->{name});
   $slot_by_key{$owner->{name} . "\0" . $slot->{order}} = $slot;
  }
- my %edge_for_selection;
+ my %shapes_for_selection;
  foreach my $relation (grep { ($_->{kind} // '') eq 'selects_regex' } @{$static->{relations} || []}) {
   my $edge = $record_by_id{$relation->{from_id}};
   next unless ref($edge) eq 'HASH' && ($edge->{kind} // '') eq 'edge';
-  $edge_for_selection{$edge->{owner_id} . "\0" . $relation->{to_id}} ||= $edge;
+  push @{$shapes_for_selection{$edge->{owner_id} . "\0" . $relation->{to_id}}},
+   $edge->{facts}{value_shape};
  }
 
  my (@records, @relations);
@@ -58,22 +59,23 @@ sub build {
  _invalid('Observed final result does not belong to the selected entry rule')
   unless ($spec->{facts}{entry_rule_id} // '') eq $result_rule->{id};
 
- my $execution_id = 'execution:0';
- push @records, {
-  id => $execution_id,
-  kind => 'execution',
-  name => 'caller observation',
-  owner_id => 'spec:0',
-  order => 0,
-  source => undef,
-  facts => {
-   input_identity => $result_event->{input_identity},
-   status => 'succeeded',
-   result_shape => _clone_plain($result_rule->{facts}{value_shape}),
-  },
-  redactions => [],
- };
+ my @entry_records = grep { ($_->{owner_id} // '') eq $result_rule->{id} } @{$static->{records}};
+ my @lifecycles = grep { $_->{kind} eq 'lifecycle' } @entry_records;
+ my @result_shapes = ($result_rule->{facts}{value_shape}, map { $_->{facts}{value_shape} } @lifecycles);
+ my $repetition = $result_rule->{facts}{is_repetition};
+ my $action_may_preempt_exit = !$repetition && grep { $_->{facts}{marker} eq 'E' } @lifecycles;
+ if ($action_may_preempt_exit) {
+  push @result_shapes, map { $_->{facts}{value_shape} }
+   grep { $_->{kind} eq 'edge' && $_->{facts}{ownership} eq 'blind' } @entry_records;
+ }
+ my $min_entry_slots = 0;
+ if ($result_rule->{facts}{edge_ownership} eq 'action') {
+  $min_entry_slots = $repetition ? ($result_rule->{facts}{rep_min} // 0) : 1;
+ }
 
+ my $execution_id = 'execution:0';
+ my $entry_slots = 0;
+ my $result_shape;
  for my $order (0 .. $#events) {
   my $event = $events[$order];
   my ($name, $source, $shape, $evidence_id);
@@ -89,23 +91,28 @@ sub build {
      . "]' does not exist in the semantic index",
    )
     unless ref($slot) eq 'HASH';
-   my $edge = $edge_for_selection{$rule->{id} . "\0" . $slot->{id}};
+   my $shapes = $shapes_for_selection{$rule->{id} . "\0" . $slot->{id}};
    _invalid(
     "Observed selecting rule '$event->{rule_label}' does not select regex slot '"
      . $event->{target_rule}
      . '[' . $event->{regex_index} . "]'",
-   ) unless ref($edge) eq 'HASH';
+   ) unless defined $shapes;
    $name = 'slot selected';
    $source = $slot->{source};
-   $shape = ref($edge) eq 'HASH' && ref($edge->{facts}{value_shape}) eq 'HASH'
-    ? $edge->{facts}{value_shape}
-    : _value_shape('unknown');
+   $shape = LinkedSpec::SemanticStaticProjection::common_value_shape(@$shapes);
    $evidence_id = $slot->{id};
+   if ($rule->{id} eq $result_rule->{id}) {
+    ++$entry_slots;
+    push @result_shapes, $shape if $action_may_preempt_exit;
+   }
   } elsif ($event->{event_kind} eq 'rule_result') {
    _invalid('Rule-result event must be the final observation event') unless $order == $#events;
    $name = 'rule result';
    $source = $result_rule->{source};
-   $shape = $result_rule->{facts}{value_shape};
+   # Completion alone also covers a regex miss before the required action slots.
+   push @result_shapes, undef if $entry_slots < $min_entry_slots;
+   $result_shape = LinkedSpec::SemanticStaticProjection::common_value_shape(@result_shapes);
+   $shape = $result_shape;
    $evidence_id = $result_rule->{id};
   } else {
    _invalid("Unsupported semantic observation event '$event->{event_kind}'");
@@ -136,6 +143,21 @@ sub build {
    evidence_ids => [$evidence_id],
   };
  }
+
+ push @records, {
+  id => $execution_id,
+  kind => 'execution',
+  name => 'caller observation',
+  owner_id => 'spec:0',
+  order => 0,
+  source => undef,
+  facts => {
+   input_identity => $result_event->{input_identity},
+   status => 'succeeded',
+   result_shape => _clone_plain($result_shape),
+  },
+  redactions => [],
+ };
 
  my $projection = _clone_plain($static);
  $projection->{snapshot}{has_execution} = JSON::PP::true;
@@ -179,18 +201,6 @@ sub _event_row {
  $row{position} = 0 + $event->{position};
  $row{regex_index} = 0 + $event->{regex_index} if defined $event->{regex_index};
  return \%row
-}
-
-sub _value_shape {
- my ($kind) = @_;
- return {
-  kind => $kind,
-  element => undef,
-  key => undef,
-  value => undef,
-  signature => undef,
-  members => [],
- }
 }
 
 sub _clone_plain {

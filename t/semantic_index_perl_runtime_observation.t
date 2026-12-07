@@ -83,6 +83,13 @@ sub normalized_trace {
  return $trace
 }
 
+sub shape_kinds {
+ my ($shape) = @_;
+ my @kinds = ($shape->{kind});
+ push @kinds, $shape->{element}{kind} if defined $shape->{element};
+ return \@kinds
+}
+
 my $contract = read_json(File::Spec->catfile(
  $ROOT,
  qw(capability_conformance semantic_introspection_contract.json),
@@ -467,10 +474,101 @@ SPEC
    [result => $final->{facts}{value_shape}],
   ) {
    my ($kind, $shape) = @$surface;
-   my @kinds = ($shape->{kind});
-   push @kinds, $shape->{element}{kind} if defined $shape->{element};
-   is_deeply(\@kinds, $expected, "$name $kind shape is conservative");
+   is_deeply(shape_kinds($shape), $expected, "$name $kind shape is conservative");
   }
+ }
+};
+
+subtest 'observed rule results account for compatible early exits' => sub {
+ my ($rules_case) = grep { $_->{id} eq 'graph_list_rules' } @{$contract->{query_cases}};
+ my $graph = read_bytes(File::Spec->catfile($ROOT, qw(capability_conformance semantic_introspection graph.spec)));
+ my $repeated = <<'SPEC';
+Top::OR{2}
+ /x/ -> Top[0] { return("one") }
+ E { return(["done"]) }
+SPEC
+ my @cases = (
+  ['selected action', $graph, 'a', 'first', 1],
+  ['required slot miss', $graph, 'z', undef, 0],
+  ['repetition first miss', $repeated, 'z', undef, 0],
+  ['repetition partial miss', $repeated, 'x', undef, 1],
+ );
+ foreach my $hook (
+  ['initialization', 'AND', 'I', 'x', 0],
+  ['local end', 'OR{2}', 'LE', 'xx', 1],
+  ['local exit', 'AND', 'LX', 'z', 0],
+ ) {
+  my ($name, $mode, $marker, $input, $cursor) = @$hook;
+  my $spec = <<"SPEC";
+Top::$mode
+ $marker { return(true) }
+ /x/ -> Top[0] { return("one") }
+ E { return(["done"]) }
+SPEC
+  push @cases, [$name, $spec, $input, JSON::PP::true, $cursor];
+ }
+ foreach my $case (@cases) {
+  my ($name, $spec, $input, $expected_result, $cursor) = @$case;
+  my $index = LinkedSpec::semantic_index(
+   \$spec,
+   logical_name => 'early-exit.spec',
+   source_detail_ceiling => 'text',
+  );
+  my ($rule) = grep { $_->{id} eq 'rule:Top' }
+   @{$index->query(clone_plain($rules_case->{request}))->{records}};
+  is_deeply(shape_kinds($rule->{facts}{value_shape}), ['array', 'string'], "$name keeps the authored default");
+  my @events;
+  my $parser = LinkedSpec::Get(\$spec);
+  my $result = $parser->(\$input, {semantic_observation_sink => sub { push @events, $_[0] }});
+  is_deeply($result, $expected_result, "$name parser result is exact");
+  is(pos($input), $cursor, "$name parser cursor is exact");
+  my $response = $index->with_execution_observation(\@events)
+   ->query(clone_plain($runtime_case->{request}));
+  my ($execution) = grep { $_->{kind} eq 'execution' } @{$response->{records}};
+  my ($final) = grep { ($_->{facts}{event_kind} // '') eq 'rule_result' } @{$response->{records}};
+  is_deeply(shape_kinds($execution->{facts}{result_shape}), ['unknown'], "$name execution shape is conservative");
+  is_deeply(shape_kinds($final->{facts}{value_shape}), ['unknown'], "$name final shape is conservative");
+ }
+};
+
+subtest 'slot observations keep only a shape shared by all compatible selectors' => sub {
+ my @cases = (
+  ['different returns', '"one"', '7', 'one', 'unknown'],
+  ['different returns reversed', '7', '"one"', 7, 'unknown'],
+  ['common returns', '"one"', '"two"', 'one', 'string'],
+ );
+ foreach my $case (@cases) {
+  my ($name, $first, $second, $expected_result, $kind) = @$case;
+  my $spec = <<"SPEC";
+Top::|
+ /x/ -> Child[0] { return($first) }
+ /y/ -> Child[0] { return($second) }
+
+Child:OR
+ /[xy]/
+SPEC
+  my $input = 'y';
+  my $index = LinkedSpec::semantic_index(
+   \$spec,
+   logical_name => 'shared-slot.spec',
+   source_detail_ceiling => 'text',
+  );
+  my @events;
+  my $parser = LinkedSpec::Get(\$spec);
+  my $result = $parser->(\$input, {semantic_observation_sink => sub { push @events, $_[0] }});
+  is_deeply($result, $expected_result, "$name parser preserves the authored tie order");
+  is_deeply(
+   [map { [@{$_}{qw(rule_label target_rule regex_index position)}] }
+    grep { $_->{event_kind} eq 'regex_slot_selected' } @events],
+   [['Top', 'Child', 0, 1]],
+   "$name selects the same slot",
+  );
+  my $request = clone_plain($runtime_case->{request});
+  $request->{source}{detail} = 'text';
+  my $response = $index->with_execution_observation(\@events)->query($request);
+  my ($slot) = grep { ($_->{facts}{event_kind} // '') eq 'regex_slot_selected' } @{$response->{records}};
+  is_deeply(shape_kinds($slot->{facts}{value_shape}), [$kind], "$name slot shape is conservative");
+  like($slot->{source}{excerpt}, qr{^\s*/\[xy\]/\s*$}, "$name slot retains target source");
  }
 };
 

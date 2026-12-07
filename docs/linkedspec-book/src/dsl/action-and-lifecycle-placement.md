@@ -165,6 +165,24 @@ The shorthand rollout is closed on Perl, Rust, Dart, Julia, Lua, and the self-ho
 contract executes the five backends through six runtime routes; `I` remains useful when explicit lifecycle intent
 is clearer to a reader.
 
+### Early returns and observed shapes
+
+For example, parsing `x` with this rule returns `true` before selecting a slot.
+
+```spec
+Top::AND
+ I { return(true) }
+ /x/ -> Top[0] { return("one") }
+ E { return(["done"]) }
+```
+
+Perl's static rule default is an array of strings. Its observed execution
+and final event both report `unknown` because compatible exits disagree.
+A completed invocation with fewer selections than the action rule's minimum
+also reports `unknown`. A successful `OR{2}` with two selections and an
+array-valued `E` can retain its precise array shape. The semantic index
+derives these shapes from static descriptors and the captured events.
+
 ### Header-line blocks and following items
 
 Rust accepts lifecycle blocks on the rule header, including blocks whose closing brace is on a later line.

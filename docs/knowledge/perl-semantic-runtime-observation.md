@@ -14,11 +14,13 @@ answers:
   - "which Perl runtime semantic routes are equivalent"
   - "what is the twentieth Perl semantic response digest"
   - "is Perl semantic introspection admitted after runtime observations"
-date: 2026-07-21
-status: current admitted runtime observation/query surface
+  - "how does Perl derive an observed result or shared slot shape"
+  - "why can a Perl direct edge produce a rejected native observation"
+date: 2026-12-07
+status: observed shape repair verified with focused checks and direct edge correlation still open
 tags: [perl, semantic-introspection, runtime, observation, immutability, generated-source, trace, diagnostics]
 evidence: perl/LinkedSpec/RuntimeSemanticObservation.pm; perl/LinkedSpec/SemanticRuntimeProjection.pm; perl/LinkedSpec/HandlerVariantEmitter.pm; perl/LinkedSpec/Compiler.pm; t/semantic_index_perl_runtime_observation.t; FUTURE-PARITY-BACKLOG.10.3.5
-reverify: PERL5LIB= prove -Iperl t/semantic_index_perl_runtime_observation.t
+reverify: bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/semantic_index_perl_runtime_observation.t
 ---
 
 Normal Perl parser invocation may receive `{semantic_observation_sink => sub { ... }}`. The callback synchronously
@@ -65,3 +67,32 @@ topology before cloning the static projection and adding ordered execution/event
 shapes come from static evidence. Source-query privacy remains the evaluator boundary. The unchanged
 106-test runtime suite passed in the preceding canonical gate; the broader Unicode-digit validation
 question remains owned by startup `.20`, not closed by this passing fixture set.
+
+## December 7 observed result and slot shapes
+
+At `35abe74d5`, the graph's input `a` returned `"first"`, `I` returned `true`
+at position 0, and a repeated action's `LE` returned `true` at position 1.
+The execution and final event reported the static E default, an array of
+strings. A required-slot miss and `OR{2}` with zero or one selection returned
+null and had the same inaccurate shape. Two ranked actions to `Child[0]`
+reported the first edge's shape. Swapping the action return types changed
+that reported shape while preserving the native slot event.
+
+`JULIA-STARTUP-READING.2.16.8.2` combines all static edge descriptors that
+could supply a slot event. Final shape combines the rule default, lifecycle
+shapes, and potential action overrides. A completed invocation can be a miss.
+An action rule needs at least one entry selection, or one per required
+repetition, for the selection count to support its default. The count alone
+does not identify the terminal statement or guarantee a completed iteration.
+Observed shapes stay unknown when this evidence is insufficient or disagrees.
+
+### Direct-edge slot correlation
+
+For `Top::|` with `/x/ -> Child { return(7) }`, an array-valued E, and
+`Child:OR` with `/x/`, input x returns 7 and emits `Top` selecting `Child[0]`
+at position 1. `with_execution_observation` rejects the event even though the
+target slot exists. The static edge is direct and has `dispatches_to` with no
+`selects_regex` relation. The runtime projector currently requires the latter
+relation. Adding `[0]` gives the same native result and event, and derivation
+succeeds. `.2.16.8.6` owns correlation of those genuine direct dispatches and
+rejection of unrelated slots.

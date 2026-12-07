@@ -406,9 +406,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing recognition/typed-source/semantic-observation direct and generated-emitted/staged consumers; neutral typed/semantic/staged checks; corrected focused harness dependency order; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence; no source, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Knowledge: Bounded docs/knowledge/julia-source-value-authority-reading.md preserves complete source/observation and authority-prefix comprehension, with a short pointer from the near-capacity typed rollout home. Recognition and staged current-depth facts record their precise source suffix/prefix. Historical counts, decoded-source preconditions and public semantic validation remain distinct.
-  Findings: No new runtime defect or completed repair. Existing Julia .2.3 effects, .2.6 callback passthrough, .2.7 attempt preflight and startup .38 invalidation census remain open; passing finite consumers does not close them. Two missing focused-harness dependencies are corrected without changing test or production source.
-  Exact closed detail: docs/knowledge/julia-source-value-authority-reading.md.
+  Source and observation reading: docs/knowledge/julia-source-value-authority-reading.md. Existing repairs stay open.
   Commit: `JULIA-STARTUP-READING.1.20 - read source authorities and staged execution seeds`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.20`.
@@ -442,7 +440,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Canonical trigger: `none` — ordinary reading and repair intake; no source, contract, data, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
   Exact closed detail: docs/knowledge/julia-staged-diagnostic-byte-boundaries.md.
-  Knowledge: docs/knowledge/julia-staged-diagnostic-byte-boundaries.md preserves complete source conclusions, exact focused recipe, eleven resource controls and finite proof limits. Existing recursive/current-depth/marker and Unicode homes receive dated completion/prefix notes; Dart diagnostic policy owner records the separate Julia confirmation.
+  Staged resource controls and limits are in the card above and the exact narrative below.
   Commit: `JULIA-STARTUP-READING.1.22 - complete staged reading and own diagnostic byte retention`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.22`.
@@ -1699,7 +1697,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `active`
   Goal: Restore cross-backend parity for conservative semantic shapes.
   Dependencies: .2.16.7.
-  Children: .1 Perl default, .2 Perl observations, .3 Lua projection, .4 Rust, .5 Dart.
+  Children: .1 Perl default, .2 Perl observations, .3 Lua, .4 Rust, .5 Dart, .6 Perl direct-edge correlation.
   Acceptance: Reconcile peer shapes against direct results and typed observations.
   Verification: `pending`
   Commit: `pending`
@@ -1725,9 +1723,23 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.2`
-  Status: `active`
+  Status: `done`
   Goal: Compare Perl observed slot and final shapes against compatible exits.
   Dependencies: .8.1.
+  Activation commit: `35abe74d5402030185fcc5a47f08d4055ceb4f0a`.
+  Verification tier: `focused`
+  Focused checks: LinkedSpec::Get, typed events, frozen queries and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Verification: 16 RED, 31 controls, 47 repaired assertions, 125 groups and book PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.2: reconcile Perl observed result shapes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Early, missed and shared-slot results misreport shapes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Observation copies one descriptor.
+  - [x] **FIX** — Compare compatible evidence and require the minimum slots.
+  - [x] **ADDRESSED (verified)** — Uncertain results report unknown.
+  - [x] **NO REGRESSION** — Native results, E and frozen queries pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.3`
   Status: `pending`
@@ -1743,6 +1755,12 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `pending`
   Goal: Recur and repair Dart default/observed shape gaps.
   Dependencies: .8.1/.2.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.6`
+  Status: `active`
+  Goal: Accept genuine Perl direct-edge slot events without losing topology validation.
+  Dependencies: .8.2. Repair before .2.16.2.
+  Evidence: docs/knowledge/perl-semantic-runtime-observation.md.
 
 - ID: `JULIA-STARTUP-READING.2.16.9`
   Status: `active`

@@ -4159,6 +4159,11 @@ Direct parsers, loaded specs, portable loader results, captured generated source
 Rust's direct, loaded, reconstructed, generated-plan, source-emitter, traced, and untraced option routes likewise
 produce the same observation and twentieth response. Neither backend's query evaluator executes a parser.
 
+Perl's slot event reports `unknown` if compatible selecting edges disagree, such as a string and a number
+from two actions selecting `Child[0]`. The slot and source stay identifiable. The execution and final event
+report `unknown` when compatible exits disagree or the action rule's minimum selection evidence is missing.
+See [early returns and observed shapes](../dsl/action-and-lifecycle-placement.md#early-returns-and-observed-shapes).
+
 ## Executable oracle
 
 The contract artifacts are:

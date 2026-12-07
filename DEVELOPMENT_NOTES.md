@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — reconcile Perl observed result shapes
+
+Slot observations combine compatible selecting edge shapes. Final shape uses
+applicable lifecycle and action evidence and accounts for insufficient matches.
+The focused checks reproduce 16 failures and pass all 47 new assertions after
+repair. Leaf `.2.16.8.6` owns the separately reproduced direct-edge rejection.
+
 ## 2026-12-07 — reconcile Perl default action shapes
 
 Perl compares complete v1 value-shape descriptors across action edges. A
