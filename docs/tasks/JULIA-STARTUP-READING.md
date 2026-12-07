@@ -787,9 +787,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/runtests.jl` lines 2465-3964
   Baseline evidence: 1500 fragments / 47116 bytes; ordered range SHA-256 `f987be2affddfc40bdb60cc7a24933a5a27df50fde762399533046441c41903d`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Finishes strings/numbers, array/harray mutation and copied-value tests, governed pure/position/marker/capture fixtures, zero-width presence, named mark scope, block/function/callback isolation, cursor stack/rewind/capture behavior, structured errors and runtime/frontend/staged trace. Native diagnostics carry source identity without changing success; primary phase-only output remains separate. Frontend trace executes the real function-source parser and compares traced/untraced products. Spec-parser testset3940 onward is only read through3964 and is excluded from this replay.
-  Knowledge: Dated reading evidence in string/numeric, array, nullable match, controls/tree, function runtime, cursor/capture, diagnostics, trace and frontend-trace homes. Array home records the exact sixteen-testset replay. Earlier producer-shape, numeric, callback, trace and capture-arity qualifications retain their owners.
-  Findings: No new confirmed defect or closure. Governed fixture names do not make their single-input assertions exhaustive over runtime values. Pure harray set_key copies differ intentionally from explicit index mutation; zero-width is present independently of offsets. Managed book build repeats known child-setpgid warning18745 and exits0. Knowledge-first reconciliation confirms unchanged unverified group assignment; fresh PID/PGID34421 matches and read-only listing finds0 leftovers. Original final group is unknown; existing startup .7 retains causal repair, with recurrence in its canonical fact. No recovery/purge runs. All Julia/shared repairs remain open and startup-gated; no full component/canonical gate or dependency build.
+  Findings: Exact helper, trace, bounded testset and managed-wrapper evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.43 - read helper capture and native trace consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.43`.
@@ -1831,6 +1829,32 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `active`
   Goal: Recur and repair Rust default/observed shape gaps.
   Dependencies: .8.1/.2.
+  Children: .4.1 static defaults, .4.2 observed result shapes.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.4.1`
+  Status: `done`
+  Goal: Derive Rust rule defaults across compatible action branches.
+  Dependencies: .8.1/.2.
+  Activation commit: `12bf5a63dd4884c06a2bbed0a8b7bc93efcaf944`.
+  Verification tier: `focused`
+  Focused checks: Native results, public static queries, frozen responses and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve common descriptors, repetition arrays and known E defaults.
+  Verification: Five incorrect shape cases and four controls. All nine native results pass before and after repair. Eleven focused tests, neutral contract and five book assertions pass.
+  Commit: `JULIA-STARTUP-READING.2.16.8.4.1: reconcile Rust default action shapes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Rust reports the first action's shape for mixed choices.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static inference skips alternative edge shapes.
+  - [x] **FIX** — Compare complete descriptors across edges.
+  - [x] **ADDRESSED (verified)** — Unknown, divergent, nested and repeating cases agree.
+  - [x] **NO REGRESSION** — Native results, E defaults and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.4.2`
+  Status: `active`
+  Goal: Reconcile Rust execution shapes with compatible native actions and lifecycle exits.
+  Dependencies: .4.1.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5`
   Status: `pending`

@@ -4,7 +4,8 @@ use linkedspec_core::types::CompiledSpec;
 use linkedspec_core::validation::validate;
 use linkedspec_runtime::engine::{Engine, ExecutionOptions};
 use linkedspec_runtime::semantic_index::{
-    SemanticIndex, SemanticIndexOptions, SemanticQuery, SemanticSourceDetail,
+    SemanticIndex, SemanticIndexOptions, SemanticQuery, SemanticQueryOperation,
+    SemanticSourceDetail,
 };
 use linkedspec_runtime::source_emitter::{
     GENERATED_SOURCE_CONTRACT, GeneratedPlanRow, GeneratedRuleFamily, GeneratedRuleSpec,
@@ -291,6 +292,130 @@ fn runtime_derivation_is_immutable_and_matches_the_twentieth_digest() {
     );
     assert!(!base.snapshot().has_execution);
     assert!(base.query_neutral(&request).records.is_empty());
+}
+
+#[test]
+fn static_rule_default_considers_every_action_branch() {
+    let cases = [
+        (
+            "mixed choice",
+            "|",
+            r#""one""#,
+            "7",
+            "y",
+            "7",
+            "unknown",
+            "",
+        ),
+        ("same choice", "|", "1", "7", "y", "7", "number", ""),
+        (
+            "unknown second",
+            "|",
+            r#""one""#,
+            "match_text()",
+            "y",
+            r#""y""#,
+            "unknown",
+            "",
+        ),
+        (
+            "unknown first",
+            "|",
+            "match_text()",
+            "7",
+            "y",
+            "7",
+            "unknown",
+            "",
+        ),
+        (
+            "different nested actions",
+            "|",
+            r#"[["one"]]"#,
+            "[[7]]",
+            "y",
+            "[[7]]",
+            "unknown",
+            "",
+        ),
+        (
+            "same nested actions",
+            "|",
+            "[[1]]",
+            "[[7]]",
+            "y",
+            "[[7]]",
+            "array/array/number",
+            "",
+        ),
+        (
+            "mixed repetition",
+            "OR{2}",
+            r#""one""#,
+            "7",
+            "yy",
+            "[7,7]",
+            "array/unknown",
+            "",
+        ),
+        (
+            "same repetition",
+            "OR{2}",
+            "1",
+            "7",
+            "yy",
+            "[7,7]",
+            "array/number",
+            "",
+        ),
+        (
+            "known exit",
+            "OR{2}",
+            r#""one""#,
+            "7",
+            "yy",
+            r#"["done"]"#,
+            "array/string",
+            r#" E { return(["done"]) }"#,
+        ),
+    ];
+    let mut request = SemanticQuery::new(SemanticQueryOperation::Get);
+    request.subjects.push("rule:Top".into());
+    let mut actual_shapes = Vec::new();
+    let mut expected_shapes = Vec::new();
+    for (label, mode, first, second, input, value, expected_shape, exit) in cases {
+        let source = format!(
+            "Top::{mode}\n /x/ -> Top[0] {{ return({first}) }}\n /y/ -> Top[1] {{ return({second}) }}\n{exit}\n"
+        );
+        let parsed = parse_spec_with_user_functions(&source).expect("parse action shapes");
+        validate(&parsed).expect("validate action shapes");
+        let engine = Engine::new(compile(&parsed).expect("compile action shapes"));
+        let result = engine
+            .execute_value(input, &ExecutionOptions::new())
+            .expect("execute action shapes");
+        assert_eq!(
+            result,
+            serde_json::from_str::<Value>(value).expect("expected action value"),
+            "{label} native result"
+        );
+
+        let index = SemanticIndex::from_utf8(
+            source.as_bytes(),
+            SemanticIndexOptions::new("action-shapes.spec", SemanticSourceDetail::None),
+        )
+        .expect("construct static action shape index");
+        let response = index.query(&request);
+        assert!(response.ok, "{label} static query");
+        let mut shape = &response.records[0].facts["value_shape"];
+        let mut kinds = Vec::new();
+        while !shape.is_null() {
+            kinds.push(shape["kind"].as_str().expect("shape kind"));
+            shape = &shape["element"];
+        }
+        actual_shapes.push((label, kinds.join("/")));
+        expected_shapes.push((label, expected_shape.to_string()));
+    }
+    assert_eq!(actual_shapes, expected_shapes);
 }
 
 #[test]

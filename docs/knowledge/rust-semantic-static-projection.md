@@ -93,3 +93,17 @@ also checks native and raw-neutral identity, header spans and source redaction.
 The four affected fixture profiles compare complete projections after adapting
 the authored graph entry example to the selected rule and neutral kind order.
 The native admission suite preserves all twenty frozen response digests.
+
+## December 7 default action shapes
+
+`JULIA-STARTUP-READING.2.16.8.4.1` reproduces the first-known-edge default through
+the native Rust parser and public semantic queries. At `12bf5a63d`, the parser
+returns 7 for `y` in the choice between `return("one")` and `return(7)`.
+The rule query reported string. Unknown alternatives and nested collection
+disagreements had the same cause.
+
+`rule_value_shape` now compares complete descriptors using `common_shape`.
+Disagreement yields unknown. Explicit repetition keeps its array, and a
+known `E` return still supplies the static default. Run the
+`static_rule_default_considers_every_action_branch` test in the native
+`semantic_index_runtime_observation` suite to reverify the nine cases.

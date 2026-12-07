@@ -1543,7 +1543,7 @@ patterns keep separate authored slot numbers, unbounded repetition becomes null,
 An indexed edge has target shape `regex_slot`; a direct edge has target shape `rule`. A self-indexed edge emits
 `selects_regex` but not a redundant `dispatches_to` relation back to the same rule.
 
-Perl and Lua static rule records report a default `facts.value_shape`. With action
+Perl, Lua and Rust static rules report a default `facts.value_shape`. With action
 branches and no known `E` return, the default keeps a shape when all branches
 agree. For example, the following rule returns `"one"` on `x` and `7` on `y`.
 Its static default is `unknown`.

@@ -123,6 +123,42 @@ In the mixed choice, input `x` returns `"one"` and input `y` returns `7`.
 The mixed repetition returns `[7, 7]` for `yy`. With the shown `E` block,
 the same input returns `["done"]`.
 
+### Default result shapes in Rust
+
+The same action branches produce the same static defaults through Rust's
+native semantic query API.
+
+```rust
+use linkedspec_runtime::semantic_index::{
+    SemanticIndex, SemanticIndexOptions, SemanticQuery, SemanticQueryOperation,
+    SemanticQueryRecord, SemanticSourceDetail,
+};
+
+fn top_rule(mode: &str, second: &str, exit: &str) -> SemanticQueryRecord {
+    let source = format!(
+        "Top::{mode}\n /x/ -> Top[0] {{ return(\"one\") }}\n /y/ -> Top[1] {{ return({second}) }}\n{exit}\n"
+    );
+    let index = SemanticIndex::from_utf8(
+        source.as_bytes(),
+        SemanticIndexOptions::new("action-shapes.spec", SemanticSourceDetail::None),
+    )
+    .expect("construct semantic index");
+    let mut request = SemanticQuery::new(SemanticQueryOperation::Get);
+    request.subjects.push("rule:Top".into());
+    index.query(&request).records.into_iter().next().expect("Top")
+}
+
+fn main() {
+    assert_eq!(top_rule("|", "7", "").facts["value_shape"]["kind"], "unknown");
+    assert_eq!(top_rule("|", r#""two""#, "").facts["value_shape"]["kind"], "string");
+    let repeated = top_rule("OR{2}", "7", "");
+    assert_eq!(repeated.facts["value_shape"]["kind"], "array");
+    assert_eq!(repeated.facts["value_shape"]["element"]["kind"], "unknown");
+    let declared = top_rule("OR{2}", "7", r#" E { return(["done"]) }"#);
+    assert_eq!(declared.facts["value_shape"]["element"]["kind"], "string");
+}
+```
+
 ### Observed result shapes in Lua
 
 An action can return before the exit hook runs. The observed execution

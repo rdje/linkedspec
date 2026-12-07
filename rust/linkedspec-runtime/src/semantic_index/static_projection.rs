@@ -1131,11 +1131,7 @@ fn rule_value_shape(
     {
         return shape.clone();
     }
-    let element = edges
-        .iter()
-        .find(|edge| shape_kind(&edge.value_shape) != "unknown")
-        .map(|edge| edge.value_shape.clone())
-        .unwrap_or_else(|| value_shape("unknown"));
+    let element = common_shape(edges.iter().map(|edge| edge.value_shape.clone()));
     if repetition {
         array_shape(element)
     } else {

@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — reconcile Rust default action shapes
+
+Rust static projection compares complete edge descriptors. Native
+execution and public queries cover nine branch and repetition cases.
+Observed lifecycle and compatible slot shapes are owned by `.2.16.8.4.2`.
+
 ## 2026-12-07 — observe eligible Lua structural slots
 
 Lua projection reuses native ordered-step selection and retains the
