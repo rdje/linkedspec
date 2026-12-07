@@ -59,7 +59,7 @@ the portable selection diagnostics. Lua admission `.9.1.1.2.5.3` passed a shared
 assertions per ABI, package 177/177x2, primary 65/65x4, and corpus 105/105x2. The final recurring check runs
 that consumer on each ABI and closes rollout at 7 complete / 0 pending. Run
 `bash tools/check_root_rule_selection_five_backend.sh` for the composed six-runtime and selected-primary proof.
-Cursor public no-drift is separately closed at 81 migration files, 8 complete / 0 pending, and 60 rejected
+Cursor public no-drift is separately closed at 82 migration files, 8 complete / 0 pending, and 60 rejected
 mutations; rule-local cursor behavior is defined by authored family, not a caller option.
 
 ### Reading the match: `entry_*` versus `match_*` on a top rule

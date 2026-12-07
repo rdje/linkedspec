@@ -1,6 +1,10 @@
 # ARCHITECTURE STATE
 
-Current cursor inventory, November29. The Lua option-table regression joins
+Current cursor inventory, December7. The existing Julia selected-slot
+mode regression joins its backend group. The ledger is
+82 migration files / 8 complete + 0 pending / 60 mutations.
+
+Cursor inventory, November29. The Lua option-table regression joins
 the existing Lua group because it checks the retired cursor override. The
 ledger is 81 migration files / 8 complete + 0 pending / 60 mutations.
 

@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — finish Julia AND action misses at LX
+
+The shared native and generated execution path now ends an ordered action
+miss at LX. It preserves any consumed prefix and the hook's explicit result.
+Peer parity, other AND completions and Perl LX diagnostics have repair owners.
+The cursor inventory now accounts for the existing Julia selected-slot test.
+
 ## 2026-12-07 — infer Julia observed lifecycle result shapes
 
 The observed projector checks possible lifecycle and early action results

@@ -840,7 +840,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
   Comprehension: Completes parser/validator representative and shipped-source loops, shell dictionary projection versus actual spec-defined producer, manifest invariants, controlled selection/failure continuation, historical corpus windows and full105-fixture execution, then AST JSON roundtrip. Call core filters/materializes exact18-record/16-relation evidence, preserves outer-before-inner occurrence/Unicode identity, variadic conservative shapes and detached private state. Source-text deny checks accompany private-owner assertions. Staged1–42 defines expected snapshot and reconstruction helpers only; its test bodies remain unread.
   Knowledge: Append current reading and exact replay to core parser, frontend validation, function projection, manifest/controlled/full corpus and semantic call-core homes. Full-corpus home records the bounded main396/core79 replay and current105 native fixture proof. Existing semantic regex .2.15 and projection .2.22 qualifications remain authoritative.
-  Findings: No new confirmed defect or closure. Parser loops skip top-level function fixtures while separate source-defined parser/full corpus tests execute them. Controlled custom function parser uses helper dictionaries; AST JSON test roundtrips structural data without proving validity. Regex core fixture covers assignment-form literal context only, not the known grouped/whitespace counterexamples. All repairs remain open and startup-gated; no full package/canonical gate, other runtime execution or dependency build.
+  Findings: No new defect or closure. The narrative epoch below preserves custom-parser, AST boundary, grouped-regex and fixture coverage limits.
   Commit: `JULIA-STARTUP-READING.1.44 - finish main tests and read semantic call core`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.44`.
@@ -856,9 +856,9 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/semantic_index_call_staged_test.jl` lines 43-311; `julia/test/semantic_index_compilation_foundation_test.jl` lines 1-329; `julia/test/semantic_index_query_kernel_test.jl` lines 1-264; `julia/test/semantic_index_query_public_test.jl` lines 1-293; `julia/test/semantic_index_query_traversal_test.jl` lines 1-196; `julia/test/semantic_index_runtime_observation_routes_test.jl` lines 1-149
   Baseline evidence: 1500 fragments / 59750 bytes; ordered range SHA-256 `eddbaaf9a7df865c269b3d8f30cafa8c4e50cf03ef4e0a4da7eccdfea7c02588`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Staged projection checks exact22-record/25-relation/10-source-reference provenance, sidecar corruption and generated-plan identity/order. Compilation retains typed accepted/failed authorities, detached diagnostics and authored function/rule order; fatal exception classification is separate from ordinary fallback. Kernel/traversal/public tests compose19 exact static hashes,26 malformed raw boundaries, Bool rejection, source ceilings, canonical traversal/costs and detached typed/JSON values. Observation-routes1–149 defines capture/host-process helpers and begins generated helper checks; the suffix is unread.
+  Comprehension: Read staged and compilation owners, query validation and traversal, and the observation route prefix through line149. Exact counts remain in the narrative epoch below.
   Knowledge: Append bounded consumer evidence to semantic authority, staged-call, kernel, traversal and public-query homes. Public-query home records the exact six-suite759 replay; source-reading coverage retains the all95-source/52-scope reconstruction. Shared budget .82 qualifications remain authoritative.
-  Findings: No new runtime defect or repair closure. Source-token occurrence/deny assertions are static guards, not universal dynamic no-execution instrumentation; the public callback-operation fixture separately proves its callback stays uncalled. Nineteen static hashes exclude the twentieth runtime-events query and do not cover the known combined-budget gaps. Correct the stale forty/forty-first current summary in the book under this leaf's synchronization scope; preserve historical evidence and all25 limitation headings.
+  Findings: No new defect or repair closure. The exact narrative preserves proof limits, callback evidence and book synchronization.
   Commit: `JULIA-STARTUP-READING.1.45 - read semantic compilation and query consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.45`.
@@ -1711,12 +1711,49 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.9`
-  Status: `pending`
+  Status: `active`
   Goal: Reconcile non-repeating AND miss lifecycle behavior across runtimes.
   Dependencies: .2.16.7 and the Perl handler contract.
-  Acceptance: Prove LX/fallthrough/E reachability and retained miss values. See mixed-slot Knowledge card.
-  Verification: `pending`
+  Children: .1 Julia miss, .2 peer misses, .3 remaining AND outcomes, .4 Perl LX continuation.
+  Acceptance: Prove LX/E reachability and cursor behavior through normal routes.
+  Verification: .9.1 focused. .9.2-.4 remain.
   Commit: `pending`
+
+- ID: `JULIA-STARTUP-READING.2.16.9.1`
+  Status: `done`
+  Activation commit: `a5ec72a8cefc2f8e050cdb43b73012615208c6f3`.
+  Verification tier: `focused`
+  Focused checks: Native/generated required slots, cursor, reference and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve explicit returns, cursor and native/generated results.
+  Verification: 12 RED/18 controls. 30 new and 129 direct Julia assertions.
+  Commit: `JULIA-STARTUP-READING.2.16.9.1: finish AND action misses at LX`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — A required-slot miss returns E's value.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Direct action miss reaches E after LX.
+  - [x] **FIX** — End the miss after LX unless that hook already returned.
+  - [x] **ADDRESSED (verified)** — Native/generated preserve the miss and cursor.
+  - [x] **NO REGRESSION** — Explicit action/LX and repetition E pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+
+- ID: `JULIA-STARTUP-READING.2.16.9.2`
+  Status: `pending`
+  Goal: Repair Lua AND action misses and census Rust/Dart.
+  Dependencies: .2.16.9.1.
+  Acceptance: Prove the same required-slot and lifecycle cases.
+
+- ID: `JULIA-STARTUP-READING.2.16.9.3`
+  Status: `pending`
+  Goal: Reconcile regex-only AND misses and successful handler fallthrough.
+  Dependencies: .2.16.9.1/.2.
+  Acceptance: Derive native value/cursor authority and observed shapes.
+
+- ID: `JULIA-STARTUP-READING.2.16.9.4`
+  Status: `pending`
+  Goal: Stop Perl LX fallthrough from checking missing slot data.
+  Dependencies: .2.16.9.1.
+  Acceptance: Keep the miss and eliminate its false slot-identity error.
 
 - ID: `JULIA-STARTUP-READING.2.17`
   Status: `active`
@@ -2281,7 +2318,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.9` | `pending` | Reconcile native AND miss behavior. |
+| 1 | `JULIA-STARTUP-READING.2.16.9.2` | `pending` | Port the bounded AND action miss repair. |
 | 2 | `JULIA-STARTUP-READING.2.16.8` | `pending` | Restore observed shape parity. |
 
 ## Decisions

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile native AND miss lifecycle behavior across runtimes.
+Reconcile counterpart AND action miss lifecycle behavior.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.7 separates observed result shapes from static lifecycle defaults.
+JULIA-STARTUP-READING.2.16.9.1 ends Julia non-repeating AND action misses at LX.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.9 replays native AND misses and traces LX/E reachability.
+JULIA-STARTUP-READING.2.16.9.2 replays the bounded miss and cursor cases on Lua.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.9.1 — Retains Julia AND action miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.7 — Projects only the observed result shape supported by compatible exits.
 - JULIA-STARTUP-READING.2.16.6 — Infers action-derived rule results from all branch shapes.
 - JULIA-STARTUP-READING.2.16.3 — Publishes separate same-line regex slots with their exact authored token spans.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.9 replays native AND misses and traces LX/E reachabil
 - JULIA-STARTUP-READING.2.13.1 — Aligns staged host identity validation with the neutral patterns.
 - JULIA-STARTUP-READING.2.12.1 — Rejects malformed selected-slot modes on hits and misses.
 - JULIA-STARTUP-READING.2.10.1 — Clips large array and string widths safely.
-- JULIA-STARTUP-READING.2.11.1 — Rejects invalid input_slice signatures before operand effects.
 
 ## History
 

@@ -23,11 +23,17 @@ evidence_update_2026_07_29_readme_routing: "README-STABILITY-POLICY.1 removes vo
 reverify: "bash tools/check_rule_local_cursor_five_backend.sh"
 ---
 
-## Current inventory update — November29
+## Current inventory update — December 7
+
+`JULIA-STARTUP-READING.2.16.9.1` restores the existing selected-slot mode
+test to its Julia migration group. The current ledger is
+82 migration files / 8 complete + 0 pending / 60 mutations.
+
+## Historical inventory update — November29
 
 The existing Lua option-table regression checks the retired cursor override.
 `LUA-STARTUP-READING.2.8.25` registers its source under the Lua backend.
-The current ledger is 81 migration files / 8 complete + 0 pending / 60 mutations.
+The ledger reached 81 migration files / 8 complete + 0 pending / 60 mutations.
 The update records an existing test location.
 
 ## Historical inventory update — November21

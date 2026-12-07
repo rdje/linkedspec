@@ -47,13 +47,18 @@ evidence_update_2026_07_29_readme_routing: "README-STABILITY-POLICY.1 routes vol
 reverify: "bash tools/run_python_project_data.sh tools/check_rule_local_cursor_contract.py; perl tools/check_capability_conformance.pl; perl tools/check_generated_source_contract.pl"
 ---
 
-## Current inventory update — November29
+## Current inventory update — December 7
+
+The Julia selected-slot mode regression is tracked under its existing backend
+group. The current ledger is 82 migration files / 8 complete + 0 pending / 60 mutations.
+
+## Historical inventory update — November29
 
 `LUA-STARTUP-READING.2.8.25` registers
 `lua/test/runtime_option_table_boundary_test.lua` under the Lua backend.
 The canonical run found the path missing from the inventory. The existing
 test verifies the typed retirement diagnostic when the caller supplies the
-former option. The current ledger is 81 migration files / 8 complete + 0 pending / 60 mutations.
+former option. The ledger reached 81 migration files / 8 complete + 0 pending / 60 mutations.
 The stable admission marker retains its 79-file historical value.
 
 ## Historical inventory update — November21

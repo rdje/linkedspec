@@ -2321,8 +2321,9 @@ when action branches disagree. Observed Julia results now report unknown
 when an early action or lifecycle return conflicts with the default shape.
 The shared graph retains the exit lifecycle's array as its static default.
 Matched Perl and Lua observations have the same shape defect tracked under
-`.2.16.8`. Native AND miss behavior differs across these runtimes and is
-tracked under `.2.16.9`.
+`.2.16.8`. Julia's non-repeating AND action misses now stop at `LX`. A later
+required-slot miss retains its cursor. `.2.16.9` tracks counterpart handlers
+and the remaining AND completion cases.
 
 **Julia entry explanations:** Julia returns the selected rule and two ordered
 steps for every successful entry selection. This includes single-rule specs
@@ -3972,7 +3973,7 @@ entered. Complete Julia is 3,428, shared primary is 65/65 twice, corpus is 105/1
 67/5+3/44 at Julia admission. Lua/LuaJIT public-option removal and composed cursor admission are implemented. The
 cursor consumer passes 119/119 per ABI at its 69/6+2/49 admission boundary. Recurring cursor admission and public
 no-drift now compose Perl, Rust, Dart, Julia, PUC Lua, LuaJIT, selected 5x2x5 primary cases, support ledgers, and
-the current public surface at 81 migration files / 8 complete + 0 pending / 60 rejected mutations, including the Rust
+the current public surface at 82 migration files / 8 complete + 0 pending / 60 rejected mutations, including the Rust
 guide and common integration entry. Run
 `bash tools/check_rule_local_cursor_five_backend.sh` for the exact recurring proof. A separate shared-source root consumer
 executes its exact 15 roles on each ABI: topology RED 3/3x2 becomes 139/139x2, package 177/177x2, primary

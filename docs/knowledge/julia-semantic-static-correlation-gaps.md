@@ -15,8 +15,9 @@ answers:
   - why can Julia report a string rule result after a numeric action returned
   - why does the frozen semantic graph report an exit lifecycle array for a matching action
   - why do Perl and Julia disagree on E after an AND action rule misses
+  - why does Perl LX fallthrough report a missing required-slot identity
 date: 2026-12-07
-status: Julia slot and lifecycle shape repairs pass focused checks; counterpart projection and AND misses scheduled
+status: Julia slot, observed shape and AND action miss repairs pass focused checks; peer and other AND cases scheduled
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
 reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
@@ -182,13 +183,49 @@ the equivalent static inference. Their normal-route recurrence remains part
 of .2.16.8, with both Lua hosts covered by the final proof.
 
 .2.16.9 owns the native miss. On the graph and input z, Perl returns null,
-and Julia and both Lua hosts return `["done"]`. Perl's
+and Julia at `a5ec72a8c` and both Lua hosts return `["done"]`. Perl's
 `_emit_and_acode_seq_handler` exits through LX or `return undef` when a required
 match fails. Julia's `_execute_runtime_regex_rule!` and Lua's interpreter
 run E after the unsuccessful LX path falls through. Audit the direct AND
 family and other admitted hosts before changing native results. The mdBook's
 lifecycle section identifies LX as the local failure hook. The static default
 fixture is independent of this runtime repair.
+
+### December 7 Julia AND action miss repair
+
+.2.16.9.1 ends a non-repeating AND action miss after the native LX path.
+An explicit hook return still wins. A first required-slot miss keeps cursor0.
+With `/x/ -> Top[0] { set(flag, true) }` before
+`/y/ -> Top[1] { return("action") }`, input x leaves cursor1 and returns
+null, as in Perl. The baseline returned E's value and marked both cases
+as matched. Generated-v2 shares the corrected runtime path. The graph on
+z now returns null through native Julia. The ordinary action and explicit
+OR repetition E controls still pass.
+
+The focused rule-local execution suite observes 12 failures and 18 controls,
+then passes all 30 new and 129 existing cursor/slot assertions. Its
+same-volume driver runs the mdBook example. The exact counterpart miss
+remains under .2.16.9.2.
+
+The neutral cursor checker initially rejected the unowned test
+`julia/test/selected_slot_mode_test.jl`, already tracked at `0464344d4`
+with direct `parse_mode` cases. This leaf restores the existing Julia
+migration inventory so the cursor checker can verify the repair.
+
+### Separate AND completion and Perl LX findings
+
+.2.16.9.3 owns remaining variants. In the single-action specimen, replace the
+action return with `set(flag, true)` and keep `E { return("exit") }`. Input x
+returns an empty array in Perl and `"exit"` in Julia. With only `/x/` and that
+E, Perl returns null on z and `["exit"]` on x. Julia returns `"exit"` on
+both. Those handler variants require independent completion and shape proof.
+
+.2.16.9.4 owns the Perl diagnostic. For `Top::AND`, `/x/ -> Top[0] { return("action") }`,
+`LX { set(flag, true) }` and `E { return("exit") }`, input z returns null
+but logs `ordered_regex_slot_identity_lost`. The emitted miss branch runs
+LX and then falls into the required-slot identity check with no match data
+when LX has no return. An explicit `LX { return("local-miss") }` returns
+its value normally. The malformed-record check belongs to recognized matches.
 
 ## Conditional entry explanations at the reading checkpoint
 

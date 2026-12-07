@@ -2458,6 +2458,9 @@ function _execute_runtime_regex_rule!(
                 if loop_exit !== nothing
                     return _runtime_returned(loop_exit.value; accepted = matched_any)
                 end
+                if uses_and_execution && !isempty(rule.action_edges)
+                    return _RuntimeRuleResult(matched_any, nothing)
+                end
             end
             exit_return = _execute_runtime_lifecycle!(engine, rule, "E", context)
             if exit_return !== nothing

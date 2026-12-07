@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — finish Julia AND action misses at LX
+
+A non-repeating Julia AND action rule preserves an explicit LX result.
+A required-slot miss with no LX return remains a miss.
+
 ## 2026-12-07 — infer Julia observed lifecycle result shapes
 
 Julia keeps the static default shape and reports an unknown observed result

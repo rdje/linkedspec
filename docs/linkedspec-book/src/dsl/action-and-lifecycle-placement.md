@@ -1044,6 +1044,21 @@ MaybeName:|
 
 In regex-driven single-choice handlers, use `LX { ... }` to deliberately shape the local failure value. Omit it to retain the default `undef` failure. The blind-OR placement above has its own success/default behavior.
 
+In Julia, a required match failure in a non-repeating AND action rule finishes
+through `LX`. An explicit `LX` return supplies the result. If the hook is
+absent or falls through, the result is null and any consumed prefix stays
+consumed. `E` runs only on paths that reach finalization.
+
+```text
+Top::AND
+ /x/ -> Top[0] { set(flag, true) }
+ /y/ -> Top[1] { return("action") }
+ E { return("exit") }
+```
+
+In Julia, input `x` stops after the first slot and returns null at cursor 1.
+Input `xy` returns `"action"` at cursor 2.
+
 This is an advanced hook. A surprising `LX { ... }` can make a parser look successful when the intended behavior was failure. Document the intent when you use it.
 
 ## Per-regex `I` blocks in Perl AND rules

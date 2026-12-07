@@ -260,6 +260,35 @@ end
         )
     end
 
+    @testset "Non-repeating AND action misses end at LX" begin
+        edge = " /x/ -> Top[0] { return(\"action\") }\n"
+        ordered = " /x/ -> Top[0] { set(flag, true) }\n /y/ -> Top[1] { return(\"action\") }\n"
+        exit = " E { return(\"exit\") }\n"
+        for (label, source, input, value, matched, offset, hooks) in (
+            ("first required slot", "Top::AND\n" * edge * exit, "z", nothing, false, 0, String[]),
+            ("later required slot", "Top::AND\n" * ordered * exit, "x", nothing, false, 1, String[]),
+            ("LX fallthrough", "Top::AND\n" * edge * " LX { set(flag, true) }\n" * exit,
+             "z", nothing, false, 0, ["LX"]),
+            ("explicit LX result", "Top::AND\n" * edge * " LX { return(\"local-miss\") }\n" * exit,
+             "z", "local-miss", true, 0, ["LX"]),
+            ("explicit action result", "Top::AND\n" * ordered * exit, "xy", "action", true, 2, String[]),
+            ("repetition finalization", "Top::OR{2}\n" * edge * exit, "xx", "exit", true, 2, ["E"]),
+        )
+            @testset "$label" begin
+                compiled = compile_spec(parse_spec(source))
+                native = runtime_execute(LinkedSpecRuntimeEngine(compiled), input)
+                @test native.value === value
+                @test native.matched === matched
+                @test native.cursor_char_offset == offset
+                @test [event.lifecycle for event in native.lifecycle_events] == hooks
+                generated = execute_generated_parser_v2(
+                    compiled, build_generated_rule_plan(compiled), input, "and-lx.spec",
+                )
+                @test generated === value
+            end
+        end
+    end
+
     @testset "generated-v2 derives intrinsic family policy" begin
         and_compiled = compile_spec(parse_spec(raw"""
 Top::AND
