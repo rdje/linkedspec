@@ -1059,6 +1059,20 @@ Top::AND
 On these runtimes, input `x` stops after the first slot and returns null at cursor 1.
 Input `xy` returns `"action"` at cursor 2.
 
+Julia applies the same miss path to a non-repeating AND rule whose required
+regexes have no action edges:
+
+```text
+Top::AND
+ /x/
+ /y/
+ E { return("exit") }
+```
+
+Input `x` returns null at cursor 1. Input `xy` completes both slots and returns
+`"exit"` at cursor 2. Add an explicit rule-level `LX` before the regexes if you
+want to supply a result on failure.
+
 This is an advanced hook. A surprising `LX { ... }` can make a parser look successful when the intended behavior was failure. Document the intent when you use it.
 
 ## Per-regex `I` blocks in Perl AND rules

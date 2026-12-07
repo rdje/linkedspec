@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — finish Julia regex-only AND misses at LX
+
+Julia now treats a missing required regex as a local miss in a non-repeating
+AND rule without action edges. An explicit LX return and the cursor stay available.
+
 ## 2026-12-07 — finish Rust single-action AND misses at LX
 
 A required single-slot AND action miss now keeps its LX result or returns

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile remaining AND completion paths.
+Reconcile Dart regex-only AND misses.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.9.6 ends Rust single-slot AND action misses at LX.
+JULIA-STARTUP-READING.2.16.9.3 ends Julia regex-only AND misses at LX.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.9.3 derives regex-only misses and successful AND fallthrough from the handler contract.
+JULIA-STARTUP-READING.2.16.9.7 replays Dart single and ordered regex-only misses.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.9.3 — Retains Julia regex-only AND miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.9.6 — Retains Rust single-slot AND action miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.9.5 — Retains Dart AND action miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.9.2 — Retains Lua AND action miss values and cursors after LX on both hosts.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.9.3 derives regex-only misses and successful AND fall
 - JULIA-STARTUP-READING.2.5.1 — Rejects malformed progressive host IDs, tops and fingerprints.
 - JULIA-STARTUP-READING.2.7.1 — Rejects invalid recognition attempts before child dispatch.
 - JULIA-STARTUP-READING.2.6.1 — Preserves the observer's original failure and stack through action calls.
-- JULIA-STARTUP-READING.2.13.3 — Rejects newline-suffixed authored `parse_job` identifiers during compilation.
 
 ## History
 

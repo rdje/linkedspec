@@ -17,9 +17,11 @@ answers:
   - why do Perl and Julia disagree on E after an AND action rule misses
   - why does Dart finish an AND action miss at LX
   - why does Rust finish a single-slot AND action miss at LX
+  - why does a Julia regex-only AND miss finish at LX
+  - can a Perl regex-adjacent lifecycle leak another parser's result
   - why does Perl LX fallthrough report a missing required-slot identity
 date: 2026-12-07
-status: Julia slot and observed shape and Rust/Dart/Julia/Lua AND action miss repairs pass focused checks
+status: Julia slot, observed shape and regex-only miss repairs and Rust/Dart/Julia/Lua AND action miss repairs pass focused checks
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
 reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
@@ -271,11 +273,43 @@ bash tools/run_cargo_local.sh test --locked --offline --jobs 2 --manifest-path r
 
 ### Separate AND completion and Perl LX findings
 
-.2.16.9.3 owns remaining variants. In the single-action specimen, replace the
-action return with `set(flag, true)` and keep `E { return("exit") }`. Input x
-returns an empty array in Perl and `"exit"` in Julia. With only `/x/` and that
-E, Perl returns null on z and `["exit"]` on x. Julia returns `"exit"` on
-both. Those handler variants require independent completion and shape proof.
+.2.16.9.3 repairs Julia's regex-only AND miss. At `078e77022`, `Top::AND`
+with `/x/` and `E { return("exit") }` returns `"exit"` on z. Add `/y/`
+after `/x/` and input x consumes the first slot and returns `"exit"`.
+Perl returns null at respectively 0 and 1. Julia's structural matcher
+already reports the failed attempt. Its native/generated caller now
+returns from LX before E on an incomplete regex-only rule. The tests
+retain a whole-rule LX return before the regexes,
+the completed match's E value, and E on a coordinator with no required slots.
+The focused suite observes 12 failures and 152 passing assertions at the
+preimage and passes all 164 assertions after repair.
+
+At that same checkpoint the primary Dart command, PUC Lua and LuaJIT all
+return `"exit"` for both regex-only misses. Rust returns `"exit"` on the
+single-slot specimen and null on the ordered miss. Leaves .7, .8 and .9
+own those repairs respectively.
+
+For completed paths, `Top::AND` with `/x/ -> Top[0] { set(flag, true) }`
+and `E { return("exit") }` returns `[]` in Perl and `"exit"` in Rust, Dart,
+Julia and both Lua hosts on x. The emitted Perl action handler omits E and
+returns its empty collection. With only `/x/` and `E` after it, Perl emits
+the hook inside the per-regex collection body and returns `["exit"]` on x.
+Move E before the regex and the same Perl shape yields 0 without consuming.
+ADR 0020 and `SESSION-STARTUP-READING.27.1` govern reconciliation of
+placement and completed values.
+
+The same Perl placement exposes the result-slot fault already scheduled in
+`SESSION-STARTUP-READING.14.2`. Build `Top::AND` with `/x/`, then
+`LX { return("local-miss") }` and `E { return("exit") }`. Input z returns
+null, and input x assigns `"local-miss"` to `$Top` inside the generated
+post-match I body. Build a second parser in the same process, replacing
+the LX body with `set(flag, true)`. Its generated post-match body still
+pushes `$Top` into `@Top_collect` without declaring or initializing the
+scalar. The second parser returns `["local-miss"]` on x. Moving LX before
+the regexes runs the actual failure hook, as the ordered specimen with
+`LX { return("local-miss") }` before `/x/` and `/y/` proves on input x.
+See [[perl-and-icode-literal-and-state-corruption]] and
+[[perl-lifecycle-final-value-e-drift]].
 
 .2.16.9.4 owns the Perl diagnostic. For `Top::AND`, `/x/ -> Top[0] { return("action") }`,
 `LX { set(flag, true) }` and `E { return("exit") }`, input z returns null

@@ -2458,7 +2458,8 @@ function _execute_runtime_regex_rule!(
                 if loop_exit !== nothing
                     return _runtime_returned(loop_exit.value; accepted = matched_any)
                 end
-                if uses_and_execution && !isempty(rule.action_edges)
+                if uses_and_execution &&
+                        (!isempty(rule.action_edges) || !isempty(rule.regex_patterns))
                     return _RuntimeRuleResult(matched_any, nothing)
                 end
             end

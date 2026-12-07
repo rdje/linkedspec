@@ -260,9 +260,10 @@ end
         )
     end
 
-    @testset "Non-repeating AND action misses end at LX" begin
+    @testset "Non-repeating AND required-slot misses end at LX" begin
         edge = " /x/ -> Top[0] { return(\"action\") }\n"
         ordered = " /x/ -> Top[0] { set(flag, true) }\n /y/ -> Top[1] { return(\"action\") }\n"
+        regex_only = " /x/\n /y/\n"
         exit = " E { return(\"exit\") }\n"
         for (label, source, input, value, matched, offset, hooks) in (
             ("first required slot", "Top::AND\n" * edge * exit, "z", nothing, false, 0, String[]),
@@ -273,6 +274,18 @@ end
              "z", "local-miss", true, 0, ["LX"]),
             ("explicit action result", "Top::AND\n" * ordered * exit, "xy", "action", true, 2, String[]),
             ("repetition finalization", "Top::OR{2}\n" * edge * exit, "xx", "exit", true, 2, ["E"]),
+            ("single structural slot miss", "Top::AND\n /x/\n" * exit,
+             "z", nothing, false, 0, String[]),
+            ("later structural slot miss", "Top::AND\n" * regex_only * exit,
+             "x", nothing, false, 1, String[]),
+            ("structural LX fallthrough", "Top::AND\n LX { set(flag, true) }\n" * regex_only * exit,
+             "x", nothing, false, 1, ["LX"]),
+            ("explicit structural LX result", "Top::AND\n LX { return(\"local-miss\") }\n" * regex_only * exit,
+             "x", "local-miss", true, 1, ["LX"]),
+            ("completed structural rule", "Top::AND\n" * regex_only * exit,
+             "xy", "exit", true, 2, ["E"]),
+            ("coordinator finalization", "Top::AND\n" * exit,
+             "z", "exit", true, 0, ["E"]),
         )
             @testset "$label" begin
                 compiled = compile_spec(parse_spec(source))

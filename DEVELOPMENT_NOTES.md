@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — finish Julia regex-only AND misses at LX
+
+The structural matcher already reports an incomplete AND attempt. Its
+caller now finishes at LX for regex-only rules too. Native/generated tests
+preserve explicit LX, successful E, and coordinator finalization. Peer misses
+and Perl lifecycle reconciliation retain separate owners.
+
 ## 2026-12-07 — finish Rust single-action AND misses at LX
 
 Both Rust action executors treat an ordinary single AND action slot as
