@@ -436,6 +436,93 @@ check_equal(materializations, 1, "derivation materializes static projection exac
 check_equal(authority_result:semantic_snapshot().has_execution, true,
   "authority-trapped derivation succeeds")
 
+local function shape_kind_path(shape)
+  local kinds = {}
+  while shape ~= json.null do
+    kinds[#kinds + 1] = shape.kind
+    shape = shape.element
+  end
+  return table.concat(kinds, "/")
+end
+
+local function check_observed_shapes(label, source, input, cursor, value, slot_shapes, result_shape)
+  local runtime_result, events = capture_events(source, input)
+  check_equal(json.encode(runtime_result.value), value, label .. " native value")
+  check_equal(runtime_result.cursor_char_offset, cursor, label .. " native cursor")
+
+  local index = linkedspec.semantic_index(source, base_options):with_execution_observation(events)
+  local response = index:query(request)
+  check_equal(response.ok, true, label .. " observed query")
+  check_equal(#response.records, #slot_shapes + 2, label .. " observed record count")
+  check_equal(shape_kind_path(response.records[1].facts.result_shape), result_shape, label .. " execution shape")
+  for index, expected in ipairs(slot_shapes) do
+    local event = response.records[index + 1]
+    check_equal(shape_kind_path(event.facts.value_shape), expected, label .. " slot shape " .. index)
+  end
+  local final = response.records[#response.records]
+  check_equal(shape_kind_path(final.facts.value_shape), result_shape, label .. " final event shape")
+end
+
+check_observed_shapes("action preempts E",
+  read_file("capability_conformance/semantic_introspection/graph.spec"),
+  "a", 1, '"first"', { "string" }, "unknown")
+
+check_observed_shapes("agreeing action and E", [=[
+Top::AND
+ /a/ -> Top[0] { return("one") }
+ E { return("done") }
+]=], "a", 1, '"one"', { "string" }, "string")
+
+check_observed_shapes("I preempts E", [=[
+Top::|
+ I { return(true) }
+ /x/ -> Top[0] { return(7) }
+ E { return(["done"]) }
+]=], "x", 0, "true", {}, "unknown")
+
+check_observed_shapes("LE preempts E", [=[
+Top::OR{2}
+ /x/ -> Top[0] { return(7) }
+ LE { return(true) }
+ E { return(["done"]) }
+]=], "xx", 1, "true", { "number" }, "unknown")
+
+local repeated_action = 'Top::OR{2}\n /x/ -> Top[0] { return(7) }\n'
+local repeated_with_exit = repeated_action .. ' E { return(["done"]) }\n'
+check_observed_shapes("repeat below minimum", repeated_action,
+  "x", 1, "null", { "number" }, "unknown")
+check_observed_shapes("repeat below minimum with E", repeated_with_exit,
+  "x", 1, "null", { "number" }, "unknown")
+check_observed_shapes("completed repetition", repeated_action,
+  "xx", 2, "[7,7]", { "number", "number" }, "array/number")
+check_observed_shapes("completed repetition with E", repeated_with_exit,
+  "xx", 2, '["done"]', { "number", "number" }, "array/string")
+
+local single_action = 'Top::|\n /x/ -> Top[0] { return(7) }\n'
+check_observed_shapes("nonrepeat miss", single_action,
+  "z", 0, "null", {}, "unknown")
+check_observed_shapes("nonrepeat miss with E", single_action .. ' E { return(["done"]) }\n',
+  "z", 0, '["done"]', {}, "array/string")
+
+local shared_slot = [=[
+Top::|
+ -> Child[0] { return(%s) }
+ -> Child[0] { return(7) }
+Child:OR /a/
+]=]
+check_observed_shapes("disagreeing shared slot", shared_slot:format('"one"'),
+  "a", 1, '"one"', { "unknown" }, "unknown")
+check_observed_shapes("agreeing shared slot", shared_slot:format("1"),
+  "a", 1, "1", { "number" }, "number")
+
+check_observed_shapes("blind action preempts E", [=[
+Top::AND
+ => Child { return(7) }
+ E { return(["done"]) }
+Child:
+ I { return("sub") }
+]=], "x", 0, "7", {}, "unknown")
+
 check_equal(linkedspec.with_execution_observation, nil, "root has no detached derivation function")
 check_equal(linkedspec.semantic_runtime_projection, nil, "root exposes no runtime projection")
 check_equal(linkedspec._event_for_testing, nil, "root exposes no malformed-event constructor")

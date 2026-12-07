@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — reconcile Lua observed result shapes
+
+Lua observed queries compare compatible action and lifecycle returns.
+Shared slots and completed observations with insufficient entry evidence
+report conservative shapes.
+
 ## 2026-12-07 — reconcile Lua default action shapes
 
 Lua static rule queries now use the shape shared by all action branches.

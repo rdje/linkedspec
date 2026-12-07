@@ -723,9 +723,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/recognition_transaction_contract_test.jl` lines 470-800; `julia/test/recursive_observation_contract_test.jl` lines 1-381; `julia/test/repeated_action_result_contract_test.jl` lines 1-444; `julia/test/root_rule_selection_admission_test.jl` lines 1-344
   Baseline evidence: 1500 fragments / 53180 bytes; ordered range SHA-256 `fec8c6dd25fb28a6c949e576eec0371f02fba65596c9026f5040737a6808fa30`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Recognition completes repeated/cross-owner/reused/nested/discarded token diagnostics, four non-eager nodes, direct private effect/progress fixtures and false-payload carriers. Observation verifies detached nine-field records, multibyte positions, parent-entry/local-match distinctions and diagnostic propagation. Repeated results run fifteen exact roles, independent offline emitted direct/traced functions, per-hit/lifecycle/bounds distinctions and stale-family rejection. Root prefix completes twelve role bodies through diagnostics and begins runtime trace; source after344 remains unread.
-  Knowledge: Dated source and bounded coverage append to julia-recognition-transaction-admission, julia-recursive-observation-admission, explicit-or-action-result-shape-parity-gap and julia-root-rule-selection-admission. Observation home holds the exact combined replay; all previous card bytes and dated evidence remain.
-  Findings: No new confirmed defect or closure. Private effect fixtures do not prove executable graph integration; aborted-observation diagnostic checks do not alone prove the full outward record. Existing Julia .2.3/.2.7, shared restoration/observation/recursion and all prior repairs remain. No full component/canonical gate or dependency build.
+  Findings: Recognition, observation, repeated results and root-selection evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.39 - read recognition observation and repeated-result consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.39`.
@@ -741,9 +739,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/root_rule_selection_admission_test.jl` lines 345-513; `julia/test/root_rule_selection_core_test.jl` lines 1-217; `julia/test/root_rule_selection_routes_test.jl` lines 1-351; `julia/test/rule_local_cursor_contract_test.jl` lines 1-422; `julia/test/rule_local_cursor_descriptor_test.jl` lines 1-232; `julia/test/rule_local_cursor_execution_test.jl` lines 1-109
   Baseline evidence: 1500 fragments / 52652 bytes; ordered range SHA-256 `d36bb12c8c3293220c7cba6454377e5280e9acd23e10ed50a382ec661e2b67cb`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Root admission finishes exact runtime/primary/request-trace roles; core preserves structure/selection/strict-edge separation; loaded/normalized/generated/emitted routes preserve authored state and portable selection failure identity. Cursor admission executes fifteen roles and all portable diagnostics. Descriptor covers36 families, semantic edges, exact keys, logical source provenance and loaded consume behavior. Execution prefix is the eight-row parent/child fixture tuple; test bodies after109 remain unread.
-  Knowledge: Dated evidence appends to root-rule-selection admission/core/routes and rule-local-cursor admission/descriptor/execution homes. The cursor admission home records the exact combined replay and emitted-marker versus actual-execution distinction. Earlier rollout and loaded-descriptor claims remain as qualified dated evidence.
-  Findings: No new confirmed defect or closure. Loaded descriptors intentionally change logical source IDs; this is not runtime drift. The cursor emitted role checks text while separate source-emitter and root-route tests execute fresh emitted modules/processes. All prior repairs remain open. No full component/canonical gate or dependency build.
+  Findings: Root selection, descriptor and cursor route evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.40 - read root and cursor contract consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.40`.
@@ -1729,7 +1725,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `active`
   Goal: Reconcile Lua static and observed shape evidence on both hosts.
   Dependencies: .8.1/.2.
-  Children: .3.1 static defaults, .3.2 execution observations.
+  Children: .3.1 static defaults, .3.2 observed shapes, .3.3-.3.5 observed slot identity.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.3.1`
   Status: `done`
@@ -1752,10 +1748,42 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.3.2`
-  Status: `active`
+  Status: `done`
   Goal: Reconcile Lua observed slot and final shapes with compatible execution paths.
   Dependencies: .3.1.
+  Activation commit: `2562f780df5a318c63d6d0e76ba8620917fddd86`.
+  Verification tier: `focused`
+  Focused checks: Native observations, public queries, frozen responses and book on both hosts.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
   Acceptance: Complete typed observations retain exact slot identity and report unknown for unresolved result alternatives.
+  Verification: Per host, 15 RED/74 controls, 89 corrected assertions, 2,184 focused assertions and 4 book assertions. Neutral contract and rendered book pass.
+  Commit: `JULIA-STARTUP-READING.2.16.8.3.2: reconcile Lua observed result shapes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Early returns and misses inherit an incompatible default.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Observation copies one edge and entry descriptor.
+  - [x] **FIX** — Compare compatible returns and check minimum entry evidence.
+  - [x] **ADDRESSED (verified)** — Ambiguous results and shared slots report unknown.
+  - [x] **NO REGRESSION** — Native results, complete repeats and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated. Topology repairs have separate owners.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.3.3`
+  Status: `active`
+  Goal: Accept Lua native direct-edge slot events.
+  Dependencies: .3.2. Before .2.16.2.
+  Evidence: `Top -> Child` on x returns 7 and emits Child[0]; the indexed-only lookup rejects it on both hosts.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.3.4`
+  Status: `pending`
+  Goal: Correlate Lua compiled positions across filtered slots.
+  Dependencies: .3.3. Before .2.16.2.
+  Evidence: Selecting Child[1] after a filtered cross-rule parent returns 7; lookup by public ordinal rejects it.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.3.5`
+  Status: `pending`
+  Goal: Admit genuine Lua structural slot events.
+  Dependencies: .3.4. Before .2.16.2.
+  Evidence: Regex-only AND on ab returns "done" and emits Top[0]/[1]; absent edge relations reject both.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4`
   Status: `pending`

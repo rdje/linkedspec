@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile Lua observed value shapes on both hosts.
+Reconcile Lua observed slot identity on both hosts.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.3.1 reconciles Lua static result shapes across action branches.
+JULIA-STARTUP-READING.2.16.8.3.2 reconciles Lua observed slot and final shapes.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.3.2 reproduces Lua observed slot and final shape discrepancies on PUC Lua and LuaJIT.
+JULIA-STARTUP-READING.2.16.8.3.3 repairs Lua observation of the exact slot used by a direct edge.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.3.2 — Reconciles compatible Lua returns and slot shapes on both hosts.
 - JULIA-STARTUP-READING.2.16.8.3.1 — Reports common Lua static defaults and retains repetition arrays on both hosts.
 - JULIA-STARTUP-READING.2.16.8.9 — Publishes separate Perl regex ranges for declarations sharing a line.
 - JULIA-STARTUP-READING.2.16.8.8 — Correlates compiled and published Perl regex indices across filtered matchers.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8.3.2 reproduces Lua observed slot and final shape di
 - JULIA-STARTUP-READING.2.16.9.3 — Retains Julia regex-only AND miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.9.6 — Retains Rust single-slot AND action miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.9.5 — Retains Dart AND action miss values and cursors after LX.
-- JULIA-STARTUP-READING.2.16.9.2 — Retains Lua AND action miss values and cursors after LX on both hosts.
 
 ## History
 

@@ -164,22 +164,51 @@ local function maps_for(projection)
       end
     end
   end
-  local edge_for_selection = {}
+  local edges_by_selection = {}
   for _, item in ipairs(projection.relations) do
     if item.kind == "selects_regex" then
       local edge = record_by_id[item.from_id]
       if edge ~= nil and edge.kind == "edge" and type(edge.owner_id) == "string" and
           type(item.to_id) == "string" then
-        local selections = edge_for_selection[edge.owner_id]
+        local selections = edges_by_selection[edge.owner_id]
         if selections == nil then
           selections = {}
-          edge_for_selection[edge.owner_id] = selections
+          edges_by_selection[edge.owner_id] = selections
         end
-        if selections[item.to_id] == nil then selections[item.to_id] = edge end
+        local edges = selections[item.to_id]
+        if edges == nil then
+          edges = {}
+          selections[item.to_id] = edges
+        end
+        edges[#edges + 1] = edge
       end
     end
   end
-  return record_by_id, rule_by_name, slot_by_rule, edge_for_selection
+  return record_by_id, rule_by_name, slot_by_rule, edges_by_selection
+end
+
+local function result_candidates(records, result_rule, fail)
+  local shapes = { required_shape(result_rule, fail, "Final result rule has no value shape") }
+  local has_exit = false
+  local blind_edges = {}
+  for _, item in ipairs(records) do
+    if item.owner_id == result_rule.id then
+      if item.kind == "lifecycle" then
+        shapes[#shapes + 1] = required_shape(item, fail, "Lifecycle has no value shape")
+        has_exit = has_exit or item.facts.marker == "E"
+      elseif item.kind == "edge" and item.facts.ownership == "blind" then
+        blind_edges[#blind_edges + 1] = item
+      end
+    end
+  end
+  local action_may_preempt_exit = has_exit and not result_rule.facts.is_repetition
+  if action_may_preempt_exit then
+    -- Blind actions can return without a slot-selection event.
+    for _, edge in ipairs(blind_edges) do
+      shapes[#shapes + 1] = required_shape(edge, fail, "Blind edge has no value shape")
+    end
+  end
+  return shapes, has_exit, action_may_preempt_exit
 end
 
 function M.derive(projection, events, fail)
@@ -197,7 +226,7 @@ function M.derive(projection, events, fail)
     invalid(fail, "Completed execution observation must contain exactly one final rule result")
   end
 
-  local record_by_id, rule_by_name, slot_by_rule, edge_for_selection = maps_for(projection)
+  local record_by_id, rule_by_name, slot_by_rule, edges_by_selection = maps_for(projection)
   local final = observed[#observed]
   local result_rule = rule_by_name[final.rule_label]
   if result_rule == nil then
@@ -210,22 +239,19 @@ function M.derive(projection, events, fail)
   if spec.facts.entry_rule_id ~= result_rule.id then
     invalid(fail, "Observed final result does not belong to the selected entry rule")
   end
-  local result_shape = required_shape(result_rule, fail, "Final result rule has no value shape")
+  local result_shapes, has_exit, action_may_preempt_exit = result_candidates(projection.records, result_rule, fail)
+  local minimum_entry_selections = 0
+  if result_rule.facts.edge_ownership == "action" then
+    if result_rule.facts.is_repetition then
+      minimum_entry_selections = result_rule.facts.rep_min
+    elseif not has_exit or result_rule.facts.family == "and" then
+      -- A non-repeating choice can run E even when it selects no slot.
+      minimum_entry_selections = 1
+    end
+  end
 
-  projection.records[#projection.records + 1] = record(
-    EXECUTION_ID,
-    "execution",
-    "caller observation",
-    SPEC_ID,
-    0,
-    nil,
-    json.harray({
-      input_identity = final.input_identity,
-      status = "succeeded",
-      result_shape = result_shape,
-    })
-  )
-
+  local entry_selections = 0
+  local result_shape
   for index, event in ipairs(observed) do
     local order = index - 1
     local name
@@ -244,22 +270,34 @@ function M.derive(projection, events, fail)
         invalid(fail, "Observed regex slot '" .. event.target_rule .. "[" .. event.regex_index ..
           "]' does not exist in the semantic index")
       end
-      local selections = edge_for_selection[selecting_rule.id]
-      local edge = selections ~= nil and selections[slot.id] or nil
-      if edge == nil then
+      local selections = edges_by_selection[selecting_rule.id]
+      local edges = selections ~= nil and selections[slot.id] or nil
+      if edges == nil then
         invalid(fail, "Observed selecting rule '" .. event.rule_label ..
           "' does not select regex slot '" .. event.target_rule .. "[" .. event.regex_index .. "]'")
       end
       name = "slot selected"
       source = slot.source == json.null and nil or slot.source
-      shape = required_shape(edge, fail, "Observed selection edge has no value shape")
+      local slot_shapes = {}
+      for offset, edge in ipairs(edges) do
+        slot_shapes[offset] = required_shape(edge, fail, "Observed selection edge has no value shape")
+      end
+      shape = static_projection._common_value_shape(slot_shapes)
       evidence_id = slot.id
+      if selecting_rule.id == result_rule.id then
+        entry_selections = entry_selections + 1
+        if action_may_preempt_exit then result_shapes[#result_shapes + 1] = shape end
+      end
     else
       if index ~= #observed then
         invalid(fail, "Rule-result event must be the final observation event")
       end
       name = "rule result"
       source = result_rule.source == json.null and nil or result_rule.source
+      -- A final event also describes runs that stop below the required minimum.
+      result_shape = static_projection._common_value_shape(
+        entry_selections >= minimum_entry_selections and result_shapes or {}
+      )
       shape = result_shape
       evidence_id = result_rule.id
     end
@@ -282,6 +320,19 @@ function M.derive(projection, events, fail)
     )
   end
 
+  projection.records[#projection.records + 1] = record(
+    EXECUTION_ID,
+    "execution",
+    "caller observation",
+    SPEC_ID,
+    0,
+    nil,
+    json.harray({
+      input_identity = final.input_identity,
+      status = "succeeded",
+      result_shape = result_shape,
+    })
+  )
   projection.snapshot.has_execution = true
   return static_projection._freeze_derived_projection(projection, fail)
 end

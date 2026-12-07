@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — reconcile Lua observed result shapes
+
+Typed Lua observations compare all compatible edge shapes and reconcile
+entry and lifecycle return paths. PUC Lua and LuaJIT each reproduced
+fifteen discrepancies. Direct, filtered and structural slot rejections
+have focused owners in `.2.16.8.3.3` through `.2.16.8.3.5`.
+
 ## 2026-12-07 — reconcile Lua default action shapes
 
 Static rule projection reuses full-descriptor shape agreement. PUC Lua

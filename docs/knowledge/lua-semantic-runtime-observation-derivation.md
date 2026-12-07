@@ -9,6 +9,8 @@ answers:
   - "does Lua with_execution_observation hash the input"
   - "how does Lua validate selecting rule and regex slot topology"
   - "where do Lua observed event source and value shape come from"
+  - "why can a Lua observed result differ from the static default shape"
+  - "which genuine Lua slot events are rejected by the observation projector"
   - "does Lua observed-index derivation mutate the base index"
   - "what records and relations does Lua observed-index derivation add"
   - "what is the Lua runtime_events response digest"
@@ -42,11 +44,29 @@ Six original missing-field fixtures supplied a table where they intended to omit
 `LUA-STARTUP-READING.2.34.1` removes those keys explicitly and preserves the distinct false, null and table controls.
 
 Authority is exactly one fresh detached materialization of the immutable static projection plus detached JSON
-from each protected event. Slot source comes from the selected regex-slot record and slot value shape comes from
-the selecting edge. Final source and result shape come from the selected static entry rule. The derivation module
+from each protected event. Slot source comes from the selected regex-slot record. The slot shape comes from
+agreement among compatible edges. Final source comes from the selected static entry rule. The final shape compares
+its static default with lifecycle returns and, where an action can preempt `E`, compatible action returns.
+Fewer entry selections than the minimum needed for the action path give `unknown`. An ordinary Lua choice can
+run `E` even with no selected slot. The derivation module
 does not parse, validate, or compile source; execute a target; enable trace or diagnostics; install a sink; hash
 input; read a path or environment; inspect a host result; or receive retained source/compiler/staged/generated/
 runtime authorities.
+
+On clean `2562f780d`, `graph.spec` returned `"first"` for input `a`, while the observed execution and final
+event reported the declared `E` shape of array of strings. A positive-minimum repeat returned null below its
+bound but reported an array. Matching two actions against the same target slot used the first shape without
+establishing which action supplied the value. `JULIA-STARTUP-READING.2.16.8.3.2` corrects these cases on both Lua
+ABIs in the focused runtime projection test, including early `I`, `LE`, and blind action controls.
+
+The same native probe found three independent topology rejections:
+
+- `.2.16.8.3.3` owns `Top -> Child` with a return of 7 for `x`. Typed `Child[0]` is rejected because the
+  direct edge publishes a rule dispatch without `selects_regex`.
+- `.2.16.8.3.4` owns `Top -> Child[1]` with a filtered cross-rule parent at compiled slot 0. Typed `Child[1]`
+  for `y` is rejected because the public structural slot is numbered 0.
+- `.2.16.8.3.5` owns a regex-only `Top::AND` with `/a/`, `/b/`, and `E { return("done") }`. Native input
+  `ab` returns `"done"` and emits both self slots. Static topology has no selecting edge for these slots.
 
 The derived projection sets `snapshot.has_execution=true`, adds canonical `execution:0`, ordered
 `event:execution:0:N` records, and one `observed_as` relation per event. Relation evidence points to the selected

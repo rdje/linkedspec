@@ -210,6 +210,8 @@ local function common_shape(shapes)
   return shapes[1]
 end
 
+M._common_value_shape = common_shape
+
 local expression_shape
 
 local function return_shape(expression)

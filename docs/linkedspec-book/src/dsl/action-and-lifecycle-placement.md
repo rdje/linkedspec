@@ -123,6 +123,50 @@ In the mixed choice, input `x` returns `"one"` and input `y` returns `7`.
 The mixed repetition returns `[7, 7]` for `yy`. With the shown `E` block,
 the same input returns `["done"]`.
 
+### Observed result shapes in Lua
+
+An action can return before the exit hook runs. The observed execution
+and final event report `unknown` when the possible return paths disagree.
+The slot event still reports the shape shared by compatible actions for
+that slot. With a required repetition, a final event can describe a miss
+below the minimum, even when its status is `succeeded`.
+
+```lua
+local linkedspec = require("linkedspec")
+
+local source = [=[
+Top::AND
+ /a/ -> Top[0] { return("first") }
+ E { return(["done"]) }
+]=]
+local parsed = linkedspec.parse_spec(source)
+linkedspec.validate_spec(parsed)
+local engine = linkedspec.runtime_engine(linkedspec.compile_spec(parsed))
+local events = {}
+local result = linkedspec.runtime_parse(engine, "a", {
+  semantic_observation_sink = function(event) events[#events + 1] = event end,
+})
+assert(result.value == "first" and result.cursor_char_offset == 1)
+
+local base = linkedspec.semantic_index(source, {
+  logical_name = "observed-shapes.spec",
+  source_detail_ceiling = "none",
+})
+local observed = base:with_execution_observation(events)
+local request = linkedspec.semantic_query_request("list", {
+  record_kinds = { "execution", "event" },
+})
+local records = observed:query(request).records
+assert(records[1].facts.result_shape.kind == "unknown")
+assert(records[2].facts.value_shape.kind == "string")
+assert(records[3].facts.value_shape.kind == "unknown")
+```
+
+In `OR{2}` with one available `x` match and an action that returns a
+number, input `x` returns `null` at cursor 1. Its one slot event has number
+shape, and the final event has `unknown` shape. Input `xx` completes the
+repetition and has an observed result shape of an array of numbers.
+
 ### Direct edges in Perl observations
 
 ```spec
