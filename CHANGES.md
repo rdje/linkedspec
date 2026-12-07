@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — correlate mixed Julia regex slots
+
+Julia semantic queries retain structural slots after cross-rule parent
+matchers. An indexed edge points to the exact public occurrence.
+
 ## 2026-12-07 — validate complete Julia MCP handles and digests
 
 Julia rejects malformed MCP handles before decoded lookup and validates complete source digests.

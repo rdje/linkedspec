@@ -2272,6 +2272,51 @@ by `semantic_query_neutral`, and both enter one validator/evaluator. Each reques
 detached static projection; its detached snapshot also supplies rejected envelopes before valid requests enter the
 kernel. `semantic_capabilities(index)` is the canonical capabilities request through that same seam.
 
+Julia assigns semantic regex-slot IDs in the order of the structural slots
+reported for each rule. A cross-rule parent matcher consumes a compiled
+position used by selectors but has no structural slot record of its own.
+The query resolves a numeric selector through the compiled position to the
+published slot ID. Duplicate patterns retain distinct source references.
+A cross-rule edge selecting an unreported parent matcher still reports its rule dispatch.
+The source scanner groups authored members by line, so a line with more than
+one regex can give incomplete slot records. Write one regex per authored line
+to query every structural occurrence.
+
+```julia
+using LinkedSpecJulia
+
+source = """
+Top::
+ /a/ -> Child { return(match_text()) }
+ /b/
+Child::
+ /a/
+Selector::
+ /x/ -> Top[1] { return(match_text()) }
+"""
+index = semantic_index(
+    source;
+    logical_name = "mixed-slots.spec",
+    source_detail_ceiling = SemanticSourceTextDetail,
+)
+selection = SemanticQuery(
+    SemanticQueryRelationsOperation;
+    subjects = ("edge:rule:Selector:0",),
+    relation_kinds = ("selects_regex",),
+)
+relation = only(to_json(semantic_query(index, selection))["relations"])
+@assert relation["to_id"] == "regex:rule:Top:0"
+
+lookup = SemanticQuery(
+    SemanticQueryGetOperation;
+    subjects = (relation["to_id"],),
+    source = SemanticQuerySource(; detail = SemanticSourceTextDetail),
+)
+slot = only(to_json(semantic_query(index, lookup))["records"])
+@assert slot["facts"]["pattern"] == "b"
+@assert slot["source"]["excerpt"] == "/b/"
+```
+
 Julia explains each successful entry selection, including single-rule specs
 and specs with user-defined functions. The decision names the selected rule.
 Two ordered steps expose the selection basis and rule ID. Text detail shows

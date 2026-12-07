@@ -237,3 +237,108 @@ end
         @test !occursin(forbidden, implementation)
     end
 end
+
+@testset "Mixed authored and compiled regex slots" begin
+    parent = "/a/ -> Child { return(match_text()) }"
+    second_parent = "/c/ -> OtherChild { return(match_text()) }"
+    self_edge = "/b/ -> Top[1] { return(match_text()) }"
+    children = "Child::\n /a/\nOtherChild::\n /c/\n"
+    options = (; logical_name = "mixed-regex-slots.spec", source_detail_ceiling = SemanticSourceTextDetail)
+
+    function query(index, operation; subjects = String[], record_kinds = String[], relation_kinds = String[])
+        request = Dict{String,Any}(
+            "contract" => "linkedspec-semantic-query-v1",
+            "operation" => operation,
+            "subjects" => subjects,
+            "record_kinds" => record_kinds,
+            "relation_kinds" => relation_kinds,
+            "direction" => "outgoing",
+            "page" => Dict("after_id" => nothing, "limit" => 100),
+            "budget" => Dict("max_records" => 100, "max_relations" => 200, "max_depth" => 4),
+            "source" => Dict("detail" => "text", "include_content_digest" => true),
+        )
+        return to_json(semantic_query_neutral(index, request))
+    end
+
+    function check_source(record, source, line, excerpt)
+        lines = split(source, '\n')
+        byte_start = sum(ncodeunits(part) + 1 for part in lines[1:(line - 1)]) + 1
+        span = record["source"]["span"]
+        @test record["source"]["excerpt"] == excerpt
+        @test (span["start_byte"], span["end_byte"]) == (byte_start, byte_start + ncodeunits(excerpt))
+        @test (span["start_line"], span["start_column"]) == (line, 2)
+    end
+
+    for (name, members, patterns, retained, input) in (
+        ("parent first", [parent, "/b/"], ["a", "b"], [(1, "b")], "a"),
+        ("slot first", ["/b/", parent], ["b", "a"], [(0, "b")], "a"),
+        ("interleaved", ["first = /é/", parent, "second = /é/", second_parent, "/b/"],
+         ["é", "a", "é", "c", "b"], [(0, "é"), (2, "é"), (4, "b")], "c"),
+        ("multiple parents", [parent, second_parent, "/b/"],
+         ["a", "c", "b"], [(2, "b")], "c"),
+        ("self-indexed", [parent, self_edge], ["a", "b"], [(1, "b")], "b"),
+    )
+        @testset "$name" begin
+            source = "Top::\n " * join(members, "\n ") * "\n" * children
+            compiled = compile_spec(parse_spec_with_staged_user_function_definitions(source))
+            top = compiled.rules_by_label["Top"]
+            @test top.regex_patterns == patterns
+            @test [slot.regex_index for slot in top.regex_slots] == collect(0:(length(patterns) - 1))
+            @test runtime_execute(LinkedSpecRuntimeEngine(compiled), input).value == input
+            index = try
+                semantic_index(source; options...)
+            catch error
+                error
+            end
+            @test index isa SemanticIndex
+            if index isa SemanticIndex
+                listed = query(index, "list"; record_kinds = ["regex_slot"])
+                @test listed["ok"]
+                records = filter(record -> record["owner_id"] == "rule:Top", listed["records"])
+                @test length(records) == length(retained)
+                for (offset, (record, (compiled_index, pattern))) in enumerate(zip(records, retained))
+                    @test record["id"] == "regex:rule:Top:$(offset - 1)"
+                    @test record["order"] == record["facts"]["authored_index"] == offset - 1
+                    @test record["facts"]["pattern"] == pattern
+                    check_source(record, source, compiled_index + 2, members[compiled_index + 1])
+                end
+                if name == "self-indexed"
+                    edge = top.action_edges[2]
+                    @test (edge.regex_index, edge.child_regex_index) == (1, 1)
+                    selected = query(index, "relations"; subjects = ["edge:rule:Top:1"],
+                                     relation_kinds = ["dispatches_to", "selects_regex"])
+                    @test [(item["kind"], item["to_id"]) for item in selected["relations"]] ==
+                          [("selects_regex", "regex:rule:Top:0")]
+                end
+            end
+        end
+    end
+
+    @testset "Indexed selectors use the published duplicate occurrence" begin
+        target = "Top::\n /a/ -> Child { return(match_text()) }\n first = /a/\n second = /a/\n" * children
+        selector = "Selector::\n /x/ -> Top[1] { return(match_text()) }\n" *
+                   " /y/ -> Top[2] { return(match_text()) }\n /z/ -> Top[0] { return(match_text()) }\n"
+        for (source, first_slot_line) in ((target * selector, 3), (selector * target, 7))
+            compiled = compile_spec(parse_spec_with_staged_user_function_definitions(source))
+            @test [edge.child_regex_index for edge in compiled.rules_by_label["Selector"].action_edges] == [1, 2, 0]
+            @test [runtime_execute(LinkedSpecRuntimeEngine(compiled), input; top_rule = "Selector").value
+                   for input in ("x", "y", "z")] == ["x", "y", "z"]
+            index = semantic_index(source; options...)
+            for (offset, excerpt) in enumerate(("first = /a/", "second = /a/"))
+                edge_id = "edge:rule:Selector:$(offset - 1)"
+                expected = "regex:rule:Top:$(offset - 1)"
+                selected = query(index, "relations"; subjects = [edge_id], relation_kinds = ["selects_regex"])
+                @test selected["ok"]
+                @test [item["to_id"] for item in selected["relations"]] == [expected]
+                found = query(index, "get"; subjects = [expected])
+                @test found["ok"]
+                check_source(only(found["records"]), source, first_slot_line + offset - 1, excerpt)
+            end
+            hidden = query(index, "relations"; subjects = ["edge:rule:Selector:2"],
+                           relation_kinds = ["dispatches_to", "selects_regex"])
+            @test hidden["ok"]
+            @test [(item["kind"], item["to_id"]) for item in hidden["relations"]] ==
+                  [("dispatches_to", "rule:Top")]
+        end
+    end
+end

@@ -2305,12 +2305,14 @@ a regex-slot target shape and a `selects_regex` relation. A substring inside
 selector repair and supported-route/public proof. Exact controls and source
 mechanism: `docs/knowledge/julia-semantic-authored-selector-gap.md`.
 
-**Known Julia limitation — mixed regex-slot correlation:** a valid rule with a
-cross-rule matcher before a standalone structural slot executes normally but
-can fail semantic-index construction. The projector compares filtered authored
-slots against an unfiltered compiled-pattern prefix. Reversing those members
-succeeds in the measured control. Julia `.2.16.1/.2` own implementation and
-supported-route/public proof.
+**Julia correlates mixed regex slots.** A standalone slot after a cross-rule
+parent matcher retains its authored source and structural order. Numeric
+selectors resolve to the published occurrence, including duplicate patterns and
+forward references. Source construction, native execution and queries pass
+focused checks. Julia `.2.16.2` owns independent carrier verification.
+Julia `.2.16.3` owns the remaining same-line case, where a second authored regex
+can be omitted. Julia `.2.16.4` owns runtime observation, where an event can be
+rejected when its compiled slot index differs from its public record order.
 
 **Julia entry explanations:** Julia returns the selected rule and two ordered
 steps for every successful entry selection. This includes single-rule specs

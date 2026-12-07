@@ -8,11 +8,14 @@ answers:
   - does a single-rule Julia semantic index explain entry selection
   - does Julia preserve out-of-range regex slot diagnostics in semantic queries
   - which tasks fix Julia mixed semantic slots and conditional entry explanations
-date: 2026-09-11
-status: confirmed public semantic construction and explainability limitations; repairs pending
+  - how do Julia semantic selectors resolve compiled slots to public IDs
+  - why does Julia semantic introspection omit regexes that share a line
+  - why does Julia observation reject a real mixed regex slot event
+date: 2026-12-07
+status: mixed static order and entry explanations repaired; same-line and observed identity defects scheduled
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
-reverify: "Run both managed blocks below; no source repair or counterpart/MCP recurrence is claimed."
+reverify: "Run the December 7 focused static query command below. The original managed controls describe their historical checkout."
 ---
 
 ## Mixed structural slot and parent matcher order
@@ -33,6 +36,49 @@ matchers and structural slots in different rules and do not cover this mixed ord
 Repair `.2.16.1` must reconcile actual typed ownership/index semantics, not delete
 compiler evidence or change expected ordering to bless the current rejection.
 `.2.16.2` owns supported carriers, transport, counterpart census and public proof.
+
+### December 7 static repair
+
+The compiled regex-slot metadata records the authored line, optional name and
+zero-based compiled position. Julia checks the scanned matcher against that
+metadata and the corresponding pattern. Public IDs still count retained
+structural slots. After registering every rule, the projector maps numeric
+selectors through their verified compiled positions to those public IDs.
+An indexed cross-rule edge targeting an unreported parent exposes its rule
+dispatch. Duplicate pattern text cannot redirect a relation to a sibling.
+
+The focused graph suite observes ten failures and 50 controls at
+`ba668591e`. All 106 new assertions pass after repair, including exact
+Unicode byte ranges and the authored lines of duplicate slots selected by
+forward and backward references. The directly affected Julia suites pass
+1,633 existing assertions and retain all twenty frozen semantic-query
+responses. The neutral oracle and the runnable book example agree. Verify the
+focused graph through the ordinary source-driven API:
+
+```bash
+bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT=pwd(); include("julia/test/semantic_index_static_graph_test.jl")'
+bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py
+```
+
+### Remaining typed source and observation defects
+
+- **.2.16.3, same-line regexes.** With `Top::` followed by ` /b/ /c/`, the
+  compiler retains both patterns and the public index reports only b with
+  excerpt `/b/ /c/`. Replacing the line with
+  ` /b/ /a/ -> Child { return(match_text()) }` and declaring Child's `/a/`
+  yields two compiled patterns and zero public Top slots. The static scanner
+  stores one regex per physical line and applies the line's edge ownership
+  to it. Repair needs occurrence-level source ranges and typed ownership.
+- **.2.16.4, observed slot identity.** With Top rules
+  `/a/ -> Child { return(match_text()) }` and
+  `/b/ -> Top[1] { return(match_text()) }`, plus Child's `/a/`,
+  `runtime_execute` on b succeeds and emits Top slot1. The source-built
+  index publishes b as `regex:rule:Top:0`. Pass the events from
+  `semantic_observation_sink` to `with_execution_observation` and it returns
+  `semantic_index_invalid_observation` for the genuine Top[1] event.
+  `SemanticRuntimeProjection.jl` builds the lookup with each public record's
+  order and probes it with the event's compiled index. Fix that bridge before
+  the independent .2.16.2 carrier pass.
 
 ## Conditional entry explanations at the reading checkpoint
 
@@ -77,11 +123,15 @@ The seven cases contain three limitation cases and four comparison controls.
 Fresh eleven-suite semantic composition passes1,286 assertions, including runtime
 capture66 and immutable observation projection157; the prior nine suites contribute
 1,063. Neutral semantic validation stays six fixture groups, twenty queries and128
-mutations at rollout9/0/admission6/0. Finite success does not close either new repair,
-shared budget `.82`, source correlation `.2.15`, or any prior owner. No new emitted,
+mutations at rollout9/0/admission6/0. At that checkpoint both repairs, shared
+budget `.82`, source correlation `.2.15` and prior owners remained open. No new emitted,
 reconstructed, MCP or other-backend result is claimed.
 
-## Exact managed controls
+## Exact managed controls at the September checkpoint
+
+The assertions below are the original reading evidence. Replay them against
+the checkpoint library identified above. The repaired behavior uses the
+December 7 focused command.
 
 ```bash
 bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no - <<'JL'

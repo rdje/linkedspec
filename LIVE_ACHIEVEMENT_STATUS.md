@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Correlate mixed Julia structural regex slots with their authored identities.
+Correlate Julia runtime observation indices with static semantic slot records.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.4.1 validates complete MCP handles and source digests.
+JULIA-STARTUP-READING.2.16.1 correlates mixed static regex slots and selector relations.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.1 replays mixed structural and parent regex matcher ordering.
+JULIA-STARTUP-READING.2.16.4 verifies a genuine mixed-slot runtime event against its published slot.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.1 — Correlates mixed static slots and resolves selectors to exact authored occurrences.
 - JULIA-STARTUP-READING.2.4.1 — Rejects malformed handles and source digests at the MCP schema boundary.
 - JULIA-STARTUP-READING.2.5.3 — Rejects malformed progressive IDs and top names during action compilation.
 - JULIA-STARTUP-READING.2.5.1 — Rejects malformed progressive host IDs, tops and fingerprints.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.1 replays mixed structural and parent regex matcher o
 - DART-STARTUP-READING.2.21.1 — Detaches JSON rejection evidence and handles unsupported native values.
 - SUPPORTING-SOURCE-READING.2.16.3 — Records the private RGX return receipt and exact LinkedSpec adoption commit.
 - SUPPORTING-SOURCE-READING.2.16.2 — Adopts the published RGX fix and verifies the normal matcher.
-- SUPPORTING-SOURCE-READING.2.16.2.2 — Verifies the published RGX fix and all seven controls in isolation.
 
 ## History
 

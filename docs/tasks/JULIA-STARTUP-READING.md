@@ -550,9 +550,9 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; eleven existing semantic source/outcome/static/call/query/observation suites; seven independent typed/runtime/public controls; neutral contract; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading/defect-intake evidence; no source, normative public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes rejected-query envelopes, cursor freezing, raw/typed checked integer conversion and distinct immutable object/array conversion. Runtime derivation validates compiled/unobserved base, typed closed event topology, final entry/result and exact byte/hex input identity; source/shapes derive from retained static slots/edges/rules and produce a fresh frozen index without target execution. Static prefix builds compiled/failed graphs, preserves native/fallback diagnostics, correlates typed edge/lifecycle ownership and grouped authored members, and defines exact line ranges. Mixed slot filtering is incorrectly paired with an unfiltered compiled prefix; entry explanations depend on unrelated function/rule-count gates. Remaining static scanner/shape/canonicalization helpers are unread.
-  Knowledge: New docs/knowledge/julia-semantic-static-correlation-gaps.md preserves all seven sources and67-assertion replay. Existing static-plan, observation-derivation, query-public and native-failure facts gain dated evidence without erasing earlier claims.
-  Findings: New .2.16.1/.2 own mixed-slot correlation; .2.17.1/.2 own entry-explanation contract impact and implementation. Startup .23 receives positive Julia failure-class evidence, not closure. Shared .82, Julia .2.15 and every earlier repair remain pending. No other-backend, reconstructed/emitted or MCP recurrence is claimed.
+  Comprehension: Completed query-envelope freezing and observed-index validation, then read the static success/failure graph and source correlation through line954.
+  Knowledge: `docs/knowledge/julia-semantic-static-correlation-gaps.md` retains seven sources and67 assertions. The narrative epoch below preserves the full findings, limits and other card updates.
+  Findings: .2.16 and .2.17 own mixed slots and entry explanations. Startup .23 receives failure-class controls. Prior repairs and other routes stay open.
   Commit: `JULIA-STARTUP-READING.1.28 - read semantic projections and own mixed slot and entry gaps`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.28`.
@@ -568,7 +568,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing source emitter and four semantic source/outcome/static suites; seven independent typed/runtime/public selector controls; neutral semantic/generated contracts; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes static member scanning, selector inference, entry explanations, bounded literal/container/callable shape inference, neutral modes, byte-safe source registration, canonical graph ordering, percent-escaped names and recursive frozen/detached storage. Full emitter validates contract before compiled state and plan, derives ten family policies, forwards invocation-local authorities/sinks, preserves selected callback/control failures and translates typed runtime errors. Effective ordered AST becomes canonical JSON and ASCII-hex payload/identity; emitted modules validate before reconstruction. Spec AST prefix defines line/byte spans, callable signatures and staged-job fields; constructor suffix remains unread.
+  Comprehension: Finished static scanning, facts, source references and freezing. Read the emitter contract, ten families, authority forwarding and reconstruction, with the AST span/signature prefix. Full evidence remains in the narrative epoch below.
   Knowledge: New docs/knowledge/julia-semantic-authored-selector-gap.md preserves seven exact sources and99 assertions; static-plan and generated-source-scaffold facts gain dated source/proof reconciliation.
   Findings: New .2.18.1/.2 owns typed authored selector identity and public recurrence. Three valid unindexed edges are reported as indexed because unrelated member text matches a target/index substring; four controls distinguish actual zero/nonzero and different-index spelling. Every prior Julia/shared/startup repair remains pending. No new counterpart, reconstructed/observed or MCP recurrence is claimed.
   Commit: `JULIA-STARTUP-READING.1.29 - complete semantic and emitter reading and own selector projection`.
@@ -1573,28 +1573,54 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16`
-  Status: `pending`
-  Goal: Correlate mixed structural regex slots and cross-rule parent matchers without positional mismatch.
-  Dependencies: Startup .3/.4/.5 and .1.28 diagnostic intake.
-  Evidence: Top with /a/ -> Child before standalone /b/ compiles and executes to "a" but semantic_index rejects authored/compiled regex-slot identity. Reversing these members permits semantic construction. SemanticStaticProjection748-769 filters parent matchers from authored slots then compares retained slots against the unfiltered compiled.regex_patterns prefix.
-  Children: .2.16.1 implementation and independent ordering proof; .2.16.2 supported-route/public proof.
-  Acceptance: Correlate by actual typed slot ownership and preserve both authored identity and runtime index semantics. Do not delete compiler matcher evidence or adapt expected order to conceal the mismatch. Keep ordinary/duplicate/self-indexed and cross-rule cases correct.
-  Verification: `pending` repair; exact .1.28 controls remain dated diagnostic evidence.
+  Status: `active`
+  Goal: Correlate public structural slots with typed compiled occurrences.
+  Dependencies: Startup .3/.4/.5 and .1.28.
+  Evidence: `docs/knowledge/julia-semantic-static-correlation-gaps.md`.
+  Children: .1 static repair, .2 carrier proof, .3 same-line slots, .4 observations.
+  Acceptance: Preserve authored source, runtime indices and public record identities.
+  Verification: .1 focused. .2 follows .3/.4.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.1`
-  Status: `pending`
-  Goal: Repair mixed Julia static regex-slot source/identity correlation.
-  Dependencies: Startup prerequisites and .1.28 committed.
-  Acceptance: Add independent RED/GREEN parent-first/slot-first/interleaved/multiple-parent/duplicate-pattern/self-indexed controls, comparing authored ranges and typed compiled target indices with public semantic records/relations. Preserve runtime values and every existing fixture digest; split any required shared slot-contract decision before implementation.
+  Status: `done`
+  Activation commit: `ba668591e903ad5d239b4dd541764b57d99b90d5`.
+  Verification tier: `focused`
+  Focused checks: Static graph, public queries, runtime controls, neutral and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve ordinary, reordered, duplicate and self-indexed occurrences and sources.
+  Verification: 10 RED/50 controls; 106 new and 1633 direct Julia assertions. Exact frozen responses and book.
+  Commit: `JULIA-STARTUP-READING.2.16.1: correlate mixed structural regex slots`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Mixed source rejects or links the wrong slots.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Filtered order used as compiled identity.
+  - [x] **FIX** — Correlate typed occurrences and resolve public IDs.
+  - [x] **ADDRESSED (verified)** — Source and selector assertions pass.
+  - [x] **NO REGRESSION** — Native results and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+
+- ID: `JULIA-STARTUP-READING.2.16.2`
+  Status: `deferred`
+  Goal: Recur mixed-slot semantic construction through supported carriers and transport.
+  Dependencies: .2.16.1/.3/.4 and startup prerequisites.
+  Acceptance: Prove typed/raw-neutral, reconstructed/generated/observed and MCP routes, census counterparts, sync book/Knowledge and run canonical public proof.
   Verification: `pending`
   Commit: `pending`
 
-- ID: `JULIA-STARTUP-READING.2.16.2`
+- ID: `JULIA-STARTUP-READING.2.16.3`
   Status: `pending`
-  Goal: Recur mixed-slot semantic construction through supported carriers and transport.
-  Dependencies: .2.16.1 and startup prerequisites.
-  Acceptance: Verify native typed/raw-neutral queries, supported reconstructed/generated/observed indexes and MCP with independent slot/source expectations. Census counterparts without assumed parity, update public/Knowledge evidence and run designated canonical admission/public proof before closure.
+  Goal: Preserve every structural regex sharing an authored line.
+  Dependencies: .2.16.1.
+  Acceptance: Exact token spans and parent ownership. See mixed-slot Knowledge card.
+  Verification: `pending`
+  Commit: `pending`
+
+- ID: `JULIA-STARTUP-READING.2.16.4`
+  Status: `pending`
+  Goal: Resolve observed compiled indices to public regex-slot records.
+  Dependencies: .2.16.1.
+  Acceptance: Genuine mixed-slot events produce exact evidence. See mixed-slot Knowledge card.
   Verification: `pending`
   Commit: `pending`
 
@@ -2161,7 +2187,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.1` | `pending` | Correlate mixed structural and parent regex slots. |
+| 1 | `JULIA-STARTUP-READING.2.16.4` | `pending` | Correlate runtime events with the same published slots. |
 
 ## Decisions
 

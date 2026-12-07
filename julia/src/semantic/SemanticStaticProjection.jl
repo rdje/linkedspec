@@ -70,7 +70,7 @@ end
 
 struct _SemanticStaticScannedMember
     range::_SemanticStaticSourceRange
-    regex::Union{Nothing,String}
+    regex::Union{Nothing,BodyElement}
     regex_flags::String
     edges::Tuple
     lifecycle::Union{Nothing,String}
@@ -148,6 +148,8 @@ function _build_compiled_semantic_static_projection(
     records = Dict{String,Any}[]
     relations = Dict{String,Any}[]
     record_sources = Dict{String,Union{Nothing,String}}()
+    slot_ids = Dict{Tuple{String,Int},String}()
+    pending_selections = Tuple{String,Tuple{String,Int},Int}[]
     definition_order = [
         _semantic_static_rule_id(label) for label in compiled.definition_order
     ]
@@ -224,13 +226,14 @@ function _build_compiled_semantic_static_projection(
             ),
         ))
 
-        for (slot_offset, slot) in enumerate(regex_slots)
+        for (slot_offset, (member, compiled_index)) in enumerate(regex_slots)
             slot_order = slot_offset - 1
             slot_id = "regex:$rule_id:$slot_order"
+            slot_ids[(rule_id, compiled_index)] = slot_id
             source = _semantic_static_register_source!(
                 source_refs,
                 slot_id,
-                slot.range,
+                member.range,
                 source_text,
                 source_map,
                 logical_name,
@@ -246,8 +249,8 @@ function _build_compiled_semantic_static_projection(
                 source = source,
                 facts = Dict{String,Any}(
                     "authored_index" => slot_order,
-                    "pattern" => slot.regex,
-                    "flags" => slot.regex_flags,
+                    "pattern" => (member.regex.kind::RegexBodyElementKind).pattern,
+                    "flags" => member.regex_flags,
                     "combined_owner_ids" => Any[rule_id],
                     "target_shape" => _semantic_static_value_shape("regex_slot"),
                 ),
@@ -378,15 +381,22 @@ function _build_compiled_semantic_static_projection(
                 ))
             end
             if edge.target_index !== nothing
-                push!(relations, _semantic_static_relation(
-                    kind = "selects_regex",
-                    from_id = edge_id,
-                    to_id = "regex:$target_rule_id:$(edge.target_index)",
-                    order = edge_order,
-                    source = source,
-                ))
+                push!(pending_selections, (edge_id, (target_rule_id, edge.target_index), edge_order))
             end
         end
+    end
+
+    # Selectors address compiled slots, while public IDs count only retained occurrences.
+    for (edge_id, target_key, edge_order) in pending_selections
+        target_id = get(slot_ids, target_key, nothing)
+        target_id === nothing && continue
+        push!(relations, _semantic_static_relation(
+            kind = "selects_regex",
+            from_id = edge_id,
+            to_id = target_id,
+            order = edge_order,
+            source = record_sources[edge_id],
+        ))
     end
 
     push!(relations, _semantic_static_relation(
@@ -749,23 +759,30 @@ function _semantic_static_project_regex_slots(
     scan::_SemanticStaticScannedRule,
     compiled::CompiledRule,
 )
-    slots = _SemanticStaticScannedMember[]
+    first_slot_by_line = Dict{Int,CompiledRegexSlotMetadata}()
+    for slot in compiled.regex_slots
+        get!(first_slot_by_line, slot.line, slot)
+    end
+    slots = Tuple{_SemanticStaticScannedMember,Int}[]
     for member in scan.members
-        member.regex === nothing && continue
+        authored = member.regex
+        authored === nothing && continue
+        regex = authored.kind::RegexBodyElementKind
+        slot = get(first_slot_by_line, authored.line, nothing)
+        if slot === nothing || slot.slot_id != regex.slot_id ||
+           !checkbounds(Bool, compiled.regex_patterns, slot.regex_index + 1) ||
+           compiled.regex_patterns[slot.regex_index + 1] != regex.pattern
+            throw(_semantic_static_correlation_error(
+                "Authored and compiled regex-slot identities differ",
+                compiled.label;
+                fields = Dict{String,Any}("slot" => length(slots)),
+            ))
+        end
         retained = isempty(member.edges) || any(
             edge -> edge.target == compiled.label && edge.target_index !== nothing,
             member.edges,
         )
-        retained && push!(slots, member)
-    end
-    for (index, slot) in enumerate(slots)
-        if index > length(compiled.regex_patterns) || compiled.regex_patterns[index] != slot.regex
-            throw(_semantic_static_correlation_error(
-                "Authored and compiled regex-slot identities differ",
-                compiled.label;
-                fields = Dict{String,Any}("slot" => index - 1),
-            ))
-        end
+        retained && push!(slots, (member, slot.regex_index))
     end
     return Tuple(slots)
 end
@@ -876,7 +893,7 @@ function _semantic_static_scan_member(
     for element in elements
         kind = element.kind
         if kind isa RegexBodyElementKind
-            regex === nothing && (regex = String(kind.pattern))
+            regex === nothing && (regex = element)
             flags = _semantic_static_leading_regex_flags(text)
         elseif kind isa ActionEdgeBodyElementKind
             for target in kind.targets
