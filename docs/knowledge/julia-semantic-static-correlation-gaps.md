@@ -16,9 +16,10 @@ answers:
   - why does the frozen semantic graph report an exit lifecycle array for a matching action
   - why do Perl and Julia disagree on E after an AND action rule misses
   - why does Dart finish an AND action miss at LX
+  - why does Rust finish a single-slot AND action miss at LX
   - why does Perl LX fallthrough report a missing required-slot identity
 date: 2026-12-07
-status: Julia slot and observed shape and Dart/Julia/Lua AND action miss repairs pass focused checks
+status: Julia slot and observed shape and Rust/Dart/Julia/Lua AND action miss repairs pass focused checks
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
 reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
@@ -221,12 +222,6 @@ runs LX and returns null if the hook falls through. Each ABI observes
 12 failures at `14f1a9de7` and then passes 138 focused assertions with
 native and generated execution. Both also return null on the graph miss.
 
-.2.16.9.6 owns Rust. The primary command returns null for the ordered graph
-miss but `"exit"` on the single-slot specimen below. Native and generated
-acode code paths return before E when `is_and_acode_seq` is true and an
-ordered sequence is incomplete. That flag requires multiple steps, so
-the single-action miss can fall through to E.
-
 ### December 7 Dart AND action miss repair
 
 .2.16.9.5 replays the ordinary primary command at `e9fadb8db`. It returns
@@ -246,6 +241,32 @@ null on x and `"action"` on xy through the primary command.
 ```bash
 cd dart
 bash ../tools/run_dart_project_data.sh test test/rule_local_cursor_execution_test.dart test/minimum_miss_routes_test.dart test/repeated_and_group_results_test.dart
+```
+
+### December 7 Rust AND action miss repair
+
+.2.16.9.6 confirms the primary Rust command at `cfc9855dc` returns null for
+the ordered graph miss and `"exit"` for the single-slot specimen above.
+The guard after LX in both Rust action executors previously covered
+incomplete ordered steps. The ordinary local single-slot action uses one
+catalog step without an action index, so the sequence guard did not apply.
+The same guard now treats that action match as required. The native and
+generated traces retain LX at cursor 0 on the single miss and cursor 1 on
+the ordered miss. Explicit LX and action returns and repetition E retain
+their results. The freshly built primary command returns null on both
+misses and runs the book example.
+
+Both single-slot cases return `"exit"` on all three checked routes at the
+preimage. The required-slot suite has two failures and seven passing tests
+after reconciling its zero-minimum oracle. `Top:AND{,3}` and `Top::AND{,3}`
+on `prefix x` return `[]` because zero groups satisfy the bound. The older
+cursor suite expected null for every anchored miss. The book's rule-modes
+example and the Dart, Julia and Lua peer suites already record the correct
+zero-minimum result. The ordinary minimum-miss tests check that unsatisfied
+positive bounds still fail independently.
+
+```bash
+bash tools/run_cargo_local.sh test --locked --offline --jobs 2 --manifest-path rust/Cargo.toml -p linkedspec-runtime --test rule_local_cursor_execution --test minimum_miss_routes
 ```
 
 ### Separate AND completion and Perl LX findings

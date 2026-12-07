@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — finish Rust single-action AND misses at LX
+
+Both Rust action executors treat an ordinary single AND action slot as
+required at the existing incomplete-sequence exit. Two tests fail across
+all three routes at the preimage. Correct the existing cursor test oracle
+for allowed zero-group repetition. Focused cursor and minimum-miss tests pass.
+
 ## 2026-12-07 — finish Dart AND action misses at LX
 
 Native and generated Dart retain the required-slot failure after LX. The

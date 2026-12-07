@@ -1716,7 +1716,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Dependencies: .2.16.7 and the Perl handler contract.
   Children: .1 Julia, .2 Lua plus census, .3 remaining AND outcomes, .4 Perl LX, .5 Dart, .6 Rust.
   Acceptance: Prove LX/E reachability and cursor behavior through normal routes.
-  Verification: .1/.2/.5 focused. .3/.4/.6 remain.
+  Verification: .1/.2/.5/.6 focused. .3/.4 remain.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.9.1`
@@ -1788,10 +1788,23 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.9.6`
-  Status: `pending`
-  Goal: Repair the single-action Rust AND miss.
+  Status: `done`
+  Activation commit: `cfc9855dcaaf355f771e47c8cbb9367915f40701`.
+  Verification tier: `focused`
+  Focused checks: Native/generated required slots, cursor trace, CLI, neutral and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
   Dependencies: .1/.2.
-  Acceptance: Prove native/generated and preserve ordered miss controls.
+  Acceptance: Preserve ordered misses and explicit returns.
+  Verification: Two failures across three routes. 22 focused tests pass. Zero-minimum oracle restored.
+  Commit: `JULIA-STARTUP-READING.2.16.9.6: finish Rust single-action AND misses at LX`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Single-slot failure returns E's value.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Only the ordered path stopped after LX.
+  - [x] **FIX** — Include the required single action in both exit guards.
+  - [x] **ADDRESSED (verified)** — Both engines preserve the miss and cursor.
+  - [x] **NO REGRESSION** — Ordered, explicit and repetition controls pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.17`
   Status: `active`
@@ -2356,8 +2369,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.9.6` | `pending` | Repair the Rust single-action AND miss. |
-| 2 | `JULIA-STARTUP-READING.2.16.9.3` | `pending` | Reconcile remaining AND completion paths. |
+| 1 | `JULIA-STARTUP-READING.2.16.9.3` | `pending` | Reconcile remaining AND completion paths. |
+| 2 | `JULIA-STARTUP-READING.2.16.9.4` | `pending` | Repair Perl LX fallthrough diagnostics. |
 
 ## Decisions
 

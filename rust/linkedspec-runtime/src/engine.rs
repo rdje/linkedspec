@@ -1696,7 +1696,10 @@ impl GeneratedPlanExecutor<'_> {
             return Ok(RuntimeValue::Undef);
         }
 
-        if !is_rep && is_and_acode_seq && matches < and_acode_seq_len {
+        if !is_rep
+            && (is_and_acode_seq || (rule.mode.is_and() && !rule.acode_dispatch.is_empty()))
+            && matches < and_acode_seq_len.max(1)
+        {
             ctx.restore_return_value(caller_return);
             saved_match.restore(ctx);
             return Ok(RuntimeValue::Undef);
@@ -4278,7 +4281,10 @@ impl Engine {
             return Ok(RuntimeValue::Undef);
         }
 
-        if !is_rep && is_and_acode_seq && matches < and_acode_seq_len {
+        if !is_rep
+            && (is_and_acode_seq || (rule.mode.is_and() && !rule.acode_dispatch.is_empty()))
+            && matches < and_acode_seq_len.max(1)
+        {
             ctx.restore_return_value(caller_return);
             saved_match.restore(ctx);
             return Ok(RuntimeValue::Undef);

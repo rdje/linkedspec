@@ -6,7 +6,9 @@ use linkedspec_core::types::CompiledSpec;
 use linkedspec_core::validation::validate;
 use linkedspec_runtime::engine::{Engine, ExecutionOptions};
 use linkedspec_runtime::source_emitter::{
-    GeneratedRuleFamily, GeneratedRuleSpec, classify_generated_rule_family, emit_rust_source_v2,
+    GENERATED_SOURCE_CONTRACT, GeneratedPlanRow, GeneratedRuleFamily, GeneratedRuleSpec,
+    classify_generated_rule_family, emit_rust_source_v2, execute_generated_parser_v2,
+    execute_generated_parser_with_trace_v2,
 };
 use linkedspec_runtime::spec_loader::{SpecLoadOptions, SpecRequest, load_and_compile_spec};
 use linkedspec_runtime::spec_parser::parse_spec_with_user_functions;
@@ -283,6 +285,7 @@ fn every_neutral_family_spelling_spends_its_authored_policy() {
         );
         let options = ExecutionOptions::new().with_entry_rule("Top");
         let expected = match id {
+            "word_and_upper_open_body" | "word_and_upper_open_top" => json!([]),
             _ if case["cursor_policy"] == "consume" => Value::Null,
             "default_body" | "default_top" | "compact_or_body" | "compact_or_top" => {
                 json!("hit")
@@ -462,4 +465,95 @@ fn descriptor_v1_and_generated_source_v2_share_rule_local_policy() {
     assert!(!generated_source.contains("GENERATED_RULES"));
     assert!(!generated_source.contains(r#"\"parse_mode\""#));
     assert!(!generated_source.contains("cursor_policy:"));
+}
+
+const AND_ACTION_EDGE: &str = " /x/ -> Top[0] { return(\"action\") }\n";
+const EXIT_VALUE: &str = " E { return(\"exit\") }\n";
+
+fn assert_action_rule_exit(source: &str, input: &str, value: Value, hooks: &[&str]) {
+    let compiled = compile_source(source);
+    let serialized = serde_json::to_string(&compiled).expect("serialize action rule");
+    let plan = [GeneratedPlanRow {
+        label: "Top",
+        family: classify_generated_rule_family(compiled.top_rule().unwrap()).contract_name(),
+    }];
+    let engine = Engine::new(compiled);
+    let [(native, native_hooks), (generated, generated_hooks)] = [false, true].map(|generated| {
+        let trace_path = temp_path("and-action-exit").with_extension("log");
+        let trace_config = TraceConfig::enabled(TraceLevel::MEDIUM)
+            .with_trace_file(trace_path.clone())
+            .with_reset_file(true);
+        let result = if generated {
+            execute_generated_parser_with_trace_v2(
+                &serialized,
+                &plan,
+                input,
+                trace_config,
+                "and-action-exit.spec",
+                GENERATED_SOURCE_CONTRACT,
+            )
+            .map_err(|error| error.to_string())
+        } else {
+            engine.execute_value_with_trace(input, &ExecutionOptions::new(), trace_config)
+        };
+        let trace = fs::read_to_string(&trace_path).expect("read action exit trace");
+        fs::remove_file(trace_path).expect("remove action exit trace");
+        let hooks = trace
+            .lines()
+            .filter_map(|line| {
+                line.split_once("rust_runtime:engine:lifecycle_block taken=1 reason=rule=Top ")
+                    .map(|(_, details)| details.to_owned())
+            })
+            .collect::<Vec<_>>();
+        (result.expect("execute action rule"), hooks)
+    });
+    let generated_untraced = execute_generated_parser_v2(
+        &serialized,
+        &plan,
+        input,
+        "and-action-exit.spec",
+        GENERATED_SOURCE_CONTRACT,
+    )
+    .expect("execute untraced generated action rule");
+    assert_eq!(
+        (&native, &generated, &generated_untraced),
+        (&value, &value, &value),
+        "{source} on {input:?}"
+    );
+    assert_eq!(
+        native_hooks, hooks,
+        "native hooks for {source} on {input:?}"
+    );
+    assert_eq!(
+        generated_hooks, hooks,
+        "generated hooks for {source} on {input:?}"
+    );
+}
+
+#[test]
+fn single_and_action_miss_skips_finalization() {
+    let source = format!("Top::AND\n{AND_ACTION_EDGE}{EXIT_VALUE}");
+    assert_action_rule_exit(&source, "z", Value::Null, &[]);
+}
+
+#[test]
+fn single_and_action_lx_fallthrough_skips_finalization() {
+    let source = format!("Top::AND\n{AND_ACTION_EDGE} LX {{ set(flag, true) }}\n{EXIT_VALUE}");
+    assert_action_rule_exit(&source, "z", Value::Null, &["phase=LX pos=0"]);
+}
+
+#[test]
+fn and_action_exit_preserves_required_prefix_and_explicit_returns() {
+    let ordered = format!(
+        "Top::AND\n /x/ -> Top[0] {{ set(flag, true) }}\n /y/ -> Top[1] {{ return(\"action\") }}\n LX {{ set(flag, true) }}\n{EXIT_VALUE}"
+    );
+    assert_action_rule_exit(&ordered, "x", Value::Null, &["phase=LX pos=1"]);
+    assert_action_rule_exit(&ordered, "xy", json!("action"), &[]);
+
+    let returning_lx =
+        format!("Top::AND\n{AND_ACTION_EDGE} LX {{ return(\"local-miss\") }}\n{EXIT_VALUE}");
+    assert_action_rule_exit(&returning_lx, "z", json!("local-miss"), &["phase=LX pos=0"]);
+
+    let repeated = format!("Top::OR{{2}}\n{AND_ACTION_EDGE}{EXIT_VALUE}");
+    assert_action_rule_exit(&repeated, "xx", json!("exit"), &["phase=E pos=2"]);
 }
