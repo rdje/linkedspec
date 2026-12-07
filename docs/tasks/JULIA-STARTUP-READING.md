@@ -326,9 +326,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact bounded source/range reconstruction; existing marker/control/function/cursor/progressive/staged/recognition suites; four-route token preflight diagnostic; neutral progressive/staged/recognition checks; source/prior-task/history preservation, Knowledge, memory, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Verbatim .1.15 field: docs/knowledge/julia-runtime-value-control-tree-helpers.md.
-  Knowledge: Verbatim .1.15 field: docs/knowledge/julia-runtime-value-control-tree-helpers.md.
-  Findings: Verbatim .1.15 field: docs/knowledge/julia-runtime-value-control-tree-helpers.md.
+  Exact reading and findings: docs/knowledge/julia-runtime-value-control-tree-helpers.md and the narrative epoch below.
   Commit: `JULIA-STARTUP-READING.1.15 - read control dispatch and own token preflight repair`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.15`.
@@ -344,9 +342,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact bounded source/range reconstruction; existing array/hash/function/tree/callable/contextual/construction/map-mutation suites; native/reconstructed callback identity diagnostic; neutral callable/mutation/write checks; exact probe preservation/cleanup, source/prior-task/history, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Verbatim .1.16 field: docs/knowledge/julia-runtime-value-control-tree-helpers.md.
-  Knowledge: Dynamic-callable and user-function cards now record exact scope/cache differences and qualify old generic-normalization status. Map-mutation fact reconciles current source and496-assertion proof. docs/knowledge/julia-callback-helper-recursion-identity-gap.md owns exact diagnostic and separate repair.
-  Findings: New .2.8/.2.8.1/.2.8.2 own false same-helper recursion and helper-mediated bound callback identity. Four nested anonymous cases reject as with→with/map_leaves→map_leaves; direct cb recursion correctly reports cb→cb while helper-mediated cb reports with→with. Single, sequential and mixed map/reduce controls succeed on native and SpecFile-JSON routes. No unbounded escape, repeated-body count, enabled trace or fresh emitted defect proof. Dart .2.10 and dated Lua identity evidence remain separate.
+  Finds helper-mediated callback identity failures under .2.8. See docs/knowledge/julia-callback-helper-recursion-identity-gap.md.
   Commit: `JULIA-STARTUP-READING.1.16 - read callable execution and own callback identity repair`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.16`.
@@ -362,8 +358,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing scalar-text/numeric/string/array/hash/tree/uniform/mutation suites; native/reconstructed numeric/range diagnostics and Perl Get reference; neutral numeric/uniform checks; source/prior-task/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Knowledge: Numeric, aggregate and regex facts reconcile with source; current split(target, source, delimiter) supersedes the older selector example. docs/knowledge/julia-large-number-and-slice-boundaries.md preserves exact paired replay, source mechanisms and remaining carrier/domain limits.
-  Exact closed detail: docs/knowledge/julia-large-number-and-slice-boundaries.md.
+  Finds numeric/range defects. Exact paired replay: docs/knowledge/julia-large-number-and-slice-boundaries.md.
   Commit: `JULIA-STARTUP-READING.1.17 - read helper boundaries and own numeric and range repairs`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.17`.
@@ -379,8 +374,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing core/capture/cursor/mark/diagnostic/logical/typed-source/write suites; native/reconstructed slice and Perl Get/host diagnostics; neutral logical/typed/write checks; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Knowledge: Cursor/capture, diagnostic, logical, write-publication and Perl source-slice compatibility homes reconcile with current source. docs/knowledge/julia-input-slice-arity-and-count-boundaries.md records exact positive typed clipping and separate arity/conversion/reference-fallback mechanisms.
-  Exact closed detail: docs/knowledge/julia-input-slice-arity-and-count-boundaries.md.
+  Finds slice arity and conversion gaps. Exact controls: docs/knowledge/julia-input-slice-arity-and-count-boundaries.md.
   Commit: `JULIA-STARTUP-READING.1.18 - read capture and storage boundaries and own input slice arity`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.18`.
@@ -396,8 +390,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing matching/diagnostic/duplicate-slot/recognition/gap suites; direct matcher invalid-mode diagnostic; neutral recognition/gap checks; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Knowledge: Matching and private-authority cards now preserve exact complete/prefix coverage, focused replay and historical-count qualifications. docs/knowledge/julia-selected-slot-mode-validation-gap.md owns the new public low-level API diagnostic; source comparison is added to existing startup .38.1 without closing behavioral census.
-  Exact closed detail: docs/knowledge/julia-selected-slot-mode-validation-gap.md.
+  Finds selected-slot mode validation gaps. See docs/knowledge/julia-selected-slot-mode-validation-gap.md.
   Commit: `JULIA-STARTUP-READING.1.19 - complete matching reading and own selected-slot mode validation`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.19`.
@@ -1703,12 +1696,53 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8`
-  Status: `pending`
+  Status: `active`
   Goal: Restore cross-backend parity for conservative semantic shapes.
   Dependencies: .2.16.7.
-  Acceptance: Recur and repair Perl/Lua projection errors, then census Rust and Dart. See mixed-slot Knowledge card.
+  Children: .1 Perl default, .2 Perl observations, .3 Lua projection, .4 Rust, .5 Dart.
+  Acceptance: Reconcile peer shapes against direct results and typed observations.
   Verification: `pending`
   Commit: `pending`
+
+- ID: `JULIA-STARTUP-READING.2.16.8.1`
+  Status: `done`
+  Goal: Derive Perl's default result shape from all action branches.
+  Dependencies: .2.16.7.
+  Activation commit: `774da8c6df3762a3d546e6c2e8d799a06089e99c`.
+  Verification tier: `focused`
+  Focused checks: LinkedSpec::Get values/cursors, Perl queries, frozen responses and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve homogeneous shapes, repetition arrays and declared E defaults.
+  Verification: 9 RED/16 controls, 25 repaired assertions, 123 focused groups and 16 book assertions. Neutral contract passes.
+  Commit: `JULIA-STARTUP-READING.2.16.8.1: reconcile Perl default action shapes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — A string default masks a numeric or unknown action.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static inference keeps the first known edge.
+  - [x] **FIX** — Retain a common descriptor or unknown.
+  - [x] **ADDRESSED (verified)** — Mixed choice and repetition shapes agree with branch evidence.
+  - [x] **NO REGRESSION** — Native results, homogeneous paths, E defaults and frozen queries pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.2`
+  Status: `active`
+  Goal: Compare Perl observed slot and final shapes against compatible exits.
+  Dependencies: .8.1.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.3`
+  Status: `pending`
+  Goal: Reconcile Lua static and observed shape evidence on both hosts.
+  Dependencies: .8.1/.2.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.4`
+  Status: `pending`
+  Goal: Recur and repair Rust default/observed shape gaps.
+  Dependencies: .8.1/.2.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.5`
+  Status: `pending`
+  Goal: Recur and repair Dart default/observed shape gaps.
+  Dependencies: .8.1/.2.
 
 - ID: `JULIA-STARTUP-READING.2.16.9`
   Status: `active`

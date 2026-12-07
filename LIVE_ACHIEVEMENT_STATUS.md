@@ -6,14 +6,15 @@ Reconcile observed result-shape evidence in the Perl runtime.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.9.4 ends Perl AND action misses after non-returning LX.
+JULIA-STARTUP-READING.2.16.8.1 reconciles Perl static defaults across action branches.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8 starts with the Perl observed action and lifecycle shape reproductions.
+JULIA-STARTUP-READING.2.16.8.2 checks Perl typed observations of early returns and ambiguous slot selections.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.1 — Reports conservative Perl defaults for mixed action branches and keeps repetition arrays.
 - JULIA-STARTUP-READING.2.16.9.4 — Preserves the Perl miss and cursor while preventing a false slot-identity diagnostic.
 - JULIA-STARTUP-READING.2.16.9.9 — Retains Rust regex-only AND misses and the local cursor.
 - JULIA-STARTUP-READING.2.16.9.8 — Retains Lua and LuaJIT regex-only AND miss values and cursors after LX.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8 starts with the Perl observed action and lifecycle 
 - JULIA-STARTUP-READING.2.16.3 — Publishes separate same-line regex slots with their exact authored token spans.
 - JULIA-STARTUP-READING.2.16.5 — Reports only shapes shared by all edges compatible with a slot event.
 - JULIA-STARTUP-READING.2.16.4 — Preserves exact observed slot evidence across filtered compiled indices.
-- JULIA-STARTUP-READING.2.16.1 — Correlates mixed static slots and resolves selectors to exact authored occurrences.
 
 ## History
 

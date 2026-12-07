@@ -875,10 +875,22 @@ sub _rule_value_shape {
  my ($is_repetition, $edges, $lifecycles) = @_;
  my ($exit) = grep { $_->{marker} eq 'E' && $_->{value_shape}{kind} ne 'unknown' } @$lifecycles;
  return $exit->{value_shape} if ref($exit) eq 'HASH';
- my ($known_edge) = grep { $_->{value_shape}{kind} ne 'unknown' } @$edges;
- my $element = ref($known_edge) eq 'HASH' ? $known_edge->{value_shape} : _value_shape('unknown');
+ my $element = _common_value_shape(map { $_->{value_shape} } @$edges);
  return _array_shape($element) if $is_repetition;
  return $element
+}
+
+sub _common_value_shape {
+ my ($shape, @alternatives) = @_;
+ return _value_shape('unknown') unless defined $shape;
+ return $shape unless @alternatives;
+
+ my $json = JSON::PP->new->canonical;
+ my $expected = $json->encode($shape);
+ foreach my $alternative (@alternatives) {
+  return _value_shape('unknown') if $json->encode($alternative) ne $expected;
+ }
+ return $shape
 }
 
 sub _infer_return_shape {

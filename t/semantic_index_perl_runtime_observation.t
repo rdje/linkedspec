@@ -425,4 +425,53 @@ subtest 'trace bytes and diagnostic events are independent of semantic observati
  ok(@diagnostic_semantic_events, 'semantic and diagnostic sinks remain independently active');
 };
 
+subtest 'rule defaults combine all action shapes' => sub {
+ my ($rules_case) = grep { $_->{id} eq 'graph_list_rules' } @{$contract->{query_cases}};
+ my @cases = (
+  ['mixed choice', '|', '7', '', 'y', 7, ['unknown']],
+  ['unknown action', '|', '[1, 2]', '', 'y', [1, 2], ['unknown']],
+  ['mixed repetition', 'OR{2}', '7', '', 'yy', [7, 7], ['array', 'unknown']],
+  ['homogeneous repetition', 'OR{2}', '"two"', '', 'yy', ['two', 'two'], ['array', 'string']],
+  ['authored exit', 'OR{2}', '7', ' E { return(["done"]) }', 'yy', ['done'], ['array', 'string']],
+ );
+ foreach my $case (@cases) {
+  my ($name, $mode, $second_value, $exit, $input, $result, $expected) = @$case;
+  my $spec = <<"SPEC";
+Top::$mode
+ /x/ -> Top[0] { return("one") }
+ /y/ -> Top[1] { return($second_value) }
+$exit
+SPEC
+  my $index = LinkedSpec::semantic_index(
+   \$spec,
+   logical_name => 'action-shapes.spec',
+   source_detail_ceiling => 'text',
+  );
+  my $static = $index->query(clone_plain($rules_case->{request}));
+  my ($entry) = grep { $_->{id} eq 'rule:Top' } @{$static->{records}};
+  my @events;
+  my $parser = LinkedSpec::Get(\$spec);
+  is_deeply(
+   $parser->(\$input, {semantic_observation_sink => sub { push @events, $_[0] }}),
+   $result,
+   "$name parser result is exact",
+  );
+  is(pos($input), length($input), "$name parser consumes the expected input");
+  my $observation = $index->with_execution_observation(\@events)
+   ->query(clone_plain($runtime_case->{request}));
+  my ($execution) = grep { $_->{kind} eq 'execution' } @{$observation->{records}};
+  my ($final) = grep { ($_->{facts}{event_kind} // '') eq 'rule_result' } @{$observation->{records}};
+  foreach my $surface (
+   [rule => $entry->{facts}{value_shape}],
+   [execution => $execution->{facts}{result_shape}],
+   [result => $final->{facts}{value_shape}],
+  ) {
+   my ($kind, $shape) = @$surface;
+   my @kinds = ($shape->{kind});
+   push @kinds, $shape->{element}{kind} if defined $shape->{element};
+   is_deeply(\@kinds, $expected, "$name $kind shape is conservative");
+  }
+ }
+};
+
 done_testing;

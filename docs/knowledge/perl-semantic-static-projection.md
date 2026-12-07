@@ -9,6 +9,7 @@ answers:
   - "does a self-indexed semantic edge dispatch to its own rule"
   - "are Perl semantic capabilities and query public yet"
   - "what does semantic_index_perl_static_projection test"
+  - "how does Perl infer the default result shape of mixed action branches"
 date: 2026-09-07
 status: current private static foundation; public query/runtime layers and composed admission added separately
 tags: [perl, semantic-introspection, records, relations, source-map, diagnostics, immutability]
@@ -63,3 +64,20 @@ in [[semantic-grouped-edge-source-correlation-gaps]]. Rust substring matching lo
 after ChildLong; Perl joins flattened grouped edges to physical members and loses the second source/index.
 All shared-selector execution controls still return b. Task .70 owns correlation and the separately observed
 Rust per-target-selector prefix acceptance. No runtime repair or other-backend outcome is inferred.
+
+## December 7 action-derived defaults
+
+At `774da8c6d`, a Perl choice with `/x/ -> Top[0] { return("one") }`
+and `/y/ -> Top[1] { return(7) }` returned `7` on y. The static rule,
+execution and final event reported `string`. Explicit `OR{2}` on yy
+returned `[7,7]` and reported an array of strings. An action returning
+`[1, 2]` supplies an unknown edge shape in the current call projector.
+That branch also inherited the sibling's string default.
+
+`JULIA-STARTUP-READING.2.16.8.1` compares the complete v1 action shape records
+in `perl/LinkedSpec/SemanticStaticProjection.pm`. The rule retains a known
+authored E shape. With no known E shape, differing action records give unknown.
+A repetition with mixed shapes retains its array with unknown elements.
+`t/semantic_index_perl_runtime_observation.t` exercises each result and cursor
+alongside its static and observed shape. Leaf `.2.16.8.2` owns the distinct
+case where an observed early exit preempts the known default.

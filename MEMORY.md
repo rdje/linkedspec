@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `04846e7e6fd6c063e127110b2e3244926dc7150a` — clean activation for Perl LX fallthrough.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.9.4`, subject `JULIA-STARTUP-READING.2.16.9.4: finish Perl AND misses after a non-returning LX`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.8` owns counterpart observed result shapes.
+- activation_commit: `774da8c6df3762a3d546e6c2e8d799a06089e99c` — clean activation for Perl default action shapes.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.1`, subject `JULIA-STARTUP-READING.2.16.8.1: reconcile Perl default action shapes`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.8.2` owns Perl observed slot and final shapes.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Recur the Perl observed action and lifecycle shape failures through the public API, then bound and implement the first peer projection repair.
+- next_action: Reproduce early lifecycle returns and indistinguishable Perl selecting edges with typed observations, then repair the first observed projection discrepancy.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` owns counterpart projection .2.16.8. Julia tree .2.16.1/.3-.7/.9.1-.9 pass focused checks. LINKEDSPEC startup .27.1 owns completed-result parity, .14.2 owns Perl's result isolation, and Julia .2.16.10 owns repeated Perl LX after .27.1. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
+- current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` owns counterpart projection .2.16.8. Julia tree .2.16.1/.3-.7/.8.1/.9.1-.9 pass focused checks. LINKEDSPEC startup .27.1 owns completed-result parity, .14.2 owns Perl's result isolation, and Julia .2.16.10 owns repeated Perl LX after .27.1. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

@@ -2320,8 +2320,10 @@ shapes. Explicit repetition retains its array shape with unknown elements
 when action branches disagree. Observed Julia results now report unknown
 when an early action or lifecycle return conflicts with the default shape.
 The shared graph retains the exit lifecycle's array as its static default.
-Matched Perl and Lua observations have the same shape defect tracked under
-`.2.16.8`. Rust, Dart, Julia, PUC Lua and LuaJIT stop non-repeating AND action
+Perl also reconciles action branches in the static default and keeps explicit
+repetition arrays. Perl lifecycle and matched-slot observations and the
+other backends' shape checks remain under `.2.16.8`.
+Rust, Dart, Julia, PUC Lua and LuaJIT stop non-repeating AND action
 misses at `LX` and retain the cursor after a later required-slot miss.
 Rust, Dart, Julia, PUC Lua and LuaJIT also stop regex-only AND misses at `LX`.
 Perl now returns a normal miss after a non-returning `LX` in non-repeating

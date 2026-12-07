@@ -1543,6 +1543,22 @@ patterns keep separate authored slot numbers, unbounded repetition becomes null,
 An indexed edge has target shape `regex_slot`; a direct edge has target shape `rule`. A self-indexed edge emits
 `selects_regex` but not a redundant `dispatches_to` relation back to the same rule.
 
+Perl's static rule record reports a default `facts.value_shape`. With action
+branches and no known `E` return, the default keeps a shape when all branches
+agree. For example, the following rule returns `"one"` on `x` and `7` on `y`.
+Its static default is `unknown`.
+
+```spec
+Top::|
+ /x/ -> Top[0] { return("one") }
+ /y/ -> Top[1] { return(7) }
+```
+
+With `Top::OR{2}`, `yy` returns `[7,7]`. The static default is `array` with
+an `unknown` element shape. If both actions return strings, the element shape
+is `string`. An `E { return(["done"]) }` supplies an array of strings as the
+static default.
+
 Failed `Top: / Missing`-style dependency intent remains source-aware even though no descriptor was produced. The
 private projection normalizes the runtime `bare_edge_target_undefined` failure to portable
 `unknown_rule_reference`, with `rule_id`/`missing_rule_id`, a dependency-resolution decision, and its ordered

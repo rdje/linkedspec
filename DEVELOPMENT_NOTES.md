@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — reconcile Perl default action shapes
+
+Perl compares complete v1 value-shape descriptors across action edges. A
+known E shape is still the declared default. The focused replay exposes
+nine failures and passes 25 assertions after repair. Runtime lifecycle and
+shared-slot ambiguity remain separately owned by `.2.16.8.2`.
+
 ## 2026-12-07 — finish Perl AND misses after a non-returning LX
 
 Both non-repeating AND action emitters end required-slot misses before
