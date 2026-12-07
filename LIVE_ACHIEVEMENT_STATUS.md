@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair Perl's false required-slot diagnostic after LX.
+Reconcile observed result-shape evidence in the Perl runtime.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.9.9 ends Rust single-slot regex-only AND misses at LX.
+JULIA-STARTUP-READING.2.16.9.4 ends Perl AND action misses after non-returning LX.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.9.4 checks the Perl miss branch after a non-returning LX.
+JULIA-STARTUP-READING.2.16.8 starts with the Perl observed action and lifecycle shape reproductions.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.9.4 — Preserves the Perl miss and cursor while preventing a false slot-identity diagnostic.
 - JULIA-STARTUP-READING.2.16.9.9 — Retains Rust regex-only AND misses and the local cursor.
 - JULIA-STARTUP-READING.2.16.9.8 — Retains Lua and LuaJIT regex-only AND miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.9.7 — Retains Dart regex-only AND miss values and cursors after LX.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.9.4 checks the Perl miss branch after a non-returning
 - JULIA-STARTUP-READING.2.16.5 — Reports only shapes shared by all edges compatible with a slot event.
 - JULIA-STARTUP-READING.2.16.4 — Preserves exact observed slot evidence across filtered compiled indices.
 - JULIA-STARTUP-READING.2.16.1 — Correlates mixed static slots and resolves selectors to exact authored occurrences.
-- JULIA-STARTUP-READING.2.4.1 — Rejects malformed handles and source digests at the MCP schema boundary.
 
 ## History
 

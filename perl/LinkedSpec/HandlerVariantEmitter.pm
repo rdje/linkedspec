@@ -943,7 +943,9 @@ sub _emit_and_single_acode_handler {
     my $match_expr = $local_structural
         ? _linkedre_local_structural_slot_expr(%$ir, label => $label, index_expr => '0')
         : _linkedre_required_slot_expr(%$ir, label => $label, index_expr => '0');
-    my $lxcode     = _recognition_miss_statement($label) . ($ir->{lxcode} || 'return undef');
+    # A required-slot miss ends here even when the authored LX falls through.
+    my $lxcode     = _recognition_miss_statement($label)
+        . ($ir->{lxcode} ? "$ir->{lxcode};\n  " : '') . 'return undef';
     my $lscode     = $ir->{lscode} || '';
     my $lecode     = $ir->{lecode} || '';
     # Edge acodes are emitted verbatim (already lowered): a `return(...)` edge lowers
@@ -1106,7 +1108,7 @@ sub _emit_and_acode_seq_handler {
         ? _linkedre_local_structural_slot_expr(%$ir, label => $label, index_expr => '$idx')
         : _linkedre_required_slot_expr(%$ir, label => $label, index_expr => '$idx');
     my $lxcode      = ($on_miss // '') . _recognition_miss_statement($label)
-        . ($ir->{lxcode} || 'return undef');
+        . ($ir->{lxcode} ? "$ir->{lxcode};\n   " : '') . 'return undef';
     my $lscode      = $ir->{lscode} || '';
     my $lecode      = $ir->{lecode} || '';
     my $acode_count = $ir->{acode_count};

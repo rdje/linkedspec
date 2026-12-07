@@ -695,12 +695,12 @@ children:
 | Marker | Meaning |
 |---|---|
 | `I` | Initialization — runs before any child is attempted. |
-| `LS` | Loop start — runs before each repetition of a repeated rule. |
-| `LE` | Loop end — runs after each child match in a repeated rule. |
-| `E` | Exit — runs after all children complete successfully. |
-| `EX` | Exit (extended) — runs after E, can observe the final result. |
-| `IT` | Iteration — per-child iteration context. |
-| `LX` | Loop exit — runs after a repeated rule's loop terminates. |
+| `LS` | Local attempt start in handlers that support it. |
+| `LE` | Local match end in handlers that support it. |
+| `E` | Rule finalization. |
+| `EX` | Extended exit used by repetition handlers. |
+| `IT` | Hook for an accepted repetition iteration. |
+| `LX` | Local exit or failure, including a non-repeating AND miss. |
 
 Lifecycle markers are **semicolon-light structured authoring**: a marker followed by
 `{ code }` is a lifecycle block. Portable branch control includes statement markers,
@@ -820,20 +820,16 @@ See §7 for the canonical helper families.
 
 ## 4. Lifecycle Execution Model
 
-For a rule with children (edges), execution follows a fixed lifecycle order:
+The rule's mode and body select its handler, which determines which hooks
+run. `I` runs before matching. In supporting handlers, `LS` runs at the
+start of a local attempt, `LE` follows successful matching and dispatch,
+and `IT` runs for each accepted repetition iteration.
 
-1. **I** — initialization block runs once.
-2. For each repetition (repeated rules only):
-   a. **LS** — loop-start block runs.
-   b. Child regexes are matched.
-   c. Action or blind-call code runs for matched children.
-   d. **LE** — loop-end block runs (receives child result).
-3. **IT** — per-child iteration context runs.
-4. **E** — exit block runs.
-5. **EX** — extended exit block runs.
-6. **LX** — loop-exit block runs (repeated rules only, after loop termination).
-
-For non-repeated rules, LS, LE, and LX are skipped.
+A required-slot miss in a non-repeating AND action handler can run `LX`.
+An explicit `LX` return supplies the rule result. Falling through `LX`
+keeps the miss and any consumed input. `EX` and `E` run on eligible
+completion paths. For exact placement by handler and runnable examples,
+see [Action and lifecycle placement](../dsl/action-and-lifecycle-placement.md).
 
 ## 5. Parse Modes
 

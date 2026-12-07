@@ -1073,6 +1073,23 @@ Input `x` returns null at cursor 1. Input `xy` completes both slots and returns
 `"exit"` at cursor 2. Add an explicit rule-level `LX` before the regexes if you
 want to supply a result on failure.
 
+Perl's non-repeating AND action handlers also end a required-slot miss at
+`LX`. A non-returning `LX` can still emit a diagnostic output event:
+
+```text
+Top::AND
+ LX { print("miss-hook") }
+ /x/ -> Top[0] { set(flag, true) }
+ /y/ -> Top[1] { return("action") }
+```
+
+Input `x` returns null at cursor 1 and delivers one `miss-hook` event to a
+caller-supplied diagnostic sink. Input `xy` returns `"action"` at cursor 2.
+Regenerate standalone Perl parsers to update their miss branches. Perl's
+repeated AND action handler currently omits the authored `LX` hook. Its
+phase and return behavior are tracked under `SESSION-STARTUP-READING.27.1`
+and `JULIA-STARTUP-READING.2.16.10`.
+
 This is an advanced hook. A surprising `LX { ... }` can make a parser look successful when the intended behavior was failure. Document the intent when you use it.
 
 ## Per-regex `I` blocks in Perl AND rules

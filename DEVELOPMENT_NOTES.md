@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — finish Perl AND misses after a non-returning LX
+
+Both non-repeating AND action emitters end required-slot misses before
+identity validation. Live and emitted parsers keep the LX event and cursor.
+The Perl repeated AND hook omission has separate phase-contract ownership.
+Update the lifecycle guide and formal grammar with the observed behavior.
+
 ## 2026-12-07 — finish Rust regex-only AND misses at LX
 
 Native and generated Rust now require the compiled number of AND steps at

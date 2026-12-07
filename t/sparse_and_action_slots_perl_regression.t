@@ -138,4 +138,62 @@ SPEC
  is($generated_position, length($input), 'standalone generated repeated AND consumes all structural slots');
 };
 
+subtest 'falling through LX leaves a required-slot miss' => sub {
+ my $single = <<'SPEC';
+Top::AND
+ LX { print("miss-hook") }
+ /x/ -> Top[0] { return("action") }
+SPEC
+ my $ordered = <<'SPEC';
+Top::AND
+ LX { print("miss-hook") }
+ /x/ -> Top[0] { set(flag, true) }
+ /y/ -> Top[1] { return("action") }
+SPEC
+ my $repeated = <<'SPEC';
+Top::AND{1,2}
+ /x/ -> Top[0] { set(flag, true) }
+ /y/ -> Top[1] { return("action") }
+SPEC
+ my $returning = $single =~ s/print\("miss-hook"\)/print("miss-hook"); return("local-miss")/r;
+
+ for my $fixture (
+  ['single', $single, [['z', undef, 0, ['miss-hook']], ['x', 'action', 1, []]]],
+  ['ordered', $ordered, [['x', undef, 1, ['miss-hook']], ['xy', 'action', 2, []]]],
+  ['repeated', $repeated, [
+   ['x', undef, 1, []],
+   ['xyx', ['action'], 3, []],
+   ['xyxy', ['action', 'action'], 4, []],
+  ]],
+  ['returning', $returning, [['z', 'local-miss', 0, ['miss-hook']]]],
+ ) {
+  my ($label, $spec, $cases) = @$fixture;
+  subtest $label => sub {
+   my %context;
+   my $live = LinkedSpec::Get(\$spec, runtime_ctx_ref => \%context);
+   ok(ref($live) eq 'CODE', 'live parser builds');
+   my $generated = load_generated_parser(LinkedSpec::emit_generated_source(
+    \$spec, source_identity => "and-lx/$label.spec",
+   ));
+   for my $route (['live', $live], ['generated', $generated]) {
+    my ($route_name, $parser) = @$route;
+    for my $case (@$cases) {
+     my ($input, $expected, $cursor, $messages) = @$case;
+     my @messages;
+     my $result = eval { $parser->(\$input, {diagnostic_sink => sub {
+      push @messages, $_[0]{message};
+     }}) };
+     my $exception = $@;
+     my $check = "$route_name '$case->[0]'";
+     is($exception, '', "$check completes normally");
+     is($context{last_error}, undef, "$check has no runtime diagnostic") if $route_name eq 'live';
+     is_deeply($result, $expected, "$check returns the expected value");
+     is(pos($input), $cursor, "$check retains the consumed cursor");
+     is_deeply(\@messages, $messages, "$check delivers the expected LX events");
+    }
+   }
+  };
+ }
+};
+
 done_testing();

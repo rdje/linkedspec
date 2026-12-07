@@ -2324,9 +2324,10 @@ Matched Perl and Lua observations have the same shape defect tracked under
 `.2.16.8`. Rust, Dart, Julia, PUC Lua and LuaJIT stop non-repeating AND action
 misses at `LX` and retain the cursor after a later required-slot miss.
 Rust, Dart, Julia, PUC Lua and LuaJIT also stop regex-only AND misses at `LX`.
-`.2.16.9.4` owns Perl's non-returning `LX` diagnostic.
-`SESSION-STARTUP-READING.27.1` owns
-remaining differences on completed paths.
+Perl now returns a normal miss after a non-returning `LX` in non-repeating
+AND action handlers. Regenerate existing standalone Perl parsers to install
+the miss branch. `SESSION-STARTUP-READING.27.1` owns remaining differences
+on completed paths, and `.2.16.10` owns Perl's omitted repeated AND `LX`.
 
 **Julia entry explanations:** Julia returns the selected rule and two ordered
 steps for every successful entry selection. This includes single-rule specs

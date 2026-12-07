@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — finish Perl AND misses after a non-returning LX
+
+Perl now returns a normal miss after a non-returning LX in an ordered
+action handler. Regenerate standalone Perl parsers to update the branch.
+
 ## 2026-12-07 — finish Rust regex-only AND misses at LX
 
 Rust now returns the local miss when a single required regex fails in a

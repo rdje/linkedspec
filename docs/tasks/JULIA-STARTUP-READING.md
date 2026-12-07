@@ -290,7 +290,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing diagnostics, typed source, recognition, observation, gap and removed-option suites; neutral typed/recognition checks; governed rollover source/blob/hash/full-query preservation; Knowledge, memory, histories, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and existing governed history rollover; no source, contract, registry limit, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Interpreter116-1615 completes diagnostic construction and defines portable slot-identity errors, event/result records and engine validation of removed options, private seeds, regex slots and serialized mutation state. Every context starts fresh source/recognition authorities, stores, identity maps, frame stacks, caches and sinks. Recognition adapters snapshot cursor/boundary/marks, preserve primary unwind failures and isolated mark buckets; observation and gap adapters retain invocation/entry-slot identity and typed detached records. Compatibility projections convert codeunits/scalars through SourceLocation and return absence for its typed failures. Trace wrappers, flow records and initial leading-trivia cursor complete the range; execution methods remain later reading.
+  Comprehension: The Interpreter prefix defines rule results, diagnostics, and callable validation. See the exact archived narrative.
   Knowledge: Structured runtime diagnostics now carries focused replay and exact state/projection boundaries. Recognition integration/observation and pre-typed alias cards explicitly qualify historical counts and the known effect-integration gap.
   Findings: No new confirmed runtime defect or repair closure. Existing .2.3 and all other repairs remain. The normal notes rollover consumes one already-approved archive slot without changing limits or immutable prior bytes.
   Commit: `JULIA-STARTUP-READING.1.13 - read runtime state and source projections`.
@@ -308,7 +308,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing rule/control/source-emitter/semantic-capture suites; public native/generated-plan callback diagnostic; neutral semantic checker; source/prior-task/history preservation, Knowledge, memory, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and confirmed-defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: runtime_parse selects the root, creates invocation-local authority, handles leading trivia, executes the parent, enriches copied output and emits a final semantic event after result construction. Rule execution validates family identity, guards identical recursion entries and restores bindings, marks, recognition frames and registers while retaining the primary failure. Blind/regex loops distinguish match, failure, next, minimum/maximum and zero progress; regex selection records ordered identity before effects, while child action dispatch is memoized. Lifecycle I predeclares direct local bindings. Semantic sinks return early when absent and mark thrown caller objects, but the action-block catch translates those objects on nested child calls. Control dispatch is read through attached-switch selector setup only; its suffix remains .1.15.
+  Comprehension: Runtime parse selects an entry and owns invocation-local state and enrichment. See the exact archived narrative.
   Knowledge: Semantic capture and generated-route cards now qualify their historical broad passthrough claims. docs/knowledge/julia-semantic-observer-action-failure-wrapping.md owns causal source locations, exact 24-route replay, return-type distinction and focused suite commands.
   Findings: Confirmed .2.6/.2.6.1/.2.6.2 own original semantic callback error propagation and supported-route proof. Native/traced parse wraps the Child slot sentinel in RuntimeInterpreterException; plan/traced-plan wraps it again in GeneratedSourceException. Direct, blind-child and final-result controls preserve identity. Actual enabled trace closure, original backtrace and fresh emitted defect reproduction remain unmeasured; Dart .2.8 remains separate.
   Commit: `JULIA-STARTUP-READING.1.14 - read rule execution and own observer passthrough repair`.
@@ -1576,7 +1576,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Correlate public structural slots with typed compiled occurrences.
   Dependencies: Startup .3/.4/.5 and .1.28.
   Evidence: `docs/knowledge/julia-semantic-static-correlation-gaps.md`.
-  Children: .1 static, .2 carriers, .3 same-line, .4 observed IDs, .5 slot shapes, .6 action shapes, .7 lifecycle shapes, .8 peers, .9 AND misses.
+  Children: .1 static, .2 carriers, .3 same-line, .4 observed IDs, .5 slot shapes, .6 action shapes, .7 lifecycle shapes, .8 peers, .9 AND misses, .10 repeated Perl LX.
   Acceptance: Preserve authored source, runtime indices and public record identities.
   Verification: .1/.3-.7 focused. .2 follows .8/.9.
   Commit: `pending`
@@ -1716,7 +1716,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Dependencies: .2.16.7 and the Perl handler contract.
   Children: .1/.2/.5/.6 action misses, .3/.7-.9 regex-only misses, .4 Perl LX.
   Acceptance: Prove LX/E reachability and cursor behavior through normal routes.
-  Verification: .1-.3/.5-.9 focused. .4 remains.
+  Verification: .1-.9 focused. Independent proof belongs to .2.16.2.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.9.1`
@@ -1778,10 +1778,24 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.9.4`
-  Status: `pending`
-  Goal: Stop Perl LX fallthrough from checking missing slot data.
+  Status: `done`
+  Activation commit: `04846e7e6fd6c063e127110b2e3244926dc7150a`.
+  Verification tier: `focused`
+  Focused checks: Native/emitted misses and hook events, slot identity, repeat bounds and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
   Dependencies: .2.16.9.1.
   Acceptance: Keep the miss and eliminate its false slot-identity error.
+  Findings: Repeated AND LX omission belongs to .2.16.10.
+  Verification: 4 RED across live/emitted. Four focused files pass.
+  Commit: `JULIA-STARTUP-READING.2.16.9.4: finish Perl AND misses after a non-returning LX`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — An ordinary LX miss reports lost slot identity.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The emitted handler checks a missing match after LX.
+  - [x] **FIX** — Emit the normal failure return after a falling-through hook.
+  - [x] **ADDRESSED (verified)** — Live and emitted keep the miss, hook and cursor.
+  - [x] **NO REGRESSION** — Actual corrupt slots, explicit LX and repetition controls pass.
+  - [x] **LOCKSTEP** — Book, formal grammar and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.9.5`
   Status: `done`
@@ -1877,6 +1891,13 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **ADDRESSED (verified)** — Both engines retain the local miss.
   - [x] **NO REGRESSION** — Ordered, explicit and coordinator controls pass.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
+
+- ID: `JULIA-STARTUP-READING.2.16.10`
+  Status: `deferred`
+  Goal: Restore an authored LX in Perl repeated AND action handlers.
+  Dependencies: SESSION-STARTUP-READING.27.1 establishes phase and return authority.
+  Priority / scheduling: After the .27.1 phase contract.
+  Acceptance: Preserve minimum, cursor, completed values and native/emitted agreement. Exact omission in the mixed-slot Knowledge card.
 
 - ID: `JULIA-STARTUP-READING.2.17`
   Status: `active`
@@ -2441,8 +2462,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.9.4` | `pending` | Repair Perl LX fallthrough diagnostics. |
-| 2 | `JULIA-STARTUP-READING.2.16.8` | `pending` | Reconcile observed shape evidence in peer runtimes. |
+| 1 | `JULIA-STARTUP-READING.2.16.8` | `pending` | Reconcile observed shape evidence in peer runtimes. |
 
 ## Decisions
 

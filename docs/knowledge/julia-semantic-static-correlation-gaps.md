@@ -23,6 +23,7 @@ answers:
   - why does Rust finish a single regex-only AND miss at LX
   - can a Perl regex-adjacent lifecycle leak another parser's result
   - why does Perl LX fallthrough report a missing required-slot identity
+  - why does Perl repeated AND omit an authored LX
 date: 2026-12-07
 status: Julia slot and observed shape and Rust/Dart/Julia/Lua regex-only and action AND misses pass focused checks
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
@@ -331,12 +332,27 @@ the regexes runs the actual failure hook, as the ordered specimen with
 See [[perl-and-icode-literal-and-state-corruption]] and
 [[perl-lifecycle-final-value-e-drift]].
 
-.2.16.9.4 owns the Perl diagnostic. For `Top::AND`, `/x/ -> Top[0] { return("action") }`,
-`LX { set(flag, true) }` and `E { return("exit") }`, input z returns null
-but logs `ordered_regex_slot_identity_lost`. The emitted miss branch runs
-LX and then falls into the required-slot identity check with no match data
-when LX has no return. An explicit `LX { return("local-miss") }` returns
-its value normally. The malformed-record check belongs to recognized matches.
+.2.16.9.4 repairs the Perl diagnostic. At `04846e7e6`, the single action
+miss on z and the ordered second-slot miss on x each run a non-returning
+LX. The live parser returns null and records `ordered_regex_slot_identity_lost`.
+The independently loaded emitted parser rejects the same input. A
+`print("miss-hook")` in LX emits its event once before the erroneous
+check. Both AND action emitters now append the default miss return after
+the hook. Required-slot validation still applies to recognized matches.
+The control with an explicit LX return retains its value, and ordered
+matches, minimum failures and completed repetition groups retain theirs.
+
+.2.16.10 owns a separate Perl omission. With `Top::AND{1,2}`,
+`LX { print("miss-hook") }` before `/x/ -> Top[0] { set(flag, true) }` and
+`/y/ -> Top[1] { return("action") }`, x returns null at cursor 1 and xyx
+returns `["action"]` at cursor 3. Neither route delivers the authored
+message. `_build_rep_and_acode_variant` drops `lxcode` when constructing
+the repeated handler used by native Get and emitted source. The existing
+`SESSION-STARTUP-READING.27.1` phase and return contract precedes repair.
+
+```bash
+bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/sparse_and_action_slots_perl_regression.t t/trace_generated_nonrep_dispatch.t t/duplicate_regex_slot_identity_perl_contract.t t/repeated_and_falsey_group.t
+```
 
 ## Conditional entry explanations at the reading checkpoint
 
