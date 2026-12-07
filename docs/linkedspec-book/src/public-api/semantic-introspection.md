@@ -2518,8 +2518,9 @@ slot and an executing rule whose retained edge has the corresponding `selects_re
 reordered, duplicate-final, failed, malformed, wrong-entry, unrelated-edge, and already-observed inputs reject as
 `SemanticIndexError(stage="execution_observation", code="semantic_index_invalid_observation")`.
 
-Derivation reads only the recursively immutable static projection. Slot source and value shape come from the
-selected static slot/edge; final source and result shape come from the selected static rule. No host result value,
+Derivation reads only the recursively immutable static projection. Slot source comes from the selected structural
+slot, and a slot event reports a concrete value shape only when every compatible selecting edge has that shape.
+Final source and result shape come from the selected static rule. No host result value,
 parser, compiler, runtime context, trace, diagnostic sink, semantic sink, path, environment, or new input hash is
 available to the derivation. The caller's already-recorded input identity is validated but never recomputed.
 
@@ -2588,6 +2589,11 @@ selection = first(semantic_query(observed, request).relations)
 @assert selection.evidence_ids == ("regex:rule:Top:0",)
 @assert selection.source.excerpt == "/b/ -> Top[1] { return(match_text()) }"
 ```
+
+For `/x/ -> Child[0] { return("one") }` and `/y/ -> Child[0] { return(7) }`,
+both events name the same selecting rule and child slot. The observed value
+shape is `unknown`, and both events keep Child slot 0 as evidence. If the
+two actions return 7 and 9, both observed shapes are `number`.
 
 For canonical `ab\n`, typed and raw-neutral query produce the exact twentieth response digest
 `36897041c6f71b95b577ce7b38f42d3649c6adffc6c37c069944a90f6eb65887`. The new derivation suite passes 157

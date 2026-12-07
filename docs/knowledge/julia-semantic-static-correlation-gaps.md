@@ -12,8 +12,9 @@ answers:
   - why does Julia semantic introspection omit regexes that share a line
   - why does Julia observation reject a real mixed regex slot event
   - why can Julia report the first edge's return shape for another edge
+  - why can Julia report a string rule result after a numeric action returned
 date: 2026-12-07
-status: mixed slot identity repaired; same-line and shared-target shape repairs scheduled
+status: mixed slot identity and shared-target slot shapes repaired; same-line and whole-rule repairs scheduled
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
 reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
@@ -93,19 +94,36 @@ Generated/emitted and broader route proof stays under .2.16.2.
 bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT=pwd(); for test in ("semantic_index_static_graph_test", "semantic_index_query_kernel_test", "semantic_index_runtime_observation_test", "semantic_index_runtime_projection_test"); include("julia/test/$test.jl"); end'
 ```
 
-### Remaining shared-target observation shape defect
+### December 7 observed slot shape repair
 
 .2.16.5 owns a value-shape error for two edges from the same rule into the
 same slot. Run `Top::` with `/x/ -> Child[0] { return("one") }` and
 `/y/ -> Child[0] { return(7) }`, and use `/c/` in Child. Native execution
 on x returns a string and on y returns 7. Both slot events are equal.
 Both observed slot records report string. Swapping the actions makes
-both report number. A control with numeric returns 7 and 9 reports number
-in both cases. The observation event identifies executing rule, target rule
-and compiled slot. The projector's `get!` retains the first edge with that
-identity and uses its shape. The repair must preserve agreed facts and avoid
-making a concrete shape claim when the retained evidence cannot distinguish
-the edges. The slot identity and source remain well defined in all three pairs.
+both reported number at `84f4f5343`. A control with numeric returns 7 and 9
+reports number in both cases. The event identifies the executing rule, target
+rule and compiled slot. The projector previously kept the first edge with
+that identity. It now applies the existing common-shape helper to every
+compatible edge. Identical full descriptors retain their shape. Conflicting
+descriptors yield unknown. Evidence keeps the exact structural slot and source.
+
+The observation replay above reports eight failures and 72 controls at
+`84f4f5343`. The repaired path passes all 80 new assertions and 746 directly
+related assertions. It exercises scalar and nested array shapes, source
+preservation and the frozen twentieth response. No broader carrier admission
+is implied.
+
+### Remaining whole-rule result shape defect
+
+.2.16.6 owns the rule result. Run Top with `/x/ -> Child[0] { return("one") }`
+and `/y/ -> Child[1] { return(7) }`; put `/c/` and `/d/` on separate lines
+in Child. Input y returns 7 and its selected slot event reports number.
+The execution record's result shape and final rule event still say string,
+as on x. `_semantic_static_rule_value_shape` uses the first known edge shape
+and `_build_semantic_runtime_projection` copies that rule shape. Distinct slots
+rule out the shared-target cause. Audit rule family, repetition, lifecycle
+returns and frozen carriers before changing the static inference.
 
 ## Conditional entry explanations at the reading checkpoint
 

@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `d9e2218d9beb253a0bd4b10b974b6feae42e1c44` — clean activation for Julia observed slots.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.4`, subject `JULIA-STARTUP-READING.2.16.4: resolve observed compiled regex slots`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.5` owns Julia shared-target observation shapes.
+- activation_commit: `84f4f53439644c501bd2930a6a36f8351236002d` — clean activation for Julia observed shapes.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.5`, subject `JULIA-STARTUP-READING.2.16.5: report supported observed slot shapes`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.3` owns Julia same-line structural slots.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Recur identical native slot events from differently shaped edges and project only the shapes supported by the retained evidence.
+- next_action: Recur omitted same-line Julia structural regexes, then correlate each authored occurrence, source range and typed compiled owner.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` owns .2.16.5 and same-line .2.16.3. Static .2.16.1 and observed .2.16.4 pass focused checks. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
+- current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` owns same-line .2.16.3 and whole-rule shape .2.16.6. Static .2.16.1 and observed .2.16.4/.5 pass focused checks. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

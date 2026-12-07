@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — report supported Julia observed slot shapes
+
+Observation collects the static shapes for all edges sharing an event's
+selecting rule and target slot. The existing common-shape helper retains
+agreement and reports unknown for conflicting descriptors.
+
 ## 2026-12-07 — correlate observed Julia regex slots
 
 Julia's immutable static projection retains the compiled-to-public slot map.

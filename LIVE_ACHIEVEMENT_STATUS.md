@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Derive Julia observed shapes from all edges compatible with the same event.
+Preserve separate source and compiled identities for Julia regexes sharing one line.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.4 resolves observed compiled indices to public regex-slot records.
+JULIA-STARTUP-READING.2.16.5 derives supported slot-event shapes for shared targets.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.5 reproduces conflicting shapes behind an identical observed slot.
+JULIA-STARTUP-READING.2.16.3 reproduces omitted same-line slots and traces their source spans.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.5 — Reports only shapes shared by all edges compatible with a slot event.
 - JULIA-STARTUP-READING.2.16.4 — Preserves exact observed slot evidence across filtered compiled indices.
 - JULIA-STARTUP-READING.2.16.1 — Correlates mixed static slots and resolves selectors to exact authored occurrences.
 - JULIA-STARTUP-READING.2.4.1 — Rejects malformed handles and source digests at the MCP schema boundary.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.5 reproduces conflicting shapes behind an identical o
 - JULIA-STARTUP-READING.2.1.1 — Rejects retired selectors inside explicit and contextual callable bodies.
 - JULIA-STARTUP-READING.2.2.1 — Preserves complete switch bodies and rejects duplicate defaults.
 - DART-STARTUP-READING.2.21.1 — Detaches JSON rejection evidence and handles unsupported native values.
-- SUPPORTING-SOURCE-READING.2.16.3 — Records the private RGX return receipt and exact LinkedSpec adoption commit.
 
 ## History
 

@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — report supported Julia observed slot shapes
+
+Julia reports a concrete slot-event shape only when the compatible edges
+agree. Conflicting edges still identify the exact target slot and source.
+
 ## 2026-12-07 — correlate observed Julia regex slots
 
 Julia runtime observations use the exact static slot and authored source when

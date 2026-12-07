@@ -214,6 +214,54 @@ end
         end
     end
 
+    @testset "Observed shapes require agreement between indistinguishable edges" begin
+        events_request = SemanticQuery(SemanticQueryListOperation; record_kinds = ("event",))
+        relations_request = SemanticQuery(
+            SemanticQueryRelationsOperation;
+            subjects = ("execution:0",),
+            relation_kinds = ("observed_as",),
+            source = SemanticQuerySource(detail = SemanticSourceTextDetail),
+        )
+        for (label, left, right, expected_values, kind, element_kind) in (
+            ("string first", "\"one\"", "7", ("one", 7), "unknown", nothing),
+            ("number first", "7", "\"one\"", (7, "one"), "unknown", nothing),
+            ("both numbers", "7", "9", (7, 9), "number", nothing),
+            ("different array elements", "[1]", "[\"one\"]", ([1], ["one"]), "unknown", nothing),
+            ("same array elements", "[1]", "[2]", ([1], [2]), "array", "number"),
+        )
+            @testset "$label" begin
+                source = "Top::\n /x/ -> Child[0] { return($left) }\n" *
+                         " /y/ -> Child[0] { return($right) }\nChild::\n /c/\n"
+                base = semantic_index(source; logical_name = "shared-target.spec",
+                                      source_detail_ceiling = SemanticSourceTextDetail)
+                compiled = _julia_runtime_observation_compile(source)
+                slots = RuntimeSemanticObservationEvent[]
+                for (input, expected_value) in zip(("x", "y"), expected_values)
+                    run, events = _julia_runtime_observation_capture() do sink
+                        runtime_execute(LinkedSpecRuntimeEngine(compiled), input;
+                                        semantic_observation_sink = sink)
+                    end
+                    @test run.value == expected_value
+                    @test length(events) == 2
+                    push!(slots, events[1])
+                    observed = with_execution_observation(base, events)
+                    response = to_json(semantic_query(observed, events_request))
+                    slot_event = first(response["records"])
+                    @test slot_event["facts"]["event_kind"] == "regex_slot_selected"
+                    shape = slot_event["facts"]["value_shape"]
+                    @test shape["kind"] == kind
+                    element = shape["element"]
+                    @test (element === nothing ? nothing : element["kind"]) == element_kind
+                    evidence = first(semantic_query(observed, relations_request).relations)
+                    @test evidence.evidence_ids == ("regex:rule:Child:0",)
+                    @test evidence.source.excerpt == "/c/"
+                end
+                @test slots[1] == slots[2]
+                @test !semantic_snapshot(base).has_execution
+            end
+        end
+    end
+
     @testset "malformed foreign reordered and duplicate-final events reject" begin
         base = _julia_runtime_projection_base()
         valid = _julia_runtime_projection_events()

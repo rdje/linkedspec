@@ -533,8 +533,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; nine existing semantic suites; six Julia budget controls and full neutral-response comparison; neutral contract; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading/defect-intake evidence; no source, normative public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Exact closed detail: docs/knowledge/semantic-query-budget-contract-gaps.md.
-  Knowledge: New docs/knowledge/semantic-query-budget-contract-gaps.md preserves exact six-case table, Julia26 assertions, full neutral equality and causal locations. Existing query kernel/traversal/public and semantic-authority facts gain dated evidence.
+  Knowledge: `docs/knowledge/semantic-query-budget-contract-gaps.md` retains six cases, 26 assertions and causal locations. The prior narrative retains all related updates.
   Commit: `JULIA-STARTUP-READING.1.27 - read query policy and own shared budget contract gaps`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.27`.
@@ -569,8 +568,8 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Canonical trigger: `none` — ordinary source-reading evidence; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
   Comprehension: Finished static scanning, facts, source references and freezing. Read the emitter contract, ten families, authority forwarding and reconstruction, with the AST span/signature prefix. Full evidence remains in the narrative epoch below.
-  Knowledge: New docs/knowledge/julia-semantic-authored-selector-gap.md preserves seven exact sources and99 assertions; static-plan and generated-source-scaffold facts gain dated source/proof reconciliation.
-  Findings: New .2.18.1/.2 owns typed authored selector identity and public recurrence. Three valid unindexed edges are reported as indexed because unrelated member text matches a target/index substring; four controls distinguish actual zero/nonzero and different-index spelling. Every prior Julia/shared/startup repair remains pending. No new counterpart, reconstructed/observed or MCP recurrence is claimed.
+  Knowledge: `docs/knowledge/julia-semantic-authored-selector-gap.md` retains seven sources and99 assertions.
+  Findings: .2.18 owns three unindexed false positives and four controls. Exact scope and limitations are in the narrative epoch below.
   Commit: `JULIA-STARTUP-READING.1.29 - complete semantic and emitter reading and own selector projection`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.29`.
@@ -1577,9 +1576,9 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Correlate public structural slots with typed compiled occurrences.
   Dependencies: Startup .3/.4/.5 and .1.28.
   Evidence: `docs/knowledge/julia-semantic-static-correlation-gaps.md`.
-  Children: .1 static, .2 carrier proof, .3 same-line, .4 observed IDs, .5 observed shapes.
+  Children: .1 static, .2 carrier proof, .3 same-line, .4 observed IDs, .5 slot shapes, .6 rule shapes.
   Acceptance: Preserve authored source, runtime indices and public record identities.
-  Verification: .1/.4 focused. .2 follows .3/.5.
+  Verification: .1/.4/.5 focused. .2 follows .3/.6.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.1`
@@ -1603,7 +1602,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 - ID: `JULIA-STARTUP-READING.2.16.2`
   Status: `deferred`
   Goal: Recur mixed-slot semantic construction through supported carriers and transport.
-  Dependencies: .2.16.1/.3-.5 and startup prerequisites.
+  Dependencies: .2.16.1/.3-.6 and startup prerequisites.
   Acceptance: Prove typed/raw-neutral, reconstructed/generated/observed and MCP routes, census counterparts, sync book/Knowledge and run canonical public proof.
   Verification: `pending`
   Commit: `pending`
@@ -1636,21 +1635,40 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.5`
-  Status: `pending`
-  Goal: Project truthful observed shapes for edges sharing a selected slot.
+  Status: `done`
+  Activation commit: `84f4f53439644c501bd2930a6a36f8351236002d`.
   Dependencies: .2.16.4.
-  Acceptance: Preserve agreed shapes and avoid unsupported certainty. See mixed-slot Knowledge card.
+  Verification tier: `focused`
+  Focused checks: Slot shapes, static graph, frozen query, neutral and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve agreed shapes and exact evidence.
+  Verification: 8 RED/72 controls. 80 new and 746 direct Julia assertions pass.
+  Commit: `JULIA-STARTUP-READING.2.16.5: report supported observed slot shapes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Identical events select incompatible shapes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Observation uses the first edge.
+  - [x] **FIX** — Reuse the common-shape helper across compatible edges.
+  - [x] **ADDRESSED (verified)** — Conflicts return unknown with exact evidence.
+  - [x] **NO REGRESSION** — Agreed shapes and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+
+- ID: `JULIA-STARTUP-READING.2.16.6`
+  Status: `pending`
+  Goal: Report sound static and observed whole-rule result shapes.
+  Dependencies: .2.16.5.
+  Acceptance: Audit default/OR, repetition, lifecycle and frozen shape contracts. See mixed-slot Knowledge card.
   Verification: `pending`
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.17`
   Status: `active`
-  Goal: Make semantic entry-explanation availability independent of unrelated function and rule-count gates.
-  Dependencies: Startup .3/.4/.5 and .1.28 diagnostic intake; coordinate startup .22 without conflating reverse guards.
-  Evidence: SemanticStaticProjection399 gates entry explanation on an empty function list and more than one compiled rule. A two-rule source exposes an entry decision; prepending an unused function removes it. A single-rule source also has no entry decision despite retaining a selected entry.
-  Children: .2.17.1 contract-impact audit and implementation; .2.17.2 supported-route/public proof.
-  Acceptance: Preserve selected entry authority and exact truthful explanation for the agreed supported surface; audit frozen model/hash impact before removing fixture-shaped conditions. Document any deliberate contract boundary explicitly instead of leaving unrelated source shape to decide explainability.
-  Verification: Focused implementation passes under .2.17.1; independent .2.17.2 remains.
+  Goal: Explain successful entry selections regardless of rule or function count.
+  Dependencies: Startup .3/.4/.5 and .1.28. Coordinate startup .22.
+  Evidence: `docs/knowledge/julia-semantic-static-correlation-gaps.md`.
+  Children: .1 implementation and .2 carrier/public proof.
+  Acceptance: Derive explanations from selected entry authority and preserve frozen responses.
+  Verification: .1 focused. .2 remains.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.17.1`
@@ -2206,7 +2224,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.5` | `pending` | Correlate observed shape with all indistinguishable edges. |
+| 1 | `JULIA-STARTUP-READING.2.16.3` | `pending` | Preserve distinct structural regex occurrences on one line. |
+| 2 | `JULIA-STARTUP-READING.2.16.6` | `pending` | Audit and repair whole-rule value-shape inference. |
 
 ## Decisions
 

@@ -90,7 +90,7 @@ function _build_semantic_runtime_projection(
         record["kind"] == "rule" && record["name"] isa String
     )
     slot_ids = Dict{Tuple{String,Int},String}(static_projection.compiled_slot_ids)
-    edge_for_selection = Dict{Tuple{String,String},Dict{String,Any}}()
+    shapes_by_selection = Dict{Tuple{String,String},Vector{Dict{String,Any}}}()
     for selection in relations
         selection["kind"] == "selects_regex" || continue
         from_id = selection["from_id"]
@@ -104,7 +104,11 @@ function _build_semantic_runtime_projection(
         end
         owner_id = edge["owner_id"]
         if owner_id isa String
-            get!(edge_for_selection, (owner_id, to_id), edge)
+            shapes = get!(Vector{Dict{String,Any}}, shapes_by_selection, (owner_id, to_id))
+            push!(shapes, _required_semantic_observation_shape(
+                edge,
+                "Observed selection edge has no value shape",
+            ))
         end
     end
 
@@ -174,12 +178,12 @@ function _build_semantic_runtime_projection(
                     "]' does not exist in the semantic index",
                 ),
             ))
-            edge = get(
-                edge_for_selection,
+            shapes = get(
+                shapes_by_selection,
                 (rule["id"]::String, slot_id),
                 nothing,
             )
-            edge === nothing && throw(_invalid_semantic_observation(
+            shapes === nothing && throw(_invalid_semantic_observation(
                 string(
                     "Observed selecting rule '",
                     event.rule_label,
@@ -192,10 +196,7 @@ function _build_semantic_runtime_projection(
             ))
             name = "slot selected"
             source = record_by_id[slot_id]["source"]
-            value_shape = _required_semantic_observation_shape(
-                edge,
-                "Observed selection edge has no value shape",
-            )
+            value_shape = _semantic_static_common_shape(shapes)
             evidence_id = slot_id
         else
             if offset != length(observation)

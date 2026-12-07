@@ -2313,8 +2313,10 @@ focused checks. Julia `.2.16.2` owns independent carrier verification.
 Julia `.2.16.3` owns the remaining same-line case, where a second authored regex
 can be omitted. Julia's runtime observations now use the same compiled-slot
 mapping, so the evidence points to the exact public occurrence and source.
-Julia `.2.16.5` owns the remaining case where two actions selecting the same
-slot have different return shapes and an observation reports the first one.
+Julia reports `unknown` when compatible selecting edges disagree on a slot
+event's value shape. A shape shared by all compatible edges stays visible.
+Whole-rule results can still inherit the first declared edge's shape when
+execution takes a differently shaped branch. Julia `.2.16.6` owns that repair.
 
 **Julia entry explanations:** Julia returns the selected rule and two ordered
 steps for every successful entry selection. This includes single-rule specs
