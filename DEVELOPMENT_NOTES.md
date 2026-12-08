@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — identify a warm Cargo fingerprint invalidation
+
+Both Cargo invocations used the same target, test profile and pins. Each
+reported the missing PGEN JSON parser and compiled RGX and its consumers.
+The reported file was absent after both successful invocations. The vendor
+report tracks the public repair and the pending RGX pin.
+
 ## 2026-12-08 — run repeated Perl AND IT at group scope
 
 RuleIR recognizes `IT` beside a repeated AND regex as a rule lifecycle

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Align repeated Perl AND execution with its lifecycle contract.
+Track the PGEN-generated input reported missing by the downstream Cargo build.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.8 runs repeated Perl AND IT after the group in both authored placements.
+SESSION-STARTUP-READING.80.1.1 reproduced the same missing input in two warm builds and filed the private maintainer report.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.10.7 checks ordered maximum and exhaustion against the lifecycle contract.
+SESSION-STARTUP-READING.27.2.10.7 resumes ordered phase work. SESSION-STARTUP-READING.80.2.1 tracks upstream adoption and replay.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.80.1.1 — Identifies the repeated warm Cargo invalidation and delivers the upstream report.
 - SESSION-STARTUP-READING.27.2.10.8 — Runs repeated Perl AND IT after complete groups, including local rules whose only hook is IT.
 - SESSION-STARTUP-READING.27.2.10.6 — Runs repeated Perl AND LS and LE with rule-level hook return authority.
 - SESSION-STARTUP-READING.27.2.10.5 — Finalizes repeated Perl AND at rule scope in native and emitted execution.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.10.7 checks ordered maximum and exhaustion against 
 - SESSION-STARTUP-READING.27.2.7 — Keeps entry-only setup effects and returns null on fallthrough.
 - SESSION-STARTUP-READING.27.2.6 — Scans local regexes in Perl Default rules with E and zero outgoing edges.
 - SESSION-STARTUP-READING.27.2.5 — Runs the authored exit phases of lifecycle-only Perl Default rules.
-- SESSION-STARTUP-READING.27.2.4 — Checks recognition transactions through single-slot and ordered AND finalizers.
 
 ## History
 

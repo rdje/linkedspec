@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "owner": "SESSION-STARTUP-READING.80.1.1",
+  "claims": [
+    {
+      "name": "paired-warm-cargo-missing-pgen-input",
+      "statement": "Both successful identical test builds compiled PGEN and RGX after Cargo reported the same missing generated JSON parser on the PGEN build-script fingerprint.",
+      "scope": "LinkedSpec 79ac10b5ae2889511b30d130d9c3b2d762e6a1d1, RGX bd49eab4bcedd40c051837fec8d673cc5e49978a, existing rust/target, Apple arm64 macOS 27.2.1, Rust and Cargo 1.95.0, single worker, default features and locked offline test profile.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/reproduce.sh",
+        "granularity": "Each of two successive --no-run invocations for the two named LinkedSpec Rust test targets.",
+        "result": "Both Cargo processes exited 0, logged compilation of pgen and rgx-core, and identified generated/json_parser.rs as MissingFile."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "The unchanged second invocation reuses the PGEN artifacts after a successful first invocation.",
+        "oracle": "The public Cargo compilation and fingerprint diagnostics distinguish actual recompilation from printed warnings or a successful exit. A separate path-existence check distinguishes the reported missing input from a present input.",
+        "red_control": "The second successful build violated the no-PGEN-compilation assertion and named MissingFile again. After both builds, the generated input failed test -e while the tracked Cargo.lock passed the same existence check."
+      },
+      "durability": {
+        "status": "checked",
+        "mode": "live",
+        "inputs": [
+          {
+            "path": "docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/reproduce.sh",
+            "sha256": "fc77679afc8d584a1a7fc8c44c8afe12b9c650489d2698a35544ec5417c60566",
+            "role": "producer"
+          },
+          {
+            "path": "tools/run_cargo_local.sh",
+            "sha256": "d96a53c04e84a1af85652844b2d42caeac542c52a392a7f8b95ca35620485011",
+            "role": "producer"
+          },
+          {
+            "path": "tools/project_data_run.sh",
+            "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f",
+            "role": "producer"
+          },
+          {
+            "path": "tools/project_data_env.sh",
+            "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73",
+            "role": "producer"
+          },
+          {
+            "path": ".gitmodules",
+            "sha256": "4729bfbffee3843019cfb136bcc9352cf63d3f749c2cf74fe19e4aefb132892e",
+            "role": "input"
+          },
+          {
+            "path": "rust/Cargo.toml",
+            "sha256": "412b4ca6561744edee837a4096961a305de9be391cfbc3e06184ee106d9df7f8",
+            "role": "input"
+          },
+          {
+            "path": "rust/Cargo.lock",
+            "sha256": "f225ab48d91b1c2eb3bec063f961d255d9e97b340d0ce300e749ca58ec155428",
+            "role": "input"
+          },
+          {
+            "path": "rust/linkedspec-runtime/Cargo.toml",
+            "sha256": "84f14febdd52e5f482f99e8c8724025f09e544e586e44a9f27c4afc62ae04c35",
+            "role": "input"
+          },
+          {
+            "path": "rust/linkedspec-runtime/tests/semantic_index_runtime_observation.rs",
+            "sha256": "3e9b69110b923ee2560744a7101719fdd2df904b9a5b731ca3df6da0e938c72c",
+            "role": "input"
+          },
+          {
+            "path": "rust/linkedspec-runtime/tests/semantic_introspection_rust_admission.rs",
+            "sha256": "8309f23c07cdc8f65c3058c6811085270a193d878e2f49b71470bcdf91f2ddb6",
+            "role": "input"
+          }
+        ]
+      }
+    }
+  ]
+}

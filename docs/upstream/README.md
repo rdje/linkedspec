@@ -24,3 +24,7 @@ affected LinkedSpec entry points before closing the report.
 ## Resolved reports
 
 - [RGX recursive match loss after a character class](rgx/class-before-recursive-body/README.md)
+
+## Open reports
+
+- [RGX warm builds repeat after a missing PGEN generated input](rgx/repeated-cargo-build-missing-pgen-json-parser/README.md)

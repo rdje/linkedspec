@@ -194,9 +194,14 @@ documents bootstrap as reusable when already prepared.
 A successful repeat may say that the parser is already generated and there is
 nothing to bootstrap; it need not print the fresh-generation completion banner.
 Use the command exit status to distinguish that no-op from a failed preparation.
-Normal Cargo builds may still compile dependencies; retain caches and measure
-actual results rather than promising zero compilation. A dependency update must
-be checked against that release's published integration contract.
+Retain the checkout-local Cargo target when the toolchain, profile, target,
+features and compiler flags are compatible. Cargo can still find a stale build
+input. For an unexpected repeated rebuild, set
+`CARGO_LOG=cargo::core::compiler::fingerprint=info` on the same Cargo command
+and check the reason it reports. If you update a dependency, follow that
+revision's published preparation and regeneration instructions. RGX's current
+guide requires fresh generated parser outputs and binaries after a PGEN pin
+change.
 
 ## Compile once, parse independent inputs
 

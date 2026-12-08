@@ -31,7 +31,7 @@ docs/knowledge/rust-canonical-set-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.
 docs/knowledge/rust-capture-endpoint-match-presence-repair.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b005e8f031a470c5df31fb6a7f843e73b74d12fb7dc5b3c5374fc2a8eaff224b
 docs/knowledge/rust-capture-group-helper-indexing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b407cdae404441b39939fa643139650c78a32248573047b4893e98297a324aac
 docs/knowledge/rust-char-based-offsets.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bc8d5086b1abe43788bf3f72b50c4d4fb2af8280b5a79d7412623fc93cab8025
-docs/knowledge/rust-ci-pgen-missing-input-rebuilds.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ca64a1d759b87a8780e9757a874aca51c6afa2c84a1ff348df55f5c84bd2b1b8
+docs/knowledge/rust-ci-pgen-missing-input-rebuilds.md	SESSION-STARTUP-READING.80.1.1	bb081dfaada63e500e05658d2685bc3b21ec3f278af23615aa52d53c480d4017
 docs/knowledge/rust-closed-task-narrative-headroom.md	TYPE-REFERENCE-BOOK.1.2.23.4.25	6322fa6771dac46a866a265e639b28d41433e29aaa6f9637db1767c52d15b8ad
 docs/knowledge/rust-coalesce-evaluation-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	565c2f71643672c7a38da145650897b51b1e1b6bb791b743f78d1038d8af82df
 docs/knowledge/rust-constructor-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ded3246ddea7c6cca3c9ed7160ab761338016aeb64e50c3314826c1cd4a88aff

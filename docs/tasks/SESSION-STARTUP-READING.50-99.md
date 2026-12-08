@@ -1239,10 +1239,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Scope: Read-only evidence intake, pending repair ownership, Knowledge retrieval, book understanding and continuity.
   Activation: Clean `bef5dafd928ca723b79eda524351a9fb5c1cf66a`; zero-byte brief; promoted canonical receipt;
     containment .10 and every diagnostic job are complete and consumed before this task-tree-first change.
-  Acceptance: Preserve the public build-stage baseline and its limits, observed sample outcomes and
-    separately gated .80/.81 ownership. Dependency-internal conclusions are removed by director instruction.
-    Preserve all earlier task/Knowledge/history evidence, reading coverage, dependency work and source bytes;
-    return to DART-STARTUP-READING.1.37 after the focused commit and clean proof.
+  Acceptance: Preserve public build-stage and startup evidence under separate .80/.81 owners. Exact intake and limits: `79ac10b5ae28:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
   Verification tier: `focused`
   Focused checks: Exact source/snapshot/log identities and bounded observation reconciliation; prior-node,
     reading and no-source-change scope review; Knowledge generation/check, all nine doctrines, explicit memory,
@@ -1251,12 +1248,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     CI, cache, policy, storage, capability or generated-contract implementation changes.
   Checklist: [x] clean activation/task ownership [x] evidence and pending owners [x] Knowledge/book/live lockstep
     [x] focused verification [x] commit/brief/clean handoff.
-  Verification: Historical build/sample/receipt intake and Knowledge 1048/8543; implementation-derived
-    dependency details removed on September20. Original documentation checks included
-    rendered book, memory, both history-pressure checks, all nine doctrines and final scope/whitespace pass.
-    The preceding capacity commit passes all nine doctrines, required
-    consumers, storage/relocation, CLI 66x2 and Phase 0 1,032/1,032 in 1,163 seconds (Phase 0 only);
-    its 25 optional gates/matrices remain skipped. This intake grants no startup reading credit.
+  Verification: Retained the preceding capacity gate and closed the historical intake. Exact receipt, checks and limits: `79ac10b5ae28:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
   Commit: `SESSION-STARTUP-READING.80.0 - own CI build and startup findings` — Evidence and pending repair ownership only; resume Dart .1.37.
 - ID: `SESSION-STARTUP-READING.80.1`
   Status: `pending`
@@ -1265,13 +1257,30 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Run documented interfaces under managed storage, preserving inputs and caches. Record
     commands, toolchain, pins, exit status and build/test durations separately. Observe outputs without
     inspecting dependency implementation or inferring private freshness mechanisms. No zero-build promise.
+- ID: `SESSION-STARTUP-READING.80.1.1`
+  Status: `done`
+  Goal: Verify warm reuse in paired LinkedSpec Cargo test builds with fingerprint logging.
+  Activation commit: `79ac10b5ae2889511b30d130d9c3b2d762e6a1d1`.
+  Verification tier: `focused`
+  Focused checks: Paired normal-target Cargo `--no-run` builds, exact fingerprint and path-existence controls, reproducer verdict controls, published ref metadata and rendered integration book.
+  Canonical trigger: .80.4 after upstream adoption.
+  Claim verification: `docs/claims/SESSION-STARTUP-READING.80.1.1.json`
+  Acceptance: Hold the normal target, options, toolchain and pins fixed. Identify observed RGX and PGEN rebuild decisions through public Cargo diagnostics. Notify both peers with the result.
+  Verification: Both builds exit 0 and compile PGEN, RGX and both LinkedSpec crates after the same MissingFile diagnostic. Four reproducer verdict controls pass. PGEN's fix ancestry is confirmed through public metadata. The host was released at 21:42 UTC. .80.2.1 owns follow-up.
+  Commit: `SESSION-STARTUP-READING.80.1.1: identify repeated warm Cargo invalidation`.
 - ID: `SESSION-STARTUP-READING.80.2`
   Status: `pending`
   Goal: Track upstream reports and published resolutions for measured dependency build costs.
   Dependencies: `.80.1`.
   Acceptance: Supply a self-contained public-command reproduction and observable result. The upstream
-    maintainer owns diagnosis and repair. Verify a supplied resolution through published interfaces;
-    do not inspect internals, patch dependency source, reconstruct build steps or change pins.
+    maintainer owns diagnosis and repair. Verify a supplied resolution through published interfaces
+    and adopt the published RGX gitlink through Git when the downstream checks pass.
+- ID: `SESSION-STARTUP-READING.80.2.1`
+  Status: `pending`
+  Goal: Track the PGEN-generated input reported missing by Cargo under RGX's published integration.
+  Acceptance: Notify RGX and PGEN with the paired public-command result, obtain acknowledgement and an upstream determination, then verify any published fix through RGX's contract.
+  Verification: Cargo repeats `MissingFile`. PGEN acknowledged and identified published repair f04f5b807. The report in `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/` owns exact receipts and the pending RGX pin, downstream verification and director acknowledgement.
+  Commit: `pending`
 - ID: `SESSION-STARTUP-READING.80.3`
   Status: `pending`
   Goal: Assess compatible dependency-target retention in recurring drivers that currently discard fresh targets.
