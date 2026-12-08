@@ -13,6 +13,11 @@ my $checkpoint = 'tx=recognition_checkpoint();';
 my $attempt = 'matched=recognize_once(tx,call(Probe));';
 my $rollback = 'recognition_rollback(tx);';
 my $tail = "\nProbe:AND\n I { return(7) }\n /p/\nWorker: I { return(7) }\n";
+my $default_finalizer = [
+ 'default E closes the transaction',
+ "Top:: I { $checkpoint $attempt }\n /x/\n -> Top[0] { length(input_text()) }\n E { $rollback return(7) }",
+ '_default', 'px', 7,
+];
 my @negative = (
  ['unused E terminal', "Top:: I { $checkpoint $attempt }\n -> Top[0] { length(input_text()) }\n /x/\n LX { return(0) }\n E { $rollback }", 'recognition_terminal_required'],
  ['blind failure lacks terminal', "Top::AND I { $checkpoint $attempt }\n => Worker\n E { set(seen,1); $rollback return(7) }", 'recognition_terminal_required'],
@@ -24,6 +29,7 @@ my @negative = (
  ['blind implicit callee', "Top::AND I { $checkpoint $attempt }\n => Writer\n LX { $rollback return(0) }\n E { $rollback return(7) }\nWriter: I { set(seen,1); return(7) }", 'recognition_effect_forbidden'],
  ['E output', "Top::AND I { $checkpoint $attempt }\n => Worker\n LX { $rollback return(0) }\n E { print(\"NEVER\"); $rollback return(7) }", 'recognition_effect_forbidden', 'output'],
  ['OR LX falls into reused terminal', "Top::| I { $checkpoint $attempt }\n /x/\n -> Top[0] { $rollback return(7) }\n LX { $rollback }", 'recognition_token_reused'],
+ ['default E output before terminal', "Top:: I { $checkpoint $attempt }\n /x/\n -> Top[0] { length(input_text()) }\n E { print(\"NEVER\"); $rollback return(7) }", 'recognition_effect_forbidden', 'output'],
 );
 for my $case (@negative) {
  my ($name, $source, $code, $effect) = @$case;
@@ -48,6 +54,7 @@ my @positive = (
  ['initial early exit stays separate', "Top:: I { if(false) { return(0) }; $checkpoint $attempt }\n /x/\n -> Top[0] { $rollback return(7) }\n LX { $rollback return(0) }", '_default', 'px', 7],
  ['per-regex return becomes assignment', "Top:: I { return(call(Child)) }\nChild:AND\n /x/ I { $checkpoint $attempt return(7); $rollback }\n -> Child[0] { length(input_text()) }", 'AND_SINGLE_ACODE', 'xp', [7], 'Child'],
  ['OR custom LX falls through', "Top::| I { seen=0 }\n /x/\n -> Top[0] { set(seen,2); return(seen) }\n LX { set(seen,1) }", 'OR_ACODE', 'p', 2],
+ $default_finalizer,
 );
 for my $case (@positive) {
  my ($name, $source, $variant, $input, $expected, $profile_rule) = @$case;
@@ -122,7 +129,7 @@ subtest 'private capture and public descriptor boundaries' => sub {
 };
 
 subtest 'fresh emitted selected paths' => sub {
- for my $case ($positive[0], $positive[2]) {
+ for my $case ($positive[0], $positive[2], $default_finalizer) {
   my ($name, $source, undef, $input, $expected) = @$case;
   $source .= $tail;
   my $emitted = eval { LinkedSpec::emit_generated_source(\$source, source_identity => 'recognition/handler.spec') };

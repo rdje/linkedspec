@@ -101,6 +101,8 @@ sub _build_default_handler_variant {
     my (%args) = @_;
     my $acodes_ref = $args{acodes_ref};
     return undef unless ref($acodes_ref) eq 'ARRAY' && @$acodes_ref;
+    # Other rule modes can use this handler as a dispatch fallback.
+    my $ecode = ($args{node_type} // 'default') eq 'default' ? ($args{ecode} // '') : '';
     return {
         kind       => 'default',
         label      => $args{label},
@@ -109,6 +111,7 @@ sub _build_default_handler_variant {
         lxcode     => $args{lxcode}     // '',
         lscode     => $args{lscode}     // '',
         lecode     => $args{lecode}     // '',
+        ecode      => $ecode,
         acodes_ref => $acodes_ref,
         capture_gaps => $args{capture_gaps} ? 1 : 0,
     };
@@ -718,12 +721,15 @@ sub _emit_default_handler {
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
     my $match_expr = _linkedre_or_expr(%$ir, label => $label);
+    my $ecode = $ir->{ecode} // '';
+    my $has_finalizer = length($ecode) > 0;
+    my $lx = $ir->{lxcode} // '';
+    my $on_exhaustion = $has_finalizer ? "$lx;\n   last" : ($lx || 'return undef');
     my $gap_tail = $ir->{capture_gaps}
         ? 'LinkedSpec::InterMatchGapRuntime::install_tail($descr, $STRING, '
             . _quote_perl_string($label) . ', "LX"); '
         : '';
-    my $lxcode     = _recognition_miss_statement($label) . $gap_tail
-        . ($ir->{lxcode} || 'return undef');
+    my $lxcode     = _recognition_miss_statement($label) . $gap_tail . $on_exhaustion;
     my $lscode     = $ir->{lscode} || '';
     my $lecode     = $ir->{lecode} || '';
     my $acodes     = _build_acodes_dispatch_block(
@@ -732,7 +738,11 @@ sub _emit_default_handler {
         handler_kind => $handler_kind,
         trace_enabled => $trace_enabled,
     );
-    my $lmatch     = _build_lmatch_extraction(label => $label, handler_kind => $handler_kind);
+    my $lmatch = _build_lmatch_extraction(
+        label => $label,
+        handler_kind => $handler_kind,
+        reuse_preamble_locals => $has_finalizer,
+    );
     my $gap_candidate = $ir->{capture_gaps}
         ? 'LinkedSpec::InterMatchGapRuntime::install_candidate($descr, $STRING, $minfo, '
             . _quote_perl_string($label) . ');'
@@ -813,7 +823,7 @@ sub _emit_default_handler {
 
   ' . $gap_commit . '
 
- }';
+ }' . ($has_finalizer ? "\n\n $ecode\n return undef;\n" : '');
 }
 
 #------------------------------------------------------------------------------

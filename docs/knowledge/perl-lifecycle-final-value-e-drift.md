@@ -15,10 +15,37 @@ status: current
 tags: [perl-reference, lifecycle, generated-handlers, mdbook, SPEC-LANG-REFERENCE]
 evidence: "SPEC-LANG-REFERENCE.10.5.9 used the LinkedSpec TOOLBOX while fixing `docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md`. Runtime probes showed `Top:: I { set(out,\"from_i\"); set(ignored,\"not_a_return\") } /x/ E { return(hash(...)) }` returns `\"not_a_return\"` on the Perl reference. `dump_parser_source` for that shape emitted only the `I` block body; the `/x/` regex and `E` finalization path were absent from the generated default handler. A dispatched `Example: /x/ I { set(...); set(...) }` with no explicit return likewise surfaced `[\"not_a_return\"]`, while the same child with explicit `return(hash(...))` surfaced the intended hash. The mdBook page now warns that public lifecycle examples must use explicit `return(...)` and must not depend on host final-statement leakage or direct `E` finalization in handler-sensitive shapes."
 evidence_update_2026_07_08_10520: "SPEC-LANG-REFERENCE.10.5.20 reverified the drift and recorded ADR 0020: this remains a documented current Perl-reference caveat for the language-reference closeout, not an implicit Perl engine-change authorization. Any behavior normalization for lifecycle final-value or direct-default-rule `E` handling needs a separately-owned implementation/parity leaf with focused locks."
-reverify: "Run the focused AND finalizer tests and the managed lifecycle checkpoint below."
+reverify: "Run the focused Default and AND finalizer tests and the managed lifecycle checkpoint below."
 ---
 
 # Perl Lifecycle Final-Value / E Drift
+
+## December 8 Default action-edge finalization repair
+
+`.27.2.3` restores `E` for authored Default rules with action edges. When
+dispatch exhausts its candidates, the handler installs the existing tail
+and runs `LX`. A fallthrough reaches `E` once. The last successful local
+match is available to `E`. An explicit action or `LX` return ends the rule
+immediately. A finalizer without an explicit return falls through to null.
+
+The Perl RED showed six wrong native and fresh values. The repair matches
+the tested Julia and Dart outcomes for two successive matches and zero
+matches. The captured-tail case exposes `tail` at bytes `[1,5)` to `LX`
+on `Htail`, then returns its authored value from `E` at cursor 1.
+
+The selected recognition graph now follows the same exhaustion path. Before
+the graph repair, the compiled descriptor rejected a valid rollback in `E`
+as `recognition_terminal_required`. The regression also checks output before
+the rollback and an explicit `LX` return that bypasses `E`. See
+[[perl-recognition-selected-handler-flow]].
+
+```bash
+bash tools/project_data_run.sh env PERL5LIB= prove -j1 -q -Iperl \
+  t/default_finalization.t t/trace_generated_nonrep_dispatch.t t/recognition_handler_effects.t
+```
+
+Default rules with no outgoing edges and regex-adjacent `E` ownership remain
+under `.27.2`.
 
 ## December 8 single-slot AND finalization repair
 
@@ -52,7 +79,7 @@ Before `.27.2.2`, the single-slot action variant also omitted its finalizer. Wit
 `Top::AND`, `/x/ -> Top[0] { set(out, match_text()) }`, and a separate
 `E { return("END_VALUE") }`, Perl consumes `x` and returns `[]` at cursor 1.
 On `y`, it returns null at cursor 0. The emitted handler has no `END_VALUE`.
-Default and regex-adjacent `E` remain under
+No-edge Default and regex-adjacent `E` remain under
 `.27.2`. The canonical carrier gate belongs to `.27.3`.
 
 ## December 8 handler reconciliation before the ordered repair

@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize Perl Default action handlers
+
+Default action-edge exhaustion runs LX before E. The regression pairs
+native and emitted completion, explicit returns and capture-gap tail data.
+The recognition flow now follows LX fallthrough into E. Compile-time checks
+cover a valid rollback in E, forbidden output before that rollback and an
+explicit LX return that bypasses E. All 32 focused groups pass.
+
 ## 2026-12-08 — finalize single-slot Perl AND actions
 
 Carry the compiled `E` into the single-slot handler's success path. The

@@ -21,11 +21,17 @@ sub build {
   my $tail = $kind eq 'default' ? $self->_phase('lecode', $match) : 0;
   my $choices = $self->_actions($tail);
   my $matched = $kind eq 'default' ? $self->_phase('lscode', $choices) : $choices;
-  # A custom LX can fall through. With no match its numeric index is undef,
-  # so the dense dispatch selects action0 (undef == 0), if one exists.
-  my $miss_action = @{$ir->{acodes_ref} || []} ? $self->_unit('acode', 0, $tail) : $tail;
-  my $miss_next = $kind eq 'default' ? $self->_phase('lscode', $miss_action) : $miss_action;
-  my $miss = $self->_phase('lxcode', $miss_next, default_exit => 1);
+  my $miss;
+  if ($kind eq 'default' && length($ir->{ecode} // '')) {
+   # Default emission breaks out of the scan after LX falls through.
+   my $final = $self->_phase('ecode', 0);
+   $miss = $self->_phase('lxcode', $final);
+  } else {
+   # A custom LX can fall through with an undefined index, selecting action 0.
+   my $miss_action = @{$ir->{acodes_ref} || []} ? $self->_unit('acode', 0, $tail) : $tail;
+   my $miss_next = $kind eq 'default' ? $self->_phase('lscode', $miss_action) : $miss_action;
+   $miss = $self->_phase('lxcode', $miss_next, default_exit => 1);
+  }
   $self->{nodes}[$match]{next} = [$matched, $miss];
   $body = $match;
  } elsif ($kind eq 'and_single_acode' || $kind eq 'and_acode_seq') {

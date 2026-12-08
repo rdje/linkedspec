@@ -4,6 +4,7 @@ title: Perl recognition owners follow the selected HandlerIR control flow
 answers:
   - how does Perl check recognition effects across selected lifecycle phases
   - can an unused Perl E hook finish an active recognition transaction
+  - can Perl Default E close an active recognition transaction after LX
   - why were alternative Perl LX and E terminals reported as reused
   - how is the actual selected HandlerIR captured without public metadata
   - are Perl REP owner lifecycle paths fully repaired
@@ -62,6 +63,15 @@ terminals can now pass the old false reused-terminal error. DART-STARTUP-READING
 repairs dedicated binding scope; see [[perl-recognition-repetition-owner-flow]]. This is
 compiler admission, not a new runtime authority or a journal for user writes.
 Token21/runtime38/39/unwind40 and broad3.2/51.1 remain separately owned.
+
+`SESSION-STARTUP-READING.27.2.3` adds the restored Default action-handler end
+block to the graph after exhaustion and `LX` fallthrough. The normal compiler
+accepts a rollback that completes the transaction in `E`, including for emitted
+source. It checks effects before that rollback and still rejects programs
+whose earlier `LX` return leaves the token active. The original omitted edge
+rejected the valid program with `recognition_terminal_required`. The same
+probe uncovered missing success continuations in single-slot and ordered AND.
+`SESSION-STARTUP-READING.27.2.4` owns those paths.
 
 ## Focused behavioral evidence
 

@@ -477,6 +477,29 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **FIX** — Emit after the action.
   - [x] **NO REGRESSION** — Native, fresh, miss and early exit.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
+- ID: `SESSION-STARTUP-READING.27.2.3`
+  Status: `done`
+  Goal: Restore E after Default action-edge dispatch and validate its transaction paths.
+  Activation commit: `0a47b6c0d075a62e96b52322532364503e200d94`.
+  Acceptance: Preserve LX precedence, early returns, last match and tail handling.
+  Verification tier: `focused`
+  Focused checks: Default finalization, recognition handler effects, trace and book.
+  Canonical trigger: .27.3 closure.
+  Claim verification: none: Exact behavior assertions.
+  Verification: Six value REDs and three policy REDs, then 32 passing groups. Julia and Dart controls agree.
+  Commit: `SESSION-STARTUP-READING.27.2.3: finalize Perl Default action handlers`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Default completion misses E.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Builder drops ecode and recognition graph omits E.
+  - [x] **FIX** — Emit and validate E after LX fallthrough.
+  - [x] **NO REGRESSION** — Native, fresh, LX return, trace and recognition admission.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+- ID: `SESSION-STARTUP-READING.27.2.4`
+  Status: `pending`
+  Goal: Align recognition admission with single-slot and ordered AND finalization.
+  Acceptance: Get rejects valid programs with independent LX/E rollbacks as token reuse. Start the success continuation at E and preserve required-slot misses and early returns.
+  Verification: Pending. The blind AND control with the same alternative terminals already admits.
+  Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
   Goal: Close lifecycle carriers and public claims.
@@ -1221,7 +1244,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Public parse_spec/source-AST LF/CRLF, blank lines, indentation and Unicode; lifecycle/edge/header collection and remainders; Rust component, mutation and source-carrier proof; book, Knowledge, memory, histories, doctrines and diff.
   Canonical trigger: Parent .47.3 closeout; escalate this leaf if repair uncovers broader contract uncertainty.
   Acceptance: Restore exact accepted block interiors and scalar positions without changing established outer trim or widening multiline-quote/regex-brace syntax; reinstate whole-spec source-fidelity assertions and retain valid execution and rejection controls. Preserve compact-header string values exactly; a native contrast proves two spaces or a tab becomes one space only on the header.
-  Verification: .47.1 whole-spec carrier assertion fails: original CRLF becomes LF. parser.rs uses source.lines(), then consume_block_from_rest trims each physical line and rejoins with LF; direct CodeBlock retains exact CRLF. Quoted-newline native/Perl probes both reject, so they establish no accepted string-value corruption or equivalence. Separate native compact-header probes now establish actual corruption: E{return("a  b")} and an authored tab both return a single space; the body-line twin retains two spaces. parse_rule_header fallback reconstructs mode_raw plus one space plus rest_raw. Exact evidence: .linkedspec-data/scratch/action-source47-2/header-literal-before.jsonl and remainder-value-before.jsonl. First component pass: core201 and four source groups pass, one remainder group fails by dropping a blank line; Corrected line-origin handling passes all six source groups and the complete core package. Rebuilt-native25 passes exact header literals, both assignment controls returning4, and retained malformed/multiline-quote rejection. PASS: complete Rust component gate (238 core tests, runtime library179, all integration targets, storage oracle and CLI66/66 twice); six core source groups cover 88 block combinations plus header/remainder/scalar controls. Two runtime groups cover 15 exact literal values and the skipped-assignment regression. All12 mutation tests pass through whole-spec and programmatic source ASTs, serde, generated plans and independently compiled emitted consumers. Final native25 passes with binary SHA256 2025d1ce7556aaae4b5ef516344ed7054e7620bc51d7f454c778938279464be4. Neutral167+592 mutations retain byte-identical authority; book, formatting and public no-drift pass. Logs: .linkedspec-data/scratch/action-source47-2/rust-gate-origin.log and native-after-final.jsonl. Logs: .linkedspec-data/scratch/mutation-arguments47/runtime-green.log and source-fidelity-probe.jsonl.
+  Verification: Rust component and exact source/carrier proof passed. Original RED, prior checks and binary identity: `0a47b6c0d:docs/tasks/SESSION-STARTUP-READING.04-49.md`. See `docs/knowledge/rust-outer-action-source-fidelity.md`.
   Commit: `SESSION-STARTUP-READING.47.2 - retain Rust action source through outer parsing`
   - [x] **REPRODUCE / ISSUE** — Core RED compiles: one compatibility group passes, four exact-source groups fail. Eight native syntax/value controls pass; separate compact-header/body controls prove literal whitespace corruption.
   - [x] **ROOT CAUSE (WHY + WHERE)** — source.lines drops CR, suffix/block trims remove whitespace, and LF joins normalize text. Header fallback synthesizes one space inside quoted literals. A second block on a closing line starts with the cursor already on the next line, so its collector skips that line; the native assignment control wrongly returns3 rather than4.
