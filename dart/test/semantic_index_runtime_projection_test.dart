@@ -271,6 +271,125 @@ Other::
     );
   });
 
+  for (final (label, edges, input, value, slotShape) in [
+    ('anchored', ' /x/ -> Child { return(7) }', 'x', 7, 'number'),
+    ('edge only', ' -> Child { return(7) }', 'x', 7, 'number'),
+    ('miss', ' -> Child { return(7) }', 'y', null, null),
+    (
+      'shared indexed slot',
+      ' -> Child { return("first") }\n -> Child[0] { return(7) }',
+      'x',
+      'first',
+      'unknown',
+    ),
+  ]) {
+    test('Dart direct observations follow compiled target slots: $label', () {
+      final source = 'Top::|\n$edges\nChild:OR\n /x/\n /y/\nOther:OR /a/\n';
+      final parsed = parseSpec(source);
+      validateSpec(parsed);
+      final compiled = compileSpec(parsed);
+      final directEdge = compiled.rulesByLabel['Top']!.actionEdges.first;
+      expect(directEdge.selectorKind, 'unindexed');
+      expect(directEdge.childRegexIndex, 0);
+      final events = <RuntimeSemanticObservationEvent>[];
+      final result = LinkedSpecRuntimeEngine(
+        compiled,
+      ).parse(input, semanticObservationSink: events.add);
+      expect(result.value, value);
+      expect(events, hasLength(slotShape == null ? 1 : 2));
+
+      final index = SemanticIndex.fromSource(
+        source,
+        options: const SemanticIndexOptions(
+          logicalName: 'direct-observation.spec',
+          sourceDetailCeiling: SemanticSourceDetail.text,
+        ),
+      );
+      const edgeIds = ['edge:rule:Top:0'];
+      final edge = index
+          .query(
+            SemanticQuery(
+              operation: SemanticQueryOperation.get,
+              subjects: edgeIds,
+            ),
+          )
+          .records
+          .single;
+      expect(edge.facts['source_form'], 'direct');
+      final edgeRelations = index.query(
+        SemanticQuery(
+          operation: SemanticQueryOperation.relations,
+          subjects: edgeIds,
+          relationKinds: const ['dispatches_to', 'selects_regex'],
+          budget: const SemanticQueryBudget(maxDepth: 1),
+        ),
+      );
+      expect(edgeRelations.relations.single.kind, 'dispatches_to');
+      expect(edgeRelations.relations.single.toId, 'rule:Child');
+
+      final observed = index.withExecutionObservation(events);
+      final observedEvents = observed
+          .query(
+            SemanticQuery(
+              operation: SemanticQueryOperation.list,
+              recordKinds: const ['event'],
+              source: const SemanticQuerySource(
+                detail: SemanticSourceDetail.text,
+              ),
+            ),
+          )
+          .records;
+      expect(observedEvents.last.facts['event_kind'], 'rule_result');
+      if (slotShape == null) {
+        expect(observedEvents, hasLength(1));
+        expect(
+          _valueShapePath(observedEvents.single.facts['value_shape']),
+          'unknown',
+        );
+        return;
+      }
+      expect(events.first.ruleLabel, 'Top');
+      expect(events.first.targetRule, 'Child');
+      expect(events.first.regexIndex, 0);
+      expect(observedEvents.first.source!.excerpt, '/x/');
+      expect(
+        _valueShapePath(observedEvents.first.facts['value_shape']),
+        slotShape,
+      );
+      final evidence = observed.query(
+        SemanticQuery(
+          operation: SemanticQueryOperation.relations,
+          subjects: const ['execution:0'],
+          relationKinds: const ['observed_as'],
+        ),
+      );
+      expect(evidence.relations.first.evidenceIds, ['regex:rule:Child:0']);
+
+      for (final (owner, target, slot) in [
+        ('Top', 'Child', 1),
+        ('Top', 'Other', 0),
+        ('Other', 'Child', 0),
+      ]) {
+        final wrong = RuntimeSemanticObservationEvent.regexSlotSelected(
+          ruleLabel: owner,
+          targetRule: target,
+          regexIndex: slot,
+          position: events.first.position,
+        );
+        expect(
+          () => index.withExecutionObservation([wrong, events.last]),
+          throwsA(
+            isA<SemanticIndexError>().having(
+              (error) => error.code,
+              'code',
+              'semantic_index_invalid_observation',
+            ),
+          ),
+        );
+      }
+    });
+  }
+
   test('an already observed or failed index cannot derive again', () {
     final valid = _expectedEvents();
     final derived = base.withExecutionObservation(valid);

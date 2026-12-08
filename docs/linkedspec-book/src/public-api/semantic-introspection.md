@@ -1116,8 +1116,8 @@ final runtimeFacts = observedIndex.query(
 ```
 
 `withExecutionObservation(...)` requires valid fields, nonnegative positions and indices, stable input identity, and one successful final entry result.
-Slot events use compiled matcher positions. Numeric and named selectors resolve to the published slot ID through
-`selects_regex`. Filtered matchers still occupy compiled positions. Slot shapes compare compatible actions, and final shapes
+Slot events use compiled matcher positions, which include filtered matchers. Indexed and direct action edges use the compiler's resolved target.
+Static `selects_regex` relations reflect authored selectors. Slot shapes compare compatible actions, and final shapes
 compare defaults and early returns. Too few selections yield an unknown final shape. Empty, malformed, foreign, reordered,
 duplicate-final, failed-index, already-observed, or unselected-slot evidence throws `SemanticIndexError` with stage
 `execution_observation` and code `semantic_index_invalid_observation`.

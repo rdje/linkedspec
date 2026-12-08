@@ -514,9 +514,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; eleven existing semantic source/outcome/static/call/query/observation suites; seven independent typed/runtime/public controls; neutral contract; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading/defect-intake evidence; no source, normative public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completed query-envelope freezing and observed-index validation, then read the static success/failure graph and source correlation through line954.
-  Knowledge: `docs/knowledge/julia-semantic-static-correlation-gaps.md` retains seven sources and67 assertions. The narrative epoch below preserves the full findings, limits and other card updates.
-  Findings: .2.16 and .2.17 own mixed slots and entry explanations. Startup .23 receives failure-class controls. Prior repairs and other routes stay open.
+  Findings: Archived query and graph evidence supports .2.16 (slots), .2.17 (explanations) and startup .23 (failure classes).
   Commit: `JULIA-STARTUP-READING.1.28 - read semantic projections and own mixed slot and entry gaps`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.28`.
@@ -2014,12 +2012,25 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5.5`
-  Status: `active`
-  Goal: Admit exact Dart direct-edge events after .5.4.
-  Evidence: Native Child[0] lacks a public indexed relation.
+  Status: `done`
+  Goal: Admit Dart direct events.
+  Activation commit: `efa9856bb51d3e98aa148772aee2cec1413925dc`.
+  Verification tier: `focused`
+  Focused checks: Native/semantic tests, analysis and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Verification: Three RED and one control. 46 tests, neutral contract and seven book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.5.5: admit Dart direct slot observations`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native direct events reject or lose shape evidence.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Derivation requires an indexed relation.
+  - [x] **FIX** — Retain exact compiled edge-to-slot evidence.
+  - [x] **ADDRESSED (verified)** — Direct and shared slots derive exact facts.
+  - [x] **NO REGRESSION** — Dispatch, miss, forgery and digest pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5.6`
-  Status: `pending`
+  Status: `active`
   Goal: Admit eligible Dart structural events after .5.5.
   Evidence: Regex-only AND rejects native slots and reports the exit shape on an empty miss.
 

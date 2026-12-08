@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — admit Dart direct slot observations
+
+Dart observed queries correlate direct action edges to their compiled
+matchers and compare all actions when direct and indexed edges share a slot.
+
 ## 2026-12-08 — correlate filtered Dart matcher positions
 
 Dart static and observed queries resolve compiled matcher positions to the

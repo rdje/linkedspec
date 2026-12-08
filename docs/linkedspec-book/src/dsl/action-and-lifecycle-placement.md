@@ -341,7 +341,9 @@ void main() {
 }
 ```
 
-### Direct edges in Perl, Lua, and Rust observations
+<a id="direct-edges-in-perl-lua-and-rust-observations"></a>
+
+### Direct edges in Perl, Lua, Rust, and Dart observations
 
 ```spec
 Top::|
@@ -352,9 +354,10 @@ Child:OR
  /y/
 ```
 
-Perl, Lua, and Rust return `7` on input `x` and record selection of `Child[0]`. Input `y`
-misses because this direct edge uses Child's default matcher. The static
-semantic query keeps the authored direct edge and its `dispatches_to` relation.
+These backends return `7` on input `x` and record selection of `Child[0]`.
+Input `y` misses. With the `/x/` before `->` removed, the edge uses Child's
+default matcher and makes the same selection on input `x`. The static
+query reports a direct edge with a `dispatches_to` relation to `Child`.
 The observed snapshot uses the compiler's resolved slot, so the slot record
 has number shape and `Child`'s `/x/` source. The index rejects a slot event
 when it cannot correlate the selected slot with its published source. For

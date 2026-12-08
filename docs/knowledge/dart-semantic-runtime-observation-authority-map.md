@@ -13,6 +13,7 @@ answers:
   - "which Dart execution routes reuse the runtime observation seams"
   - "how does Dart derive an observed semantic index"
   - "how does Dart infer compatible observed return and selected-slot shapes"
+  - "how does Dart validate observations from direct action edges"
   - "can Dart semantic query execute the parser"
   - "what is the Dart semantic runtime observation implementation split"
 date: 2026-07-27
@@ -67,8 +68,8 @@ translation. The adapter returns `null` when no sink exists, and generated-sourc
 ## Required immutable derivation boundary
 
 Captured host values are evidence, not semantic records by themselves. `SemanticIndex.withExecutionObservation`
-now accepts caller-retained typed events, validates the versioned contract and complete topology, and maps them only
-through the base index's detached static rule, regex-slot, and `selects_regex` evidence. It derives value shapes
+now accepts caller-retained typed events, validates the versioned contract and complete topology, and maps them
+through the base index's rule, regex-slot, and compiled action-edge evidence. It derives value shapes
 from static records, never from the host result object. Exactly one successful final event must occur last. The
 derived index adds one canonical execution record, ordered event records, and `observed_as` relations to a new
 snapshot with `has_execution = true`; the base index stays static and immutable. Negative Dart positions/indices,
@@ -77,6 +78,19 @@ not own the chosen slot all return the portable invalid-observation error.
 
 Semantic query remains projection-only. It can read the derived snapshot but cannot execute a parser, enable
 trace, install a sink, hash a new input, or mutate either index.
+
+## December 8 direct action slot observations
+
+At `efa9856bb`, anchored and edge-only `-> Child { return(7) }` both
+emit `Child[0]` on input `x`. Derivation rejects the genuine event when
+it checks only public `selects_regex` relations. If a separate indexed edge
+shares `Child[0]`, the old projection gives that edge sole authority over
+the observed shape. The static projection now maps each compiled action
+edge to its exact published slot, including direct edges. The runtime
+projection uses the selecting owner and slot to compare compatible action
+shapes. Static direct edges retain their rule dispatch. `Dart direct
+observations follow compiled target slots` covers captured events and rejects
+forged sibling slots, other targets, and other selecting rules.
 
 ## December 8 result and slot shapes
 

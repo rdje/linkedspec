@@ -59,20 +59,10 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
         record['name']! as String: record,
   };
   final edgesBySelection = <(String, String), List<Map<String, Object?>>>{};
-  for (final selection in staticProjection.relations) {
-    if (selection['kind'] != 'selects_regex') {
-      continue;
-    }
-    final fromId = selection['from_id']! as String;
-    final edge = recordById[fromId];
-    if (edge == null || edge['kind'] != 'edge') {
-      continue;
-    }
-    final ownerId = edge['owner_id'];
-    final toId = selection['to_id'];
-    if (ownerId is String && toId is String) {
-      (edgesBySelection[(ownerId, toId)] ??= []).add(edge);
-    }
+  for (final selection in staticProjection.actionEdgeSlotIds.entries) {
+    final edge = recordById[selection.key]!;
+    final ownerId = edge['owner_id']! as String;
+    (edgesBySelection[(ownerId, selection.value)] ??= []).add(edge);
   }
 
   final resultRule = ruleByName[resultEvent.ruleLabel];
@@ -264,6 +254,7 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
     records: records,
     relations: relations,
     compiledRegexSlotIds: staticProjection.compiledRegexSlotIds,
+    actionEdgeSlotIds: staticProjection.actionEdgeSlotIds,
   );
 }
 

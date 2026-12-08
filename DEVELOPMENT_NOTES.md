@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — admit Dart direct slot observations
+
+Private compiled edge evidence serves observed shape and source queries.
+Published direct dispatch identifies the rule. Native checks distinguish
+anchored and edge-only selection, a miss, and conflicting shared actions.
+
 ## 2026-12-08 — correlate filtered Dart matcher positions
 
 Dart now retains compiled slot identity before assigning public slot IDs.

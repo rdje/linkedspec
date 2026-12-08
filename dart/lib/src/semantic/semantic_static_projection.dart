@@ -52,8 +52,10 @@ final class _SemanticStaticProjection {
     required List<Map<String, Object?>> records,
     required List<Map<String, Object?>> relations,
     Map<(String, int), String> compiledRegexSlotIds = const {},
+    Map<String, String> actionEdgeSlotIds = const {},
   }) : sourceRefs = _immutableObject(sourceRefs),
        compiledRegexSlotIds = Map.unmodifiable(compiledRegexSlotIds),
+       actionEdgeSlotIds = Map.unmodifiable(actionEdgeSlotIds),
        records = List.unmodifiable([
          for (final record in records) _immutableObject(record),
        ]),
@@ -66,6 +68,7 @@ final class _SemanticStaticProjection {
   final List<Map<String, Object?>> records;
   final List<Map<String, Object?>> relations;
   final Map<(String, int), String> compiledRegexSlotIds;
+  final Map<String, String> actionEdgeSlotIds;
 
   Map<String, Object?> detachedJson() => <String, Object?>{
     'snapshot': snapshot.toJson(),
@@ -141,17 +144,19 @@ final class _SemanticProjectedEdge {
     required this.source,
     required this.ownership,
     required this.target,
-    required this.targetIndex,
     required this.hasBlock,
     required this.valueShape,
+    this.compiledTargetIndex,
+    this.isIndexed = false,
   });
 
   final _SemanticSourceRange source;
   final String ownership;
   final String target;
-  final int? targetIndex;
   final bool hasBlock;
   final Map<String, Object?> valueShape;
+  final int? compiledTargetIndex;
+  final bool isIndexed;
 }
 
 final class _SemanticNormalizedFailure {
@@ -503,7 +508,8 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
   final recordSources = <String, String?>{};
   // Compiled positions include matchers omitted from the public slot records.
   final compiledRegexSlotIds = <(String, int), String>{};
-  final indexedEdges = <(String, int, String, int)>[];
+  final actionEdgeSlotIds = <String, String>{};
+  final actionSelections = <(String, int, _SemanticProjectedEdge, int)>[];
   final definitionOrder = [
     for (final label in compiled.definitionOrder) _semanticRuleId(label),
   ];
@@ -649,12 +655,12 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
           source: source,
           facts: {
             'ownership': edge.ownership,
-            'source_form': edge.targetIndex == null ? 'direct' : 'indexed',
+            'source_form': edge.isIndexed ? 'indexed' : 'direct',
             'has_block': edge.hasBlock,
             'fluent_call_ids': <Object?>[],
             'value_shape': edge.valueShape,
             'target_shape': _semanticValueShape(
-              edge.targetIndex == null ? 'rule' : 'regex_slot',
+              edge.isIndexed ? 'regex_slot' : 'rule',
             ),
           },
         ),
@@ -757,7 +763,7 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
       final edgeId = 'edge:$ruleId:$edgeOrder';
       final targetRuleId = _semanticRuleId(edge.target);
       final source = recordSources[edgeId];
-      if (!(targetRuleId == ruleId && edge.targetIndex != null)) {
+      if (targetRuleId != ruleId || !edge.isIndexed) {
         relations.add(
           _semanticRelation(
             kind: 'dispatches_to',
@@ -768,25 +774,28 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
           ),
         );
       }
-      if (edge.targetIndex case final targetIndex?) {
-        indexedEdges.add((edgeId, edgeOrder, edge.target, targetIndex));
+      if (edge.compiledTargetIndex case final targetIndex?) {
+        actionSelections.add((edgeId, edgeOrder, edge, targetIndex));
       }
     }
   }
-  for (final (edgeId, edgeOrder, targetLabel, targetIndex) in indexedEdges) {
-    final slotId = compiledRegexSlotIds[(targetLabel, targetIndex)];
+  for (final (edgeId, edgeOrder, edge, targetIndex) in actionSelections) {
+    final slotId = compiledRegexSlotIds[(edge.target, targetIndex)];
     if (slotId == null) {
       continue;
     }
-    relations.add(
-      _semanticRelation(
-        kind: 'selects_regex',
-        fromId: edgeId,
-        toId: slotId,
-        order: edgeOrder,
-        source: recordSources[edgeId],
-      ),
-    );
+    actionEdgeSlotIds[edgeId] = slotId;
+    if (edge.isIndexed) {
+      relations.add(
+        _semanticRelation(
+          kind: 'selects_regex',
+          fromId: edgeId,
+          toId: slotId,
+          order: edgeOrder,
+          source: recordSources[edgeId],
+        ),
+      );
+    }
   }
 
   relations.add(
@@ -826,6 +835,7 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
     records: records,
     relations: relations,
     compiledRegexSlotIds: compiledRegexSlotIds,
+    actionEdgeSlotIds: actionEdgeSlotIds,
   );
 }
 
@@ -868,9 +878,8 @@ List<_SemanticProjectedEdge> _projectSemanticEdges({
           source: range,
           ownership: 'action',
           target: sourceEdge.target,
-          targetIndex: edge.selectorKind == 'unindexed'
-              ? null
-              : edge.childRegexIndex,
+          compiledTargetIndex: edge.childRegexIndex,
+          isIndexed: edge.selectorKind != 'unindexed',
           hasBlock: edge.code != null,
           valueShape: _semanticActionBlockReturnShape(
             edge.actionPayload?.actionAst,
@@ -893,7 +902,6 @@ List<_SemanticProjectedEdge> _projectSemanticEdges({
         source: range,
         ownership: 'blind',
         target: sourceEdge.target,
-        targetIndex: null,
         hasBlock: edge.code != null,
         valueShape: _semanticActionBlockReturnShape(
           edge.actionPayload?.actionAst,
