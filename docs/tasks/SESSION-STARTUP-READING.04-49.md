@@ -587,7 +587,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Restore regex-adjacent E in Perl OR and repeated modes.
   Acceptance: Test each affected handler. `.27.1` shows OR treating E as a slot action. Preserve repetition minima and phase order.
-  Verification: Perl ordered and choice E pass focused checks. Ordered phase routing and Rust choice maximum remain.
+  Verification: Perl ordered E, LS, LE and IT and choice E pass focused checks. Ordered EX and Rust choice maximum remain.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.1`
   Status: `done`
@@ -780,11 +780,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: Perl runs E at maximum. Dart and Julia also run EX in the distinguishing `.10.5` fixture.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.8`
-  Status: `pending`
+  Status: `done`
   Goal: Restore rule-level IT following a regex in Perl repeated AND.
-  Acceptance: Prefix and adjacent IT run after completed groups. Preserve intentional per-regex I and actual action edges.
-  Verification: LinkedSpec::Get on `xy` runs IT after `/y/` at cursor 1 before LE for x. RuleIR lowers adjacent IT to an action. The descriptor reports one synthesized Top[0] dependency and zero authored edges. Prefix IT executes at cursor 2.
-  Commit: `pending`
+  Activation commit: `b38a4f7d7a991e69c4d40cfb38710fd6418d283e`.
+  Verification tier: `focused`
+  Focused checks: `prove -j1 -Iperl t/default_finalization.t t/recognition_handler_effects.t t/recognition_rep_handler_effects.t t/trace_ruleir_planning.t`; exact Dart/Julia, native/emitted book and descriptor.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Run prefix and adjacent IT after completed local or action groups, including local rules whose only hook is IT. Preserve per-regex I and authored action edges.
+  Verification: 4 of 67 RED groups, then 151 focused groups pass. Dart and Julia agree in all 24 cases per peer. Native/emitted book plus prefix replay pass with zero authored actions and exact slot identities. The old descriptor reported a synthesized Top[0] dependency after `/y/`.
+  Commit: `SESSION-STARTUP-READING.27.2.10.8: run Perl AND IT at group scope`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — LinkedSpec::Get runs adjacent IT on the first slot and skips a local prefix IT without E.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR emits adjacent IT as an action and gates edge-less repeated AND on E.
+  - [x] **FIX** — Select the structural lifecycle handler for repeated AND IT and keep that hook at rule scope.
+  - [x] **ADDRESSED (verified)** — Native and independently emitted parsers pass `prove -j1 -Iperl` checks.
+  - [x] **NO REGRESSION** — Actual edges, earlier phase hooks, recognition and RuleIR trace pass.
+  - [x] **LOCKSTEP** — Book and Knowledge teach both placements.
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
   Goal: Close lifecycle carriers and public claims.
@@ -1729,27 +1741,9 @@ mechanical changes, and final alignment after required reading.
 September 11 group .1.6 recheck: all three supplied files were fully reread, read-only; their
 SHA-256 identities above are unchanged. No donor revision or local adoption is claimed by this check.
 #### Remaining reading preparation
-Read-only decomposition drafts are preparation and carry no source-reading credit. Git plus the existing
-disjoint class selectors remain the inventory authority; no additional tracked manifest was introduced.
-Independent validators checked object identities, LF/decoded-byte intervals, exact-once coverage, empty files,
-and the 1,500-line / 65,536-byte budgets. Formal child creation and manual boundary review still precede reading.
-| Pending lane | Baseline paths | Stored bytes | Draft reading groups |
-| --- | ---: | ---: | ---: |
-| Rust | 412 | 3,533,382 | 67 |
-| Dart | 115 | 2,471,305 | 57 |
-| Julia | 95 | 2,693,170 | 53 |
-| Lua | 99 | 2,732,450 | 51 |
-| Specs/configuration/noncore | 158 | 964,256 | 19 |
-| Shared verification/Unicode inputs | 160 | 5,422,313 | 144 |
-| Repository tools | 143 | 2,381,957 | 38 |
-The native drafts preserve two empty Rust fixtures and two oversized generated-line fragments each for
-Rust/Dart/Lua. Shared verification includes all four pinned gzip objects and their 3,352,036 decoded bytes;
-its total reading representation is 8,257,059 bytes. The sole current tooling delta is the owned
-`doctrine/readme_stability/routes.jsonl` history-capacity change; it is explicitly accounted for.
-The book draft follows SUMMARY order and leaves 48 pending ranges; one project-status boundary still needs
-manual review. Root guidance classifies all 28 paths: nine recorded full reads, five prescribed memory/history
-retrieval surfaces, and fourteen pending maintained documents (1,354,206 bytes). Pending root text is
-baseline-identical. These draft counts do not imply that their content was read or that their future leaves exist.
+Read-only lane drafts remain preparation. Each queued leaf still owns its reading and evidence.
+Exact draft coverage and local selectors remain in `b38a4f7d7a99:docs/tasks/SESSION-STARTUP-READING.04-49.md`
+under this heading.
 #### Preceding canonical completion
 The unchanged staged candidate for `.3.2.21` completed canonical CI with exit 0 at 2026-09-06 13:58:18 UTC.
 The receipt binds base `ba9a494caa79fdd6fca7833d5bfc1fbce727fc9d` and candidate SHA-256

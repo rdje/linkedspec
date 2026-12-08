@@ -590,4 +590,35 @@ check_finalization('repeated AND LS cannot skip the progress check with next',
     "Top::AND{1,2}\n LS { next() }\n$and_local_slots E { return(\"E\") }\n",
     [['xy', undef, 0, []]]);
 
+my $ordered_iteration = ' IT { push(seen,["IT",match_text(),cursor_pos()]) }' . "\n";
+my $ordered_iteration_end = ' E { return(copy(seen)) }' . "\n";
+my @ordered_iteration_cases = (
+    ['xy', [['IT','y',2]], 2, \@and_once],
+    ['xyx', [['IT','y',2]], 3, \@and_partial],
+    ['xyxy', [['IT','y',2], ['IT','y',4]], 4, \@and_twice],
+    ['x', undef, 1, [['Top','Top',0,1]]],
+);
+check_finalization('prefix IT runs after a complete local AND group',
+    $and_setup . $ordered_iteration . $and_local_slots . $ordered_iteration_end,
+    \@ordered_iteration_cases);
+check_finalization('adjacent IT runs after a complete local AND group',
+    $and_setup . $and_local_slots . $ordered_iteration . $ordered_iteration_end,
+    \@ordered_iteration_cases);
+check_finalization('adjacent IT retains authored ordered actions and ignores partial groups',
+    $and_setup . $and_local_slots . $ordered_iteration . $and_edge_actions . $ordered_iteration_end, [
+        ['xy', ['X','Y',['IT','y',2]], 2, \@and_once],
+        ['xyx', ['X','Y',['IT','y',2],'X'], 3, \@and_partial],
+        ['x', undef, 1, [['Top','Top',0,1]]],
+    ]);
+
+my $return_from_iteration = ' IT { return([match_text(),cursor_pos()]) }' . "\n";
+my @iteration_only_cases = (
+    ['xyxy', ['y',2], 2, \@and_once],
+    ['x', undef, 1, [['Top','Top',0,1]]],
+);
+check_finalization('prefix IT can finalize a local repeated AND without E',
+    "Top::AND{1,2}\n" . $return_from_iteration . $and_local_slots, \@iteration_only_cases);
+check_finalization('adjacent IT can finalize a local repeated AND without E',
+    "Top::AND{1,2}\n" . $and_local_slots . $return_from_iteration, \@iteration_only_cases);
+
 done_testing();

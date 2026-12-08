@@ -71,8 +71,15 @@ The book-example replay also found a separate placement defect. With `IT`
 immediately after the final regex, `LinkedSpec::Get` reports one synthetic
 action for `Top[0]` and no authored edges. On `xy`, this runs IT at cursor 1
 before LE for `x`, although the hook is written after `/y/`. `RuleIR.pm`
-lowers the adjacent lifecycle into an action. Prefix IT runs once at
-cursor 2 after both slots. `.27.2.10.8` owns the adjacent form.
+lowered the adjacent lifecycle into an action. With two authored actions,
+the synthetic step made the same input fail at cursor 1. A local prefix IT
+with no E selected no slot and returned `0` at cursor 0.
+
+`.27.2.10.8` keeps IT at rule scope in both placements and selects the
+ordered local matcher when IT is the only hook. On `xyx`, IT runs for the
+completed `xy` group only. An explicit IT return on `xyxy` can end the rule
+at cursor 2 without E. The descriptor and emitted parser record the slot
+sequence and authored actions.
 
 REP_BCODE and REP_AND_BCODE retain exact BCALL order, last-body duplicate-target
 dispatch, implicit compiler calls and iteration-local returns. An OR group

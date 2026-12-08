@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — run repeated Perl AND IT at group scope
+
+`IT` follows a completed AND group in either placement. A local rule can
+return from `IT` with only regex declarations and that hook.
+
 ## 2026-12-08 — restore repeated Perl AND start and end hooks
 
 `LS` runs before each ordered group attempt and `LE` runs after each matched

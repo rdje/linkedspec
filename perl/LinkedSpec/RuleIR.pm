@@ -24,7 +24,7 @@ use constant {
 };
 
 sub _select_rule_handler_variant {
- my ($node_type, $acode_count, $bcode_count, $regex_count, $and_icode_count, $structural_finalizer) = @_;
+ my ($node_type, $acode_count, $bcode_count, $regex_count, $and_icode_count, $structural_lifecycle) = @_;
 
  $node_type   = defined $node_type ? $node_type : 'default';
  $acode_count = $acode_count // 0;
@@ -33,25 +33,27 @@ sub _select_rule_handler_variant {
  $and_icode_count = $and_icode_count // 0;
 
  return 'MIXED_ACTIONS' if $acode_count && $bcode_count;
- return 'REP_AND_ACODE' if $node_type =~ /REP_AND/o && ($acode_count || $structural_finalizer);
+ return 'REP_AND_ACODE' if $node_type =~ /REP_AND/o && ($acode_count || $structural_lifecycle);
  return 'REP_AND_BCODE' if $node_type =~ /REP_AND/o && $bcode_count;
- return 'REP_ACODE' if $node_type =~ /REP_/o && ($acode_count || $structural_finalizer);
+ return 'REP_ACODE' if $node_type =~ /REP_/o && ($acode_count || $structural_lifecycle);
  return 'REP_BCODE' if $node_type =~ /REP_/o && $bcode_count;
  return 'REP_BCODE' if $node_type eq 'default' && $bcode_count;
 
- if ($node_type =~ /AND/o && ($acode_count || $structural_finalizer
+ if ($node_type =~ /AND/o && ($acode_count || $structural_lifecycle
      || ($and_icode_count && !$bcode_count && $node_type !~ /REP_/o))) {
   return $regex_count == 1 ? 'AND_SINGLE_ACODE' : 'AND_ACODE';
  }
  return 'AND_BCODE' if $node_type =~ /AND/o && $bcode_count;
- return 'OR_ACODE'  if $node_type =~ /OR/o  && ($acode_count || $structural_finalizer);
+ return 'OR_ACODE'  if $node_type =~ /OR/o  && ($acode_count || $structural_lifecycle);
  return 'OR_BCODE'  if $node_type =~ /OR/o  && $bcode_count;
 
  return '_default'
 }
 
-sub _routes_adjacent_end_to_rule {
- my ($node_type) = @_;
+sub _routes_adjacent_lifecycle_to_rule {
+ my ($node_type, $entry_type) = @_;
+ return $node_type =~ /\AREP_AND_/o if $entry_type eq 'ITCODE';
+ return 0 unless $entry_type eq 'ECODE';
  return $node_type eq 'AND' || $node_type eq 'AND_EXPLICIT' || $node_type eq 'OR'
   || $node_type =~ /\AREP_/o
 }
@@ -61,11 +63,13 @@ sub _is_repeated_choice_mode {
  return $node_type =~ /\AREP_(?!AND_)/o
 }
 
-sub _has_structural_finalizer {
+sub _has_structural_lifecycle {
  my ($rule_ir) = @_;
- return _routes_adjacent_end_to_rule($rule_ir->{node_type}) && @{$rule_ir->{REs}}
-  && @{$rule_ir->{code_blocks}{ECODE}} && !@{$rule_ir->{acode_entries}}
-  && !@{$rule_ir->{bcode_entries}}
+ return 0 unless @{$rule_ir->{REs}} && !@{$rule_ir->{acode_entries}} && !@{$rule_ir->{bcode_entries}};
+ my $node_type = $rule_ir->{node_type};
+ my $blocks = $rule_ir->{code_blocks};
+ return (_routes_adjacent_lifecycle_to_rule($node_type, 'ECODE') && @{$blocks->{ECODE}})
+  || (_routes_adjacent_lifecycle_to_rule($node_type, 'ITCODE') && @{$blocks->{ITCODE}})
 }
 
 sub _require_trace_pkg {
@@ -150,7 +154,7 @@ sub _build_rule_execution_meta {
  my $rep_max = $args{rep_max};
  my $handler_variant = _select_rule_handler_variant(
   $node_type, $acode_count, $bcode_count, $regex_count, $args{and_icode_count},
-  $args{structural_finalizer},
+  $args{structural_lifecycle},
  );
 
  _trace_rule_ir_decision(
@@ -361,7 +365,7 @@ sub _collect_rule_ir {
    next;
   }
   elsif ($last_was_re && exists $rule_ir->{code_blocks}{$entry_type}
-   && !($entry_type eq 'ECODE' && _routes_adjacent_end_to_rule($rule_ir->{node_type}))) {
+   && !_routes_adjacent_lifecycle_to_rule($rule_ir->{node_type}, $entry_type)) {
    # Per-regex lifecycle code: for REP/OR/AND rules, convert to ACODE entry
    # so the handler dispatches it on regex match. For default rules,
    # keep as general lifecycle code (they run once at init).
@@ -918,7 +922,7 @@ sub _plan_rule_ir_meta {
   acode_count => scalar(@{$rule_ir->{acode_entries}}),
   bcode_count => scalar(@{$rule_ir->{bcode_entries}}),
   and_icode_count => scalar(@{$rule_ir->{and_icode_entries} || []}),
-  structural_finalizer => _has_structural_finalizer($rule_ir),
+  structural_lifecycle => _has_structural_lifecycle($rule_ir),
  );
  $meta->{family} = $rule_ir->{family} if defined $rule_ir->{family};
  $meta->{is_top} = $rule_ir->{is_top} ? 1 : 0;

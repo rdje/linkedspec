@@ -171,7 +171,7 @@ sub _build_and_single_acode_variant {
     my $acodes_ref = $args{acodes_ref};
     my $and_icode  = $args{and_icode};
     return undef unless (ref($acodes_ref) eq 'ARRAY' && @$acodes_ref)
-                     || defined($and_icode) || $args{structural_and_finalizer};
+                     || defined($and_icode) || $args{structural_and_lifecycle};
     my $ir = {
         kind       => 'and_single_acode',
         label      => $args{label},
@@ -184,7 +184,7 @@ sub _build_and_single_acode_variant {
         acodes_ref => $acodes_ref,
     };
     $ir->{and_icode} = $and_icode if defined($and_icode);
-    $ir->{structural_and_finalizer} = 1 if $args{structural_and_finalizer};
+    $ir->{structural_and_lifecycle} = 1 if $args{structural_and_lifecycle};
     $ir->{required_slot_mode} = $args{required_slot_mode}
         if defined($args{required_slot_mode});
     return $ir;
@@ -200,7 +200,7 @@ sub _build_and_acode_sequence_body {
     return undef unless ref($acodes_ref) eq 'ARRAY';
     return undef unless @$acodes_ref
         || (ref($args{and_icode_slots}) eq 'ARRAY' && @{$args{and_icode_slots}})
-        || $args{structural_and_finalizer};
+        || $args{structural_and_lifecycle};
     return undef unless defined($acode_count) && $acode_count >= 0;
     my $ir = {
         kind        => 'and_acode_seq',
@@ -222,7 +222,7 @@ sub _build_and_acode_sequence_body {
         if ref($args{acode_dispatch_indices}) eq 'ARRAY';
     $ir->{and_icode_slots} = [map { { %$_ } } @{$args{and_icode_slots}}]
         if ref($args{and_icode_slots}) eq 'ARRAY' && @{$args{and_icode_slots}};
-    $ir->{structural_and_finalizer} = 1 if $args{structural_and_finalizer};
+    $ir->{structural_and_lifecycle} = 1 if $args{structural_and_lifecycle};
     return $ir;
 }
 
@@ -346,7 +346,7 @@ sub _build_rep_and_acode_variant {
     return undef unless defined $min && defined $max;
     my $acodes_ref = $args{acodes_ref};
     return undef unless ref($acodes_ref) eq 'ARRAY'
-        && (@$acodes_ref || $args{structural_and_finalizer});
+        && (@$acodes_ref || $args{structural_and_lifecycle});
     my $ir = {
         kind        => 'rep_and_acode',
         label       => $args{label},
@@ -361,7 +361,7 @@ sub _build_rep_and_acode_variant {
         acode_count => scalar(@$acodes_ref),
         rep_min     => $min,
         rep_max     => $max,
-        structural_and_finalizer => $args{structural_and_finalizer} ? 1 : 0,
+        structural_and_lifecycle => $args{structural_and_lifecycle} ? 1 : 0,
     };
     $ir->{required_slot_mode} = $args{required_slot_mode}
         if defined($args{required_slot_mode});
@@ -1150,7 +1150,7 @@ sub _emit_and_single_acode_handler {
     # entry_group / match_text helpers can read the regex captures.
     my $and_icode_block = '';
     my $and_icode = $ir->{and_icode};
-    my $collect = !$ir->{structural_and_finalizer} || defined($and_icode);
+    my $collect = !$ir->{structural_and_lifecycle} || defined($and_icode);
     my $collection_declaration = $collect ? 'my @' . $label . '_collect;' : '';
     my $result = $collect ? '\@' . $label . '_collect' : 'undef';
     if (defined($and_icode) && length($and_icode)) {
@@ -1269,7 +1269,7 @@ sub _emit_and_acode_seq_handler {
         dispatch_indices => $ir->{acode_dispatch_indices},
     );
     my $and_icodes = _build_and_icode_slot_dispatch($ir);
-    my $collect = !$ir->{structural_and_finalizer} || length($and_icodes);
+    my $collect = !$ir->{structural_and_lifecycle} || length($and_icodes);
     my $collection_declaration = $collect ? 'my @' . $label . '_collect;' : '';
     my $result = $collect ? '\@' . $label . '_collect' : 'undef';
     my $lmatch = _build_lmatch_extraction(
@@ -1832,7 +1832,7 @@ sub _emit_rep_and_acode_handler {
     my $trace_enabled = _trace_branches_enabled($ir);
     my $min    = $ir->{rep_min};
     my $max    = $ir->{rep_max};
-    my $collect = !$ir->{structural_and_finalizer};
+    my $collect = !$ir->{structural_and_lifecycle};
     my $declaration = $collect ? 'my @' . $label . '_collect;' : '';
     my $default_result = $collect ? 'return \@' . $label . '_collect;' : 'return undef;';
     my $itcode = $ir->{itcode} || ($collect ? 'push @' . $label . '_collect, $and_ret;' : '');

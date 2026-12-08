@@ -1431,8 +1431,8 @@ Top::AND{1,2}
 
 On `xy`, this returns `[["LS",0],["LE","x"],["LE","y"],["IT",2],["LS",2]]`.
 On `xyx`, the trailing `x` also adds `["LE","x"]`. The last attempt is
-incomplete, so only the first group reaches `IT`. Place rule-level `IT`
-before the regex declarations in this Perl shape.
+incomplete, so only the first group reaches `IT`. You can also write `IT`
+after the regex declarations in this Perl rule.
 
 Example:
 
@@ -1694,6 +1694,18 @@ the rule returns null at cursor 1. Put `E` above or below the regexes to
 express the same finalization. After exhaustion at a satisfied minimum,
 an explicit `EX` return supplies the rule value. If `EX` falls through,
 `E` runs next.
+
+A repeated Perl AND rule can return from `IT` after a complete local group.
+
+```spec
+Top::AND{1,2}
+ /x/
+ /y/
+ IT { return([match_text(),cursor_pos()]) }
+```
+
+On `xyxy`, `IT` returns `["y",2]` after the first group. On `x`, the rule
+returns null at cursor 1. The same results apply with `IT` before the regexes.
 
 In Perl, non-repeating AND action handlers run their end block after all
 required slots succeed. The end block can read the last local match:

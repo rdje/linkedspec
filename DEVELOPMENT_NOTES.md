@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — run repeated Perl AND IT at group scope
+
+RuleIR recognizes `IT` beside a repeated AND regex as a rule lifecycle
+block. For a rule with zero edges, `IT` also makes the ordered regex
+handler eligible. Native and emitted execution use the required local slots.
+
 ## 2026-12-08 — restore repeated Perl AND start and end hooks
 
 The ordered worker distinguishes explicit LE returns from group-local edge

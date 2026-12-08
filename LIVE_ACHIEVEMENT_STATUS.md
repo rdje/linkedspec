@@ -6,14 +6,15 @@ Align repeated Perl AND execution with its lifecycle contract.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.6 restores repeated Perl AND group-start and slot-end hooks and their rule return paths.
+SESSION-STARTUP-READING.27.2.10.8 runs repeated Perl AND IT after the group in both authored placements.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.10.8 checks why adjacent IT runs as a slot action.
+SESSION-STARTUP-READING.27.2.10.7 checks ordered maximum and exhaustion against the lifecycle contract.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.10.8 — Runs repeated Perl AND IT after complete groups, including local rules whose only hook is IT.
 - SESSION-STARTUP-READING.27.2.10.6 — Runs repeated Perl AND LS and LE with rule-level hook return authority.
 - SESSION-STARTUP-READING.27.2.10.5 — Finalizes repeated Perl AND at rule scope in native and emitted execution.
 - SESSION-STARTUP-READING.27.2.10.4.6 — Verifies the Dart and Julia admitted maximum lifecycle fixtures.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.10.8 checks why adjacent IT runs as a slot action.
 - SESSION-STARTUP-READING.27.2.6 — Scans local regexes in Perl Default rules with E and zero outgoing edges.
 - SESSION-STARTUP-READING.27.2.5 — Runs the authored exit phases of lifecycle-only Perl Default rules.
 - SESSION-STARTUP-READING.27.2.4 — Checks recognition transactions through single-slot and ordered AND finalizers.
-- SESSION-STARTUP-READING.27.2.3 — Runs Default E after LX fallthrough, with tail and last match available.
 
 ## History
 
