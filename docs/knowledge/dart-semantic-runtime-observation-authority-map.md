@@ -14,6 +14,8 @@ answers:
   - "how does Dart derive an observed semantic index"
   - "how does Dart infer compatible observed return and selected-slot shapes"
   - "how does Dart validate observations from direct action edges"
+  - "how does Dart observe structural slots and incomplete ordered groups"
+  - "does Dart preserve a positive child entry selector in repeated choice"
   - "can Dart semantic query execute the parser"
   - "what is the Dart semantic runtime observation implementation split"
 date: 2026-07-27
@@ -78,6 +80,37 @@ not own the chosen slot all return the portable invalid-observation error.
 
 Semantic query remains projection-only. It can read the derived snapshot but cannot execute a parser, enable
 trace, install a sink, hash a new input, or mutate either index.
+
+## December 8 structural slot observations
+
+At `570c0af61`, `Top::AND` with `/a/`, `/b/`, and `E` returns `"done"`
+on `ab` and emits both slot events. The observed index rejects them and
+reports a string shape for the complete miss on `z`. A repeated `AND{1}`
+whose first matcher covers two action targets emits two events on a
+partial miss before `/b/`. Those two events formerly appeared sufficient.
+
+The engine and static projection share the required AND matcher plan.
+The projector retains eligible local slots and counts the events emitted by
+all required steps. Action-free choice reports local slots. A positive entry
+index can also reach a structural slot in a single-match choice with actions.
+Structural events cite exact source with an unknown action shape. Incomplete
+required groups and repetitions keep the final shape unknown. The tests
+`Dart structural observations follow native matcher steps` exercise these paths.
+
+## December 8 repeated child entry difference
+
+With `Top::|` containing `-> Child[1] { return(call(Child)) }` and a Child containing
+`/a/`, `/b/`, `-> Child[0] { return("edge") }`, and `E { return("exit") }`,
+input `bb` gives `"exit"` for `Child:|` and emits both `Top:Child[1]`
+and `Child:Child[1]`. Changing only the child header to `Child:OR` yields
+null and emits only `Top:Child[1]`. A bare `-> Child[1]` in the same
+repeated case also returns null. `_executeActionEdgeChild` forwards the
+resolved selector. `_executeRegexRule` passes it through to `_executeRegexOnce`
+in the single-match path. The repeated path omits it, so `_matchChoice`
+tries only `/a/`, the outgoing action matcher. `JULIA-STARTUP-READING.2.16.11`
+owns parity and the corresponding observation eligibility update after
+the lifecycle authority work. The current repeated-route guard rejects
+a caller-supplied Child slot event that its native path cannot emit.
 
 ## December 8 direct action slot observations
 

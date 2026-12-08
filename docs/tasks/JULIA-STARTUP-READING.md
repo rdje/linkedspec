@@ -482,7 +482,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Canonical trigger: `none` — ordinary source-reading/defect-intake evidence; no source, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
   Exact closed detail: docs/knowledge/julia-semantic-regex-call-source-gap.md.
-  Knowledge: New docs/knowledge/julia-semantic-regex-call-source-gap.md contains exact causal locations and full replay. Existing call-plan, semantic-authority and shared composite-gap facts gain dated evidence without replacing earlier observations.
   Commit: `JULIA-STARTUP-READING.1.26 - read semantic source authority and own regex call correlation`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.26`.
@@ -644,9 +643,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned source reconstruction; complete logical/map-leaves/MCP consumers and neutral direct-dependent proof; Knowledge, prior evidence, memory, histories, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary source reading without production or contract changes.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Verbatim .1.36 field: docs/knowledge/julia-logical-helper-execution.md.
-  Knowledge: Verbatim .1.36 field: docs/knowledge/julia-logical-helper-execution.md.
-  Findings: No new confirmed defect or closure. Julia .2.1-.2.25, shared budget .82, book search .41.9 and all prior repairs remain pending; finite MCP handle tests do not cover terminal-LF .2.4.
+  Findings: Exact helper and MCP evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.36 - read logical mutation and MCP contract consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.36`.
@@ -807,9 +804,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/semantic_index_runtime_observation_routes_test.jl` lines 150-489; `julia/test/semantic_index_runtime_observation_test.jl` lines 1-419; `julia/test/semantic_index_runtime_projection_test.jl` lines 1-356; `julia/test/semantic_index_source_foundation_test.jl` lines 1-276; `julia/test/semantic_index_static_graph_test.jl` lines 1-109
   Baseline evidence: 1500 fragments / 55751 bytes; ordered range SHA-256 `b2596c830b8fb70487cc84a152f0eae9f76231e65eb8c3c50913b3a90446ead5`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Read event capture, emitted routes, immutable projection and source-coordinate consumers. The static graph remains partial through line109.
-  Knowledge: `docs/knowledge/julia-semantic-runtime-observation-derivation.md` retains the exact 509-assertion replay and linked owners.
-  Findings: No new defect or closure. The narrative epoch below preserves all source, allocation and callback proof qualifications.
+  Findings: Exact observation and source evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.46 - read runtime observation and source consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.46`.
@@ -825,9 +820,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/semantic_index_static_graph_test.jl` lines 110-239; `julia/test/semantic_index_static_remaining_test.jl` lines 1-327; `julia/test/semantic_introspection_julia_admission_test.jl` lines 1-689; `julia/test/source_boundary_compatibility_aliases_test.jl` lines 1-289; `julia/test/source_emitter_test.jl` lines 1-65
   Baseline evidence: 1500 fragments / 56328 bytes; ordered range SHA-256 `c57322277e4b0d44f2c613ee1dc3f75dfccae9985a505bfed82556e25366a9c9`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Read the graph and remaining projections, twelve native admission roles, seven source aliases and the emitter prefix. The narrative epoch below preserves exact topology, carrier coverage and source policy.
-  Knowledge: Admission, static and alias cards retain the exact replay and dated rollout distinctions.
-  Findings: No new defect or closure. The narrative epoch below preserves exclusions for static correlation, budget, alias arity, observation and emitted routes.
+  Findings: Exact admission, graph and alias evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.47 - read static admission and source alias consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.47`.
@@ -2030,12 +2023,25 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5.6`
-  Status: `active`
-  Goal: Admit eligible Dart structural events after .5.5.
-  Evidence: Regex-only AND rejects native slots and reports the exit shape on an empty miss.
+  Status: `done`
+  Goal: Observe Dart structural slots.
+  Activation commit: `570c0af61b5131a6c55e99984582f3f52bf8fed4`.
+  Verification tier: `focused`
+  Focused checks: Native AND and semantic suites, analysis and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Verification: 12 RED, one control. 92 tests, neutral contract and 12 book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.5.6: observe eligible Dart structural slots`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native slots reject and incomplete groups report E shape.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Derivation lacks native structural steps.
+  - [x] **FIX** — Retain eligible slots and native event counts per group.
+  - [x] **ADDRESSED (verified)** — Source, repetition and partial shapes agree.
+  - [x] **NO REGRESSION** — Native, forged-slot and digest checks pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5.7`
-  Status: `pending`
+  Status: `active`
   Goal: Preserve Dart same-line declarations after .5.6 and before .2.16.2.
   Evidence: Child:OR /x/ /y/ emits Child[1]; the public graph omits it.
 
@@ -2313,7 +2319,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Reconcile child return authority after a positive structural entry selector.
   Dependencies: SESSION-STARTUP-READING.27.1 establishes lifecycle and return authority.
   Priority / scheduling: After .27.1, before lifecycle carrier signoff.
-  Evidence: `docs/knowledge/rust-semantic-runtime-observation.md` records paired Perl/Rust/two-Lua controls and the Perl matching and Lua fallback sources.
+  Evidence: Rust observation card records Perl/Rust/Lua controls. Dart observation card shows the repetition path drops the incoming index.
   Acceptance: Preserve the incoming slot, explicit caller return and backend parity through native and emitted paths.
 
 - ID: `JULIA-STARTUP-READING.2.17`

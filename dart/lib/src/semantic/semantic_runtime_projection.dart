@@ -120,12 +120,16 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
       }
     }
   }
-  var minimumEntrySlots = 0;
-  if (ruleFacts['edge_ownership'] == 'action') {
+  final orderedEvents =
+      staticProjection.orderedEventsPerGroup[resultEvent.ruleLabel] ?? 0;
+  final eventsPerGroup = orderedEvents == 0 ? 1 : orderedEvents;
+  final ownership = ruleFacts['edge_ownership'];
+  var minimumGroups = 0;
+  if (ownership != 'blind' && ownership != 'mixed') {
     if (repetition) {
-      minimumEntrySlots = ruleFacts['rep_min'] as int? ?? 0;
-    } else if (!hasExit || ruleFacts['family'] == 'and') {
-      minimumEntrySlots = 1;
+      minimumGroups = ruleFacts['rep_min'] as int? ?? 0;
+    } else if (orderedEvents > 0 || (!hasExit && ownership == 'action')) {
+      minimumGroups = 1;
     }
   }
 
@@ -136,7 +140,7 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
     for (final relation in staticProjection.relations)
       _detachedFields(relation),
   ];
-  var entrySlots = 0;
+  var entrySlotEvents = 0;
   late final Map<String, Object?> resultShape;
   for (final (order, event) in observation.indexed) {
     final String name;
@@ -162,24 +166,29 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
         }
         final ruleId = rule['id']! as String;
         final edges = edgesBySelection[(ruleId, slotId)];
-        if (edges == null) {
+        final structural =
+            targetRule == event.ruleLabel &&
+            staticProjection.structuralSlotIds.contains(slotId);
+        if (edges == null && !structural) {
           throw _invalidSemanticObservation(
             "Observed selecting rule '${event.ruleLabel}' does not select regex slot '$targetRule[$regexIndex]'",
           );
         }
         name = 'slot selected';
         source = recordById[slotId]!['source'] as String?;
-        valueShape = _semanticCommonShape(
-          edges.map(
-            (edge) => _requiredSemanticObservationShape(
-              edge,
-              'Observed selection edge has no value shape',
-            ),
-          ),
-        );
+        valueShape = structural
+            ? _semanticValueShape('unknown')
+            : _semanticCommonShape(
+                edges!.map(
+                  (edge) => _requiredSemanticObservationShape(
+                    edge,
+                    'Observed selection edge has no value shape',
+                  ),
+                ),
+              );
         if (ruleId == resultRuleId) {
-          entrySlots += 1;
-          if (actionMayPreemptExit) {
+          entrySlotEvents += 1;
+          if (actionMayPreemptExit && edges != null) {
             resultShapes.add(valueShape);
           }
         }
@@ -190,7 +199,7 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
             'Rule-result event must be the final observation event',
           );
         }
-        resultShape = entrySlots >= minimumEntrySlots
+        resultShape = entrySlotEvents ~/ eventsPerGroup >= minimumGroups
             ? _semanticCommonShape(resultShapes)
             : _semanticValueShape('unknown');
         name = 'rule result';
@@ -255,6 +264,8 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
     relations: relations,
     compiledRegexSlotIds: staticProjection.compiledRegexSlotIds,
     actionEdgeSlotIds: staticProjection.actionEdgeSlotIds,
+    structuralSlotIds: staticProjection.structuralSlotIds,
+    orderedEventsPerGroup: staticProjection.orderedEventsPerGroup,
   );
 }
 

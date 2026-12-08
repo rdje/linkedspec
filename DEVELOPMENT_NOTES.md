@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — observe eligible Dart structural slots
+
+The interpreter and semantic graph share the AND matcher plan. The graph
+counts all events required by a complete group, including shared action
+targets. Repeated child entry parity remains owned by Julia .2.16.11.
+
 ## 2026-12-08 — admit Dart direct slot observations
 
 Private compiled edge evidence serves observed shape and source queries.

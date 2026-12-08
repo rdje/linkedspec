@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Admit eligible Dart structural slot events.
+Project grouped Dart matcher declarations and source ranges.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.5.5 admits direct-edge events with compiled slot evidence.
+JULIA-STARTUP-READING.2.16.8.5.6 admits structural events and reconciles partial ordered matches.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.5.6 admits structural events and reconciles partial ordered matches.
+JULIA-STARTUP-READING.2.16.8.5.7 projects each Dart matcher on a shared line.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.5.6 — Observes Dart structural matches and tracks incomplete ordered groups.
 - JULIA-STARTUP-READING.2.16.8.5.5 — Resolves Dart direct action observations to their exact compiled slots.
 - JULIA-STARTUP-READING.2.16.8.5.4 — Preserves Dart compiled matcher positions across graph filtering.
 - JULIA-STARTUP-READING.2.16.8.5.3 — Retains resolved Dart named selectors in static and observed queries.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8.5.6 admits structural events and reconciles partial
 - JULIA-STARTUP-READING.2.16.8.3.5 — Admits eligible Lua structural matchers and reconciles partial ordered results.
 - JULIA-STARTUP-READING.2.16.8.3.4 — Binds Lua slot observations to compiled positions across filtering.
 - JULIA-STARTUP-READING.2.16.8.3.3 — Accepts exact Lua direct slot events and rejects unrelated selectors.
-- JULIA-STARTUP-READING.2.16.8.3.2 — Reconciles compatible Lua returns and slot shapes on both hosts.
 
 ## History
 

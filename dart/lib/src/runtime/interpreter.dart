@@ -13,6 +13,7 @@ import '../compiler/recognition_effect_policy.dart';
 import '../trace/trace.dart';
 import '../unicode_scalar_order.dart';
 import '../validation/spec_validator.dart';
+import 'and_regex_steps.dart';
 import 'bounded_child_parse_authority.dart';
 import 'generated_plan.dart';
 import 'matching.dart';
@@ -1181,7 +1182,7 @@ final class LinkedSpecRuntimeEngine {
     final min = rule.modeMetadata.repMin;
     final captureGaps = rule.captureGaps != null;
     final andRequiredSteps = usesAndExecution
-        ? _andRequiredStepsFor(rule)
+        ? andRequiredRegexSteps(rule)
         : null;
     if (min == null) {
       var matchedAny = false;
@@ -1424,7 +1425,7 @@ final class LinkedSpecRuntimeEngine {
     int entryRegexIndex = 0,
     required LinkedSpecParseMode cursorPolicy,
     bool andSequence = false,
-    List<_AndRequiredStep>? andRequiredSteps,
+    List<AndRegexStep>? andRequiredSteps,
     List<Object?>? actionIterationValues,
     bool collectAndGroupValue = false,
     bool matchPreselected = false,
@@ -1445,7 +1446,7 @@ final class LinkedSpecRuntimeEngine {
     }
 
     if (!matchPreselected && andSequence) {
-      for (final step in andRequiredSteps ?? _andRequiredStepsFor(rule)) {
+      for (final step in andRequiredSteps ?? andRequiredRegexSteps(rule)) {
         final expectedIndex = step.regexIndex;
         final requiredIdentity = step.identity;
         final match = _matchSpecific(
@@ -1786,7 +1787,7 @@ final class LinkedSpecRuntimeEngine {
     _RuntimeExecutionContext context, {
     List<Object?>? actionIterationValues,
     bool collectAndGroupValue = false,
-    _MatchedActionEdge? requiredAction,
+    MatchedActionEdge? requiredAction,
     bool matchPreselected = false,
   }) {
     if (!matchPreselected) {
@@ -1797,7 +1798,7 @@ final class LinkedSpecRuntimeEngine {
 
     final edgeMatches = requiredAction == null
         ? _actionEdgesFor(rule, match.alternativeIndex)
-        : <_MatchedActionEdge>[requiredAction];
+        : <MatchedActionEdge>[requiredAction];
     if (edgeMatches.isEmpty) {
       return;
     }
@@ -1837,53 +1838,11 @@ final class LinkedSpecRuntimeEngine {
     }
   }
 
-  List<_AndRequiredStep> _andRequiredStepsFor(CompiledRule rule) {
-    final edges = rule.actionEdges;
-    final edgeOnly =
-        edges.isNotEmpty &&
-        edges.every((edge) => !edge.hasParentRegex && edge.targets.length == 1);
-    if (edgeOnly) {
-      var increasingLocal = true;
-      var previous = -1;
-      for (final edge in edges) {
-        final index = edge.childRegexIndex;
-        if (edge.targets.single.label != rule.label ||
-            index <= previous ||
-            index < 0 ||
-            index >= rule.regexPatterns.length) {
-          increasingLocal = false;
-          break;
-        }
-        previous = index;
-      }
-      if (!increasingLocal) {
-        // Each authored dependency owns one action occurrence, even when
-        // two dependencies name the same immutable structural regex slot.
-        return List.unmodifiable([
-          for (final edge in edges)
-            _AndRequiredStep(
-              edge.regexIndex,
-              action: _MatchedActionEdge(
-                edge: edge,
-                target: edge.targets.single,
-              ),
-            ),
-        ]);
-      }
-    }
-    // Sparse increasing local references and parent-anchored/mixed/no-edge
-    // rules retain their complete structural catalog, including delimiters.
-    return List.unmodifiable([
-      for (var index = 0; index < rule.regexPatterns.length; index += 1)
-        _AndRequiredStep(index),
-    ]);
-  }
-
   _RegexPlan _regexPlanFor(CompiledRule rule) {
     return _RegexPlan(patterns: rule.regexPatterns);
   }
 
-  List<_MatchedActionEdge> _actionEdgesFor(
+  List<MatchedActionEdge> _actionEdgesFor(
     CompiledRule rule,
     int alternativeIndex,
   ) {
@@ -1893,7 +1852,7 @@ final class LinkedSpecRuntimeEngine {
     return [
       for (final edge in rule.actionEdges)
         if (edge.regexIndex == alternativeIndex)
-          _MatchedActionEdge(edge: edge, target: edge.targets.first),
+          MatchedActionEdge(edge: edge, target: edge.targets.first),
     ];
   }
 
@@ -12006,31 +11965,6 @@ final class _RegexPlan {
 
   final List<String> patterns;
   final RuntimeRegexAlternation matcher;
-}
-
-/// One runtime-only required step; pattern and action ordinal stay distinct.
-final class _AndRequiredStep {
-  const _AndRequiredStep(this.regexIndex, {this.action});
-
-  final int regexIndex;
-  final _MatchedActionEdge? action;
-
-  CompiledRegexSlotIdentity? get identity {
-    final selected = action;
-    return selected == null
-        ? null
-        : CompiledRegexSlotIdentity(
-            targetRule: selected.target.label,
-            regexIndex: selected.edge.childRegexIndex,
-          );
-  }
-}
-
-final class _MatchedActionEdge {
-  const _MatchedActionEdge({required this.edge, required this.target});
-
-  final CompiledActionEdge edge;
-  final DependencyRef target;
 }
 
 final class _CurrentActionEdge {

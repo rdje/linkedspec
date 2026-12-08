@@ -390,7 +390,9 @@ the unreported matcher with `semantic_index_invalid_observation`.
 A caller-supplied event using public ordinal 0 also fails for the original
 specification. Observation ordinals refer to compiled matcher positions.
 
-### Structural slot observations in Lua and Rust
+<a id="structural-slot-observations-in-lua-and-rust"></a>
+
+### Structural slot observations in Lua, Rust, and Dart
 
 ```spec
 Top::AND
@@ -399,7 +401,7 @@ Top::AND
  E { return("done") }
 ```
 
-On input `ab`, Lua and Rust return `"done"` at cursor 2 and observe both slots.
+On input `ab`, Lua, Rust, and Dart return `"done"` at cursor 2 and observe both slots.
 Each slot record has its own regex source and an `unknown` value shape.
 These structural matches carry no action result. The final event and
 execution record report a string shape from `E`.
@@ -410,6 +412,8 @@ match is incomplete. An AND rule with increasing self-edge selectors can
 also observe a structural slot before an action runs on a later slot.
 For `Top::AND{2}`, `abab` completes two groups. Input `aba` consumes the
 first slot of the second group and reports an `unknown` final shape.
+Dart can emit one slot event per action target when a matcher has several
+targets. An ordered group still requires its remaining matcher steps.
 
 ## Rule paragraph members
 

@@ -1116,11 +1116,11 @@ final runtimeFacts = observedIndex.query(
 ```
 
 `withExecutionObservation(...)` requires valid fields, nonnegative positions and indices, stable input identity, and one successful final entry result.
-Slot events use compiled matcher positions, which include filtered matchers. Indexed and direct action edges use the compiler's resolved target.
-Static `selects_regex` relations reflect authored selectors. Slot shapes compare compatible actions, and final shapes
-compare defaults and early returns. Too few selections yield an unknown final shape. Empty, malformed, foreign, reordered,
-duplicate-final, failed-index, already-observed, or unselected-slot evidence throws `SemanticIndexError` with stage
-`execution_observation` and code `semantic_index_invalid_observation`.
+Slot events use compiled matcher positions, including positions occupied by filtered matchers. Indexed and direct action edges use the compiler's resolved target.
+Static `selects_regex` relations reflect authored selectors. Eligible structural matches report their matcher source and an `unknown` action shape.
+Final shapes compare defaults and early returns. Incomplete required ordered groups or repetitions yield an unknown final shape.
+Empty, malformed, foreign, reordered, duplicate-final, failed-index, already-observed, or unselected-slot evidence throws
+`SemanticIndexError` with stage `execution_observation` and code `semantic_index_invalid_observation`.
 
 The returned index owns a fresh canonical projection containing `execution:0`, ordered event records, and exact
 `observed_as` relations with slot/rule evidence. Caller mutation of the event list or a detached response cannot

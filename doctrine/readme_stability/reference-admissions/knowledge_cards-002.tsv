@@ -73,7 +73,7 @@ docs/knowledge/dart-semantic-query-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1
 docs/knowledge/dart-semantic-query-public-api.md	LUA-STARTUP-READING.2.19.4.4	aa7f918ae9b15c20ebb1d9426997f026e18f2246630ff23a4d31068e52438c41
 docs/knowledge/dart-semantic-query-record-kernel.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dce3fed0f5a16afd18b8f1eaaaf0210e233b1bc70d14cf4eb4d6f2fa190412a6
 docs/knowledge/dart-semantic-query-traversal-kernel.md	DART-STARTUP-READING.2.11.3	72cc5413fcfdb669eec0206e2b8d897b4d77714acabff722e6d7bcd2f4f6367c
-docs/knowledge/dart-semantic-runtime-observation-authority-map.md	JULIA-STARTUP-READING.2.16.8.5.5	d6e9df1732c68980d4058c1764b5d2aae177e07f87e9fc54602c17984ee6925e
+docs/knowledge/dart-semantic-runtime-observation-authority-map.md	JULIA-STARTUP-READING.2.16.8.5.6	641fe0484d82ac0d63535f4fbd67ad00a78009dd5b99c05f7d4ccd4bf7c808e3
 docs/knowledge/dart-shipped-corpus-smoke-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c73f046ef51cb1f5ed7a130275f85ea9f060b4772a4182dd3fb2a57dc5ef64f7
 docs/knowledge/dart-slice-end-overflow.md	DART-STARTUP-READING.2.14.1	d15b2ea57bef6bef277aa950cc0d30bfafb69009a2b5589ceedfdb4551e6615e
 docs/knowledge/dart-sparse-and-dependency-group-progress-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	61ca6702c7320b5d42ee064cf11ff83e5f48e7c254d6feb7f25296594d780750

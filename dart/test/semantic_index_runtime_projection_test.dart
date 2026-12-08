@@ -390,6 +390,175 @@ Other::
     });
   }
 
+  const ordered = 'Top::AND\n /a/\n /b/\n E { return("done") }\n';
+  final repeated = ordered.replaceFirst('::AND', '::AND{2}');
+  final choice = ordered.replaceFirst('::AND', '::|');
+  final repeatedChoice = ordered.replaceFirst('::AND', '::OR{2}');
+  const sharedMatcher = '''
+Top::AND{1}
+ /a/ -> One | Two[0] { set(state, 1) }
+ /b/
+ E { return("done") }
+One:OR
+ /x/
+Two:OR
+ /y/
+''';
+  const indexedEntry = '''
+Top::|
+ -> Child[1] { return(call(Child)) }
+Child:|
+ /a/
+ /b/
+ -> Child[0] { return("edge") }
+ E { return("exit") }
+''';
+  const a = ('Top', 'Top', 0, '/a/', 'unknown');
+  const b = ('Top', 'Top', 1, '/b/', 'unknown');
+  const one = ('Top', 'One', 0, '/x/', 'unknown');
+  const two = ('Top', 'Two', 0, '/y/', 'unknown');
+  const noSlots = <(String, String, int, String, String)>[];
+  for (final (label, grammar, input, value, slots, finalShape) in [
+    ('ordered', ordered, 'ab', 'done', [a, b], 'string'),
+    ('partial order', ordered, 'a', null, [a], 'unknown'),
+    ('empty order', ordered, 'z', null, noSlots, 'unknown'),
+    ('two ordered groups', repeated, 'abab', 'done', [a, b, a, b], 'string'),
+    ('partial second group', repeated, 'aba', null, [a, b, a], 'unknown'),
+    ('choice', choice, 'b', 'done', [b], 'string'),
+    ('choice miss', choice, 'z', 'done', noSlots, 'string'),
+    ('choice repetition', repeatedChoice, 'bb', 'done', [b, b], 'string'),
+    ('partial repeated choice', repeatedChoice, 'b', null, [b], 'unknown'),
+    (
+      'sparse action',
+      'Top::AND\n /a/\n /b/\n -> Top[1] { return(7) }\n',
+      'ab',
+      7,
+      [a, ('Top', 'Top', 1, '/b/', 'number')],
+      'number',
+    ),
+    ('shared matcher partial', sharedMatcher, 'a', null, [one, two], 'unknown'),
+    (
+      'shared matcher complete',
+      sharedMatcher,
+      'ab',
+      'done',
+      [one, two, b],
+      'string',
+    ),
+    (
+      'indexed choice entry',
+      indexedEntry,
+      'bb',
+      'exit',
+      [
+        ('Top', 'Child', 1, '/b/', 'unknown'),
+        ('Child', 'Child', 1, '/b/', 'unknown'),
+      ],
+      'unknown',
+    ),
+  ]) {
+    test(
+      'Dart structural observations follow native matcher steps: $label',
+      () {
+        final parsed = parseSpec(grammar);
+        validateSpec(parsed);
+        final events = <RuntimeSemanticObservationEvent>[];
+        final run = LinkedSpecRuntimeEngine(
+          compileSpec(parsed),
+        ).parse(input, semanticObservationSink: events.add);
+        expect(run.value, value);
+        expect(events, hasLength(slots.length + 1));
+        expect(
+          events
+              .take(slots.length)
+              .map(
+                (event) =>
+                    (event.ruleLabel, event.targetRule, event.regexIndex),
+              ),
+          slots.map((slot) => (slot.$1, slot.$2, slot.$3)),
+        );
+        final index = SemanticIndex.fromSource(
+          grammar,
+          options: const SemanticIndexOptions(
+            logicalName: 'structural-observation.spec',
+            sourceDetailCeiling: SemanticSourceDetail.text,
+          ),
+        );
+        final observed = index
+            .withExecutionObservation(events)
+            .query(
+              SemanticQuery(
+                operation: SemanticQueryOperation.list,
+                recordKinds: const ['execution', 'event'],
+                source: const SemanticQuerySource(
+                  detail: SemanticSourceDetail.text,
+                ),
+              ),
+            );
+        expect(observed.ok, isTrue);
+        final execution = observed.records.first;
+        expect(_valueShapePath(execution.facts['result_shape']), finalShape);
+        expect(
+          _valueShapePath(observed.records.last.facts['value_shape']),
+          finalShape,
+        );
+        expect(
+          observed.records
+              .skip(1)
+              .take(slots.length)
+              .map(
+                (event) => (
+                  event.source!.excerpt,
+                  _valueShapePath(event.facts['value_shape']),
+                ),
+              ),
+          slots.map((slot) => (slot.$4, slot.$5)),
+        );
+      },
+    );
+  }
+
+  test('Dart rejects structural slots outside native choice eligibility', () {
+    final grammar = indexedEntry.replaceFirst('Child:|', 'Child:OR');
+    final parsed = parseSpec(grammar);
+    validateSpec(parsed);
+    final events = <RuntimeSemanticObservationEvent>[];
+    final run = LinkedSpecRuntimeEngine(
+      compileSpec(parsed),
+    ).parse('bb', semanticObservationSink: events.add);
+    expect(run.value, isNull);
+    expect(events, hasLength(2));
+    expect(events.first.ruleLabel, 'Top');
+    final index = SemanticIndex.fromSource(
+      grammar,
+      options: const SemanticIndexOptions(
+        logicalName: 'inactive-selection.spec',
+        sourceDetailCeiling: SemanticSourceDetail.span,
+      ),
+    );
+    expect(
+      index.withExecutionObservation(events).snapshot.hasExecution,
+      isTrue,
+    );
+    final invalid = RuntimeSemanticObservationEvent.regexSlotSelected(
+      ruleLabel: 'Child',
+      targetRule: 'Child',
+      regexIndex: 1,
+      position: 2,
+    );
+    expect(
+      () =>
+          index.withExecutionObservation([events.first, invalid, events.last]),
+      throwsA(
+        isA<SemanticIndexError>().having(
+          (error) => error.code,
+          'code',
+          'semantic_index_invalid_observation',
+        ),
+      ),
+    );
+  });
+
   test('an already observed or failed index cannot derive again', () {
     final valid = _expectedEvents();
     final derived = base.withExecutionObservation(valid);

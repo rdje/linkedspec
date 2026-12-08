@@ -45,6 +45,7 @@ import '../compiler/compiled_spec.dart'
         CompiledSpec,
         CompiledSpecException,
         EntryRuleSelectionException,
+        compiledRegexSlotIdentitiesFor,
         compileSpec;
 import '../parser/spec_parser.dart' show SpecParseException;
 import '../parser/staged_parser_registry.dart'
@@ -52,6 +53,7 @@ import '../parser/staged_parser_registry.dart'
 import '../parser/unicode_rule_label.dart' show isRuleLabel;
 import '../parser/user_function_definition_parser.dart'
     show parseSpecWithStagedUserFunctionDefinitions;
+import '../runtime/and_regex_steps.dart' show andRequiredRegexSteps;
 import '../source_emitter.dart'
     show
         buildGeneratedRulePlan,

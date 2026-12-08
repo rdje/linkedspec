@@ -53,9 +53,13 @@ final class _SemanticStaticProjection {
     required List<Map<String, Object?>> relations,
     Map<(String, int), String> compiledRegexSlotIds = const {},
     Map<String, String> actionEdgeSlotIds = const {},
+    Set<String> structuralSlotIds = const {},
+    Map<String, int> orderedEventsPerGroup = const {},
   }) : sourceRefs = _immutableObject(sourceRefs),
        compiledRegexSlotIds = Map.unmodifiable(compiledRegexSlotIds),
        actionEdgeSlotIds = Map.unmodifiable(actionEdgeSlotIds),
+       structuralSlotIds = Set.unmodifiable(structuralSlotIds),
+       orderedEventsPerGroup = Map.unmodifiable(orderedEventsPerGroup),
        records = List.unmodifiable([
          for (final record in records) _immutableObject(record),
        ]),
@@ -69,6 +73,8 @@ final class _SemanticStaticProjection {
   final List<Map<String, Object?>> relations;
   final Map<(String, int), String> compiledRegexSlotIds;
   final Map<String, String> actionEdgeSlotIds;
+  final Set<String> structuralSlotIds;
+  final Map<String, int> orderedEventsPerGroup;
 
   Map<String, Object?> detachedJson() => <String, Object?>{
     'snapshot': snapshot.toJson(),
@@ -829,6 +835,8 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
     relations: relations,
   );
   _canonicalizeSemanticProjection(records, relations);
+  final (structuralSlotIds, orderedEventsPerGroup) =
+      _semanticStructuralSlotEvidence(compiled, compiledRegexSlotIds);
   return _SemanticStaticProjection(
     snapshot: snapshot,
     sourceRefs: sourceRefs,
@@ -836,7 +844,65 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
     relations: relations,
     compiledRegexSlotIds: compiledRegexSlotIds,
     actionEdgeSlotIds: actionEdgeSlotIds,
+    structuralSlotIds: structuralSlotIds,
+    orderedEventsPerGroup: orderedEventsPerGroup,
   );
+}
+
+(Set<String>, Map<String, int>) _semanticStructuralSlotEvidence(
+  CompiledSpec compiled,
+  Map<(String, int), String> slotIds,
+) {
+  final positiveEntries = <String, Set<int>>{};
+  for (final rule in compiled.rulesByLabel.values) {
+    for (final edge in rule.actionEdges) {
+      if (edge.childRegexIndex > 0) {
+        (positiveEntries[edge.targets.single.label] ??= {}).add(
+          edge.childRegexIndex,
+        );
+      }
+    }
+  }
+
+  final structuralSlots = <String>{};
+  final orderedEventsPerGroup = <String, int>{};
+  for (final rule in compiled.rulesByLabel.values) {
+    if (rule.blindEdges.isNotEmpty) {
+      continue;
+    }
+    final mode = rule.modeMetadata;
+    final actionIndices = {
+      for (final edge in rule.actionEdges) edge.regexIndex,
+    };
+    final Iterable<int> eligible;
+    if (mode.isAnd) {
+      final steps = andRequiredRegexSteps(rule);
+      // One shared matcher can emit several action selections in one step.
+      orderedEventsPerGroup[rule.label] = steps.fold(0, (count, step) {
+        return count +
+            (step.action == null
+                ? compiledRegexSlotIdentitiesFor(rule, step.regexIndex).length
+                : 1);
+      });
+      eligible = steps
+          .where((step) => step.action == null)
+          .map((step) => step.regexIndex);
+    } else if (rule.actionEdges.isEmpty) {
+      eligible = rule.regexSlots.map((slot) => slot.regexIndex);
+    } else if (mode.repMin == null) {
+      // Single-match choice can pin a positive compiled entry position.
+      eligible = positiveEntries[rule.label] ?? const <int>{};
+    } else {
+      continue;
+    }
+    for (final index in eligible) {
+      final slotId = slotIds[(rule.label, index)];
+      if (slotId != null && !actionIndices.contains(index)) {
+        structuralSlots.add(slotId);
+      }
+    }
+  }
+  return (structuralSlots, orderedEventsPerGroup);
 }
 
 List<_SemanticProjectedEdge> _projectSemanticEdges({
