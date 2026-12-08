@@ -20,6 +20,17 @@ reverify: "Run the focused Default and AND finalizer tests and the managed lifec
 
 # Perl Lifecycle Final-Value / E Drift
 
+## December 8 entry-only Default fallthrough
+
+`.27.2.7` restores null fallthrough for Perl Default rules whose only
+executed body is `I`. These rules have zero regexes and edges. The old
+handler ended on the generated assignment, so `set(out, "INITIAL_VALUE")`
+returned that value. A caller also received its child's final assignment.
+The compiled suffix returns null on fallthrough and preserves an explicit
+`I` return, including zero. The selected handler metadata and generated
+Default family remain stable. Native and emitted tests retain the `I`
+diagnostic effect and agree with the Julia and Dart values.
+
 ## December 8 finalization with local regex declarations
 
 `.27.2.6` restores the Perl Default scan for local regexes with `E` and
@@ -56,9 +67,8 @@ returns end the rule at their own phase. Both Julia and Dart produce
 `[["LS","EX","LX"],null,0]` on `x` for the worked example. Before the repair,
 the Perl handler ended after `I`; an entry-only assignment could supply the
 value. A sole `LS`, `EX`, `LX`, or `E` returned `0`. The same selected
-sequence now drives recognition validation. An `I`-only rule with
-`set(out, "INITIAL_VALUE")` still returns the assignment value in Perl while
-Julia and Dart return null. `.27.2.7` owns that compatibility repair.
+sequence now drives recognition validation. The separate entry-only
+fallthrough repair is recorded above.
 
 The no-edge matcher path is distinct. With `/b/` and `/a/` as
 the two local slots, Julia and Dart select slots `1`, `0`, `1` at positions

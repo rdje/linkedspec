@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — normalize entry-only Perl Default fallthrough
+
+Perl Default rules with only entry setup return null on fallthrough.
+Explicit returns and diagnostics from `I` retain their existing behavior.
+
 ## 2026-12-08 — scan local regexes before Perl Default finalization
 
 Perl Default rules with `E` and zero outgoing edges scan their local regexes.

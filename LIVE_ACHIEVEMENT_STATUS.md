@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile Perl Default entry-only lifecycle fallthrough.
+Reconcile regex-adjacent E placement in Perl.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.6 restores local matching before Default finalization.
+SESSION-STARTUP-READING.27.2.7 normalizes entry-only Default fallthrough.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.7 checks callers of entry-only Default rules before correcting fallthrough.
+SESSION-STARTUP-READING.27.2 isolates the regex-adjacent E routing in OR and AND.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.7 — Keeps entry-only setup effects and returns null on fallthrough.
 - SESSION-STARTUP-READING.27.2.6 — Scans local regexes in Perl Default rules with E and zero outgoing edges.
 - SESSION-STARTUP-READING.27.2.5 — Runs the authored exit phases of lifecycle-only Perl Default rules.
 - SESSION-STARTUP-READING.27.2.4 — Checks recognition transactions through single-slot and ordered AND finalizers.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.7 checks callers of entry-only Default rules before
 - JULIA-STARTUP-READING.2.16.8.5.7 — Resolves grouped Dart matchers to their exact source and compiled position.
 - JULIA-STARTUP-READING.2.16.8.5.6 — Observes Dart structural matches and tracks incomplete ordered groups.
 - JULIA-STARTUP-READING.2.16.8.5.5 — Resolves Dart direct action observations to their exact compiled slots.
-- JULIA-STARTUP-READING.2.16.8.5.4 — Preserves Dart compiled matcher positions across graph filtering.
 
 ## History
 

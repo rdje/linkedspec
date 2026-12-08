@@ -545,15 +545,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Native, fresh, bindings, progress and entry slots.
   - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.7`
-  Status: `pending`
+  Status: `done`
   Goal: Normalize entry-only Default fallthrough.
-  Acceptance: `Top:: I { set(out, "INITIAL_VALUE") }` returns its assignment on `x`; peers return null. Verify caller compatibility after local matching and preserve explicit returns.
-  Verification: Pending.
-  Commit: `pending`
+  Activation commit: `4d080d9b06dc48200ddb798cc3a3403f4847bbeb`.
+  Verification tier: `focused`
+  Focused checks: Native, fresh, callers and book.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Verification: Three REDs, then 86 passing groups.
+  Commit: `SESSION-STARTUP-READING.27.2.7: normalize Perl Default entry-only fallthrough`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get leaks the I value.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Preamble falls through.
+  - [x] **FIX** — Return null after I.
+  - [x] **NO REGRESSION** — Native, fresh and callers.
+  - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.9`
   Status: `pending`
   Goal: Restore local matcher execution for Default rules without E.
-  Acceptance: `Top:: /x/` on `xx` selects twice in Dart and Julia. Perl emits no selections. Check selector-only caller compatibility before changing bare rules.
+  Acceptance: `Top:: /x/` on `xx` skips Perl matches. Check selector-only caller compatibility.
   Verification: Pending after .27.2.7 and regex-adjacent E.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`

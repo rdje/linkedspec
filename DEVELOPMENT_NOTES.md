@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — normalize entry-only Perl Default fallthrough
+
+The compiled entry block once fell through to its last Perl expression.
+The entry-only Default suffix returns null and preserves the descriptor's
+selected-handler metadata. Perl, Dart and Julia agree on the caller value
+and explicit zero. The shipped spec and S-expression descriptors have no
+entries in this handler shape. All 86 focused groups pass.
+
 ## 2026-12-08 — scan local regexes before Perl Default finalization
 
 The compiled handler uses the declared local alternation, records owned

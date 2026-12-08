@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `6e66704d99642513f064603da204812dae689777` — clean activation for Default local matching.
-- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.6`, subject `SESSION-STARTUP-READING.27.2.6: scan Perl Default local regexes before E`.
-- active_work_unit: `SESSION-STARTUP-READING.27.2.7` owns Perl Default entry-only fallthrough.
+- activation_commit: `4d080d9b06dc48200ddb798cc3a3403f4847bbeb` — clean activation for Default entry-only fallthrough.
+- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.7`, subject `SESSION-STARTUP-READING.27.2.7: normalize Perl Default entry-only fallthrough`.
+- active_work_unit: `SESSION-STARTUP-READING.27.2` owns Perl regex-adjacent E and bare local matching.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce entry-only I fallthrough through ordinary and generated Perl, check caller compatibility, then repair. Regex-adjacent E and bare local matching remain owned under .27.2.
+- next_action: Isolate regex-adjacent E in Perl OR and AND using RuleIR, native execution and emitted source. Own the first bounded repair before altering lifecycle ownership. Bare local matching remains .27.2.9.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E, Default finalization, and regex-adjacent E scope. Grouped Julia routes are in `docs/knowledge/julia-semantic-authored-selector-gap.md`. Julia .2.18.2 and .2.16.2 still require canonical receipts. Startup .14.2 owns Perl result isolation and Julia .2.16.10/.11 own repeated Perl LX and child entry. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

@@ -129,6 +129,51 @@ SPEC
 check_finalization('a non-returning empty Default finalizer yields null', $empty_fallthrough,
     [['x', undef, 0]]);
 
+my $entry_only = <<'SPEC';
+Top::
+ I { set(out, "INITIAL_VALUE") }
+SPEC
+check_finalization('entry-only assignment falls through to null', $entry_only,
+    [['x', undef, 0, []], ['', undef, 0, []]]);
+
+my $entry_only_explicit = <<'SPEC';
+Top::
+ I { set(out, "ignored"); return(0) }
+SPEC
+check_finalization('entry-only return retains an explicit zero', $entry_only_explicit,
+    [['x', 0, 0, []]]);
+
+my $entry_only_child = <<'SPEC';
+Top::
+ I { value = call(Child); return([value, cursor_pos()]) }
+
+Child:
+ I { set(out, "CHILD_VALUE") }
+SPEC
+check_finalization('a caller receives null from an entry-only child', $entry_only_child,
+    [['x', [undef, 0], 0, []]]);
+
+subtest 'entry-only fallthrough retains effects and its handler family' => sub {
+    my $source = <<'SPEC';
+Top::
+ I { print("entry effect"); set(out, "INITIAL_VALUE") }
+SPEC
+    my $descriptor = LinkedSpec::Get(\$source, return_descriptor => 1);
+    ok(ref($descriptor) eq 'HASH', 'descriptor compiles');
+    if (ref($descriptor) eq 'HASH') {
+        is($descriptor->{spec}{Top}{meta}{selected_handler_variant}, '<none>',
+            'entry-only rule retains its selected-handler metadata');
+    }
+    my %context;
+    for my $route (parser_routes($source, \%context)) {
+        my $input = 'x';
+        my @messages;
+        my $value = $route->[1]->(\$input, {diagnostic_sink => sub { push @messages, $_[0]{message} }});
+        is($value, undef, "$route->[0] entry rule yields null");
+        is_deeply(\@messages, ['entry effect'], "$route->[0] publishes one entry effect");
+    }
+};
+
 my $local_lifecycle = <<'SPEC';
 Top::
  I { seen = [] }

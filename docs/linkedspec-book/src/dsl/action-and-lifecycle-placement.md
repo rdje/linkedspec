@@ -1460,7 +1460,18 @@ The final `set(ignored, ...)` statement mutates `ignored`; the result is produce
 expression-valued block: the lifecycle form writes the surrounding rule/action return channel,
 while the expression-valued block form yields only that local block's value.
 
-Perl can return a lifecycle block's final Perl expression when the block has no explicit `return(...)`.
+An entry-only Perl Default rule returns null when `I` reaches its end.
+
+```spec
+Top::
+ I { set(out, "INITIAL_VALUE") }
+```
+
+On input `x`, this runs the assignment and returns null. Adding `return(0)`
+inside `I` returns zero. Some other Perl handler shapes can still surface
+the final statement's value, so write an explicit return when the rule
+needs to produce a value.
+
 Perl Default rules with only local regex declarations can still skip the local scan.
 
 ## `LX { ... }`: local exit and failure paths

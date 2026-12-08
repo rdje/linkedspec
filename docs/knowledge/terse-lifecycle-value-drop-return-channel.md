@@ -25,6 +25,8 @@ Ground truth:
 - Current Perl generated handlers have legacy shapes where an omitted explicit lifecycle `return(...)` can leak
   the host-language final statement value. Write explicit `return(...)` when a lifecycle block should surface a
   value, and do not use final-statement leakage as a language feature.
+- Entry-only Perl Default rules with zero regexes and edges now fall through to null. See
+  [[perl-lifecycle-final-value-e-drift]] for the repaired paths and remaining handler cases.
 - Top-level lifecycle/action `return(expr)` writes the surrounding rule/action return channel.
 - `return(expr)` inside an expression-valued block is block-local: it yields that block's value and skips later
   statements only inside that value block.

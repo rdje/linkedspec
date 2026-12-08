@@ -573,7 +573,12 @@ sub compile_spec_entry {
  }
 
  my $selected_handler_variant = _select_handler_variant($rule_meta, \%handlers);
- $handler .= defined $selected_handler_variant ? ($handlers{$selected_handler_variant} || "") : "";
+ if (defined $selected_handler_variant) {
+  $handler .= $handlers{$selected_handler_variant} || '';
+ } elsif ($default_without_edges && !@REs && @{$rule_ir->{code_blocks}{ICODE}}) {
+  # Entry statements leave the rule value unset when they fall through.
+  $handler .= "\n return undef;\n";
+ }
  $rule_meta->{selected_handler_variant} = $selected_handler_variant // '<none>';
  if (ref($__ls_recognition_handler_shapes) eq 'HASH') {
   my $shape = {kind => 'none'};
