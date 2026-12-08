@@ -392,4 +392,70 @@ end
                   [("dispatches_to", "rule:Top")]
         end
     end
+
+    @testset "Authored selectors determine edge relations" begin
+        targets = "Child:OR\n /x/\n second = /x/\nPeer:OR\n second = /x/\n /x/\n"
+        for (name, member, selector, resolved_indices) in (
+            ("omitted", "/x/ -> Child { return(match_text()) }", "unindexed", [0]),
+            ("zero", "/x/ -> Child[0] { return(match_text()) }", "numeric", [0]),
+            ("nonzero", "/x/ -> Child[1] { return(match_text()) }", "numeric", [1]),
+            ("named", "/x/ -> Child[second] { return(match_text()) }", "named", [1]),
+            ("regex decoy", "/Child[0]/ -> Child { return(match_text()) }", "unindexed", [0]),
+            ("action decoy", "/x/ -> Child { return(\"Child[0]\") }", "unindexed", [0]),
+            ("label suffix decoy", "/x/ -> Child { return(\"OtherChild[0]\") }", "unindexed", [0]),
+            ("comment decoy", "/x/ -> Child { return(match_text()) } # Child[0]", "unindexed", [0]),
+            ("grouped numeric", "/x/ -> Child|Peer[1] { return(match_text()) }", "numeric", [1, 1]),
+            ("grouped named", "/x/ -> Child|Peer[second] { return(match_text()) }", "named", [1, 0]),
+        )
+            @testset "$name" begin
+                source = "Top::\n $member\n$targets"
+                compiled = compile_spec(parse_spec(source))
+                edges = compiled.rules_by_label["Top"].action_edges
+                @test [edge.selector_kind for edge in edges] == fill(selector, length(resolved_indices))
+                @test [edge.child_regex_index for edge in edges] == resolved_indices
+                index = semantic_index(source; options...)
+                for (offset, edge) in enumerate(edges)
+                    edge_id = "edge:rule:Top:$(offset - 1)"
+                    target = only(edge.targets).label
+                    indexed = selector != "unindexed"
+                    found = query(index, "get"; subjects = [edge_id])
+                    @test found["ok"] && isempty(found["diagnostics"])
+                    record = only(found["records"])
+                    @test record["facts"]["source_form"] == (indexed ? "indexed" : "direct")
+                    @test record["facts"]["target_shape"]["kind"] == (indexed ? "regex_slot" : "rule")
+                    check_source(record, source, 2, member)
+                    relations = query(index, "relations"; subjects = [edge_id],
+                                      relation_kinds = ["dispatches_to", "selects_regex"])
+                    expected = [("dispatches_to", "rule:$target")]
+                    if indexed
+                        slot_id = "regex:rule:$target:$(resolved_indices[offset])"
+                        push!(expected, ("selects_regex", slot_id))
+                        slot = only(query(index, "get"; subjects = [slot_id])["records"])
+                        expected_excerpt = edge.target_slot_id === nothing ? "/x/" : "second = /x/"
+                        @test slot["source"]["excerpt"] == expected_excerpt
+                    end
+                    @test relations["ok"] && isempty(relations["diagnostics"])
+                    @test [(item["kind"], item["to_id"]) for item in relations["relations"]] == expected
+                end
+            end
+        end
+    end
+
+    @testset "Invalid selectors retain their diagnostics" begin
+        for (selector, code, stage) in (
+            ("[]", "regex_slot_selector_invalid", "parse_selector"),
+            ("[missing]", "regex_slot_unknown_name", "resolve_selector"),
+            ("[2]", "regex_slot_index_out_of_range", "resolve_selector"),
+        )
+            member = "-> Child$selector { return(match_text()) }"
+            source = "Top::\n $member\nChild:OR\n /x/\n second = /x/\n"
+            index = semantic_index(source; options...)
+            response = query(index, "list"; record_kinds = ["diagnostic"])
+            diagnostic = only(response["records"])
+            @test diagnostic["facts"]["code"] == code
+            @test diagnostic["facts"]["stage"] == stage
+            check_source(diagnostic, source, 2, member)
+            @test isempty(query(index, "list"; record_kinds = ["edge"])["records"])
+        end
+    end
 end

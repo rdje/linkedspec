@@ -108,10 +108,10 @@ end
             @test numeric_run.value == run.value
             @test numeric_events == events
             base = semantic_index(
-                numeric_source; logical_name = "same-line-named.spec",
+                source; logical_name = "same-line-named.spec",
                 source_detail_ceiling = SemanticSourceTextDetail,
             )
-            observed = with_execution_observation(base, numeric_events)
+            observed = with_execution_observation(base, events)
             response = to_json(semantic_query(
                 observed,
                 SemanticQuery(
@@ -122,7 +122,7 @@ end
             ))
             slot_source = only(response["records"])["source"]
             @test slot_source["excerpt"] == excerpt
-            start_byte = first(findfirst(excerpt, numeric_source)) - 1
+            start_byte = first(findfirst(excerpt, source)) - 1
             @test slot_source["span"] == to_json(source_span_for_bytes(
                 base, start_byte, start_byte + ncodeunits(excerpt),
             ))

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Project Julia semantic edges from typed authored selectors.
+Verify Julia authored selectors across public carriers.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.2.2 verifies mixed matcher positions across supported carriers and MCP.
+JULIA-STARTUP-READING.2.18.1 projects exact typed Julia edge selectors.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.18.1 repairs Julia named and grouped semantic selector evidence.
+JULIA-STARTUP-READING.2.18.2 exercises authored-selector recurrence, with canonical verification deferred to the assigned host window.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.18.1 — Projects named, grouped, numeric and direct Julia edges from typed authored selectors.
 - JULIA-STARTUP-READING.2.16.2.2 — Verifies exact mixed matcher positions through Julia carriers and MCP.
 - JULIA-STARTUP-READING.2.16.2.1 — Parses named matchers after action and lifecycle blocks in Julia and Dart.
 - JULIA-STARTUP-READING.2.16.8.5.7 — Resolves grouped Dart matchers to their exact source and compiled position.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.18.1 repairs Julia named and grouped semantic selector e
 - JULIA-STARTUP-READING.2.16.8.4.4 — Accepts exact Rust direct slot events while preserving authored dispatch queries.
 - JULIA-STARTUP-READING.2.16.8.4.3 — Correlates compiled Rust matcher positions to public slots across filtering.
 - JULIA-STARTUP-READING.2.16.8.4.2 — Reconciles Rust observed action and lifecycle shapes and insufficient entry evidence.
-- JULIA-STARTUP-READING.2.16.8.4.1 — Reports common Rust action defaults and keeps explicit repetition arrays.
 
 ## History
 

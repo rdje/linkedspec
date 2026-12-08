@@ -9,11 +9,32 @@ answers:
   - "which task repairs Julia semantic authored selector identity"
   - "why does a Julia named matcher after a block look like an invalid slot name"
 date: 2026-09-11
-status: confirmed native metadata defect; repair pending behind startup prerequisites
+status: typed projection repaired and focused-checked; carrier recurrence pending
 tags: [julia, semantic-introspection, selectors, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.29 at clean 71328d860453dbeaab5c1cc4f4b02bfd15c741d7 completes SemanticStaticProjection and SourceEmitter and reads spec/Ast1-101. Julia .2.18.1/.2 owns typed selector projection and supported-route/public proof. Exact seven-case replay below separates authored selector identity, resolved compiled slot, runtime result and public semantic metadata."
-reverify: "Run both managed blocks below and the neutral semantic/generated-source contract checks."
+reverify: "Run the current focused Julia command below and the neutral semantic contract check. The original managed controls describe their pre-repair Git baseline."
 ---
+
+## December 8 typed authored edge projection
+
+`.2.18.1` correlates the parsed `EdgeTarget` with the compiled target label,
+selector kind and authored value. The compiled matcher position supplies the
+public selection relation. A grouped selector applies to every target, and
+each target resolves a named selector in its own declaration order.
+
+Before the repair, four unrelated-text cases each failed the form, shape,
+and relation assertions. A named selector and both grouped cases failed edge
+correlation. All 1,205 focused assertions now pass. Malformed, missing-name,
+and out-of-range selectors keep their diagnostics and authored excerpts.
+The named same-line cases accept native observations directly. The neutral
+schema and existing fixtures required no migration. `.2.18.2` owns the
+remaining carrier and transport proof.
+
+```bash
+JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 \
+  bash tools/run_julia_project_data.sh --project=julia --compile=min --compiled-modules=existing --depwarn=error \
+  -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT = pwd(); include("julia/test/semantic_index_static_graph_test.jl"); include("julia/test/semantic_index_static_remaining_test.jl"); include("julia/test/named_selector_identity_validation_test.jl")'
+```
 
 ## December 8 named matchers after a same-line block
 
@@ -34,12 +55,11 @@ numeric queries cite the exact following matcher.
 
 The native parser resolves `Child[I]` when `Child:OR /a/ I = /β/`.
 On input `β`, the native action returns `7` and emits `Child[1]`.
-Semantic construction still rejects the authored edge identity at
-`project_static_semantics`. The numeric twin produces the exact `I = /β/`
-source. `.2.18.1` owns typed named projection for this case. The separate
-named-declaration parser repair `.2.16.2.1` covers placement after blocks.
+Before `.2.18.1`, semantic construction rejected that authored identity at
+`project_static_semantics`. The numeric twin produced the exact `I = /β/`
+source. `.2.16.2.1` separately covers declaration placement after blocks.
 
-## Whole-member search overrides typed authored identity
+## Historical whole-member search
 
 `julia/src/semantic/SemanticStaticProjection.jl`886 passes complete member text,
 target label and resolved index to `_semantic_static_explicit_target_index` at
@@ -73,7 +93,7 @@ Julia `.2.15` call spans, `.2.16` mixed slots and Dart `.2.22` constructor rejec
 Intake measures native compilation/runtime and raw-neutral public queries only;
 it grants no new emitted, reconstructed, observed or transport recurrence.
 
-## Exact managed controls
+## Exact managed controls before the repair
 
 ```bash
 bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no - <<'JL'

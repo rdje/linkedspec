@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — project typed authored selectors in Julia
+
+The static graph reads `EdgeTarget` and resolves relations through the
+compiled matcher position. Four text decoys and three correlation errors
+reproduce the old behavior. The focused static and named-selector suites
+pass 1,205 assertions. Carrier and canonical proof remain under .2.18.2.
+
 ## 2026-12-08 — verify mixed matcher carrier routes
 
 The retained Julia example distinguishes compiled `Child[2]` from the

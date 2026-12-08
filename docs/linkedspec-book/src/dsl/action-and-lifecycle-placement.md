@@ -615,7 +615,7 @@ Name:AND
 Both retain their authored selector kind across all five backends and six runtime routes. The dot before a fluent
 method chain remains mandatory after every selector form.
 
-In Perl, Rust and Dart semantic queries, numeric and named selectors both produce an `indexed`
+In Perl, Rust, Dart, and Julia semantic queries, numeric and named selectors both produce an `indexed`
 edge related to its resolved slot. At `text` source detail, the slot and edge
 excerpts show the exact authored name. For example:
 
@@ -632,6 +632,13 @@ Input `y` returns `7`. The edge selects `regex:rule:Child:1` and the slot
 observation retains `second = /y/` as source. Reordering the declarations
 moves the slot's ordinal while `Child[second]` still targets the same named
 matcher. The response uses the existing v1 records and relations.
+
+In Julia, `-> Child` projects a `direct` edge to the rule. `-> Child[0]`
+projects an `indexed` edge with a regex-slot target shape. The same text
+inside a regex, action string, or comment is ordinary member content.
+For `-> Child|Peer[second]`, each rule resolves `second` independently.
+The edge records share their authored excerpt, and each `selects_regex`
+relation points to that rule's public slot when the matcher is retained.
 
 Use an action edge when:
 
@@ -698,16 +705,16 @@ Julia and Dart resolve `second` to `Child[2]`. On input `β`, `Top`
 returns `7` and records selection of that matcher. The action block
 belongs to `/x/`, and `second = /β/` is the following declaration.
 A declaration can also follow an explicit or bare lifecycle block.
-For this example, Dart semantic queries accept the named selector.
-Julia semantic queries currently use the numeric equivalent `Child[2]`
-to show the exact `second = /β/` source span.
+Julia and Dart semantic queries accept `Child[second]` directly and
+give the selected matcher the exact `second = /β/` source span.
 
 The compiled event identifies `Child[2]`. The static `selects_regex`
 relation points to `regex:rule:Child:1` because the anchor `/x/` is
-filtered from the public slot records. A Julia observed index derived
-from loaded, reconstructed, generated-plan, or emitted execution has
-the same matcher source. When registered with MCP, an event query returns
-the same excerpt and value shape over decoded dispatch or stdio.
+filtered from the public slot records. With the numeric equivalent
+`Child[2]`, a Julia observed index derived from loaded, reconstructed,
+generated-plan, or emitted execution has the same matcher source.
+When registered with MCP, an event query returns the same excerpt and
+value shape over decoded dispatch or stdio.
 
 ## Method-chain action edges
 

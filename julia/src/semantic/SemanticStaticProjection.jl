@@ -65,8 +65,7 @@ end
 
 struct _SemanticStaticScannedEdge
     ownership::String
-    target::String
-    target_index::Union{Nothing,Int}
+    target::EdgeTarget
 end
 
 struct _SemanticStaticScannedMember
@@ -676,7 +675,7 @@ function _semantic_static_member_for_target(
     target::String,
 )
     for member in scan.members
-        any(edge -> edge.target == target, member.edges) && return member
+        any(edge -> edge.target.label == target, member.edges) && return member
     end
     return nothing
 end
@@ -712,12 +711,14 @@ function _semantic_static_project_edges(
             end
             edge = compiled.action_edges[action_index]
             action_index += 1
-            _semantic_static_require_action_edge(compiled.label, source_edge, edge)
+            target = source_edge.target
+            _semantic_static_require_action_edge(compiled.label, target, edge)
+            target_index = target.selector_kind == "unindexed" ? nothing : edge.child_regex_index
             push!(projected, _SemanticStaticProjectedEdge(
                 range,
                 "action",
-                source_edge.target,
-                source_edge.target_index,
+                target.label,
+                target_index,
                 edge.code !== nothing,
                 _semantic_static_action_block_shape(
                     edge.action_payload === nothing ? nothing : edge.action_payload.action_ast,
@@ -732,7 +733,7 @@ function _semantic_static_project_edges(
             end
             edge = compiled.blind_edges[blind_index]
             blind_index += 1
-            if edge.target.label != source_edge.target
+            if edge.target.label != source_edge.target.label
                 throw(_semantic_static_correlation_error(
                     "Authored and compiled blind-edge identities differ",
                     compiled.label,
@@ -741,7 +742,7 @@ function _semantic_static_project_edges(
             push!(projected, _SemanticStaticProjectedEdge(
                 range,
                 "blind",
-                source_edge.target,
+                source_edge.target.label,
                 nothing,
                 edge.code !== nothing,
                 _semantic_static_action_block_shape(
@@ -755,13 +756,19 @@ end
 
 function _semantic_static_require_action_edge(
     owner::String,
-    source::_SemanticStaticScannedEdge,
+    target::EdgeTarget,
     edge::CompiledActionEdge,
 )
-    expected_index = something(source.target_index, 0)
+    matches_slot = if target.selector_kind == "named"
+        edge.target_slot_id == target.authored_selector
+    else
+        edge.child_regex_index == target.index
+    end
     if length(edge.targets) == 1 &&
-       only(edge.targets).label == source.target &&
-       edge.child_regex_index == expected_index
+       only(edge.targets).label == target.label &&
+       only(edge.targets).index == edge.child_regex_index &&
+       edge.selector_kind == target.selector_kind &&
+       edge.authored_selector == target.authored_selector && matches_slot
         return nothing
     end
     throw(_semantic_static_correlation_error(
@@ -944,29 +951,20 @@ function _semantic_static_scan_member(
             push!(regexes, element)
         elseif kind isa ActionEdgeBodyElementKind
             for target in kind.targets
-                push!(edges, _SemanticStaticScannedEdge(
-                    "action",
-                    String(target.label),
-                    _semantic_static_explicit_target_index(
-                        text,
-                        target.label,
-                        target.index,
-                    ),
-                ))
+                push!(edges, _SemanticStaticScannedEdge("action", target))
             end
         elseif kind isa BlindEdgeBodyElementKind
-            push!(edges, _SemanticStaticScannedEdge(
-                "blind",
-                String(kind.target),
-                nothing,
-            ))
+            push!(edges, _SemanticStaticScannedEdge("blind", EdgeTarget(label = kind.target)))
         elseif kind isa BareEdgeBodyElementKind
+            ownership = is_and(mode) ? "blind" : "action"
             for target in kind.targets
-                push!(edges, _SemanticStaticScannedEdge(
-                    is_and(mode) ? "blind" : "action",
-                    String(target.label),
-                    is_and(mode) ? nothing : target.index,
-                ))
+                authored = EdgeTarget(
+                    label = target.label,
+                    index = something(target.index, 0),
+                    selector_kind = target.index === nothing ? "unindexed" : "numeric",
+                    authored_selector = target.index,
+                )
+                push!(edges, _SemanticStaticScannedEdge(ownership, authored))
             end
         elseif kind isa CodeBlockBodyElementKind
             lifecycle = String(kind.lifecycle)
@@ -1106,16 +1104,6 @@ function _semantic_static_leading_regex_flags(text::String)
         end
     end
     return ""
-end
-
-function _semantic_static_explicit_target_index(
-    text::String,
-    label::String,
-    expected::Int,
-)
-    escaped_label = replace(label, "\\E" => "\\E\\\\E\\Q")
-    pattern = Regex("\\Q$escaped_label\\E\\s*\\[\\s*$expected\\s*\\]")
-    return occursin(pattern, text) ? expected : nothing
 end
 
 function _semantic_static_add_entry_explanation!(
