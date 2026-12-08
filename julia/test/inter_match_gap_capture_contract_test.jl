@@ -1069,6 +1069,18 @@ Probe:
     end
 end
 
+const MAXIMUM_LIFECYCLE_SOURCE = raw"""Top::OR{1}
+ I { events = [] }
+ @capture_gaps
+ -> Part { push(events, array("action", gap_kind(), gap_text())) }
+ LS { push(events, array("ls", gap_kind(), gap_text(), match_text())) }
+ LE { push(events, array("le", gap_kind(), gap_text())) }
+ IT { push(events, array("it")) }
+ LX { return("unexpected LX") }
+ E { push(events, array("e", gap_kind(), gap_text())); return(copy(events)) }
+Part: /H/
+"""
+
 @testset "Julia independently loaded emitted gap execution" begin
     value_cases = (
         (
@@ -1167,16 +1179,7 @@ Probe:
         ),
         (
             name = "lifecycle_order",
-            source = raw"""Top::OR{1}
- I { events = [] }
- @capture_gaps
- -> Part { push(events, array("action", gap_kind(), gap_text())) }
- LS { push(events, array("ls", gap_kind(), gap_text(), match_text())) }
- LE { push(events, array("le", gap_kind(), gap_text())) }
- IT { push(events, array("it")) }
- LX { push(events, array("lx", gap_kind(), gap_text())); return(copy(events)) }
-Part: /H/
-""",
+            source = MAXIMUM_LIFECYCLE_SOURCE,
             input = "aHb",
         ),
         (
@@ -1536,22 +1539,12 @@ function role_emitted_source()
 end
 
 function role_target_lifecycle()
-    source = raw"""Top::OR{1}
- I { events = [] }
- @capture_gaps
- -> Part { push(events, array("action", gap_kind(), gap_text())) }
- LS { push(events, array("ls", gap_kind(), gap_text(), match_text())) }
- LE { push(events, array("le", gap_kind(), gap_text())) }
- IT { push(events, array("it")) }
- LX { push(events, array("lx", gap_kind(), gap_text())); return(copy(events)) }
-Part: /H/
-"""
-    @test execute_native(source, "aHb").value == Any[
+    @test execute_native(MAXIMUM_LIFECYCLE_SOURCE, "aHb").value == Any[
         Any["ls", "prefix", "a", "H"],
         Any["action", "prefix", "a"],
         Any["le", "prefix", "a"],
         Any["it"],
-        Any["lx", "tail", "b"],
+        Any["e", "tail", "b"],
     ]
 end
 

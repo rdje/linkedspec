@@ -48,6 +48,12 @@ to exhaustion and `E` to the maximum. `.27.2.10.4.2`, `.27.2.10.4.3` and
 `.27.2.10.4.5` restore that route in Dart, Julia and Lua. `.27.2.10.4.4`
 owns the remaining Rust runtime difference.
 
+The older Dart and Julia admitted lifecycle fixtures put their event-log
+return in `LX` at maximum one. The direct replay returns an empty
+collection after the interpreter fixes. `.27.2.10.4.6` moves the return to
+`E` and includes an explicit unexpected-`LX` sentinel. The fixture retains
+exact LS, action, LE and IT order plus the committed tail in `E`.
+
 ## December 8 exhaustion without E in Perl repeated choice
 
 Before `.27.2.10.4.1`, `OR{1,2}` with `/x/` and an `EX` that changed the

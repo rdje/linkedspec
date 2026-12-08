@@ -1592,7 +1592,8 @@ Top::OR{1}
  LS { push(events, array("ls", gap_kind(), gap_text(), match_text())) }
  LE { push(events, array("le", gap_kind(), gap_text())) }
  IT { push(events, array("it")) }
- LX { push(events, array("lx", gap_kind(), gap_text())); return(copy(events)) }
+ LX { return("unexpected LX") }
+ E { push(events, array("e", gap_kind(), gap_text())); return(copy(events)) }
 Part: /H/
 ''',
         input: 'aHb',
@@ -1601,7 +1602,7 @@ Part: /H/
           ['action', 'prefix', 'a'],
           ['le', 'prefix', 'a'],
           ['it'],
-          ['lx', 'tail', 'b'],
+          ['e', 'tail', 'b'],
         ],
       ),
       (

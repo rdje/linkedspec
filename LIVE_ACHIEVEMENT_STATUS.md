@@ -6,14 +6,15 @@ Align repeated regex-choice maximum exits with the lifecycle contract.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.4.5 runs E with the tail at the Lua repetition maximum on both hosts.
+SESSION-STARTUP-READING.27.2.10.4.6 verifies the maximum E route in the Dart and Julia admitted consumers.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.10.4.6 updates and verifies the Dart and Julia admitted lifecycle fixtures.
+SESSION-STARTUP-READING.27.2.10.5 checks repeated Perl AND finalization while Rust awaits its host handoff.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.10.4.6 — Verifies the Dart and Julia admitted maximum lifecycle fixtures.
 - SESSION-STARTUP-READING.27.2.10.4.5 — Finalizes both Lua ABIs with E at maximum.
 - SESSION-STARTUP-READING.27.2.10.4.3 — Finalizes Julia repeated regex choices with E at maximum.
 - SESSION-STARTUP-READING.27.2.10.4.2 — Finalizes Dart repeated regex choices with E at maximum.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.10.4.6 updates and verifies the Dart and Julia admi
 - SESSION-STARTUP-READING.27.2.3 — Runs Default E after LX fallthrough, with tail and last match available.
 - SESSION-STARTUP-READING.27.2.2 — Runs E after a completed single-slot AND action.
 - SESSION-STARTUP-READING.27.2.1 — Runs the end block after completed ordered AND actions.
-- REPO-HYGIENE.34 — Retires 34 idle generated book renders and verifies the current review.
 
 ## History
 

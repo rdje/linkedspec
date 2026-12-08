@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — verify the admitted choice lifecycle
+
+The original Dart and Julia fixtures return an empty log under the fixed
+interpreters. The admitted fixtures now return the final tail in E and
+guard against LX at the maximum. The Dart nine-role consumer passes.
+Julia passes 135 assertions across admitted and independently emitted
+execution, using one shared source for the lifecycle fixture.
+
 ## 2026-12-08 — finalize Lua regex choice at its maximum
 
 The shared Lua interpreter installs the tail for E at a completed bound.

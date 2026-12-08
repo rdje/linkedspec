@@ -1675,9 +1675,9 @@ Part: /x/
 ```
 
 On `x-tail`, the matcher exhausts its choices and `EX` returns
-`["EX","-tail"]` at cursor 1. On `xx-tail`, reaching the maximum makes
-`E` return `["E","-tail"]` at cursor 2. The local Rust CLI still returns
-`["EX","-tail"]` at the maximum in this fixture.
+`["EX","-tail"]` at cursor 1. On `xx-tail`, the final iteration completes
+before `E` returns `["E","-tail"]` at cursor 2. The local Rust CLI still
+returns `["EX","-tail"]` at the maximum in this fixture.
 
 The current shared accessors are deliberately small:
 

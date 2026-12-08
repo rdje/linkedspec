@@ -645,7 +645,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Align repeated-choice exhaustion and maximum exits across runtimes.
   Children: `.27.2.10.4.1`, `.27.2.10.4.2`, `.27.2.10.4.3`, `.27.2.10.4.4`, `.27.2.10.4.5`, `.27.2.10.4.6`.
   Acceptance: Correct exhaustion and bound handling, then reconcile maximum EX placement.
-  Verification: Perl, Dart, Julia and Lua terminal probes pass. Rust and two admitted fixtures remain.
+  Verification: Perl, Dart, Julia and Lua terminal and admitted probes pass. Rust remains.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.4.1`
   Status: `done`
@@ -721,10 +721,26 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Native, plan and emitted routes pass on both ABIs.
   - [x] **LOCKSTEP** — Book, Knowledge and admitted fixtures tracked.
 - ID: `SESSION-STARTUP-READING.27.2.10.4.6`
-  Status: `pending`
+  Status: `done`
   Goal: Align the Dart and Julia admitted target-lifecycle fixtures with ADR 0045.
-  Acceptance: Route the maximum event log through E and verify both admitted consumers. The older fixtures return solely in LX.
-  Verification: Surfaced by the Lua admitted role failing after corrected maximum E. Inspect and replay the same Dart and Julia sources.
+  Activation commit: `10ac6205037bea4f561d9888201381174f9b76c2`.
+  Verification tier: `focused`
+  Focused checks: Native RED and nine-role admitted consumers in Dart and Julia.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Keep the recorded item phases and return the final tail in E.
+  Verification: Old fixtures return empty. Dart admission and 135 Julia assertions pass.
+  Commit: `SESSION-STARTUP-READING.27.2.10.4.6: align admitted choice lifecycle fixtures`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native parser returns an empty event log.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Fixtures return from LX at the maximum.
+  - [x] **FIX** — Return the tail log in E and guard against LX.
+  - [x] **NO REGRESSION** — Native and independently emitted role tests pass.
+  - [x] **LOCKSTEP** — Book and Knowledge.
+- ID: `SESSION-STARTUP-READING.27.2.10.5`
+  Status: `pending`
+  Goal: Restore rule-level E in Perl repeated AND.
+  Acceptance: Compare regex-adjacent and prefix E for local and action groups, including the minimum miss.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
@@ -959,7 +975,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Preserve typed boolean literals during dynamic Perl codeblock evaluation.
   Dependencies: TYPE-REFERENCE-BOOK.1.2.22 and diagnosis .3.2.34.
   Acceptance: Preserve dynamic JSON booleans across returned, assigned, nested, argument and contextual literals. Keep numeric, string and null identity.
-  Verification: Native/emitted and direct controls pass; the book renders. Full chronology, accepted scope and separate defects: `d87bc450d:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Verification: Native, emitted and book pass. Full record: `d87bc450d:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: TYPE-REFERENCE-BOOK.1.2.22 - preserve Perl deferred literal kinds and precision.
 
 - ID: `SESSION-STARTUP-READING.36`
@@ -1364,7 +1380,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Children: `.45.1`, `.45.2`, `.45.3`.
   Acceptance: Precisely reject malformed rule code across carriers and keep valid syntax and function-body errors. Full acceptance: `5c2dcdfc7:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   September22 recurrence: The .83.1 LX prototype warned, then compiled after dropping the invalid body. Full reproduction and prototype repair: `5c2dcdfc7:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
-  Verification: .45.1 component, .45.2 carriers and .45.3 canonical pass. Exact 11-control baseline: `2d524652c:docs/tasks/SESSION-STARTUP-READING.04-49.md`. See `docs/knowledge/rust-rule-code-rejection-routes.md`.
+  Verification: Component, carriers and canonical pass. Full record: `2d524652c:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.45.3 - close Rust rule-code rejection repair`
 
 - ID: `SESSION-STARTUP-READING.45.1`
@@ -1439,7 +1455,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Public CLI/Core RED/GREEN; exact source/scalar-span retention and nonempty/forged-argument rejection; native/serde/generated-plan/emitted Rust mutation routes; unchanged neutral mutation checker; direct core/runtime regressions, book, Knowledge, memory, histories, doctrines and diff.
   Canonical trigger: Parent .47.3 runs canonical closeout after .47.1/.47.2; this focused leaf preserves frozen authority and format.
   Acceptance: Accept empty arguments with exact action source and spans. Preserve rejection for nonempty and forged inputs.
-  Verification: Seven whitespace spellings retain source and spans; seven nonempty cases and eight forged projections reject. Native, reconstructed and generated routes agree. Rust 201 core and 179 runtime tests pass. `.47.2` owns CRLF retention. Exact RED/GREEN, compatibility counts and proof paths: `e748022e3:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Verification: Values and source spans agree across carriers. Rust component and negative tests pass. Exact RED/GREEN and counts: `e748022e3:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.47.1 - accept empty mutation argument whitespace`
   - [x] **REPRODUCE / ISSUE** — Native CLI rejects whitespace-only arguments.
   - [x] **ROOT CAUSE (WHY + WHERE)** — The compiler compares the argument span to literal `()`.
@@ -1456,7 +1472,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Public parse_spec/source-AST LF/CRLF, blank lines, indentation and Unicode; lifecycle/edge/header collection and remainders; Rust component, mutation and source-carrier proof; book, Knowledge, memory, histories, doctrines and diff.
   Canonical trigger: Parent .47.3 closeout; escalate this leaf if repair uncovers broader contract uncertainty.
   Acceptance: Preserve exact accepted block interiors, scalar positions and compact-header strings. Full acceptance: `2c57256bd:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
-  Verification: Rust component and exact source/carrier proof passed. Original RED, prior checks and binary identity: `0a47b6c0d:docs/tasks/SESSION-STARTUP-READING.04-49.md`. See `docs/knowledge/rust-outer-action-source-fidelity.md`.
+  Verification: Rust source, carriers and component pass. Full proof: `0a47b6c0d:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.47.2 - retain Rust action source through outer parsing`
   - [x] **REPRODUCE / ISSUE** — Four exact-source groups fail; eight native controls pass.
   - [x] **ROOT CAUSE (WHY + WHERE)** — CR, literal spacing and remainder cursor lost.
@@ -1485,7 +1501,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Keep regex flags adjacent to the slash and preserve following statement separators, source and spans across carriers. Retain malformed-block rejection from .45.
   Pre-.45: Three controls return seven; unflagged regex/newline returns null with a warning.
   Current proof: Core, runtime, native and Perl controls pass. .86 owns symbol calls and .27 owns no-edge Perl. Exact counts, binary and recipe: `3d9f0af53:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
-  Commit: This commit; subject `SESSION-STARTUP-READING.49 - preserve regex statement boundaries`.
+  Commit: `SESSION-STARTUP-READING.49 - preserve regex statement boundaries`.
   - [x] **REPRODUCE / ISSUE** — CLI trace and Get isolate Rust-only newline failures.
   - [x] **ROOT CAUSE (WHY + WHERE)** — Regex flag scan consumes newline and identifier.
   - [x] **FIX** — Keep the flag scan adjacent to the slash.
