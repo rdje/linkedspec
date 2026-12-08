@@ -24,6 +24,121 @@ Child::
 ''';
 
 void main() {
+  const child = 'Child:OR\n /x/\n second=/y/\n';
+  const reordered = 'Child:OR\n second=/y/\n /x/\n';
+  for (final (label, source, input, target, slot, excerpt, selected) in [
+    (
+      'named',
+      'Top::|\n -> Child[second] { return(7) }\n$child',
+      'y',
+      'Child',
+      1,
+      'second=/y/',
+      ['regex:rule:Child:1'],
+    ),
+    (
+      'reordered',
+      'Top::|\n -> Child[second] { return(7) }\n$reordered',
+      'y',
+      'Child',
+      0,
+      'second=/y/',
+      ['regex:rule:Child:0'],
+    ),
+    (
+      'numeric control',
+      'Top::|\n -> Child[0] { return(7) }\n$reordered',
+      'y',
+      'Child',
+      0,
+      'second=/y/',
+      ['regex:rule:Child:0'],
+    ),
+    (
+      'grouped',
+      'Top::|\n -> ChildLong | Child[second] { return(7) }\n'
+          'ChildLong:OR\n /a/\n second=/b/\n$child',
+      'y',
+      'Child',
+      1,
+      'second=/y/',
+      ['regex:rule:ChildLong:1', 'regex:rule:Child:1'],
+    ),
+    (
+      'self anchor',
+      'Top::|\n second=/y/ -> Top[second] { return(7) }\n',
+      'y',
+      'Top',
+      0,
+      'second=/y/ -> Top[second] { return(7) }',
+      ['regex:rule:Top:0'],
+    ),
+    (
+      'regex decoy',
+      'Top::|\n /-> Child/ -> Child[second] { return(7) }\n$child',
+      '-> Child',
+      'Child',
+      1,
+      'second=/y/',
+      ['regex:rule:Child:1'],
+    ),
+  ]) {
+    test('Dart resolves semantic named selectors: $label', () {
+      final parsed = parseSpec(source);
+      validateSpec(parsed);
+      final compiled = compileSpec(parsed);
+      final events = <RuntimeSemanticObservationEvent>[];
+      final result = LinkedSpecRuntimeEngine(
+        compiled,
+      ).parse(input, semanticObservationSink: events.add);
+      expect(result.value, 7);
+      expect(events.first.targetRule, target);
+      expect(events.first.regexIndex, slot);
+
+      final index = SemanticIndex.fromSource(
+        source,
+        options: const SemanticIndexOptions(
+          logicalName: 'named-selectors.spec',
+          sourceDetailCeiling: SemanticSourceDetail.text,
+        ),
+      );
+      final edges = index.query(
+        SemanticQuery(
+          operation: SemanticQueryOperation.list,
+          recordKinds: const ['edge'],
+          source: const SemanticQuerySource(detail: SemanticSourceDetail.text),
+        ),
+      );
+      expect(edges.ok, isTrue);
+      expect(
+        edges.records.map((edge) => edge.facts['source_form']),
+        everyElement('indexed'),
+      );
+      final relations = index.query(
+        SemanticQuery(
+          operation: SemanticQueryOperation.relations,
+          subjects: edges.records.map((edge) => edge.id).toList(),
+          relationKinds: const ['selects_regex'],
+          budget: const SemanticQueryBudget(maxDepth: 1),
+        ),
+      );
+      expect(relations.ok, isTrue);
+      expect(relations.relations.map((relation) => relation.toId), selected);
+      final event = index
+          .withExecutionObservation(events)
+          .query(
+            SemanticQuery(
+              operation: SemanticQueryOperation.get,
+              subjects: const ['event:execution:0:0'],
+              source: const SemanticQuerySource(
+                detail: SemanticSourceDetail.text,
+              ),
+            ),
+          );
+      expect(event.records.single.source!.excerpt, excerpt);
+    });
+  }
+
   // The original eight intake sources, followed by independent lexical twins.
   final cases =
       <({String member, String input, List<String> targets, List<int?> slots})>[

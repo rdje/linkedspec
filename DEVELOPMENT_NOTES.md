@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — correlate Dart named selectors
+
+Static projection compares typed selector provenance with compiled target
+identity. Named self-selectors retain their matchers and observed events
+cite the resolved source. Numeric and lexical source controls pass.
+
 ## 2026-12-08 — reconcile Dart observed result shapes
 
 The immutable Dart projection compares all selecting edges and possible

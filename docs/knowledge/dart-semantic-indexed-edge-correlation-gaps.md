@@ -1,18 +1,33 @@
 ---
 id: dart-semantic-indexed-edge-correlation-gaps
-title: Dart numeric edge correlation uses typed selector ownership
+title: Dart semantic edge correlation uses typed selector ownership
 answers:
   - "why does Dart semantic index reject a grouped shared selector"
   - "can arrow text inside a regex break Dart semantic index construction"
   - "why does Dart semantic static correlation reject valid indexed edges"
   - "which task owns Dart regex-arrow selector correlation"
   - "does Dart reproduce the grouped semantic source correlation gap"
+  - "how does Dart publish a named selector's resolved regex slot"
 date: 2026-11-25
-status: focused Dart numeric repair passes; shared groups and supported-carrier admission remain owned
+status: numeric and named selectors pass focused checks; wider grouped and carrier verification remains owned
 tags: [dart, semantic-introspection, source-correlation, grouped-edges, regex, selectors, startup-reading]
 evidence: "DART-STARTUP-READING.1.33 reads semantic_static_projection.dart 382-1664, sha256.dart 1-162 and source_emitter.dart 1-55 from clean 802582d27453e1e27c729c50c18bd5d19b3127cf. Eight public native index/compiled/runtime controls establish four construction failures and four successful controls. Existing startup .70 owns grouped selectors; Dart .2.22 and two children own regex-arrow correlation."
 reverify: "cd dart && bash ../tools/run_dart_project_data.sh test test/semantic_edge_selector_source_test.dart test/semantic_index_static_graph_test.dart test/semantic_index_source_foundation_test.dart test/semantic_index_compilation_foundation_test.dart test/semantic_index_call_projection_test.dart test/semantic_index_query_kernel_test.dart test/semantic_call_source_boundary_test.dart; historical recipes below describe the original failing baseline"
 ---
+
+## December 8 Dart named selector projection
+
+At `5375c7848`, `Child[second]` can run and emit `Child[1]` while the
+public constructor rejects the action-edge identity. Named position zero
+instead appears direct. The scanner records only numeric selector indexes.
+`.2.16.8.5.3` compares typed authored kinds and selector values, verifies
+named identity against the compiled slot name, and publishes the resolved
+index. A named self-selector retains its matcher.
+
+The focused selector suite checks reordered, grouped, lexical-decoy and
+self-target examples through execution and static/observed queries. The
+wider grouped-parser and carrier checks remain with startup `.70` and
+the existing Dart `.2.22.2` owner.
 
 ## November25 focused numeric-selector repair
 

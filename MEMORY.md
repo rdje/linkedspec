@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `de7ce0bdd2b1109cd53b6fd5d9da540e1ecad877` — clean activation for Dart observed result shapes.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.5.2`, subject `JULIA-STARTUP-READING.2.16.8.5.2: reconcile Dart observed result shapes`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.8.5.3` owns Dart named selector projection.
+- activation_commit: `5375c7848af09d3f506e29f84e9326f774d24686` — clean activation for Dart named selectors.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.5.3`, subject `JULIA-STARTUP-READING.2.16.8.5.3: correlate Dart named selectors`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.8.5.4` owns Dart filtered matcher positions.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reconcile Dart named selectors with exact compiled targets. Filtered, direct, structural and grouped slot repairs follow .5.4-.5.7.
+- next_action: Correlate Dart retained slots with compiled positions before filtering. Direct, structural and grouped slots follow .5.5-.5.7.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` and `docs/knowledge/perl-semantic-runtime-observation.md` own .2.16.8. Julia tree .2.16.1/.3-.7/.8.1-.2/.8.6-.9/.9.1-.9 pass focused checks. Startup .27.1 owns completed-result parity, .14.2 owns Perl result isolation, and Julia .2.16.10 owns repeated Perl LX after .27.1. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.

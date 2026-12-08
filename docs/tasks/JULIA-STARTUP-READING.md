@@ -174,9 +174,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing recognition/observation/mutation/write/manifest suites; native causal and reference diagnostic controls; neutral recognition checker; Knowledge, memory, histories, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and repair intake; no executable contract, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Compiler observation omitted structural dispatch targets. Corpus manifests retain typed records. See the exact archived narrative.
-  Knowledge: New recognition-effect integration card records exact native, causal, neutral and Perl-reference replay. Corpus cards distinguish historical 99-case admission from current 105-fixture validation. Existing Perl lifecycle card extends the same no-edge E-only mode matrix.
-  Findings: Confirmed recognition binding-write persistence and structural observation-edge omission are owned by .2.3.1-.2.3.3; no repair is claimed. Perl ordinary E-only omission reuses startup .27.1-.27.3. Diagnostic extraction initially required correcting whitespace matching; final 11-assertion reference replay passes.
+  Findings: .2.3 owns recognition effects and startup .27 owns Perl E. Exact evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.7 - read compiler and own recognition effect repair`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.7`.
@@ -192,9 +190,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact physical source/range replay; existing controlled-corpus, loader, MCP binding and removed-option suites; check-only MCP generator and neutral resolution; Knowledge, memory, histories, rendered book, preservation and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading and factual reconciliation; no executable, contract, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Corpus validation, path selection and MCP binding are separate authorities. See the exact archived narrative.
-  Knowledge: Reconcile controlled-corpus signature with the removed global cursor contract, use managed example commands, qualify historical99 counts and generated119538-byte evidence, and preserve named-loader authority. Exact combined replay is in docs/knowledge/julia-controlled-corpus-execution.md; current generated binding is120030 bytes.
-  Findings: No new confirmed runtime defect or repair closure. Existing selector/switch/recognition and all prior backend/startup repairs remain pending.
+  Findings: Exact corpus, loader and MCP binding evidence remains in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.8 - read corpus loader and MCP binding prefix`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.8`.
@@ -1985,12 +1981,26 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5.3`
-  Status: `active`
+  Status: `done`
   Goal: Restore Dart named selector construction after .5.2. Coordinate DART .2.22 and startup .70.
-  Evidence: Native Child[second] selects Child[1]; projection rejects action-edge identity.
+  Activation commit: `5375c7848af09d3f506e29f84e9326f774d24686`.
+  Verification tier: `focused`
+  Focused checks: Native selectors and queries, named validation, analysis and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve authored selector form and exact resolved slot across static and observed queries.
+  Verification: Five RED and one numeric control. 89 focused tests, neutral contract and six book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.5.3: correlate Dart named selectors`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Named edges reject construction or appear direct.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static correlation retains numeric indices alone.
+  - [x] **FIX** — Compare typed authored selectors and use the exact compiled slot.
+  - [x] **ADDRESSED (verified)** — Named, reordered, grouped and self selectors retain evidence.
+  - [x] **NO REGRESSION** — Numeric, lexical and validation controls pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5.4`
-  Status: `pending`
+  Status: `active`
   Goal: Correlate filtered Dart compiled slots after .5.3.
   Evidence: Native Child[1] on y succeeds; static projection compares retained y to compiled x.
 

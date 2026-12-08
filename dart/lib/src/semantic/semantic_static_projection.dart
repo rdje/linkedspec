@@ -121,12 +121,14 @@ final class _SemanticScannedEdge {
   const _SemanticScannedEdge({
     required this.ownership,
     required this.target,
-    required this.targetIndex,
+    this.selectorKind = 'unindexed',
+    this.authoredSelector,
   });
 
   final String ownership;
   final String target;
-  final int? targetIndex;
+  final String selectorKind;
+  final Object? authoredSelector;
 }
 
 final class _SemanticProjectedEdge {
@@ -849,7 +851,9 @@ List<_SemanticProjectedEdge> _projectSemanticEdges({
           source: range,
           ownership: 'action',
           target: sourceEdge.target,
-          targetIndex: sourceEdge.targetIndex,
+          targetIndex: edge.selectorKind == 'unindexed'
+              ? null
+              : edge.childRegexIndex,
           hasBlock: edge.code != null,
           valueShape: _semanticActionBlockReturnShape(
             edge.actionPayload?.actionAst,
@@ -888,9 +892,19 @@ void _requireSemanticActionEdgeIdentity(
   _SemanticScannedEdge source,
   CompiledActionEdge edge,
 ) {
+  final resolvesSelector = switch (source.selectorKind) {
+    'named' =>
+      source.authoredSelector is String &&
+          edge.targetSlotId == source.authoredSelector,
+    'numeric' => edge.childRegexIndex == source.authoredSelector,
+    'unindexed' => edge.childRegexIndex == 0,
+    _ => false,
+  };
   if (edge.targets.length == 1 &&
       edge.targets.single.label == source.target &&
-      edge.childRegexIndex == (source.targetIndex ?? 0)) {
+      edge.selectorKind == source.selectorKind &&
+      edge.authoredSelector == source.authoredSelector &&
+      resolvesSelector) {
     return;
   }
   throw _semanticCorrelationError(
@@ -925,7 +939,8 @@ List<_SemanticScannedMember> _projectSemanticRegexSlots({
     final retained =
         member.edges.isEmpty ||
         member.edges.any(
-          (edge) => edge.target == compiled.label && edge.targetIndex != null,
+          (edge) =>
+              edge.target == compiled.label && edge.selectorKind != 'unindexed',
         );
     if (retained) {
       slots.add(member);
@@ -1052,30 +1067,22 @@ _SemanticScannedMember _scanSemanticMember(
             _SemanticScannedEdge(
               ownership: 'action',
               target: target.label,
-              // The parser retains numeric-selector ownership on each target,
-              // including targets expanded from a shared-selector group. A
-              // whole-member search can instead find arrows inside its regex.
-              targetIndex: target.selectorKind == 'numeric'
-                  ? target.index
-                  : null,
+              selectorKind: target.selectorKind,
+              authoredSelector: target.authoredSelector,
             ),
           );
         }
       case BlindEdgeBodyElementKind(:final target):
-        edges.add(
-          _SemanticScannedEdge(
-            ownership: 'blind',
-            target: target,
-            targetIndex: null,
-          ),
-        );
+        edges.add(_SemanticScannedEdge(ownership: 'blind', target: target));
       case BareEdgeBodyElementKind(:final targets):
         for (final target in targets) {
+          final index = mode.isAnd ? null : target.index;
           edges.add(
             _SemanticScannedEdge(
               ownership: mode.isAnd ? 'blind' : 'action',
               target: target.label,
-              targetIndex: mode.isAnd ? null : target.index,
+              selectorKind: index == null ? 'unindexed' : 'numeric',
+              authoredSelector: index,
             ),
           );
         }

@@ -606,7 +606,7 @@ Name:AND
 Both retain their authored selector kind across all five backends and six runtime routes. The dot before a fluent
 method chain remains mandatory after every selector form.
 
-In Perl and Rust semantic queries, numeric and named selectors both produce an `indexed`
+In Perl, Rust and Dart semantic queries, numeric and named selectors both produce an `indexed`
 edge related to its resolved slot. At `text` source detail, the slot and edge
 excerpts show the exact authored name. For example:
 
