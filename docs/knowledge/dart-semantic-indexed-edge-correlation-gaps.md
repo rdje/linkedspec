@@ -9,12 +9,30 @@ answers:
   - "does Dart reproduce the grouped semantic source correlation gap"
   - "how does Dart publish a named selector's resolved regex slot"
   - "how does Dart correlate filtered compiled matchers to public regex slots"
+  - "how does Dart preserve each matcher on a shared line in semantic queries"
 date: 2026-11-25
 status: numeric and named selectors pass focused checks; wider grouped and carrier verification remains owned
 tags: [dart, semantic-introspection, source-correlation, grouped-edges, regex, selectors, startup-reading]
 evidence: "DART-STARTUP-READING.1.33 reads semantic_static_projection.dart 382-1664, sha256.dart 1-162 and source_emitter.dart 1-55 from clean 802582d27453e1e27c729c50c18bd5d19b3127cf. Eight public native index/compiled/runtime controls establish four construction failures and four successful controls. Existing startup .70 owns grouped selectors; Dart .2.22 and two children own regex-arrow correlation."
 reverify: "cd dart && bash ../tools/run_dart_project_data.sh test test/semantic_edge_selector_source_test.dart test/semantic_index_static_graph_test.dart test/semantic_index_source_foundation_test.dart test/semantic_index_compilation_foundation_test.dart test/semantic_index_call_projection_test.dart test/semantic_index_query_kernel_test.dart test/semantic_call_source_boundary_test.dart; historical recipes below describe the original failing baseline"
 ---
+
+## December 8 grouped matcher source ranges
+
+At `7d0aacd70`, `Child:OR /a/ /b/` emits `Child[1]` on `b`.
+The semantic scanner retains only the first matcher on each physical line.
+When a different matcher on the line anchors a cross-rule action, its
+whole-line filter can also remove the standalone matchers.
+
+The staged grammar parser provides optional scalar columns from its real
+token consumption. The semantic graph joins each grouped declaration to its
+typed compiled occurrence and maps those columns to original UTF-8 bytes.
+Scalar columns survive masking of supplementary Unicode inside function
+definitions. Occurrence identity distinguishes duplicate literals and ignores
+regex-shaped action operands. Indexed relations and observations cite the
+same published token. A singleton retains its full member excerpt.
+`Dart projects exact grouped matcher sources` checks text and UTF-8
+constructors, raw compiler positions, native selection and exact sources.
 
 ## December 8 filtered compiled positions
 

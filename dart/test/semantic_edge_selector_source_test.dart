@@ -261,6 +261,176 @@ Other:OR
     });
   }
 
+  for (final (
+        label,
+        child,
+        selector,
+        input,
+        rawIndex,
+        publicIndex,
+        excerpts,
+        newline,
+      )
+      in [
+        ('header', 'Child:OR /a/ /b/', '1', 'b', 1, 1, ['/a/', '/b/'], '\n'),
+        (
+          'duplicate body',
+          'Child:OR\n /x/ /x/',
+          '1',
+          'x',
+          1,
+          1,
+          ['/x/', '/x/'],
+          '\n',
+        ),
+        (
+          'Unicode CRLF',
+          'Child:OR /é/ second = /β/',
+          'second',
+          'β',
+          1,
+          1,
+          ['/é/', 'second = /β/'],
+          '\r\n',
+        ),
+        (
+          'default inline',
+          'Child: second   = /β/ /b/',
+          'second',
+          'β',
+          0,
+          0,
+          ['second   = /β/', '/b/'],
+          '\n',
+        ),
+        (
+          'lifecycle decoy',
+          'Child:OR /a/ I { set(decoy, "/b/") } /b/',
+          '1',
+          'b',
+          1,
+          1,
+          ['/a/', '/b/'],
+          '\n',
+        ),
+        (
+          'filtered anchor',
+          'Child:OR /a/ /x/ -> Other[0] { return(5) } /b/',
+          '2',
+          'b',
+          2,
+          1,
+          ['/a/', '/b/'],
+          '\n',
+        ),
+        (
+          'multiline decoy',
+          'fn ignored(value) { return("雪🙂") }\n\nChild:OR\n I {\n  set(decoy, "/b/")\n } /a//b/',
+          '1',
+          'b',
+          1,
+          1,
+          ['/a/', '/b/'],
+          '\n',
+        ),
+        (
+          'Unicode function mask on the same line',
+          'fn ignored(value) { return("雪🙂") } Child:OR /a/ /b/',
+          '1',
+          'b',
+          1,
+          1,
+          ['/a/', '/b/'],
+          '\n',
+        ),
+      ]) {
+    test('Dart projects exact grouped matcher sources: $label', () {
+      final source =
+          'Top::|\n -> Child[$selector] { return(7) }\n$child\nOther:OR /q/\n'
+              .replaceAll('\n', newline);
+      final parsed = parseSpecWithStagedUserFunctionDefinitions(source);
+      validateSpec(parsed);
+      final compiled = compileSpec(parsed);
+      final events = <RuntimeSemanticObservationEvent>[];
+      final run = LinkedSpecRuntimeEngine(
+        compiled,
+      ).parse(input, semanticObservationSink: events.add);
+      expect(run.value, 7);
+      expect(events.first.targetRule, 'Child');
+      expect(events.first.regexIndex, rawIndex);
+
+      const options = SemanticIndexOptions(
+        logicalName: 'grouped-matchers.spec',
+        sourceDetailCeiling: SemanticSourceDetail.text,
+      );
+      for (final index in [
+        SemanticIndex.fromSource(source, options: options),
+        SemanticIndex.fromUtf8(utf8.encode(source), options: options),
+      ]) {
+        final slots = index
+            .query(
+              SemanticQuery(
+                operation: SemanticQueryOperation.list,
+                recordKinds: const ['regex_slot'],
+                source: const SemanticQuerySource(
+                  detail: SemanticSourceDetail.text,
+                ),
+              ),
+            )
+            .records
+            .where((slot) => slot.ownerId == 'rule:Child')
+            .toList();
+        expect(slots.map((slot) => slot.id), [
+          'regex:rule:Child:0',
+          'regex:rule:Child:1',
+        ]);
+        final starts = [
+          source.indexOf(excerpts.first),
+          source.lastIndexOf(excerpts.last),
+        ];
+        for (final (order, slot) in slots.indexed) {
+          final excerpt = excerpts[order];
+          final startByte = utf8
+              .encode(source.substring(0, starts[order]))
+              .length;
+          final endByte = startByte + utf8.encode(excerpt).length;
+          expect(slot.source!.excerpt, excerpt);
+          expect(
+            slot.source!.span,
+            index.sourceSpanForBytes(startByte, endByte),
+          );
+        }
+        final selection = index
+            .query(
+              SemanticQuery(
+                operation: SemanticQueryOperation.relations,
+                subjects: const ['edge:rule:Top:0'],
+                relationKinds: const ['selects_regex'],
+                budget: const SemanticQueryBudget(maxDepth: 1),
+              ),
+            )
+            .relations
+            .single;
+        expect(selection.toId, slots[publicIndex].id);
+        final event = index
+            .withExecutionObservation(events)
+            .query(
+              SemanticQuery(
+                operation: SemanticQueryOperation.get,
+                subjects: const ['event:execution:0:0'],
+                source: const SemanticQuerySource(
+                  detail: SemanticSourceDetail.text,
+                ),
+              ),
+            )
+            .records
+            .single;
+        expect(event.source!.excerpt, excerpts[publicIndex]);
+        expect(event.source!.span, slots[publicIndex].source!.span);
+      }
+    });
+  }
+
   // The original eight intake sources, followed by independent lexical twins.
   final cases =
       <({String member, String input, List<String> targets, List<int?> slots})>[

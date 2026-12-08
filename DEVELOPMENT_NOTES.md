@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — project grouped Dart matcher sources
+
+The staged Dart parser can retain exact regex columns for semantic queries.
+Typed compiled occurrences give each grouped matcher its own span and
+retain both structural neighbors of a filtered action anchor.
+
 ## 2026-12-08 — observe eligible Dart structural slots
 
 The interpreter and semantic graph share the AND matcher plan. The graph

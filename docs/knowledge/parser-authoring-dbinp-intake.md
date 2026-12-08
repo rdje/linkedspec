@@ -13,6 +13,7 @@ answers:
   - how should post parse refinement preserve source provenance
   - what operational guarantees does the parser service proposal need
   - where is the structured format parse to consumption workflow planned
+  - is a graphical UX for reviewing or authoring spec files planned
 date: 2026-11-24
 status: proposed investigations; no implementation activation
 tags: [authoring, generics, libraries, builder, mcp, roadmap, discussion, ast, service, provenance]
@@ -51,6 +52,20 @@ authoring input; this does not waive repository-local storage policy for any gen
 
 Related: [[spec-import-composition-contract]], [[native-in-memory-backend-contract]],
 [[mcp-native-server-topology]], [[post-parity-structured-text-program]].
+
+## Graphical spec review and authoring — December 8
+
+The director raised a long-term graphical `.spec` review and authoring
+experience, after the current roadmap. A review example could link
+the source, a rule graph around the selected rule, diagnostics, and one
+sample input. Selecting an observed match would highlight its exact
+matcher in the source. Real structured-format specs can ground that design.
+
+Later graphical editing could use narrowly scoped changes, with `.spec`
+as the authoritative source and a preview of the source diff. Preserve
+comments, formatting, and constructs the editor does not directly edit.
+This discussion records a possible direction alongside the deferred
+authoring agenda. No implementation or roadmap change is adopted.
 
 ## Spec-backed parsing service and returned-data agenda — November24
 

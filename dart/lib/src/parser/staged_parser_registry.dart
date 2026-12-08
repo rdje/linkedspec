@@ -1,6 +1,7 @@
 import '../action/action_parser.dart';
 import '../ast/spec_ast.dart';
 import '../trace/trace.dart';
+import 'spec_parser.dart' show RegexSourceColumns;
 import 'user_function_definition_shell.dart';
 
 const String actionIrBodySpecId = 'actionir-body.spec';
@@ -276,6 +277,19 @@ SpecFile parseSpecWithStagedUserFunctionDefinitionAsts(
   Iterable<Object?> definitionNodes, {
   String sourceId = 'inline',
   LinkedSpecTraceEmitter? trace,
+}) => parseSpecWithStagedFunctionRegexColumns(
+  source,
+  definitionNodes,
+  sourceId: sourceId,
+  trace: trace,
+);
+
+SpecFile parseSpecWithStagedFunctionRegexColumns(
+  String source,
+  Iterable<Object?> definitionNodes, {
+  String sourceId = 'inline',
+  LinkedSpecTraceEmitter? trace,
+  RegexSourceColumns? regexColumns,
 }) {
   final traceScope = trace?.enterScope(
     'dart_staged:parse_spec_with_function_asts',
@@ -283,11 +297,12 @@ SpecFile parseSpecWithStagedUserFunctionDefinitionAsts(
     LinkedSpecTraceLevel.high,
   );
   try {
-    final spec = parseSpecWithUserFunctionDefinitionAsts(
+    final spec = parseSpecWithUserFunctionRegexColumns(
       source,
       definitionNodes,
       sourceId: sourceId,
       trace: trace,
+      regexColumns: regexColumns,
     );
     final stitched = stitchFunctionBodyParseJobs(spec, trace: trace);
     if (traceScope != null) {

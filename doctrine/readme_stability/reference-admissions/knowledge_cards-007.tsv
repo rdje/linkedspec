@@ -105,7 +105,7 @@ docs/knowledge/outward-compiled-descriptor-four-backend-contract.md	LUA-STARTUP-
 docs/knowledge/outward-descriptor-is-not-semantic-wire-model.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ddba3206522735028fcd0920a0ce5958c4aeec35211eddea698c99ffc4665953
 docs/knowledge/outward-function-descriptor-record-shape-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	aed8d8d09668e05f8a76511f0262775412151e965e0501ca331a881810da16d6
 docs/knowledge/ownerdispatch-shared-seam.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	75f8668d463e4da527fc3bbbeca9f3c9eab3784adb91b9b84f79886703005203
-docs/knowledge/parser-authoring-dbinp-intake.md	PARSER-AUTHORING-APIS.7	b4a9bc87ce9335b2e0a7a0d8fa64f6dbce3f6d73b40b755e46c4237c62d9aa24
+docs/knowledge/parser-authoring-dbinp-intake.md	JULIA-STARTUP-READING.2.16.8.5.7	858498b49248b94dad370b8b3059b756496a840d779f6f54827a4f58b64b7df8
 docs/knowledge/pending-staged-owner-metadata-corruption.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3d4f702b808d97406a377b135bb3fd25c8a0fb21e170697f7c458d1340d0a70e
 docs/knowledge/perl-absent-entry-boundary-warnings.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ac9d7a07bfb4c39d3473ffb96ae1907047b4ed3f096cc338f67f73a4a6b619f0
 docs/knowledge/perl-absent-local-match-projection-repair.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cb06d98f5538ad1035dc11abf7244ba2b7da546f8f706fa1aa2d15faf80a0f53

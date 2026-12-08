@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Project grouped Dart matcher declarations and source ranges.
+Verify mixed-slot semantic queries across supported carriers.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.5.6 admits structural events and reconciles partial ordered matches.
+JULIA-STARTUP-READING.2.16.8.5.7 gives each grouped Dart matcher its exact source range.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.5.7 projects each Dart matcher on a shared line.
+JULIA-STARTUP-READING.2.16.2 owns supported-carrier and canonical verification.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.5.7 — Resolves grouped Dart matchers to their exact source and compiled position.
 - JULIA-STARTUP-READING.2.16.8.5.6 — Observes Dart structural matches and tracks incomplete ordered groups.
 - JULIA-STARTUP-READING.2.16.8.5.5 — Resolves Dart direct action observations to their exact compiled slots.
 - JULIA-STARTUP-READING.2.16.8.5.4 — Preserves Dart compiled matcher positions across graph filtering.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8.5.7 projects each Dart matcher on a shared line.
 - JULIA-STARTUP-READING.2.16.8.4.1 — Reports common Rust action defaults and keeps explicit repetition arrays.
 - JULIA-STARTUP-READING.2.16.8.3.5 — Admits eligible Lua structural matchers and reconciles partial ordered results.
 - JULIA-STARTUP-READING.2.16.8.3.4 — Binds Lua slot observations to compiled positions across filtering.
-- JULIA-STARTUP-READING.2.16.8.3.3 — Accepts exact Lua direct slot events and rejects unrelated selectors.
 
 ## History
 

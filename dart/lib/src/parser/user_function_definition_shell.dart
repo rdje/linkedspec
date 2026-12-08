@@ -17,6 +17,19 @@ SpecFile parseSpecWithUserFunctionDefinitionAsts(
   Iterable<Object?> definitionNodes, {
   String sourceId = 'inline',
   LinkedSpecTraceEmitter? trace,
+}) => parseSpecWithUserFunctionRegexColumns(
+  source,
+  definitionNodes,
+  sourceId: sourceId,
+  trace: trace,
+);
+
+SpecFile parseSpecWithUserFunctionRegexColumns(
+  String source,
+  Iterable<Object?> definitionNodes, {
+  String sourceId = 'inline',
+  LinkedSpecTraceEmitter? trace,
+  RegexSourceColumns? regexColumns,
 }) {
   final traceScope = trace?.enterScope(
     'dart_frontend:function_shell_spec',
@@ -31,10 +44,11 @@ SpecFile parseSpecWithUserFunctionDefinitionAsts(
     );
     final SpecFile ruleSpec;
     try {
-      ruleSpec = parseSpec(
+      ruleSpec = parseSpecWithRegexColumns(
         projection.strippedSource,
         sourceId: sourceId,
         trace: trace,
+        regexColumns: regexColumns,
       );
     } on SpecParseException catch (error) {
       throw SpecParseException(

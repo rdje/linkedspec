@@ -239,9 +239,9 @@ void main() {
       'lib/src/semantic/semantic_index.dart',
     ).readAsStringSync();
     expect(
-      'parseSpecWithStagedUserFunctionDefinitions(source)'.allMatches(
-        implementation,
-      ),
+      RegExp(
+        r'\bparseSpecWithStagedRegexColumns\s*\(',
+      ).allMatches(implementation),
       hasLength(1),
     );
     expect('validateSpec(parsed)'.allMatches(implementation), hasLength(1));
@@ -273,6 +273,7 @@ void main() {
       '_sourceMap',
       '_compilationOutcome',
       'parseSpecWithStagedUserFunctionDefinitions(',
+      'parseSpecWithStagedRegexColumns(',
       'compileSpec(',
       'executeGeneratedParser',
     ]) {

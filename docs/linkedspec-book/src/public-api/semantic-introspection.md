@@ -1117,7 +1117,7 @@ final runtimeFacts = observedIndex.query(
 
 `withExecutionObservation(...)` requires valid fields, nonnegative positions and indices, stable input identity, and one successful final entry result.
 Slot events use compiled matcher positions, including positions occupied by filtered matchers. Indexed and direct action edges use the compiler's resolved target.
-Static `selects_regex` relations reflect authored selectors. Eligible structural matches report their matcher source and an `unknown` action shape.
+Static `selects_regex` relations reflect authored selectors. [Grouped declarations](../dsl/action-and-lifecycle-placement.md#multiple-rust-matchers-on-one-line) have individual ranges. Eligible structural matches carry an `unknown` action shape.
 Final shapes compare defaults and early returns. Incomplete required ordered groups or repetitions yield an unknown final shape.
 Empty, malformed, foreign, reordered, duplicate-final, failed-index, already-observed, or unselected-slot evidence throws
 `SemanticIndexError` with stage `execution_observation` and code `semantic_index_invalid_observation`.

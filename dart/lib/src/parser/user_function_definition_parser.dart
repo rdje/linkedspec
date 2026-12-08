@@ -133,6 +133,19 @@ SpecFile parseSpecWithStagedUserFunctionDefinitions(
   String? parserSpecSource,
   String sourceId = 'inline',
   LinkedSpecTraceEmitter? trace,
+}) => parseSpecWithStagedRegexColumns(
+  source,
+  parserSpecSource: parserSpecSource,
+  sourceId: sourceId,
+  trace: trace,
+);
+
+SpecFile parseSpecWithStagedRegexColumns(
+  String source, {
+  String? parserSpecSource,
+  String sourceId = 'inline',
+  LinkedSpecTraceEmitter? trace,
+  RegexSourceColumns? regexColumns,
 }) {
   final traceScope = trace?.enterScope(
     'dart_frontend:parse_spec_with_functions',
@@ -145,11 +158,12 @@ SpecFile parseSpecWithStagedUserFunctionDefinitions(
       parserSpecSource: parserSpecSource,
       trace: trace,
     );
-    final spec = parseSpecWithStagedUserFunctionDefinitionAsts(
+    final spec = parseSpecWithStagedFunctionRegexColumns(
       source,
       nodes,
       sourceId: sourceId,
       trace: trace,
+      regexColumns: regexColumns,
     );
     if (traceScope != null) {
       trace?.exitScope(

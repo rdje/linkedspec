@@ -25,6 +25,16 @@ SpecFile parseSpec(
   String source, {
   String sourceId = 'inline',
   LinkedSpecTraceEmitter? trace,
+}) => parseSpecWithRegexColumns(source, sourceId: sourceId, trace: trace);
+
+/// Optional parser-owned scalar columns, zero-based within each authored line.
+typedef RegexSourceColumns = Map<BodyElement, ({int start, int end})>;
+
+SpecFile parseSpecWithRegexColumns(
+  String source, {
+  String sourceId = 'inline',
+  LinkedSpecTraceEmitter? trace,
+  RegexSourceColumns? regexColumns,
 }) {
   final traceScope = trace?.enterScope(
     'dart_frontend:parse_spec',
@@ -32,7 +42,10 @@ SpecFile parseSpec(
     LinkedSpecTraceLevel.high,
   );
   try {
-    final lines = _SourceLines(const LineSplitter().convert(source));
+    final lines = _SourceLines(
+      const LineSplitter().convert(source),
+      regexColumns,
+    );
     final rules = <Rule>[];
     var index = _skipBlanksAndComments(lines, 0);
 
@@ -51,6 +64,7 @@ SpecFile parseSpec(
             header.line,
             lines,
             inlineCursor,
+            parsedHeader.inlineStart,
           );
           if (parsedInline != null) {
             inlineElements = parsedInline;
@@ -97,10 +111,35 @@ SpecFile parseSpec(
 }
 
 final class _SourceLines extends ListBase<String> {
-  _SourceLines(this._lines);
+  _SourceLines(this._lines, this._regexColumns);
 
   final List<String> _lines;
+  final RegexSourceColumns? _regexColumns;
   int continuationProbeDepth = 0;
+
+  void recordRegexColumns(
+    _ParsedElement parsed,
+    String remaining,
+    int lineIndex, {
+    int? inlineStart,
+  }) {
+    final columns = _regexColumns;
+    if (columns == null || parsed.element.kind is! RegexBodyElementKind) {
+      return;
+    }
+    final line = _lines[lineIndex].trimRight();
+    // The parser consumes suffixes. A header may normalize spacing before
+    // the first declaration, so the header also supplies its authored start.
+    final start = inlineStart ?? line.length - remaining.length;
+    final end = line.length - parsed.remainder.trimRight().length;
+    if (start < 0 || start >= end) {
+      return;
+    }
+    columns[parsed.element] = (
+      start: line.substring(0, start).runes.length,
+      end: line.substring(0, end).runes.length,
+    );
+  }
 
   @override
   int get length => _lines.length;
@@ -123,10 +162,15 @@ final class _LineCursor {
 }
 
 final class _ParsedHeader {
-  const _ParsedHeader({required this.header, required this.nextIndex});
+  const _ParsedHeader({
+    required this.header,
+    required this.nextIndex,
+    required this.inlineStart,
+  });
 
   final RuleHeader header;
   final int nextIndex;
+  final int inlineStart;
 }
 
 final class _CollectedBody {
@@ -247,7 +291,7 @@ _ParsedHeader? _parseRuleHeader(List<String> lines, int index) {
     return null;
   }
 
-  final (:label, :isTop, :modeRaw, :restRaw) = fields;
+  final (:label, :isTop, :modeRaw, :restRaw, :modeStart) = fields;
   final parsedMode = _parseModeSuffixStrict(modeRaw);
   final RuleMode mode;
   final String rest;
@@ -268,10 +312,14 @@ _ParsedHeader? _parseRuleHeader(List<String> lines, int index) {
       line: index + 1,
     ),
     nextIndex: index + 1,
+    inlineStart:
+        lines[index].length -
+        lines[index].trimLeft().length +
+        (parsedMode == null ? modeStart : trimmed.length - restRaw.length),
   );
 }
 
-({String label, bool isTop, String modeRaw, String restRaw})?
+({String label, bool isTop, String modeRaw, String restRaw, int modeStart})?
 _parseRuleHeaderFields(String input) {
   final scan = takeRuleLabelPrefix(input);
   if (scan == null) {
@@ -310,6 +358,7 @@ _parseRuleHeaderFields(String input) {
     isTop: isTop,
     modeRaw: modeRaw,
     restRaw: input.substring(offset),
+    modeStart: modeStart,
   );
 }
 
@@ -373,8 +422,9 @@ _BoundedMode? _parseBounded(String raw) {
 List<BodyElement>? _parseInlineBody(
   String rest,
   int lineNumber,
-  List<String> lines,
+  _SourceLines lines,
   _LineCursor cursor,
+  int inlineStart,
 ) {
   final elements = <BodyElement>[];
   var originIndex = lineNumber - 1;
@@ -408,6 +458,12 @@ List<BodyElement>? _parseInlineBody(
       break;
     }
     _checkFluentBlockRemainder(parsed);
+    lines.recordRegexColumns(
+      parsed,
+      trimmed,
+      originIndex,
+      inlineStart: elements.isEmpty ? inlineStart : null,
+    );
     if (elementCursor.index > cursor.index) {
       cursor.index = elementCursor.index;
     }
@@ -424,7 +480,7 @@ List<BodyElement>? _parseInlineBody(
   return elements.isEmpty ? null : elements;
 }
 
-_CollectedBody _collectBody(List<String> lines, int start) {
+_CollectedBody _collectBody(_SourceLines lines, int start) {
   final body = <BodyElement>[];
   final cursor = _LineCursor(start);
 
@@ -502,7 +558,7 @@ void _collectActionEdgeFluentContinuationLines(
   }
 }
 
-List<BodyElement> _parseBodyElements(List<String> lines, _LineCursor cursor) {
+List<BodyElement> _parseBodyElements(_SourceLines lines, _LineCursor cursor) {
   final elements = <BodyElement>[];
   var originIndex = cursor.index;
   final line = lines[cursor.index];
@@ -537,6 +593,7 @@ List<BodyElement> _parseBodyElements(List<String> lines, _LineCursor cursor) {
     }
 
     _checkFluentBlockRemainder(parsed);
+    lines.recordRegexColumns(parsed, trimmed, originIndex);
     if (elementCursor.index > cursor.index) {
       cursor.index = elementCursor.index;
     }

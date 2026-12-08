@@ -47,12 +47,12 @@ import '../compiler/compiled_spec.dart'
         EntryRuleSelectionException,
         compiledRegexSlotIdentitiesFor,
         compileSpec;
-import '../parser/spec_parser.dart' show SpecParseException;
+import '../parser/spec_parser.dart' show RegexSourceColumns, SpecParseException;
 import '../parser/staged_parser_registry.dart'
     show actionIrBodySpecId, actionIrBodyTopRule;
 import '../parser/unicode_rule_label.dart' show isRuleLabel;
 import '../parser/user_function_definition_parser.dart'
-    show parseSpecWithStagedUserFunctionDefinitions;
+    show parseSpecWithStagedRegexColumns;
 import '../runtime/and_regex_steps.dart' show andRequiredRegexSteps;
 import '../source_emitter.dart'
     show
@@ -423,6 +423,7 @@ final class SemanticIndex {
     required SemanticSourceDetail sourceDetailCeiling,
     required List<int> scalars,
     required _SemanticCompilationOutcome compilationOutcome,
+    required RegexSourceColumns regexColumns,
   }) : _sourceText = sourceText,
        _sourceBytes = sourceBytes,
        _logicalName = logicalName,
@@ -446,6 +447,7 @@ final class SemanticIndex {
             _sourceDetailCeiling == SemanticSourceDetail.text,
       ),
       outcome: _compilationOutcome,
+      regexColumns: regexColumns,
     );
   }
 
@@ -476,13 +478,19 @@ final class SemanticIndex {
     );
     final copiedText = String.fromCharCodes(scalars);
     final copiedBytes = Uint8List.fromList(utf8.encode(copiedText));
+    final RegexSourceColumns regexColumns = {};
     return SemanticIndex._(
       sourceText: copiedText,
       sourceBytes: copiedBytes,
       logicalName: options.logicalName,
       sourceDetailCeiling: options.sourceDetailCeiling,
       scalars: scalars,
-      compilationOutcome: _compileSemanticSource(copiedText, options),
+      compilationOutcome: _compileSemanticSource(
+        copiedText,
+        options,
+        regexColumns,
+      ),
+      regexColumns: regexColumns,
     );
   }
 
@@ -521,13 +529,19 @@ final class SemanticIndex {
       code: 'semantic_index_invalid_utf8',
       message: 'Semantic index source is not valid UTF-8',
     );
+    final RegexSourceColumns regexColumns = {};
     return SemanticIndex._(
       sourceText: sourceText,
       sourceBytes: copiedBytes,
       logicalName: options.logicalName,
       sourceDetailCeiling: options.sourceDetailCeiling,
       scalars: scalars,
-      compilationOutcome: _compileSemanticSource(sourceText, options),
+      compilationOutcome: _compileSemanticSource(
+        sourceText,
+        options,
+        regexColumns,
+      ),
+      regexColumns: regexColumns,
     );
   }
 
@@ -714,10 +728,14 @@ final class _SemanticCompilationOutcome {
 _SemanticCompilationOutcome _compileSemanticSource(
   String source,
   SemanticIndexOptions options,
+  RegexSourceColumns regexColumns,
 ) {
   final SpecFile parsed;
   try {
-    parsed = parseSpecWithStagedUserFunctionDefinitions(source);
+    parsed = parseSpecWithStagedRegexColumns(
+      source,
+      regexColumns: regexColumns,
+    );
   } on Object catch (error) {
     return _failedCompilation(
       diagnostic: _languageDiagnostic(

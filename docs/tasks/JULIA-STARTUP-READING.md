@@ -430,7 +430,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction and unchanged prior consumer identity; fresh neutral Unicode source-hash/regeneration/fixture proof; prior-task/source/history preservation, Knowledge, memory, book and all normal doctrines.
   Canonical trigger: `none` — ordinary generated-data reading; no source, data, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Knowledge: Existing docs/knowledge/dart-julia-unicode-17-case-mapping.md gains a dated bounded Julia completion/prefix record; prior generator/runtime and Dart evidence remain intact.
   Exact closed detail: docs/knowledge/dart-julia-unicode-17-case-mapping.md.
   Commit: `JULIA-STARTUP-READING.1.23 - read complete Unicode lower mappings and upper prefix`.
 
@@ -447,7 +446,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction and retained prior consumer identity; fresh neutral Unicode source-hash/regeneration/fixture proof; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary generated-data reading; no source, data, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Knowledge: Existing docs/knowledge/dart-julia-unicode-17-case-mapping.md gains a dated Julia upper/property record; earlier runtime/generator/Dart evidence is preserved.
   Exact closed detail: docs/knowledge/dart-julia-unicode-17-case-mapping.md.
   Commit: `JULIA-STARTUP-READING.1.24 - complete Unicode upper mappings and read property ranges`.
 
@@ -497,7 +495,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; nine existing semantic suites; six Julia budget controls and full neutral-response comparison; neutral contract; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading/defect-intake evidence; no source, normative public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Knowledge: `docs/knowledge/semantic-query-budget-contract-gaps.md` retains six cases, 26 assertions and causal locations. The prior narrative retains all related updates.
+  Findings: Archived query budget evidence supports startup .82.
   Commit: `JULIA-STARTUP-READING.1.27 - read query policy and own shared budget contract gaps`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.27`.
@@ -1516,7 +1514,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.2`
-  Status: `deferred`
+  Status: `active`
   Goal: Recur mixed-slot semantic construction through supported carriers and transport.
   Dependencies: .2.16.1/.3-.9 and startup prerequisites.
   Acceptance: Prove typed/raw-neutral, reconstructed/generated/observed and MCP routes, census counterparts, sync book/Knowledge and run canonical public proof.
@@ -1928,6 +1926,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Repair reproduced Dart semantic shape and slot evidence gaps.
   Dependencies: .8.1/.2.
   Children: .5.1 static, .5.2 observed shapes, .5.3 named, .5.4 filtered, .5.5 direct, .5.6 structural, .5.7 grouped.
+  Verification: All seven implementation leaves pass focused checks. Carrier proof belongs to .2.16.2.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5.1`
   Status: `done`
@@ -2041,9 +2040,22 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5.7`
-  Status: `active`
-  Goal: Preserve Dart same-line declarations after .5.6 and before .2.16.2.
-  Evidence: Child:OR /x/ /y/ emits Child[1]; the public graph omits it.
+  Status: `done`
+  Goal: Preserve grouped Dart matchers.
+  Activation commit: `7d0aacd704363eff3c15088b7363a2071d5d4a5b`.
+  Verification tier: `focused`
+  Focused checks: Native, source, parser and query suites, analysis and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Verification: Seven RED, eight repaired cases, 104 tests, neutral and eight book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.5.7: project grouped Dart matcher sources`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native matcher is absent from the public graph.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static scanning keeps one matcher per line.
+  - [x] **FIX** — Join parser columns to compiled occurrences.
+  - [x] **ADDRESSED (verified)** — Grouped, Unicode and filtered spans agree.
+  - [x] **NO REGRESSION** — Native results, singleton excerpts and digests pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.6`
   Status: `done`

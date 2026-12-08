@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `570c0af61b5131a6c55e99984582f3f52bf8fed4` — clean activation for Dart structural slot observations.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.5.6`, subject `JULIA-STARTUP-READING.2.16.8.5.6: observe eligible Dart structural slots`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.8.5.7` owns grouped Dart matcher ranges.
+- activation_commit: `7d0aacd704363eff3c15088b7363a2071d5d4a5b` — clean activation for grouped Dart matcher sources.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.5.7`, subject `JULIA-STARTUP-READING.2.16.8.5.7: project grouped Dart matcher sources`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.2` owns supported-carrier and canonical verification.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Correlate each Dart matcher on a shared line with its exact authored source before the .2.16.2 carrier proof.
+- next_action: Reconcile supported carrier and transport fixtures for the repaired slot queries, then run the receipt-bound canonical milestone gate.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` and `docs/knowledge/perl-semantic-runtime-observation.md` own .2.16.8. Julia tree .2.16.1/.3-.7/.8.1-.2/.8.6-.9/.9.1-.9 pass focused checks. Startup .27.1 owns completed-result parity, .14.2 owns Perl result isolation, and Julia .2.16.10 owns repeated Perl LX after .27.1. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
@@ -19,6 +19,7 @@
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - discussion_intake_2026_12_07: DBIQNP keeps structured formats first. Native programming-language front ends are a long-term question. Evaluate parser-directed token modes, scoped disambiguation and rollback, and prove source provenance with a real AST consumer. A Clang-backed consumer and native front-end generation are distinct possible later directions.
+- discussion_intake_2026_12_08: Graphical `.spec` review and authoring is a long-term direction after current roadmap work. See `docs/knowledge/parser-authoring-dbinp-intake.md` for a source-linked review view and later diff-previewed edits.
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: The task evidence collection is near its byte limit. Use the canonical card for detail and the indexed reader for exact archived narratives. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Change-history rollover 4918 matches `a91227a54:CHANGES.md` lines 251–457 exactly. Catalogue, indexed reader and bytes verified. Earlier exact history checks remain in prior pointers.

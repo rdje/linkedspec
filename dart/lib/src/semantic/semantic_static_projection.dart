@@ -115,8 +115,7 @@ final class _SemanticScannedMember {
   const _SemanticScannedMember({
     required this.range,
     required this.line,
-    required this.regex,
-    required this.regexFlags,
+    required this.regexes,
     required this.edges,
     required this.lifecycle,
     required this.lifecycleHasPayload,
@@ -124,11 +123,26 @@ final class _SemanticScannedMember {
 
   final _SemanticSourceRange range;
   final int line;
-  final String? regex;
-  final String regexFlags;
+  final List<_SemanticScannedRegex> regexes;
   final List<_SemanticScannedEdge> edges;
   final String? lifecycle;
   final bool lifecycleHasPayload;
+}
+
+final class _SemanticScannedRegex {
+  const _SemanticScannedRegex({
+    required this.range,
+    required this.pattern,
+    required this.flags,
+    required this.slotId,
+    required this.hasBlindEdge,
+  });
+
+  final _SemanticSourceRange range;
+  final String pattern;
+  final String flags;
+  final String? slotId;
+  final bool hasBlindEdge;
 }
 
 final class _SemanticScannedEdge {
@@ -190,6 +204,7 @@ _SemanticStaticProjection _buildSemanticStaticProjection({
   required String contentDigest,
   required SemanticSnapshot snapshot,
   required _SemanticCompilationOutcome outcome,
+  required RegexSourceColumns regexColumns,
 }) {
   final parsed = outcome.parsed;
   final compiled = outcome.compiled;
@@ -204,6 +219,7 @@ _SemanticStaticProjection _buildSemanticStaticProjection({
       compiled: compiled,
       entry: outcome.entry,
       generatedPlan: outcome.generatedPlan,
+      regexColumns: regexColumns,
     );
   }
   return _buildFailedStaticProjection(
@@ -228,7 +244,7 @@ _SemanticStaticProjection _buildFailedStaticProjection({
 }) {
   final scans = parsed == null
       ? const <_SemanticScannedRule>[]
-      : _scanSemanticRules(sourceText, parsed);
+      : _scanSemanticRules(sourceText, sourceMap, parsed);
   final sourceRefs = <String, Object?>{};
   final records = <Map<String, Object?>>[];
   final relations = <Map<String, Object?>>[];
@@ -503,8 +519,9 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
   required CompiledSpec compiled,
   required SemanticEntrySelection? entry,
   required SemanticGeneratedPlanInput? generatedPlan,
+  required RegexSourceColumns regexColumns,
 }) {
-  final scans = _scanSemanticRules(sourceText, parsed);
+  final scans = _scanSemanticRules(sourceText, sourceMap, parsed, regexColumns);
   final scansByLabel = <String, _SemanticScannedRule>{
     for (final scan in scans) scan.label: scan,
   };
@@ -630,8 +647,8 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
           source: source,
           facts: {
             'authored_index': slotOrder,
-            'pattern': slot.regex,
-            'flags': slot.regexFlags,
+            'pattern': slot.pattern,
+            'flags': slot.flags,
             'combined_owner_ids': [ruleId],
             'target_shape': _semanticValueShape('regex_slot'),
           },
@@ -1018,39 +1035,63 @@ void _requireSemanticBlindEdgeIdentity(
   );
 }
 
-List<(int, _SemanticScannedMember)> _projectSemanticRegexSlots({
+List<(int, _SemanticScannedRegex)> _projectSemanticRegexSlots({
   required _SemanticScannedRule scan,
   required CompiledRule compiled,
 }) {
-  final firstCompiledIndexByLine = <int, int>{};
-  for (final slot in compiled.regexSlots) {
-    firstCompiledIndexByLine.putIfAbsent(slot.line, () => slot.regexIndex);
+  final retainedAnchors = <int, bool>{};
+  for (final edge in compiled.actionEdges.where(
+    (edge) => edge.hasParentRegex,
+  )) {
+    final selfIndexed =
+        edge.targets.single.label == compiled.label &&
+        edge.selectorKind != 'unindexed';
+    retainedAnchors.update(
+      edge.regexIndex,
+      (retained) => retained || selfIndexed,
+      ifAbsent: () => selfIndexed,
+    );
   }
-  final slots = <(int, _SemanticScannedMember)>[];
+  final slots = <(int, _SemanticScannedRegex)>[];
+  var authoredIndex = 0;
   for (final member in scan.members) {
-    if (member.regex == null) {
-      continue;
-    }
-    final retained =
-        member.edges.isEmpty ||
-        member.edges.any(
-          (edge) =>
-              edge.target == compiled.label && edge.selectorKind != 'unindexed',
+    for (final regex in member.regexes) {
+      final metadata = compiled.regexSlots.elementAtOrNull(authoredIndex);
+      authoredIndex += 1;
+      if (metadata == null ||
+          metadata.line != member.line ||
+          metadata.slotId != regex.slotId ||
+          compiled.regexPatterns.elementAtOrNull(metadata.regexIndex) !=
+              regex.pattern) {
+        throw _semanticCorrelationError(
+          'Authored and compiled regex-slot identities differ',
+          compiled.label,
+          fields: {'slot': metadata?.regexIndex, 'line': member.line},
         );
-    if (!retained) {
-      continue;
+      }
+      final index = metadata.regexIndex;
+      final retained = member.regexes.length == 1
+          ? member.edges.isEmpty ||
+                member.edges.any(
+                  (edge) =>
+                      edge.target == compiled.label &&
+                      edge.selectorKind != 'unindexed',
+                )
+          : !regex.hasBlindEdge && retainedAnchors[index] != false;
+      if (retained) {
+        slots.add((index, regex));
+      }
     }
-    final compiledIndex = firstCompiledIndexByLine[member.line];
-    if (compiledIndex == null ||
-        compiledIndex >= compiled.regexPatterns.length ||
-        compiled.regexPatterns[compiledIndex] != member.regex) {
-      throw _semanticCorrelationError(
-        'Authored and compiled regex-slot identities differ',
-        compiled.label,
-        fields: {'slot': compiledIndex, 'line': member.line},
-      );
-    }
-    slots.add((compiledIndex, member));
+  }
+  if (authoredIndex != compiled.regexSlots.length) {
+    throw _semanticCorrelationError(
+      'Authored and compiled regex-slot counts differ',
+      compiled.label,
+      fields: {
+        'authored_slots': authoredIndex,
+        'compiled_slots': compiled.regexSlots.length,
+      },
+    );
   }
   return List.unmodifiable(slots);
 }
@@ -1109,17 +1150,25 @@ _projectSemanticLifecycles({
   return List.unmodifiable(result);
 }
 
-List<_SemanticScannedRule> _scanSemanticRules(String source, SpecFile parsed) {
+List<_SemanticScannedRule> _scanSemanticRules(
+  String source,
+  _SemanticSourceMap sourceMap,
+  SpecFile parsed, [
+  RegexSourceColumns? regexColumns,
+]) {
   final lines = _semanticLineRanges(source);
   return List.unmodifiable([
-    for (final rule in parsed.rules) _scanSemanticRule(source, lines, rule),
+    for (final rule in parsed.rules)
+      _scanSemanticRule(source, sourceMap, lines, rule, regexColumns),
   ]);
 }
 
 _SemanticScannedRule _scanSemanticRule(
   String source,
+  _SemanticSourceMap sourceMap,
   List<_SemanticSourceRange> lines,
   Rule rule,
+  RegexSourceColumns? regexColumns,
 ) {
   final grouped = <int, List<BodyElement>>{};
   for (final element in rule.body) {
@@ -1135,6 +1184,9 @@ _SemanticScannedRule _scanSemanticRule(
           _semanticMemberRange(source, lines, entry.key),
           entry.value,
           rule.header.mode,
+          sourceMap,
+          lines[entry.key - 1],
+          regexColumns,
         ),
     ]),
   );
@@ -1145,18 +1197,36 @@ _SemanticScannedMember _scanSemanticMember(
   _SemanticSourceRange range,
   List<BodyElement> elements,
   RuleMode mode,
+  _SemanticSourceMap sourceMap,
+  _SemanticSourceRange lineRange,
+  RegexSourceColumns? regexColumns,
 ) {
-  final text = source.substring(range.start, range.end);
-  String? regex;
-  var flags = '';
+  final regexCount = elements
+      .where((element) => element.kind is RegexBodyElementKind)
+      .length;
+  final regexes = <_SemanticScannedRegex>[];
   final edges = <_SemanticScannedEdge>[];
   String? lifecycle;
   var lifecycleHasPayload = false;
-  for (final element in elements) {
+  for (final (order, element) in elements.indexed) {
     switch (element.kind) {
-      case RegexBodyElementKind(:final pattern):
-        regex ??= pattern;
-        flags = _semanticLeadingRegexFlags(text);
+      case RegexBodyElementKind(:final pattern, :final slotId):
+        final regexRange = regexCount > 1 && regexColumns != null
+            ? _semanticRegexRange(sourceMap, lineRange, element, regexColumns)
+            : range;
+        regexes.add(
+          _SemanticScannedRegex(
+            range: regexRange,
+            pattern: pattern,
+            flags: _semanticLeadingRegexFlags(
+              source.substring(regexRange.start, regexRange.end),
+            ),
+            slotId: slotId,
+            hasBlindEdge:
+                elements.elementAtOrNull(order + 1)?.kind
+                    is BlindEdgeBodyElementKind,
+          ),
+        );
       case ActionEdgeBodyElementKind(:final targets):
         for (final target in targets) {
           edges.add(
@@ -1194,11 +1264,33 @@ _SemanticScannedMember _scanSemanticMember(
   return _SemanticScannedMember(
     range: range,
     line: elements.first.line,
-    regex: regex,
-    regexFlags: flags,
+    regexes: List.unmodifiable(regexes),
     edges: List.unmodifiable(edges),
     lifecycle: lifecycle,
     lifecycleHasPayload: lifecycleHasPayload,
+  );
+}
+
+_SemanticSourceRange _semanticRegexRange(
+  _SemanticSourceMap sourceMap,
+  _SemanticSourceRange line,
+  BodyElement element,
+  RegexSourceColumns columns,
+) {
+  final token = columns[element];
+  final (start, end) = sourceMap.scalarRangeForCodeUnits(line.start, line.end);
+  if (token == null ||
+      token.start < 0 ||
+      token.start >= token.end ||
+      token.end > end - start) {
+    throw _semanticCorrelationError(
+      'Parsed regex has no matching source range',
+      element.line.toString(),
+    );
+  }
+  return _SemanticSourceRange(
+    sourceMap.codeUnitAtScalar(start + token.start),
+    sourceMap.codeUnitAtScalar(start + token.end),
   );
 }
 
