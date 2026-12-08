@@ -1010,6 +1010,136 @@ fn grouped_regex_declarations_keep_distinct_source_ranges() {
 }
 
 #[test]
+fn named_selectors_use_typed_resolved_slots_in_static_and_observed_queries() {
+    let mut edge_query = SemanticQuery::new(SemanticQueryOperation::Get);
+    edge_query.source.detail = SemanticSourceDetail::Text;
+    let mut relation_query = SemanticQuery::new(SemanticQueryOperation::Relations);
+    relation_query.relation_kinds = vec!["selects_regex".into()];
+    relation_query.budget.max_depth = 1;
+    let mut event_query = SemanticQuery::new(SemanticQueryOperation::Get);
+    event_query.subjects = vec!["event:execution:0:0".into()];
+    event_query.source.detail = SemanticSourceDetail::Text;
+
+    let mut actual = Vec::new();
+    let mut expected = Vec::new();
+    for (source, target, resolved, edge_order, excerpt) in [
+        (
+            "Top::|\n -> Child[second] { return(7) }\nChild:OR\n /x/\n second = /y/\n",
+            "Child",
+            1,
+            0,
+            "second = /y/",
+        ),
+        (
+            "Top::|\n -> Child[second] { return(7) }\nChild:OR\n second = /y/\n /x/\n",
+            "Child",
+            0,
+            0,
+            "second = /y/",
+        ),
+        (
+            "Top::|\n -> Child[0] { return(7) }\nChild:OR\n second = /y/\n /x/\n",
+            "Child",
+            0,
+            0,
+            "second = /y/",
+        ),
+        (
+            "Top::|\n -> Child[second] { return(7) }\nChild:OR /x/ second=/y/\n",
+            "Child",
+            1,
+            0,
+            "second=/y/",
+        ),
+        (
+            "Top::|\n -> ChildLong | Child[second] { return(7) }\nChildLong:OR /a/ second=/b/\nChild:OR /x/ second=/y/\n",
+            "Child",
+            1,
+            1,
+            "second=/y/",
+        ),
+        (
+            "Top::|\n second=/y/ -> Top[second] { return(7) }\n",
+            "Top",
+            0,
+            0,
+            "second=/y/ -> Top[second] { return(7) }",
+        ),
+    ] {
+        let parsed = parse_spec_with_user_functions(source).expect("parse named selectors");
+        validate(&parsed).expect("validate named selectors");
+        let compiled = compile(&parsed).expect("compile named selectors");
+        assert_eq!(
+            compiled.find("Top").unwrap().acode_dispatch[edge_order].child_regex_idx,
+            resolved
+        );
+        let engine = Engine::new(compiled);
+        let (value, events) = observed(|options| {
+            engine
+                .execute_value("y", options)
+                .expect("execute named selector")
+        });
+        assert_eq!(value, json!(7));
+        assert_eq!(events[0].target_rule.as_deref(), Some(target));
+        assert_eq!(events[0].regex_index, Some(resolved));
+
+        let base = SemanticIndex::from_utf8(
+            source.as_bytes(),
+            SemanticIndexOptions::new("named-selector.spec", SemanticSourceDetail::Text),
+        )
+        .expect("construct named selector index");
+        edge_query.subjects = vec![format!("edge:rule:Top:{edge_order}")];
+        relation_query.subjects.clone_from(&edge_query.subjects);
+        let edge = base.query(&edge_query);
+        assert!(edge.ok);
+        let edge_record = &edge.records[0];
+        let edge_excerpt = edge_record
+            .source
+            .as_ref()
+            .unwrap()
+            .excerpt
+            .as_deref()
+            .unwrap();
+        assert!(edge_excerpt.contains(if source.contains("[0]") {
+            "[0]"
+        } else {
+            "[second]"
+        }));
+        let relations = base.query(&relation_query);
+        assert!(relations.ok);
+        let derived = base
+            .with_execution_observation(&events)
+            .map(|index| {
+                let response = index.query(&event_query);
+                assert!(response.ok);
+                response.records[0]
+                    .source
+                    .as_ref()
+                    .unwrap()
+                    .excerpt
+                    .clone()
+                    .unwrap()
+            })
+            .map_err(|error| error.code);
+        actual.push((
+            edge_record.facts["source_form"].clone(),
+            relations
+                .relations
+                .into_iter()
+                .map(|relation| relation.to_id)
+                .collect::<Vec<_>>(),
+            derived,
+        ));
+        expected.push((
+            json!("indexed"),
+            vec![format!("regex:rule:{target}:{resolved}")],
+            Ok(excerpt.to_string()),
+        ));
+    }
+    assert_eq!(actual, expected);
+}
+
+#[test]
 fn failed_execution_never_claims_a_completed_rule_result() {
     let (options, events) = observing_options();
     let options = options.with_entry_rule("Missing");

@@ -13,6 +13,7 @@ answers:
   - "how does Rust correlate filtered compiled matchers to public regex slots"
   - "why does Rust omit regex declarations that share a source line"
   - "how does Rust retain the byte range of each grouped regex declaration"
+  - "how does Rust link a named selector to the compiled matcher"
 date: 2026-09-07
 status: current private static foundation consumed through admitted public static/runtime query
 tags: [rust, semantic-introspection, records, relations, source-map, diagnostics, privacy, immutability]
@@ -147,3 +148,18 @@ ranges for duplicate patterns, a named Unicode declaration with CRLF,
 same-line and multiline lifecycle decoys, Unicode function masking, and a
 filtered matcher between two retained slots. It runs the native parser
 and verifies that the observed event points to the exact static range.
+
+## December 8 typed Rust selectors
+
+At `4c3030890`, five named selector forms run and emit the expected raw
+slot, but static projection labels them `direct` and derivation rejects
+the events. A numeric zero selector is the matching control. The scanner
+formerly inferred selectors by matching bracketed digits after a target
+substring. `.4.7` uses `AcodeEntry.selector_kind` and `child_regex_idx`
+for edge form and selected-slot evidence. A same-rule named anchored edge
+also retains its matcher through the compiled parent binding.
+
+`named_selectors_use_typed_resolved_slots_in_static_and_observed_queries`
+checks reordered declarations, numeric zero, same-line and self-target
+forms, and a shared named selector over prefix-sharing labels. The
+wider grouped parser and carrier work remains with startup `.70`.

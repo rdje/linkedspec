@@ -515,7 +515,7 @@ Name:AND
 Both retain their authored selector kind across all five backends and six runtime routes. The dot before a fluent
 method chain remains mandatory after every selector form.
 
-In Perl semantic queries, numeric and named selectors both produce an `indexed`
+In Perl and Rust semantic queries, numeric and named selectors both produce an `indexed`
 edge related to its resolved slot. At `text` source detail, the slot and edge
 excerpts show the exact authored name. For example:
 
@@ -569,7 +569,7 @@ block stays in the block's expression.
 
 ```spec
 Top::|
- -> Child[1] { return(7) }
+ -> Child[second] { return(7) }
 
 Child:OR /x/ second=/y/
 ```

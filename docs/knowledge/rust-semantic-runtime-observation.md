@@ -112,12 +112,11 @@ edge and its `dispatches_to` relation remain stable.
 anchored and edge-only selection, the edge-only miss, shared-slot shape
 disagreement, and rejection of forged owners, siblings, and other targets.
 
-The named-selector book example exercises a separate gap owned by `.4.7`.
+The named-selector book example exposed a separate gap repaired by `.4.7`.
 `Child[second]` and `Child[1]` both return 7 on `y` and emit `Child[1]`.
-The named edge appears direct with no selection and its observation is
-rejected. The numeric twin has an indexed relation and derives successfully.
-`explicit_target_index` accepts only numeric text. The compiler already
-retains the selector kind and exact resolved target index.
+The old projector labeled the named edge direct and rejected its observation.
+The numeric twin retained its indexed relation. The repair uses the compiled
+selector kind and resolved index. See [[rust-semantic-static-projection]].
 
 ## December 8 structural slot observations
 

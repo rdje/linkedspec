@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `fc7684991ac5b0565fca37bdaeeee1090f3fa08d` — clean activation for grouped Rust regex declarations.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.4.6`, subject `JULIA-STARTUP-READING.2.16.8.4.6: project grouped Rust regex declarations`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.8.4.7` owns Rust named selector projection.
+- activation_commit: `4c3030890978c824fa304590637dcfcc1be6dfe7` — clean activation for Rust named selectors.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.4.7`, subject `JULIA-STARTUP-READING.2.16.8.4.7: correlate Rust named selectors`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.8.5` owns Dart static and observed shape behavior.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Use Rust's typed selector kind and exact resolved index for named static and observed edges, then check Dart under .8.5.
+- next_action: Reproduce Dart shapes through native execution and public static and observed queries. Rust .8.4.1-.7 pass focused checks.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` and `docs/knowledge/perl-semantic-runtime-observation.md` own .2.16.8. Julia tree .2.16.1/.3-.7/.8.1-.2/.8.6-.9/.9.1-.9 pass focused checks. Startup .27.1 owns completed-result parity, .14.2 owns Perl result isolation, and Julia .2.16.10 owns repeated Perl LX after .27.1. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.

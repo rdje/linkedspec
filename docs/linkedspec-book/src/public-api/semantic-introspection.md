@@ -1302,7 +1302,7 @@ A completed run can return null after a miss. Execution errors end without a fin
 
 `with_execution_observation` validates the v1 contract, exact final entry event, slot topology and input identity.
 It resolves compiled slot indices to [published regex slots](../dsl/action-and-lifecycle-placement.md#filtered-matcher-positions-in-perl-lua-and-rust-observations) and rejects unpublished positions.
-Indexed and [direct edges](../dsl/action-and-lifecycle-placement.md#direct-edges-in-perl-lua-and-rust-observations) contribute compatible slot shapes. Eligible [structural matches](../dsl/action-and-lifecycle-placement.md#structural-slot-observations-in-lua-and-rust) carry `unknown` action shapes.
+Numeric, named and [direct edges](../dsl/action-and-lifecycle-placement.md#direct-edges-in-perl-lua-and-rust-observations) contribute compatible slot shapes. Eligible [structural matches](../dsl/action-and-lifecycle-placement.md#structural-slot-observations-in-lua-and-rust) carry `unknown` action shapes.
 Final shapes compare the static default and possible early returns, with `unknown` if required slots or ordered groups
 are incomplete. The frozen projection links events to their exact sources, including [grouped regex declarations](../dsl/action-and-lifecycle-placement.md#multiple-rust-matchers-on-one-line).
 

@@ -126,7 +126,7 @@ struct ScannedRule<'a> {
 struct ScannedMember<'a> {
     range: SourceRange,
     regexes: Vec<ScannedRegex<'a>>,
-    edges: Vec<ScannedEdge<'a>>,
+    edge_targets: Vec<&'a str>,
     lifecycle: Option<&'a str>,
 }
 
@@ -137,12 +137,6 @@ struct ScannedRegex<'a> {
     line: usize,
     range: SourceRange,
     has_blind_edge: bool,
-}
-
-#[derive(Debug)]
-struct ScannedEdge<'a> {
-    target: &'a str,
-    target_index: Option<usize>,
 }
 
 #[derive(Debug)]
@@ -809,7 +803,12 @@ fn project_edges<'a>(
     let scanned = scan
         .members
         .iter()
-        .flat_map(|member| member.edges.iter().map(move |edge| (member.range, edge)))
+        .flat_map(|member| {
+            member
+                .edge_targets
+                .iter()
+                .map(move |&target| (member.range, target))
+        })
         .collect::<Vec<_>>();
     let authority_count = compiled.acode_dispatch.len() + compiled.bcode_dispatch.len();
     if scanned.len() != authority_count {
@@ -820,41 +819,39 @@ fn project_edges<'a>(
         );
     }
     let mut result = Vec::with_capacity(authority_count);
-    for ((source, scanned), edge) in scanned.iter().zip(&compiled.acode_dispatch) {
-        if scanned.target != edge.child_label {
+    for (&(source, target), edge) in scanned.iter().zip(&compiled.acode_dispatch) {
+        if target != edge.child_label {
             return Err(correlation_error(
                 "authored and compiled action-edge targets differ",
                 &compiled.label,
             ));
         }
+        let indexed = !edge.selector_kind.is_unindexed();
         result.push(EdgeProjection {
-            source: *source,
+            source,
             ownership: "action",
-            target: scanned.target,
-            target_index: scanned.target_index,
-            direct_target_index: edge
-                .selector_kind
-                .is_unindexed()
-                .then_some(edge.child_regex_idx),
+            target,
+            target_index: indexed.then_some(edge.child_regex_idx),
+            direct_target_index: (!indexed).then_some(edge.child_regex_idx),
             has_block: edge.code.is_some(),
             value_shape: block_return_shape(edge.code.as_ref()),
         });
     }
-    for ((source, scanned), edge) in scanned
+    for (&(source, target), edge) in scanned
         .iter()
         .skip(compiled.acode_dispatch.len())
         .zip(&compiled.bcode_dispatch)
     {
-        if scanned.target != edge.child_label {
+        if target != edge.child_label {
             return Err(correlation_error(
                 "authored and compiled blind-edge targets differ",
                 &compiled.label,
             ));
         }
         result.push(EdgeProjection {
-            source: *source,
+            source,
             ownership: "blind",
-            target: scanned.target,
+            target,
             target_index: None,
             direct_target_index: None,
             has_block: edge.code.is_some(),
@@ -871,7 +868,7 @@ fn project_regex_slots<'a>(
     let authored = scan
         .members
         .iter()
-        .flat_map(|member| member.regexes.iter().map(move |regex| (member, regex)))
+        .flat_map(|member| &member.regexes)
         .collect::<Vec<_>>();
     if authored.len() != compiled.regex_slots.len() {
         return Err(correlation_error(
@@ -893,7 +890,7 @@ fn project_regex_slots<'a>(
     }
 
     let mut slots = Vec::new();
-    for ((member, regex), slot) in authored.into_iter().zip(&compiled.regex_slots) {
+    for (regex, slot) in authored.into_iter().zip(&compiled.regex_slots) {
         let index = slot.regex_index;
         if slot.line != regex.line
             || compiled.regex_patterns.get(index).map(String::as_str) != Some(regex.pattern)
@@ -904,15 +901,8 @@ fn project_regex_slots<'a>(
             )
             .with_field("slot", index));
         }
-        let retained = if member.regexes.len() == 1 {
-            member.edges.is_empty()
-                || member
-                    .edges
-                    .iter()
-                    .any(|edge| edge.target == compiled.label && edge.target_index.is_some())
-        } else {
-            !regex.has_blind_edge && retained_anchors.get(&index).copied().unwrap_or(true)
-        };
+        let retained =
+            !regex.has_blind_edge && retained_anchors.get(&index).copied().unwrap_or(true);
         if retained {
             slots.push((index, regex));
         }
@@ -1000,7 +990,7 @@ fn scan_member<'a>(
 ) -> Result<ScannedMember<'a>, SemanticIndexError> {
     let text = &source[range.start..range.end];
     let mut regexes = Vec::new();
-    let mut edges = Vec::new();
+    let mut edge_targets = Vec::new();
     let mut lifecycle = None;
     for (index, element) in elements.iter().enumerate() {
         match &element.kind {
@@ -1029,22 +1019,13 @@ fn scan_member<'a>(
                 });
             }
             BodyElementKind::ActionEdge { targets, .. } => {
-                edges.extend(targets.iter().map(|target| ScannedEdge {
-                    target: target.label.as_str(),
-                    target_index: explicit_target_index(text, &target.label, target.index),
-                }));
+                edge_targets.extend(targets.iter().map(|target| target.label.as_str()));
             }
-            BodyElementKind::BlindEdge { target, index, .. } => {
-                edges.push(ScannedEdge {
-                    target,
-                    target_index: *index,
-                });
+            BodyElementKind::BlindEdge { target, .. } => {
+                edge_targets.push(target.as_str());
             }
             BodyElementKind::BareEdge { targets, .. } => {
-                edges.extend(targets.iter().map(|target| ScannedEdge {
-                    target: target.label.as_str(),
-                    target_index: target.index,
-                }));
+                edge_targets.extend(targets.iter().map(|target| target.label.as_str()));
             }
             BodyElementKind::CodeBlock {
                 lifecycle: marker, ..
@@ -1061,7 +1042,7 @@ fn scan_member<'a>(
     Ok(ScannedMember {
         range,
         regexes,
-        edges,
+        edge_targets,
         lifecycle,
     })
 }
@@ -1179,28 +1160,10 @@ fn leading_regex_flags(text: &str) -> String {
     String::new()
 }
 
-fn explicit_target_index(text: &str, label: &str, expected: usize) -> Option<usize> {
-    let search_start = text
-        .find("->")
-        .or_else(|| text.find("=>"))
-        .map(|index| index + 2)
-        .unwrap_or(0);
-    let relative = text[search_start..].find(label)?;
-    let after_label = search_start + relative + label.len();
-    let rest = text[after_label..].trim_start();
-    let body = rest.strip_prefix('[')?;
-    let close = body.find(']')?;
-    body[..close]
-        .trim()
-        .parse::<usize>()
-        .ok()
-        .filter(|value| *value == expected)
-}
-
 fn member_for_target<'a>(scan: &'a ScannedRule<'a>, target: &str) -> Option<&'a ScannedMember<'a>> {
     scan.members
         .iter()
-        .find(|member| member.edges.iter().any(|edge| edge.target == target))
+        .find(|member| member.edge_targets.contains(&target))
 }
 
 fn add_entry_explanation(

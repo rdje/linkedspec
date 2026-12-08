@@ -272,9 +272,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact bounded source/range reconstruction; existing progressive authority and admitted carrier suites, native nested/direct/pattern probes and independent neutral pattern comparison; progressive/public governance; Knowledge, memory, histories, rendered book, preservation and normal doctrines.
   Canonical trigger: `none` — ordinary reading and repair intake; no executable, contract, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Function parsing and bound child execution retain their own source and authority. See the exact archived narrative.
-  Knowledge: New julia-progressive-authority-boundary-gaps card stores complete64-assertion native and12-outcome neutral replay. Existing progressive authority and function-shell facts reconcile exact current source and limitations.
-  Findings: Startup .37.1/.37.2 retain nested inheritance and source-detail review; new .2.5.1/.2.5.2 own progressive identity/top/fingerprint matching. Direct cost/result/diagnostic caps work in tested controls. Julia showerror quotes a thrown string; the first diagnostic-prefix expectation was corrected from the Dart spelling after inspecting actual output. No repair or authored/emitted gap reproduction is claimed.
+  Findings: Startup .37 and Julia .2.5 own demonstrated boundaries. Exact evidence remains in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.12 - read child authority and own boundary repairs`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.12`.
@@ -1813,7 +1811,8 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `active`
   Goal: Recur and repair Rust default/observed shape gaps.
   Dependencies: .8.1/.2.
-  Children: .4.1 static defaults, .4.2 observed shapes, .4.3-.4.5 slot correlation.
+  Children: .4.1 static defaults, .4.2 observed shapes, .4.3-.4.7 slot correlation and selectors.
+  Verification: All children pass focused checks. Canonical verification remains .2.16.2.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.1`
   Status: `done`
@@ -1936,13 +1935,27 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.7`
-  Status: `active`
+  Status: `done`
   Goal: Project Rust's typed named action selectors and exact resolved slots.
   Dependencies: .4.6. Before .2.16.2. Coordinate startup .70.1.
-  Evidence: `Child[second]` in the named-selector book example emits Child[1] and returns 7. The graph labels it direct and rejects its event; numeric twin Child[1] passes. The source heuristic accepts numeric selectors only.
+  Activation commit: `4c3030890978c824fa304590637dcfcc1be6dfe7`.
+  Verification tier: `focused`
+  Focused checks: Native named targets, static and observed queries, frozen responses and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve selector form and exact resolved slot across source layout and declaration order.
+  Verification: Five RED and one numeric control. Ten focused tests, neutral contract and twelve book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.4.7: correlate Rust named selectors`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Named targets appear direct and reject their native events.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static edge projection scans numeric text for selector authority.
+  - [x] **FIX** — Use the compiled selector kind and exact resolved slot.
+  - [x] **ADDRESSED (verified)** — Named, reordered, grouped and self selectors retain source and relations.
+  - [x] **NO REGRESSION** — Numeric, direct and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated. Startup .70.1 remains open for its wider cases.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5`
-  Status: `pending`
+  Status: `active`
   Goal: Recur and repair Dart default/observed shape gaps.
   Dependencies: .8.1/.2.
 
