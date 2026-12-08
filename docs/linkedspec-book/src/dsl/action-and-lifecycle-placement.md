@@ -710,11 +710,14 @@ give the selected matcher the exact `second = /β/` source span.
 
 The compiled event identifies `Child[2]`. The static `selects_regex`
 relation points to `regex:rule:Child:1` because the anchor `/x/` is
-filtered from the public slot records. With the numeric equivalent
-`Child[2]`, a Julia observed index derived from loaded, reconstructed,
-generated-plan, or emitted execution has the same matcher source.
-When registered with MCP, an event query returns the same excerpt and
-value shape over decoded dispatch or stdio.
+filtered from the public slot records. The same relation can be queried
+from a Julia index built from text or UTF-8 bytes.
+
+With `Peer:OR second = /δ/ /r/` and an edge `-> Child|Peer[second]`,
+the graph also selects `regex:rule:Peer:0`. On `β`, Julia's loaded,
+reconstructed, generated-plan, and emitted executions still select
+the exact `second = /β/` source. Both edge relations and that observed
+source are available over MCP decoded dispatch and stdio.
 
 ## Method-chain action edges
 

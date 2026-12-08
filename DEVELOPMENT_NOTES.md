@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — verify Julia grouped named selector routes
+
+The same selector name resolves to different compiled positions in each
+target. The static graph and the single-stream MCP proof cite exact source.
+The focused run passes 609 Julia assertions. Canonical .2.18.2 remains pending.
+
 ## 2026-12-08 — project typed authored selectors in Julia
 
 The static graph reads `EdgeTarget` and resolves relations through the

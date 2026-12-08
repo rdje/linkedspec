@@ -117,12 +117,14 @@ function _julia_runtime_route_host_process(
     return success(process), String(take!(output))
 end
 
-@testset "Mixed matcher positions survive Julia carriers and MCP" begin
+function _julia_check_matcher_carriers(selector, targets)
+    member = "-> $selector { return(7) }"
     source = """
     Top::|
-     -> Child[2] { return(7) }
+     $member
     Child:OR /a/ /x/ -> Other[0] { return(5) } second = /β/
     Other:OR /q/
+    Peer:OR second = /δ/ /r/
     """
     fixture = "mixed-slot.spec"
     parsed = parse_spec(source)
@@ -134,15 +136,41 @@ end
         collect(codeunits(source)); logical_name = fixture,
         source_detail_ceiling = SemanticSourceTextDetail,
     )
+    text_index = semantic_index(
+        source; logical_name = fixture, source_detail_ceiling = SemanticSourceTextDetail,
+    )
+    edge_ids = Tuple(first(target) for target in targets)
     selector_query = SemanticQuery(
         operation = SemanticQueryRelationsOperation,
-        subjects = ("edge:rule:Top:0",),
+        subjects = edge_ids,
         relation_kinds = ("selects_regex",),
         budget = SemanticQueryBudget(max_depth = 1),
+        source = SemanticQuerySource(detail = SemanticSourceTextDetail),
     )
     selectors = semantic_query(base, selector_query)
+    @test semantic_query(text_index, selector_query) == selectors
     @test selectors == semantic_query_neutral(base, to_json(selector_query))
-    @test only(to_json(selectors)["relations"])["to_id"] == "regex:rule:Child:1"
+    selected = to_json(selectors)["relations"]
+    @test Tuple((item["from_id"], item["to_id"]) for item in selected) == targets
+    member_start = first(findfirst(member, source)) - 1
+    member_span = to_json(source_span_for_bytes(base, member_start, member_start + ncodeunits(member)))
+    edge_query = SemanticQuery(
+        operation = SemanticQueryGetOperation,
+        subjects = edge_ids,
+        source = SemanticQuerySource(detail = SemanticSourceTextDetail),
+    )
+    edges = semantic_query(base, edge_query)
+    @test edges == semantic_query_neutral(text_index, to_json(edge_query))
+    edge_records = to_json(edges)["records"]
+    @test Tuple(record["id"] for record in edge_records) == edge_ids
+    for (record, relation) in zip(edge_records, selected)
+        @test record["id"] == relation["from_id"]
+        @test record["facts"]["source_form"] == "indexed"
+        @test record["facts"]["target_shape"]["kind"] == "regex_slot"
+        @test record["source"] == relation["source"]
+        @test record["source"]["excerpt"] == member
+        @test record["source"]["span"] == member_span
+    end
 
     request = SemanticQuery(
         operation = SemanticQueryListOperation,
@@ -224,19 +252,40 @@ end
         try
             authorization = collect(codeunits("mixed-slot-verification"))
             handle = register_index!(server, observed_index, authorization)
-            frame = LinkedSpecJulia._mcp_frame("query_call_request")
-            frame["params"]["arguments"]["handle"] = handle
-            frame["params"]["arguments"]["request"] = neutral_request
-            reply = dispatch_mcp(server, frame, authorization)
-            @test reply["result"]["structuredContent"] == to_json(expected)
-            @test JSON3.read(only(reply["result"]["content"])["text"], Dict{String,Any}) == to_json(expected)
-
+            observed_selectors = semantic_query(observed_index, selector_query)
+            @test to_json(observed_selectors)["relations"] == selected
+            requests = ((neutral_request, expected), (to_json(selector_query), observed_selectors))
+            input = IOBuffer()
+            replies = Dict{String,Any}[]
+            for (id, (raw_request, response)) in enumerate(requests)
+                frame = LinkedSpecJulia._mcp_frame("query_call_request")
+                frame["id"] = id
+                frame["params"]["arguments"]["handle"] = handle
+                frame["params"]["arguments"]["request"] = raw_request
+                reply = dispatch_mcp(server, frame, authorization)
+                @test reply["result"]["structuredContent"] == to_json(response)
+                @test JSON3.read(only(reply["result"]["content"])["text"], Dict{String,Any}) == to_json(response)
+                println(input, JSON3.write(frame))
+                push!(replies, reply)
+            end
             output = IOBuffer()
-            serve_mcp_stdio!(server, IOBuffer(JSON3.write(frame) * "\n"), output, authorization; log = IOBuffer())
-            @test JSON3.read(String(take!(output)), Dict{String,Any}) == reply
+            serve_mcp_stdio!(server, seekstart(input), output, authorization; log = IOBuffer())
+            @test [JSON3.read(line, Dict{String,Any}) for line in eachline(seekstart(output))] == replies
         finally
             shutdown_mcp!(server)
         end
+    end
+end
+
+@testset "Mixed matcher positions survive Julia carriers and MCP" begin
+    @testset "numeric" begin
+        _julia_check_matcher_carriers("Child[2]", (("edge:rule:Top:0", "regex:rule:Child:1"),))
+    end
+    @testset "grouped named" begin
+        _julia_check_matcher_carriers("Child|Peer[second]", (
+            ("edge:rule:Top:0", "regex:rule:Child:1"),
+            ("edge:rule:Top:1", "regex:rule:Peer:0"),
+        ))
     end
 end
 

@@ -9,11 +9,31 @@ answers:
   - "which task repairs Julia semantic authored selector identity"
   - "why does a Julia named matcher after a block look like an invalid slot name"
 date: 2026-09-11
-status: typed projection repaired and focused-checked; carrier recurrence pending
+status: typed projection and Julia carrier recurrence pass focused checks
 tags: [julia, semantic-introspection, selectors, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.29 at clean 71328d860453dbeaab5c1cc4f4b02bfd15c741d7 completes SemanticStaticProjection and SourceEmitter and reads spec/Ast1-101. Julia .2.18.1/.2 owns typed selector projection and supported-route/public proof. Exact seven-case replay below separates authored selector identity, resolved compiled slot, runtime result and public semantic metadata."
 reverify: "Run the current focused Julia command below and the neutral semantic contract check. The original managed controls describe their pre-repair Git baseline."
 ---
+
+## December 8 grouped named selector carrier proof
+
+For `Child|Peer[second]`, the public relations target `regex:rule:Child:1`
+and `regex:rule:Peer:0`. Both cite the same authored edge excerpt and span.
+Input `β` selects compiled `Child[2]` and returns `7` across native, loaded,
+normalized, generated-plan, and freshly emitted runs. Text and UTF-8 byte
+indexes agree. Both relations and the exact observed matcher source recur
+through typed and neutral queries, decoded MCP dispatch, and a two-request
+stdio stream. The stream shuts down at EOF.
+
+Focused `.2.18.2.1` passes 609 Julia assertions including 92 numeric and
+grouped carrier assertions. Use ordinary Julia compilation for the adjacent
+zero-event-allocation checks. The canonical `.2.18.2` receipt is still pending.
+
+```bash
+JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 \
+  bash tools/run_julia_project_data.sh --project=julia --compiled-modules=existing --depwarn=error \
+  -e 'using LinkedSpecJulia, JSON3, Test, SHA; const REPO_ROOT = pwd(); include("julia/test/semantic_index_query_kernel_test.jl"); include("julia/test/semantic_index_runtime_observation_test.jl"); include("julia/test/semantic_index_runtime_observation_routes_test.jl")'
+```
 
 ## December 8 typed authored edge projection
 
@@ -28,7 +48,7 @@ correlation. All 1,205 focused assertions now pass. Malformed, missing-name,
 and out-of-range selectors keep their diagnostics and authored excerpts.
 The named same-line cases accept native observations directly. The neutral
 schema and existing fixtures required no migration. `.2.18.2` owns the
-remaining carrier and transport proof.
+canonical closure of carrier and transport proof.
 
 ```bash
 JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 \

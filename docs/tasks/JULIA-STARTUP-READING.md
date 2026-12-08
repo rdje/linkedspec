@@ -74,7 +74,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact bounded source reading and baseline identity; manifest/package loading and documented native entry smoke through the managed Julia wrapper; Knowledge reconciliation, memory, both histories, rendered book, scope/whitespace and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence; no source, public contract, gate, dependency or infrastructure change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact package and README evidence is in the archived narrative. Existing startup .41 owners cover teaching.
+  Findings: Startup .41 owns teaching.
   Commit: `JULIA-STARTUP-READING.1.1 - read package manifests and README examples`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.1`.
@@ -106,7 +106,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact bounded reading/baseline identity; native AST JSON and contract-resolution controls through managed Julia; Knowledge, memory, histories, rendered book, scope/whitespace and normal doctrines.
   Canonical trigger: `none` — ordinary reading evidence; no source, public contract, dependency, gate or infrastructure change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: .2.1 owns callable-body selector validation. Exact authority and evidence remain in the archived narrative.
+  Findings: .2.1 owns callable-body selector validation.
   Commit: `JULIA-STARTUP-READING.1.3 - read action projection and own callable selector gap`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.3`.
@@ -122,7 +122,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned reading and baseline identity; native contract/parser direct-dependent controls through managed Julia; Knowledge, memory, histories, rendered book, source/evidence preservation and normal doctrines.
   Canonical trigger: `none` — ordinary reading evidence; no source, contract, dependency, gate or infrastructure change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: .2.2 owns attached-switch omission. Exact parser and contract evidence remains in the archived narrative.
+  Findings: .2.2 owns attached-switch omission.
   Commit: `JULIA-STARTUP-READING.1.4 - read contracts and own attached switch omission`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.4`.
@@ -138,7 +138,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned reading and baseline identity; managed callable-normalization/function-registry direct-dependent tests; Knowledge, memory, histories, rendered book, evidence preservation and normal doctrines.
   Canonical trigger: `none` — ordinary source reading and diagnostic intake; no source, contract, dependency or infrastructure change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact parser, binding and registry evidence remains in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.5 - read parser and callable normalization`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.5`.
@@ -186,7 +185,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact physical source/range replay; existing controlled-corpus, loader, MCP binding and removed-option suites; check-only MCP generator and neutral resolution; Knowledge, memory, histories, rendered book, preservation and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading and factual reconciliation; no executable, contract, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact corpus, loader and MCP binding evidence remains in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.8 - read corpus loader and MCP binding prefix`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.8`.
@@ -234,7 +232,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned physical reading and baseline reconstruction; existing staged registry/descriptor/trace/function-shell, MCP stdio and variadic suites; neutral staged/public and MCP governance; Knowledge, memory, histories, rendered book, preservation and normal doctrines.
   Canonical trigger: `none` — ordinary reading and factual reconciliation; no executable, contract, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact wire scanning, staged registry and verification evidence remains in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.11 - read wire and staged function parser paths`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.11`.
@@ -266,7 +263,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing diagnostics, typed source, recognition, observation, gap and removed-option suites; neutral typed/recognition checks; governed rollover source/blob/hash/full-query preservation; Knowledge, memory, histories, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and existing governed history rollover; no source, contract, registry limit, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact diagnostic, interpreter and recognition evidence remains in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.13 - read runtime state and source projections`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.13`.
@@ -620,7 +616,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned source reconstruction, complete gap and logical consumers plus neutral direct-dependent proof; Knowledge, prior evidence, memory, histories, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary source reading without production or contract changes.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact gap and helper evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.35 - complete gap consumer reading and begin logical helper tests`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.35`.
@@ -636,7 +631,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned source reconstruction; complete logical/map-leaves/MCP consumers and neutral direct-dependent proof; Knowledge, prior evidence, memory, histories, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary source reading without production or contract changes.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact helper and MCP evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.36 - read logical mutation and MCP contract consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.36`.
@@ -2419,12 +2413,29 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.18.2`
-  Status: `pending`
+  Status: `active`
   Goal: Close authored-selector recurrence across supported semantic routes and transport.
   Dependencies: .2.18.1 and startup prerequisites.
   Acceptance: Recur exact edge facts, target shapes, relations and spans through typed/raw-neutral queries and supported byte/text, generated/reconstructed/observed and MCP paths; census counterpart behavior under separate owners, preserve privacy/budgets/isolation, update the book and run designated canonical proof before closure.
-  Verification: `pending`
+  Verification: .1 focused pass. Canonical and counterpart closure pending.
   Commit: `pending`
+
+- ID: `JULIA-STARTUP-READING.2.18.2.1`
+  Status: `done`
+  Goal: Verify grouped named Julia selectors through execution and MCP.
+  Activation commit: `ff7b698419e80042a9f16a0e81c5207a79341294`.
+  Verification tier: `focused`
+  Focused checks: Julia carrier, neutral, book.
+  Canonical trigger: .2.18.2 closure.
+  Claim verification: none: Exact behavior assertions.
+  Verification: 609 Julia assertions including 92 carrier assertions.
+  Commit: `JULIA-STARTUP-READING.2.18.2.1: verify grouped selector routes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Grouped targets resolve to two positions.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Filtered slots shift public IDs.
+  - [x] **FIX** — Retain exact carrier and MCP tests.
+  - [x] **NO REGRESSION** — Text/bytes, spans, and queries agree.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.19`
   Status: `done`
