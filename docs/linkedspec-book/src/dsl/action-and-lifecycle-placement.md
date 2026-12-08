@@ -1413,6 +1413,27 @@ Use `LE { ... }` when code must run after local action processing for a slot and
 
 Important caveat: if an action body returns from the rule, later hook code in that same generated path does not get a chance to run. Do not rely on `LE { ... }` for cleanup that must happen after a `return(...)` action.
 
+In repeated Perl AND, `LS` runs before each group attempt. `LE` runs after
+each successful slot whose action falls through. An explicit return from
+either hook gives the whole rule its value. An explicit edge action return
+completes the current group and continues to `IT`.
+
+```spec
+Top::AND{1,2}
+ I { seen = [] }
+ LS { push(seen,["LS",cursor_pos()]) }
+ LE { push(seen,["LE",match_text()]) }
+ IT { push(seen,["IT",cursor_pos()]) }
+ /x/
+ /y/
+ E { return(copy(seen)) }
+```
+
+On `xy`, this returns `[["LS",0],["LE","x"],["LE","y"],["IT",2],["LS",2]]`.
+On `xyx`, the trailing `x` also adds `["LE","x"]`. The last attempt is
+incomplete, so only the first group reaches `IT`. Place rule-level `IT`
+before the regex declarations in this Perl shape.
+
 Example:
 
 ```text

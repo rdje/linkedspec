@@ -15,7 +15,8 @@ my $tail = "\nProbe:AND\n I { return(7) }\n /p/\nWorker:AND\n /w/\n -> Worker[0]
 my @negative = (
  ['choice return becomes assignment', "Top::OR{0,1}\n /x/\n -> Top[0] { $open return(7); set(seen,1); $close }", 'recognition_effect_forbidden'],
  ['iteration return still needs outer terminal', "Top::AND{0,1}\n /x/\n -> Top[0] { $open return(7) }", 'recognition_terminal_required'],
- ['unused grouped LS cannot allocate', "Top::AND{0,1}\n /x/\n -> Top[0] { length(input_text()) }\n LS { $open }\n E { $close }", 'recognition_terminal_required'],
+ ['zero-bound ordered rule cannot allocate in LS', "Top::AND{0,0}\n /x/\n -> Top[0] { length(input_text()) }\n LS { $open }\n E { $close }", 'recognition_terminal_required'],
+ ['ordered LE return can bypass the E terminal', "Top::AND{0,1} I { $open }\n /x/ -> Top[0] { length(input_text()) }\n LE { return(7) }\n E { $close return(8) }", 'recognition_terminal_required'],
  ['positive minimum miss bypasses EX', "Top::OR{1,2} I { $open }\n /x/\n -> Top[0] { length(input_text()) }\n EX { $close return(0) }", 'recognition_terminal_required'],
  ['second iteration reuses terminal', "Top::OR{0,2} I { $open }\n /x/\n -> Top[0] { $close return(7) }\n EX { $close return(0) }", 'recognition_token_reused'],
  ['zero selected choices cannot close an iteration token', "Top::OR{0,1}\n /x/ -> Top[0] { length(input_text()) }\n IT { $open }\n E { $close return(7) }", 'recognition_terminal_required'],
@@ -72,6 +73,8 @@ my @finalizers = (
  ['EX fallthrough closes without executing a choice', "Top::OR{0,1} I { $open }\n /x/\n -> Top[0] { $close return(7) }\n EX { $close }", 'REP_ACODE', 'p', []],
  ['group exhaustion reaches the rule E terminal', "Top::AND{0,2} I { $open }\n /x/\n -> Top[0] { length(input_text()) }\n E { $close return(7) }", 'REP_AND_ACODE', 'px', 7],
  ['zero-bound ordered choice reaches its rule E terminal', "Top::AND{0,0} I { $open }\n /x/\n E { $close return(7) }", 'REP_AND_ACODE', 'px', 7],
+ ['ordered LS can allocate before the group attempt', "Top::AND{0,1}\n LS { $open }\n /x/ -> Top[0] { length(input_text()) }\n E { $close return(matched) }", 'REP_AND_ACODE', 'px', 1],
+ ['ordered LE can close and return before E', "Top::AND{1}\n /x/ -> Top[0] { length(input_text()) }\n LE { $open $close return(matched) }\n E { return(7) }", 'REP_AND_ACODE', 'xp', 1],
 );
 my @fresh_cases = (@positive[0, 2, 4, 6, 10, 11, -2, -1], @finalizers);
 push @positive, @finalizers;

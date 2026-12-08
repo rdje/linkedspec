@@ -6,14 +6,15 @@ Align repeated Perl AND execution with its lifecycle contract.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.5 runs Perl repeated AND finalization after complete groups and preserves recognition outcomes.
+SESSION-STARTUP-READING.27.2.10.6 restores repeated Perl AND group-start and slot-end hooks and their rule return paths.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.10.6 checks the omitted Perl repeated AND LS and LE phases.
+SESSION-STARTUP-READING.27.2.10.8 checks why adjacent IT runs as a slot action.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.10.6 — Runs repeated Perl AND LS and LE with rule-level hook return authority.
 - SESSION-STARTUP-READING.27.2.10.5 — Finalizes repeated Perl AND at rule scope in native and emitted execution.
 - SESSION-STARTUP-READING.27.2.10.4.6 — Verifies the Dart and Julia admitted maximum lifecycle fixtures.
 - SESSION-STARTUP-READING.27.2.10.4.5 — Finalizes both Lua ABIs with E at maximum.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.10.6 checks the omitted Perl repeated AND LS and LE
 - SESSION-STARTUP-READING.27.2.5 — Runs the authored exit phases of lifecycle-only Perl Default rules.
 - SESSION-STARTUP-READING.27.2.4 — Checks recognition transactions through single-slot and ordered AND finalizers.
 - SESSION-STARTUP-READING.27.2.3 — Runs Default E after LX fallthrough, with tail and last match available.
-- SESSION-STARTUP-READING.27.2.2 — Runs E after a completed single-slot AND action.
 
 ## History
 

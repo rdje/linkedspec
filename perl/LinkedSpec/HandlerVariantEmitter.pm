@@ -352,6 +352,8 @@ sub _build_rep_and_acode_variant {
         label       => $args{label},
         cursor_policy => $args{cursor_policy} // 'seek',
         preamble    => $args{preamble} // '',
+        lscode      => $args{lscode}   // '',
+        lecode      => $args{lecode}   // '',
         excode      => $args{excode}   // '',
         ecode       => $args{ecode}    // '',
         itcode      => $args{itcode}   // '',
@@ -1836,6 +1838,19 @@ sub _emit_rep_and_acode_handler {
     my $itcode = $ir->{itcode} || ($collect ? 'push @' . $label . '_collect, $and_ret;' : '');
     my $miss = _recognition_miss_statement($label);
     my $acceptance = _recognition_acceptance_statement($label, '$ccount > 0');
+    my $lscode = length($ir->{lscode}) ? $acceptance . $ir->{lscode} : '';
+    my $lecode = $ir->{lecode};
+    my $group_call = 'my $and_ret = $and_code->(\$and_group_matched);';
+    if (length($lecode)) {
+        # A local-end return exits the rule. Action returns leave this flag unset.
+        $lecode = '${$_[1]} = 1; {' . "\n" . $lecode . "\n" . '} ${$_[1]} = 0;';
+        $group_call = 'my $and_ret;
+    {
+     my $le_returned = 0;
+     $and_ret = $and_code->(\$and_group_matched, \$le_returned);
+     return $and_ret if $le_returned;
+    }';
+    }
     my $loop_enter_trace = _trace_branch_statement(
         enabled => $trace_enabled,
         indent => '    ',
@@ -1905,6 +1920,8 @@ sub _emit_rep_and_acode_handler {
         %$ir,
         kind        => 'and_acode_seq',
         acode_count => $ir->{acode_count},
+        lscode      => '',
+        lecode      => $lecode,
         ecode       => '',
         retain_local_match => 1,
         trace_generated_handler_branches => 0,
@@ -1917,14 +1934,16 @@ sub _emit_rep_and_acode_handler {
    my $max=' . $max . ';
    ' . $declaration . '
    my $ccount = 0;
+   my $loop_start_pos;
    my $and_code = sub {' . $and_body . '
    };
 
    while ($ccount < $max) {
 ' . $loop_enter_trace . '
-    my $loop_start_pos = pos($$STRING) // 0;
+    $loop_start_pos = pos($$STRING) // 0;
+    ' . $lscode . '
     my $and_group_matched = 1;
-    my $and_ret = $and_code->(\$and_group_matched);
+    ' . $group_call . '
     unless (' . $and_result_condition . ') {
 ' . $miss_min_trace . '
      last;
@@ -1940,6 +1959,7 @@ sub _emit_rep_and_acode_handler {
     ' . $itcode . '
 
 ' . $max_continue_trace . '
+   } continue {
     last if (pos($$STRING) // 0) <= $loop_start_pos;
    }
 

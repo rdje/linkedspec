@@ -558,4 +558,36 @@ check_finalization('repeated AND recognizes a completed group after exhaustion',
     ['y', [0,0], 0, []],
 ]);
 
+my $ordered_phases = <<'SPEC';
+Top::AND{1,2}
+ I { seen = [] }
+ LS { push(seen,["LS",match_text(),cursor_pos()]) }
+ LE { push(seen,["LE",match_text(),cursor_pos()]) }
+ /x/
+ /y/
+ -> Top[0] { push(seen,["X",match_text(),cursor_pos()]) }
+ -> Top[1] { push(seen,["Y",match_text(),cursor_pos()]) }
+ IT { push(seen,["IT",match_text(),cursor_pos()]) }
+ E { return(copy(seen)) }
+SPEC
+my @first_ordered_group = (
+    ['LS',undef,0], ['X','x',1], ['LE','x',1], ['Y','y',2], ['LE','y',2], ['IT','y',2],
+);
+my @next_ordered_attempt = (@first_ordered_group, ['LS','y',2]);
+check_finalization('repeated AND starts each attempt and ends each accepted slot', $ordered_phases, [
+    ['xy', \@next_ordered_attempt, 2, \@and_once],
+    ['xyx', [@next_ordered_attempt, ['X','x',3], ['LE','x',3]], 3, \@and_partial],
+    ['xyxy', [@next_ordered_attempt, ['X','x',3], ['LE','x',3], ['Y','y',4], ['LE','y',4], ['IT','y',4]], 4, \@and_twice],
+]);
+
+check_finalization('repeated AND LS can exit before the first match',
+    "Top::AND{1,2}\n LS { return([\"LS\",match_text(),cursor_pos()]) }\n$and_local_slots E { return(\"E\") }\n",
+    [['xy', ['LS',undef,0], 0, []], ['y', ['LS',undef,0], 0, []]]);
+check_finalization('repeated AND LE can return a falsey whole-rule value before later slots',
+    "Top::AND{1,2}\n LE { return(0) }\n$and_local_slots E { return(\"E\") }\n",
+    [['xy', 0, 1, [['Top','Top',0,1]]], ['y', undef, 0, []]]);
+check_finalization('repeated AND LS cannot skip the progress check with next',
+    "Top::AND{1,2}\n LS { next() }\n$and_local_slots E { return(\"E\") }\n",
+    [['xy', undef, 0, []]]);
+
 done_testing();

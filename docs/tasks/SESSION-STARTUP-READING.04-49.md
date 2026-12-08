@@ -756,16 +756,34 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Falsey values, trace, emitted v2 and duplicate slots pass.
   - [x] **LOCKSTEP** — Book example, knowledge facts and follow-on phase owners agree.
 - ID: `SESSION-STARTUP-READING.27.2.10.6`
-  Status: `pending`
+  Status: `done`
   Goal: Restore repeated Perl AND slot-start and slot-end hooks.
-  Acceptance: Compare authored LS and LE with actual ordered slot execution and iteration returns.
-  Verification: REP_AND_ACODE omits LS and LE from its selected IR. JULIA-STARTUP-READING.2.16.10 already owns LX.
-  Commit: `pending`
+  Activation commit: `2d078c22019b2f5e2abb78b144303f90dd066293`.
+  Verification tier: `focused`
+  Focused checks: `prove -j1 -Iperl t/default_finalization.t t/recognition_rep_handler_effects.t t/trace_generated_rep_dispatch.t t/repeated_and_falsey_group.t t/repeated_and_falsey_recognition.t`; exact Dart/Julia, native/emitted book and engineering-history byte checks.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Run rule-level LS before each group attempt and LE after each slot whose action falls through. Preserve whole-rule hook returns, iteration-local edge returns, and recognition ownership.
+  Verification: 7 of 102 RED groups, then 122 focused groups pass. Nine phase/cursor/slot cases agree with Dart and Julia. Exact book, null LE and edge-local return pass in native and emitted Perl. Engineering segment 4910 matches the 209 committed source lines byte for byte. JULIA-STARTUP-READING.2.16.10 owns LX.
+  Commit: `SESSION-STARTUP-READING.27.2.10.6: restore repeated Perl AND phase hooks`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — LinkedSpec::Get omits both hooks and ignores their explicit returns.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `_build_rep_and_acode_variant` drops LS and LE before native and generated-source execution.
+  - [x] **FIX** — Emit LS before group entry and LE after each completed slot. Distinguish their rule returns from group-local action returns in the runtime and recognition graph.
+  - [x] **ADDRESSED (verified)** — Native and independently emitted parsers pass `prove -j1 -Iperl` checks.
+  - [x] **NO REGRESSION** — Trace, falsey group results, zero bounds, next and recognition pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and the adjacent IT follow-on task are tracked.
 - ID: `SESSION-STARTUP-READING.27.2.10.7`
   Status: `pending`
   Goal: Reconcile repeated AND maximum completion across runtimes.
   Acceptance: Establish ordered-mode authority and replay zero, maximum and exhaustion before repairing diverging routes.
   Verification: Perl runs E at maximum. Dart and Julia also run EX in the distinguishing `.10.5` fixture.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.10.8`
+  Status: `pending`
+  Goal: Restore rule-level IT following a regex in Perl repeated AND.
+  Acceptance: Prefix and adjacent IT run after completed groups. Preserve intentional per-regex I and actual action edges.
+  Verification: LinkedSpec::Get on `xy` runs IT after `/y/` at cursor 1 before LE for x. RuleIR lowers adjacent IT to an action. The descriptor reports one synthesized Top[0] dependency and zero authored edges. Prefix IT executes at cursor 2.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`

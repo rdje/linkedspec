@@ -185,9 +185,7 @@ sub _repeat {
  } elsif ($ir->{kind} eq 'rep_and_acode') {
   return $final if $ir->{rep_max} == 0;
   my $miss = $self->_minimum($self->_phase('excode', $final));
-  # Action returns finish the group before the outer IT hook.
-  local $self->{return_to} = $it;
-  $body = $self->_repeat_ordered($it, $miss);
+  $body = $self->_phase('lscode', $self->_repeat_ordered($it, $miss));
  } else {
   # Blind REP templates have a second EX/minimum branch for zero progress.
   my $zero = $self->_minimum($self->_phase('excode', $it, default_exit => 1));
@@ -226,8 +224,11 @@ sub _repeat_ordered {
  my $body = $success;
  for my $slot (reverse 0 .. $count - 1) {
   my $tail = $self->_phase('lecode', $body);
-  $tail = $self->_unit('acode', $actions{$slot}, $tail) if exists $actions{$slot};
-  $tail = $self->_phase('lscode', $tail);
+  if (exists $actions{$slot}) {
+   # An explicit edge return completes the group and enters IT.
+   local $self->{return_to} = $success;
+   $tail = $self->_unit('acode', $actions{$slot}, $tail);
+  }
   $body = $self->_node(next => [$tail, $miss]);
  }
  return $body;

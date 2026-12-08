@@ -7,6 +7,8 @@ answers:
   - can a Perl REP EX hook authorize its maximum E path
   - why did a transaction created in an action fail in a later lifecycle hook
   - how does recognition owner analysis handle very large repetition bounds
+  - when do LS and LE run in Perl repeated AND and where do they return
+  - why does regex-adjacent IT run before a Perl repeated AND group completes
 date: 2026-11-21
 status: focused implementation/carriers; broader3.2/51.1 remains open
 tags: [perl, recognition, repetition, HandlerIR, lifecycle, scope]
@@ -49,8 +51,28 @@ authored return exits the iteration coderef with its match flag still set; it
 does not skip outer IT or finalization. A real slot miss clears that flag and
 uses the outer minimum/EX branch. `.27.2.10.5` takes a satisfied `EX`
 fallthrough to `E` and skips the group at a zero maximum. Its selected
-graph models both routes. The built IR still omits authored LS, LE and LX.
-`.27.2.10.6` owns LS and LE. `JULIA-STARTUP-READING.2.16.10` owns LX.
+graph models both routes. `JULIA-STARTUP-READING.2.16.10` owns the separate
+LX omission.
+
+`.27.2.10.6` restores authored rule-level LS and LE, originally omitted by
+`_build_rep_and_acode_variant`. LS runs before each group attempt, with
+the previously selected captures. LE runs after each matched slot whose
+action falls through. A slot in a partial group can run LE while the
+group remains ineligible for IT. Dart and Julia produce the same order in
+the distinguishing `xy`, `xyx` and `xyxy` controls.
+
+LS returns directly from the rule. The ordered worker marks an actual LE
+return so the outer rule returns that exact value, including zero and null.
+An edge return leaves the mark clear and continues to IT. Recognition
+analysis checks the same return targets. Zero maximum skips LS entirely.
+The ordinary progress guard also runs when LS uses `next()`.
+
+The book-example replay also found a separate placement defect. With `IT`
+immediately after the final regex, `LinkedSpec::Get` reports one synthetic
+action for `Top[0]` and no authored edges. On `xy`, this runs IT at cursor 1
+before LE for `x`, although the hook is written after `/y/`. `RuleIR.pm`
+lowers the adjacent lifecycle into an action. Prefix IT runs once at
+cursor 2 after both slots. `.27.2.10.8` owns the adjacent form.
 
 REP_BCODE and REP_AND_BCODE retain exact BCALL order, last-body duplicate-target
 dispatch, implicit compiler calls and iteration-local returns. An OR group

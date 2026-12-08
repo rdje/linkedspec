@@ -1,14 +1,14 @@
 # MEMORY
 
-- activation_commit: `abf5d76f75bfa927ccd53f83d0e317ca4483ae36` — clean activation for repeated AND finalization.
-- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.10.5`, subject `SESSION-STARTUP-READING.27.2.10.5: finalize repeated Perl AND rules`.
-- active_work_unit: `SESSION-STARTUP-READING.27.2.10.6` owns omitted Perl repeated AND local phases.
+- activation_commit: `2d078c22019b2f5e2abb78b144303f90dd066293` — clean activation for repeated AND local phases.
+- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.10.6`, subject `SESSION-STARTUP-READING.27.2.10.6: restore repeated Perl AND phase hooks`.
+- active_work_unit: `SESSION-STARTUP-READING.27.2.10.8` owns regex-adjacent Perl repeated AND IT.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce repeated AND LS and LE through native and emitted Perl. Julia .2.16.10 retains the LX repair. Reconcile ordered terminal phases under .10.7. Rust .4.4 remains queued for the host handoff.
+- next_action: Compare prefix and adjacent repeated AND IT with native and emitted Perl, preserving slot-local I. Ordered maximum remains .10.7, LX remains Julia .2.16.10, and Rust .4.4 waits for the host handoff.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E, Default finalization, and regex-adjacent E scope. Grouped Julia routes are in `docs/knowledge/julia-semantic-authored-selector-gap.md`. Julia .2.18.2 and .2.16.2 still require canonical receipts. Startup .14.2 owns Perl result isolation and Julia .2.16.10/.11 own repeated Perl LX and child entry. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
-- host_coordination: Archogen IN at 19:02 UTC December 8, estimated OUT at 20:35 UTC. Semulith follows, then StitchCAD, ANVIL, RGX, ReasonBraid and LinkedSpec (`msg_01a2570924d17030a9bb13c96c55ed93`). Wait for the handoff. The earlier LinkedSpec canonical run ended without a receipt.
+- host_coordination: Semulith IN at 20:03 UTC December 8, estimated OUT at 21:05 UTC. StitchCAD, ANVIL, RGX, ReasonBraid and LinkedSpec follow (`msg_01a25740c3fc7340a3aa1360774b4a7e`). Wait for the handoff. The earlier LinkedSpec canonical run ended without a receipt.
 - dependency_reuse: Startup .80 owns the paired Cargo fingerprint probe and sharing flags, profile, toolchain, and invalidation. PGEN owns its observed same-content rewrite (`msg_01a254935f787c10906f948fcd6fce0c`). RGX confirmed its current published bootstrap and pin-refresh rule (`msg_01a2549ca90d72838499266011f5f864`). Joint draft `msg_01a254c1a8727a01822cc2eda2c812a1` keeps the future stamp check in RGX and separates cold generation from compilation. LinkedSpec accepted (`msg_01a254d3c49f74108723b196ef010e71`). The earlier local invalidation remains open.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
