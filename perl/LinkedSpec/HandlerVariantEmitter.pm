@@ -374,7 +374,7 @@ sub _build_rep_and_acode_variant {
 sub _build_rep_acode_variant {
     my (%args) = @_;
     my $acodes_ref = $args{acodes_ref};
-    return undef unless ref($acodes_ref) eq 'ARRAY' && @$acodes_ref;
+    return undef unless ref($acodes_ref) eq 'ARRAY' && (@$acodes_ref || $args{local_regexes});
     my ($min, $max) = _resolve_rep_bounds(%args);
     return undef unless defined $min && defined $max;
     return {
@@ -388,6 +388,7 @@ sub _build_rep_acode_variant {
         ecode      => $args{ecode}    // '',
         itcode     => $args{itcode}   // '',
         acodes_ref => $acodes_ref,
+        local_regexes => $args{local_regexes},
         rep_min    => $min,
         rep_max    => $max,
         capture_gaps => $args{capture_gaps} ? 1 : 0,
@@ -868,18 +869,25 @@ sub _emit_default_handler {
  }' . ($has_finalizer ? "\n\n $ecode\n return undef;\n" : '');
 }
 
+sub _before_attempt_variable {
+    my ($ir) = @_;
+    # The progress marker spans authored hooks, so choose an unused spelling.
+    my $authored_code = join("\n", map { $_ // '' }
+        @{$ir}{qw(_source_preamble lscode lecode itcode excode lxcode ecode)},
+        @{$ir->{acodes_ref} // []});
+    my %used_names = map { $_ => 1 } $authored_code =~ /\b(__ls_before_attempt(?:_[0-9]+)?)\b/g;
+    my $position_name = '__ls_before_attempt';
+    my $suffix = 0;
+    $position_name = '__ls_before_attempt_' . ++$suffix while $used_names{$position_name};
+    return '$' . $position_name;
+}
+
 sub _emit_default_local_handler {
     my ($ir) = @_;
     my $label = $ir->{label};
     my $quoted_label = _quote_perl_string($label);
     my $match_expr = _linkedre_local_choice_expr($ir);
-    # The progress marker spans authored hooks, so choose an unused spelling.
-    my $authored_code = join("\n", @{$ir}{qw(_source_preamble lscode lecode itcode excode lxcode ecode)});
-    my %used_names = map { $_ => 1 } $authored_code =~ /\b(__ls_before_attempt(?:_[0-9]+)?)\b/g;
-    my $position_name = '__ls_before_attempt';
-    my $suffix = 0;
-    $position_name = '__ls_before_attempt_' . ++$suffix while $used_names{$position_name};
-    my $before_attempt = '$' . $position_name;
+    my $before_attempt = _before_attempt_variable($ir);
     my $trace_enabled = _trace_branches_enabled($ir);
     my $match_trace = _trace_branch_statement(
         enabled => $trace_enabled,
@@ -1941,14 +1949,17 @@ sub _emit_rep_acode_handler {
     my $label      = $ir->{label};
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
-    my $match_expr = _linkedre_or_expr(%$ir, label => $label);
+    my $local_regexes = $ir->{local_regexes};
+    my $match_expr = $local_regexes
+        ? _linkedre_local_choice_expr($ir) : _linkedre_or_expr(%$ir, label => $label);
+    my $has_finalizer = length($ir->{ecode} // '');
     my $min        = $ir->{rep_min};
     my $max        = $ir->{rep_max};
     my $lscode     = $ir->{lscode} || '';
     my $lecode     = $ir->{lecode} || '';
-    my $excode     = $ir->{excode} || 'return \@' . $label . '_collect';
-    my $ecode      = $ir->{ecode}  || 'return \@' . $label . '_collect';
-    my $itcode     = $ir->{itcode} || 'push @' . $label . '_collect, $' . $label . ';';
+    my $default_result = $local_regexes ? 'return undef;' : 'return \@' . $label . '_collect;';
+    my $excode     = $ir->{excode} || $default_result;
+    my $itcode     = $ir->{itcode} || ($local_regexes ? '' : 'push @' . $label . '_collect, $' . $label . ';');
     my $gap_ex = $ir->{capture_gaps}
         ? 'LinkedSpec::InterMatchGapRuntime::install_tail($descr, $STRING, '
             . _quote_perl_string($label) . ', "EX");'
@@ -1990,13 +2001,17 @@ sub _emit_rep_acode_handler {
         $transformed =~ s/\breturn\s+/"\$" . $label . " = "/eg;
         push @acodes_transformed, $transformed;
     }
+    my $match_index = $has_finalizer ? '$LINDEX' : '$$minfo{index}';
     my $acodes = _build_acodes_dispatch_block(
         \@acodes_transformed,
         label => $label,
         handler_kind => $handler_kind,
         trace_enabled => $trace_enabled,
+        match_index_expr => $match_index,
     );
-    my $lmatch = _build_lmatch_extraction(label => $label, handler_kind => $handler_kind);
+    my $lmatch = _build_lmatch_extraction(
+        label => $label, handler_kind => $handler_kind, reuse_preamble_locals => $has_finalizer,
+    );
     my $loop_enter_trace = _trace_branch_statement(
         enabled => $trace_enabled,
         indent => '    ',
@@ -2049,7 +2064,7 @@ sub _emit_rep_acode_handler {
         taken_expr => '1',
         meta => [
             [ loop_count => '$ccount' ],
-            [ match_index => '$$minfo{index}' ],
+            [ match_index => $match_index ],
             [ rep_min => '$min' ],
             [ rep_max => '$max' ],
             [ pos => 'pos($$STRING)' ],
@@ -2062,6 +2077,7 @@ sub _emit_rep_acode_handler {
         label => $label,
         handler_kind => $handler_kind,
         selection_role => 'choice',
+        local_regexes => $local_regexes,
     );
     my $max_continue_condition = _trace_branch_condition(
         enabled => $trace_enabled,
@@ -2078,6 +2094,29 @@ sub _emit_rep_acode_handler {
         details_expr => 'sub { "continue while loop_count < max" }',
     );
 
+    my $miss = _recognition_miss_statement($label);
+    my $loop = 'while(1)';
+    my $miss_exit = "$gap_ex\n$excode";
+    my $match_open = '';
+    my $match_close = '';
+    my $progress_cutoff = '';
+    my $eligible_exit = '';
+    if ($has_finalizer) {
+        my $before_attempt = _before_attempt_variable($ir);
+        $loop = 'LINKEDSPEC_REPEATED_CHOICE: while($max)';
+        $match_open = 'my ' . $before_attempt . ' = pos($$STRING) // 0; {';
+        $match_close = '}';
+        $miss_exit = 'last LINKEDSPEC_REPEATED_CHOICE;';
+        $progress_cutoff = 'last if (pos($$STRING) // 0) <= ' . $before_attempt . ';';
+        $eligible_exit = <<"PERL";
+   if (\$ccount < \$min) { ${miss}return undef; }
+   if (\$ccount < \$max) {
+    $gap_ex
+    $ir->{excode}
+   }
+PERL
+    }
+
     return '
 
    my $min=' . $min . ';
@@ -2085,21 +2124,22 @@ sub _emit_rep_acode_handler {
    my @' . $label . '_collect;
    my $ccount = 0;
 
-   while(1) {
+   ' . $loop . ' {
 ' . $loop_enter_trace . '
+    ' . $match_open . '
     my $minfo = ' . $match_expr . ';
     unless(' . $match_condition . ') {
      if (' . $miss_min_condition . ') {
-      ' . $gap_ex . '
-      ' . $excode . '
+      ' . $miss_exit . '
      } else {
-      return undef
+      ' . $miss . 'return undef;
      }
     }
 ' . $slot_trace . '
 ' . $lmatch . '
 
     ' . $gap_candidate . '
+    ' . $match_close . '
 
     ' . $gap_ls . '
 
@@ -2122,12 +2162,15 @@ sub _emit_rep_acode_handler {
 
     ' . $itcode . '
 
-    last unless ' . $max_continue_condition . '
+    last unless ' . $max_continue_condition . ';
+    ' . $progress_cutoff . '
    }
 
+   ' . $eligible_exit . '
    ' . $gap_e . '
 
-   ' . $ecode . '
+   ' . ($ir->{ecode} // '') . '
+   ' . $default_result . '
  ';
 }
 

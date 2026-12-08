@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `e8c9a3c79e9cdbc491409f025a62754327e7c14e` — clean activation for legacy Perl choice evidence.
-- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.10.2`, subject `SESSION-STARTUP-READING.27.2.10.2: preserve legacy OR fallback and report actual matches`.
-- active_work_unit: `SESSION-STARTUP-READING.27.2.10.3` owns repeated OR rule-level E.
+- activation_commit: `3d9f0af5379ea68cd36267eccff63aa9800e2f08` — clean activation for repeated Perl OR finalization.
+- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.10.3`, subject `SESSION-STARTUP-READING.27.2.10.3: finalize repeated Perl OR rules`.
+- active_work_unit: `SESSION-STARTUP-READING.27.2.10.4` owns outstanding repeated OR EX exits.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Compare regex-adjacent and rule-level E in repeated Perl OR action rules at and below the minimum, then repair the selected handler.
+- next_action: Reproduce repeated OR EX fallthrough without E and reconcile maximum exit timing against the portable contract before repeated AND.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E, Default finalization, and regex-adjacent E scope. Grouped Julia routes are in `docs/knowledge/julia-semantic-authored-selector-gap.md`. Julia .2.18.2 and .2.16.2 still require canonical receipts. Startup .14.2 owns Perl result isolation and Julia .2.16.10/.11 own repeated Perl LX and child entry. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

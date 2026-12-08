@@ -283,9 +283,9 @@ sub _build_handler_variants {
   );
   $handlers{REP_AND_BCODE} = $emit_handler->($ir_v, 'REP_AND_BCODE') if defined $ir_v;
  }
- if ($isREP && $has_acodes) {
+ if ($isREP && ($has_acodes || $args{rep_local_regexes})) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_rep_acode_variant(
-   %ir_args, acodes_ref => $acodes_ref,
+   %ir_args, acodes_ref => $acodes_ref, local_regexes => $args{rep_local_regexes},
   );
   $handlers{REP_ACODE} = $emit_handler->($ir_v, 'REP_ACODE') if defined $ir_v;
  }
@@ -536,6 +536,8 @@ sub compile_spec_entry {
  my $local_regexes = $default_without_edges && @REs && length($actual_ecode) ? \@REs : undef;
  my $structural_finalizer = LinkedSpec::RuleIR::_has_structural_finalizer($rule_ir);
  my $or_rule_end = $node_type eq 'OR' && @{$rule_ir->{code_blocks}{ECODE}};
+ my $rep_local_regexes = $structural_finalizer && LinkedSpec::RuleIR::_is_repeated_choice_mode($node_type)
+  ? \@REs : undef;
  if ($lifecycle_only_body || $local_regexes || $structural_finalizer
      || $ab_count{ACODE} || $ab_count{BCODE} || defined($and_icode)
      || $lxcode !~ $notvalid_lcodes || $lscode !~ $notvalid_lcodes || $lecode !~ $notvalid_lcodes) {
@@ -568,6 +570,7 @@ sub compile_spec_entry {
    structural_finalizer => $structural_finalizer,
    or_rule_end => $or_rule_end,
    or_local_regexes => $structural_finalizer && $or_rule_end ? \@REs : undef,
+   rep_local_regexes => $rep_local_regexes,
    recognition_shapes => \%recognition_shapes,
   );
   my $variants = _build_handler_variants(

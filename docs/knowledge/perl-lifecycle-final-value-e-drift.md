@@ -11,6 +11,8 @@ answers:
   - "which startup repair owns Perl direct default E finalization"
   - "why did the book division example need a distinct action return"
   - "can a Perl OR LX fallback report a false recognition match"
+  - "does Perl repeated OR run E once after meeting the minimum"
+  - "can a partial Perl repeated choice report successful recognition"
 date: 2026-09-24
 status: current
 tags: [perl-reference, lifecycle, generated-handlers, mdbook, SPEC-LANG-REFERENCE]
@@ -20,6 +22,28 @@ reverify: "Run the focused Default and AND finalizer tests and the managed lifec
 ---
 
 # Perl Lifecycle Final-Value / E Drift
+
+## December 8 repeated OR finalization
+
+`.27.2.10.3` owns repeated-choice finalization. With `Top::OR{2,3}`, a local
+`/x/` followed by `E { return([match_text(),cursor_pos()]) }` now returns
+`["x",2]` on `xx` in either placement, with two selected slots. Originally
+Perl RuleIR lowered adjacent E to an action and returned two iteration
+values. Prefix E without edges selected no repeated handler and returned `0`
+without choosing any slots. Both forms now match the tested Dart and Julia
+outcomes. The finalizer retains the last selected match.
+
+Through a separate `Child:OR{2,3} -> Part` with `Part: /x/`, Perl returns a
+failed `recognize_once` on `x`, like Dart. The original below-minimum exit
+left the first slot's acceptance set, so the recognized result was true
+despite the direct parse's null result. The accepted slot observation and
+its consumed cursor are retained before any authored rollback.
+
+An authored `E` now follows `EX` on a qualifying exhaustion when `EX` falls
+through. The old fallthrough added a fake third slot at cursor 2 on `xx`.
+At a finite maximum, Perl still enters `E` directly; Dart and Julia run
+`EX` first. `.27.2.10.4` owns remaining EX exit differences, including the
+legacy path without `E`.
 
 ## December 8 single-choice OR finalization
 

@@ -177,12 +177,19 @@ sub _repeat {
  my $final = $self->_phase('ecode', 0, default_exit => 1);
  my $body;
  if ($ir->{kind} eq 'rep_acode') {
+  my $has_finalizer = length($ir->{ecode} // '');
+  return $final if $has_finalizer && $ir->{rep_max} == 0;
   my $tail = $self->_phase('lecode', $it);
   my $matched = $self->_phase('lscode', $self->_actions($tail, rewrite_returns => 1));
-  my $miss_body = @{$ir->{acodes_ref} || []}
-   ? $self->_unit('acode', 0, $tail, rewrite_returns => 1) : $tail;
-  $miss_body = $self->_phase('lscode', $miss_body);
-  my $miss = $self->_minimum($self->_phase('excode', $miss_body, default_exit => 1));
+  my $exhausted;
+  if ($has_finalizer) {
+   $exhausted = $self->_phase('excode', $final);
+  } else {
+   my $miss_action = @{$ir->{acodes_ref} || []}
+    ? $self->_unit('acode', 0, $tail, rewrite_returns => 1) : $tail;
+   $exhausted = $self->_phase('excode', $self->_phase('lscode', $miss_action), default_exit => 1);
+  }
+  my $miss = $self->_minimum($exhausted);
   $body = $self->_node(next => [$matched, $miss]);
  } else {
   # Blind REP templates have a second EX/minimum branch for zero progress.

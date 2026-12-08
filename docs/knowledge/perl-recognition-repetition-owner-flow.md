@@ -28,8 +28,14 @@ payloads; no lowered Perl string is parsed to recover their control flow.
 REP_ACODE matches a choice, executes LS/action/LE, then IT. Its action returns
 are rewritten to assignments by the existing emitter, so following statements
 remain executable. A satisfied miss executes EX; a below-minimum miss exits
-without EX. A falling-through custom EX continues into the dense action0 path.
-LX is not an executed phase of this shape.
+without EX. A legacy rule without E can continue into the dense action0 path
+after a custom EX falls through. LX is not an executed phase of this shape.
+
+`.27.2.10.3` connects a satisfied miss through authored `EX` to `E` for a
+rule that has `E`. A return inside `EX` still leaves the rule. For this
+shape a zero maximum goes directly to `E`. The ordinary live-cursor cutoff
+after `IT` has the same continuations as the graph's miss at that count.
+A below-minimum miss clears the recognition acceptance of earlier slots.
 
 REP_AND_ACODE executes ordered required slots, including sparse dispatch. An
 authored return exits the iteration coderef with its match flag still set; it
@@ -47,10 +53,9 @@ outcomes; it does not infer success from fixture input or replace runtime guards
 Exception/unwind repair remains with its existing owner40.
 
 All four increment accepted iterations before IT and test the maximum after
-IT. EX and E are alternative exits, not an unconditional sequence. With a
-finite maximum, E runs only at that maximum. The actual templates enter once
-before checking maximum, including maximum0; this repair follows that behavior
-rather than silently changing repetition semantics.
+IT. The original templates treat EX and E as alternative exits, and enter
+once before testing the maximum, including maximum 0. The repeated-choice
+finalizer above changes the selected REP_ACODE shape that authors `E`.
 
 ## Bounded finite-state analysis
 

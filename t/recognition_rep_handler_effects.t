@@ -20,13 +20,14 @@ my @negative = (
  ['second iteration reuses terminal', "Top::OR{0,2} I { $open }\n /x/\n -> Top[0] { $close return(7) }\n EX { $close return(0) }", 'recognition_token_reused'],
  ['maximum zero still enters body', "Top::OR{0,0}\n /x/\n -> Top[0] { $open set(seen,1); $close }", 'recognition_effect_forbidden'],
  ['EX fallthrough repeats terminal', "Top::OR{0,1} I { $open }\n /x/\n -> Top[0] { $close return(7) }\n EX { $close }", 'recognition_token_reused'],
+ ['zero selected choices cannot close an iteration token', "Top::OR{0,1}\n /x/ -> Top[0] { length(input_text()) }\n IT { $open }\n E { $close return(7) }", 'recognition_terminal_required'],
 );
 for my $shape (
  ['OR{0,1}', '/x/ -> Top[0] { length(input_text()) }'],
  ['AND{0,1}', '/x/ -> Top[0] { length(input_text()) }'],
  ['OR{0,1}', '=> Worker'], ['AND{0,1}', '=> Worker'],
 ) {
- push @negative, ["$shape->[0] $shape->[1] IT write", "Top::$shape->[0]\n $shape->[1]\n IT { $open set(seen,1) }\n E { $close return(7) }", 'recognition_effect_forbidden'];
+ push @negative, ["$shape->[0] $shape->[1] IT write", "Top::$shape->[0]\n $shape->[1]\n IT { $open set(seen,1) }\n EX { return(0) }\n E { $close return(7) }", 'recognition_effect_forbidden'];
 }
 for my $case (@negative) {
  subtest $case->[0] => sub {
@@ -66,6 +67,12 @@ push @positive,
  ['large exact bound never reaches EX', "Top::OR{1000000000}\n /x/\n -> Top[0] { $open $close }\n EX { $close }\n E { return(7) }", 'REP_ACODE', 'xp', undef],
  ['dedicated result bindings cross iteration boundary', "Top::AND{0,1}\n /x/\n -> Top[0] { $open return(7) }\n IT { payload=recognition_commit(tx) }\n E { return(array(matched,payload)) }", 'REP_AND_ACODE', 'xp', [1,7]];
 push @positive, ['single AND action binding reaches LE', "Top::AND\n /x/\n -> Top[0] { $open length(input_text()) }\n LE { $close return(matched) }", 'AND_SINGLE_ACODE', 'xp', 1];
+my @finalizers = (
+ ['EX fallthrough reaches the single rule E terminal', "Top::OR{0,2} I { $open }\n /x/\n -> Top[0] { length(input_text()) }\n EX { length(input_text()) }\n E { $close return(7) }", 'REP_ACODE', 'px', 7],
+ ['zero-bound local choice reaches its rule E terminal', "Top::OR{0,0} I { $open }\n /x/\n E { $close return(7) }", 'REP_ACODE', 'px', 7],
+);
+my @fresh_cases = (@positive[0, 2, 4, 6, 10, 11, -2, -1], @finalizers);
+push @positive, @finalizers;
 for my $case (@positive) {
  subtest $case->[0] => sub {
   my ($name, $source, $tag, $input, $expected) = @$case;
@@ -86,7 +93,7 @@ for my $case (@positive) {
 }
 
 subtest 'fresh emitted REP paths' => sub {
- for my $case ($positive[0], $positive[2], $positive[4], $positive[6], $positive[10], $positive[11], $positive[-2], $positive[-1]) {
+ for my $case (@fresh_cases) {
   my (undef, $source, undef, $input, $expected) = @$case;
   $source .= $tail;
   my $emitted = eval { LinkedSpec::emit_generated_source(\$source, source_identity => 'recognition/rep.spec') };

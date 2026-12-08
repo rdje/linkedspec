@@ -382,4 +382,68 @@ check_finalization('single-choice local alternatives keep seek and tie order', $
     ['z', [undef,undef,0], 0, []],
 ]);
 
+my $repeated_choice_end = ' E { return([match_text(),cursor_pos()]) }';
+my @bounded_choice_cases = (
+    ['x', undef, 1, [['Top','Top',0,1]]],
+    ['xx', ['x',2], 2, [['Top','Top',0,1], ['Top','Top',0,2]]],
+    ['xxx', ['x',3], 3, [['Top','Top',0,1], ['Top','Top',0,2], ['Top','Top',0,3]]],
+    ['y', undef, 0, []],
+);
+check_finalization('repeated local E can follow the regex',
+    "Top::OR{2,3}\n /x/\n$repeated_choice_end\n", \@bounded_choice_cases);
+check_finalization('repeated local E can precede the regex',
+    "Top::OR{2,3}\n$repeated_choice_end\n /x/\n", \@bounded_choice_cases);
+check_finalization('word OR finalizes once after consuming its choices',
+    "Top::OR\n /x/\n$repeated_choice_end\n", [$bounded_choice_cases[1], $bounded_choice_cases[3]]);
+check_finalization('optional repetition finalizes even with zero choices',
+    "Top::?\n /x/\n$repeated_choice_end\n", [['y', [undef,0], 0, []], ['xx', ['x',1], 1, [['Top','Top',0,1]]]]);
+check_finalization('zero repetition bound finalizes without trying a choice',
+    "Top::OR{0,0}\n /x/\n$repeated_choice_end\n", [['x', [undef,0], 0, []]]);
+check_finalization('repeated local E stops after a zero-width choice',
+    "Top::OR{1,2}\n /x?/\n$repeated_choice_end\n", [['y', ['',0], 0, [['Top','Top',0,0]]]]);
+
+my $repeat_action_end = <<'SPEC';
+Top::OR{2,3}
+ I { seen = [] }
+ /x/
+ E { return([copy(seen),match_text(),cursor_pos()]) }
+ -> Top[0] { push(seen,match_text()) }
+ EX { push(seen,"EX") }
+SPEC
+check_finalization('repeated action E follows actual iterations and EX fallthrough', $repeat_action_end, [
+    $bounded_choice_cases[0],
+    ['xx', [['x','x','EX'],'x',2], 2, $bounded_choice_cases[1][3]],
+    ['xxx', [['x','x','x'],'x',3], 3, $bounded_choice_cases[2][3]],
+]);
+
+my $repeat_action_implicit_end = <<'SPEC';
+Top::OR{2,3}
+ /x/ -> Top[0] { return("A") }
+ E { set(out,9) }
+SPEC
+check_finalization('a side-effect-only repeated E leaves the action collection', $repeat_action_implicit_end, [
+    ['xx', ['A','A'], 2, $bounded_choice_cases[1][3]],
+    ['xxx', ['A','A','A'], 3, $bounded_choice_cases[2][3]],
+]);
+check_finalization('a side-effect-only local repeated E returns null',
+    "Top::OR{2,3}\n E { set(out,9) }\n /x/\n", [['xx', undef, 2, $bounded_choice_cases[1][3]]]);
+
+my $recognize_repetition_minimum = <<'SPEC';
+Top:: I {
+  tx = recognition_checkpoint();
+  matched = recognize_once(tx, call(Child));
+  recognition_rollback(tx);
+  return([matched,cursor_pos()]);
+}
+Child:OR{2,3}
+ -> Part { return(7) }
+ E { return(9) }
+Part: /x/
+SPEC
+check_finalization('recognition rejects a partial repeated choice', $recognize_repetition_minimum, [
+    ['x', [0,0], 0, [['Child','Part',0,1]]],
+    ['xx', [1,0], 0, [['Child','Part',0,1], ['Child','Part',0,2]]],
+    ['y', [0,0], 0, []],
+]);
+
 done_testing();

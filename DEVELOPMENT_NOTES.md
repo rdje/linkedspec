@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize repeated Perl OR rules
+
+RuleIR gives local and action choices the same rule-level E. REP_ACODE
+retains the last accepted registers and lets a satisfied EX fallthrough
+reach E once. Partial recognition now reports a miss. Focused proof
+passes 83 groups across native, fresh, branch and ownership checks. Six
+shared fixtures agree with Dart and Julia. EX differences remain owned
+by `.27.2.10.4`. Full older Rust boundary notes remain at `3d9f0af53`.
+
 ## 2026-12-08 — correct match evidence for Perl OR fallback
 
 Shared single-choice emission records match evidence only when the matcher

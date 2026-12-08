@@ -1618,6 +1618,28 @@ Practical model:
 | `EX { ... }` | repetition exit hook | customize what happens when a repetition stops after satisfying its minimum. In Rust, falling below the minimum is an ordinary no-match: e.g. `OR{2}` with one `/hello/` returns null through the direct-value API and adds nothing to the legacy accumulator (an otherwise empty result is `[]`). Consumed input is retained for caller recovery; EX/E do not override that minimum miss. A successful parse returning null remains distinguishable through recognition’s match boolean. |
 | `E { ... }` | rule end/finalization hook | customize the final value for a completed handler path. |
 
+In Perl, a repeated regex choice can use `E` after either its local regexes
+or its action edges. The rule runs the finalizer once after satisfying its
+minimum. It passes the last accepted match to `E`.
+
+```spec
+Top::OR{2,3}
+ /x/
+ E { return([match_text(),cursor_pos()]) }
+```
+
+On `x`, the rule returns null at cursor 1 because it needs two choices.
+On `xx`, it returns `["x",2]` at cursor 2 after the matcher exhausts its
+choices. On `xxx`, it returns `["x",3]` at cursor 3 when it reaches the
+maximum. Moving `E` above `/x/` gives the same values. A bound of zero
+reaches `E` without trying a choice.
+
+For this Perl handler, a satisfied exhaustion can run `EX` before `E`.
+An explicit `EX` return supplies the rule value. If `EX` falls through,
+`E` runs next. At the maximum, Perl runs `E` directly. An `E` block without
+an explicit return keeps the action collection for a rule with action
+edges. A rule with only local regexes returns null in that case.
+
 In Perl, non-repeating AND action handlers run their end block after all
 required slots succeed. The end block can read the last local match:
 

@@ -587,7 +587,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Restore regex-adjacent E in Perl OR and repeated modes.
   Acceptance: Test each affected handler. `.27.1` shows OR treating E as a slot action. Preserve repetition minima and phase order.
-  Verification: Single-choice E and legacy miss pass focused checks. Repeated E remains.
+  Verification: Single and repeated OR E pass focused checks. EX and repeated AND remain.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.1`
   Status: `done`
@@ -624,10 +624,27 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Native, fresh, effects and branch traces.
   - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.10.3`
+  Status: `done`
+  Goal: Restore rule-level E in Perl repeated local and action choices.
+  Activation commit: `3d9f0af5379ea68cd36267eccff63aa9800e2f08`.
+  Verification tier: `focused`
+  Focused checks: Native, fresh, branch and slot evidence, recognition and book.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Keep captures and values. Finalize after a satisfied miss; preserve failed recognition below the minimum.
+  Verification: Ten behavior RED groups and zero-bound recognition RED. 83 focused groups pass. Six peer fixtures and book agree.
+  Commit: `SESSION-STARTUP-READING.27.2.10.3: finalize repeated Perl OR rules`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get and emitted source misroute E and partial recognition.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR and REP_ACODE conflate finalization with item selection.
+  - [x] **FIX** — Select actual slots, retain captures and finalize once at a valid bound.
+  - [x] **NO REGRESSION** — Native, fresh, recognition and traces pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and the remaining EX owner.
+- ID: `SESSION-STARTUP-READING.27.2.10.4`
   Status: `pending`
-  Goal: Restore rule-level E in Perl repeated OR action rules.
-  Acceptance: Check regex-adjacent E, preserved iteration and minimum miss.
-  Verification: Pending after .10.2.
+  Goal: Repair remaining Perl repeated-choice EX exit defects.
+  Acceptance: Check legacy EX fallthrough, max/EX placement and existing recognition/zero-progress behavior against the portable contract.
+  Verification: Perl emits an extra slot after falling-through EX; Dart and Julia run EX at the maximum while Perl runs E. Separate from E ownership.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
@@ -1398,15 +1415,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification tier: `focused`
   Focused checks: Public CLI/Core RED/GREEN; regex flags, LF/CRLF and statement boundaries; exact source/AST, native/serde/generated/emitted routes; relevant Rust core/runtime compatibility, Perl public oracle, book, Knowledge, memory, histories, doctrines and diff.
   Canonical trigger: Ordinary bounded parser repair retains existing regex semantics and formats; no new canonical boundary before a milestone or push.
-  Acceptance: Keep regex suffix flags adjacent to their closing slash and preserve following
-    newline/semicolon statement separators. Compare unflagged and flagged regex assignments, ordinary
-    string assignments, CRLF and whitespace boundaries, and arithmetic slash-call controls. Retain
-    subsequent assignment AST/source spans through native and supported serialized/reconstructed/generated
-    routes. Coordinate with .45 so malformed blocks reject, while this valid newline form compiles and
-    returns seven. Do not silently expand or redefine regex flag semantics; split wider changes before
-    implementation.
-  Historical pre-.45 verification: Four managed native CLI controls all exit zero. Semicolon-separated regex assignment, adjacent-flag regex plus newline, and string plus newline return seven without warnings. Unflagged regex plus newline returns null with a parse-I-block warning at byte 13 and compile:ok/invoke:ok. expr.rs parse_regex skips whitespace before scanning ASCII suffix letters, consuming the newline and following out identifier; .45's compiler path then drops the invalidated block. The separate core harness timed out during rustc compilation and never ran; its exact scratch absence was verified.
-  Current proof: Scoped core RED has 4 failures/1 pass; GREEN has 5 passes; all 243 core tests pass. PASS: 243 core tests; 397 selected runtime tests (179 library, 197 integration, 2 source-fidelity, 3 regex, 13 mutation, 3 corpus groups covering 105 fixtures). The regex target checks 32 assignments, exact nested-write source, 3 valid and 3 invalid controls across source/compiled serde and generated plans. The new mutation case also passes independently compiled emitted execution. Native: 22 checks pass (16 return 7, 3 malformed inputs reject, 3 symbol-call rejections remain owned by .86); the exact book example returns 7. Binary SHA-256: 2675f2ffb467b123ef6e866b3765c68232a519aac42f6771ed620eef8e0e4e24. All 12 explicit-edge Perl cases return 7. Book/public checks, Knowledge, memory, histories and doctrines are required before landing; exact command logs are under .linkedspec-data/scratch/regex-boundary49/. Original arithmetic failure is retained under immediate .86; no-edge Perl value comparisons remain excluded under .27.
+  Acceptance: Keep regex flags adjacent to the slash and preserve following statement separators, source and spans across carriers. Retain malformed-block rejection from .45.
+  Historical pre-.45 verification: Three native controls return seven. The unflagged regex/newline form returns null with a warning. A separate core rebuild timed out before testing.
+  Current proof: RED four groups; GREEN five, with 243 core, 397 selected runtime, 22 native and 12 Perl controls passing. The book example returns seven. .86 owns arithmetic/symbol-call gaps and .27 owns no-edge Perl. Exact acceptance, proof counts, binary identity and artifact paths: `3d9f0af53:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: This commit; subject `SESSION-STARTUP-READING.49 - preserve regex statement boundaries`.
   - [x] **REPRODUCE / ISSUE** — LinkedSpec CLI --trace low and public Get reproduce the three Rust-only newline failures; the untouched core test target reports exact parser errors and a lost identifier statement.
   - [x] **ROOT CAUSE (WHY + WHERE)** — expr.rs::parse_regex calls skip_whitespace before consuming suffix letters; the following out/flag identifier is consumed. CodeBlock reports the missing separator at byte13, or silently retains only one statement for /x/ followed by flag.

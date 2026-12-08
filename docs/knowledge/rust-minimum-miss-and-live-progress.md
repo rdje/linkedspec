@@ -45,11 +45,11 @@ Ordinary zero-width and one-shot behavior stay compatible; neutral fixture GREEN
 alone still does not prove live enforcement. No independent emitted-package or
 new Unicode position claim. Ordinary minimum repair is completed by39.1.5.1.
 
-Regex-only legacy unit grammar has a separate attribution boundary: Perl RuleIR
-turns lifecycle immediately following a regex into per-hit acode for REP/OR;
-REP_ACODE rewrites return to assignment/collect. hello hello yields[1,1] Perl
-but1 Rust, which puts E on the rule.39.1.5.2 with SESSION27 owns placement/full
-shape reconciliation before full admission, independently of the minimum miss.
+The original regex-only unit had a separate attribution boundary. Perl RuleIR
+turned the `E` following a regex into a per-hit acode, and REP_ACODE rewrote
+each return to assignment/collect. `hello hello` yielded `[1,1]` in Perl and
+`1` in Rust. `SESSION-STARTUP-READING.27.2.10.3` restores rule-level E in Perl
+repeated choice. This change is separate from the ordinary Rust minimum repair.
 The refined bound controls give EX/E identical sentinels to avoid claiming phase
 parity. All progress/minimum regressions are enabled; the extended minimum target13pass
 has no ignores. No broad admission.

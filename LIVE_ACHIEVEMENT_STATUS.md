@@ -6,14 +6,15 @@ Restore rule-level Perl finalization across lifecycle handlers.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.2 corrects slot and recognition evidence on a legacy OR miss.
+SESSION-STARTUP-READING.27.2.10.3 finalizes repeated Perl OR rules at rule scope.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.10.3 checks regex-adjacent E in repeated Perl OR rules.
+SESSION-STARTUP-READING.27.2.10.4 checks the remaining Perl repeated-choice EX exit defects.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.10.3 — Finalizes repeated Perl choices and reports actual minima.
 - SESSION-STARTUP-READING.27.2.10.2 — Keeps fallback values and reports actual matches.
 - SESSION-STARTUP-READING.27.2.10.1 — Finalizes a single Perl regex choice after its match or miss phases.
 - SESSION-STARTUP-READING.27.2.8 — Runs regex-adjacent E at rule scope after required Perl AND slots.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.10.3 checks regex-adjacent E in repeated Perl OR ru
 - JULIA-STARTUP-READING.2.18.2.1 — Verifies Julia grouped named selector relations and source through carriers and MCP.
 - JULIA-STARTUP-READING.2.18.1 — Projects named, grouped, numeric and direct Julia edges from typed authored selectors.
 - JULIA-STARTUP-READING.2.16.2.2 — Verifies exact mixed matcher positions through Julia carriers and MCP.
-- JULIA-STARTUP-READING.2.16.2.1 — Parses named matchers after action and lifecycle blocks in Julia and Dart.
 
 ## History
 
