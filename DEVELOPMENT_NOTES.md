@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — correlate filtered Dart matcher positions
+
+Dart now retains compiled slot identity before assigning public slot IDs.
+Three native controls cover numeric and named selectors after a filtered
+matcher, dispatch without slot publication, and rejection of forged ordinals.
+
 ## 2026-12-08 — correlate Dart named selectors
 
 Static projection compares typed selector provenance with compiled target

@@ -139,6 +139,128 @@ void main() {
     });
   }
 
+  for (final (selector, input, rawIndex, publishedId, excerpt) in [
+    ('1', 'y', 1, 'regex:rule:Child:0', '/y/'),
+    ('third', 'z', 2, 'regex:rule:Child:1', 'third=/z/'),
+    ('0', 'x', 0, null, null),
+  ]) {
+    test('Dart correlates filtered matcher positions: $selector', () {
+      final source =
+          '''
+Top::|
+ -> Child[$selector] { return(7) }
+Child:OR
+ /x/ -> Other[0] { return(5) }
+ /y/
+ third=/z/
+Other:OR
+ /a/
+''';
+      final parsed = parseSpec(source);
+      validateSpec(parsed);
+      final compiled = compileSpec(parsed);
+      final child = compiled.rulesByLabel['Child']!;
+      expect(child.regexPatterns, ['x', 'y', 'z']);
+      expect(child.regexSlots.map((slot) => slot.regexIndex), [0, 1, 2]);
+      expect(child.regexSlots.map((slot) => slot.line), [4, 5, 6]);
+      final events = <RuntimeSemanticObservationEvent>[];
+      final result = LinkedSpecRuntimeEngine(
+        compiled,
+      ).parse(input, semanticObservationSink: events.add);
+      expect(result.value, 7);
+      expect(events, hasLength(2));
+      expect(events.first.targetRule, 'Child');
+      expect(events.first.regexIndex, rawIndex);
+
+      final index = SemanticIndex.fromSource(
+        source,
+        options: const SemanticIndexOptions(
+          logicalName: 'filtered-selectors.spec',
+          sourceDetailCeiling: SemanticSourceDetail.text,
+        ),
+      );
+      final slots = index
+          .query(
+            SemanticQuery(
+              operation: SemanticQueryOperation.list,
+              recordKinds: const ['regex_slot'],
+              source: const SemanticQuerySource(
+                detail: SemanticSourceDetail.text,
+              ),
+            ),
+          )
+          .records
+          .where((slot) => slot.ownerId == 'rule:Child');
+      expect(slots.map((slot) => slot.id), [
+        'regex:rule:Child:0',
+        'regex:rule:Child:1',
+      ]);
+      expect(slots.map((slot) => slot.source!.excerpt), ['/y/', 'third=/z/']);
+      final staticRelations = index.query(
+        SemanticQuery(
+          operation: SemanticQueryOperation.relations,
+          subjects: const ['edge:rule:Top:0'],
+          relationKinds: const ['dispatches_to', 'selects_regex'],
+          budget: const SemanticQueryBudget(maxDepth: 1),
+        ),
+      );
+      expect(staticRelations.ok, isTrue);
+      expect(staticRelations.relations.map((relation) => relation.toId), [
+        'rule:Child',
+        if (publishedId != null) publishedId,
+      ]);
+
+      final invalidObservation = throwsA(
+        isA<SemanticIndexError>().having(
+          (error) => error.code,
+          'code',
+          'semantic_index_invalid_observation',
+        ),
+      );
+      if (publishedId == null) {
+        expect(
+          () => index.withExecutionObservation(events),
+          invalidObservation,
+        );
+        return;
+      }
+      final observed = index.withExecutionObservation(events);
+      final event = observed.query(
+        SemanticQuery(
+          operation: SemanticQueryOperation.get,
+          subjects: const ['event:execution:0:0'],
+          source: const SemanticQuerySource(detail: SemanticSourceDetail.text),
+        ),
+      );
+      expect(event.records.single.source!.excerpt, excerpt);
+      final observedRelations = observed.query(
+        SemanticQuery(
+          operation: SemanticQueryOperation.relations,
+          subjects: const ['execution:0'],
+          relationKinds: const ['observed_as'],
+          budget: const SemanticQueryBudget(maxDepth: 1),
+        ),
+      );
+      expect(
+        observedRelations.relations.map((relation) => relation.evidenceIds),
+        [
+          [publishedId],
+          ['rule:Top'],
+        ],
+      );
+      final forged = RuntimeSemanticObservationEvent.regexSlotSelected(
+        ruleLabel: events.first.ruleLabel,
+        targetRule: 'Child',
+        regexIndex: rawIndex - 1,
+        position: events.first.position,
+      );
+      expect(
+        () => index.withExecutionObservation([forged, events.last]),
+        invalidObservation,
+      );
+    });
+  }
+
   // The original eight intake sources, followed by independent lexical twins.
   final cases =
       <({String member, String input, List<String> targets, List<int?> slots})>[

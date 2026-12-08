@@ -58,19 +58,6 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
       if (record['kind'] == 'rule' && record['name'] is String)
         record['name']! as String: record,
   };
-  final slotByKey = <(String, int), Map<String, Object?>>{};
-  for (final record in staticProjection.records) {
-    if (record['kind'] != 'regex_slot') {
-      continue;
-    }
-    final ownerId = record['owner_id'];
-    final owner = ownerId is String ? recordById[ownerId] : null;
-    final ownerName = owner?['name'];
-    final order = record['order'];
-    if (ownerName is String && order is int) {
-      slotByKey[(ownerName, order)] = record;
-    }
-  }
   final edgesBySelection = <(String, String), List<Map<String, Object?>>>{};
   for (final selection in staticProjection.relations) {
     if (selection['kind'] != 'selects_regex') {
@@ -176,14 +163,14 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
         }
         final targetRule = event.targetRule!;
         final regexIndex = event.regexIndex!;
-        final slot = slotByKey[(targetRule, regexIndex)];
-        if (slot == null) {
+        final slotId =
+            staticProjection.compiledRegexSlotIds[(targetRule, regexIndex)];
+        if (slotId == null) {
           throw _invalidSemanticObservation(
             "Observed regex slot '$targetRule[$regexIndex]' does not exist in the semantic index",
           );
         }
         final ruleId = rule['id']! as String;
-        final slotId = slot['id']! as String;
         final edges = edgesBySelection[(ruleId, slotId)];
         if (edges == null) {
           throw _invalidSemanticObservation(
@@ -191,7 +178,7 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
           );
         }
         name = 'slot selected';
-        source = slot['source'] as String?;
+        source = recordById[slotId]!['source'] as String?;
         valueShape = _semanticCommonShape(
           edges.map(
             (edge) => _requiredSemanticObservationShape(
@@ -276,6 +263,7 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
     sourceRefs: _detachedFields(staticProjection.sourceRefs),
     records: records,
     relations: relations,
+    compiledRegexSlotIds: staticProjection.compiledRegexSlotIds,
   );
 }
 

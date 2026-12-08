@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Correlate Dart compiled matcher positions across filtering.
+Admit exact Dart direct-edge slot events.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.5.3 projects Dart named selectors from resolved authority.
+JULIA-STARTUP-READING.2.16.8.5.4 resolves Dart slots across compiled and public matcher positions.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.5.4 restores filtered Dart matcher correlation.
+JULIA-STARTUP-READING.2.16.8.5.5 admits direct-edge events with compiled slot evidence.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.5.4 — Preserves Dart compiled matcher positions across graph filtering.
 - JULIA-STARTUP-READING.2.16.8.5.3 — Retains resolved Dart named selectors in static and observed queries.
 - JULIA-STARTUP-READING.2.16.8.5.2 — Combines Dart selecting-edge and lifecycle shapes and handles insufficient matches.
 - JULIA-STARTUP-READING.2.16.8.5.1 — Reports common Dart action defaults and retains repetition arrays and known exits.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8.5.4 restores filtered Dart matcher correlation.
 - JULIA-STARTUP-READING.2.16.8.3.3 — Accepts exact Lua direct slot events and rejects unrelated selectors.
 - JULIA-STARTUP-READING.2.16.8.3.2 — Reconciles compatible Lua returns and slot shapes on both hosts.
 - JULIA-STARTUP-READING.2.16.8.3.1 — Reports common Lua static defaults and retains repetition arrays on both hosts.
-- JULIA-STARTUP-READING.2.16.8.1 — Reports conservative Perl defaults for mixed action branches and keeps repetition arrays.
 
 ## History
 

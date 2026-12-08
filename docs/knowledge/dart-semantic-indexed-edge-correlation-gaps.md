@@ -8,12 +8,27 @@ answers:
   - "which task owns Dart regex-arrow selector correlation"
   - "does Dart reproduce the grouped semantic source correlation gap"
   - "how does Dart publish a named selector's resolved regex slot"
+  - "how does Dart correlate filtered compiled matchers to public regex slots"
 date: 2026-11-25
 status: numeric and named selectors pass focused checks; wider grouped and carrier verification remains owned
 tags: [dart, semantic-introspection, source-correlation, grouped-edges, regex, selectors, startup-reading]
 evidence: "DART-STARTUP-READING.1.33 reads semantic_static_projection.dart 382-1664, sha256.dart 1-162 and source_emitter.dart 1-55 from clean 802582d27453e1e27c729c50c18bd5d19b3127cf. Eight public native index/compiled/runtime controls establish four construction failures and four successful controls. Existing startup .70 owns grouped selectors; Dart .2.22 and two children own regex-arrow correlation."
 reverify: "cd dart && bash ../tools/run_dart_project_data.sh test test/semantic_edge_selector_source_test.dart test/semantic_index_static_graph_test.dart test/semantic_index_source_foundation_test.dart test/semantic_index_compilation_foundation_test.dart test/semantic_index_call_projection_test.dart test/semantic_index_query_kernel_test.dart test/semantic_call_source_boundary_test.dart; historical recipes below describe the original failing baseline"
 ---
+
+## December 8 filtered compiled positions
+
+At `a91227a54`, a cross-rule parent matcher `/x/ -> Other[0]` occupies
+compiled position zero. The static projector filters it out before comparing
+the retained `/y/` to compiled position zero, which prevents construction.
+The compiled metadata records original matcher lines and positions. The
+projector now joins by line, checks the pattern, and maps each retained
+compiled position to its dense public slot ID. Static and observed relations
+use the same private mapping. A selection of `/x/` still reports rule dispatch
+and its slot event is rejected. A caller-supplied dense ordinal cannot select
+the wrong slot. The `Dart correlates filtered matcher positions` tests replay
+numeric, named, and omitted-target cases through native runs and queries.
+Same-line matcher spans remain owned by `.2.16.8.5.7`.
 
 ## December 8 Dart named selector projection
 

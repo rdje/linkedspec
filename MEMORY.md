@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `5375c7848af09d3f506e29f84e9326f774d24686` — clean activation for Dart named selectors.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.5.3`, subject `JULIA-STARTUP-READING.2.16.8.5.3: correlate Dart named selectors`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.8.5.4` owns Dart filtered matcher positions.
+- activation_commit: `a91227a54cd2878a187b4479fa88c74819aba51c` — clean activation for Dart filtered matcher positions.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.5.4`, subject `JULIA-STARTUP-READING.2.16.8.5.4: correlate filtered Dart matcher positions`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.8.5.5` owns Dart direct-edge slot events.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Correlate Dart retained slots with compiled positions before filtering. Direct, structural and grouped slots follow .5.5-.5.7.
+- next_action: Admit exact Dart direct-edge slot events using compiled evidence. Structural and grouped slots follow .5.6-.5.7.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` and `docs/knowledge/perl-semantic-runtime-observation.md` own .2.16.8. Julia tree .2.16.1/.3-.7/.8.1-.2/.8.6-.9/.9.1-.9 pass focused checks. Startup .27.1 owns completed-result parity, .14.2 owns Perl result isolation, and Julia .2.16.10 owns repeated Perl LX after .27.1. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
@@ -21,7 +21,7 @@
 - discussion_intake_2026_12_07: DBIQNP keeps structured formats first. Native programming-language front ends are a long-term question. Evaluate parser-directed token modes, scoped disambiguation and rollback, and prove source provenance with a real AST consumer. A Clang-backed consumer and native front-end generation are distinct possible later directions.
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: The task evidence collection is near its byte limit. Use the canonical card for detail and the indexed reader for exact archived narratives. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
-- history_intake: Engineering-notes rollover 4911 matches `91d7bbb7c:DEVELOPMENT_NOTES.md` lines 247–460 exactly. Catalogue, indexed reader and bytes verified. Earlier exact history checks remain in prior pointers.
+- history_intake: Change-history rollover 4918 matches `a91227a54:CHANGES.md` lines 251–457 exactly. Catalogue, indexed reader and bytes verified. Earlier exact history checks remain in prior pointers.
 - cleanup: 2026-12-07T08:31:17Z, REPO-HYGIENE.33 removed 23 superseded renders totaling 618,954,752 allocated file bytes. .26 owns historical reader replay before further proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.

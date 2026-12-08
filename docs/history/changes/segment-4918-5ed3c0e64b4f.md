@@ -1,0 +1,207 @@
+## 2026-12-06 — keep Dart semantic query rejections serializable
+
+Dart raw queries retain detached JSON evidence. Rejected cursor and contract
+values outside the JSON domain appear as `null` in the response.
+
+## 2026-12-06 — return the verified RGX adoption result
+
+LinkedSpec sent RGX the adoption commit and supporting verification privately.
+
+## 2026-12-06 — adopt the published RGX recursive match fix
+
+LinkedSpec pins RGX `bd49eab4` and retires the temporary Rust split matcher.
+The comparison parser preserves full nested bodies through the authored regex.
+
+## 2026-12-06 — verify the published RGX fix through the standalone repro
+
+RGX revision `bd49eab4` matches both formerly missing nested inputs
+over their full spans and passes all seven controls.
+
+## 2026-12-06 — reclaim superseded local review outputs
+
+Removed 24 superseded book renders and the standalone RGX repro build,
+totaling about 702 MiB of allocated file space.
+
+## 2026-12-06 — record RGX repair commitment
+
+RGX accepted the private recursive match report and reports a passing
+candidate. LinkedSpec awaits the pushed fix for verification and adoption.
+
+## 2026-12-06 — prepare the RGX recursive match report
+
+The standalone RGX reproducer records two missing nested matches and
+seven passing controls. The vendor report tracks delivery and the eventual
+removal of the temporary Rust comparison matcher.
+
+## 2026-12-06 — verify long quoted strings
+
+Canonical verification closes the shared long-string repair. The focused
+Rust file checks cover exact lexemes, relocation and atomic rejection.
+
+## 2026-12-06 — preserve long quoted s-expression strings
+
+The complete document grammar preserves long quoted strings, including
+Unicode, escapes and multiline source spelling, across the supported backends.
+
+## 2026-12-06 — verify fluent edge body ownership
+
+Canonical verification closes Rust and Dart edge-body diagnostics and
+confirms that a separate initializer still runs before its edge.
+
+## 2026-12-05 — document the Rust long-string rejection
+
+The complete document grammar rejects the confirmed 128-character quoted
+string on Rust. `SEXPR-DOCUMENT-INTEGRATION.3` tracks the repair.
+
+## 2026-12-05 — verify function grammar compatibility
+
+Canonical verification closes the fixed and variadic capture repairs in the
+comparison grammar and primary function registration.
+
+## 2026-12-05 — preserve complete Rust comparison bodies
+
+The comparison parser retains nested function and attached bare edge bodies.
+It also keeps the next rule after a mixed division and regex body.
+
+## 2026-12-05 — preserve grouped regex braces in Perl helper operands
+
+Grouped patterns such as `/(a,b),c}/` match literal braces in inline
+lifecycle blocks and user function bodies.
+
+## 2026-12-05 — preserve division before a regex in function declarations
+
+Perl keeps both operands when division precedes a regex on the same line.
+The focused comparison fixture agrees on Perl, Dart, Julia and Lua.
+
+## 2026-12-05 — preserve regex braces in self-hosted function bodies
+
+Fixed and variadic declarations keep complete regex literals and comments
+within their body text. An unclosed declaration can leave a later rule
+visible to the comparison parser.
+
+## 2026-12-05 — preserve indented lifecycle fluents in the comparison grammar
+
+Lifecycle calls retain their marker and complete source when indented with
+spaces or tabs. Marker-prefix rule names still produce bare child edges.
+
+## 2026-12-05 — run standalone Perl explicit with callbacks
+
+Perl invokes explicit and bound callbacks in standalone helper and receiver
+`with` calls. Discarding the result keeps callback effects and restores the
+caller's prior binding.
+
+## 2026-12-05 — run standalone Perl contextual with blocks
+
+Perl lowers attached and parenthesized contextual calls through ordinary
+value discard. Helper and receiver forms evaluate once and keep caller
+effects while their block returns remain local.
+
+## 2026-12-05 — diagnose detached Rust continuation blocks
+
+Rust diagnoses a brace suffix on a dotted edge continuation before it can
+become initialization. Plain continued chains and separate initialization
+retain their normal dispatch.
+
+## 2026-12-05 — keep Dart fluent edge blocks out of initialization
+
+Dart rejects an unowned braced fluent remainder on an explicit edge or
+dotted continuation. The parser reports the authored line before
+invocation. Structured edges and independent initialization still run.
+
+## 2026-12-05 — keep Rust fluent edge blocks out of initialization
+
+Rust rejects a braced same-line remainder after a generic explicit fluent
+edge and reports its source line. Supported attached control branches and
+separate initialization remain valid.
+
+## 2026-12-05 — diagnose contextual with on fluent edges
+
+Perl diagnoses an attached `.with()` block during edge normalization and
+reports the rule, target and line. Structured value calls and attached
+conditional edges retain their execution behavior.
+
+## 2026-12-05 — preserve rest-only variadic declarations
+
+The self-hosted grammar retains the rest name, empty fixed parameter list,
+minimum arity zero and complete braced body. Padded signatures match the
+dedicated shell, and fixed-prefix variadic declarations retain their shape.
+
+## 2026-12-05 — contain unsupported Perl function control
+
+Direct statement controls in Perl functions now use the established
+unsupported-helper diagnostic. The caller keeps its control flow. Returned
+conditional value blocks retain their local return behavior.
+
+## 2026-12-05 — preserve fixed empty parameter captures
+
+Zero-argument fixed definitions retain their complete braced bodies and a
+null parameter field in the comparison AST. Named captures retain nonempty
+parameters and accept padding in an empty signature.
+
+## 2026-12-05 — verify named captures on bare fluent edges
+
+The existing named captures preserve the full fluent chain when the selector
+is absent, numeric, or named. Focused coverage checks all three comparison
+nodes and their selected-slot behavior in the Perl primary parser.
+
+## 2026-12-05 — preserve attached bare fluent blocks
+
+The comparison AST keeps exact attached block text in `code` on bare fluent
+edges. All five CLIs agree on short-body nodes. The existing Rust nested
+recognition gap and Perl fluent `with` compile failure have separate repair owners.
+
+## 2026-12-05 — preserve self-hosted typed function declarations
+
+The self-hosted tree retains both final-codeblock declaration forms, complete
+body text, and staged source spans. The definition and lifecycle tests pass,
+and the five primary CLIs agree on the mixed source fixture.
+
+## 2026-12-05 — escape literal braces in the Perl handler rewrite
+
+The Perl compiler loads quietly with global warnings enabled. Generated child
+handler references retain their existing source and behavior.
+
+## 2026-12-05 — encode native Perl trace text at byte sinks
+
+Decoded Unicode trace text reaches routed files and raw consoles as UTF-8.
+Mirror mode continues to honor a console's configured encoding.
+
+## 2026-12-05 — lower grouped Perl numeric values
+
+Ordinary Perl assignments accept grouped numeric calls. A grouped binding
+before an index produces a diagnostic that points to the direct read form.
+
+## 2026-12-05 — bound legacy Perl parser discovery
+
+Legacy bare-name lookups skip implicit build and Git storage, choose duplicate
+names in path order, and work after loading PathSearch from a relative path.
+
+## 2026-12-04 — preserve Perl reducer input kinds
+
+Array reductions preserve the original element types in JSON. The new book
+example returns a numeric minimum alongside the original string array.
+
+## 2026-12-04 — return numeric Perl array reducer selections
+
+Perl min, max and odd median convert selected numeric text to a number.
+Integral results work directly as Array indexes. Selected Booleans retain their kind.
+
+## 2026-12-04 — retire superseded review book renders
+
+The daily cleanup removed verified idle renders. The book displays the dated
+cleanup record from its maintained source.
+
+## 2026-12-04 — isolate Perl scalar Array helper inputs
+
+Perl Array helpers no longer read host arrays when given numeric or string
+scalars. Normal Array inputs retain their values and call behavior.
+
+## 2026-12-04 — preserve Perl numeric array constructor values
+
+`array(3)` constructs `[3]` in Perl, including when a helper consumes it.
+Typed number emission keeps zero-padded numeric literals decimal.
+
+## 2026-12-04 — retain Lua statement-control diagnostic fields
+
+Lua runtime diagnostics carry the code, reason, control keyword, and action
+kind when malformed statement control rejects execution.

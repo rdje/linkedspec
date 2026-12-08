@@ -51,7 +51,9 @@ final class _SemanticStaticProjection {
     required Map<String, Object?> sourceRefs,
     required List<Map<String, Object?>> records,
     required List<Map<String, Object?>> relations,
+    Map<(String, int), String> compiledRegexSlotIds = const {},
   }) : sourceRefs = _immutableObject(sourceRefs),
+       compiledRegexSlotIds = Map.unmodifiable(compiledRegexSlotIds),
        records = List.unmodifiable([
          for (final record in records) _immutableObject(record),
        ]),
@@ -63,6 +65,7 @@ final class _SemanticStaticProjection {
   final Map<String, Object?> sourceRefs;
   final List<Map<String, Object?>> records;
   final List<Map<String, Object?>> relations;
+  final Map<(String, int), String> compiledRegexSlotIds;
 
   Map<String, Object?> detachedJson() => <String, Object?>{
     'snapshot': snapshot.toJson(),
@@ -102,6 +105,7 @@ final class _SemanticScannedRule {
 final class _SemanticScannedMember {
   const _SemanticScannedMember({
     required this.range,
+    required this.line,
     required this.regex,
     required this.regexFlags,
     required this.edges,
@@ -110,6 +114,7 @@ final class _SemanticScannedMember {
   });
 
   final _SemanticSourceRange range;
+  final int line;
   final String? regex;
   final String regexFlags;
   final List<_SemanticScannedEdge> edges;
@@ -496,6 +501,9 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
   final records = <Map<String, Object?>>[];
   final relations = <Map<String, Object?>>[];
   final recordSources = <String, String?>{};
+  // Compiled positions include matchers omitted from the public slot records.
+  final compiledRegexSlotIds = <(String, int), String>{};
+  final indexedEdges = <(String, int, String, int)>[];
   final definitionOrder = [
     for (final label in compiled.definitionOrder) _semanticRuleId(label),
   ];
@@ -587,8 +595,9 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
       ),
     );
 
-    for (final (slotOrder, slot) in regexSlots.indexed) {
+    for (final (slotOrder, (compiledIndex, slot)) in regexSlots.indexed) {
       final slotId = 'regex:$ruleId:$slotOrder';
+      compiledRegexSlotIds[(label, compiledIndex)] = slotId;
       final source = _registerSemanticSource(
         sourceRefs: sourceRefs,
         recordId: slotId,
@@ -760,17 +769,24 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
         );
       }
       if (edge.targetIndex case final targetIndex?) {
-        relations.add(
-          _semanticRelation(
-            kind: 'selects_regex',
-            fromId: edgeId,
-            toId: 'regex:$targetRuleId:$targetIndex',
-            order: edgeOrder,
-            source: source,
-          ),
-        );
+        indexedEdges.add((edgeId, edgeOrder, edge.target, targetIndex));
       }
     }
+  }
+  for (final (edgeId, edgeOrder, targetLabel, targetIndex) in indexedEdges) {
+    final slotId = compiledRegexSlotIds[(targetLabel, targetIndex)];
+    if (slotId == null) {
+      continue;
+    }
+    relations.add(
+      _semanticRelation(
+        kind: 'selects_regex',
+        fromId: edgeId,
+        toId: slotId,
+        order: edgeOrder,
+        source: recordSources[edgeId],
+      ),
+    );
   }
 
   relations.add(
@@ -809,6 +825,7 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
     sourceRefs: sourceRefs,
     records: records,
     relations: relations,
+    compiledRegexSlotIds: compiledRegexSlotIds,
   );
 }
 
@@ -927,11 +944,15 @@ void _requireSemanticBlindEdgeIdentity(
   );
 }
 
-List<_SemanticScannedMember> _projectSemanticRegexSlots({
+List<(int, _SemanticScannedMember)> _projectSemanticRegexSlots({
   required _SemanticScannedRule scan,
   required CompiledRule compiled,
 }) {
-  final slots = <_SemanticScannedMember>[];
+  final firstCompiledIndexByLine = <int, int>{};
+  for (final slot in compiled.regexSlots) {
+    firstCompiledIndexByLine.putIfAbsent(slot.line, () => slot.regexIndex);
+  }
+  final slots = <(int, _SemanticScannedMember)>[];
   for (final member in scan.members) {
     if (member.regex == null) {
       continue;
@@ -942,19 +963,20 @@ List<_SemanticScannedMember> _projectSemanticRegexSlots({
           (edge) =>
               edge.target == compiled.label && edge.selectorKind != 'unindexed',
         );
-    if (retained) {
-      slots.add(member);
+    if (!retained) {
+      continue;
     }
-  }
-  for (final (index, slot) in slots.indexed) {
-    if (index >= compiled.regexPatterns.length ||
-        compiled.regexPatterns[index] != slot.regex) {
+    final compiledIndex = firstCompiledIndexByLine[member.line];
+    if (compiledIndex == null ||
+        compiledIndex >= compiled.regexPatterns.length ||
+        compiled.regexPatterns[compiledIndex] != member.regex) {
       throw _semanticCorrelationError(
         'Authored and compiled regex-slot identities differ',
         compiled.label,
-        fields: {'slot': index},
+        fields: {'slot': compiledIndex, 'line': member.line},
       );
     }
+    slots.add((compiledIndex, member));
   }
   return List.unmodifiable(slots);
 }
@@ -1097,6 +1119,7 @@ _SemanticScannedMember _scanSemanticMember(
   }
   return _SemanticScannedMember(
     range: range,
+    line: elements.first.line,
     regex: regex,
     regexFlags: flags,
     edges: List.unmodifiable(edges),
