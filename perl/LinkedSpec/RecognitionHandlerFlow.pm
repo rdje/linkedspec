@@ -63,6 +63,7 @@ sub build {
     $lifecycle_sources{$index} = 1;
    }
   }
+  $body = $self->_phase('ecode', 0);
   for my $slot (reverse 0 .. $count - 1) {
    my $tail = $self->_phase('lecode', $body);
    $tail = $self->_unit('acode', $actions{$slot}, $tail) if exists $actions{$slot};

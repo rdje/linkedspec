@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `0a47b6c0d075a62e96b52322532364503e200d94` — clean activation for Default action finalization.
-- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.3`, subject `SESSION-STARTUP-READING.27.2.3: finalize Perl Default action handlers`.
-- active_work_unit: `SESSION-STARTUP-READING.27.2.4` owns the Perl AND recognition admission repair.
+- activation_commit: `d9575dd702ab6a1512ffbf68257db0205c417785` — clean activation for AND recognition admission.
+- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.4`, subject `SESSION-STARTUP-READING.27.2.4: validate Perl AND finalizers`.
+- active_work_unit: `SESSION-STARTUP-READING.27.2` owns the remaining Perl Default and regex-adjacent E repairs.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Add recognition success and miss regressions for single-slot and ordered AND E. Align the selected handler graph, then resume Default rules with no outgoing edges. Canonical Julia .2.18.2 remains deferred.
+- next_action: Isolate Default rules with I/E and no outgoing edges. Confirm match, finalization and recognition behavior, then own the bounded repair.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E, Default finalization, and regex-adjacent E scope. Grouped Julia routes are in `docs/knowledge/julia-semantic-authored-selector-gap.md`. Julia .2.18.2 and .2.16.2 retain canonical receipts. Startup .14.2 owns Perl result isolation and Julia .2.16.10/.11 own repeated Perl LX and child entry. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
+- current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E, Default finalization, and regex-adjacent E scope. Grouped Julia routes are in `docs/knowledge/julia-semantic-authored-selector-gap.md`. Julia .2.18.2 and .2.16.2 still require canonical receipts. Startup .14.2 owns Perl result isolation and Julia .2.16.10/.11 own repeated Perl LX and child entry. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: PGEN's second mirror started December 8 at 08:23 UTC, estimated OUT 14:25 (`msg_01a254c01d74748086d025091871b1c9`). Wait for actual OUT and LinkedSpec's place after SpecForge, Semulith, StitchCAD, RGX and ReasonBraid CLI. LinkedSpec's earlier canonical run ended during doctrines without a receipt.
 - dependency_reuse: Startup .80 owns the paired Cargo fingerprint probe and sharing flags, profile, toolchain, and invalidation. PGEN owns its observed same-content rewrite (`msg_01a254935f787c10906f948fcd6fce0c`). RGX confirmed its current published bootstrap and pin-refresh rule (`msg_01a2549ca90d72838499266011f5f864`). Joint draft `msg_01a254c1a8727a01822cc2eda2c812a1` keeps the future stamp check in RGX and separates cold generation from compilation. LinkedSpec accepted (`msg_01a254d3c49f74108723b196ef010e71`). The earlier local invalidation remains open.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.

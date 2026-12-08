@@ -18,6 +18,28 @@ my $default_finalizer = [
  "Top:: I { $checkpoint $attempt }\n /x/\n -> Top[0] { length(input_text()) }\n E { $rollback return(7) }",
  '_default', 'px', 7,
 ];
+my $and_lx = "LX { $rollback return(0) }";
+my $and_e = "E { $rollback return(7) }";
+my $and_single = <<"SPEC";
+Top::AND I { $checkpoint $attempt }
+ /x/
+ -> Top[0] { length(input_text()) }
+ $and_lx
+ $and_e
+SPEC
+my $and_ordered_body = <<"SPEC";
+Top::AND I { $checkpoint $attempt }
+ /[xu]/
+ /y/
+ -> Top[0] { if(str_eq(match_text(), "u")) { $rollback return(9) } }
+ -> Top[1] { length(input_text()) }
+ $and_lx
+SPEC
+my $and_ordered = "$and_ordered_body $and_e\n";
+my @and_finalizers = (
+ ['single AND E closes the transaction', $and_single, 'AND_SINGLE_ACODE', 'px', 7],
+ ['ordered AND E closes the transaction', $and_ordered, 'AND_ACODE', 'pxy', 7],
+);
 my @negative = (
  ['unused E terminal', "Top:: I { $checkpoint $attempt }\n -> Top[0] { length(input_text()) }\n /x/\n LX { return(0) }\n E { $rollback }", 'recognition_terminal_required'],
  ['blind failure lacks terminal', "Top::AND I { $checkpoint $attempt }\n => Worker\n E { set(seen,1); $rollback return(7) }", 'recognition_terminal_required'],
@@ -30,6 +52,7 @@ my @negative = (
  ['E output', "Top::AND I { $checkpoint $attempt }\n => Worker\n LX { $rollback return(0) }\n E { print(\"NEVER\"); $rollback return(7) }", 'recognition_effect_forbidden', 'output'],
  ['OR LX falls into reused terminal', "Top::| I { $checkpoint $attempt }\n /x/\n -> Top[0] { $rollback return(7) }\n LX { $rollback }", 'recognition_token_reused'],
  ['default E output before terminal', "Top:: I { $checkpoint $attempt }\n /x/\n -> Top[0] { length(input_text()) }\n E { print(\"NEVER\"); $rollback return(7) }", 'recognition_effect_forbidden', 'output'],
+ ['ordered AND E output before terminal', "$and_ordered_body E { print(\"NEVER\"); $rollback return(7) }", 'recognition_effect_forbidden', 'output'],
 );
 for my $case (@negative) {
  my ($name, $source, $code, $effect) = @$case;
@@ -55,6 +78,10 @@ my @positive = (
  ['per-regex return becomes assignment', "Top:: I { return(call(Child)) }\nChild:AND\n /x/ I { $checkpoint $attempt return(7); $rollback }\n -> Child[0] { length(input_text()) }", 'AND_SINGLE_ACODE', 'xp', [7], 'Child'],
  ['OR custom LX falls through', "Top::| I { seen=0 }\n /x/\n -> Top[0] { set(seen,2); return(seen) }\n LX { set(seen,1) }", 'OR_ACODE', 'p', 2],
  $default_finalizer,
+ @and_finalizers,
+ ['single AND miss completes through LX', $and_single, 'AND_SINGLE_ACODE', 'p', 0],
+ ['ordered AND partial miss completes through LX', $and_ordered, 'AND_ACODE', 'px', 0],
+ ['ordered AND action return bypasses E', $and_ordered, 'AND_ACODE', 'pu', 9],
 );
 for my $case (@positive) {
  my ($name, $source, $variant, $input, $expected, $profile_rule) = @$case;
@@ -129,7 +156,7 @@ subtest 'private capture and public descriptor boundaries' => sub {
 };
 
 subtest 'fresh emitted selected paths' => sub {
- for my $case ($positive[0], $positive[2], $default_finalizer) {
+ for my $case ($positive[0], $positive[2], $default_finalizer, @and_finalizers) {
   my ($name, $source, undef, $input, $expected) = @$case;
   $source .= $tail;
   my $emitted = eval { LinkedSpec::emit_generated_source(\$source, source_identity => 'recognition/handler.spec') };

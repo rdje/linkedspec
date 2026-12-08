@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Align Perl AND recognition admission with its restored end blocks.
+Reconcile Perl Default finalization for rules without outgoing edges.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.3 restores E after Perl Default action-edge dispatch.
+SESSION-STARTUP-READING.27.2.4 validates the restored Perl AND end blocks.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.4 repairs the single-slot and ordered AND recognition paths.
+SESSION-STARTUP-READING.27.2 isolates the Default no-edge lifecycle path.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.4 — Checks recognition transactions through single-slot and ordered AND finalizers.
 - SESSION-STARTUP-READING.27.2.3 — Runs Default E after LX fallthrough, with tail and last match available.
 - SESSION-STARTUP-READING.27.2.2 — Runs E after a completed single-slot AND action.
 - SESSION-STARTUP-READING.27.2.1 — Runs the end block after completed ordered AND actions.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.4 repairs the single-slot and ordered AND recogniti
 - JULIA-STARTUP-READING.2.16.8.5.4 — Preserves Dart compiled matcher positions across graph filtering.
 - JULIA-STARTUP-READING.2.16.8.5.3 — Retains resolved Dart named selectors in static and observed queries.
 - JULIA-STARTUP-READING.2.16.8.5.2 — Combines Dart selecting-edge and lifecycle shapes and handles insufficient matches.
-- JULIA-STARTUP-READING.2.16.8.5.1 — Reports common Dart action defaults and retains repetition arrays and known exits.
 
 ## History
 

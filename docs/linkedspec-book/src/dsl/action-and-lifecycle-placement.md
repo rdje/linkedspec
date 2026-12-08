@@ -1614,6 +1614,29 @@ Value::AND
 
 Input `x` returns `["x","x",1]`. Input `y` misses at cursor 0 and returns null.
 
+Recognition validation follows these two paths. A required-slot miss can
+finish its transaction in `LX`, and a successful sequence can finish in `E`.
+
+```spec
+Top::AND
+ I {
+   tx = recognition_checkpoint();
+   matched = recognize_once(tx, call(Probe));
+ }
+ /x/
+ -> Top[0] { length(input_text()) }
+ LX { recognition_rollback(tx); return(0) }
+ E { recognition_rollback(tx); return(7) }
+
+Probe:AND
+ I { return(7) }
+ /p/
+```
+
+Input `px` returns `7` through `E`. Input `p` misses `/x/` and returns `0`
+through `LX`. A return from an earlier action also ends the rule, so that
+path must complete its transaction before returning.
+
 In a Perl Default rule with action edges, `E` runs when the dispatch loop
 finishes. An authored `LX` runs first. An explicit return from `LX` or an action
 ends the rule immediately.

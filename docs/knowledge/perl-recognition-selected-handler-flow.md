@@ -5,6 +5,7 @@ answers:
   - how does Perl check recognition effects across selected lifecycle phases
   - can an unused Perl E hook finish an active recognition transaction
   - can Perl Default E close an active recognition transaction after LX
+  - can Perl AND E close its transaction separately from LX
   - why were alternative Perl LX and E terminals reported as reused
   - how is the actual selected HandlerIR captured without public metadata
   - are Perl REP owner lifecycle paths fully repaired
@@ -69,9 +70,16 @@ block to the graph after exhaustion and `LX` fallthrough. The normal compiler
 accepts a rollback that completes the transaction in `E`, including for emitted
 source. It checks effects before that rollback and still rejects programs
 whose earlier `LX` return leaves the token active. The original omitted edge
-rejected the valid program with `recognition_terminal_required`. The same
-probe uncovered missing success continuations in single-slot and ordered AND.
-`SESSION-STARTUP-READING.27.2.4` owns those paths.
+rejected the valid program with `recognition_terminal_required`.
+
+`SESSION-STARTUP-READING.27.2.4` starts the non-repeating AND success
+continuation at `E`, after every required slot and its local phases finish.
+Required-slot misses still go to `LX`, and an explicit action return bypasses
+`E`. The old graph ignored the emitted finalizer and rejected valid rules
+with `recognition_terminal_required` or `recognition_token_reused`. The
+authored tests now admit separate success and miss rollbacks and reject output
+before the finalizer's terminal. Native and freshly emitted cases exercise
+both single-slot and ordered success.
 
 ## Focused behavioral evidence
 

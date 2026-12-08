@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — validate Perl AND finalizers
+
+The AND recognition graph starts its success continuation at `E`. Required
+misses and early action returns retain their own terminal paths. Seven groups
+exposed the omission and 48 focused groups pass with the repair.
+
 ## 2026-12-08 — finalize Perl Default action handlers
 
 Default action-edge exhaustion runs LX before E. The regression pairs

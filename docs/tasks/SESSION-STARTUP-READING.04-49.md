@@ -495,11 +495,21 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Native, fresh, LX return, trace and recognition admission.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 - ID: `SESSION-STARTUP-READING.27.2.4`
-  Status: `pending`
-  Goal: Align recognition admission with single-slot and ordered AND finalization.
-  Acceptance: Get rejects valid programs with independent LX/E rollbacks as token reuse. Start the success continuation at E and preserve required-slot misses and early returns.
-  Verification: Pending. The blind AND control with the same alternative terminals already admits.
-  Commit: `pending`
+  Status: `done`
+  Goal: Validate Perl AND E.
+  Activation commit: `d9575dd702ab6a1512ffbf68257db0205c417785`.
+  Verification tier: `focused`
+  Focused checks: AND admission, carriers and book.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Verification: Seven failing groups, then 48 pass.
+  Commit: `SESSION-STARTUP-READING.27.2.4: validate Perl AND finalizers`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get rejects E rollback.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Flow graph omits E.
+  - [x] **FIX** — Route success to E.
+  - [x] **NO REGRESSION** — Carriers, LX, early return.
+  - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
   Goal: Close lifecycle carriers and public claims.

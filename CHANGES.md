@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — validate Perl AND finalizers
+
+Perl accepts recognition transactions that finish in `E` after successful
+single-slot or ordered AND actions. Required-slot misses still use `LX`.
+
 ## 2026-12-08 — finalize Perl Default action handlers
 
 Perl Default action handlers run `E` after dispatch ends and `LX` falls
