@@ -29,6 +29,7 @@ answers:
   - "when are Dart gap accessors available"
   - "where is the exact closed startup reading 1.38 narrative"
   - "where is the exact closed startup reading 1.39 narrative"
+  - "does Dart run EX or E at the repeated choice maximum"
 date: 2026-09-10
 status: Dart admitted across nine roles; historical admission boundaries retained; current recurrence/public language 9 complete/0 pending, with separate outward guards
 tags: [capture, segmentation, dart, parser, lifecycle, transaction, generated-source, emitted-source, admission]
@@ -52,6 +53,22 @@ reverify:
 ---
 
 # Dart implementation freeze
+
+## December 8 maximum exit repair
+
+`SESSION-STARTUP-READING.27.2.10.4.2` restores the terminal routes from ADR
+0045 and the gap contract `lifecycle_matrix`. The interpreter previously
+ran `EX` for all satisfied repeated regex-choice exits. On `xx-tail` with
+maximum two, it returned `["EX","-tail"]` while Perl returned
+`["E","-tail"]`. Dart now enters `E` at the maximum and makes the
+committed tail available there, including the whole input at maximum zero.
+On `x-tail`, exhaustion still reaches `EX` at cursor 1. The native and
+generated-plan tests also cover the same routing without gap capture,
+the actual slot positions, and the below-minimum result.
+
+Julia, Rust, and Lua retain separate repair leaves `.4.3`, `.4.4`, and `.4.5`
+under `SESSION-STARTUP-READING.27.2.10`. The warm Rust CLI additionally
+reported an empty tail at maximum zero in the shared fixture.
 
 `INTER-MATCH-GAP-CAPTURE.4.0` assigns five non-overlapping leaves before Dart behavior changes. `.4.1` owns
 authored syntax, exact static diagnostics, source identity, slot/directive compiled metadata, and a final consumer

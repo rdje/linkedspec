@@ -1251,11 +1251,11 @@ final class LinkedSpecRuntimeEngine {
     final hasCustomIteration = rule.lifecycleActionPayloads.any(
       (payload) => payload.lifecycle == 'IT',
     );
+    final maximum = rule.modeMetadata.repMax;
     var matches = 0;
     var madeFailedAttempt = false;
     for (var iteration = 0; iteration < context.maxIterations; iteration += 1) {
-      final max = rule.modeMetadata.repMax;
-      if (max != null && matches >= max) {
+      if (maximum != null && matches >= maximum) {
         break;
       }
       final before = context.cursorCodeUnit;
@@ -1355,19 +1355,27 @@ final class LinkedSpecRuntimeEngine {
       return const _RuleResult(matched: false, value: null);
     }
 
-    if (captureGaps) {
-      context.installGapTail(rule.label, 'EX');
-    }
-    context.setGapPhase(rule.label, 'EX');
-    final extendedExit = _executeLifecycle(rule, 'EX', context);
-    if (extendedExit != null) {
-      return _returned(extendedExit.value, accepted: matches > 0);
-    }
-    if (madeFailedAttempt || matches > 0) {
-      context.setGapPhase(rule.label, 'LX');
-      final loopExit = _executeLifecycle(rule, 'LX', context);
-      if (loopExit != null) {
-        return _returned(loopExit.value, accepted: matches > 0);
+    final atChoiceMaximum =
+        !usesAndExecution && maximum != null && matches >= maximum;
+    if (atChoiceMaximum) {
+      if (captureGaps) {
+        context.installGapTail(rule.label, 'E');
+      }
+    } else {
+      if (captureGaps) {
+        context.installGapTail(rule.label, 'EX');
+      }
+      context.setGapPhase(rule.label, 'EX');
+      final extendedExit = _executeLifecycle(rule, 'EX', context);
+      if (extendedExit != null) {
+        return _returned(extendedExit.value, accepted: matches > 0);
+      }
+      if (madeFailedAttempt || matches > 0) {
+        context.setGapPhase(rule.label, 'LX');
+        final loopExit = _executeLifecycle(rule, 'LX', context);
+        if (loopExit != null) {
+          return _returned(loopExit.value, accepted: matches > 0);
+        }
       }
     }
     context.setGapPhase(rule.label, 'E');

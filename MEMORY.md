@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `2c57256bd314640da59f879aa6d5b083fa3e81e6` — clean activation for repeated Perl OR exhaustion.
-- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.10.4.1`, subject `SESSION-STARTUP-READING.27.2.10.4.1: stop exhausted Perl repeated choices`.
-- active_work_unit: `SESSION-STARTUP-READING.27.2.10.4.2` owns EX at the repetition maximum.
+- activation_commit: `5c2dcdfc7a7c5a41bbcbfd95264b98602caba064` — clean activation for repeated-choice EX timing.
+- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.10.4.2`, subject `SESSION-STARTUP-READING.27.2.10.4.2: finalize Dart regex choice at its maximum`.
+- active_work_unit: `SESSION-STARTUP-READING.27.2.10.4.3` owns Julia E at the repetition maximum.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Resolve repeated OR EX at the maximum using older documented Perl behavior, the portable contract and direct peer evidence.
+- next_action: Apply the ADR 0045 terminal distinction in Julia using plain, gap-captured and zero-bound choice fixtures. Rust and Lua keep .4.4/.4.5 ownership.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E, Default finalization, and regex-adjacent E scope. Grouped Julia routes are in `docs/knowledge/julia-semantic-authored-selector-gap.md`. Julia .2.18.2 and .2.16.2 still require canonical receipts. Startup .14.2 owns Perl result isolation and Julia .2.16.10/.11 own repeated Perl LX and child entry. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

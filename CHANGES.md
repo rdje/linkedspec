@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — finalize Dart regex choice at its maximum
+
+Dart repeated regex choices run `E` at the maximum, including a zero
+maximum. `@capture_gaps` makes the unconsumed tail available to that hook.
+
 ## 2026-12-08 — stop exhausted Perl repeated choices
 
 Perl repeated action rules collect results only for actual choices. `EX`

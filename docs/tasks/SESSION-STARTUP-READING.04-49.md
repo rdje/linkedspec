@@ -642,10 +642,10 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Book, Knowledge and the remaining EX owner.
 - ID: `SESSION-STARTUP-READING.27.2.10.4`
   Status: `active`
-  Goal: Repair remaining Perl repeated-choice EX exit defects.
-  Children: `.27.2.10.4.1`, `.27.2.10.4.2`.
+  Goal: Align repeated-choice exhaustion and maximum exits across runtimes.
+  Children: `.27.2.10.4.1`, `.27.2.10.4.2`, `.27.2.10.4.3`, `.27.2.10.4.4`, `.27.2.10.4.5`.
   Acceptance: Correct exhaustion and bound handling, then reconcile maximum EX placement.
-  Verification: Exhaustion and bounds pass. Maximum EX timing remains.
+  Verification: Perl and Dart pass. Julia, Rust and Lua remain.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.4.1`
   Status: `done`
@@ -665,10 +665,36 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Native, fresh, recognition and traces pass.
   - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.10.4.2`
+  Status: `done`
+  Goal: Restore Dart repeated regex-choice maximum E per ADR 0045.
+  Activation commit: `5c2dcdfc7a7c5a41bbcbfd95264b98602caba064`.
+  Verification tier: `focused`
+  Focused checks: Native, generated plan, gap tails, bounds and strict analysis.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Maximum enters E with the tail; exhaustion enters EX. Preserve values under the minimum.
+  Verification: RED EX at maximum. Four focused groups pass. Julia, Rust CLI and PUC Lua still select EX.
+  Commit: `SESSION-STARTUP-READING.27.2.10.4.2: finalize Dart regex choice at its maximum`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native parser and generated plan distinguish EX/E.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter runs EX after bound completion.
+  - [x] **FIX** — Select E and install its tail at maximum.
+  - [x] **NO REGRESSION** — Exhaustion, minimum and slot checks pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and three owned peer repairs.
+- ID: `SESSION-STARTUP-READING.27.2.10.4.3`
   Status: `pending`
-  Goal: Reconcile maximum EX placement against the portable continuation contract.
-  Acceptance: Review the tested Perl alternatives and portable max/exhaustion paths before changing their semantics.
-  Verification: Pending .4.1.
+  Goal: Restore Julia repeated regex-choice maximum E and tail.
+  Acceptance: Native probe currently returns EX on `xx-tail` at maximum 2. Repeat the Dart fixture.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.10.4.4`
+  Status: `pending`
+  Goal: Restore Rust repeated regex-choice maximum E and tail.
+  Acceptance: Warm CLI selects EX on `xx-tail` and gives an empty tail at bound 0. Verify current source and both carriers.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.10.4.5`
+  Status: `pending`
+  Goal: Restore Lua repeated regex-choice maximum E and tail.
+  Acceptance: PUC Lua on `xx-tail` returns EX. Verify both Lua hosts and generated execution.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
@@ -1313,10 +1339,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Reject malformed Rust rule code instead of accepting a warning and dropping the block.
   Dependencies: ADR0123 targeted reading supersedes the blanket startup gate; .83.1 contract checkpoint commits first.
   Children: `.45.1`, `.45.2`, `.45.3`.
-  Acceptance: After prerequisite reading, split bounded parser/compiler, carrier-regression, and public alignment leaves before implementation. Make malformed lifecycle/action/blind blocks return precise
-    compilation errors; retain valid block behavior and typed diagnostics. Cover all rule-code call sites
-    and native/reconstructed/generated routes, census shipped malformed examples, and preserve function-body rejection. Do not broaden accepted syntax or suppress errors to obtain passing tests.
-  September22 recurrence: The .83.1 prototype used nonportable infix comparison in an LX block. At the .83.1 activation, Rust exited zero after warning that the block could not parse; compiler.rs:1075-1088 returned Ok(None), and compile_rule:1303-1310 dropped it. The documented num_ne(...) call fixes the prototype spelling, but cannot close compiler rejection. This repair precedes strict-grammar delivery; exact fresh output is .linkedspec-data/scratch/sexpr-contract/compiler-drop-reproduction.json.
+  Acceptance: Precisely reject malformed rule code across carriers and keep valid syntax and function-body errors. Full acceptance: `5c2dcdfc7:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  September22 recurrence: The .83.1 LX prototype warned, then compiled after dropping the invalid body. Full reproduction and prototype repair: `5c2dcdfc7:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Verification: .45.1 component, .45.2 carriers and .45.3 canonical pass. Exact 11-control baseline: `2d524652c:docs/tasks/SESSION-STARTUP-READING.04-49.md`. See `docs/knowledge/rust-rule-code-rejection-routes.md`.
   Commit: `SESSION-STARTUP-READING.45.3 - close Rust rule-code rejection repair`
 
@@ -1330,7 +1354,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Dependencies: .83.1 clean checkpoint; read current parse_rule_code_block, all callers and their tests using the existing Knowledge diagnosis.
   Scope: Compile errors for malformed lifecycle/action/blind blocks, with valid rule and function behavior preserved. Rustfmt prerequisite and full scope: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Acceptance: Attribute malformed lifecycle and edge blocks to their source context. Preserve valid values, stderr and shipped/corpus behavior.
-  Verification: 12 native rejections, three valid controls, five core groups and quoted-LF 3/3 pass. Rust component 228 core and 574 runtime tests and CLI 66/66 in each environment pass. Exact RED/GREEN, full component counts and book checks: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Verification: Native, component, CLI and quoted-LF checks pass. Exact RED/GREEN and counts: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.45.1 - reject malformed Rust rule code`
 
   Acceptance Checklist:
@@ -1353,7 +1377,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Verify malformed-code rejection across supported Rust compilation and artifact creation routes.
   Dependencies: .45.1 committed with clean handoff.
   Acceptance: Reject malformed code at public compilation and artifact boundaries while preserving valid round trips.
-  Verification: Four route tests pass. Eight malformed sources produce 32 compile, 16 loader and eight snapshot rejections. Fresh direct/traced execution returns 42 and compatibility [42]. Exact acceptance and unchanged component proof: `6e66704d9:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Verification: Four route tests pass; fresh direct/traced value 42, compatibility [42]. Exact rejections and component proof: `6e66704d9:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.45.2 - verify Rust rule-code rejection routes`
   Artifact boundary: Rebuild older warning/drop artifacts from the original specification. Rerun via `docs/knowledge/rust-rule-code-rejection-routes.md`.
 - ID: `SESSION-STARTUP-READING.45.3`
@@ -1375,7 +1399,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Direct CodeBlock UTF-8 boundary RED/GREEN; core library and rule-code rejection tests; public compiler/traced/loader/semantic routes and native CLI controls; Rust formatting, book, Knowledge, memory, histories, doctrines and diff hygiene.
   Canonical trigger: none — bounded Rust diagnostic repair; no public contract, dependency, generated format or gate change.
   Acceptance: Preserve scalar positions and compiler propagation while bounding malformed UTF-8 diagnostic excerpts.
-  Verification: Core RED: 3 pass/1 split-scalar panic. GREEN: 201 core library tests, 4 diagnostic groups, 5 rule-code rejection groups, the primary CLI rejection test and 4 source/AST/traced/loader/semantic/generated route tests pass. Five rebuilt-native controls pass in 1.16–1.19 seconds; the former Unicode exit 101 becomes ordinary compile:error/exit 1. ASCII, valid Unicode, diagnostic byte offsets and structured scalar spans retain their behavior. Rust formatting and mdBook rendering pass. Logs: .linkedspec-data/scratch/utf8-diagnostic46/. The historical 30-second ASCII timeout is not reproduced by the current 80-character control; its exact original body/cause remain unknown and no retrospective cause claim is made.
+  Verification: One core RED split-scalar panic. Core 201, rejection/diagnostic and five native controls pass after repair. Full counts, route proof, offset checks and historical timeout limits: `5c2dcdfc7:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.46 - preserve UTF-8 diagnostic boundaries`
   - [x] **REPRODUCE / ISSUE** — Native CLI and CodeBlock reproduce a split-scalar panic.
   - [x] **ROOT CAUSE (WHY + WHERE)** — `unexpected_character_error` slices at an unaligned byte.
@@ -1441,7 +1465,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: Ordinary bounded parser repair retains existing regex semantics and formats; no new canonical boundary before a milestone or push.
   Acceptance: Keep regex flags adjacent to the slash and preserve following statement separators, source and spans across carriers. Retain malformed-block rejection from .45.
   Pre-.45: Three controls return seven; unflagged regex/newline returns null with a warning.
-  Current proof: RED four groups; GREEN five, with 243 core, 397 selected runtime, 22 native and 12 Perl controls passing. The book example returns seven. .86 owns arithmetic/symbol-call gaps and .27 owns no-edge Perl. Exact acceptance, proof counts, binary identity and artifact paths: `3d9f0af53:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Current proof: Core, runtime, native and Perl controls pass. .86 owns symbol calls and .27 owns no-edge Perl. Exact counts, binary and recipe: `3d9f0af53:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: This commit; subject `SESSION-STARTUP-READING.49 - preserve regex statement boundaries`.
   - [x] **REPRODUCE / ISSUE** — CLI trace and Get isolate Rust-only newline failures.
   - [x] **ROOT CAUSE (WHY + WHERE)** — Regex flag scan consumes newline and identifier.

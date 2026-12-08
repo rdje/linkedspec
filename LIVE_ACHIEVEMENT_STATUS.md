@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Restore rule-level Perl finalization across lifecycle handlers.
+Align repeated regex-choice maximum exits with the lifecycle contract.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.4.1 stops repeated Perl choices at exhaustion, zero progress or the maximum.
+SESSION-STARTUP-READING.27.2.10.4.2 runs E with the tail at the Dart repetition maximum.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.10.4.2 compares the EX hook at the maximum with the portable continuation contract.
+SESSION-STARTUP-READING.27.2.10.4.3 applies the same maximum and tail contract to Julia.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.10.4.2 — Finalizes Dart repeated regex choices with E at maximum.
 - SESSION-STARTUP-READING.27.2.10.4.1 — Reports and collects real iterations through EX fallthrough.
 - SESSION-STARTUP-READING.27.2.10.3 — Finalizes repeated Perl choices and reports actual minima.
 - SESSION-STARTUP-READING.27.2.10.2 — Keeps fallback values and reports actual matches.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.10.4.2 compares the EX hook at the maximum with the
 - REPO-HYGIENE.34 — Retires 34 idle generated book renders and verifies the current review.
 - SESSION-STARTUP-READING.27.1 — Reconciles Perl lifecycle routing and preserves public review cases.
 - JULIA-STARTUP-READING.2.18.2.1 — Verifies Julia grouped named selector relations and source through carriers and MCP.
-- JULIA-STARTUP-READING.2.18.1 — Projects named, grouped, numeric and direct Julia edges from typed authored selectors.
 
 ## History
 

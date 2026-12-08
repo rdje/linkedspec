@@ -732,6 +732,65 @@ Part: /H/
     );
   });
 
+  test('repeated regex choice separates exhaustion from maximum', () {
+    const identity = 'repetition-exit.spec';
+    for (final captureGaps in [false, true]) {
+      final directive = captureGaps ? ' @capture_gaps\n' : '';
+      final detail = captureGaps ? 'gap_text()' : 'cursor_pos()';
+      final fixtures = <(String, String, int, List<int>, Object?)>[
+        ('1,2', 'x-tail', 1, [1], ['EX', captureGaps ? '-tail' : 1]),
+        ('1,2', 'xx-tail', 2, [1, 2], ['E', captureGaps ? '-tail' : 2]),
+        ('0,0', 'whole', 0, [], ['E', captureGaps ? 'whole' : 0]),
+        ('1,2', 'y', 0, [], null),
+      ];
+      for (final (bounds, input, cursor, positions, expected) in fixtures) {
+        final compiled = compileMetadata('''
+Top::OR{$bounds}
+$directive -> Part { return("hit") }
+ EX { return(["EX", $detail]) }
+ E { return(["E", $detail]) }
+Part: /x/
+''', sourceId: identity);
+        final events = <RuntimeSemanticObservationEvent>[];
+        final result = LinkedSpecRuntimeEngine(
+          compiled,
+        ).parse(input, semanticObservationSink: events.add);
+        final context = '$bounds on $input, capture gaps $captureGaps';
+        expect(result.value, expected, reason: context);
+        expect(result.cursorCharOffset, cursor, reason: context);
+        expect(
+          events
+              .map((event) => event.toJson())
+              .where((event) => event['event_kind'] == 'regex_slot_selected')
+              .map((event) => event['position']),
+          positions,
+          reason: context,
+        );
+        expect(
+          executeGeneratedParserV2(
+            compiled,
+            buildGeneratedRulePlan(compiled),
+            input,
+            identity,
+          ),
+          expected,
+          reason: context,
+        );
+      }
+    }
+
+    expect(
+      executeNative('''
+Top::OR{1}
+ /x/ -> Top[0] { return("hit") }
+ LX { return("LX") }
+ E { return("E") }
+''', 'x').value,
+      'E',
+      reason: 'maximum completion is not a local miss',
+    );
+  });
+
   test('ordinary reconstruction descriptor and generated plan stage', () {
     const source = '''
 Top::

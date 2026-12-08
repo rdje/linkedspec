@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize Dart regex choice at its maximum
+
+ADR 0045's distinguishing probe confirms Perl's separate exhaustion and
+maximum routes. Dart now reaches E directly at its maximum and installs
+the gap tail for E. Four focused groups pass, with native and generated
+plan cases and strict analysis. Julia, Rust and Lua retain separate
+owners. Full earlier task records remain available at `5c2dcdfc7`.
+
 ## 2026-12-08 — stop exhausted Perl repeated choices
 
 REP_ACODE now uses one exhaustion path with and without E. The runtime
