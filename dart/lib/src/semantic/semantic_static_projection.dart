@@ -1326,10 +1326,7 @@ Map<String, Object?> _semanticRuleValueShape({
       return lifecycle.$3;
     }
   }
-  final edge = edges
-      .where((candidate) => candidate.valueShape['kind'] != 'unknown')
-      .firstOrNull;
-  final element = edge?.valueShape ?? _semanticValueShape('unknown');
+  final element = _semanticCommonShape(edges.map((edge) => edge.valueShape));
   return repetition ? _semanticArrayShape(element) : element;
 }
 

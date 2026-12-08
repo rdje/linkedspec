@@ -159,6 +159,44 @@ fn main() {
 }
 ```
 
+### Default result shapes in Dart
+
+Dart compares the full result shape of every action branch. In an explicit
+repetition, disagreement preserves the array and gives its elements an
+`unknown` shape. A known `E` return supplies the default directly.
+
+```dart
+import 'package:linkedspec_dart/linkedspec_dart.dart';
+
+Map<String, Object?> topShape(String mode, String second, {String exit = ''}) {
+  final source = 'Top::$mode\n'
+      ' /x/ -> Top[0] { return("one") }\n'
+      ' /y/ -> Top[1] { return($second) }\n$exit\n';
+  final index = SemanticIndex.fromSource(
+    source,
+    options: const SemanticIndexOptions(
+      logicalName: 'action-shapes.spec',
+      sourceDetailCeiling: SemanticSourceDetail.none,
+    ),
+  );
+  final response = index.query(SemanticQuery(
+    operation: SemanticQueryOperation.get,
+    subjects: const ['rule:Top'],
+  ));
+  return response.records.single.facts['value_shape']! as Map<String, Object?>;
+}
+
+void main() {
+  assert(topShape('|', '7')['kind'] == 'unknown');
+  assert(topShape('|', '"two"')['kind'] == 'string');
+  final repeated = topShape('OR{2}', '7');
+  assert(repeated['kind'] == 'array');
+  assert((repeated['element']! as Map<String, Object?>)['kind'] == 'unknown');
+  final declared = topShape('OR{2}', '7', exit: ' E { return(["done"]) }');
+  assert((declared['element']! as Map<String, Object?>)['kind'] == 'string');
+}
+```
+
 ### Observed result shapes in Lua
 
 An action can return before the exit hook runs. The observed execution

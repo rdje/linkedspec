@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reproduce Dart static and observed shape behavior through the native parser.
+Reconcile Dart observed result and shared-slot shapes.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.4.7 correlates named Rust selectors with their resolved slots.
+JULIA-STARTUP-READING.2.16.8.5.1 reconciles Dart static action shapes.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.5 reproduces and repairs Dart semantic shape gaps.
+JULIA-STARTUP-READING.2.16.8.5.2 restores conservative Dart execution-observation shapes.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.5.1 — Reports common Dart action defaults and retains repetition arrays and known exits.
 - JULIA-STARTUP-READING.2.16.8.4.7 — Retains exact indexed relationships and observations for Rust named selectors.
 - JULIA-STARTUP-READING.2.16.8.4.6 — Preserves exact Rust source spans and indices for grouped regex declarations.
 - JULIA-STARTUP-READING.2.16.8.4.5 — Admits Rust structural slots and reconciles partial ordered results.
@@ -26,7 +27,6 @@ JULIA-STARTUP-READING.2.16.8.5 reproduces and repairs Dart semantic shape gaps.
 - JULIA-STARTUP-READING.2.16.8.3.3 — Accepts exact Lua direct slot events and rejects unrelated selectors.
 - JULIA-STARTUP-READING.2.16.8.3.2 — Reconciles compatible Lua returns and slot shapes on both hosts.
 - JULIA-STARTUP-READING.2.16.8.3.1 — Reports common Lua static defaults and retains repetition arrays on both hosts.
-- JULIA-STARTUP-READING.2.16.8.7 — Keeps Perl named regex source and resolved selection in static and observed queries.
 - JULIA-STARTUP-READING.2.16.8.6 — Admits native direct-edge slot events while preserving static queries and topology validation.
 - JULIA-STARTUP-READING.2.16.8.2 — Uses compatible lifecycle and slot evidence for Perl observed value shapes.
 - JULIA-STARTUP-READING.2.16.8.1 — Reports conservative Perl defaults for mixed action branches and keeps repetition arrays.

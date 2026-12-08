@@ -3,12 +3,91 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:linkedspec_dart/linkedspec_dart.dart'
+    show LinkedSpecRuntimeEngine, compileSpec, parseSpec, validateSpec;
 import 'package:linkedspec_dart/src/semantic/semantic_index.dart';
 import 'package:test/test.dart';
 
 import 'semantic_entry_fixture.dart';
 
 void main() {
+  test('Dart rule defaults compare every compatible action shape', () {
+    final actual = <String>[];
+    final expected = <String>[];
+    for (final (mode, first, second, input, value, shape, exit) in [
+      ('|', '"one"', '7', 'y', 7, 'unknown', ''),
+      ('|', '1', '7', 'y', 7, 'number', ''),
+      ('|', '"one"', 'match_text()', 'y', 'y', 'unknown', ''),
+      ('|', 'match_text()', '7', 'y', 7, 'unknown', ''),
+      (
+        '|',
+        '[["one"]]',
+        '[[7]]',
+        'y',
+        [
+          [7],
+        ],
+        'unknown',
+        '',
+      ),
+      (
+        '|',
+        '[[1]]',
+        '[[7]]',
+        'y',
+        [
+          [7],
+        ],
+        'array/array/number',
+        '',
+      ),
+      ('OR{2}', '"one"', '7', 'yy', [7, 7], 'array/unknown', ''),
+      ('OR{2}', '1', '7', 'yy', [7, 7], 'array/number', ''),
+      (
+        'OR{2}',
+        '"one"',
+        '7',
+        'yy',
+        ['done'],
+        'array/string',
+        ' E { return(["done"]) }',
+      ),
+    ]) {
+      final source =
+          'Top::$mode\n'
+          ' /x/ -> Top[0] { return($first) }\n'
+          ' /y/ -> Top[1] { return($second) }\n$exit\n';
+      final parsed = parseSpec(source);
+      validateSpec(parsed);
+      final result = LinkedSpecRuntimeEngine(compileSpec(parsed)).parse(input);
+      expect(result.value, value, reason: 'native result for $source');
+
+      final index = SemanticIndex.fromSource(
+        source,
+        options: const SemanticIndexOptions(
+          logicalName: 'action-shapes.spec',
+          sourceDetailCeiling: SemanticSourceDetail.none,
+        ),
+      );
+      final response = index.query(
+        SemanticQuery(
+          operation: SemanticQueryOperation.get,
+          subjects: const ['rule:Top'],
+        ),
+      );
+      expect(response.ok, isTrue);
+      final kinds = <String>[];
+      var current = response.records.single.facts['value_shape'];
+      while (current is Map<String, Object?>) {
+        kinds.add(current['kind']! as String);
+        current = current['element'];
+      }
+      actual.add(kinds.join('/'));
+      expected.add(shape);
+    }
+    expect(actual, expected);
+  });
+
   test('compiled graph projection deep-equals the neutral oracle', () {
     expect(
       _materializeSources(_projection('graph', SemanticSourceDetail.text)),

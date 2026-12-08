@@ -26,6 +26,7 @@ answers:
   - "does Dart semantic index construction parse and compile source"
   - "what does Dart semantic compilation snapshot expose"
   - "what happens when Dart semantic compilation fails"
+  - "how does Dart infer the default shape of mixed action branches"
   - "how does Dart retain generated semantic plan input"
   - "does Dart semantic index construction execute target spec"
   - "is the Dart semantic source outcome foundation complete"
@@ -364,3 +365,18 @@ records before observation and distinguish repeated lifecycle occurrences.
 Detached mutation and textual forbidden-owner assertions supplement those fixtures.
 All 24 selected tests and semantic 6/20/128 pass; prior query and source-correlation
 defects remain open, with no new API claim.
+
+## December 8 Dart action defaults
+
+At `91d7bbb7c`, mixed native action branches can return 7 while the
+static rule reports a string. `_semanticRuleValueShape` formerly took the
+first known action value. `.2.16.8.5.1` uses `_semanticCommonShape` across
+all actions. It compares nested descriptors and retains the explicit
+repetition array and known `E` default. The static graph suite's
+`Dart rule defaults compare every compatible action shape` test compares
+nine native results with their public shapes.
+
+The paired runtime probe also confirmed wrong observed lifecycle/shared-slot
+shapes, static constructor rejection for named and filtered positions, and
+derivation rejection for direct, structural, and grouped observations. The
+individual repairs are assigned in `.2.16.8.5.2` through `.5.7`.
