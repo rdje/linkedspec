@@ -257,8 +257,9 @@ sub _build_or_bcode_choice_body {
 sub _build_or_acode_variant {
     my (%args) = @_;
     my $acodes_ref = $args{acodes_ref};
-    return undef unless ref($acodes_ref) eq 'ARRAY' && @$acodes_ref;
-    return {
+    my $has_acodes = ref($acodes_ref) eq 'ARRAY' && @$acodes_ref;
+    return undef unless $has_acodes || $args{local_regexes};
+    my $ir = {
         kind       => 'or_acode',
         label      => $args{label},
         cursor_policy => $args{cursor_policy} // 'seek',
@@ -266,6 +267,13 @@ sub _build_or_acode_variant {
         lxcode     => $args{lxcode}   // '',
         acodes_ref => $acodes_ref,
     };
+    if ($args{has_rule_end}) {
+        $ir->{has_rule_end} = 1;
+        $ir->{ecode} = $args{ecode} // '';
+        $ir->{lecode} = $args{lecode} // '';
+    }
+    $ir->{local_regexes} = $args{local_regexes} if $args{local_regexes};
+    return $ir;
 }
 
 sub _build_or_bcode_variant {
@@ -405,6 +413,15 @@ sub _linkedre_or_expr {
         : "LinkedRE::or(\$STRING, \$\$descr{dependency_regex_map}{$label}, \$info)";
 }
 
+sub _linkedre_local_choice_expr {
+    my ($ir) = @_;
+    my $cursor_policy = _quote_perl_string($ir->{cursor_policy});
+    my $regexes = join(', ', map { B::perlstring("$_") } @{$ir->{local_regexes}});
+    return "do { use feature 'state'; "
+        . "state \$__ls_local_regex = LinkedRE::oredRE(map { qr/\$_/ } ($regexes)); "
+        . "LinkedRE::or(\$STRING, \$__ls_local_regex, $cursor_policy, \$info) }";
+}
+
 sub _dependency_ref_expr {
     my (%args) = @_;
     my $label = $args{label};
@@ -521,6 +538,7 @@ sub _build_acodes_dispatch_block {
     my $trace_enabled = $args{trace_enabled} ? 1 : 0;
     my $label = $args{label};
     my $handler_kind = $args{handler_kind};
+    my $match_index_expr = $args{match_index_expr} // '$$minfo{index}';
     my $once   = 0;
     my $idx    = 0;
     my $acodes = '';
@@ -535,9 +553,9 @@ sub _build_acodes_dispatch_block {
             label => $label,
             handler_kind => $handler_kind,
             branch => 'acode_index_' . $expected_idx,
-            taken_expr => '$$minfo{index} == ' . $expected_idx,
+            taken_expr => $match_index_expr . ' == ' . $expected_idx,
             meta => [
-                [ match_index => '$$minfo{index}' ],
+                [ match_index => $match_index_expr ],
                 [ pos => 'pos($$STRING)' ],
             ],
             details_expr => 'sub { ' . _quote_perl_string('expected_index=' . $expected_idx) . ' }',
@@ -854,8 +872,7 @@ sub _emit_default_local_handler {
     my ($ir) = @_;
     my $label = $ir->{label};
     my $quoted_label = _quote_perl_string($label);
-    my $cursor_policy = _quote_perl_string($ir->{cursor_policy});
-    my $regexes = join(', ', map { B::perlstring("$_") } @{$ir->{local_regexes}});
+    my $match_expr = _linkedre_local_choice_expr($ir);
     # The progress marker spans authored hooks, so choose an unused spelling.
     my $authored_code = join("\n", @{$ir}{qw(_source_preamble lscode lecode itcode excode lxcode ecode)});
     my %used_names = map { $_ => 1 } $authored_code =~ /\b(__ls_before_attempt(?:_[0-9]+)?)\b/g;
@@ -889,14 +906,12 @@ sub _emit_default_local_handler {
     );
 
     return <<"PERL";
- use feature 'state';
  my $before_attempt;
  LINKEDSPEC_LOCAL_SCAN: while (1) {
   $before_attempt = pos(\$\$STRING) // 0;
   $ir->{lscode}
   {
-   state \$__ls_local_regex = LinkedRE::oredRE(map { qr/\$_/ } ($regexes));
-   my \$minfo = LinkedRE::or(\$STRING, \$__ls_local_regex, $cursor_policy, \$info);
+   my \$minfo = $match_expr;
    $match_trace
    last LINKEDSPEC_LOCAL_SCAN unless \$minfo;
    $slot_trace$lmatch
@@ -1386,13 +1401,16 @@ sub _emit_or_acode_handler {
     my $label      = $ir->{label};
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
-    my $match_expr = _linkedre_or_expr(%$ir, label => $label);
-    my $lxcode     = _recognition_miss_statement($label) . ($ir->{lxcode} || 'return undef');
+    my $match_expr = $ir->{local_regexes}
+        ? _linkedre_local_choice_expr($ir) : _linkedre_or_expr(%$ir, label => $label);
+    my $miss      = _recognition_miss_statement($label);
+    my $lxcode    = $miss . ($ir->{lxcode} || 'return undef');
     my $acodes     = _build_acodes_dispatch_block(
         $ir->{acodes_ref},
         label => $label,
         handler_kind => $handler_kind,
         trace_enabled => $trace_enabled,
+        $ir->{has_rule_end} ? (match_index_expr => '$LINDEX') : (),
     );
     # OR extraction also shares handler scope with the preamble declarations.
     my $lmatch = _build_lmatch_extraction(
@@ -1418,6 +1436,7 @@ sub _emit_or_acode_handler {
         label => $label,
         handler_kind => $handler_kind,
         selection_role => 'choice',
+        local_regexes => $ir->{local_regexes},
     );
     my $lx_trace = _trace_branch_statement(
         enabled => $trace_enabled,
@@ -1431,6 +1450,27 @@ sub _emit_or_acode_handler {
         ],
         details_expr => 'sub { "no regex match; executing LX/default miss path" }',
     );
+    if ($ir->{has_rule_end}) {
+        return <<"PERL";
+ if (do {
+   my \$minfo = $match_expr;
+   $match_trace
+   if (\$minfo) {
+    $slot_trace$lmatch
+   }
+   defined \$minfo;
+ }) {
+  $acodes
+  $ir->{lecode}
+ } else {
+  $lx_trace
+  $miss$ir->{lxcode}
+ }
+ $ir->{ecode}
+ return undef;
+PERL
+    }
+
     return '
 
  my $minfo = ' . $match_expr . ';

@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — finalize Perl single-choice regex rules
+
+Perl `|` rules run `E` after an accepted slot's action and `LE`, or after
+`LX` on a miss. Local regexes supply the choice for rules with zero edges.
+
 ## 2026-12-08 — finalize non-repeating Perl AND at rule scope
 
 An `E` block after a regex now finalizes the completed Perl AND rule.

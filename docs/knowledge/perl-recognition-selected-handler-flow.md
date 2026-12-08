@@ -91,6 +91,11 @@ the graph inspects effects before the terminal.
 on a miss or on a matched iteration with no cursor advance. Both paths enter
 `EX`, `LX`, and `E`, so the same terminal and effect checks apply.
 
+`SESSION-STARTUP-READING.27.2.10.1` checks a single-choice rule with `E`
+through its actual action and `LE` on the match path, or `LX` on the miss
+path. Both continuations enter `E`. Earlier explicit returns keep their
+own transaction terminal requirements.
+
 ## Focused behavioral evidence
 
 The authored consumer covers unused E authority, missing failure terminals,

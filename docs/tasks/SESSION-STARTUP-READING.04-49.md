@@ -584,10 +584,33 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: Pending after .27.2.7 and regex-adjacent E.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10`
-  Status: `pending`
+  Status: `active`
   Goal: Restore regex-adjacent E in Perl OR and repeated modes.
   Acceptance: Test each affected handler. `.27.1` shows OR treating E as a slot action. Preserve repetition minima and phase order.
-  Verification: Pending after non-repeating AND.
+  Verification: Single-choice E focused checks pass. Legacy miss and repeated E remain.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.10.1`
+  Status: `done`
+  Goal: Restore rule-level E in Perl single-choice regex rules.
+  Activation commit: `e748022e30d4fce05638db6268e480c389357610`.
+  Verification tier: `focused`
+  Focused checks: Local and action slot choice, miss, early return, recognition, fresh source and book.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Preserve choice order and route E after the actual slot or miss phases.
+  Verification: Eight REDs, then 73 passing groups and six matching peer fixtures.
+  Commit: `SESSION-STARTUP-READING.27.2.10.1: finalize Perl single-choice regex rules`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get executes adjacent E as an action.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR and OR emission omit rule exit.
+  - [x] **FIX** — Select a real slot and finalize at rule scope.
+  - [x] **NO REGRESSION** — Native, fresh, LX, action returns and recognition.
+  - [x] **LOCKSTEP** — Book and Knowledge.
+- ID: `SESSION-STARTUP-READING.27.2.10.2`
+  Status: `pending`
+  Goal: Correct fake selection evidence after a legacy OR LX fallthrough.
+  Acceptance: On `y`, old `|` with `/x/` and falling-through LX returns action value 2 at cursor 0 but emits slot 0. Keep the compatibility value while validating actual selection and recognition.
+  Verification: Pending after .10.1.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
@@ -1314,12 +1337,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification tier: `focused`
   Focused checks: Public CLI/Core RED/GREEN; exact source/scalar-span retention and nonempty/forged-argument rejection; native/serde/generated-plan/emitted Rust mutation routes; unchanged neutral mutation checker; direct core/runtime regressions, book, Knowledge, memory, histories, doctrines and diff.
   Canonical trigger: Parent .47.3 runs canonical closeout after .47.1/.47.2; this focused leaf preserves frozen authority and format.
-  Acceptance: Accept semantically empty parentheses with exact supplied ActionIR/source-AST text and scalar spans; outer whole-spec capture belongs to .47.2; retain nonempty-argument rejection and corrupted-carrier validation through native and supported reconstructed/generated routes. Reconcile public teaching without normalization or a contract rewrite.
-  Verification: PASS: 201 core library tests, 4 diagnostic groups, 5 rule-code rejection groups, 179 runtime library tests and 12 mutation contract tests. Seven whitespace spellings retain exact supplied action source/scalar spans; seven nonempty syntax cases and eight forged projections reject. Native, serde, generated-plan and independently compiled emitted execution agree. Six rebuilt-native controls pass; neutral 4/14/5 syntax and 167+592 mutations pass with byte-identical authority. Book, formatting and public no-drift checks pass; normal governance hooks govern landing. Initial corrected RED rejects the frozen whitespace case with mutation_call_invalid. First post-fix whole-spec run had 179 library/11 mutation passes and one CRLF-retention failure; .47.2 retains that evidence and its unweakened expectation. .47.1 isolates compiler fidelity via public caller-supplied SpecFile action code. Logs: .linkedspec-data/scratch/mutation-arguments47/.
+  Acceptance: Accept empty arguments with exact action source and spans. Preserve rejection for nonempty and forged inputs.
+  Verification: Seven whitespace spellings retain source and spans; seven nonempty cases and eight forged projections reject. Native, reconstructed and generated routes agree. Rust 201 core and 179 runtime tests pass. `.47.2` owns CRLF retention. Exact RED/GREEN, compatibility counts and proof paths: `e748022e3:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.47.1 - accept empty mutation argument whitespace`
-  - [x] **REPRODUCE / ISSUE** — Native LinkedSpec CLI --trace low succeeds only for (); three semantically empty spellings wrongly stop at compile:error/exit1. Two nonempty controls correctly reject; all six finish in1.20–1.21seconds.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Public compile rejects the unchanged neutral insignificant_whitespace case as receiver_mutation_serialized_state_invalid, reason mutation_call_invalid. compiler.rs::validate_receiver_mutation_block compares the projected args span to literal ().
-  - [x] **FIX** — Require opening/closing parentheses and a trim-empty interior through is_empty_argument_list; validate the original span projection without modifying source or coordinates.
+  - [x] **REPRODUCE / ISSUE** — Native CLI rejects whitespace-only arguments.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The compiler compares the argument span to literal `()`.
+  - [x] **FIX** — Require a trim-empty interior and retain the original span.
   - [x] **ADDRESSED (verified)** — Native, reconstructed and generated carriers agree on values and source/spans for the whitespace matrix; negative mutation controls reject.
   - [x] **NO REGRESSION** — Neutral authority remains byte-identical; focused Rust mutation and direct-dependent tests pass, with prior known .58/.59 exceptions remaining separately owned.
   - [x] **LOCKSTEP** — Rust integration/book, Knowledge and live roadmap/task pointers accurately describe the verified repair and next frontier.

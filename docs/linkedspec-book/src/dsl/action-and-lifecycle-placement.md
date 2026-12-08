@@ -1495,7 +1495,10 @@ MaybeName:|
  }
 ```
 
-In regex-driven single-choice handlers, use `LX { ... }` to deliberately shape the local failure value. Omit it to retain the default `undef` failure. The blind-OR placement above has its own success/default behavior.
+In regex-driven single-choice handlers, `LX { ... }` can supply the failure
+value. An authored `E` can supply the value after `LX` falls through.
+The default miss value is null. The blind-OR placement above has its own
+success/default behavior.
 
 In Rust, Dart, Julia, PUC Lua and LuaJIT, a required match failure in a non-repeating
 AND action rule finishes through `LX`. An explicit `LX` return supplies the
@@ -1706,6 +1709,20 @@ Input `xx` returns `[["x","x"],"x",2]`. Input `y` returns `[[],null,0]`.
 When a parent edge selects a child slot, the child's local scan starts
 at the cursor left by that entry match. `entry_text()` retains the incoming
 match throughout the rule.
+
+A regex-driven Perl `|` rule can finalize after a single choice. On a
+match, the selected action and `LE` run before `E`. On a miss, `LX` runs
+before `E`. An explicit return from the action or `LX` ends the rule early.
+When the rule has zero outgoing edges, its local regex slots supply the
+candidates.
+
+```spec
+Top::|
+ /x/
+ E { return([match_text(),cursor_pos()]) }
+```
+
+Input `xx` returns `["x",1]`. Input `y` returns `[null,0]`.
 
 Example:
 

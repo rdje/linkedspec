@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `3d3342b7322a5f10faff07600c48a1573c1ca88c` — clean activation for Perl AND finalizer placement.
-- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.8`, subject `SESSION-STARTUP-READING.27.2.8: finalize non-repeating Perl AND at rule scope`.
-- active_work_unit: `SESSION-STARTUP-READING.27.2.10` owns Perl OR and repeated-mode regex-adjacent E.
+- activation_commit: `e748022e30d4fce05638db6268e480c389357610` — clean activation for Perl single-choice finalization.
+- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.10.1`, subject `SESSION-STARTUP-READING.27.2.10.1: finalize Perl single-choice regex rules`.
+- active_work_unit: `SESSION-STARTUP-READING.27.2.10.2` owns phantom OR selection and recognition evidence.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Compare regex-adjacent E across Perl OR and repeated-mode handlers, then own the first bounded mode repair. Bare local matching remains .27.2.9 and per-regex I result isolation remains .14.2.
+- next_action: Reproduce the legacy OR LX fallthrough through native and emitted observation. Preserve its compatibility value while correcting selection and recognition evidence. Repeated-mode E remains under .27.2.10.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E, Default finalization, and regex-adjacent E scope. Grouped Julia routes are in `docs/knowledge/julia-semantic-authored-selector-gap.md`. Julia .2.18.2 and .2.16.2 still require canonical receipts. Startup .14.2 owns Perl result isolation and Julia .2.16.10/.11 own repeated Perl LX and child entry. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

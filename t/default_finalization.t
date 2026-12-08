@@ -281,4 +281,77 @@ SPEC
     }
 };
 
+my $single_choice_local = <<'SPEC';
+Top::|
+ I { seen = [] }
+ LS { push(seen, "LS") }
+ LE { push(seen, "LE") }
+ LX { push(seen, "LX") }
+ /x/
+ E { return([copy(seen),match_text(),cursor_pos()]) }
+SPEC
+check_finalization('single-choice local E follows the selected slot or miss', $single_choice_local, [
+    ['xx', [['LE'],'x',1], 1, [['Top','Top',0,1]]],
+    ['yx', [['LE'],'x',2], 2, [['Top','Top',0,2]]],
+    ['y', [['LX'],undef,0], 0, []],
+]);
+
+my $single_choice_prefix = <<'SPEC';
+Top::|
+ E { return([match_text(),cursor_pos()]) }
+ /x/
+SPEC
+check_finalization('single-choice E can precede its local regex', $single_choice_prefix, [
+    ['x', ['x',1], 1, [['Top','Top',0,1]]],
+    ['y', [undef,0], 0, []],
+]);
+
+my $single_choice_action_return = <<'SPEC';
+Top::|
+ /x/
+ E { return("END_VALUE") }
+ -> Top[0] { return("ACTION_VALUE") }
+SPEC
+check_finalization('single-choice action return bypasses rule E', $single_choice_action_return, [
+    ['x', 'ACTION_VALUE', 1, [['Top','Top',0,1]]],
+    ['y', 'END_VALUE', 0, []],
+]);
+
+my $single_choice_action = <<'SPEC';
+Top::|
+ I { seen = []; set(minfo, "author_binding") }
+ LE { push(seen, "LE") }
+ /x/
+ E { return([copy(seen),match_text(),cursor_pos()]) }
+ -> Top[0] { push(seen, minfo) }
+SPEC
+check_finalization('single-choice E follows action and LE', $single_choice_action, [
+    ['x', [['author_binding','LE'],'x',1], 1, [['Top','Top',0,1]]],
+    ['y', [[],undef,0], 0, []],
+]);
+
+my $single_choice_lx_return = <<'SPEC';
+Top::|
+ LX { return("LX_VALUE") }
+ /x/
+ E { return("END_VALUE") }
+SPEC
+check_finalization('single-choice LX return bypasses rule E', $single_choice_lx_return, [
+    ['x', 'END_VALUE', 1, [['Top','Top',0,1]]],
+    ['y', 'LX_VALUE', 0, []],
+]);
+
+my $single_choice_ties = <<'SPEC';
+Top::|
+ /(?<letter>x)/
+ /x/
+ /a/
+ E { return([match_text(),match_group(0),cursor_pos()]) }
+SPEC
+check_finalization('single-choice local alternatives keep seek and tie order', $single_choice_ties, [
+    ['ax', ['a',undef,1], 1, [['Top','Top',2,1]]],
+    ['yx', ['x','x',2], 2, [['Top','Top',0,2]]],
+    ['z', [undef,undef,0], 0, []],
+]);
+
 done_testing();

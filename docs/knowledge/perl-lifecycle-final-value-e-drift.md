@@ -20,6 +20,22 @@ reverify: "Run the focused Default and AND finalizer tests and the managed lifec
 
 # Perl Lifecycle Final-Value / E Drift
 
+## December 8 single-choice OR finalization
+
+`.27.2.10.1` keeps `E` at rule scope for Perl `|` rules. Local regexes
+supply the candidates for a rule with zero edges. When action edges exist,
+their selected slots drive the choice. A match runs its action and `LE`
+before `E`. A miss runs `LX` before `E`. An explicit action or `LX` return
+ends the rule at that point.
+
+The original route made a missed `/x/` publish slot `0` at position `0`
+after `LX` fell through, then dispatched regex-adjacent `E` as an action.
+The repaired E route emits a slot event only after an actual match. The
+same legacy fallthrough in a rule with no `E` still returns action value
+`2` on `y` and publishes that phantom slot. `.27.2.10.2` owns the observable
+event and recognition follow-up. Its source is the `OR custom LX falls
+through` case in `t/recognition_handler_effects.t`.
+
 ## December 8 rule end after non-repeating AND regex declarations
 
 `.27.2.8` keeps `E` at rule scope in explicit and compact non-repeating Perl

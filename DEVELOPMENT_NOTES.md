@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize Perl single-choice regex rules
+
+The Perl `|` handler routes `E` through rule scope and reports a selected
+slot only for a match on this path. It preserves action and LX early
+returns. `.27.2.10.2` owns phantom observations in the older no-E route.
+All 73 focused groups pass and six fixtures agree with Dart and Julia.
+The compacted Rust task notes retain their full text in `e748022e3`.
+
 ## 2026-12-08 — finalize non-repeating Perl AND at rule scope
 
 RuleIR retains `E` at rule scope and selects the existing structural AND

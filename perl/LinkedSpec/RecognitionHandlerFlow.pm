@@ -31,6 +31,11 @@ sub build {
   for my $phase (reverse @{$ir->{empty_body_phases}}) {
    $body = $self->_phase($phase, $body);
   }
+ } elsif ($kind eq 'or_acode' && $ir->{has_rule_end}) {
+  my $end = $self->_phase('ecode', 0);
+  my $matched = $self->_actions($self->_phase('lecode', $end));
+  my $miss = $self->_phase('lxcode', $end);
+  $body = $self->_node(next => [$matched, $miss]);
  } elsif ($kind eq 'default' || $kind eq 'or_acode') {
   my $match = $self->_node(next => []);
   my $tail = $kind eq 'default' ? $self->_phase('lecode', $match) : 0;
