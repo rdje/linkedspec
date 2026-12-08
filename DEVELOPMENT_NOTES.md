@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — stop exhausted Perl repeated choices
+
+REP_ACODE now uses one exhaustion path with and without E. The runtime
+stops on a miss or a stationary iteration and checks the cap before
+entry. Recognition analysis uses the same exits. All 88 focused groups
+pass. Four fixtures agree with Dart and Julia. The exact book example
+returns one action at cursor 0. Full older task notes remain at `2c57256bd`.
+
 ## 2026-12-08 — finalize repeated Perl OR rules
 
 RuleIR gives local and action choices the same rule-level E. REP_ACODE

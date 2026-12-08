@@ -13,6 +13,7 @@ answers:
   - "can a Perl OR LX fallback report a false recognition match"
   - "does Perl repeated OR run E once after meeting the minimum"
   - "can a partial Perl repeated choice report successful recognition"
+  - "does a Perl repeated OR without E stop on zero progress"
 date: 2026-09-24
 status: current
 tags: [perl-reference, lifecycle, generated-handlers, mdbook, SPEC-LANG-REFERENCE]
@@ -42,8 +43,22 @@ its consumed cursor are retained before any authored rollback.
 An authored `E` now follows `EX` on a qualifying exhaustion when `EX` falls
 through. The old fallthrough added a fake third slot at cursor 2 on `xx`.
 At a finite maximum, Perl still enters `E` directly; Dart and Julia run
-`EX` first. `.27.2.10.4` owns remaining EX exit differences, including the
-legacy path without `E`.
+`EX` first. `.27.2.10.4.2` owns this EX timing difference.
+
+## December 8 exhaustion without E in Perl repeated choice
+
+Before `.27.2.10.4.1`, `OR{1,2}` with `/x/` and an `EX` that changed the
+action's marker returned `["ACTION","EXIT"]` on `x`. The second result and
+second slot event came from falling into the action after a matcher miss.
+The repaired handler stops the loop before EX and returns `["ACTION"]`.
+
+With `/x?/` on `y`, native and freshly emitted word `OR` previously
+selected at positions 0 and 1 and returned two items. The loop retried
+`LinkedRE::or` after a successful zero-width match, and its Perl `/gcp`
+matcher could advance the next empty search. The runtime now stops after
+the first non-advancing iteration. Its accepted slot remains visible;
+its value contributes only if the minimum is met. A zero maximum bypasses
+the loop and returns an empty collection for the action-rule fixture.
 
 ## December 8 single-choice OR finalization
 

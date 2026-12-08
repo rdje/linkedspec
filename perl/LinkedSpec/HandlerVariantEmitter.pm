@@ -1952,13 +1952,11 @@ sub _emit_rep_acode_handler {
     my $local_regexes = $ir->{local_regexes};
     my $match_expr = $local_regexes
         ? _linkedre_local_choice_expr($ir) : _linkedre_or_expr(%$ir, label => $label);
-    my $has_finalizer = length($ir->{ecode} // '');
     my $min        = $ir->{rep_min};
     my $max        = $ir->{rep_max};
     my $lscode     = $ir->{lscode} || '';
     my $lecode     = $ir->{lecode} || '';
     my $default_result = $local_regexes ? 'return undef;' : 'return \@' . $label . '_collect;';
-    my $excode     = $ir->{excode} || $default_result;
     my $itcode     = $ir->{itcode} || ($local_regexes ? '' : 'push @' . $label . '_collect, $' . $label . ';');
     my $gap_ex = $ir->{capture_gaps}
         ? 'LinkedSpec::InterMatchGapRuntime::install_tail($descr, $STRING, '
@@ -2001,16 +1999,15 @@ sub _emit_rep_acode_handler {
         $transformed =~ s/\breturn\s+/"\$" . $label . " = "/eg;
         push @acodes_transformed, $transformed;
     }
-    my $match_index = $has_finalizer ? '$LINDEX' : '$$minfo{index}';
     my $acodes = _build_acodes_dispatch_block(
         \@acodes_transformed,
         label => $label,
         handler_kind => $handler_kind,
         trace_enabled => $trace_enabled,
-        match_index_expr => $match_index,
+        match_index_expr => '$LINDEX',
     );
     my $lmatch = _build_lmatch_extraction(
-        label => $label, handler_kind => $handler_kind, reuse_preamble_locals => $has_finalizer,
+        label => $label, handler_kind => $handler_kind, reuse_preamble_locals => 1,
     );
     my $loop_enter_trace = _trace_branch_statement(
         enabled => $trace_enabled,
@@ -2064,7 +2061,7 @@ sub _emit_rep_acode_handler {
         taken_expr => '1',
         meta => [
             [ loop_count => '$ccount' ],
-            [ match_index => $match_index ],
+            [ match_index => '$LINDEX' ],
             [ rep_min => '$min' ],
             [ rep_max => '$max' ],
             [ pos => 'pos($$STRING)' ],
@@ -2079,8 +2076,9 @@ sub _emit_rep_acode_handler {
         selection_role => 'choice',
         local_regexes => $local_regexes,
     );
-    my $max_continue_condition = _trace_branch_condition(
+    my $max_continue_trace = _trace_branch_statement(
         enabled => $trace_enabled,
+        indent => '    ',
         label => $label,
         handler_kind => $handler_kind,
         branch => 'max_continue',
@@ -2095,83 +2093,51 @@ sub _emit_rep_acode_handler {
     );
 
     my $miss = _recognition_miss_statement($label);
-    my $loop = 'while(1)';
-    my $miss_exit = "$gap_ex\n$excode";
-    my $match_open = '';
-    my $match_close = '';
-    my $progress_cutoff = '';
-    my $eligible_exit = '';
-    if ($has_finalizer) {
-        my $before_attempt = _before_attempt_variable($ir);
-        $loop = 'LINKEDSPEC_REPEATED_CHOICE: while($max)';
-        $match_open = 'my ' . $before_attempt . ' = pos($$STRING) // 0; {';
-        $match_close = '}';
-        $miss_exit = 'last LINKEDSPEC_REPEATED_CHOICE;';
-        $progress_cutoff = 'last if (pos($$STRING) // 0) <= ' . $before_attempt . ';';
-        $eligible_exit = <<"PERL";
+    my $before_attempt = _before_attempt_variable($ir);
+
+    return <<"PERL";
+   my \$min = $min;
+   my \$max = $max;
+   my \@${label}_collect;
+   my \$ccount = 0;
+
+   LINKEDSPEC_REPEATED_CHOICE: while (\$ccount < \$max) {
+    $loop_enter_trace
+    my $before_attempt = pos(\$\$STRING) // 0;
+    {
+     my \$minfo = $match_expr;
+     unless ($match_condition) {
+      last LINKEDSPEC_REPEATED_CHOICE if $miss_min_condition;
+      ${miss}return undef;
+     }
+     $slot_trace$lmatch
+     $gap_candidate
+    }
+
+    $gap_ls
+    $lscode
+    $gap_edge
+    $acodes
+    $gap_le
+    $lecode
+    $gap_commit
+    $iteration_success_trace
+    ++\$ccount;
+    $gap_it
+    $itcode
+    $max_continue_trace
+    last if (pos(\$\$STRING) // 0) <= $before_attempt;
+   }
+
    if (\$ccount < \$min) { ${miss}return undef; }
    if (\$ccount < \$max) {
     $gap_ex
     $ir->{excode}
    }
+   $gap_e
+   $ir->{ecode}
+   $default_result
 PERL
-    }
-
-    return '
-
-   my $min=' . $min . ';
-   my $max=' . $max . ';
-   my @' . $label . '_collect;
-   my $ccount = 0;
-
-   ' . $loop . ' {
-' . $loop_enter_trace . '
-    ' . $match_open . '
-    my $minfo = ' . $match_expr . ';
-    unless(' . $match_condition . ') {
-     if (' . $miss_min_condition . ') {
-      ' . $miss_exit . '
-     } else {
-      ' . $miss . 'return undef;
-     }
-    }
-' . $slot_trace . '
-' . $lmatch . '
-
-    ' . $gap_candidate . '
-    ' . $match_close . '
-
-    ' . $gap_ls . '
-
-    ' . $lscode . '
-
-    ' . $gap_edge . '
-
-    ' . $acodes . '
-
-    ' . $gap_le . '
-
-    ' . $lecode . '
-
-    ' . $gap_commit . '
-' . $iteration_success_trace . '
-
-    ++$ccount;
-
-    ' . $gap_it . '
-
-    ' . $itcode . '
-
-    last unless ' . $max_continue_condition . ';
-    ' . $progress_cutoff . '
-   }
-
-   ' . $eligible_exit . '
-   ' . $gap_e . '
-
-   ' . ($ir->{ecode} // '') . '
-   ' . $default_result . '
- ';
 }
 
 #===========================================================================

@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — stop exhausted Perl repeated choices
+
+Perl repeated action rules collect results only for actual choices. `EX`
+fallthrough ends the scan, a zero maximum tries no choices, and an
+iteration that leaves the cursor stationary ends the scan.
+
 ## 2026-12-08 — finalize repeated Perl OR rules
 
 Repeated regex choices run `E` at rule scope after successful completion.

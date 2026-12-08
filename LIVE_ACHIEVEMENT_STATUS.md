@@ -6,14 +6,15 @@ Restore rule-level Perl finalization across lifecycle handlers.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.3 finalizes repeated Perl OR rules at rule scope.
+SESSION-STARTUP-READING.27.2.10.4.1 stops repeated Perl choices at exhaustion, zero progress or the maximum.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.10.4 checks the remaining Perl repeated-choice EX exit defects.
+SESSION-STARTUP-READING.27.2.10.4.2 compares the EX hook at the maximum with the portable continuation contract.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.10.4.1 — Reports and collects real iterations through EX fallthrough.
 - SESSION-STARTUP-READING.27.2.10.3 — Finalizes repeated Perl choices and reports actual minima.
 - SESSION-STARTUP-READING.27.2.10.2 — Keeps fallback values and reports actual matches.
 - SESSION-STARTUP-READING.27.2.10.1 — Finalizes a single Perl regex choice after its match or miss phases.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.10.4 checks the remaining Perl repeated-choice EX e
 - SESSION-STARTUP-READING.27.1 — Reconciles Perl lifecycle routing and preserves public review cases.
 - JULIA-STARTUP-READING.2.18.2.1 — Verifies Julia grouped named selector relations and source through carriers and MCP.
 - JULIA-STARTUP-READING.2.18.1 — Projects named, grouped, numeric and direct Julia edges from typed authored selectors.
-- JULIA-STARTUP-READING.2.16.2.2 — Verifies exact mixed matcher positions through Julia carriers and MCP.
 
 ## History
 

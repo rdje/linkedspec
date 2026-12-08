@@ -446,4 +446,43 @@ check_finalization('recognition rejects a partial repeated choice', $recognize_r
     ['y', [0,0], 0, []],
 ]);
 
+my $repeat_ex_only = <<'SPEC';
+Top::OR{1,2}
+ I { marker = "ACTION" }
+ /x/ -> Top[0] { return(marker) }
+ EX { set(marker,"EXIT") }
+SPEC
+check_finalization('repeated EX fallthrough collects only real slots without E', $repeat_ex_only, [
+    ['x', ['ACTION'], 1, [['Top','Top',0,1]]],
+    ['xx', ['ACTION','ACTION'], 2, $bounded_choice_cases[1][3]],
+    ['y', undef, 0, []],
+]);
+
+my $repeat_explicit_ex_only = <<'SPEC';
+Top::OR{1,2}
+ /x/ -> Top[0] { return("ACTION") }
+ EX { return("EXIT") }
+SPEC
+check_finalization('explicit repeated EX returns on a satisfied exhaustion', $repeat_explicit_ex_only, [
+    ['x', 'EXIT', 1, [['Top','Top',0,1]]],
+    ['y', undef, 0, []],
+]);
+
+my $repeat_zero_bound = <<'SPEC';
+Top::OR{0,0}
+ /x/ -> Top[0] { return("ACTION") }
+SPEC
+check_finalization('zero repetition bound returns the empty collection without E',
+    $repeat_zero_bound, [['x', [], 0, []]]);
+
+my $repeat_zero_width = <<'SPEC';
+Top::OR{1,2}
+ /x?/ -> Top[0] { return("ACTION") }
+SPEC
+check_finalization('repeated choice stops at an ordinary zero-width match without E',
+    $repeat_zero_width, [['y', ['ACTION'], 0, [['Top','Top',0,0]]]]);
+$repeat_zero_width =~ s/\{1,2\}/\{2,3\}/;
+check_finalization('zero progress below a repeated minimum stays a miss without E',
+    $repeat_zero_width, [['y', undef, 0, [['Top','Top',0,0]]]]);
+
 done_testing();

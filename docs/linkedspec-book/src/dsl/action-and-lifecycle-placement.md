@@ -1640,6 +1640,20 @@ An explicit `EX` return supplies the rule value. If `EX` falls through,
 an explicit return keeps the action collection for a rule with action
 edges. A rule with only local regexes returns null in that case.
 
+A regex choice with action edges also stops after a successful iteration
+that leaves the cursor where it began. For example, on input `y`, this rule
+returns `["action"]` at cursor 0 with one selected slot:
+
+```spec
+Top::OR{1,2}
+ /x?/ -> Top[0] { return("action") }
+```
+
+Increasing the minimum to two makes this a miss at cursor 0. A zero
+maximum returns `[]` without selecting a slot. If a matcher exhausts its
+choices after meeting the minimum, an `EX` block without an explicit
+return leaves the collected action results intact.
+
 In Perl, non-repeating AND action handlers run their end block after all
 required slots succeed. The end block can read the last local match:
 

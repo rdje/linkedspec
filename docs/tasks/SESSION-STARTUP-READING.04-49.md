@@ -641,10 +641,34 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Native, fresh, recognition and traces pass.
   - [x] **LOCKSTEP** — Book, Knowledge and the remaining EX owner.
 - ID: `SESSION-STARTUP-READING.27.2.10.4`
-  Status: `pending`
+  Status: `active`
   Goal: Repair remaining Perl repeated-choice EX exit defects.
-  Acceptance: Check legacy EX fallthrough, max/EX placement and existing recognition/zero-progress behavior against the portable contract.
-  Verification: Perl emits an extra slot after falling-through EX; Dart and Julia run EX at the maximum while Perl runs E. Separate from E ownership.
+  Children: `.27.2.10.4.1`, `.27.2.10.4.2`.
+  Acceptance: Correct exhaustion and bound handling, then reconcile maximum EX placement.
+  Verification: Exhaustion and bounds pass. Maximum EX timing remains.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.10.4.1`
+  Status: `done`
+  Goal: Stop repeated Perl OR on exhaustion or progress cutoff without E.
+  Activation commit: `2c57256bd314640da59f879aa6d5b083fa3e81e6`.
+  Verification tier: `focused`
+  Focused checks: Native, fresh, traces, recognition and book.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Preserve authored EX returns and genuine results. Zero bound tries no slots; EX fallthrough adds no phantom iterations.
+  Verification: Seven RED groups; 88 focused groups pass. Four peer fixtures agree.
+  Commit: `SESSION-STARTUP-READING.27.2.10.4.1: stop exhausted Perl repeated choices`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get and emitted source select bogus iterations.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — REP_ACODE can continue past a miss.
+  - [x] **FIX** — Respect exhaustion, zero progress and bounds.
+  - [x] **NO REGRESSION** — Native, fresh, recognition and traces pass.
+  - [x] **LOCKSTEP** — Book and Knowledge.
+- ID: `SESSION-STARTUP-READING.27.2.10.4.2`
+  Status: `pending`
+  Goal: Reconcile maximum EX placement against the portable continuation contract.
+  Acceptance: Review the tested Perl alternatives and portable max/exhaustion paths before changing their semantics.
+  Verification: Pending .4.1.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
@@ -1363,7 +1387,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `done`
   Goal: Align empty mutation arguments and preserve authored source through the Rust parser/compiler pipeline.
   Children: `SESSION-STARTUP-READING.47.1`, `SESSION-STARTUP-READING.47.2`, `SESSION-STARTUP-READING.47.3`
-  Decision: Split inside this active tree after exact CRLF source-retention failure; commit each bounded repair before starting the next. No dirty tree pivot or normalized expectation.
+  Decision: Split after the CRLF retention failure. Full decision in `2c57256bd:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
 - ID: `SESSION-STARTUP-READING.47.1`
   Status: `done`
   Goal: Align Rust parser and compiled validation for whitespace-only mutation argument lists.
@@ -1388,7 +1412,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification tier: `focused`
   Focused checks: Public parse_spec/source-AST LF/CRLF, blank lines, indentation and Unicode; lifecycle/edge/header collection and remainders; Rust component, mutation and source-carrier proof; book, Knowledge, memory, histories, doctrines and diff.
   Canonical trigger: Parent .47.3 closeout; escalate this leaf if repair uncovers broader contract uncertainty.
-  Acceptance: Restore exact accepted block interiors and scalar positions without changing established outer trim or widening multiline-quote/regex-brace syntax; reinstate whole-spec source-fidelity assertions and retain valid execution and rejection controls. Preserve compact-header string values exactly; a native contrast proves two spaces or a tab becomes one space only on the header.
+  Acceptance: Preserve exact accepted block interiors, scalar positions and compact-header strings. Full acceptance: `2c57256bd:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Verification: Rust component and exact source/carrier proof passed. Original RED, prior checks and binary identity: `0a47b6c0d:docs/tasks/SESSION-STARTUP-READING.04-49.md`. See `docs/knowledge/rust-outer-action-source-fidelity.md`.
   Commit: `SESSION-STARTUP-READING.47.2 - retain Rust action source through outer parsing`
   - [x] **REPRODUCE / ISSUE** — Four exact-source groups fail; eight native controls pass.
@@ -1416,15 +1440,15 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Public CLI/Core RED/GREEN; regex flags, LF/CRLF and statement boundaries; exact source/AST, native/serde/generated/emitted routes; relevant Rust core/runtime compatibility, Perl public oracle, book, Knowledge, memory, histories, doctrines and diff.
   Canonical trigger: Ordinary bounded parser repair retains existing regex semantics and formats; no new canonical boundary before a milestone or push.
   Acceptance: Keep regex flags adjacent to the slash and preserve following statement separators, source and spans across carriers. Retain malformed-block rejection from .45.
-  Historical pre-.45 verification: Three native controls return seven. The unflagged regex/newline form returns null with a warning. A separate core rebuild timed out before testing.
+  Pre-.45: Three controls return seven; unflagged regex/newline returns null with a warning.
   Current proof: RED four groups; GREEN five, with 243 core, 397 selected runtime, 22 native and 12 Perl controls passing. The book example returns seven. .86 owns arithmetic/symbol-call gaps and .27 owns no-edge Perl. Exact acceptance, proof counts, binary identity and artifact paths: `3d9f0af53:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: This commit; subject `SESSION-STARTUP-READING.49 - preserve regex statement boundaries`.
-  - [x] **REPRODUCE / ISSUE** — LinkedSpec CLI --trace low and public Get reproduce the three Rust-only newline failures; the untouched core test target reports exact parser errors and a lost identifier statement.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — expr.rs::parse_regex calls skip_whitespace before consuming suffix letters; the following out/flag identifier is consumed. CodeBlock reports the missing separator at byte13, or silently retains only one statement for /x/ followed by flag.
-  - [x] **FIX** — Remove parse_regex whitespace skipping before the unchanged adjacent ASCII suffix loop. Preserve the existing pattern-only carrier; .86 owns the separate symbol-call lookahead.
-  - [x] **ADDRESSED (verified)** — Exact statements/source and native/reconstructed/generated values agree after repair.
-  - [x] **NO REGRESSION** — Focused Rust compatibility and valid/invalid controls pass; separately owned defects remain open.
-  - [x] **LOCKSTEP** — Rust integration/book, Knowledge, roadmap and task/live pointers match the verified boundary.
+  - [x] **REPRODUCE / ISSUE** — CLI trace and Get isolate Rust-only newline failures.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Regex flag scan consumes newline and identifier.
+  - [x] **FIX** — Keep the flag scan adjacent to the slash.
+  - [x] **ADDRESSED (verified)** — Statements, source and carrier values agree.
+  - [x] **NO REGRESSION** — Rust controls pass; separate defects remain owned.
+  - [x] **LOCKSTEP** — Book and Knowledge aligned. Full checklist: `2c57256bd:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
 
 ### Forward reading and confirmed findings preserved by `.31`
 The exact `.3.2.21` canonical candidate stayed frozen while read-only preparation continued. This intake

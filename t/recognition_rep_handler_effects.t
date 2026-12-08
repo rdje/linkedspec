@@ -18,8 +18,6 @@ my @negative = (
  ['unused grouped LS cannot allocate', "Top::AND{0,1}\n /x/\n -> Top[0] { length(input_text()) }\n LS { $open }\n E { $close }", 'recognition_terminal_required'],
  ['positive minimum miss bypasses EX', "Top::OR{1,2} I { $open }\n /x/\n -> Top[0] { length(input_text()) }\n EX { $close return(0) }", 'recognition_terminal_required'],
  ['second iteration reuses terminal', "Top::OR{0,2} I { $open }\n /x/\n -> Top[0] { $close return(7) }\n EX { $close return(0) }", 'recognition_token_reused'],
- ['maximum zero still enters body', "Top::OR{0,0}\n /x/\n -> Top[0] { $open set(seen,1); $close }", 'recognition_effect_forbidden'],
- ['EX fallthrough repeats terminal', "Top::OR{0,1} I { $open }\n /x/\n -> Top[0] { $close return(7) }\n EX { $close }", 'recognition_token_reused'],
  ['zero selected choices cannot close an iteration token', "Top::OR{0,1}\n /x/ -> Top[0] { length(input_text()) }\n IT { $open }\n E { $close return(7) }", 'recognition_terminal_required'],
 );
 for my $shape (
@@ -70,6 +68,8 @@ push @positive, ['single AND action binding reaches LE', "Top::AND\n /x/\n -> To
 my @finalizers = (
  ['EX fallthrough reaches the single rule E terminal', "Top::OR{0,2} I { $open }\n /x/\n -> Top[0] { length(input_text()) }\n EX { length(input_text()) }\n E { $close return(7) }", 'REP_ACODE', 'px', 7],
  ['zero-bound local choice reaches its rule E terminal', "Top::OR{0,0} I { $open }\n /x/\n E { $close return(7) }", 'REP_ACODE', 'px', 7],
+ ['zero-bound choice cannot enter action or IT', "Top::OR{0,0}\n /x/\n -> Top[0] { $open set(seen,1); $close }", 'REP_ACODE', 'xp', []],
+ ['EX fallthrough closes without executing a choice', "Top::OR{0,1} I { $open }\n /x/\n -> Top[0] { $close return(7) }\n EX { $close }", 'REP_ACODE', 'p', []],
 );
 my @fresh_cases = (@positive[0, 2, 4, 6, 10, 11, -2, -1], @finalizers);
 push @positive, @finalizers;
