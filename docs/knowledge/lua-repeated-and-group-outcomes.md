@@ -6,6 +6,7 @@ answers:
   - "how does Lua repeated AND preserve null false zero and nested group values"
   - "does Lua custom IT replace default repeated AND collection"
   - "where do Lua early AND group returns check recognition progress"
+  - "does Lua run E or EX at the repeated ordered regex maximum"
 date: 2026-10-29
 status: bounded39.4.2 repaired/targeted-checked on installed hosts; implicit blind/P2 diagnostic/admission remain
 tags: [lua, luajit, and, repetition, group, return, collection, progress, null]
@@ -44,3 +45,10 @@ canonical new-test registration remains23.4.1 before admission/push.
 minimum289/group390/progress234 and structural197/30healthy1owned dormant pass
 per host, prior sources unchanged. Current proof:
 [[lua-ordinary-repetition-minimum-misses]]. Original group packet frozen.
+
+2026-12-09 `.27.2.10.7.3` uses the ordinary regex maximum for ordered groups.
+`Top::AND{1,2}` with `/x/` and `/y/` returns `["EX",2]` on `xy` and
+`["E",4]` on `xyxy` when both terminal hooks return the phase and cursor.
+At `{0,0}`, `E` can return `["E",0]` before any slot runs. Below-minimum
+failure and blind dispatch keep their own routes. Both Lua ABIs pass the
+group consumer and independently loaded emitted value and slot checks.

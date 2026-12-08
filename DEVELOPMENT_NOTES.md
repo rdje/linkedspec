@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — finalize Lua ordered regex repetition at its maximum
+
+The maximum check includes regex choices and ordered groups. Blind dispatch
+keeps its existing route. The stale choice fixture now checks `LX` below the
+minimum and explicit `E` at the maximum. Both ABIs pass focused and fresh
+generated value and slot checks.
+
 ## 2026-12-08 — finalize Julia ordered regex repetition at its maximum
 
 The regex handler tests the same maximum for choices and ordered groups.

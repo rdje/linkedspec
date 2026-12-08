@@ -777,7 +777,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Reconcile repeated AND maximum completion across runtimes.
   Acceptance: Distinguish E at completed ordered regex bounds from EX on satisfied exhaustion. Preserve minimum and blind routes.
-  Verification: Perl, Dart and Julia select E at positive and zero maxima. Warm Rust CLI, PUC Lua and LuaJIT select EX there. All run EX on satisfied matcher exhaustion in the control.
+  Verification: Perl, Dart, Julia and both Lua ABIs select E at positive and zero maxima. Warm Rust CLI selects EX there. All run EX on satisfied exhaustion.
   Children: `.27.2.10.7.1`, `.27.2.10.7.2`, `.27.2.10.7.3`, `.27.2.10.7.4`.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.7.1`
@@ -817,10 +817,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Exhaustion, minimum failures, choice and blind checks pass.
   - [x] **LOCKSTEP** — Exact book source and knowledge record terminal behavior.
 - ID: `SESSION-STARTUP-READING.27.2.10.7.3`
-  Status: `pending`
+  Status: `done`
   Goal: Run E at the completed repeated regex AND bound on both Lua ABIs.
+  Activation commit: `c4ce3a60bc7fadc3c0e9bafb018b47a43dca6cfc`.
+  Verification tier: `focused`
+  Focused checks: Repeated AND group, ordinary minimum, gap and blind consumers on PUC 5.4.8 and LuaJIT. Separate emitted modules and exact book source.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
   Acceptance: Preserve blind dispatch and verify native and emitted ordered routes.
-  Commit: `pending`
+  Verification: Both ABIs returned EX at positive and zero maxima before the fix. Each passed 1,404 focused assertions and 12 separate emitted value and slot checks. The committed choice fixture returned null at maximum. Its explicit E now distinguishes the two routes.
+  Commit: `SESSION-STARTUP-READING.27.2.10.7.3: finalize Lua ordered regex at maximum`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both primary commands enter EX at the ordered maximum.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter excludes AND from regex maximum completion.
+  - [x] **FIX** — Select E at the regex cap and preserve blind dispatch.
+  - [x] **ADDRESSED (verified)** — Native, restored, plan and fresh emitted checks pass.
+  - [x] **NO REGRESSION** — Exhaustion, minimum failures, choice and blind checks pass.
+  - [x] **LOCKSTEP** — Exact book and Knowledge document the terminal distinction.
 - ID: `SESSION-STARTUP-READING.27.2.10.7.4`
   Status: `pending`
   Goal: Run E at the completed repeated regex AND bound in Rust.

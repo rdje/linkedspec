@@ -6639,9 +6639,8 @@ execute_rule = function(engine, label, entry_index, ctx, entry_slot)
       lifecycle(engine, rule, "LX", ctx, accumulator, false)
       return rule_result(false, json.null)
     end
-    local at_choice_maximum = maximum and count >= maximum
-      and not execution_policy.uses_and_execution and not execution_policy.uses_blind_dispatch
-    if at_choice_maximum then
+    local at_regex_maximum = maximum and count >= maximum and not execution_policy.uses_blind_dispatch
+    if at_regex_maximum then
       if capture_gaps then typed_source.recognition.install_gap_tail(ctx, rule.label, "E") end
     else
       if capture_gaps then typed_source.recognition.install_gap_tail(ctx, rule.label, "EX") end

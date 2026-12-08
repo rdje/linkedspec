@@ -5,6 +5,7 @@ answers:
   - "why does Lua ordinary repetition minimum miss throw"
   - "does Lua minimum failure rewind consumed input"
   - "can Lua recover after a child repetition minimum miss"
+  - "does Lua run LX for a regex choice that reaches the maximum"
 date: 2026-10-29
 status: bounded39.4.3 repaired/targeted-checked; implicit blind/P2 diagnostic/admission remain
 tags: [lua, luajit, minimum, repetition, cursor, recovery, error]
@@ -41,3 +42,8 @@ schema unchanged. Declared5.4/unsafe formatter/registration/full admission remai
 independent repair before post-call .5. Minimum289/group390/progress234 and
 structural197 stay green, prior fixtures unchanged. Current proof:
 [[lua-implicit-blind-iteration-collections]]. Original minimum packet frozen.
+
+2026-12-09 `.27.2.10.7.3` checks the existing `lx_override` fixture on both
+Lua ABIs. The committed OR rule returned `LX` on `a` below `OR{2}` and a
+matched null on `aa`. The fixture now adds an explicit `E` and expects `E`
+on `aa`. The Lua ordered maximum repair leaves this choice route intact.
