@@ -182,21 +182,21 @@ sub _repeat {
   my $matched = $self->_phase('lscode', $self->_actions($tail, rewrite_returns => 1));
   my $miss = $self->_minimum($self->_phase('excode', $final));
   $body = $self->_node(next => [$matched, $miss]);
+ } elsif ($ir->{kind} eq 'rep_and_acode') {
+  return $final if $ir->{rep_max} == 0;
+  my $miss = $self->_minimum($self->_phase('excode', $final));
+  # Action returns finish the group before the outer IT hook.
+  local $self->{return_to} = $it;
+  $body = $self->_repeat_ordered($it, $miss);
  } else {
   # Blind REP templates have a second EX/minimum branch for zero progress.
-  # REP-AND actions only assert progress; they do not execute that branch.
-  my $progress = $it;
-  if ($ir->{kind} ne 'rep_and_acode') {
-   my $zero = $self->_minimum($self->_phase('excode', $it, default_exit => 1));
-   $progress = $self->_node(next => [$it, $zero]);
-  }
+  my $zero = $self->_minimum($self->_phase('excode', $it, default_exit => 1));
+  my $progress = $self->_node(next => [$it, $zero]);
   my $miss = $self->_minimum($self->_phase('excode', $progress, default_exit => 1));
   # These returns leave the iteration coderef with its match flag still set.
   # Outer EX/E/IT returns, in contrast, leave the whole handler.
   local $self->{return_to} = $progress;
-  $body = $ir->{kind} eq 'rep_and_acode'
-   ? $self->_repeat_ordered($progress, $miss)
-   : $self->_repeat_blind($progress, $miss);
+  $body = $self->_repeat_blind($progress, $miss);
  }
  return $self->_node(repeat => {start => $body, final => $final,
   min => 0 + $ir->{rep_min}, max => 0 + $ir->{rep_max}});

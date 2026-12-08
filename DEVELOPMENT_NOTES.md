@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize repeated Perl AND rules
+
+The ordered worker keeps match captures in the rule scope. The outer loop
+records acceptance by completed groups and runs `E` after falling-through
+`EX` or at the maximum. Emitted source carries local slot rows for zero-edge
+repetitions. `.27.2.10.5` holds the focused native and emitted proof.
+
 ## 2026-12-08 — verify the admitted choice lifecycle
 
 The original Dart and Julia fixtures return an empty log under the fixed

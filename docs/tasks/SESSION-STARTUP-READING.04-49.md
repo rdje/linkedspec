@@ -587,7 +587,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Restore regex-adjacent E in Perl OR and repeated modes.
   Acceptance: Test each affected handler. `.27.1` shows OR treating E as a slot action. Preserve repetition minima and phase order.
-  Verification: Single and repeated OR E pass focused checks. EX and repeated AND remain.
+  Verification: Perl ordered and choice E pass focused checks. Ordered phase routing and Rust choice maximum remain.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.1`
   Status: `done`
@@ -738,9 +738,34 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Native and independently emitted role tests pass.
   - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.10.5`
-  Status: `pending`
+  Status: `done`
   Goal: Restore rule-level E in Perl repeated AND.
-  Acceptance: Compare regex-adjacent and prefix E for local and action groups, including the minimum miss.
+  Activation commit: `abf5d76f75bfa927ccd53f83d0e317ca4483ae36`.
+  Verification tier: `focused`
+  Focused checks: `prove -j1 -Iperl t/default_finalization.t t/recognition_rep_handler_effects.t t/trace_generated_rep_dispatch.t t/repeated_and_falsey_group.t t/repeated_and_falsey_recognition.t t/generated_source_contract.t t/duplicate_regex_slot_identity_perl_contract.t`; exact Dart/Julia replay and rendered book.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Compare both E placements, local and action groups, retained captures and recognition at the minimum.
+  Verification: 13 of 96 RED groups, followed by 5 fresh-only failures on missing emitted slot rows. All 141 focused groups pass. Exact replay agrees with both Dart and Julia in 34 cases each. Four book outcomes pass, including the rendered example. Ordered EX at maximum differs in a separate control owned by .10.7.
+  Commit: `SESSION-STARTUP-READING.27.2.10.5: finalize repeated Perl AND rules`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — LinkedSpec::Get returns after adjacent E, skips prefix E and loses recognition on a trailing miss.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR routes adjacent E to a slot; the emitter loses the completed group's outcome. Compiler omits local dependency_slot_map rows in generated source.
+  - [x] **FIX** — Select ordered slots, finalize at rule scope, and retain actual group acceptance.
+  - [x] **ADDRESSED (verified)** — Native and independently emitted parsers pass `prove -j1 -Iperl` checks.
+  - [x] **NO REGRESSION** — Falsey values, trace, emitted v2 and duplicate slots pass.
+  - [x] **LOCKSTEP** — Book example, knowledge facts and follow-on phase owners agree.
+- ID: `SESSION-STARTUP-READING.27.2.10.6`
+  Status: `pending`
+  Goal: Restore repeated Perl AND slot-start and slot-end hooks.
+  Acceptance: Compare authored LS and LE with actual ordered slot execution and iteration returns.
+  Verification: REP_AND_ACODE omits LS and LE from its selected IR. JULIA-STARTUP-READING.2.16.10 already owns LX.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.10.7`
+  Status: `pending`
+  Goal: Reconcile repeated AND maximum completion across runtimes.
+  Acceptance: Establish ordered-mode authority and replay zero, maximum and exhaustion before repairing diverging routes.
+  Verification: Perl runs E at maximum. Dart and Julia also run EX in the distinguishing `.10.5` fixture.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
@@ -1515,53 +1540,9 @@ preserves that preparation before its queued reading checkpoints are committed. 
 policy adoption, public-book change, or codebase-wide signoff. The existing `.3.2.22`–`.3.2.54` owners still
 require their individual comprehension/Knowledge/live-document checkpoints and commits; none is bulk-closed.
 #### Exact forward Perl reading
-All 89 baseline Perl entries have now been read in full, including generated material. All current Perl bytes
-remain identical to `baeb984e36a94a15951cd23d4c52def5064cdaca`. The committed checkpoint before this intake credits
-29 whole files through `.3.2.21`. The following actual read-only coverage is durable; each named leaf's existing
-Scope remains the exact path/range owner. MCP byte fragments are inclusive, one-based offsets within its blob.
-| Queued checkpoint | Untruncated reading chunks within its existing Scope | Scoped lines/fragments; bytes |
-| --- | --- | ---: |
-| `.3.2.22` | MethodExpr 1–150 / 151–298 | 298; 7,800 |
-| `.3.2.23` | MethodLowering 1–195 / 196–405 / 406–605 / 606–815 / 816–1010 / 1011–1210 / 1211–1405 / 1406–1495 | 1,495; 61,967 |
-| `.3.2.24` | MethodLowering 1496–1700 / 1701–1905 / 1906–2110 / 2111–2290 / 2291–2378 | 883; 33,969 |
-| `.3.2.25` | MethodLowering 2379–2585 / 2586–2795 / 2796–3005 / 3006–3210 / 3211–3410 / 3411–3580 / 3581–3743 | 1,365; 65,506 |
-| `.3.2.26` | MethodLowering 3744–3940 / 3941–4135 / 4136–4325 / 4326–4520 / 4521–4715 / 4716–4911; the second range was repeated without truncation | 1,168; 58,949 |
-| `.3.2.27` | MethodLowering 4912–5065 / 5066–5230 / 5231–5390 / 5391–5535 / 5536–5680 / 5681–5810 / 5811–5942 | 1,031; 64,411 |
-| `.3.2.28` | MethodLowering 5943–6110 / 6111–6280 / 6281–6445 / 6446–6610 / 6611–6810 / 6811–7010 / 7011–7245 | 1,303; 64,878 |
-| `.3.2.29` | MethodLowering 7246–7450 / 7451–7655 / 7656–7855 / 7856–8057; ProgressiveSpanDispatch 1–165 | 977; 36,165 |
-| `.3.2.30` | RewritePipeline 1–185 / 186–370 / 371–555 / 556–745; Scanner 1–90; FlowRules 1–175 / 176–338 | 1,173; 41,839 |
-| `.3.2.31` | LegacyRules 1–195 / 196–390 / 391–585 / 586–780 / 781–980 / 981–1179; PrimitiveBasicRules 1–135 / 136–254 | 1,433; 41,163 |
-| `.3.2.32` | PrimitivePipelineRules 1–190 / 191–380 / 381–571; RecognitionTransactionRules 1–124; ScannerCore 1–223; StagedParseJob 1–195 / 196–393; StatementSplit 1–44 | 1,355; 48,756 |
-| `.3.2.33` | StatementSplit Core 1–210 / 211–419, Mode 1–214, ActionIR Trace 1–124; ValueExpr 1–175 / 176–350 / 351–520 / 521–666 | 1,423; 47,678 |
-| `.3.2.34` | BindingRuntime 1–210 / 211–422; CallableContract 1–135; CodeblockRuntime 1–200 / 201–403; InterMatchGapRuntime 1–150 / 151–291; MCPContract 1–13 | 1,264; 39,889 |
-| `.3.2.35` | MCPContract bytes 391–16774 / 16775–33158 | 1; 32,768 |
-| `.3.2.36` | MCPContract bytes 33159–65926, consumed in bounded byte output | 1; 32,768 |
-| `.3.2.37` | MCPContract bytes 65927–83273 | 1; 17,347 |
-| `.3.2.38` | MCPContract 15–21; MCPContractRuntime 1–160 / 161–300; MCPServer 1–160 / 161–325 / 326–490 / 491–648; MCPWire 1–210 / 211–419; Numeric 1–110 | 1,484; 51,303 |
-| `.3.2.39` | PluginBridge 1–199; PluginRegistry 1–130; ProgressiveSpanDispatch 1–225 / 226–455 / 456–685 / 686–937; ProgressiveSpanDispatchPolicy 1–58 and ProgressiveSpanDispatchRuntime 1–172 | 1,496; 52,208 |
-| `.3.2.40` | RecognitionTransaction 1–220 / 221–440 / 441–655; its Policy 1–140 / 141–269 | 924; 33,632 |
-| `.3.2.41` | RecognitionTransactionRuntime 1–230 / 231–460 / 461–681; RecursiveObservationPolicy 1–71; RuntimeDiagnosticOutput 1–145 / 146–247; RuntimeLogical 1–96; RuntimeSemanticObservation 1–174 | 1,269; 39,210 |
-| `.3.2.42` | SemanticCallProjection 1–195 / 196–385 / 386–570 / 571–753; SemanticIndex 1–190 / 191–395 | 1,148; 37,003 |
-| `.3.2.43` | SemanticQuery 1–200 / 201–400 / 401–596; SemanticRuntimeProjection 1–214; SemanticSourceMap 1–172 | 982; 35,427 |
-| `.3.2.44` | SemanticStaticProjection 1–225 / 226–455 / 456–685 / 686–890 / 891–1067 | 1,067; 34,029 |
-| `.3.2.45` | SourceLocation 1–230 / 231–465 / 466–700 | 700; 21,209 |
-| `.3.2.46` | StagedASTEnrichment 1–220 / 221–440 / 441–670 / 671–900 / 901–1130 / 1131–1355 / 1356–1498 | 1,498; 49,952 |
-| `.3.2.47` | StagedASTEnrichment 1499–1720 / 1721–1940 / 1941–2013; StagedASTEnrichmentRuntime 1–120; StagedParseJob 1–180 / 181–352; StagedParseJobPolicy 1–59; StagedParserRegistry 1–170 / 171–328 | 1,374; 43,289 |
-| `.3.2.48` | Trace 1–185 / 186–365 / 366–521 | 521; 16,259 |
-| `.3.2.49` | UnicodeCaseMapping 1–1500, consumed in smaller complete table ranges | 1,500; 32,073 |
-| `.3.2.50` | UnicodeCaseMapping 1501–3000, consumed in smaller complete table ranges | 1,500; 32,854 |
-| `.3.2.51` | UnicodeCaseMapping 3001–3835, consumed in smaller complete table ranges | 835; 17,404 |
-| `.3.2.52` | UnicodeXIDContinue 1–855, complete generated range records | 855; 17,340 |
-| `.3.2.53` | UserFunctionRegistry 1–205 / 206–410 / 411–605 / 606–773; PPlugin 1–175 / 176–331; PathSearch 1–47; env.conf 1–51 | 1,202; 45,829 |
-| `.3.2.54` | gdcheck 1–225 / 226–431; htmlcss_driver 1–166; ptchange 1–125 / 126–242 | 839; 22,702 |
-The 82,883-byte MCP payload on logical line 14 was also decoded and reconciled with its 35-frame material.
-Its three fragment SHA-256 values are 7846664315f28f00563a9dac88632f47f5c8fbf531ff10215724620764f2df19,
-5b77ebfcc05b4bf50d90ad0891f87665cc3709c45579df37452a5e76e280dc10, and
-0c3751e106207329bacee0b2b0dfde9916242054364fcac63f493df47670c616.
-UnicodeCaseMapping's complete file is 3,835 lines / 82,331 bytes. UnicodeXIDContinue contains the existing
-806 generated ranges; its existing digest is d1b00bda47306e61ee20a7f63db783f98b15d8d15b876c7506bc4b79ecebc0bb.
-The exact-byte encoding audit found only gdcheck comment lines 164/165/167 with raw 0xb5; those bytes were
-read through escaped byte representations. No source conversion or runtime encoding defect is claimed.
+`.31` completed read-only coverage of 89 baseline Perl entries at `baeb984e36a94a15951cd23d4c52def5064cdaca`.
+Exact per-checkpoint chunks, encoding observations and digests remain in
+`abf5d76f75bf:docs/tasks/SESSION-STARTUP-READING.04-49.md` under this heading.
 #### Confirmed runtime and tooling findings
 - `.17`: Six public Get parsers were each compiled once with proper runtime context and run against isolated
   empty/populated host slots. Wrong-kind count/first/last changed from 0/null/null to 2/first/last;

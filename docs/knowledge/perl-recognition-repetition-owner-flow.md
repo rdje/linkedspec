@@ -47,8 +47,10 @@ native and fresh emitted execution.
 REP_AND_ACODE executes ordered required slots, including sparse dispatch. An
 authored return exits the iteration coderef with its match flag still set; it
 does not skip outer IT or finalization. A real slot miss clears that flag and
-uses the outer minimum/EX branch. The currently built IR supplies no LS/LE/LX
-payloads to this grouped template; source hooks cannot supply phantom authority.
+uses the outer minimum/EX branch. `.27.2.10.5` takes a satisfied `EX`
+fallthrough to `E` and skips the group at a zero maximum. Its selected
+graph models both routes. The built IR still omits authored LS, LE and LX.
+`.27.2.10.6` owns LS and LE. `JULIA-STARTUP-READING.2.16.10` owns LX.
 
 REP_BCODE and REP_AND_BCODE retain exact BCALL order, last-body duplicate-target
 dispatch, implicit compiler calls and iteration-local returns. An OR group
@@ -59,11 +61,11 @@ progress assertion. The static view conservatively includes matcher/progress
 outcomes; it does not infer success from fixture input or replace runtime guards.
 Exception/unwind repair remains with its existing owner40.
 
-All four increment accepted iterations before IT and test the maximum after
-IT. The original templates treated EX and E as alternative exits and entered
-once before testing the maximum. Repeated regex choice now checks the bound
-before entry and shares the qualifying exhaustion path across its two
-finalization forms. The other REP templates retain their recorded routing.
+All four increment accepted iterations before IT. Repeated regex choice and
+ordered action repetition check the bound before entry, then test it again
+after IT. Ordinary ordered repetition stops after a group with no cursor
+progress. Recognition keeps its typed progress rejection before IT. Blind
+templates retain their existing progress handling and exit routes.
 
 ## Bounded finite-state analysis
 

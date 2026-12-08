@@ -14,6 +14,8 @@ answers:
   - "does Perl repeated OR run E once after meeting the minimum"
   - "can a partial Perl repeated choice report successful recognition"
   - "does a Perl repeated OR without E stop on zero progress"
+  - "does Perl repeated AND retain a group's recognition after trailing exhaustion"
+  - "why did freshly emitted Perl repeated AND fail with regex_slot_identity_invalid"
 date: 2026-09-24
 status: current
 tags: [perl-reference, lifecycle, generated-handlers, mdbook, SPEC-LANG-REFERENCE]
@@ -23,6 +25,32 @@ reverify: "Run the focused Default and AND finalizer tests and the managed lifec
 ---
 
 # Perl Lifecycle Final-Value / E Drift
+
+## December 8 repeated AND finalization
+
+`.27.2.10.5` keeps `E` at rule scope in Perl repeated AND. For
+`AND{1,2}` with `/x/` and `/y/`, the original adjacent E became a slot
+action and returned after the first `x`. The prefix form with zero edges
+selected no repeated handler. Both forms now match the required slots and
+give `E` the last actual local match. On `xyx`, the single completed group
+meets the minimum, and the trailing `x` remains visible in `E` at cursor 3.
+
+The first native fix still failed in emitted Perl with
+`regex_slot_identity_invalid` on slot 0. `Compiler.pm` emitted local rows
+in `dependency_slot_map` for non-repeating AND, but omitted them for a
+`REP_AND_ACODE` rule with no edges. The private slot map now includes
+those same required local rows. The generated plan retains `{label,family}`.
+
+The ordered worker reports a real miss on an incomplete group. Previously
+this cleared the acceptance left by a completed group, so `recognize_once`
+returned false on `xy` for a child requiring one `Left`/`Right` group.
+The repetition now publishes its completed-group outcome before the final
+hooks. Recognition reports true for a completed group and false below the
+minimum, with the authored rollback restoring the entry cursor.
+
+At a completed maximum in the repeated AND action fixture, Perl enters
+`E` directly. Dart and Julia also run `EX` before `E`. `.27.2.10.7` owns
+reconciling that ordered-mode difference with the lifecycle contract.
 
 ## December 8 repeated OR finalization
 

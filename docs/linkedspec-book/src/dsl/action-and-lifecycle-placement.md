@@ -1555,9 +1555,8 @@ Top::AND
 Input `x` returns null at cursor 1 and delivers one `miss-hook` event to a
 caller-supplied diagnostic sink. Input `xy` returns `"action"` at cursor 2.
 Regenerate standalone Perl parsers to update their miss branches. Perl's
-repeated AND action handler currently omits the authored `LX` hook. Its
-phase and return behavior are tracked under `SESSION-STARTUP-READING.27.1`
-and `JULIA-STARTUP-READING.2.16.10`.
+repeated AND action handler currently omits the authored `LX` hook. The
+omission is tracked in `JULIA-STARTUP-READING.2.16.10`.
 
 This is an advanced hook. A surprising `LX { ... }` can make a parser look successful when the intended behavior was failure. Document the intent when you use it.
 
@@ -1655,6 +1654,25 @@ Increasing the minimum to two makes this a miss at cursor 0. A zero
 maximum returns `[]` without selecting a slot. If a matcher exhausts its
 choices after meeting the minimum, an `EX` block without an explicit
 return leaves the collected action results intact.
+
+A repeated Perl AND rule counts complete groups of required slots.
+When the rule meets its minimum, `E` can read the last slot that matched,
+including a slot from an incomplete trailing group:
+
+```spec
+Top::AND{1,2}
+ /x/
+ /y/
+ E { return([match_text(), cursor_pos()]) }
+```
+
+On `xy`, this returns `["y",2]`. On `xyx`, one group completes and the
+last `x` also matches, so `E` returns `["x",3]`. On `xyxy`, the rule reaches
+the maximum and `E` returns `["y",4]`. On `x`, the minimum is unmet and
+the rule returns null at cursor 1. Put `E` above or below the regexes to
+express the same finalization. After exhaustion at a satisfied minimum,
+an explicit `EX` return supplies the rule value. If `EX` falls through,
+`E` runs next.
 
 In Perl, non-repeating AND action handlers run their end block after all
 required slots succeed. The end block can read the last local match:

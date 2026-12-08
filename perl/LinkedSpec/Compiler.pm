@@ -190,7 +190,7 @@ sub _dependency_slot_map_source_expression {
  my $use_local_structural_slots = ref($regexes) eq 'ARRAY'
   && @$regexes > @dependency_refs
   && (@dependency_refs > 0
-      || ($owner_info->{meta}{selected_handler_variant} // '') =~ /\AAND_(?:SINGLE_ACODE|ACODE)\z/);
+      || ($owner_info->{meta}{selected_handler_variant} // '') =~ /\A(?:AND_(?:SINGLE_ACODE|ACODE)|REP_AND_ACODE)\z/);
  if ($use_local_structural_slots) {
   my $prior_index = -1;
   foreach my $dependency_ref (@dependency_refs) {

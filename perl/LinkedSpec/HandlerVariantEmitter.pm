@@ -345,7 +345,8 @@ sub _build_rep_and_acode_variant {
     my ($min, $max) = _resolve_rep_bounds(%args);
     return undef unless defined $min && defined $max;
     my $acodes_ref = $args{acodes_ref};
-    return undef unless ref($acodes_ref) eq 'ARRAY' && @$acodes_ref;
+    return undef unless ref($acodes_ref) eq 'ARRAY'
+        && (@$acodes_ref || $args{structural_and_finalizer});
     my $ir = {
         kind        => 'rep_and_acode',
         label       => $args{label},
@@ -358,6 +359,7 @@ sub _build_rep_and_acode_variant {
         acode_count => scalar(@$acodes_ref),
         rep_min     => $min,
         rep_max     => $max,
+        structural_and_finalizer => $args{structural_and_finalizer} ? 1 : 0,
     };
     $ir->{required_slot_mode} = $args{required_slot_mode}
         if defined($args{required_slot_mode});
@@ -1271,7 +1273,7 @@ sub _emit_and_acode_seq_handler {
     my $lmatch = _build_lmatch_extraction(
         label => $label,
         handler_kind => $handler_kind,
-        reuse_preamble_locals => length($ecode),
+        reuse_preamble_locals => $ir->{retain_local_match} || length($ecode),
     );
     my $match_trace = _trace_branch_statement(
         enabled => $trace_enabled,
@@ -1828,9 +1830,12 @@ sub _emit_rep_and_acode_handler {
     my $trace_enabled = _trace_branches_enabled($ir);
     my $min    = $ir->{rep_min};
     my $max    = $ir->{rep_max};
-    my $excode = $ir->{excode} || 'return \@' . $label . '_collect';
-    my $ecode  = $ir->{ecode}  || 'return \@' . $label . '_collect';
-    my $itcode = $ir->{itcode} || 'push @' . $label . '_collect, $and_ret;';
+    my $collect = !$ir->{structural_and_finalizer};
+    my $declaration = $collect ? 'my @' . $label . '_collect;' : '';
+    my $default_result = $collect ? 'return \@' . $label . '_collect;' : 'return undef;';
+    my $itcode = $ir->{itcode} || ($collect ? 'push @' . $label . '_collect, $and_ret;' : '');
+    my $miss = _recognition_miss_statement($label);
+    my $acceptance = _recognition_acceptance_statement($label, '$ccount > 0');
     my $loop_enter_trace = _trace_branch_statement(
         enabled => $trace_enabled,
         indent => '    ',
@@ -1860,8 +1865,9 @@ sub _emit_rep_and_acode_handler {
         ],
         details_expr => 'sub { "return_ref=" . (ref($and_ret) || "") }',
     );
-    my $miss_min_condition = _trace_branch_condition(
+    my $miss_min_trace = _trace_branch_statement(
         enabled => $trace_enabled,
+        indent => '     ',
         label => $label,
         handler_kind => $handler_kind,
         branch => 'miss_min_satisfied',
@@ -1874,8 +1880,9 @@ sub _emit_rep_and_acode_handler {
         ],
         details_expr => 'sub { "inner AND_ACODE group did not match" }',
     );
-    my $max_continue_condition = _trace_branch_condition(
+    my $max_continue_trace = _trace_branch_statement(
         enabled => $trace_enabled,
+        indent => '    ',
         label => $label,
         handler_kind => $handler_kind,
         branch => 'max_continue',
@@ -1899,6 +1906,7 @@ sub _emit_rep_and_acode_handler {
         kind        => 'and_acode_seq',
         acode_count => $ir->{acode_count},
         ecode       => '',
+        retain_local_match => 1,
         trace_generated_handler_branches => 0,
     }, '${$_[0]} = 0; ');
     return undef unless defined $and_body;
@@ -1907,25 +1915,22 @@ sub _emit_rep_and_acode_handler {
 
    my $min=' . $min . ';
    my $max=' . $max . ';
-   my @' . $label . '_collect;
+   ' . $declaration . '
    my $ccount = 0;
    my $and_code = sub {' . $and_body . '
    };
 
-   while(1) {
+   while ($ccount < $max) {
 ' . $loop_enter_trace . '
-    my $loop_start_pos = defined(pos $$STRING) ? pos $$STRING : -1;
+    my $loop_start_pos = pos($$STRING) // 0;
     my $and_group_matched = 1;
     my $and_ret = $and_code->(\$and_group_matched);
     unless (' . $and_result_condition . ') {
-     if (' . $miss_min_condition . ') {
-      ' . $excode . '
-     } else {
-      return undef
-     }
+' . $miss_min_trace . '
+     last;
     }
 
-    my $loop_end_pos = defined(pos $$STRING) ? pos $$STRING : -1;
+    my $loop_end_pos = pos($$STRING) // 0;
     LinkedSpec::RecognitionTransactionRuntime::assert_repetition_progress(
      $descr, $STRING, ' . _quote_perl_string($label) . ', $loop_start_pos, $loop_end_pos
     );
@@ -1934,10 +1939,17 @@ sub _emit_rep_and_acode_handler {
 
     ' . $itcode . '
 
-    last unless ' . $max_continue_condition . '
+' . $max_continue_trace . '
+    last if (pos($$STRING) // 0) <= $loop_start_pos;
    }
 
-   ' . $ecode . '
+   if ($ccount < $min) { ' . $miss . 'return undef; }
+   ' . $acceptance . '
+   if ($ccount < $max) {
+    ' . $ir->{excode} . '
+   }
+   ' . $ir->{ecode} . '
+   ' . $default_result . '
  ';
 }
 

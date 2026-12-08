@@ -33,7 +33,7 @@ sub _select_rule_handler_variant {
  $and_icode_count = $and_icode_count // 0;
 
  return 'MIXED_ACTIONS' if $acode_count && $bcode_count;
- return 'REP_AND_ACODE' if $node_type =~ /REP_AND/o && $acode_count;
+ return 'REP_AND_ACODE' if $node_type =~ /REP_AND/o && ($acode_count || $structural_finalizer);
  return 'REP_AND_BCODE' if $node_type =~ /REP_AND/o && $bcode_count;
  return 'REP_ACODE' if $node_type =~ /REP_/o && ($acode_count || $structural_finalizer);
  return 'REP_BCODE' if $node_type =~ /REP_/o && $bcode_count;
@@ -53,7 +53,7 @@ sub _select_rule_handler_variant {
 sub _routes_adjacent_end_to_rule {
  my ($node_type) = @_;
  return $node_type eq 'AND' || $node_type eq 'AND_EXPLICIT' || $node_type eq 'OR'
-  || _is_repeated_choice_mode($node_type)
+  || $node_type =~ /\AREP_/o
 }
 
 sub _is_repeated_choice_mode {

@@ -70,6 +70,8 @@ my @finalizers = (
  ['zero-bound local choice reaches its rule E terminal', "Top::OR{0,0} I { $open }\n /x/\n E { $close return(7) }", 'REP_ACODE', 'px', 7],
  ['zero-bound choice cannot enter action or IT', "Top::OR{0,0}\n /x/\n -> Top[0] { $open set(seen,1); $close }", 'REP_ACODE', 'xp', []],
  ['EX fallthrough closes without executing a choice', "Top::OR{0,1} I { $open }\n /x/\n -> Top[0] { $close return(7) }\n EX { $close }", 'REP_ACODE', 'p', []],
+ ['group exhaustion reaches the rule E terminal', "Top::AND{0,2} I { $open }\n /x/\n -> Top[0] { length(input_text()) }\n E { $close return(7) }", 'REP_AND_ACODE', 'px', 7],
+ ['zero-bound ordered choice reaches its rule E terminal', "Top::AND{0,0} I { $open }\n /x/\n E { $close return(7) }", 'REP_AND_ACODE', 'px', 7],
 );
 my @fresh_cases = (@positive[0, 2, 4, 6, 10, 11, -2, -1], @finalizers);
 push @positive, @finalizers;

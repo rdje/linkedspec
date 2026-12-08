@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — finalize repeated Perl AND rules
+
+Repeated Perl AND runs rule-level `E` after complete groups satisfy the
+minimum, retains the last selected match, and preserves recognition when
+a later group misses. Native and freshly emitted parsers use the same slots.
+
 ## 2026-12-08 — verify the admitted choice lifecycle
 
 The Dart and Julia admission fixtures verify the selected item phases and

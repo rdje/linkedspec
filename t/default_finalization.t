@@ -485,4 +485,77 @@ $repeat_zero_width =~ s/\{1,2\}/\{2,3\}/;
 check_finalization('zero progress below a repeated minimum stays a miss without E',
     $repeat_zero_width, [['y', undef, 0, [['Top','Top',0,0]]]]);
 
+my $repeated_and_end = ' E { return([match_text(),cursor_pos()]) }';
+my $and_local_slots = " /x/\n /y/\n";
+my @and_once = (['Top','Top',0,1], ['Top','Top',1,2]);
+my @and_twice = (@and_once, ['Top','Top',0,3], ['Top','Top',1,4]);
+my @and_partial = (@and_once, ['Top','Top',0,3]);
+my @and_local_cases = (
+    ['xy', ['y',2], 2, \@and_once],
+    ['xyxy', ['y',4], 4, \@and_twice],
+    ['x', undef, 1, [['Top','Top',0,1]]],
+    ['xyx', ['x',3], 3, \@and_partial],
+    ['y', undef, 0, []],
+);
+check_finalization('repeated local AND E can follow both required slots',
+    "Top::AND{1,2}\n$and_local_slots$repeated_and_end\n", \@and_local_cases);
+check_finalization('repeated local AND E can precede both required slots',
+    "Top::AND{1,2}\n$repeated_and_end\n$and_local_slots", \@and_local_cases);
+check_finalization('repeated AND can finalize with one local slot',
+    "Top::AND{1,2}\n /x/\n$repeated_and_end\n", [['x', ['x',1], 1, [['Top','Top',0,1]]]]);
+check_finalization('repeated AND E stops after a stationary group',
+    "Top::AND{1,2}\n /x?/\n$repeated_and_end\n", [['y', ['',0], 0, [['Top','Top',0,0]]]]);
+check_finalization('side-effect-only local repeated AND E returns null',
+    "Top::AND{1,2}\n$and_local_slots E { set(out,9) }\n", [['xy', undef, 2, \@and_once]]);
+
+my $and_setup = "Top::AND{1,2}\n I { seen = [] }\n";
+my $and_edge_actions = <<'SPEC';
+ -> Top[0] { push(seen,"X") }
+ -> Top[1] { push(seen,"Y") }
+SPEC
+my $and_action_end = ' E { return([copy(seen),match_text(),cursor_pos()]) }';
+my @and_action_cases = (
+    ['xy', [['X','Y'],'y',2], 2, \@and_once],
+    ['xyxy', [['X','Y','X','Y'],'y',4], 4, \@and_twice],
+    ['xyx', [['X','Y','X'],'x',3], 3, \@and_partial],
+    ['x', undef, 1, [['Top','Top',0,1]]],
+);
+check_finalization('adjacent repeated AND E leaves actions on their own slots',
+    "$and_setup$and_local_slots$and_action_end\n$and_edge_actions", \@and_action_cases);
+check_finalization('prefix repeated AND E leaves actions on their own slots',
+    "$and_setup$and_action_end\n$and_local_slots$and_edge_actions", \@and_action_cases);
+
+my $and_ex_fallthrough = $and_setup . $and_local_slots . $and_edge_actions
+    . ' EX { push(seen,"EX") }' . "\n$and_action_end\n";
+check_finalization('repeated AND E follows a satisfied EX fallthrough', $and_ex_fallthrough, [
+    ['xy', [['X','Y','EX'],'y',2], 2, \@and_once],
+    ['xyx', [['X','Y','X','EX'],'x',3], 3, \@and_partial],
+    $and_action_cases[1],
+]);
+check_finalization('a repeated AND EX return supplies the rule value before E',
+    "$and_setup$and_local_slots$and_edge_actions EX { return(\"EXIT\") }\n$and_action_end\n",
+    [['xy', 'EXIT', 2, \@and_once], $and_action_cases[1]]);
+
+my $recognize_repeated_and = <<'SPEC';
+Top:: I {
+  tx = recognition_checkpoint();
+  matched = recognize_once(tx, call(Child));
+  recognition_rollback(tx);
+  return([matched,cursor_pos()]);
+}
+Child:AND{1,2}
+ -> Left { length(input_text()) }
+ -> Right { length(input_text()) }
+ E { return(9) }
+Left: /x/
+Right: /y/
+SPEC
+my @child_group = (['Child','Left',0,1], ['Child','Right',0,2]);
+check_finalization('repeated AND recognizes a completed group after exhaustion', $recognize_repeated_and, [
+    ['xy', [1,0], 0, \@child_group],
+    ['xyx', [1,0], 0, [@child_group, ['Child','Left',0,3]]],
+    ['x', [0,0], 0, [['Child','Left',0,1]]],
+    ['y', [0,0], 0, []],
+]);
+
 done_testing();

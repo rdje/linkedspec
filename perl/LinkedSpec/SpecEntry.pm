@@ -289,7 +289,7 @@ sub _build_handler_variants {
   );
   $handlers{REP_ACODE} = $emit_handler->($ir_v, 'REP_ACODE') if defined $ir_v;
  }
- if ($isREP_AND && $has_acodes) {
+ if ($isREP_AND && ($has_acodes || $args{structural_finalizer})) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_rep_and_acode_variant(
    %ir_args, %ordered_slot_args, acodes_ref => $acodes_ref,
   );
