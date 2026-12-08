@@ -81,6 +81,11 @@ authored tests now admit separate success and miss rollbacks and reject output
 before the finalizer's terminal. Native and freshly emitted cases exercise
 both single-slot and ordered success.
 
+`SESSION-STARTUP-READING.27.2.5` uses the selected lifecycle phases for
+Default rules with zero regexes and edges. A rollback in `E` can
+finish work begun in `I`. Earlier phases retain their own return paths, and
+the graph inspects effects before the terminal.
+
 ## Focused behavioral evidence
 
 The authored consumer covers unused E authority, missing failure terminals,

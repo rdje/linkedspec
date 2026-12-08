@@ -1461,7 +1461,7 @@ expression-valued block: the lifecycle form writes the surrounding rule/action r
 while the expression-valued block form yields only that local block's value.
 
 Perl can return a lifecycle block's final Perl expression when the block has no explicit `return(...)`.
-Perl Default rules with no outgoing edges can omit `E { ... }`.
+Perl Default rules with regex declarations and no outgoing edges can omit `E { ... }`.
 
 ## `LX { ... }`: local exit and failure paths
 
@@ -1654,6 +1654,23 @@ match and returns `[[],null,0]`.
 A recognition transaction can complete in `E` on this exhaustion path. If
 `LX` or an action returns while a transaction is active, that earlier path
 needs its own commit or rollback.
+
+A Perl Default rule with zero regexes and edges can return through `LS`,
+`EX`, `LX`, or `E`. After `I`, the authored phases run in that order. An
+explicit return ends the rule at that block. `LE` and `IT` require an
+accepted match.
+
+```spec
+Top::
+ I { seen = [] }
+ LS { push(seen, "LS") }
+ EX { push(seen, "EX") }
+ LX { push(seen, "LX") }
+ E { return([copy(seen), match_text(), cursor_pos()]) }
+```
+
+On input `x`, this returns `[["LS","EX","LX"],null,0]`. An `E` block used
+solely for side effects yields null on fallthrough.
 
 Example:
 

@@ -20,6 +20,24 @@ reverify: "Run the focused Default and AND finalizer tests and the managed lifec
 
 # Perl Lifecycle Final-Value / E Drift
 
+## December 8 finalization with zero regexes and edges
+
+`.27.2.5` restores Default rules with zero regexes and edges that author
+`LS`, `EX`, `LX`, or `E`. The native and emitted handlers run `I`, then the
+authored `LS`, `EX`, `LX`, and `E` in order. `LE` and `IT` require a match. Earlier explicit
+returns end the rule at their own phase. Both Julia and Dart produce
+`[["LS","EX","LX"],null,0]` on `x` for the worked example. Before the repair,
+the Perl handler ended after `I`; an entry-only assignment could supply the
+value. A sole `LS`, `EX`, `LX`, or `E` returned `0`. The same selected
+sequence now drives recognition validation. An `I`-only rule with
+`set(out, "INITIAL_VALUE")` still returns the assignment value in Perl while
+Julia and Dart return null. `.27.2.7` owns that compatibility repair.
+
+The remaining no-edge matcher path is distinct. With `/b/` and `/a/` as
+the two local slots, Julia and Dart select slots `1`, `0`, `1` at positions
+`1`, `2`, `3` for `aba`. The Perl checkpoint shows zero selected slots and
+an unchanged cursor. `.27.2` owns that repair and regex-adjacent `E`.
+
 ## December 8 Default action-edge finalization repair
 
 `.27.2.3` restores `E` for authored Default rules with action edges. When

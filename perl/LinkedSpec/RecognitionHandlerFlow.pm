@@ -16,6 +16,10 @@ sub build {
  my $body = 0;
  if ($kind =~ /\Arep_/) {
   $body = $self->_repeat;
+ } elsif ($kind eq 'default' && ref($ir->{empty_body_phases}) eq 'ARRAY') {
+  for my $phase (reverse @{$ir->{empty_body_phases}}) {
+   $body = $self->_phase($phase, $body);
+  }
  } elsif ($kind eq 'default' || $kind eq 'or_acode') {
   my $match = $self->_node(next => []);
   my $tail = $kind eq 'default' ? $self->_phase('lecode', $match) : 0;

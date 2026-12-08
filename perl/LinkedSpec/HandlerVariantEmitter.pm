@@ -100,10 +100,11 @@ sub _resolve_rep_bounds {
 sub _build_default_handler_variant {
     my (%args) = @_;
     my $acodes_ref = $args{acodes_ref};
-    return undef unless ref($acodes_ref) eq 'ARRAY' && @$acodes_ref;
+    my $has_acodes = ref($acodes_ref) eq 'ARRAY' && @$acodes_ref;
+    return undef unless $has_acodes || $args{lifecycle_only_body};
     # Other rule modes can use this handler as a dispatch fallback.
     my $ecode = ($args{node_type} // 'default') eq 'default' ? ($args{ecode} // '') : '';
-    return {
+    my $ir = {
         kind       => 'default',
         label      => $args{label},
         cursor_policy => $args{cursor_policy} // 'seek',
@@ -115,6 +116,11 @@ sub _build_default_handler_variant {
         acodes_ref => $acodes_ref,
         capture_gaps => $args{capture_gaps} ? 1 : 0,
     };
+    if ($args{lifecycle_only_body}) {
+        $ir->{excode} = $args{excode} // '';
+        $ir->{empty_body_phases} = [qw(lscode excode lxcode ecode)];
+    }
+    return $ir;
 }
 
 #------------------------------------------------------------------------------
@@ -717,6 +723,11 @@ sub _emit_handler_perl {
 #------------------------------------------------------------------------------
 sub _emit_default_handler {
     my ($ir) = @_;
+    if (ref($ir->{empty_body_phases}) eq 'ARRAY') {
+        my @code = map { $ir->{$_} } @{$ir->{empty_body_phases}};
+        return "\n " . join("\n ", grep { length $_ } @code) . "\n return undef;\n";
+    }
+
     my $label      = $ir->{label};
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);

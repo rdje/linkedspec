@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize lifecycle-only Perl Default rules
+
+Perl previously emitted only the preamble when Default had no regexes or
+edges. Dart and Julia confirm `LS`, `EX`, `LX`, and `E` in order. The selected
+handler phase list supplies emission and validation while preserving early
+returns, null fallthrough, and default source-plan identity. All 50 focused
+groups pass. The compacted Rust task notes reference the unchanged full
+record in `fc8569532`.
+
 ## 2026-12-08 — validate Perl AND finalizers
 
 The AND recognition graph starts its success continuation at `E`. Required

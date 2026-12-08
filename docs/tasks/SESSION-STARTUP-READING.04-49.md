@@ -510,6 +510,29 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **FIX** — Route success to E.
   - [x] **NO REGRESSION** — Carriers, LX, early return.
   - [x] **LOCKSTEP** — Book and Knowledge.
+- ID: `SESSION-STARTUP-READING.27.2.5`
+  Status: `done`
+  Goal: Restore completion in Default rules without regexes or edges.
+  Activation commit: `fc8569532d7bc8ba3c28b3deafb1d09bc474c7fd`.
+  Verification tier: `focused`
+  Focused checks: Lifecycle values, admission, native, fresh and book.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Preserve phase order, early exits and recognition.
+  Verification: 9 initial and 3 lone-hook REDs, then 50 passing groups.
+  Commit: `SESSION-STARTUP-READING.27.2.5: finalize lifecycle-only Perl Default rules`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get and emitted source omit hooks.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — No body variant selected.
+  - [x] **FIX** — Emit and validate authored phases.
+  - [x] **NO REGRESSION** — Native, fresh, traces and admission.
+  - [x] **LOCKSTEP** — Book and Knowledge.
+- ID: `SESSION-STARTUP-READING.27.2.7`
+  Status: `pending`
+  Goal: Normalize entry-only Default fallthrough.
+  Acceptance: `Top:: I { set(out, "INITIAL_VALUE") }` returns its assignment on `x`; peers return null. Verify caller compatibility after local matching and preserve explicit returns.
+  Verification: Pending.
+  Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
   Goal: Close lifecycle carriers and public claims.
@@ -1168,10 +1191,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: Bounded compiler bug correction; no admitted schema or syntax change. Carrier verification .45.2 and designated canonical/public closeout .45.3 remain separate. Escalate if the component gate exposes unresolved cross-cutting uncertainty.
   Goal: Make Rust rule-code parse errors reject compilation through the shared compiler boundary.
   Dependencies: .83.1 clean checkpoint; read current parse_rule_code_block, all callers and their tests using the existing Knowledge diagnosis.
-  Scope: Replace warning/drop behavior with attributed compile errors; focused lifecycle/action/blind-call and public CLI regressions. Preserve function-body errors, governed diagnostic detail and all valid code. Do not broaden syntax or suppress warnings to pass.
-  Gate prerequisite: The selected Rust formatting check also exposes one pre-existing unformatted assertion in rust/linkedspec-runtime/tests/trace_controls.rs:213. This leaf owns its rustfmt-only normalization before the component gate; source/test behavior is unchanged. The initial formatter log identifies only this existing assertion and the two newly edited Rust files.
+  Scope: Compile errors for malformed lifecycle/action/blind blocks, with valid rule and function behavior preserved. Rustfmt prerequisite and full scope: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Acceptance: RED/GREEN malformed I/E/LX/action/blind blocks, including the observed invalid comparison, with exact rule/block context; valid twins retain values and clean stderr. Run changed compiler tests and existing shipped/corpus coverage, owning any exposed failures before changing fixtures.
-  Verification: PASS: 12 native invalid cases change from warning/compile:ok/invoke:ok to exit 1/compile:error with no input or invocation phase; three valid controls retain 42 and empty stderr. Four persistent core rejection groups are RED before repair; all five groups GREEN afterward (15 malformed contexts and 11 retained valid blocks). Complete Rust component gate PASS: 228 core and 574 runtime tests, including all 197 end-to-end tests, 21 shipped grammars and 105 oracle cases; primary CLI conformance is 66/66 in each default/POSIX environment, and managed-storage checks pass. The committed quoted-LF manifest passes all three cases on the rebuilt primary binary. Callable contract, book, Knowledge/memory/history/public/diff and registered doctrine checks govern focused landing. Separate carrier proof/canonical closeout and parser-cause repairs remain open.
+  Verification: 12 native rejections, three valid controls, five core groups and quoted-LF 3/3 pass. Rust component 228 core and 574 runtime tests and CLI 66/66 in each environment pass. Exact RED/GREEN, full component counts and book checks: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.45.1 - reject malformed Rust rule code`
 
   Acceptance Checklist:
@@ -1183,7 +1205,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Public Rust guidance, Knowledge, task/frontier and live roadmap pointers describe the verified boundary and separately owned parser/carrier work; scripts/check_memory_architecture.sh, mdBook rendering, public checks and git diff --check PASS.
 
   Reverify: `bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -p linkedspec-core --test rule_code_rejection`; `bash tools/run_rust_local.sh`; the native/quoted-LF replay and exact final binary identity are recorded in .linkedspec-data/scratch/compiler-rejection45/post-gate-proof.json.
-  Workflow evidence: The first normal commit attempt passed eight doctrines and rejected checklist wording: the angle-bracketed Rust generic looked like an unfilled placeholder, and a reference to other unfinished tasks used the forbidden completion-marker word. Plain-language checklist wording preserves the evidence; no gate or runtime code is changed to satisfy the check.
+  Workflow evidence: Original hook diagnoses and wording repair are preserved at the same Git record.
 
 - ID: `SESSION-STARTUP-READING.45.2`
   Status: `done`
