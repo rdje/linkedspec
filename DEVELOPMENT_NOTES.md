@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize Dart ordered regex repetition at its maximum
+
+The regex handler uses the bounded completion route for choices and ordered
+groups. The existing choice minimum fixture now checks `LX` on a failed
+minimum and `E` at the maximum. Native, restored, plan and emitted checks pass.
+
 ## 2026-12-08 — identify a warm Cargo fingerprint invalidation
 
 Both Cargo invocations used the same target, test profile and pins. Each

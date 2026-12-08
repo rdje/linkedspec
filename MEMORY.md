@@ -1,14 +1,14 @@
 # MEMORY
 
-- activation_commit: `79ac10b5ae2889511b30d130d9c3b2d762e6a1d1` — clean activation for the warm Cargo probe.
-- latest_completed_leaf: `SESSION-STARTUP-READING.80.1.1`, subject `SESSION-STARTUP-READING.80.1.1: identify repeated warm Cargo invalidation`.
-- active_work_unit: `SESSION-STARTUP-READING.27.2.10.7` owns ordered EX at maximum.
+- activation_commit: `a3c3a8d6bb149645ef610284ff10b877d3b97d9d` — clean activation for ordered Dart maximum completion.
+- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.10.7.1`, subject `SESSION-STARTUP-READING.27.2.10.7.1: finalize Dart ordered regex at maximum`.
+- active_work_unit: `SESSION-STARTUP-READING.27.2.10.7.2` owns Julia ordered EX at maximum.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reconcile ordered maximum with the lifecycle authority and replay zero, maximum and exhaustion. Rust .4.4 still needs a host slot. Follow up on the vendor report under .80.2.1 by December 9 at 09:00 UTC.
+- next_action: Verify Julia ordered regex zero, maximum and exhaustion through native and generated paths. Rust .4.4 awaits host slot. Follow up on the vendor report under .80.2.1 by December 9 at 09:00 UTC.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E, Default finalization, and regex-adjacent E scope. Grouped Julia routes are in `docs/knowledge/julia-semantic-authored-selector-gap.md`. Julia .2.18.2 and .2.16.2 still require canonical receipts. Startup .14.2 owns Perl result isolation and Julia .2.16.10/.11 own repeated Perl LX and child entry. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
-- host_coordination: PGEN reassigned the host to LinkedSpec at 21:40 UTC (`msg_01a2579a0fe870d3808f188d3b6de7cb`). LinkedSpec OUT at 21:42 UTC. Semulith IN at 21:50 UTC, with OUT by 22:50 UTC (`msg_01a257a2b54676839ca1ab3f55595a9b`). The earlier LinkedSpec canonical run ended without a receipt.
+- host_coordination: LinkedSpec OUT at 21:42 UTC after the warm probe. ANVIL IN at 22:25 UTC (`msg_01a257c2bca471f294dd147f1a3cba3b`), followed by PGEN. LinkedSpec requested ten minutes for the Rust lifecycle check between PGEN's two parts (`msg_01a257c995197a408dd632bda5d753cb`). The earlier canonical run ended without a receipt.
 - dependency_reuse: Both warm invocations recompiled after Cargo reported the same missing PGEN JSON parser. Report and private receipts are in `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`. PGEN identifies published repair f04f5b807. .80.2.1 owns RGX adoption and the downstream replay. RGX's bootstrap agreement (`msg_01a2549ca90d72838499266011f5f864`) and future stamp proposal (`msg_01a254c1a8727a01822cc2eda2c812a1`) keep transitive preparation in RGX. The earlier local invalidation remains open.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

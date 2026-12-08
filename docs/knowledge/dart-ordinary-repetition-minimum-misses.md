@@ -5,6 +5,7 @@ answers:
   - "why does Dart blind repetition minimum miss throw an interpreter error"
   - "does Dart ordinary repetition minimum failure roll back consumed input"
   - "can a Dart caller recover after a child minimum miss"
+  - "what does Dart LX do when a repeated regex choice reaches its maximum"
 date: 2026-10-28
 status: bounded39.2.3 repaired/targeted-checked; blind collections and admission remain
 tags: [dart, repetition, minimum, recognition, cursor, caller-state, errors]
@@ -37,3 +38,9 @@ Fresh values/errors are checked, not fresh matched/cursor. EX/E same sentinels
 avoid broad lifecycle placement claims; SESSION27 retains that authority work.
 No compiler/emitter/matching/recognition authority/schema/family change. Rebuild
 runtime with existing source/plans; blind collection39.2.4 remains separate.
+
+During `.27.2.10.7.1`, the `lx_override` fixture failed on committed Dart
+before the ordered change. Its `OR{2}` used `LX` on input `a` as expected,
+then returned null on `aa` upon reaching the maximum. The fixture still expected
+`LX` on `aa` after `.27.2.10.4.2` assigned that route to `E`. It now supplies
+an explicit `E` return at the maximum and checks `LX` on the below-minimum input.

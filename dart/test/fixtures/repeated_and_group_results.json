@@ -429,5 +429,65 @@
         "expected_match": true
       }
     ]
+  },
+  {
+    "name": "ordered_maximum_lifecycle",
+    "source": "Top::AND{1,2}\n EX { return([\"EX\",cursor_pos()]) }\n /x/\n /y/\n E { return([\"E\",cursor_pos()]) }\n",
+    "cases": [
+      {
+        "input": "xy",
+        "expected": [
+          "EX",
+          2
+        ],
+        "expected_cursor": 2,
+        "expected_match": true
+      },
+      {
+        "input": "xyxy",
+        "expected": [
+          "E",
+          4
+        ],
+        "expected_cursor": 4,
+        "expected_match": true
+      },
+      {
+        "input": "x",
+        "expected": null,
+        "expected_cursor": 1,
+        "expected_match": false
+      },
+      {
+        "input": "y",
+        "expected": null,
+        "expected_cursor": 0,
+        "expected_match": false
+      }
+    ]
+  },
+  {
+    "name": "ordered_zero_maximum_lifecycle",
+    "source": "Top::AND{0,0}\n LS { return(\"LS\") }\n EX { return([\"EX\",cursor_pos()]) }\n LX { return(\"LX\") }\n /x/\n /y/\n E { return([\"E\",cursor_pos()]) }\n",
+    "cases": [
+      {
+        "input": "xy",
+        "expected": [
+          "E",
+          0
+        ],
+        "expected_cursor": 0,
+        "expected_match": true
+      },
+      {
+        "input": "",
+        "expected": [
+          "E",
+          0
+        ],
+        "expected_cursor": 0,
+        "expected_match": true
+      }
+    ]
   }
 ]

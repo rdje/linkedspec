@@ -774,10 +774,44 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Trace, falsey group results, zero bounds, next and recognition pass.
   - [x] **LOCKSTEP** — Book, Knowledge and the adjacent IT follow-on task are tracked.
 - ID: `SESSION-STARTUP-READING.27.2.10.7`
-  Status: `pending`
+  Status: `active`
   Goal: Reconcile repeated AND maximum completion across runtimes.
-  Acceptance: Establish ordered-mode authority and replay zero, maximum and exhaustion before repairing diverging routes.
-  Verification: Perl runs E at maximum. Dart and Julia also run EX in the distinguishing `.10.5` fixture.
+  Acceptance: Distinguish E at completed ordered regex bounds from EX on satisfied exhaustion. Preserve minimum and blind routes.
+  Verification: Perl and repaired Dart select E at positive and zero maxima. Julia, warm Rust CLI, PUC Lua and LuaJIT select EX there. All run EX on satisfied matcher exhaustion in the control.
+  Children: `.27.2.10.7.1`, `.27.2.10.7.2`, `.27.2.10.7.3`, `.27.2.10.7.4`.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.10.7.1`
+  Status: `done`
+  Goal: Run E at the completed repeated regex AND bound in Dart.
+  Activation commit: `a3c3a8d6bb149645ef610284ff10b877d3b97d9d`.
+  Verification tier: `focused`
+  Focused checks: Repeated AND group, inter-match gap, minimum miss and blind collection consumers; emitted six-case replay, strict Dart analysis, format and exact book source.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Match the Perl rule boundary on zero and positive maxima and preserve ordinary failed minima and satisfied exhaustion.
+  Verification: Two RED maximum cases then 56 Dart groups and six separately loaded emitted cases pass. The stale OR `lx_override` fixture reproduces on committed a3c3a8d6b and now checks explicit E at maximum and LX below minimum.
+  Commit: `SESSION-STARTUP-READING.27.2.10.7.1: finalize Dart ordered regex at maximum`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native parser and generated plan enter EX at the ordered maximum.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The regex interpreter's maximum guard excluded ordered groups.
+  - [x] **FIX** — Run E when regex groups reach their bound.
+  - [x] **ADDRESSED (verified)** — Native, restored, generated plan and emitted execution pass.
+  - [x] **NO REGRESSION** — Exhaustion, minimum failures, choice and blind controls pass.
+  - [x] **LOCKSTEP** — Exact book source and Knowledge describe the terminal phase.
+- ID: `SESSION-STARTUP-READING.27.2.10.7.2`
+  Status: `pending`
+  Goal: Run E at the completed repeated regex AND bound in Julia.
+  Acceptance: Preserve ordered group and near-boundary matching on native and generated carriers.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.10.7.3`
+  Status: `pending`
+  Goal: Run E at the completed repeated regex AND bound on both Lua ABIs.
+  Acceptance: Preserve blind dispatch and verify native and emitted ordered routes.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.10.7.4`
+  Status: `pending`
+  Goal: Run E at the completed repeated regex AND bound in Rust.
+  Acceptance: Verify both execution carriers and coordinate the required build slot with .27.2.10.4.4.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.8`
   Status: `done`
@@ -1712,34 +1746,9 @@ and Lua's static projection 1820–1935; these do not complete the native files 
 - MethodExpr's focused control independently confirms three authored values in a distinct returned array,
   two values through legacy/fixed-arity fallback, an unchanged original list, and rejection below minimum arity.
 #### Supplied-policy comparison evidence
-All donor reads were explicitly authorized, read-only, and scoped to the supplied files. Each donor's scoped
-Git status was clean when compared. These records preserve provenance; `.5` still owns adoption decisions,
-mechanical changes, and final alignment after required reading.
-- fsmgen `README_POLICY.md`: 187 lines / 9,849 bytes; SHA-256
-  882682fa1ace703ae68726b8532a4ad24fe2c8a271bae4e07b859bd197a621c9.
-  Latest file change is `1f0443b3a4e654f8460ba6eda272c53e1d8b642d` (August 20).
-  The complete latest diff changes only fsmgen's local adoption note from a pinned capacity to a derived
-  downward ratchet; the neutral body is unchanged. LinkedSpec already adopted its own independent
-  128-line / 6,144-byte README boundary under ADR 0063 and subsequent routing closure. Do not copy donor caps.
-- fsmgen `docs/LIVE_DOCUMENT_SIZE_CONTAINMENT_ADOPTION_GUIDE.md`: 431 lines / 21,327 bytes; SHA-256
-  8f77fa39c9bcb9cfc43166259a627a6ced64682030088400b727dccc5d674a53.
-  Latest file change is `727e0d0861efeb8288b23ccd75e6b751c2fdc771` (September 5).
-  Its latest seven-line update distinguishes stable delegated checker success from duplicated changing
-  registry cardinality; exact counts remain valid for fixed synthetic fixtures. The complete guide also
-  classifies derived-on-read, verified copies, authored intent, and immutable evidence, with explicit field
-  ownership and lossless migration. LinkedSpec's README/memory/history systems implement parts of these
-  principles; this is not evidence that the whole donor package is adopted. Review actual fields/consumers in `.5`.
-- pgen `docs/CLAIM_VERIFICATION.md`: 285 lines / 18,166 bytes; SHA-256
-  9f99df25209c43afb74d77e348dd2d0cdb68ce96cf17a4f272ede8328f6046bd.
-  Latest file change is `178251cceeae72173db20db3f409db4abc7e517c` (August 30).
-  The added section 4.1 distinguishes prose, numbers, and named-instance claims; contract numbers require
-  exact gated evidence, while deterministic populations and explicit patterns are the authoring standard.
-  The complete policy requires independent rederivation, revert/reapply RED proof, and independent falsification,
-  with durable inputs and bidirectional history coverage. No explicit local adoption filename/phrase was found;
-  that does not imply all principles are absent. Existing TASK-ACCEPTANCE checks evidence shape and deliberately
-  do not execute Markdown commands. `.29` owns its measured path gap and runs before `.5` adoption closeout.
-September 11 group .1.6 recheck: all three supplied files were fully reread, read-only; their
-SHA-256 identities above are unchanged. No donor revision or local adoption is claimed by this check.
+September donor comparisons were read-only and preserve their scope under .5.
+Exact donor revisions, digests and rechecks are retained in `a3c3a8d6bb14:docs/tasks/SESSION-STARTUP-READING.04-49.md`
+under this heading.
 #### Remaining reading preparation
 Read-only lane drafts remain preparation. Each queued leaf still owns its reading and evidence.
 Exact draft coverage and local selectors remain in `b38a4f7d7a99:docs/tasks/SESSION-STARTUP-READING.04-49.md`

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Track the PGEN-generated input reported missing by the downstream Cargo build.
+Align ordered regex repetition with the finalization contract.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.80.1.1 reproduced the same missing input in two warm builds and filed the private maintainer report.
+SESSION-STARTUP-READING.27.2.10.7.1 runs Dart ordered regex E at zero and positive maxima.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.10.7 resumes ordered phase work. SESSION-STARTUP-READING.80.2.1 tracks upstream adoption and replay.
+SESSION-STARTUP-READING.27.2.10.7.2 applies the ordered regex terminal distinction in Julia.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.10.7.1 — Finalizes Dart ordered regex groups with E at maximum.
 - SESSION-STARTUP-READING.80.1.1 — Identifies the repeated warm Cargo invalidation and delivers the upstream report.
 - SESSION-STARTUP-READING.27.2.10.8 — Runs repeated Perl AND IT after complete groups, including local rules whose only hook is IT.
 - SESSION-STARTUP-READING.27.2.10.6 — Runs repeated Perl AND LS and LE with rule-level hook return authority.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.10.7 resumes ordered phase work. SESSION-STARTUP-RE
 - SESSION-STARTUP-READING.27.2.8 — Runs regex-adjacent E at rule scope after required Perl AND slots.
 - SESSION-STARTUP-READING.27.2.7 — Keeps entry-only setup effects and returns null on fallthrough.
 - SESSION-STARTUP-READING.27.2.6 — Scans local regexes in Perl Default rules with E and zero outgoing edges.
-- SESSION-STARTUP-READING.27.2.5 — Runs the authored exit phases of lifecycle-only Perl Default rules.
 
 ## History
 

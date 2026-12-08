@@ -3,7 +3,7 @@ docs/knowledge/dart-offline-generated-callers-require-dependency-free-package.md
 docs/knowledge/dart-open-arity-concat-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.80.3	e4023f03a011b14fca10bfad7970e6f60ddd5f27b4f29093a7506343a7a176eb
 docs/knowledge/dart-ordinary-blind-progress-authority-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bbb5903b150bb5379f7a9f71b848390bd5556c0d698a1ecfeb4c774e1abbaa54
 docs/knowledge/dart-ordinary-loader-roles.md	TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.0	1fdd63f09e89530d3b8dbd1d921bedaa467421672db529abe9b9a7fc99100bd6
-docs/knowledge/dart-ordinary-repetition-minimum-misses.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f568a085419623d42bfe51ce2fa21d85058f6b7a761fb95ec6ed569af38910b1
+docs/knowledge/dart-ordinary-repetition-minimum-misses.md	SESSION-STARTUP-READING.27.2.10.7.1	bc7a89e01a031cf7e769e6e3933dec2622526ae4054435141dcaef929bcd1614
 docs/knowledge/dart-perl-blind-postcall-return-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3016f57f71fd8af5327ffb365b82be0610e3092e8959e7042a0ae4c9c57025a9
 docs/knowledge/dart-presence-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bd6adabb25b607163c57008f2590dbaff2005fcc8dedcd65b23d5de2127a97f7
 docs/knowledge/dart-primary-cli-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c01814905f47cabbe2a33b1361d227db371b5dc19d58ec4d2c0317ac25241023
@@ -37,7 +37,7 @@ docs/knowledge/dart-regex-adapter-compatibility.md	DART-STARTUP-READING.2.25.3	b
 docs/knowledge/dart-regex-brace-scanner-defects.md	DART-STARTUP-READING.2.2.1	9c99112587cfcfb50937dba6d3501b1df6fbf857fa59ef88cd2197ad5c986c84
 docs/knowledge/dart-regex-dialect-bridge.md	DART-STARTUP-READING.2.29.1	a403bf0e10820ed9480b3af8ebc8c7172e34baa5d051ca905ee4b224e88e5cf4
 docs/knowledge/dart-regex-quantifier-literal-corruption.md	DART-STARTUP-READING.2.28.1	62741951bb661beb7f124396c94904519c0f4b4814d96cf23f71825f647e810b
-docs/knowledge/dart-repeated-and-group-outcomes.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f6b82904c9f20aa681ccc706641c0541b81f4e74346bd7356a668bc2e1043502
+docs/knowledge/dart-repeated-and-group-outcomes.md	SESSION-STARTUP-READING.27.2.10.7.1	79467f46fa0fb8455e93c72f5a521b580cdd8f87a8b4cc62678bfce7a8628e64
 docs/knowledge/dart-residual-parser-smoke-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a27ac21face73e9e1ba8cca3b92be1afa463c2e5901ca058bc039201f4a4c3bc
 docs/knowledge/dart-root-rule-selection-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fff245ebb4db43a07a4afba95b76d18dabff90838ec1f9351bfc63b2fc2d6fb8
 docs/knowledge/dart-root-rule-selection-core.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f68342771967ab544bb78e76dba0f5d4f33da68f3bee344d4a0e64fd73495a71

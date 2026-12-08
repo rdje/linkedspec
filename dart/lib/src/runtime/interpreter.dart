@@ -1355,9 +1355,8 @@ final class LinkedSpecRuntimeEngine {
       return const _RuleResult(matched: false, value: null);
     }
 
-    final atChoiceMaximum =
-        !usesAndExecution && maximum != null && matches >= maximum;
-    if (atChoiceMaximum) {
+    final atMaximum = maximum != null && matches >= maximum;
+    if (atMaximum) {
       if (captureGaps) {
         context.installGapTail(rule.label, 'E');
       }

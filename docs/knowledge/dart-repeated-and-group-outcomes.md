@@ -5,6 +5,7 @@ answers:
   - "why does repeated AND return only the first scalar in Dart"
   - "how does Dart repeated AND collect early returns and falsey group values"
   - "does Dart custom IT replace repeated AND default collection"
+  - "does Dart repeated AND run EX or E at its maximum"
 date: 2026-10-28
 status: bounded39.2.2 repaired/targeted-checked; remaining ordinary minima blind collection and admission open
 tags: [dart, and, repetition, returns, collection, minimum, recognition]
@@ -21,6 +22,13 @@ A complete nonreturning group contributes[]. Incomplete groups append nothing,
 preserve consumed cursor, and below-minimum AND-acode returns null/matchedfalse.
 Custom authored IT replaces default push; its return exits the whole rule.
 Choice's ADR0048 collector and no-action generic minimum paths are separate.
+
+`SESSION-STARTUP-READING.27.2.10.7.1` applies the repeated-regex maximum
+route to ordered groups. The old Dart guard restricted maximum completion to
+choice rules. On `xyxy`, an explicit `EX` in `AND{1,2}` returned `["EX",4]`.
+It also returned `["EX",0]` at a zero maximum. Both now enter `E`. Input `xy`
+still reaches `EX` when the next group cannot match. A non-null explicit `E`
+return at a zero maximum reports a match at cursor 0 with no slot selections.
 
 Early and normal group completion reach the same existing recognition progress
 guard before IT/max/ordinary zero termination. The former early-action start
