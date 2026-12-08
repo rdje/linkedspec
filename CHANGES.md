@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — reconcile Dart observed result shapes
+
+Dart observed queries combine compatible action and lifecycle returns.
+Runs with too few selections report an unknown final shape.
+
 ## 2026-12-08 — reconcile Dart default action shapes
 
 Dart static queries report the shape common to action branches and keep

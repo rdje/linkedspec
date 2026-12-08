@@ -90,6 +90,97 @@ void main() {
     expect(base.query(request).records, isEmpty);
   });
 
+  test('observed Dart shapes reflect compatible returns and matches', () {
+    final graph = File(
+      '../capability_conformance/semantic_introspection/graph.spec',
+    ).readAsStringSync();
+    const action = 'Top::|\n /x/ -> Top[0] { return(7) }\n';
+    const repeat = 'Top::OR{2}\n /x/ -> Top[0] { return(7) }\n';
+    const exit = ' E { return(["done"]) }\n';
+    const shared =
+        'Top::|\n -> Child[0] { return("one") }\n'
+        ' -> Child[0] { return(7) }\nChild:OR /a/\n';
+    final request = SemanticQuery(
+      operation: SemanticQueryOperation.list,
+      recordKinds: const ['execution', 'event'],
+    );
+    final actual = <List<String>>[];
+    final expected = <List<String>>[];
+    for (final (source, input, value, slots, shape)
+        in <(String, String, Object?, List<String>, String)>[
+          (graph, 'a', 'first', ['string'], 'unknown'),
+          (action, 'x', 7, ['number'], 'number'),
+          (action, 'z', null, [], 'unknown'),
+          ('$action$exit', 'z', ['done'], [], 'array/string'),
+          ('$action$exit', 'x', 7, ['number'], 'unknown'),
+          (repeat, 'x', null, ['number'], 'unknown'),
+          (repeat, 'xx', [7, 7], ['number', 'number'], 'array/number'),
+          ('$repeat$exit', 'x', null, ['number'], 'unknown'),
+          (
+            '$repeat$exit',
+            'xx',
+            ['done'],
+            ['number', 'number'],
+            'array/string',
+          ),
+          (
+            'Top::|\n I { return(true) }\n /x/ -> Top[0] { return(7) }\n$exit',
+            'x',
+            true,
+            [],
+            'unknown',
+          ),
+          (
+            '$repeat LE { return(true) }\n$exit',
+            'xx',
+            true,
+            ['number'],
+            'unknown',
+          ),
+          (shared, 'a', 'one', ['unknown'], 'unknown'),
+          (shared.replaceFirst('"one"', '1'), 'a', 1, ['number'], 'number'),
+          (
+            'Top::AND\n => Child { return(7) }\n${exit}Child:\n I { return("sub") }\n',
+            'x',
+            7,
+            [],
+            'unknown',
+          ),
+        ]) {
+      final parsed = parseSpec(source);
+      validateSpec(parsed);
+      final events = <RuntimeSemanticObservationEvent>[];
+      final result = LinkedSpecRuntimeEngine(
+        compileSpec(parsed),
+      ).parse(input, semanticObservationSink: events.add);
+      expect(
+        result.value,
+        value,
+        reason: 'native result on $input for $source',
+      );
+      final index = SemanticIndex.fromSource(
+        source,
+        options: const SemanticIndexOptions(
+          logicalName: 'observed-shapes.spec',
+          sourceDetailCeiling: SemanticSourceDetail.none,
+        ),
+      );
+      final response = index.withExecutionObservation(events).query(request);
+      expect(response.ok, isTrue);
+      expect(response.records, hasLength(slots.length + 2));
+      actual.add([
+        for (final record in response.records)
+          _valueShapePath(
+            record.facts[record.kind == 'execution'
+                ? 'result_shape'
+                : 'value_shape'],
+          ),
+      ]);
+      expected.add([shape, ...slots, shape]);
+    }
+    expect(actual, expected);
+  });
+
   test('rejects malformed foreign reordered and duplicate-final events', () {
     final valid = _expectedEvents();
     final cases = <(String, List<RuntimeSemanticObservationEvent>)>[
@@ -209,6 +300,15 @@ Other::
       throwsA(isA<SemanticIndexError>()),
     );
   });
+}
+
+String _valueShapePath(Object? shape) {
+  final kinds = <String>[];
+  while (shape is Map<String, Object?>) {
+    kinds.add(shape['kind']! as String);
+    shape = shape['element'];
+  }
+  return kinds.join('/');
 }
 
 List<RuntimeSemanticObservationEvent> _capture(CompiledSpec compiled) {

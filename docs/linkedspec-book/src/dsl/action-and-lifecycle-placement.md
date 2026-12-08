@@ -288,6 +288,59 @@ fn main() {
 }
 ```
 
+### Observed result shapes in Dart
+
+An observed Dart slot reports the shape common to its compatible actions.
+The execution and final event also consider the rule default and lifecycle
+returns. A run below the minimum action matches reports an unknown final
+shape, even when execution completed and delivered its final event.
+
+```dart
+import 'package:linkedspec_dart/linkedspec_dart.dart';
+
+(Object?, List<String>) observeShapes(String source, String input) {
+  final parsed = parseSpec(source);
+  validateSpec(parsed);
+  final events = <RuntimeSemanticObservationEvent>[];
+  final result = LinkedSpecRuntimeEngine(compileSpec(parsed)).parse(
+    input,
+    semanticObservationSink: events.add,
+  );
+  final base = SemanticIndex.fromSource(
+    source,
+    options: const SemanticIndexOptions(
+      logicalName: 'observed-shapes.spec',
+      sourceDetailCeiling: SemanticSourceDetail.none,
+    ),
+  );
+  final response = base.withExecutionObservation(events).query(SemanticQuery(
+    operation: SemanticQueryOperation.list,
+    recordKinds: const ['execution', 'event'],
+  ));
+  return (result.value, [
+    for (final record in response.records)
+      (record.facts[record.kind == 'execution' ? 'result_shape' : 'value_shape']!
+          as Map<String, Object?>)['kind']! as String,
+  ]);
+}
+
+void main() {
+  final (early, shapes) = observeShapes('''Top::|
+ /a/ -> Top[0] { return("first") }
+ E { return(["done"]) }
+''', 'a');
+  assert(early == 'first');
+  assert(shapes.length == 3 && shapes[0] == 'unknown');
+  assert(shapes[1] == 'string' && shapes[2] == 'unknown');
+
+  final (partial, partialShapes) = observeShapes('''Top::OR{2}
+ /a/ -> Top[0] { return(7) }
+''', 'a');
+  assert(partial == null);
+  assert(partialShapes.length == 3 && partialShapes.last == 'unknown');
+}
+```
+
 ### Direct edges in Perl, Lua, and Rust observations
 
 ```spec

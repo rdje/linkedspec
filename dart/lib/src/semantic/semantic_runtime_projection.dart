@@ -71,7 +71,7 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
       slotByKey[(ownerName, order)] = record;
     }
   }
-  final edgeForSelection = <(String, String), Map<String, Object?>>{};
+  final edgesBySelection = <(String, String), List<Map<String, Object?>>>{};
   for (final selection in staticProjection.relations) {
     if (selection['kind'] != 'selects_regex') {
       continue;
@@ -84,7 +84,7 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
     final ownerId = edge['owner_id'];
     final toId = selection['to_id'];
     if (ownerId is String && toId is String) {
-      edgeForSelection.putIfAbsent((ownerId, toId), () => edge);
+      (edgesBySelection[(ownerId, toId)] ??= []).add(edge);
     }
   }
 
@@ -106,10 +106,51 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
       'Observed final result does not belong to the selected entry rule',
     );
   }
-  final resultShape = _requiredSemanticObservationShape(
-    resultRule,
-    'Final result rule has no value shape',
+  final resultRuleId = resultRule['id']! as String;
+  final ruleFacts = resultRule['facts']! as Map<String, Object?>;
+  final entryRecords = staticProjection.records.where(
+    (record) => record['owner_id'] == resultRuleId,
   );
+  final resultShapes = [
+    _requiredSemanticObservationShape(
+      resultRule,
+      'Final result rule has no value shape',
+    ),
+  ];
+  var hasExit = false;
+  for (final record in entryRecords.where(
+    (item) => item['kind'] == 'lifecycle',
+  )) {
+    final facts = record['facts']! as Map<String, Object?>;
+    hasExit = hasExit || facts['marker'] == 'E';
+    resultShapes.add(
+      _requiredSemanticObservationShape(record, 'Lifecycle has no value shape'),
+    );
+  }
+  final repetition = ruleFacts['is_repetition'] == true;
+  final actionMayPreemptExit = hasExit && !repetition;
+  if (actionMayPreemptExit) {
+    // Blind edges can return even though they emit no slot selection.
+    for (final record in entryRecords.where((item) => item['kind'] == 'edge')) {
+      final facts = record['facts']! as Map<String, Object?>;
+      if (facts['ownership'] == 'blind') {
+        resultShapes.add(
+          _requiredSemanticObservationShape(
+            record,
+            'Blind edge has no value shape',
+          ),
+        );
+      }
+    }
+  }
+  var minimumEntrySlots = 0;
+  if (ruleFacts['edge_ownership'] == 'action') {
+    if (repetition) {
+      minimumEntrySlots = ruleFacts['rep_min'] as int? ?? 0;
+    } else if (!hasExit || ruleFacts['family'] == 'and') {
+      minimumEntrySlots = 1;
+    }
+  }
 
   final records = [
     for (final record in staticProjection.records) _detachedFields(record),
@@ -118,22 +159,8 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
     for (final relation in staticProjection.relations)
       _detachedFields(relation),
   ];
-  records.add(
-    _semanticRecord(
-      id: _semanticExecutionId,
-      kind: 'execution',
-      name: 'caller observation',
-      ownerId: _semanticSpecId,
-      order: 0,
-      source: null,
-      facts: {
-        'input_identity': inputIdentity,
-        'status': 'succeeded',
-        'result_shape': _detachedFields(resultShape),
-      },
-    ),
-  );
-
+  var entrySlots = 0;
+  late final Map<String, Object?> resultShape;
   for (final (order, event) in observation.indexed) {
     final String name;
     final String? source;
@@ -155,30 +182,44 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
             "Observed regex slot '$targetRule[$regexIndex]' does not exist in the semantic index",
           );
         }
-        final edge =
-            edgeForSelection[(rule['id']! as String, slot['id']! as String)];
-        if (edge == null) {
+        final ruleId = rule['id']! as String;
+        final slotId = slot['id']! as String;
+        final edges = edgesBySelection[(ruleId, slotId)];
+        if (edges == null) {
           throw _invalidSemanticObservation(
             "Observed selecting rule '${event.ruleLabel}' does not select regex slot '$targetRule[$regexIndex]'",
           );
         }
         name = 'slot selected';
         source = slot['source'] as String?;
-        valueShape = _requiredSemanticObservationShape(
-          edge,
-          'Observed selection edge has no value shape',
+        valueShape = _semanticCommonShape(
+          edges.map(
+            (edge) => _requiredSemanticObservationShape(
+              edge,
+              'Observed selection edge has no value shape',
+            ),
+          ),
         );
-        evidenceId = slot['id']! as String;
+        if (ruleId == resultRuleId) {
+          entrySlots += 1;
+          if (actionMayPreemptExit) {
+            resultShapes.add(valueShape);
+          }
+        }
+        evidenceId = slotId;
       case RuntimeSemanticObservationEventKind.ruleResult:
         if (order + 1 != observation.length) {
           throw _invalidSemanticObservation(
             'Rule-result event must be the final observation event',
           );
         }
+        resultShape = entrySlots >= minimumEntrySlots
+            ? _semanticCommonShape(resultShapes)
+            : _semanticValueShape('unknown');
         name = 'rule result';
         source = resultRule['source'] as String?;
         valueShape = resultShape;
-        evidenceId = resultRule['id']! as String;
+        evidenceId = resultRuleId;
     }
     final eventId = 'event:$_semanticExecutionId:$order';
     records.add(
@@ -208,6 +249,21 @@ _SemanticStaticProjection _buildSemanticRuntimeProjection(
     );
   }
 
+  records.add(
+    _semanticRecord(
+      id: _semanticExecutionId,
+      kind: 'execution',
+      name: 'caller observation',
+      ownerId: _semanticSpecId,
+      order: 0,
+      source: null,
+      facts: {
+        'input_identity': inputIdentity,
+        'status': 'succeeded',
+        'result_shape': _detachedFields(resultShape),
+      },
+    ),
+  );
   _canonicalizeSemanticProjection(records, relations);
   return _SemanticStaticProjection(
     snapshot: SemanticSnapshot(

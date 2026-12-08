@@ -12,6 +12,7 @@ answers:
   - "why do Dart generated wrappers need semantic observer failure passthrough"
   - "which Dart execution routes reuse the runtime observation seams"
   - "how does Dart derive an observed semantic index"
+  - "how does Dart infer compatible observed return and selected-slot shapes"
   - "can Dart semantic query execute the parser"
   - "what is the Dart semantic runtime observation implementation split"
 date: 2026-07-27
@@ -76,6 +77,19 @@ not own the chosen slot all return the portable invalid-observation error.
 
 Semantic query remains projection-only. It can read the derived snapshot but cannot execute a parser, enable
 trace, install a sink, hash a new input, or mutate either index.
+
+## December 8 result and slot shapes
+
+At `de7ce0bdd`, the native graph on `a` returns `"first"`, but the observed
+execution and final event copy the string-array default of `E`. Early I/LE
+and blind returns and missing required matches expose the same mismatch.
+Shared target slots copy the first edge, losing disagreements.
+
+`JULIA-STARTUP-READING.2.16.8.5.2` compares the complete compatible edge
+shapes, lifecycle returns, and the static default. Insufficient entry slot
+evidence gives an unknown final shape. A nonrepeating choice can still run
+its `E` with no selected slot. `observed Dart shapes reflect compatible
+returns and matches` exercises fourteen native results and both final records.
 
 ## Dependency order
 

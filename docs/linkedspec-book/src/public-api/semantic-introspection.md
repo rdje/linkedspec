@@ -1117,9 +1117,9 @@ final runtimeFacts = observedIndex.query(
 
 `withExecutionObservation(...)` validates the contract and field combinations, requires nonnegative positions and
 indices, exactly one final successful entry result, and a stable input identity, then resolves every selected slot
-through the static rule/regex-slot/edge graph and its `selects_regex` relation. Result and event shapes come only
-from static rule/edge facts; no host result value is retained. Empty, malformed, foreign, reordered, duplicate-
-final, failed-index, already-observed, or existing-but-unselected-slot evidence throws `SemanticIndexError` with
+through the static `selects_regex` graph. Slot shapes compare all compatible actions, and final shapes compare the
+default and possible early returns. Missing required selections yield an unknown final shape. Empty, malformed,
+foreign, reordered, duplicate-final, failed-index, already-observed, or unselected-slot evidence throws `SemanticIndexError` with
 stage `execution_observation` and code `semantic_index_invalid_observation`.
 
 The returned index owns a fresh canonical projection containing `execution:0`, ordered event records, and exact

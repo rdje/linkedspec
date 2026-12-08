@@ -124,9 +124,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned reading and baseline identity; native contract/parser direct-dependent controls through managed Julia; Knowledge, memory, histories, rendered book, source/evidence preservation and normal doctrines.
   Canonical trigger: `none` — ordinary reading evidence; no source, contract, dependency, gate or infrastructure change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: ActionContracts checks typed helper and registered-call authority. The parser extracts switch branches, dropping non-branches and earlier defaults. See the exact archived narrative and switch card.
-  Knowledge: Current contract/callable claims reconciled; docs/knowledge/julia-attached-switch-body-omission.md records exact mechanism, outcomes, caveats and self-contained replay.
-  Findings: Pending .2.2/.2.2.1/.2.2.2 own switch repair; existing .2.1 selector and startup .27 lifecycle owners remain. Current pointers also correct stale pre-approval capacity wording without altering historical evidence.
+  Findings: .2.2 owns attached-switch omission. Exact parser and contract evidence remains in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.4 - read contracts and own attached switch omission`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.4`.
@@ -142,9 +140,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned reading and baseline identity; managed callable-normalization/function-registry direct-dependent tests; Knowledge, memory, histories, rendered book, evidence preservation and normal doctrines.
   Canonical trigger: `none` — ordinary source reading and diagnostic intake; no source, contract, dependency or infrastructure change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Parser and registry retain typed staged identities and callable bounds. See the exact archived narrative.
-  Knowledge: Generic-final-codeblock and registry cards reconcile current traversal/arity metadata; staged marker, progressive assignment and nested-write facts match the exact read source.
-  Findings: No new confirmed defect or repair closure. Existing .2.1/.2.2 remain open; full-body callable normalization already traverses the sites skipped by their distinct validators.
+  Findings: Exact parser, binding and registry evidence remains in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.5 - read parser and callable normalization`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.5`.
@@ -1970,12 +1966,26 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated. Topology defects have separate owners.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5.2`
-  Status: `active`
+  Status: `done`
   Goal: Reconcile Dart observed result and shared-slot shapes after .5.1.
-  Evidence: Early I/LE, a repeat miss, and disagreeing selecting edges inherit one static shape.
+  Activation commit: `de7ce0bdd2b1109cd53b6fd5d9da540e1ecad877`.
+  Verification tier: `focused`
+  Focused checks: Native observations, frozen queries, analysis and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve compatible slot shapes and conservative final shapes after early exits or misses.
+  Verification: 17 RED/23 controls in fourteen native cases. Twelve focused tests, neutral contract and five book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.5.2: reconcile Dart observed result shapes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Early returns, misses and shared slots report incompatible shapes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Observation copies the first edge and static default.
+  - [x] **FIX** — Compare compatible returns and require minimum entry evidence.
+  - [x] **ADDRESSED (verified)** — Ambiguous paths and incomplete repeats report unknown.
+  - [x] **NO REGRESSION** — Native results, complete repeats and frozen digest pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5.3`
-  Status: `pending`
+  Status: `active`
   Goal: Restore Dart named selector construction after .5.2. Coordinate DART .2.22 and startup .70.
   Evidence: Native Child[second] selects Child[1]; projection rejects action-edge identity.
 
