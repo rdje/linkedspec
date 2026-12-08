@@ -587,7 +587,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Restore regex-adjacent E in Perl OR and repeated modes.
   Acceptance: Test each affected handler. `.27.1` shows OR treating E as a slot action. Preserve repetition minima and phase order.
-  Verification: Single-choice E focused checks pass. Legacy miss and repeated E remain.
+  Verification: Single-choice E and legacy miss pass focused checks. Repeated E remains.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.1`
   Status: `done`
@@ -607,10 +607,27 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Native, fresh, LX, action returns and recognition.
   - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.10.2`
+  Status: `done`
+  Goal: Preserve legacy OR LX fallback values and correct match evidence.
+  Activation commit: `e8c9a3c79e9cdbc491409f025a62754327e7c14e`.
+  Verification tier: `focused`
+  Focused checks: Native, fresh, slot events, recognition and branch traces.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: `y` keeps value 2 at cursor 0, emits no slot and fails recognition.
+  Verification: Two RED groups, 75 focused groups pass, book example verified.
+  Commit: `SESSION-STARTUP-READING.27.2.10.2: preserve legacy OR fallback and report actual matches`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get and emitted source select a slot on `y`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — OR match extraction runs after a miss.
+  - [x] **FIX** — Record selection only if the matcher returned one.
+  - [x] **NO REGRESSION** — Native, fresh, effects and branch traces.
+  - [x] **LOCKSTEP** — Book and Knowledge.
+- ID: `SESSION-STARTUP-READING.27.2.10.3`
   Status: `pending`
-  Goal: Correct fake selection evidence after a legacy OR LX fallthrough.
-  Acceptance: On `y`, old `|` with `/x/` and falling-through LX returns action value 2 at cursor 0 but emits slot 0. Keep the compatibility value while validating actual selection and recognition.
-  Verification: Pending after .10.1.
+  Goal: Restore rule-level E in Perl repeated OR action rules.
+  Acceptance: Check regex-adjacent E, preserved iteration and minimum miss.
+  Verification: Pending after .10.2.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
@@ -1343,9 +1360,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **REPRODUCE / ISSUE** — Native CLI rejects whitespace-only arguments.
   - [x] **ROOT CAUSE (WHY + WHERE)** — The compiler compares the argument span to literal `()`.
   - [x] **FIX** — Require a trim-empty interior and retain the original span.
-  - [x] **ADDRESSED (verified)** — Native, reconstructed and generated carriers agree on values and source/spans for the whitespace matrix; negative mutation controls reject.
-  - [x] **NO REGRESSION** — Neutral authority remains byte-identical; focused Rust mutation and direct-dependent tests pass, with prior known .58/.59 exceptions remaining separately owned.
-  - [x] **LOCKSTEP** — Rust integration/book, Knowledge and live roadmap/task pointers accurately describe the verified repair and next frontier.
+  - [x] **ADDRESSED (verified)** — Values/spans agree across carriers; negative controls reject.
+  - [x] **NO REGRESSION** — Authority and focused Rust checks pass; .58/.59 separate.
+  - [x] **LOCKSTEP** — Book, Knowledge and live roadmap aligned. Full text: `e8c9a3c79:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
 
 - ID: `SESSION-STARTUP-READING.47.2`
   Status: `done`
@@ -1357,12 +1374,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Restore exact accepted block interiors and scalar positions without changing established outer trim or widening multiline-quote/regex-brace syntax; reinstate whole-spec source-fidelity assertions and retain valid execution and rejection controls. Preserve compact-header string values exactly; a native contrast proves two spaces or a tab becomes one space only on the header.
   Verification: Rust component and exact source/carrier proof passed. Original RED, prior checks and binary identity: `0a47b6c0d:docs/tasks/SESSION-STARTUP-READING.04-49.md`. See `docs/knowledge/rust-outer-action-source-fidelity.md`.
   Commit: `SESSION-STARTUP-READING.47.2 - retain Rust action source through outer parsing`
-  - [x] **REPRODUCE / ISSUE** — Core RED compiles: one compatibility group passes, four exact-source groups fail. Eight native syntax/value controls pass; separate compact-header/body controls prove literal whitespace corruption.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — source.lines drops CR, suffix/block trims remove whitespace, and LF joins normalize text. Header fallback synthesizes one space inside quoted literals. A second block on a closing line starts with the cursor already on the next line, so its collector skips that line; the native assignment control wrongly returns3 rather than4.
-  - [x] **FIX** — Retain CR-bearing physical lines, raw block interiors and suffixes; restore the exact header tail. Track same-line remainder origins separately from the consumed-line cursor, including the multiline fluent cursor contract. Keep whole-interior trim and existing lexical recognition.
-  - [x] **ADDRESSED (verified)** — LF/CRLF/mixed-line, blank/indented, Unicode, lifecycle/edge/header and source/carrier tests pass.
-  - [x] **NO REGRESSION** — Complete Rust component proof, native controls and unchanged shared mutation authority pass; known scanner/guard repairs remain separate.
-  - [x] **LOCKSTEP** — Public integration guidance, Knowledge, task ownership and live roadmap pointers describe the exact repaired boundary.
+  - [x] **REPRODUCE / ISSUE** — Four exact-source groups fail; eight native controls pass.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — CR, literal spacing and remainder cursor lost.
+  - [x] **FIX** — Preserve physical lines and track same-line remainder origins.
+  - [x] **ADDRESSED (verified)** — Mixed line endings, Unicode, headers and carriers pass.
+  - [x] **NO REGRESSION** — Rust component/native gates and shared authority pass.
+  - [x] **LOCKSTEP** — Integration, Knowledge and tasks. Full checklist: `e8c9a3c79:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
 - ID: `SESSION-STARTUP-READING.47.3`
   Status: `done`
   Goal: Close the verified mutation-argument/source-fidelity repair and resume .49.

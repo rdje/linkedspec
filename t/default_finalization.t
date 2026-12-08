@@ -296,6 +296,34 @@ check_finalization('single-choice local E follows the selected slot or miss', $s
     ['y', [['LX'],undef,0], 0, []],
 ]);
 
+my $legacy_choice = <<'SPEC';
+Top::| I { seen = 0 }
+ /x/
+ -> Top[0] { set(seen, 2); return(seen) }
+ LX { set(seen, 1) }
+SPEC
+check_finalization('legacy single-choice fallback retains its action without a slot', $legacy_choice, [
+    ['y', 2, 0, []],
+    ['x', 2, 1, [['Top', 'Top', 0, 1]]],
+]);
+
+my $recognize_legacy_choice = <<'SPEC';
+Top:: I {
+  tx = recognition_checkpoint();
+  matched = recognize_once(tx, call(Child));
+  recognition_rollback(tx);
+  return([matched, cursor_pos()]);
+}
+Child:|
+ -> Part { return(2) }
+ LX { length(input_text()) }
+Part: /x/
+SPEC
+check_finalization('recognition distinguishes a fallback value from a child match', $recognize_legacy_choice, [
+    ['y', [0, 0], 0, []],
+    ['x', [1, 0], 0, [['Child', 'Part', 0, 1]]],
+]);
+
 my $single_choice_prefix = <<'SPEC';
 Top::|
  E { return([match_text(),cursor_pos()]) }

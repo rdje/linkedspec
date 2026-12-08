@@ -1404,13 +1404,12 @@ sub _emit_or_acode_handler {
     my $match_expr = $ir->{local_regexes}
         ? _linkedre_local_choice_expr($ir) : _linkedre_or_expr(%$ir, label => $label);
     my $miss      = _recognition_miss_statement($label);
-    my $lxcode    = $miss . ($ir->{lxcode} || 'return undef');
     my $acodes     = _build_acodes_dispatch_block(
         $ir->{acodes_ref},
         label => $label,
         handler_kind => $handler_kind,
         trace_enabled => $trace_enabled,
-        $ir->{has_rule_end} ? (match_index_expr => '$LINDEX') : (),
+        match_index_expr => $ir->{has_rule_end} ? '$LINDEX' : '($LINDEX // 0)',
     );
     # OR extraction also shares handler scope with the preamble declarations.
     my $lmatch = _build_lmatch_extraction(
@@ -1450,16 +1449,19 @@ sub _emit_or_acode_handler {
         ],
         details_expr => 'sub { "no regex match; executing LX/default miss path" }',
     );
-    if ($ir->{has_rule_end}) {
-        return <<"PERL";
- if (do {
+    my $selected = <<"PERL";
+ do {
    my \$minfo = $match_expr;
    $match_trace
    if (\$minfo) {
     $slot_trace$lmatch
    }
    defined \$minfo;
- }) {
+ }
+PERL
+    if ($ir->{has_rule_end}) {
+        return <<"PERL";
+ if ($selected) {
   $acodes
   $ir->{lecode}
  } else {
@@ -1471,19 +1473,18 @@ sub _emit_or_acode_handler {
 PERL
     }
 
-    return '
-
- my $minfo = ' . $match_expr . ';
-' . $match_trace . '
- unless($minfo) {
-' . $lx_trace . '
- ' . $lxcode . '
+    # A legacy LX fallthrough dispatches action zero with no local match.
+    # Keep its cursor baseline for action helpers without recording a selection.
+    my $lxcode = $ir->{lxcode}
+        ? $ir->{lxcode} . '; $LSPOS = pos $$STRING;'
+        : 'return undef;';
+    return <<"PERL";
+ unless ($selected) {
+  $lx_trace
+  $miss$lxcode
  }
-' . $slot_trace . '
-' . $lmatch . '
-
- ' . $acodes . '
- ';
+ $acodes
+PERL
 }
 
 #------------------------------------------------------------------------------

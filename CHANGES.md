@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — correct match evidence for Perl OR fallback
+
+A legacy single-choice `LX` fallthrough still runs the first action. A
+miss now emits zero regex slot events and reports a failed recognition.
+
 ## 2026-12-08 — finalize Perl single-choice regex rules
 
 Perl `|` rules run `E` after an accepted slot's action and `LE`, or after

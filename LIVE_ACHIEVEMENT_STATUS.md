@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Correct phantom selection evidence on the legacy Perl OR miss path.
+Restore rule-level Perl finalization across lifecycle handlers.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.1 restores rule-level E in Perl single-choice regex rules.
+SESSION-STARTUP-READING.27.2.10.2 corrects slot and recognition evidence on a legacy OR miss.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.10.2 checks the unmatched legacy action and recognition separately.
+SESSION-STARTUP-READING.27.2.10.3 checks regex-adjacent E in repeated Perl OR rules.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.10.2 — Keeps fallback values and reports actual matches.
 - SESSION-STARTUP-READING.27.2.10.1 — Finalizes a single Perl regex choice after its match or miss phases.
 - SESSION-STARTUP-READING.27.2.8 — Runs regex-adjacent E at rule scope after required Perl AND slots.
 - SESSION-STARTUP-READING.27.2.7 — Keeps entry-only setup effects and returns null on fallthrough.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.10.2 checks the unmatched legacy action and recogni
 - JULIA-STARTUP-READING.2.18.1 — Projects named, grouped, numeric and direct Julia edges from typed authored selectors.
 - JULIA-STARTUP-READING.2.16.2.2 — Verifies exact mixed matcher positions through Julia carriers and MCP.
 - JULIA-STARTUP-READING.2.16.2.1 — Parses named matchers after action and lifecycle blocks in Julia and Dart.
-- JULIA-STARTUP-READING.2.16.8.5.7 — Resolves grouped Dart matchers to their exact source and compiled position.
 
 ## History
 

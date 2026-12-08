@@ -10,6 +10,7 @@ answers:
   - "is Perl lifecycle final-value drift a docs caveat or implementation task"
   - "which startup repair owns Perl direct default E finalization"
   - "why did the book division example need a distinct action return"
+  - "can a Perl OR LX fallback report a false recognition match"
 date: 2026-09-24
 status: current
 tags: [perl-reference, lifecycle, generated-handlers, mdbook, SPEC-LANG-REFERENCE]
@@ -30,11 +31,20 @@ ends the rule at that point.
 
 The original route made a missed `/x/` publish slot `0` at position `0`
 after `LX` fell through, then dispatched regex-adjacent `E` as an action.
-The repaired E route emits a slot event only after an actual match. The
-same legacy fallthrough in a rule with no `E` still returns action value
-`2` on `y` and publishes that phantom slot. `.27.2.10.2` owns the observable
-event and recognition follow-up. Its source is the `OR custom LX falls
-through` case in `t/recognition_handler_effects.t`.
+The repaired E route emits a slot event only after an actual match.
+
+## December 8 single-choice LX fallback evidence
+
+`.27.2.10.2` keeps action zero as the no-`E` fallback when `LX` runs without
+returning. On `y`, the local `/x/` fixture still returns `2` at cursor `0`.
+The legacy emitter previously published slot `0` at position `0` and
+called `note_match` with an undefined match record. In a separate parent
+fixture, `recognize_once(tx, call(Child))` on `y` therefore returned `1` and
+reported Child's `Part[0]` edge, even though its `/x/` did not match.
+The same native and fresh generated probes now return `0` with no slot
+selection. On `x`, they select `Part[0]` at position `1` and return `1`.
+Rollback restores the cursor to `0` in both cases. Both fixtures are in
+`t/default_finalization.t`.
 
 ## December 8 rule end after non-repeating AND regex declarations
 

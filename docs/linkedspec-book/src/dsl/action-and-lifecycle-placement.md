@@ -1500,6 +1500,19 @@ value. An authored `E` can supply the value after `LX` falls through.
 The default miss value is null. The blind-OR placement above has its own
 success/default behavior.
 
+A Perl `|` rule with action edges and no `E` keeps a legacy fallback: if
+`LX` runs without returning, the first action can still return a value.
+
+```text
+Top::|
+ /x/ -> Top[0] { return("fallback") }
+ LX { length(input_text()) }
+```
+
+This returns `"fallback"` on `y` with the cursor still at 0. No regex slot
+was selected, and `recognize_once` reports a miss if it calls the rule.
+Use an explicit `return(...)` in `LX` to supply the miss value directly.
+
 In Rust, Dart, Julia, PUC Lua and LuaJIT, a required match failure in a non-repeating
 AND action rule finishes through `LX`. An explicit `LX` return supplies the
 result. If the hook is absent or falls through, the result is null and any

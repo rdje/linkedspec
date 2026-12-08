@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — correct match evidence for Perl OR fallback
+
+Shared single-choice emission records match evidence only when the matcher
+returns a record. A legacy `LX` fallthrough still dispatches action zero.
+Two RED groups reproduced phantom slots and a false successful
+`recognize_once`. All 75 focused groups and the exact book example pass.
+Compacted Rust checklist details remain in Git at `e8c9a3c79`.
+
 ## 2026-12-08 — finalize Perl single-choice regex rules
 
 The Perl `|` handler routes `E` through rule scope and reports a selected
