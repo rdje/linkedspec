@@ -1,36 +1,51 @@
 use strict;
 use warnings;
+use open qw(:std :encoding(UTF-8));
 use Test::More;
 use LinkedSpec ();
 
 my $sequence = 0;
 
+sub parser_routes {
+    my ($source, $context) = @_;
+    my $native = LinkedSpec::Get(\$source, runtime_ctx_ref => $context);
+    ok(ref($native) eq 'CODE', 'native parser compiles') or diag($context->{last_error});
+    return unless ref($native) eq 'CODE';
+
+    my $generated = LinkedSpec::emit_generated_source(
+        \$source, source_identity => 'default-finalization.spec',
+    );
+    my $package = 'LinkedSpec::DefaultFinalizationTest' . ++$sequence;
+    my $loaded = eval "package $package; $generated; 1";
+    ok($loaded, 'fresh generated parser loads') or diag($@);
+    return unless $loaded;
+    no strict 'refs';
+    return (['native', $native], ['fresh', *{"${package}::Execute"}{CODE}]);
+}
+
 sub check_finalization {
     my ($name, $source, $cases) = @_;
     subtest $name => sub {
         my %context;
-        my $native = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
-        ok(ref($native) eq 'CODE', 'native parser compiles') or diag($context{last_error});
-        return unless ref($native) eq 'CODE';
-
-        my $generated = LinkedSpec::emit_generated_source(
-            \$source, source_identity => 'default-finalization.spec',
-        );
-        my $package = 'LinkedSpec::DefaultFinalizationTest' . ++$sequence;
-        my $loaded = eval "package $package; $generated; 1";
-        ok($loaded, 'fresh generated parser loads') or diag($@);
-        return unless $loaded;
-        no strict 'refs';
-        my $fresh = *{"${package}::Execute"}{CODE};
-
-        for my $route (['native', $native], ['fresh', $fresh]) {
+        my @routes = parser_routes($source, \%context);
+        return unless @routes;
+        for my $route (@routes) {
             for my $case (@$cases) {
-                my ($input, $expected, $cursor) = @$case;
+                my ($input, $expected, $cursor, $expected_slots) = @$case;
                 my $text = $input;
-                my $value = eval { $route->[1]->(\$text) };
+                my @slots;
+                my $value = eval {
+                    $route->[1]->(\$text, {semantic_observation_sink => sub {
+                        my ($event) = @_;
+                        push @slots, [@{$event}{qw(rule_label target_rule regex_index position)}]
+                            if $event->{event_kind} eq 'regex_slot_selected';
+                    }});
+                };
                 is($@, '', "$route->[0] $input executes");
                 is_deeply($value, $expected, "$route->[0] $input returns the expected value");
                 is(pos($text), $cursor, "$route->[0] $input stops at the expected cursor");
+                is_deeply(\@slots, $expected_slots, "$route->[0] $input selects the expected slots")
+                    if defined $expected_slots;
             }
         }
         is($context{last_error}, undef, 'native parser reports no error');
@@ -113,5 +128,112 @@ Top::
 SPEC
 check_finalization('a non-returning empty Default finalizer yields null', $empty_fallthrough,
     [['x', undef, 0]]);
+
+my $local_lifecycle = <<'SPEC';
+Top::
+ I { seen = [] }
+ LS { push(seen, ["LS", match_text(), cursor_pos()]) }
+ LE { push(seen, ["LE", match_text(), cursor_pos()]) }
+ IT { push(seen, ["IT", match_text(), cursor_pos()]) }
+ EX { push(seen, ["EX", match_text(), cursor_pos()]) }
+ LX { push(seen, ["LX", match_text(), cursor_pos()]) }
+ /x/
+ E { return([copy(seen), match_text(), cursor_pos()]) }
+SPEC
+my $two_matches = [
+    ['LS', undef, 0], ['LE', 'x', 1], ['IT', 'x', 1],
+    ['LS', 'x', 1], ['LE', 'x', 2], ['IT', 'x', 2],
+    ['LS', 'x', 2], ['EX', 'x', 2], ['LX', 'x', 2],
+];
+my $no_match = [['LS', undef, 0], ['EX', undef, 0], ['LX', undef, 0]];
+check_finalization('a local Default matcher runs the scan and exit phases', $local_lifecycle, [
+    ['xx', [$two_matches, 'x', 2], 2, [['Top', 'Top', 0, 1], ['Top', 'Top', 0, 2]]],
+    ['y', [$no_match, undef, 0], 0, []],
+]);
+
+my $local_choice = <<'SPEC';
+Top::
+ /(?<letter>x)/
+ /x/
+ /a/
+ E { return([match_text(), match_group(0), cursor_pos()]) }
+SPEC
+check_finalization('local choice retains earliest match, authored ties and captures', $local_choice, [
+    ['axy', ['x', 'x', 2], 2, [['Top', 'Top', 2, 1], ['Top', 'Top', 0, 2]]],
+]);
+
+my $quoted_text = "\x{3b1}'";
+my $quoted_local = "Top::\n /$quoted_text/\n E { return(match_text()) }\n";
+check_finalization('local regex source preserves quotes and Unicode', $quoted_local, [
+    ["z$quoted_text", $quoted_text, 3, [['Top', 'Top', 0, 3]]],
+]);
+
+my $local_bindings = <<'SPEC';
+Top::
+ I {
+  set(__ls_local_regex, "author_regex");
+  set(__ls_before_attempt, "author_position");
+  set(__ls_before_attempt_1, "author_suffix");
+  set(minfo, "author_match");
+  seen = [];
+ }
+ LE { push(seen, minfo) }
+ /x/
+ E { return([__ls_local_regex, __ls_before_attempt, __ls_before_attempt_1, copy(seen)]) }
+SPEC
+check_finalization('local scan temporaries preserve authored bindings', $local_bindings, [
+    ['x', ['author_regex', 'author_position', 'author_suffix', ['author_match']], 1, [['Top', 'Top', 0, 1]]],
+]);
+
+my $local_child = <<'SPEC';
+Top::
+ -> Part[1] { return(call(Part)) }
+
+Part:
+ I { entry = entry_text(); seen = [] }
+ LE { push(seen, match_text()) }
+ /a/
+ /b/
+ E { return([entry, copy(seen), match_text(), cursor_pos()]) }
+SPEC
+check_finalization('a dispatched local matcher starts after the indexed entry', $local_child, [
+    ['bab', ['b', ['a', 'b'], 'b', 3], 3, [['Top', 'Part', 1, 1], ['Part', 'Part', 0, 2], ['Part', 'Part', 1, 3]]],
+    ['b', ['b', [], undef, 1], 1, [['Top', 'Part', 1, 1]]],
+]);
+
+my $local_zero_width = <<'SPEC';
+Top::
+ /x?/
+ E { return([match_text(), cursor_pos()]) }
+SPEC
+check_finalization('a zero-width local choice reaches finalization once', $local_zero_width, [
+    ['z', ['', 0], 0, [['Top', 'Top', 0, 0]]],
+    ['', ['', 0], 0, [['Top', 'Top', 0, 0]]],
+]);
+
+subtest 'recognition rejects a zero-progress local iteration' => sub {
+    my $source = <<'SPEC';
+Top::
+ I {
+  tx = recognition_checkpoint();
+  matched = recognize_once(tx, call(Child));
+  recognition_rollback(tx);
+  return(matched);
+ }
+Child:
+ /x?/
+ E { return("VALUE") }
+SPEC
+    my %context;
+    for my $route (parser_routes($source, \%context)) {
+        my $input = 'z';
+        eval { $route->[1]->(\$input) };
+        my $error = $@;
+        isa_ok($error, 'LinkedSpec::RecognitionTransaction::Error', "$route->[0] error");
+        next unless ref($error) eq 'LinkedSpec::RecognitionTransaction::Error';
+        is_deeply([@{$error}{qw(code start_offset end_offset)}],
+            ['recognition_zero_progress_repetition', 0, 0], "$route->[0] reports no progress");
+    }
+};
 
 done_testing();

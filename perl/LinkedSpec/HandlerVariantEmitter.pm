@@ -61,6 +61,7 @@
 package LinkedSpec::HandlerVariantEmitter;
 
 use 5.010;
+use B ();
 
 # REP node-type min/max bounds (used by _resolve_rep_bounds)
 my $rep_nodes_minmax = {
@@ -101,7 +102,8 @@ sub _build_default_handler_variant {
     my (%args) = @_;
     my $acodes_ref = $args{acodes_ref};
     my $has_acodes = ref($acodes_ref) eq 'ARRAY' && @$acodes_ref;
-    return undef unless $has_acodes || $args{lifecycle_only_body};
+    my $local_regexes = $args{local_regexes};
+    return undef unless $has_acodes || $args{lifecycle_only_body} || $local_regexes;
     # Other rule modes can use this handler as a dispatch fallback.
     my $ecode = ($args{node_type} // 'default') eq 'default' ? ($args{ecode} // '') : '';
     my $ir = {
@@ -119,6 +121,10 @@ sub _build_default_handler_variant {
     if ($args{lifecycle_only_body}) {
         $ir->{excode} = $args{excode} // '';
         $ir->{empty_body_phases} = [qw(lscode excode lxcode ecode)];
+    } elsif ($local_regexes) {
+        $ir->{local_regexes} = $local_regexes;
+        $ir->{excode} = $args{excode} // '';
+        $ir->{itcode} = $args{itcode} // '';
     }
     return $ir;
 }
@@ -464,7 +470,10 @@ sub _slot_selection_observation_and_trace {
     my $selection_role = $args{selection_role};
     my $target_rule_expr;
     my $regex_index_expr;
-    if ($selection_role eq 'ordered_required') {
+    if ($args{local_regexes}) {
+        $target_rule_expr = _quote_perl_string($args{label});
+        $regex_index_expr = '$$minfo{index}';
+    } elsif ($selection_role eq 'ordered_required') {
         $target_rule_expr = '$$minfo{target_rule}';
         $regex_index_expr = '$$minfo{regex_index}';
     } else {
@@ -723,6 +732,7 @@ sub _emit_handler_perl {
 #------------------------------------------------------------------------------
 sub _emit_default_handler {
     my ($ir) = @_;
+    return _emit_default_local_handler($ir) if $ir->{local_regexes};
     if (ref($ir->{empty_body_phases}) eq 'ARRAY') {
         my @code = map { $ir->{$_} } @{$ir->{empty_body_phases}};
         return "\n " . join("\n ", grep { length $_ } @code) . "\n return undef;\n";
@@ -835,6 +845,72 @@ sub _emit_default_handler {
   ' . $gap_commit . '
 
  }' . ($has_finalizer ? "\n\n $ecode\n return undef;\n" : '');
+}
+
+sub _emit_default_local_handler {
+    my ($ir) = @_;
+    my $label = $ir->{label};
+    my $quoted_label = _quote_perl_string($label);
+    my $cursor_policy = _quote_perl_string($ir->{cursor_policy});
+    my $regexes = join(', ', map { B::perlstring("$_") } @{$ir->{local_regexes}});
+    # The progress marker spans authored hooks, so choose an unused spelling.
+    my $authored_code = join("\n", @{$ir}{qw(_source_preamble lscode lecode itcode excode lxcode ecode)});
+    my %used_names = map { $_ => 1 } $authored_code =~ /\b(__ls_before_attempt(?:_[0-9]+)?)\b/g;
+    my $position_name = '__ls_before_attempt';
+    my $suffix = 0;
+    $position_name = '__ls_before_attempt_' . ++$suffix while $used_names{$position_name};
+    my $before_attempt = '$' . $position_name;
+    my $trace_enabled = _trace_branches_enabled($ir);
+    my $match_trace = _trace_branch_statement(
+        enabled => $trace_enabled,
+        indent => '   ',
+        label => $label,
+        handler_kind => $ir->{kind},
+        branch => 'match',
+        taken_expr => 'defined($minfo) ? 1 : 0',
+        meta => [[ pos => 'pos($$STRING)' ]],
+        details_expr => 'sub { defined($minfo) ? "match_index=$$minfo{index}" : "no_match" }',
+    );
+    my $slot_trace = _slot_selection_observation_and_trace(
+        enabled => $trace_enabled,
+        indent => '   ',
+        label => $label,
+        handler_kind => $ir->{kind},
+        selection_role => 'choice',
+        local_regexes => 1,
+    );
+    my $lmatch = _build_lmatch_extraction(
+        label => $label,
+        handler_kind => $ir->{kind},
+        reuse_preamble_locals => 1,
+    );
+
+    return <<"PERL";
+ use feature 'state';
+ my $before_attempt;
+ LINKEDSPEC_LOCAL_SCAN: while (1) {
+  $before_attempt = pos(\$\$STRING) // 0;
+  $ir->{lscode}
+  {
+   state \$__ls_local_regex = LinkedRE::oredRE(map { qr/\$_/ } ($regexes));
+   my \$minfo = LinkedRE::or(\$STRING, \$__ls_local_regex, $cursor_policy, \$info);
+   $match_trace
+   last LINKEDSPEC_LOCAL_SCAN unless \$minfo;
+   $slot_trace$lmatch
+  }
+  $ir->{lecode}
+  LinkedSpec::RecognitionTransactionRuntime::assert_repetition_progress(
+   \$descr, \$STRING, $quoted_label, $before_attempt, pos(\$\$STRING)
+  );
+  $ir->{itcode}
+ } continue {
+  last if (pos(\$\$STRING) // 0) <= $before_attempt;
+ }
+ $ir->{excode}
+ $ir->{lxcode}
+ $ir->{ecode}
+ return undef;
+PERL
 }
 
 #------------------------------------------------------------------------------

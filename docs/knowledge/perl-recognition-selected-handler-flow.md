@@ -86,6 +86,11 @@ Default rules with zero regexes and edges. A rollback in `E` can
 finish work begun in `I`. Earlier phases retain their own return paths, and
 the graph inspects effects before the terminal.
 
+`SESSION-STARTUP-READING.27.2.6` models each local Default attempt through
+`LS`, the match branch, and successful `LE` and `IT`. The scanner can finish
+on a miss or on a matched iteration with no cursor advance. Both paths enter
+`EX`, `LX`, and `E`, so the same terminal and effect checks apply.
+
 ## Focused behavioral evidence
 
 The authored consumer covers unused E authority, missing failure terminals,

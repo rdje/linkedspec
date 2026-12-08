@@ -184,6 +184,7 @@ sub _build_handler_variants {
  my $ir = LinkedSpec::HandlerVariantEmitter::_build_default_handler_variant(
   %ir_args, acodes_ref => $acodes_ref,
   lifecycle_only_body => $args{lifecycle_only_body},
+  local_regexes => $args{local_regexes},
  );
  $handlers{_default} = $emit_handler->($ir, '_default') if defined $ir;
 
@@ -525,11 +526,12 @@ sub compile_spec_entry {
  my $handler = $handler_preamble;
 
  my $notvalid_lcodes = qr/^\s*$/o;
- my $lifecycle_only_body = $node_type eq 'default' && !@REs
-  && !$ab_count{ACODE} && !$ab_count{BCODE}
+ my $default_without_edges = $node_type eq 'default' && !$ab_count{ACODE} && !$ab_count{BCODE};
+ my $lifecycle_only_body = $default_without_edges && !@REs
   && ($lscode !~ $notvalid_lcodes || length($actual_excode)
    || $lxcode !~ $notvalid_lcodes || length($actual_ecode));
- if ($lifecycle_only_body || $ab_count{ACODE} || $ab_count{BCODE} || defined($and_icode)
+ my $local_regexes = $default_without_edges && @REs && length($actual_ecode) ? \@REs : undef;
+ if ($lifecycle_only_body || $local_regexes || $ab_count{ACODE} || $ab_count{BCODE} || defined($and_icode)
      || $lxcode !~ $notvalid_lcodes || $lscode !~ $notvalid_lcodes || $lecode !~ $notvalid_lcodes) {
   my $actual_lxcode = $lxcode && "$lxcode;" || "";
   my $actual_lscode = $lscode && "$lscode;" || "";
@@ -556,6 +558,7 @@ sub compile_spec_entry {
    actual_itcode  => $actual_itcode,
    capture_gaps   => $capture_gaps,
    lifecycle_only_body => $lifecycle_only_body,
+   local_regexes => $local_regexes,
    recognition_shapes => \%recognition_shapes,
   );
   my $variants = _build_handler_variants(

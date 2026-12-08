@@ -23,6 +23,11 @@ my $empty_default_finalizer = [
  "Top:: I { $checkpoint $attempt }\n E { $rollback return(7) }",
  '_default', 'p', 7,
 ];
+my $local_default_finalizer = [
+ 'local Default E closes the transaction',
+ "Top:: I { $checkpoint $attempt }\n /x/\n E { $rollback return(7) }",
+ '_default', 'px', 7,
+];
 my $and_lx = "LX { $rollback return(0) }";
 my $and_e = "E { $rollback return(7) }";
 my $and_single = <<"SPEC";
@@ -58,6 +63,7 @@ my @negative = (
  ['OR LX falls into reused terminal', "Top::| I { $checkpoint $attempt }\n /x/\n -> Top[0] { $rollback return(7) }\n LX { $rollback }", 'recognition_token_reused'],
  ['default E output before terminal', "Top:: I { $checkpoint $attempt }\n /x/\n -> Top[0] { length(input_text()) }\n E { print(\"NEVER\"); $rollback return(7) }", 'recognition_effect_forbidden', 'output'],
  ['empty Default E output before terminal', "Top:: I { $checkpoint $attempt }\n E { print(\"NEVER\"); $rollback return(7) }", 'recognition_effect_forbidden', 'output'],
+ ['local Default E output before terminal', "Top:: I { $checkpoint $attempt }\n /x/\n E { print(\"NEVER\"); $rollback return(7) }", 'recognition_effect_forbidden', 'output'],
  ['ordered AND E output before terminal', "$and_ordered_body E { print(\"NEVER\"); $rollback return(7) }", 'recognition_effect_forbidden', 'output'],
 );
 for my $case (@negative) {
@@ -85,6 +91,7 @@ my @positive = (
  ['OR custom LX falls through', "Top::| I { seen=0 }\n /x/\n -> Top[0] { set(seen,2); return(seen) }\n LX { set(seen,1) }", 'OR_ACODE', 'p', 2],
  $default_finalizer,
  $empty_default_finalizer,
+ $local_default_finalizer,
  @and_finalizers,
  ['single AND miss completes through LX', $and_single, 'AND_SINGLE_ACODE', 'p', 0],
  ['ordered AND partial miss completes through LX', $and_ordered, 'AND_ACODE', 'px', 0],
@@ -163,7 +170,8 @@ subtest 'private capture and public descriptor boundaries' => sub {
 };
 
 subtest 'fresh emitted selected paths' => sub {
- for my $case ($positive[0], $positive[2], $default_finalizer, $empty_default_finalizer, @and_finalizers) {
+ for my $case ($positive[0], $positive[2], $default_finalizer, $empty_default_finalizer,
+     $local_default_finalizer, @and_finalizers) {
   my ($name, $source, undef, $input, $expected) = @$case;
   $source .= $tail;
   my $emitted = eval { LinkedSpec::emit_generated_source(\$source, source_identity => 'recognition/handler.spec') };

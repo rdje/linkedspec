@@ -4,7 +4,7 @@ docs/knowledge/perl-legacy-mark-control-source-origins.md	TYPE-REFERENCE-BOOK.1.
 docs/knowledge/perl-legacy-named-capture-source-origins.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	56afcfeb3808dd1535daf2ec22b166aee648652a4450791b70d155b8a54077c0
 docs/knowledge/perl-legacy-source-producer-partition.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	94b67ce72bf97f2769497b28b87543a592deb8e23a50344548b5104a87348b09
 docs/knowledge/perl-length-sorted-values-oracle-reconciliation.md	TYPE-REFERENCE-BOOK.1.2.23.3.76.1	2dc749d3cb4878f898bd6050daabcdda8a0a5cf3a4f8e878f2d09b72777cb4cd
-docs/knowledge/perl-lifecycle-final-value-e-drift.md	SESSION-STARTUP-READING.27.2.5	8956e978cd40c38594ada1586e46e312595f939389c386c34d380fb9281dcc5f
+docs/knowledge/perl-lifecycle-final-value-e-drift.md	SESSION-STARTUP-READING.27.2.6	47e273bf6ba80699aebb5cd73f743be43e552cbe7e915fee7e9806bf6d4a43ee
 docs/knowledge/perl-literal-open-source-roles.md	TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.0	4966780332d941aba65b96495a0475feaf3ac6d30604e251adbd01b074e3aa22
 docs/knowledge/perl-literal-predicate-admission.md	DART-STARTUP-READING.2.4.4.4	e114b7e3ff14cbbd3870ae03505dcf53b93a64d849024120cb23a49ac989b2d6
 docs/knowledge/perl-local-match-writer-absence-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	926d99938c8fa4e8170d9a2efe6feec0bfb3ecb97c7b41422f8e43d71a801e53
@@ -99,7 +99,7 @@ docs/knowledge/perl-recognition-executable-operand-effects.md	DART-STARTUP-READI
 docs/knowledge/perl-recognition-invalidated-token-restoration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9ce8631df3a1e1febeb6fbe804aad2fcbb838064b54442b5621350f05be1015c
 docs/knowledge/perl-recognition-repetition-owner-flow.md	DART-STARTUP-READING.2.4.4.3	65e95c47a5b57bbd07a986c0c934669e5275a363d8a1ab152eb541a4b300876d
 docs/knowledge/perl-recognition-runtime-ascii-rule-guard.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a8a882e66d222deedfbc1ea7a11c0ffaf28cc04e43f789b352c09cb53a549451
-docs/knowledge/perl-recognition-selected-handler-flow.md	SESSION-STARTUP-READING.27.2.5	40b4198e1b444b66c5b43bcdc1ce91419109a5b18155764a4275738ac977f3e7
+docs/knowledge/perl-recognition-selected-handler-flow.md	SESSION-STARTUP-READING.27.2.6	220195084dd24689d2ae831e170862999bc23b5fb9c4bdff43afc48096a65014
 docs/knowledge/perl-recognition-token-lexical-order-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	792b07faf5cdd4d3df1cbec6ad45ea915170bbd0fd733912f8911d3561cb1a3e
 docs/knowledge/perl-recognition-transaction-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	366c0e730beb39f24e52a9998385d9d8f7cec1e369ff09de6d42dcd093c14565
 docs/knowledge/perl-recognition-transaction-integration.md	DART-STARTUP-READING.2.4.4.1	ca716cce6741c2eb62711206d02833b8e7d17b1ee8e6c32853858372fece699b

@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — scan local regexes before Perl Default finalization
+
+The compiled handler uses the declared local alternation, records owned
+slot identities, and runs its exit phases after exhaustion or a zero-width
+match at the cursor. The recognition graph follows the same lifecycle.
+The parent entry match and the child's later scan remain distinct. A
+pre-landing probe caught temporary names shadowing authored bindings, now
+covered through native and generated execution. All 59 focused groups pass.
+The compacted Rust task notes retain their full original text in `6e66704d9`.
+
 ## 2026-12-08 — finalize lifecycle-only Perl Default rules
 
 Perl previously emitted only the preamble when Default had no regexes or

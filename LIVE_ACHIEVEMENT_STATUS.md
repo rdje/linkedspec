@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Restore Perl Default matching with local regex declarations and zero edges.
+Reconcile Perl Default entry-only lifecycle fallthrough.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.5 restores Default lifecycle phases with zero regexes and edges.
+SESSION-STARTUP-READING.27.2.6 restores local matching before Default finalization.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2 isolates the local matcher and its exit conditions.
+SESSION-STARTUP-READING.27.2.7 checks callers of entry-only Default rules before correcting fallthrough.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.6 — Scans local regexes in Perl Default rules with E and zero outgoing edges.
 - SESSION-STARTUP-READING.27.2.5 — Runs the authored exit phases of lifecycle-only Perl Default rules.
 - SESSION-STARTUP-READING.27.2.4 — Checks recognition transactions through single-slot and ordered AND finalizers.
 - SESSION-STARTUP-READING.27.2.3 — Runs Default E after LX fallthrough, with tail and last match available.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2 isolates the local matcher and its exit conditions.
 - JULIA-STARTUP-READING.2.16.8.5.6 — Observes Dart structural matches and tracks incomplete ordered groups.
 - JULIA-STARTUP-READING.2.16.8.5.5 — Resolves Dart direct action observations to their exact compiled slots.
 - JULIA-STARTUP-READING.2.16.8.5.4 — Preserves Dart compiled matcher positions across graph filtering.
-- JULIA-STARTUP-READING.2.16.8.5.3 — Retains resolved Dart named selectors in static and observed queries.
 
 ## History
 

@@ -527,11 +527,34 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **FIX** — Emit and validate authored phases.
   - [x] **NO REGRESSION** — Native, fresh, traces and admission.
   - [x] **LOCKSTEP** — Book and Knowledge.
+- ID: `SESSION-STARTUP-READING.27.2.6`
+  Status: `done`
+  Goal: Restore local matcher execution for Perl Default finalizers with zero edges.
+  Activation commit: `6e66704d99642513f064603da204812dae689777`.
+  Verification tier: `focused`
+  Focused checks: Local slot identity, progress, lifecycle, recognition, fresh source and book.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Preserve slot and entry identity, bindings and progress.
+  Verification: Seven initial REDs and one binding RED, then 59 passing groups.
+  Commit: `SESSION-STARTUP-READING.27.2.6: scan Perl Default local regexes before E`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get emits no local selections.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Only the preamble was emitted.
+  - [x] **FIX** — Emit local scan and corresponding recognition flow.
+  - [x] **NO REGRESSION** — Native, fresh, bindings, progress and entry slots.
+  - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.7`
   Status: `pending`
   Goal: Normalize entry-only Default fallthrough.
   Acceptance: `Top:: I { set(out, "INITIAL_VALUE") }` returns its assignment on `x`; peers return null. Verify caller compatibility after local matching and preserve explicit returns.
   Verification: Pending.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.9`
+  Status: `pending`
+  Goal: Restore local matcher execution for Default rules without E.
+  Acceptance: `Top:: /x/` on `xx` selects twice in Dart and Julia. Perl emits no selections. Check selector-only caller compatibility before changing bare rules.
+  Verification: Pending after .27.2.7 and regex-adjacent E.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
@@ -1192,19 +1215,19 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Make Rust rule-code parse errors reject compilation through the shared compiler boundary.
   Dependencies: .83.1 clean checkpoint; read current parse_rule_code_block, all callers and their tests using the existing Knowledge diagnosis.
   Scope: Compile errors for malformed lifecycle/action/blind blocks, with valid rule and function behavior preserved. Rustfmt prerequisite and full scope: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
-  Acceptance: RED/GREEN malformed I/E/LX/action/blind blocks, including the observed invalid comparison, with exact rule/block context; valid twins retain values and clean stderr. Run changed compiler tests and existing shipped/corpus coverage, owning any exposed failures before changing fixtures.
+  Acceptance: Attribute malformed lifecycle and edge blocks to their source context. Preserve valid values, stderr and shipped/corpus behavior.
   Verification: 12 native rejections, three valid controls, five core groups and quoted-LF 3/3 pass. Rust component 228 core and 574 runtime tests and CLI 66/66 in each environment pass. Exact RED/GREEN, full component counts and book checks: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.45.1 - reject malformed Rust rule code`
 
   Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native trace proves compile:ok/invoke:ok for 12 invalid blocks; four persistent core groups fail before repair, while valid code survives.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — parse_rule_code_block warned and returned Ok(None); all five compile_rule call sites discarded that missing block before downstream validation. Function-body errors already propagated.
-  - [x] **FIX** — Return the parsed CodeBlock or an attributed error; retain optional absent edge code and existing parser details.
-  - [x] **ADDRESSED (verified)** — All five core groups and 12 native rejection/three valid controls pass after repair; failures stop before input loading or invocation.
-  - [x] **NO REGRESSION** — Complete Rust gate, shipped/corpus values, default/POSIX CLI and three quoted-LF cases pass; valid blocks, function errors and governed diagnostics survive.
-  - [x] **LOCKSTEP** — Public Rust guidance, Knowledge, task/frontier and live roadmap pointers describe the verified boundary and separately owned parser/carrier work; scripts/check_memory_architecture.sh, mdBook rendering, public checks and git diff --check PASS.
+  - [x] **REPRODUCE / ISSUE** — Native trace admits 12 invalid blocks.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Five callers drop an absent `parse_rule_code_block` result.
+  - [x] **FIX** — Return an attributed error for malformed blocks.
+  - [x] **ADDRESSED (verified)** — Five core groups and native controls pass.
+  - [x] **NO REGRESSION** — Rust component, CLI and quoted-LF pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and live records agree.
 
-  Reverify: `bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -p linkedspec-core --test rule_code_rejection`; `bash tools/run_rust_local.sh`; the native/quoted-LF replay and exact final binary identity are recorded in .linkedspec-data/scratch/compiler-rejection45/post-gate-proof.json.
+  Reverify: `docs/knowledge/rust-rule-code-rejection-routes.md`. Original commands and proof paths: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Workflow evidence: Original hook diagnoses and wording repair are preserved at the same Git record.
 
 - ID: `SESSION-STARTUP-READING.45.2`
@@ -1215,10 +1238,10 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: This leaf adds bounded route verification for the compiler correction at 10893fb71 without changing syntax, schemas or production execution. The designated canonical repair closeout remains .45.3; broaden proof if a newly reproduced production defect requires a repair.
   Goal: Verify malformed-code rejection across supported Rust compilation and artifact creation routes.
   Dependencies: .45.1 committed with clean handoff.
-  Acceptance: Identify actual public native, serialized/reconstructed and generated/emitted entry routes and prove the rejection reaches each supported boundary before an artifact or accepted result is produced. Retain valid round trips and independently verify diagnostics; do not infer execution from emitted text or claim unrelated parser-panic repair .46.
-  Verification: Four focused route tests PASS: eight malformed sources yield 32 ordinary/traced source/reconstructed-AST rejections, 16 path/name-loader rejections and eight failed semantic snapshots with no compiled authority or plan. Valid path/name loads, reconstructed compiled state and generated-plan execution return 42; a freshly compiled emitted module verifies direct/traced 42 and compatibility [42]. Production code is unchanged from 10893fb71; its complete Rust compatibility proof remains applicable. Rust formatting, book, Knowledge/memory/history/public/diff checks and normal doctrines govern landing.
+  Acceptance: Reject malformed code at public compilation and artifact boundaries while preserving valid round trips.
+  Verification: Four route tests pass. Eight malformed sources produce 32 compile, 16 loader and eight snapshot rejections. Fresh direct/traced execution returns 42 and compatibility [42]. Exact acceptance and unchanged component proof: `6e66704d9:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.45.2 - verify Rust rule-code rejection routes`
-  Artifact boundary: Emitters consume CompiledSpec, not raw source. Rebuild older warning/drop artifacts from the original specification; no schema change or recovery of discarded code is claimed. Exact scope and rerun command: docs/knowledge/rust-rule-code-rejection-routes.md.
+  Artifact boundary: Rebuild older warning/drop artifacts from the original specification. Rerun via `docs/knowledge/rust-rule-code-rejection-routes.md`.
 - ID: `SESSION-STARTUP-READING.45.3`
   Status: `done`
   Activation commit: `30c1ddeeaf22d04dfc11f875636dd7320392cd23`.

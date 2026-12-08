@@ -16,6 +16,17 @@ sub build {
  my $body = 0;
  if ($kind =~ /\Arep_/) {
   $body = $self->_repeat;
+ } elsif ($kind eq 'default' && $ir->{local_regexes}) {
+  my $match = $self->_node(next => []);
+  my $attempt = $self->_phase('lscode', $match);
+  my $end = $self->_phase('ecode', 0);
+  my $miss = $self->_phase('lxcode', $end);
+  my $exhausted = $self->_phase('excode', $miss);
+  my $after_iteration = $self->_node(next => [$attempt, $exhausted]);
+  my $iteration = $self->_phase('itcode', $after_iteration);
+  my $matched = $self->_phase('lecode', $iteration);
+  $self->{nodes}[$match]{next} = [$matched, $exhausted];
+  $body = $attempt;
  } elsif ($kind eq 'default' && ref($ir->{empty_body_phases}) eq 'ARRAY') {
   for my $phase (reverse @{$ir->{empty_body_phases}}) {
    $body = $self->_phase($phase, $body);

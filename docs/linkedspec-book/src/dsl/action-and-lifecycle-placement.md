@@ -1461,7 +1461,7 @@ expression-valued block: the lifecycle form writes the surrounding rule/action r
 while the expression-valued block form yields only that local block's value.
 
 Perl can return a lifecycle block's final Perl expression when the block has no explicit `return(...)`.
-Perl Default rules with regex declarations and no outgoing edges can omit `E { ... }`.
+Perl Default rules with only local regex declarations can still skip the local scan.
 
 ## `LX { ... }`: local exit and failure paths
 
@@ -1671,6 +1671,26 @@ Top::
 
 On input `x`, this returns `[["LS","EX","LX"],null,0]`. An `E` block used
 solely for side effects yields null on fallthrough.
+
+A Perl Default rule with `E`, local regexes and zero outgoing edges scans
+those local slots. `LS` runs for each attempt, followed on a match by `LE`
+and `IT`. Exhaustion runs `EX`, `LX`, and `E` in order. In an ordinary
+parse, a match with no cursor advance completes the scan after its local
+hooks. Inside recognition, that iteration raises
+`recognition_zero_progress_repetition`.
+
+```spec
+Top::
+ I { seen = [] }
+ LE { push(seen, match_text()) }
+ /x/
+ E { return([copy(seen), match_text(), cursor_pos()]) }
+```
+
+Input `xx` returns `[["x","x"],"x",2]`. Input `y` returns `[[],null,0]`.
+When a parent edge selects a child slot, the child's local scan starts
+at the cursor left by that entry match. `entry_text()` retains the incoming
+match throughout the rule.
 
 Example:
 

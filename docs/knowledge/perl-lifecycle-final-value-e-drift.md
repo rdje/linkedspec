@@ -20,6 +20,33 @@ reverify: "Run the focused Default and AND finalizer tests and the managed lifec
 
 # Perl Lifecycle Final-Value / E Drift
 
+## December 8 finalization with local regex declarations
+
+`.27.2.6` restores the Perl Default scan for local regexes with `E` and
+zero outgoing edges. The handler retains authored tie order, records the
+chosen local slot and runs `LS` per attempt, `LE` and `IT` on matches, then
+`EX`, `LX`, and `E` on completion. The last local registers remain visible
+through `E`. A zero-width match at the cursor records one selection, then
+finishes without advancing in an ordinary run. Recognition rejects the
+zero-progress iteration with `recognition_zero_progress_repetition` and
+the unchanged offsets, as checked in native and fresh source.
+
+The indexed child fixture enters `Part` at slot `1` on `bab` and returns
+`["b",["a","b"],"b",3]`. The parent's entry observation remains slot `1` at
+position `1`. The child records its own slot `0` at `2` and slot `1` at `3`.
+On input `b`, the child receives the same entry and returns
+`["b",[],null,1]`. Perl native and emitted handlers agree with Dart and Julia.
+The original Perl handler stopped after `I` and omitted the child matches.
+
+A draft scan shadowed authored `__ls_local_regex`, `__ls_before_attempt`,
+and `minfo` bindings. The matcher storage is now local to the match block,
+and the progress variable uses an unused name. The native and fresh test
+checks the three authored values and an occupied numbered suffix.
+
+The bare `Top:: /x/` control still omits Perl's local scan. Dart and Julia
+select twice at positions `1` and `2` on `xx`. `.27.2.9` owns that behavior
+and its compatibility with callers that use regex declarations as entry slots.
+
 ## December 8 finalization with zero regexes and edges
 
 `.27.2.5` restores Default rules with zero regexes and edges that author
@@ -33,10 +60,11 @@ sequence now drives recognition validation. An `I`-only rule with
 `set(out, "INITIAL_VALUE")` still returns the assignment value in Perl while
 Julia and Dart return null. `.27.2.7` owns that compatibility repair.
 
-The remaining no-edge matcher path is distinct. With `/b/` and `/a/` as
+The no-edge matcher path is distinct. With `/b/` and `/a/` as
 the two local slots, Julia and Dart select slots `1`, `0`, `1` at positions
 `1`, `2`, `3` for `aba`. The Perl checkpoint shows zero selected slots and
-an unchanged cursor. `.27.2` owns that repair and regex-adjacent `E`.
+an unchanged cursor before the local scan repair above. `.27.2` retains
+ownership of regex-adjacent `E`.
 
 ## December 8 Default action-edge finalization repair
 
@@ -62,8 +90,7 @@ bash tools/project_data_run.sh env PERL5LIB= prove -j1 -q -Iperl \
   t/default_finalization.t t/trace_generated_nonrep_dispatch.t t/recognition_handler_effects.t
 ```
 
-Default rules with no outgoing edges and regex-adjacent `E` ownership remain
-under `.27.2`.
+This checkpoint preceded the local matcher and lifecycle-only repairs above.
 
 ## December 8 single-slot AND finalization repair
 
