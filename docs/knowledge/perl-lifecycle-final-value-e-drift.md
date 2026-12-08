@@ -20,6 +20,22 @@ reverify: "Run the focused Default and AND finalizer tests and the managed lifec
 
 # Perl Lifecycle Final-Value / E Drift
 
+## December 8 rule end after non-repeating AND regex declarations
+
+`.27.2.8` keeps `E` at rule scope in explicit and compact non-repeating Perl
+AND. A local sequence can run its required regex slots for an end block
+even when the rule has zero edges. Placing `E` before or after a regex gives
+the same explicit value. Misses finish through `LX` at the retained cursor,
+and per-regex `I` keeps its own slot captures and order.
+
+Before the repair, `Top::AND /x/ E { return("PRIOR_VALUE") }` assigned the
+result to the shared Perl scalar `$Top`. In the same process, compiling
+`Top::AND /x/ E { set(out, "CURRENT_VALUE") }` made the second parser
+read `$Top` and return `["PRIOR_VALUE"]`. The source dump showed the two
+collection writes. A side-effect-only `E` now yields null when the rule
+has only structural slots. `.14.2` continues to own the shared scalar
+scope in genuine per-regex `I` handlers.
+
 ## December 8 entry-only Default fallthrough
 
 `.27.2.7` restores null fallthrough for Perl Default rules whose only

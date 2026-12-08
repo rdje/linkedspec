@@ -46,6 +46,11 @@ selected sole-body AND families. Authored dependency_refs, action/blind counts,
 action_mode and resolved edge records remain exact; no synthetic edge is added.
 The ten-family generated-source-v2 contract and public payload formats remain.
 
+`SESSION-STARTUP-READING.27.2.8` also selects these structural families for
+non-repeating AND rules with a rule end block. `E` follows completed required
+slots, including when written beside a regex. Per-regex `I` still executes
+at its own slot.
+
 RecognitionHandlerFlow uses the same private slot/source-unit list. A safe
 transaction in a sole-body block admits and restores the post-match cursor on
 attempt match/miss. An unsafe later block rejects before execution. A producer

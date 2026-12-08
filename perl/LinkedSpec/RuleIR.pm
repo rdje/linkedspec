@@ -24,7 +24,7 @@ use constant {
 };
 
 sub _select_rule_handler_variant {
- my ($node_type, $acode_count, $bcode_count, $regex_count, $and_icode_count) = @_;
+ my ($node_type, $acode_count, $bcode_count, $regex_count, $and_icode_count, $structural_and_finalizer) = @_;
 
  $node_type   = defined $node_type ? $node_type : 'default';
  $acode_count = $acode_count // 0;
@@ -39,7 +39,7 @@ sub _select_rule_handler_variant {
  return 'REP_BCODE' if $node_type =~ /REP_/o && $bcode_count;
  return 'REP_BCODE' if $node_type eq 'default' && $bcode_count;
 
- if ($node_type =~ /AND/o && ($acode_count
+ if ($node_type =~ /AND/o && ($acode_count || $structural_and_finalizer
      || ($and_icode_count && !$bcode_count && $node_type !~ /REP_/o))) {
   return $regex_count == 1 ? 'AND_SINGLE_ACODE' : 'AND_ACODE';
  }
@@ -48,6 +48,18 @@ sub _select_rule_handler_variant {
  return 'OR_BCODE'  if $node_type =~ /OR/o  && $bcode_count;
 
  return '_default'
+}
+
+sub _is_nonrepeating_and {
+ my ($node_type) = @_;
+ return $node_type eq 'AND' || $node_type eq 'AND_EXPLICIT'
+}
+
+sub _has_structural_and_finalizer {
+ my ($rule_ir) = @_;
+ return _is_nonrepeating_and($rule_ir->{node_type}) && @{$rule_ir->{REs}}
+  && @{$rule_ir->{code_blocks}{ECODE}} && !@{$rule_ir->{acode_entries}}
+  && !@{$rule_ir->{bcode_entries}}
 }
 
 sub _require_trace_pkg {
@@ -132,6 +144,7 @@ sub _build_rule_execution_meta {
  my $rep_max = $args{rep_max};
  my $handler_variant = _select_rule_handler_variant(
   $node_type, $acode_count, $bcode_count, $regex_count, $args{and_icode_count},
+  $args{structural_and_finalizer},
  );
 
  _trace_rule_ir_decision(
@@ -341,7 +354,8 @@ sub _collect_rule_ir {
    $pending_reidx = scalar(@{$rule_ir->{REs}}) - 1;
    next;
   }
-  elsif ($last_was_re && exists $rule_ir->{code_blocks}{$entry_type}) {
+  elsif ($last_was_re && exists $rule_ir->{code_blocks}{$entry_type}
+   && !($entry_type eq 'ECODE' && _is_nonrepeating_and($rule_ir->{node_type}))) {
    # Per-regex lifecycle code: for REP/OR/AND rules, convert to ACODE entry
    # so the handler dispatches it on regex match. For default rules,
    # keep as general lifecycle code (they run once at init).
@@ -898,6 +912,7 @@ sub _plan_rule_ir_meta {
   acode_count => scalar(@{$rule_ir->{acode_entries}}),
   bcode_count => scalar(@{$rule_ir->{bcode_entries}}),
   and_icode_count => scalar(@{$rule_ir->{and_icode_entries} || []}),
+  structural_and_finalizer => _has_structural_and_finalizer($rule_ir),
  );
  $meta->{family} = $rule_ir->{family} if defined $rule_ir->{family};
  $meta->{is_top} = $rule_ir->{is_top} ? 1 : 0;

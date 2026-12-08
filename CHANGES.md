@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — finalize non-repeating Perl AND at rule scope
+
+An `E` block after a regex now finalizes the completed Perl AND rule.
+Rules with only structural regex slots run the same required matching and
+retain the cursor on a miss.
+
 ## 2026-12-08 — normalize entry-only Perl Default fallthrough
 
 Perl Default rules with only entry setup return null on fallthrough.

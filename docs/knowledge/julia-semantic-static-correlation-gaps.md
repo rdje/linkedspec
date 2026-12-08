@@ -332,6 +332,10 @@ the regexes runs the actual failure hook, as the ordered specimen with
 See [[perl-and-icode-literal-and-state-corruption]] and
 [[perl-lifecycle-final-value-e-drift]].
 
+`SESSION-STARTUP-READING.27.2.8` routes non-repeating Perl AND `E` to rule
+finalization. The stale-value reproduction above remains relevant to the
+per-regex `I` storage repair under `.14.2`.
+
 .2.16.9.4 repairs the Perl diagnostic. At `04846e7e6`, the single action
 miss on z and the ordered second-slot miss on x each run a non-returning
 LX. The live parser returns null and records `ordered_regex_slot_identity_lost`.

@@ -167,6 +167,7 @@ sub _build_handler_variants {
   rep_min    => $args{rep_min},
   rep_max    => $args{rep_max},
   capture_gaps => $args{capture_gaps} ? 1 : 0,
+  structural_and_finalizer => $args{structural_and_finalizer},
  );
 
  my %handlers;
@@ -196,14 +197,15 @@ sub _build_handler_variants {
   );
   $handlers{AND_BCODE} = $emit_handler->($ir_v, 'AND_BCODE') if defined $ir_v;
  }
-	# AND single-regex handler: build when ICODE, edges, or both present.
+	# AND single-regex handlers also serve structural lifecycle blocks.
 	# The and_icode (per-regex I-block, extracted from ACODEs by the caller)
 	# runs after the regex match with return->assignment applied.
 	my $and_icode_arg = $args{and_icode};
 	my $regex_count = $args{regex_count} // 0;
+	my $has_structural_lifecycle = defined($and_icode_arg) || $args{structural_and_finalizer};
 	my $sole_and_lifecycle = $isAND && !$isREP && !$has_acodes && !$has_bcodes
-	 && defined($and_icode_arg);
-	if ($isAND && $regex_count == 1 && ($has_acodes || defined($and_icode_arg))) {
+	 && $has_structural_lifecycle;
+	if ($isAND && $regex_count == 1 && ($has_acodes || $has_structural_lifecycle)) {
 	 my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_and_single_acode_variant(
 	  %ir_args, acodes_ref => $acodes_ref,
 	  defined($and_icode_arg) ? (and_icode => $and_icode_arg) : (),
@@ -531,7 +533,9 @@ sub compile_spec_entry {
   && ($lscode !~ $notvalid_lcodes || length($actual_excode)
    || $lxcode !~ $notvalid_lcodes || length($actual_ecode));
  my $local_regexes = $default_without_edges && @REs && length($actual_ecode) ? \@REs : undef;
- if ($lifecycle_only_body || $local_regexes || $ab_count{ACODE} || $ab_count{BCODE} || defined($and_icode)
+ my $structural_and_finalizer = LinkedSpec::RuleIR::_has_structural_and_finalizer($rule_ir);
+ if ($lifecycle_only_body || $local_regexes || $structural_and_finalizer
+     || $ab_count{ACODE} || $ab_count{BCODE} || defined($and_icode)
      || $lxcode !~ $notvalid_lcodes || $lscode !~ $notvalid_lcodes || $lecode !~ $notvalid_lcodes) {
   my $actual_lxcode = $lxcode && "$lxcode;" || "";
   my $actual_lscode = $lscode && "$lscode;" || "";
@@ -559,6 +563,7 @@ sub compile_spec_entry {
    capture_gaps   => $capture_gaps,
    lifecycle_only_body => $lifecycle_only_body,
    local_regexes => $local_regexes,
+   structural_and_finalizer => $structural_and_finalizer,
    recognition_shapes => \%recognition_shapes,
   );
   my $variants = _build_handler_variants(

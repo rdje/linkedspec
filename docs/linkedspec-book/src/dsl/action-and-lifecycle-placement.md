@@ -1512,8 +1512,8 @@ Top::AND
 On these runtimes, input `x` stops after the first slot and returns null at cursor 1.
 Input `xy` returns `"action"` at cursor 2.
 
-Rust, Dart, Julia, PUC Lua and LuaJIT apply the same miss path to a
-non-repeating AND rule whose required regexes have no action edges:
+Perl, Rust, Dart, Julia, PUC Lua and LuaJIT apply the same miss path to a
+non-repeating AND rule that uses its declared regex slots and a rule end block:
 
 ```text
 Top::AND
@@ -1578,6 +1578,10 @@ Per-regex payloads run before LS, the selected action and LE for their slot.
 They keep lifecycle ownership: descriptor action/blind counts and authored edges
 are not inflated to activate the handler. Recognition admission checks the actual
 slot payloads and rejects unsafe work before execution.
+
+In a non-repeating Perl AND rule, an `E` block written after a regex is the
+rule's finalizer. It runs after all required slots and their local hooks
+complete. An earlier explicit action return ends the rule at that point.
 
 This is focused Perl evidence. Wider backend and canonical verification remain
 separate. Existing Perl return-rewriting limitations can still alter quoted text

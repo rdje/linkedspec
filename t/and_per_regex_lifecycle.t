@@ -12,6 +12,37 @@ use IPC::Open3 ();
 use IO::Select ();
 use Symbol qw(gensym);
 
+my $single_end = 'E { return(["END_VALUE",match_text(),cursor_pos()]) }';
+my @end_cases = (
+ ['E after a single structural slot', "Top::AND\n /x/\n $single_end\n",
+  'Top', 'AND_SINGLE_ACODE', 'x', ['END_VALUE','x',1], 'y', 0],
+ ['E before a single structural slot', "Top::AND\n $single_end\n /x/\n",
+  'Top', 'AND_SINGLE_ACODE', 'x', ['END_VALUE','x',1], 'y', 0],
+ ['E after ordered structural slots', <<'SPEC',
+Top::AND
+ I { seen = [] }
+ LE { push(seen,match_text()) }
+ /x/
+ /y/
+ E { return([copy(seen),match_text(),cursor_pos()]) }
+SPEC
+  'Top', 'AND_ACODE', 'xy', [['x','y'],'y',2], 'x', 0],
+ ['E keeps action ownership', "Top::AND\n /a/\n /b/\n $single_end\n"
+  . " -> Top[0] { length(input_text()) }\n -> Top[1] { length(input_text()) }\n",
+  'Top', 'AND_ACODE', 'ab', ['END_VALUE','b',2], 'a', 2],
+ ['E follows per-regex I', <<'SPEC',
+Top::AND
+ /a/ I { set(seen,entry_text()); return("slot") }
+ /b/
+ E { return([seen,match_text(),cursor_pos()]) }
+SPEC
+  'Top', 'AND_ACODE', 'ab', ['a','b',2], 'a', 0],
+ ['effects-only E falls through to null', "Top::AND\n /x/\n E { set(out, \"CURRENT_VALUE\") }\n",
+  'Top', 'AND_SINGLE_ACODE', 'x', undef, 'y', 0],
+ ['compact AND E keeps an explicit zero', "Top::&\n /x/\n E { return(0) }\n",
+  'Top', 'AND_SINGLE_ACODE', 'x', 0, 'y', 0],
+);
+
 my @cases = (
  ['single child', "Top:: I { return(call(Child)) }\nChild:AND\n /x/ I { return(7) }\n",
   'Child', 'AND_SINGLE_ACODE', 'x', [7], 'y', 0],
@@ -29,6 +60,7 @@ my @cases = (
   'Top', 'AND_SINGLE_ACODE', 'x', [undef], 'y', 0],
  ['sparse authored action', "Top::AND\n /a/ I { return(11) }\n /b/ I { return(22) }\n -> Top[1] { set(seen,1) }\n",
   'Top', 'AND_ACODE', 'ab', [11,22], 'ac', 1],
+ @end_cases,
 );
 
 for my $case (@cases) {
@@ -50,13 +82,13 @@ for my $case (@cases) {
   is(ref($parser),'CODE','normal parser compiles') or diag explain $ctx{last_error};
   return unless ref($parser) eq 'CODE';
   for(1..2) {
-   for my $trial ([$input,$expected],[$miss,undef]) {
+   for my $trial ([$input,$expected,length($input)],[$miss,undef]) {
     my $text=$trial->[0];
     my $value=eval{$parser->(\$text)};
     is($@,'','normal invocation does not throw');
     is_deeply($ctx{last_error}//{},{},'no hidden handler error');
-    is_deeply($value,$trial->[1],'matched collections and misses survive parser reuse');
-    is(pos($text),length($input),'successful path consumes every structural slot') if defined($trial->[1]);
+    is_deeply($value,$trial->[1],'matched values and misses survive parser reuse');
+    is(pos($text),$trial->[2],'successful path consumes every structural slot') if defined($trial->[2]);
    }
   }
  };
@@ -153,8 +185,8 @@ sub run_child {
 }
 
 subtest 'fresh emitted lifecycle-only and sparse-action handlers' => sub {
- for my $index(0,3,7) {
-  my $case=$cases[$index];my $source=$case->[1];
+ for my $case ($cases[0],$cases[3],$cases[7],@end_cases) {
+  my $source=$case->[1];
   my $emitted=eval{LinkedSpec::emit_generated_source(\$source,trace_level=>-1,source_identity=>'and-per-regex.spec')};
   is($@,'','valid lifecycle emits') or diag explain $@;
   ok(defined($emitted)&&length($emitted),'standalone source is available');

@@ -560,11 +560,34 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **FIX** — Return null after I.
   - [x] **NO REGRESSION** — Native, fresh and callers.
   - [x] **LOCKSTEP** — Book and Knowledge.
+- ID: `SESSION-STARTUP-READING.27.2.8`
+  Status: `done`
+  Goal: Restore rule-level E after regex declarations in non-repeating Perl AND.
+  Activation commit: `3d3342b7322a5f10faff07600c48a1573c1ca88c`.
+  Verification tier: `focused`
+  Focused checks: AND matches, required misses, per-regex I, recognition, fresh source and book.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Preserve structural slot order and adjacent I.
+  Verification: Ten REDs, then 63 passing groups. Five peer fixtures agree. Shared I state remains .14.2.
+  Commit: `SESSION-STARTUP-READING.27.2.8: finalize non-repeating Perl AND at rule scope`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get puts adjacent E in a slot.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR routes E as per-regex I.
+  - [x] **FIX** — Select structural matching and finalize at rule scope.
+  - [x] **NO REGRESSION** — Native, fresh, LX, I and recognition.
+  - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.9`
   Status: `pending`
   Goal: Restore local matcher execution for Default rules without E.
   Acceptance: `Top:: /x/` on `xx` skips Perl matches. Check selector-only caller compatibility.
   Verification: Pending after .27.2.7 and regex-adjacent E.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.10`
+  Status: `pending`
+  Goal: Restore regex-adjacent E in Perl OR and repeated modes.
+  Acceptance: Test each affected handler. `.27.1` shows OR treating E as a slot action. Preserve repetition minima and phase order.
+  Verification: Pending after non-repeating AND.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
@@ -1260,8 +1283,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: Designated parent closeout requires the exact staged-candidate tools/run_ci_local.sh receipt before commit. No optional backend rerun is needed for this documentation-only closeout; the preceding Rust component and carrier proof remains separate and exact.
   Goal: Close the verified Rust compiler rejection repair and resume strict-document implementation.
   Dependencies: .45.1/.45.2 clean handoffs.
-  Acceptance: Align public compile-error guidance, Knowledge and all live pointers; distinguish syntax rejection from separately owned Unicode diagnostics and other parser defects. Run the designated canonical closeout gate and close only the verified rule-block error-propagation scope.
-  Verification: Compiler correction 10893fb71 passed all core/native regressions and the complete Rust component gate; carrier checkpoint 30c1ddeea passed all four source/AST/loader/semantic/generated route tests. This documentation-only parent closeout retains those exact proofs. Canonical acceptance requires tools/run_ci_local.sh to finish successfully on the exact staged candidate and produce the receipt checked by the normal commit hook; the resulting commit and promoted receipt are the durable gate evidence. Other parser defects and document grammar delivery remain separately owned.
+  Acceptance: Align public compile-error guidance and close the verified rule-block scope.
+  Verification: The 10893fb71 component and 30c1ddeea carrier proofs pass. Original staged canonical closeout and scope: `3d3342b73:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.45.3 - close Rust rule-code rejection repair`
 - ID: `SESSION-STARTUP-READING.46`
   Status: `done`
@@ -1270,15 +1293,15 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification tier: `focused`
   Focused checks: Direct CodeBlock UTF-8 boundary RED/GREEN; core library and rule-code rejection tests; public compiler/traced/loader/semantic routes and native CLI controls; Rust formatting, book, Knowledge, memory, histories, doctrines and diff hygiene.
   Canonical trigger: none — bounded Rust diagnostic repair; no public contract, dependency, generated format or gate change.
-  Acceptance: Preserve scalar positions and bounded meaningful context for ASCII, multibyte and malformed expressions; retain valid Unicode and precise compiler propagation. Revisit the earlier whole-spec ASCII timeout separately before claiming its cause or a CLI Unicode panic.
+  Acceptance: Preserve scalar positions and compiler propagation while bounding malformed UTF-8 diagnostic excerpts.
   Verification: Core RED: 3 pass/1 split-scalar panic. GREEN: 201 core library tests, 4 diagnostic groups, 5 rule-code rejection groups, the primary CLI rejection test and 4 source/AST/traced/loader/semantic/generated route tests pass. Five rebuilt-native controls pass in 1.16–1.19 seconds; the former Unicode exit 101 becomes ordinary compile:error/exit 1. ASCII, valid Unicode, diagnostic byte offsets and structured scalar spans retain their behavior. Rust formatting and mdBook rendering pass. Logs: .linkedspec-data/scratch/utf8-diagnostic46/. The historical 30-second ASCII timeout is not reproduced by the current 80-character control; its exact original body/cause remain unknown and no retrospective cause claim is made.
   Commit: `SESSION-STARTUP-READING.46 - preserve UTF-8 diagnostic boundaries`
-  - [x] **REPRODUCE / ISSUE** — Native LinkedSpec CLI --trace low reproduces exit 101 and the split-scalar panic; ASCII/aligned/valid controls retain expected results. Core CodeBlock RED independently fails at byte 40 within e-acute bytes 39..41.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — CLI panic names expr.rs:2702: endpoint 47 splits scalar bytes 46..48. unexpected_character_error formats src[pos..pos+40]; native ASCII succeeds in 1.35 seconds, leaving the historical timeout cause unknown.
-  - [x] **FIX** — Bound the existing 40-byte excerpt at the preceding scalar boundary; no production catch_unwind, syntax change, byte-position change or structured scalar-span change.
-  - [x] **ADDRESSED (verified)** — Both CodeBlock modes pass all UTF-8 alignments; the native panic becomes ordinary compilation rejection through source/AST/traced/loader/semantic/CLI routes, before input loading or execution.
-  - [x] **NO REGRESSION** — All selected 210 core and 5 runtime tests pass, including valid generated execution; all five native controls pass. Valid text, scalar spans and legacy byte-position text remain exact; no dependency changes.
-  - [x] **LOCKSTEP** — Rust integration/book guidance, Knowledge, roadmap and live recovery pointers record the bounded fix and the historical timeout limitation. Book/formatting pass; focused governance governs landing.
+  - [x] **REPRODUCE / ISSUE** — Native CLI and CodeBlock reproduce a split-scalar panic.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `unexpected_character_error` slices at an unaligned byte.
+  - [x] **FIX** — Bound the excerpt at the preceding scalar boundary.
+  - [x] **ADDRESSED (verified)** — Ordinary compile rejection replaces the panic.
+  - [x] **NO REGRESSION** — Core, runtime, native controls and valid spans pass.
+  - [x] **LOCKSTEP** — Exact checklist and proof limits: `3d3342b73:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
 - ID: `SESSION-STARTUP-READING.47`
   Status: `done`
   Goal: Align empty mutation arguments and preserve authored source through the Rust parser/compiler pipeline.

@@ -50,6 +50,10 @@ my @and_finalizers = (
  ['single AND E closes the transaction', $and_single, 'AND_SINGLE_ACODE', 'px', 7],
  ['ordered AND E closes the transaction', $and_ordered, 'AND_ACODE', 'pxy', 7],
 );
+my $structural_and_end = "Top::AND I { $checkpoint $attempt }\n $and_lx\n /x/\n $and_e\n";
+my $structural_and_finalizer = [
+ 'structural AND E closes the transaction', $structural_and_end, 'AND_SINGLE_ACODE', 'px', 7,
+];
 my @negative = (
  ['unused E terminal', "Top:: I { $checkpoint $attempt }\n -> Top[0] { length(input_text()) }\n /x/\n LX { return(0) }\n E { $rollback }", 'recognition_terminal_required'],
  ['blind failure lacks terminal', "Top::AND I { $checkpoint $attempt }\n => Worker\n E { set(seen,1); $rollback return(7) }", 'recognition_terminal_required'],
@@ -93,6 +97,8 @@ my @positive = (
  $empty_default_finalizer,
  $local_default_finalizer,
  @and_finalizers,
+ $structural_and_finalizer,
+ ['structural AND miss completes through LX', $structural_and_end, 'AND_SINGLE_ACODE', 'p', 0],
  ['single AND miss completes through LX', $and_single, 'AND_SINGLE_ACODE', 'p', 0],
  ['ordered AND partial miss completes through LX', $and_ordered, 'AND_ACODE', 'px', 0],
  ['ordered AND action return bypasses E', $and_ordered, 'AND_ACODE', 'pu', 9],
@@ -171,7 +177,7 @@ subtest 'private capture and public descriptor boundaries' => sub {
 
 subtest 'fresh emitted selected paths' => sub {
  for my $case ($positive[0], $positive[2], $default_finalizer, $empty_default_finalizer,
-     $local_default_finalizer, @and_finalizers) {
+     $local_default_finalizer, @and_finalizers, $structural_and_finalizer) {
   my ($name, $source, undef, $input, $expected) = @$case;
   $source .= $tail;
   my $emitted = eval { LinkedSpec::emit_generated_source(\$source, source_identity => 'recognition/handler.spec') };

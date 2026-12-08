@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile regex-adjacent E placement in Perl.
+Reconcile regex-adjacent E in Perl OR and repeated modes.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.7 normalizes entry-only Default fallthrough.
+SESSION-STARTUP-READING.27.2.8 restores rule-level E in non-repeating Perl AND.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2 isolates the regex-adjacent E routing in OR and AND.
+SESSION-STARTUP-READING.27.2.10 isolates the remaining OR and repeated-mode routes.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.8 — Runs regex-adjacent E at rule scope after required Perl AND slots.
 - SESSION-STARTUP-READING.27.2.7 — Keeps entry-only setup effects and returns null on fallthrough.
 - SESSION-STARTUP-READING.27.2.6 — Scans local regexes in Perl Default rules with E and zero outgoing edges.
 - SESSION-STARTUP-READING.27.2.5 — Runs the authored exit phases of lifecycle-only Perl Default rules.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2 isolates the regex-adjacent E routing in OR and AND
 - JULIA-STARTUP-READING.2.16.2.1 — Parses named matchers after action and lifecycle blocks in Julia and Dart.
 - JULIA-STARTUP-READING.2.16.8.5.7 — Resolves grouped Dart matchers to their exact source and compiled position.
 - JULIA-STARTUP-READING.2.16.8.5.6 — Observes Dart structural matches and tracks incomplete ordered groups.
-- JULIA-STARTUP-READING.2.16.8.5.5 — Resolves Dart direct action observations to their exact compiled slots.
 
 ## History
 

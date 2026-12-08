@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize non-repeating Perl AND at rule scope
+
+RuleIR retains `E` at rule scope and selects the existing structural AND
+handlers for a finalizer with zero edges. The older adjacent route read a
+shared scalar through the per-regex collector. The direct E route yields
+null on side-effect-only completion, with per-regex I storage still owned
+by `.14.2`. All 63 focused groups pass. Five fixtures agree with Dart and
+Julia. The full compacted Rust notes remain at `3d3342b73`.
+
 ## 2026-12-08 — normalize entry-only Perl Default fallthrough
 
 The compiled entry block once fell through to its last Perl expression.
