@@ -1461,7 +1461,7 @@ expression-valued block: the lifecycle form writes the surrounding rule/action r
 while the expression-valued block form yields only that local block's value.
 
 Perl can return a lifecycle block's final Perl expression when the block has no explicit `return(...)`.
-Some Default and single-slot AND handlers omit `E { ... }`. Use an explicit action return in those cases.
+Some Default handlers omit `E { ... }`. Use an explicit action return in those cases.
 
 ## `LX { ... }`: local exit and failure paths
 
@@ -1587,8 +1587,8 @@ Practical model:
 | `EX { ... }` | repetition exit hook | customize what happens when a repetition stops after satisfying its minimum. In Rust, falling below the minimum is an ordinary no-match: e.g. `OR{2}` with one `/hello/` returns null through the direct-value API and adds nothing to the legacy accumulator (an otherwise empty result is `[]`). Consumed input is retained for caller recovery; EX/E do not override that minimum miss. A successful parse returning null remains distinguishable through recognition’s match boolean. |
 | `E { ... }` | rule end/finalization hook | customize the final value for a completed handler path. |
 
-In Perl, a non-repeating ordered AND action sequence runs its end block after
-all required slots succeed. The end block can read the last local match:
+In Perl, non-repeating AND action handlers run their end block after all
+required slots succeed. The end block can read the last local match:
 
 ```spec
 Value::AND
@@ -1603,6 +1603,16 @@ Value::AND
 Input `ba` returns `[["b","a"],"a",2]`. Input `b` fails at the second
 required slot and returns null at cursor 1. An explicit action return exits
 before the end block.
+
+For a single required slot, the action can pass its result through a binding:
+
+```spec
+Value::AND
+ /x/ -> Value[0] { set(out, match_text()) }
+ E { return([out, match_text(), cursor_pos()]) }
+```
+
+Input `x` returns `["x","x",1]`. Input `y` misses at cursor 0 and returns null.
 
 Example:
 

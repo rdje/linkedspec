@@ -99,8 +99,17 @@ check_shape('nonreturning sparse action and edge-less tail keep effects', $nonre
  'AND_ACODE', 'and_acode_seq', 3, [['Hcat!', [['cat'], 5], 5]], 3);
 
 check_shape('one regex keeps the single-action variant',
- "Value::AND\n /cat/ -> Value {return(\"BODY\")}\n",
+ "Value::AND\n /cat/ -> Value {return(\"BODY\")}\n E {return(\"END\")}\n",
  'AND_SINGLE_ACODE', 'and_single_acode', 1, [['cat', 'BODY', 3]]);
+
+my $single_end = <<'SPEC';
+Value::AND
+ /x/ -> Value[0] { set(out, match_text()) }
+ E { return([out, match_text(), cursor_pos()]) }
+SPEC
+check_shape('single-action finalizer sees the accepted match', $single_end,
+ 'AND_SINGLE_ACODE', 'and_single_acode', 1, [['x', ['x', 'x', 1], 1], ['y', undef, 0]]);
+
 my $cross_target = <<'SPEC';
 Value::AND
  /H/

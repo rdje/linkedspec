@@ -165,6 +165,7 @@ sub _build_and_single_acode_variant {
         lxcode     => $args{lxcode}   // '',
         lscode     => $args{lscode}   // '',
         lecode     => $args{lecode}   // '',
+        ecode      => $args{ecode}    // '',
         acodes_ref => $acodes_ref,
     };
     $ir->{and_icode} = $and_icode if defined($and_icode);
@@ -949,6 +950,8 @@ sub _emit_and_single_acode_handler {
         . ($ir->{lxcode} ? "$ir->{lxcode};\n  " : '') . 'return undef';
     my $lscode     = $ir->{lscode} || '';
     my $lecode     = $ir->{lecode} || '';
+    my $ecode      = $ir->{ecode} // '';
+    my $finalizer  = length($ecode) ? " $ecode\n" : '';
     # Edge acodes are emitted verbatim (already lowered): a `return(...)` edge lowers
     # to `return [...]` and surfaces the author payload directly (a single-regex AND
     # has one slot, index 0, so the edge return is the rule's result). Earlier code
@@ -1061,7 +1064,7 @@ sub _emit_and_single_acode_handler {
 
  ' . $lecode . '
 
- return \@' . $label . '_collect;
+' . $finalizer . ' return \@' . $label . '_collect;
  ';
 }
 

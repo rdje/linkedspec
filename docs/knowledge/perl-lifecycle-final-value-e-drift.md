@@ -15,10 +15,19 @@ status: current
 tags: [perl-reference, lifecycle, generated-handlers, mdbook, SPEC-LANG-REFERENCE]
 evidence: "SPEC-LANG-REFERENCE.10.5.9 used the LinkedSpec TOOLBOX while fixing `docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md`. Runtime probes showed `Top:: I { set(out,\"from_i\"); set(ignored,\"not_a_return\") } /x/ E { return(hash(...)) }` returns `\"not_a_return\"` on the Perl reference. `dump_parser_source` for that shape emitted only the `I` block body; the `/x/` regex and `E` finalization path were absent from the generated default handler. A dispatched `Example: /x/ I { set(...); set(...) }` with no explicit return likewise surfaced `[\"not_a_return\"]`, while the same child with explicit `return(hash(...))` surfaced the intended hash. The mdBook page now warns that public lifecycle examples must use explicit `return(...)` and must not depend on host final-statement leakage or direct `E` finalization in handler-sensitive shapes."
 evidence_update_2026_07_08_10520: "SPEC-LANG-REFERENCE.10.5.20 reverified the drift and recorded ADR 0020: this remains a documented current Perl-reference caveat for the language-reference closeout, not an implicit Perl engine-change authorization. Any behavior normalization for lifecycle final-value or direct-default-rule `E` handling needs a separately-owned implementation/parity leaf with focused locks."
-reverify: "Run the focused ordered-finalizer test and the managed lifecycle checkpoint below."
+reverify: "Run the focused AND finalizer tests and the managed lifecycle checkpoint below."
 ---
 
 # Perl Lifecycle Final-Value / E Drift
+
+## December 8 single-slot AND finalization repair
+
+`.27.2.2` retains `ecode` in the single-action builder and emits the finalizer
+after the action and local end hook. In the authored `Value::AND` control,
+`x` returns `["x","x",1]` in the native and fresh generated parsers. Input `y`
+misses at cursor 0 and returns null. An action's explicit `BODY` return
+still exits before `E`. Both value assertions failed before the repair, and
+all 18 focused groups in `t/sparse_and_single_action.t` pass afterward.
 
 ## December 8 ordered AND finalization repair
 
@@ -39,11 +48,11 @@ bash tools/project_data_run.sh env PERL5LIB= prove -j1 -q -Iperl \
   t/sparse_and_single_action.t t/repeated_and_falsey_group.t
 ```
 
-The single-slot action variant also omits its finalizer. With
+Before `.27.2.2`, the single-slot action variant also omitted its finalizer. With
 `Top::AND`, `/x/ -> Top[0] { set(out, match_text()) }`, and a separate
 `E { return("END_VALUE") }`, Perl consumes `x` and returns `[]` at cursor 1.
 On `y`, it returns null at cursor 0. The emitted handler has no `END_VALUE`.
-`.27.2.2` owns that variant. Default and regex-adjacent `E` also remain under
+Default and regex-adjacent `E` remain under
 `.27.2`. The canonical carrier gate belongs to `.27.3`.
 
 ## December 8 handler reconciliation before the ordered repair

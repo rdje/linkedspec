@@ -462,10 +462,21 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Native, fresh and repeat.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 - ID: `SESSION-STARTUP-READING.27.2.2`
-  Status: `pending`
+  Status: `done`
   Goal: Restore E in the single-slot AND action handler.
-  Verification: Current `x` consumes one slot and returns `[]`; lifecycle card retains the source.
-  Commit: `pending`
+  Activation commit: `51fb17ced08dc512532558535f6a3004983ee199`.
+  Verification tier: `focused`
+  Focused checks: Sparse and single AND, plus book.
+  Canonical trigger: .27.3 closure.
+  Claim verification: none: Exact behavior assertions.
+  Verification: Two value REDs, then 18 passing groups.
+  Commit: `SESSION-STARTUP-READING.27.2.2: finalize single-slot Perl AND actions`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Single-slot completion drops E.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Builder loses ecode.
+  - [x] **FIX** — Emit after the action.
+  - [x] **NO REGRESSION** — Native, fresh, miss and early exit.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
   Goal: Close lifecycle carriers and public claims.
@@ -1226,7 +1237,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Reconcile exact native/source/carrier proofs and immutable neutral authority; update all live/public pointers, render book and run memory/history/Knowledge/doctrines/diff checks.
   Canonical trigger: Designated parent closeout requires exact staged-candidate tools/run_ci_local.sh receipt before commit. Retain preceding Rust component proof; optional backend matrices are not selected for this documentation-only closeout.
   Acceptance: Close only verified argument and source-fidelity scope; preserve .49 and .52-.54/.58-.59 ownership and record canonical receipt evidence.
-  Verification: Validator repair a6ff64e56 and source repair 01c40fd3f are committed and verified. The latter passes the complete Rust component gate, core238, all runtime targets, storage and CLI66x2; final native25 uses SHA256 2025d1ce7556aaae4b5ef516344ed7054e7620bc51d7f454c778938279464be4. Whole-spec/programmatic, serialized, generated and independently compiled emitted carriers preserve the tested source and values. Neutral authority retains167+592 mutation proof. This documentation-only closeout requires successful canonical tools/run_ci_local.sh on the exact staged candidate and its receipt before landing; the commit body and promoted receipt record the result. Separate .49/.52-.54/.58-.59 defects remain open.
+  Verification: .47.1 validator and .47.2 source proofs pass; .47.3 binds canonical proof. Exact prior verification: `51fb17ced:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.47.3 - close Rust mutation argument and source repairs`
 
 - ID: `SESSION-STARTUP-READING.49`
