@@ -6,7 +6,7 @@
 - Status: `active` / .24.1/.24.2 complete; remaining checker/residue work scheduled
 - Roadmap lane: `Overall roadmap — repository maintenance`
 - Created: `2026-06-16`
-- Last updated: `2026-12-06`
+- Last updated: `2026-12-08`
 - Owner: repo-local workflow
 
 ## Goal
@@ -32,7 +32,19 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.33`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.34`.
+
+- ID: `REPO-HYGIENE.34`
+  Status: `done`
+  Activation commit: `5d83c355c7eb3b91fb7d0b9e8df73d8b9337c210`.
+  Goal: Retire idle superseded December 8 review books.
+  Acceptance: Verify layout, readers, liveness and residue.
+  Verification tier: `focused`
+  Focused checks: Held file, independent allocation count, residue and book.
+  Canonical trigger: Final clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.34.json`
+  Verification: Removed 34 roots and 3,060 files, 919,392,256 allocated bytes. Retained index and siblings verified.
+  Commit: `REPO-HYGIENE.34: retire superseded December 8 review books`.
 
 - ID: `REPO-HYGIENE.33`
   Status: `done`

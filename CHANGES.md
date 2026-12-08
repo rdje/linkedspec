@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — retire superseded review books
+
+Removed 34 idle generated mdBook renders and refreshed the cleanup record.
+
 ## 2026-12-08 — reconcile Perl lifecycle handler behavior
 
 Documented the confirmed Perl lifecycle gaps and clarified that the

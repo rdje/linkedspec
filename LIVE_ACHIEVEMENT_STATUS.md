@@ -6,14 +6,15 @@ Repair finalization after completed Perl ordered AND action sequences.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.1 confirms three Perl lifecycle repair paths and records the cross-backend controls.
+REPO-HYGIENE.34 retires 34 superseded generated book renders.
 
 ## Next Action
 
-Perform the due artifact cleanup, then restore ordered AND finalization under SESSION-STARTUP-READING.27.2.1.
+Restore ordered AND finalization under SESSION-STARTUP-READING.27.2.1.
 
 ## Recent Completions
 
+- REPO-HYGIENE.34 — Retires 34 idle generated book renders and verifies the current review.
 - SESSION-STARTUP-READING.27.1 — Reconciles Perl lifecycle routing and preserves public review cases.
 - JULIA-STARTUP-READING.2.18.2.1 — Verifies Julia grouped named selector relations and source through carriers and MCP.
 - JULIA-STARTUP-READING.2.18.1 — Projects named, grouped, numeric and direct Julia edges from typed authored selectors.
@@ -29,7 +30,6 @@ Perform the due artifact cleanup, then restore ordered AND finalization under SE
 - JULIA-STARTUP-READING.2.16.8.4.7 — Retains exact indexed relationships and observations for Rust named selectors.
 - JULIA-STARTUP-READING.2.16.8.4.6 — Preserves exact Rust source spans and indices for grouped regex declarations.
 - JULIA-STARTUP-READING.2.16.8.4.5 — Admits Rust structural slots and reconciles partial ordered results.
-- JULIA-STARTUP-READING.2.16.8.4.4 — Accepts exact Rust direct slot events while preserving authored dispatch queries.
 
 ## History
 

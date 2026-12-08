@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — retire superseded review books
+
+An open index blocked its candidate. The verified idle plan then removed
+34 render trees, 3,060 files and 919,392,256 allocated bytes. Independent
+checks confirmed residue absence, the current index hash and sibling inventories.
+
 ## 2026-12-08 — reconcile Perl lifecycle handlers
 
 The ordered AND handler selects both authored slots on `ba`, then returns
