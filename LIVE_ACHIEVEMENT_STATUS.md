@@ -6,14 +6,15 @@ Align ordered regex repetition with the finalization contract.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.7.1 runs Dart ordered regex E at zero and positive maxima.
+SESSION-STARTUP-READING.27.2.10.7.2 runs Julia ordered regex E at zero and positive maxima.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.10.7.2 applies the ordered regex terminal distinction in Julia.
+SESSION-STARTUP-READING.27.2.10.7.3 applies the ordered regex terminal distinction in Lua.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.10.7.2 — Finalizes Julia ordered regex groups with E at maximum.
 - SESSION-STARTUP-READING.27.2.10.7.1 — Finalizes Dart ordered regex groups with E at maximum.
 - SESSION-STARTUP-READING.80.1.1 — Identifies the repeated warm Cargo invalidation and delivers the upstream report.
 - SESSION-STARTUP-READING.27.2.10.8 — Runs repeated Perl AND IT after complete groups, including local rules whose only hook is IT.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.10.7.2 applies the ordered regex terminal distincti
 - SESSION-STARTUP-READING.27.2.10.1 — Finalizes a single Perl regex choice after its match or miss phases.
 - SESSION-STARTUP-READING.27.2.8 — Runs regex-adjacent E at rule scope after required Perl AND slots.
 - SESSION-STARTUP-READING.27.2.7 — Keeps entry-only setup effects and returns null on fallthrough.
-- SESSION-STARTUP-READING.27.2.6 — Scans local regexes in Perl Default rules with E and zero outgoing edges.
 
 ## History
 

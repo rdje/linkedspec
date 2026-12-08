@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize Julia ordered regex repetition at its maximum
+
+The regex handler tests the same maximum for choices and ordered groups.
+The existing choice minimum fixture checks `LX` below its minimum and `E`
+at its maximum. Freshly loaded modules verify return values and slot positions.
+
 ## 2026-12-08 — finalize Dart ordered regex repetition at its maximum
 
 The regex handler uses the bounded completion route for choices and ordered

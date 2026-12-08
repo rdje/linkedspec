@@ -777,7 +777,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Reconcile repeated AND maximum completion across runtimes.
   Acceptance: Distinguish E at completed ordered regex bounds from EX on satisfied exhaustion. Preserve minimum and blind routes.
-  Verification: Perl and repaired Dart select E at positive and zero maxima. Julia, warm Rust CLI, PUC Lua and LuaJIT select EX there. All run EX on satisfied matcher exhaustion in the control.
+  Verification: Perl, Dart and Julia select E at positive and zero maxima. Warm Rust CLI, PUC Lua and LuaJIT select EX there. All run EX on satisfied matcher exhaustion in the control.
   Children: `.27.2.10.7.1`, `.27.2.10.7.2`, `.27.2.10.7.3`, `.27.2.10.7.4`.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.7.1`
@@ -799,10 +799,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Exhaustion, minimum failures, choice and blind controls pass.
   - [x] **LOCKSTEP** — Exact book source and Knowledge describe the terminal phase.
 - ID: `SESSION-STARTUP-READING.27.2.10.7.2`
-  Status: `pending`
+  Status: `done`
   Goal: Run E at the completed repeated regex AND bound in Julia.
+  Activation commit: `df88ef85676962558f078c980c369ab0a0a4d52d`.
+  Verification tier: `focused`
+  Focused checks: Repeated AND group, ordinary minimum, inter-match gap and blind collection consumers; independently emitted slot replay and exact book source.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
   Acceptance: Preserve ordered group and near-boundary matching on native and generated carriers.
-  Commit: `pending`
+  Verification: Nine RED ordered assertions. GREEN 1,301 focused assertions and 12 independently loaded emitted checks. Committed Julia's stale `lx_override` returns null at the choice maximum and now checks explicit E.
+  Commit: `SESSION-STARTUP-READING.27.2.10.7.2: finalize Julia ordered regex at maximum`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native parser and generated plan enter EX at the ordered maximum.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter.jl excludes ordered groups from the maximum guard.
+  - [x] **FIX** — Run E once repeated regex groups reach their bound.
+  - [x] **ADDRESSED (verified)** — Native, restored, generated plan and emitted execution pass.
+  - [x] **NO REGRESSION** — Exhaustion, minimum failures, choice and blind checks pass.
+  - [x] **LOCKSTEP** — Exact book source and knowledge record terminal behavior.
 - ID: `SESSION-STARTUP-READING.27.2.10.7.3`
   Status: `pending`
   Goal: Run E at the completed repeated regex AND bound on both Lua ABIs.
@@ -1701,37 +1714,9 @@ Exact per-checkpoint chunks, encoding observations and digests remain in
   render rows / 6 scenarios / 8 complete / 20 mutations; its catalog markers and single old-suffix denial
   do not cover the false process-exit paragraph (190–310/639–649).
 #### Supporting book and tool reading
-The following complete book sources are baseline-identical. Existing partial reads inside them are not added
-twice. Full source reading is distinct from a rendered-book inspection, and `.4` still owns formal chapter
-decomposition, remaining reading, and alignment.
-| Book path below `docs/linkedspec-book/` | Full lines; bytes |
-| --- | ---: |
-| `.gitignore` | 1; 6 |
-| `book.toml` | 15; 347 |
-| `src/SUMMARY.md` | 76; 3,354 |
-| `src/index.md` | 40; 2,133 |
-| `src/overview/what-is-linkedspec.md` | 99; 6,691 |
-| `src/overview/documentation-layers.md` | 63; 3,020 |
-| `src/dsl/action-and-lifecycle-placement.md` | 658; 24,890 |
-| `src/public-api/native-spec-loading.md` | 375; 22,275 |
-| `src/public-api/plugin-registry.md` | 63; 3,278 |
-| `src/public-api/trace-api.md` | 636; 39,386 |
-| `src/public-api/semantic-introspection.md` | 4,282; 290,387 |
-| `src/dsl/value-container-flow-helper-reference.md` | 1,831; 87,584 |
-| `src/dsl/values-containers-and-flow-helpers.md` | 662; 32,595 |
-| `src/appendix/helper-contract-catalog.md` | 1,943; 120,603 |
-The previous partial `development/local-ci-and-regression.md` ranges 1897–1943 and 1988–2004 remain covered.
-Together these are 16 disjoint completed ranges / 640,041 bytes; all remaining book source is 1,316,541 bytes.
-Independent LF-byte interval and hash accounting covers all 50 baseline paths / 1,956,582 bytes exactly once.
-Semantic Introspection's full SHA-256 is 1d7f3db65618c8169f8e49c9532024b95300a0d09beea8004a42e381fccf6fd5;
-Helper Catalog's is 36874564ee5bc3a2bef85cc05560dedf1d251c3a4052b2c71abb2ecceb6cb1c7.
-All large chapters were consumed in smaller untruncated chunks; preloaded but unreturned tool output was not
-counted until it was emitted and read.
-Supporting tooling now also includes complete `tools/project_data_env.sh` 1–288,
-`tools/test_project_data_process_locality.sh` 1–329, and the Dart/Lua/Julia project-data wrappers.
-The diagnostic evidence gate was reread in full. Supporting native source ranges for `.22` were Dart's
-semantic call projection 92–180, Julia's call projection 73–155 and action-owner helper 1009–1078,
-and Lua's static projection 1820–1935; these do not complete the native files or their reading lanes.
+The supporting book and tool reading remains credited only at its recorded scope.
+Exact path and range evidence is retained in `df88ef856769:docs/tasks/SESSION-STARTUP-READING.04-49.md`
+under this heading.
 #### Resolved questions and remaining ownership
 - `array.length` in the variadic-function example is already supported; the existing variadic-function fact
   resolves the question. Semantic explain budgets are operation-specific under ADR 0049. Neither becomes a defect.

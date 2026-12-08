@@ -2582,8 +2582,8 @@ function _execute_runtime_regex_rule!(
         return _RuntimeRuleResult(false, nothing)
     end
 
-    at_choice_maximum = !uses_and_execution && maximum !== nothing && matches >= maximum
-    if at_choice_maximum
+    at_maximum = maximum !== nothing && matches >= maximum
+    if at_maximum
         capture_gaps && _install_runtime_gap_tail!(context, rule.label, "E")
     else
         capture_gaps && _install_runtime_gap_tail!(context, rule.label, "EX")

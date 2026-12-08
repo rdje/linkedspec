@@ -5,6 +5,7 @@ answers:
   - "why does Julia blind repetition minimum miss throw an interpreter error"
   - "does Julia ordinary minimum failure roll back consumed input"
   - "can Julia recover after a child repetition minimum miss"
+  - "what does Julia LX do when a repeated regex choice reaches its maximum"
 date: 2026-10-28
 status: bounded39.3.3 and implicit blind39.3.4 repaired/targeted-checked; post-call nullable and admission remain
 tags: [julia, repetition, minimum, recognition, cursor, errors, recovery]
@@ -26,6 +27,11 @@ strings and four healthy observations unchanged. Successful-null versus failed
 minimum, no-hit/zero-min/max, partial cursor, LX override, recognition, caller
 capture/retv and recovery all pass. Original group21/live24/sparse31 fixture
 bytes unchanged; sparse blind_minimum enabled, blind_default remains owned.
+
+During `.27.2.10.7.2`, the committed Julia `lx_override` fixture returned
+`"LX"` below minimum on `a`, then null at the exact choice maximum on `aa`.
+It still expected `"LX"` on `aa`. The updated fixture checks explicit `E`
+on the completed maximum and keeps the separate minimum failure control.
 
 Initial peer unknown_helper code oracle is unqualified for ordinary Julia fallback:
 the actual helper error/rule/runtime phase survives but code is absent. P2 .8

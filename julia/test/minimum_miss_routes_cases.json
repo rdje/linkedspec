@@ -278,7 +278,7 @@
   },
   {
     "name": "lx_override",
-    "source": "Value::OR{2}\n /a/\n LX {return(\"LX\")}\n",
+    "source": "Value::OR{2}\n /a/\n LX {return(\"LX\")}\n E {return(\"E\")}\n",
     "cases": [
       {
         "input": "a",
@@ -288,7 +288,7 @@
       },
       {
         "input": "aa",
-        "expected": "LX",
+        "expected": "E",
         "expected_cursor": 2,
         "expected_match": true
       }

@@ -6,6 +6,7 @@ answers:
   - "how does Julia repeated AND preserve false zero empty and null group values"
   - "does Julia custom IT replace the default AND group collection"
   - "where do Julia early AND group returns enforce recognition progress"
+  - "does Julia repeated AND run EX or E at its maximum"
 date: 2026-10-28
 status: bounded39.3.2 and ordinary minima39.3.3 repaired/targeted-checked; blind null and admission open
 tags: [julia, and, repetition, group-results, return, collection, progress, null]
@@ -20,6 +21,12 @@ one copied value independently of false/0/empty/null payload. A complete group
 with nonreturning actions contributes[]; a partial group contributes nothing
 and retains consumed input. AND-acode minimum failure returns null/matchedfalse.
 Custom IT replaces default append; its explicit return exits the whole rule.
+
+`SESSION-STARTUP-READING.27.2.10.7.2` applies maximum completion to all
+repeated regex groups. The earlier guard sent ordered groups through `EX`
+when they reached a positive or zero maximum. Both now run `E`. A matcher
+miss after the minimum still enters `EX`. The ordered fixtures exercise
+those branches with the exact source from the book.
 
 Both early and normal accepted groups now reach the common live recognition
 progress guard before count/IT/max/ordinary zero cutoff. Obsolete early-action

@@ -38,7 +38,7 @@ docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md	JULIA-START
 docs/knowledge/julia-nullable-match-state-preserves-absence.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	901068df4f6bbd5207027e6f2b118f5b01a86d1e4d8e61e98286b12dfe15b2ce
 docs/knowledge/julia-numeric-comparison-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	780b24ead4aca1ec409c57e730cfeacf2f669edafa5837e3bd652423447f5176
 docs/knowledge/julia-open-arity-concat-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.80.4	976099f7bb76f7e64d73c0581e18f9318b199bdd153f6670f5137d935e838134
-docs/knowledge/julia-ordinary-repetition-minimum-misses.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	07c64bb427adb34fef3bb4019a2738f91e69103cc009612672d6286d13cd17fc
+docs/knowledge/julia-ordinary-repetition-minimum-misses.md	SESSION-STARTUP-READING.27.2.10.7.2	f29a12f2bde0c141f7daa7ce2988bdfd6aa7412231f6b9ad26654275903132cc
 docs/knowledge/julia-package-readme-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cffc90ce92d2c40bc5e6cf07311194b69f15585f9eb84bd09ab2b018b5534fbd
 docs/knowledge/julia-parser-member-suffix-loss.md	JULIA-STARTUP-READING.2.17.1	776b30a16410791976326cd1e97fbc50313ff6241c530a2f99c88babc8874846
 docs/knowledge/julia-presence-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0048d94e7d9083c54d88514516350159ebd80e0dad391b7501c69dc892026888
@@ -68,7 +68,7 @@ docs/knowledge/julia-recognition-transaction-integration.md	TYPE-REFERENCE-BOOK.
 docs/knowledge/julia-recognition-transaction-private-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	be82c676770228c0bae6d64034450eb66dcacf1b23034a776622c2de80b5329b
 docs/knowledge/julia-recursive-observation-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	166730f8fa8e88165d44f58de4da341699c11d696201a8696010205cfbe7d865
 docs/knowledge/julia-recursive-rule-local-reset-scope.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a7cc6aa15e54f001e7bc3531b054d5d1c7212d264c01cfaf7f0025fddd3feda2
-docs/knowledge/julia-repeated-and-group-outcomes.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	90f7245f13f9479441057556822cc23aa9e947052cba254dbf4017598b74fc5d
+docs/knowledge/julia-repeated-and-group-outcomes.md	SESSION-STARTUP-READING.27.2.10.7.2	3f1ef0aa8ebc5df34aa251b8f715fd546c7fb58d3f3ccfb1c860f50b49f253d6
 docs/knowledge/julia-root-rule-selection-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	858aa4e5e4f1f317e8b051133765d05b8af380ce7abd79b34c35a9c2fc33c0f6
 docs/knowledge/julia-root-rule-selection-core.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c5e50410147a94a297bd4fc5c52b8f8b880184d52cc693c20e98b032e472e7f1
 docs/knowledge/julia-root-rule-selection-preflight.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f540d7ff603e56bf9e10d4b408b8459f075437c5ed8132ea3eec204d51185dce

@@ -1695,7 +1695,7 @@ express the same finalization. After exhaustion at a satisfied minimum,
 an explicit `EX` return supplies the rule value. If `EX` falls through,
 `E` runs next.
 
-Perl and Dart separate those terminal phases for repeated regex AND.
+Perl, Dart and Julia separate those terminal phases for repeated regex AND.
 
 ```spec
 Top::AND{1,2}
@@ -1709,7 +1709,7 @@ Input `xy` exhausts the matcher after one complete group and returns `["EX",2]`.
 Input `xyxy` reaches the maximum and returns `["E",4]`. With `{0,0}`, the same
 rule returns `["E",0]` before trying a group. Input `x` with the original
 bounds misses at cursor 1 because the first group is incomplete.
-The current Julia, Rust and Lua primary commands enter `EX` at the maximum
+The current Rust and Lua primary commands enter `EX` at the maximum
 for this ordered rule. Their repairs are tracked under
 `SESSION-STARTUP-READING.27.2.10.7`.
 
