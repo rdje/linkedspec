@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile Perl lifecycle final values and handler execution.
+Repair finalization after completed Perl ordered AND action sequences.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.18.2.1 verifies Julia grouped named selectors across supported carriers and MCP.
+SESSION-STARTUP-READING.27.1 confirms three Perl lifecycle repair paths and records the cross-backend controls.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.1 compares Perl lifecycle return controls with ADR 0020. Julia .2.18.2 retains canonical verification.
+Perform the due artifact cleanup, then restore ordered AND finalization under SESSION-STARTUP-READING.27.2.1.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.1 — Reconciles Perl lifecycle routing and preserves public review cases.
 - JULIA-STARTUP-READING.2.18.2.1 — Verifies Julia grouped named selector relations and source through carriers and MCP.
 - JULIA-STARTUP-READING.2.18.1 — Projects named, grouped, numeric and direct Julia edges from typed authored selectors.
 - JULIA-STARTUP-READING.2.16.2.2 — Verifies exact mixed matcher positions through Julia carriers and MCP.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.1 compares Perl lifecycle return controls with ADR 00
 - JULIA-STARTUP-READING.2.16.8.4.6 — Preserves exact Rust source spans and indices for grouped regex declarations.
 - JULIA-STARTUP-READING.2.16.8.4.5 — Admits Rust structural slots and reconciles partial ordered results.
 - JULIA-STARTUP-READING.2.16.8.4.4 — Accepts exact Rust direct slot events while preserving authored dispatch queries.
-- JULIA-STARTUP-READING.2.16.8.4.3 — Correlates compiled Rust matcher positions to public slots across filtering.
 
 ## History
 

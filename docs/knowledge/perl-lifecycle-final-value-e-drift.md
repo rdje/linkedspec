@@ -15,10 +15,61 @@ status: current
 tags: [perl-reference, lifecycle, generated-handlers, mdbook, SPEC-LANG-REFERENCE]
 evidence: "SPEC-LANG-REFERENCE.10.5.9 used the LinkedSpec TOOLBOX while fixing `docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md`. Runtime probes showed `Top:: I { set(out,\"from_i\"); set(ignored,\"not_a_return\") } /x/ E { return(hash(...)) }` returns `\"not_a_return\"` on the Perl reference. `dump_parser_source` for that shape emitted only the `I` block body; the `/x/` regex and `E` finalization path were absent from the generated default handler. A dispatched `Example: /x/ I { set(...); set(...) }` with no explicit return likewise surfaced `[\"not_a_return\"]`, while the same child with explicit `return(hash(...))` surfaced the intended hash. The mdBook page now warns that public lifecycle examples must use explicit `return(...)` and must not depend on host final-statement leakage or direct `E` finalization in handler-sensitive shapes."
 evidence_update_2026_07_08_10520: "SPEC-LANG-REFERENCE.10.5.20 reverified the drift and recorded ADR 0020: this remains a documented current Perl-reference caveat for the language-reference closeout, not an implicit Perl engine-change authorization. Any behavior normalization for lifecycle final-value or direct-default-rule `E` handling needs a separately-owned implementation/parity leaf with focused locks."
-reverify: "perl -Iperl -MJSON::PP -MLinkedSpec -e 'my $json=JSON::PP->new->canonical(1)->allow_nonref(1); my $s=qq{Top::\\n I { set(out, \"from_i\"); set(ignored, \"not_a_return\") }\\n /x/\\n E { return(hash(\"out\", out, \"ignored\", ignored)) }\\n}; my $p=LinkedSpec::Get(\\$s, top_rule=>\"Top\", parse_mode=>\"consume\"); my $in=\"x\"; print $json->encode($p->(\\$in)),\"\\n\";'"
+reverify: "Run the managed lifecycle checkpoint below with the authored cases."
 ---
 
 # Perl Lifecycle Final-Value / E Drift
+
+## December 8 handler reconciliation
+
+ADR 0020 calls for explicit lifecycle returns. The book defines `E` as the
+finalizer for a completed handler path. The earlier outgoing-edge repair
+governs action-edge candidates and explicitly excluded no-edge handlers.
+Current Dart and Julia choose the same slots and return the same values for
+all eight authored cases, including no-edge matching and early `I` return.
+
+| Case | Perl | Dart and Julia |
+| --- | --- | --- |
+| Default with `I`, `E`, and no edges | Both `x` and `y` expose the `I` assignment. No slot is selected. | Both return `END_VALUE`. Only `x` selects the local slot. |
+| Default with a non-returning self-edge | `x` selects its slot, then returns null. Neither input executes `E`. | Both return `END_VALUE`. Only `x` selects the local slot. |
+| OR or AND with `E` directly after a regex | Successful matches return a collection containing `END_VALUE`. | Successful matches return `END_VALUE` directly. |
+| Ordered AND with two explicit edges | `ba` selects slots 1 and 0, then returns `[]`. | `ba` selects the same slots, then returns `["END_VALUE", ["b", "a"]]`. |
+| Explicit early `I` return | Both inputs return `EARLY_VALUE` before matching. | Same value and no selected slots. |
+
+All three reject a partial ordered AND match with null at the consumed
+prefix. Perl's traced and ordinary values agree.
+
+`SpecEntry.pm` supplies `ecode` to the `and_acode_seq` builder. The builder
+in `HandlerVariantEmitter.pm` discards it and
+the success path returns the accumulator. Required-slot failures and
+explicit action returns leave the handler earlier. `.27.2.1` owns that
+bounded repair, with adjacent one-slot and repeated-handler controls.
+
+There are two further paths under `.27.2`. The Default builder also drops
+`ecode`, and a no-edge Default with only `I` and `E` has no matching handler
+variant. `RuleIR.pm` sends a lifecycle immediately after a regex into action
+code in OR and slot-local code in AND, even when the authored marker is `E`.
+That explains the OR/AND collection result above. Those routes need separate
+regressions for rule-finalization ownership and no-edge matching.
+
+The older recipe passed `parse_mode`, which the current compiler rejects
+with `parse_mode_override_removed`. These probes select the authored rule
+mode and retain the actual candidate values, slot events, and emitted lines.
+
+```bash
+checkpoint=docs/checkpoints/perl-lifecycle-finalization
+proof_root=.linkedspec-data/perl-lifecycle-finalization
+mkdir -p "$proof_root"
+bash tools/project_data_run.sh env PERL5LIB= perl -Iperl "$checkpoint/perl.pl" \
+  "$checkpoint/cases.json" "$proof_root/perl.trace" > "$proof_root/perl.jsonl"
+JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 \
+  bash tools/run_julia_project_data.sh --project=julia --compile=min --compiled-modules=existing \
+  --depwarn=error "$checkpoint/julia.jl" "$checkpoint/cases.json" > "$proof_root/julia.jsonl"
+bash tools/run_dart_project_data.sh --packages=dart/.dart_tool/package_config.json \
+  "$checkpoint/dart.dart" "$checkpoint/cases.json" > "$proof_root/dart.jsonl"
+```
+
+## Earlier documented cases
 
 Current Perl generated-handler behavior is narrower than the intended portable lifecycle contract in some shapes.
 

@@ -25,10 +25,16 @@ Use the simple forms first. Reach for the advanced lifecycle hooks only when the
 
 Unless an example includes a `Top::` wrapper, treat it as a rule-paragraph fragment. Complete public examples should use the two-rule shape: a no-regex `::` entry rule dispatches to one or more normal `:` rules that own the regexes. In a dispatched normal rule, `I { ... }` sees the entry match, while `-> Rule[index] { ... }` actions run for later local slots in that rule.
 
-Selecting a rule starts that rule's handler and mode-driven loop; selection alone does not test the selected rule's
-own regex. Each outgoing `->` match edge selects the regex slot owned by its written target. In Default/OR body choice, a rule's own regex
-participates when a self-edge targets it; AND separately retains its required structural/dependency sequence. A blind `=>` call enters its target
-without selecting one of the target's regex slots. Rust, Dart, Julia, and safe Lua Default/OR body choice now uses only outgoing edge candidates, so a broad entry declaration cannot shadow an unrelated body edge; complete declared catalogs remain available to incoming selectors and boundary lookahead. For a qualifying sparse AND child with `/H/` and `/cat/`, an incoming caller that already consumed `/H/` needs `HHcat` for the child's full structural sequence. `Hcat` lacks the child's required prefix and its miss is not evidence of a Lua defect. Cross-rule or reordered dependencies keep authored order; Rust repairs are targeted-checked and independent Dart/Julia/safe Lua intakes remain owned.
+Selecting a rule starts its handler. The rule's mode and body determine subsequent local matching.
+In Default/OR action-edge dispatch, each outgoing `->` edge selects the slot owned by its written target.
+A self-edge selects a slot in the same rule. A blind `=>` call enters its target without selecting a slot.
+Rust, Dart, Julia, and safe Lua restrict action-edge choice to those outgoing candidates. Complete regex
+catalogs still serve incoming selectors and boundary lookahead. No-edge handlers use a separate mode path.
+For example, Julia and Dart can match `/x/` in a `Top::` rule with `I`, `E`, and no action edges.
+
+AND retains its required structural or dependency sequence. For a qualifying sparse AND child with
+`/H/` and `/cat/`, a caller that already consumed `/H/` needs `HHcat` for the child's full structural sequence.
+Cross-rule and reordered dependencies follow authored order.
 
 For example, this entry rule's loop tests `Done`'s `/[a-z]+/`; `Top` needs and owns no regex for that dispatch:
 
@@ -1454,7 +1460,9 @@ The final `set(ignored, ...)` statement mutates `ignored`; the result is produce
 expression-valued block: the lifecycle form writes the surrounding rule/action return channel,
 while the expression-valued block form yields only that local block's value.
 
-Portability note: current Perl reference handler shapes can expose a host-language final statement value when a lifecycle block omits an explicit return, and direct `E { ... }` finalization is handler-shape sensitive. Public examples should make lifecycle returns explicit and should not depend on final-statement leakage.
+Perl can return a lifecycle block's final Perl expression when the block has no explicit `return(...)`.
+Some Default handlers and completed ordered AND action sequences omit `E { ... }`. Use explicit lifecycle returns
+where the handler executes that block, or return explicitly from an action edge in the affected cases.
 
 ## `LX { ... }`: local exit and failure paths
 

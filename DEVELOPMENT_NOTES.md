@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — reconcile Perl lifecycle handlers
+
+The ordered AND handler selects both authored slots on `ba`, then returns
+an empty collection because its builder discards `ecode`. Dart and Julia
+return the authored E value. The checkpoint also separates Default finalization
+and regex-adjacent E classification into distinct repair paths.
+
 ## 2026-12-08 — verify Julia grouped named selector routes
 
 The same selector name resolves to different compiled positions in each

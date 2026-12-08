@@ -1,0 +1,10 @@
+[
+  {"id":"default_i","source":"Top::\n I { set(out, \"INITIAL_VALUE\") }\n /x/\n","inputs":["x","y"]},
+  {"id":"default_ie","source":"Top::\n I { set(out, \"INITIAL_VALUE\") }\n /x/\n E { return(\"END_VALUE\") }\n","inputs":["x","y"]},
+  {"id":"default_self_edge","source":"Top::\n I { set(out, \"INITIAL_VALUE\") }\n /x/ -> Top[0] { set(out, match_text()) }\n E { return(\"END_VALUE\") }\n","inputs":["x","y"]},
+  {"id":"or_ie","source":"Top::OR\n I { set(out, \"INITIAL_VALUE\") }\n /x/\n E { return(\"END_VALUE\") }\n","inputs":["x","y"]},
+  {"id":"and_one_e","source":"Top::AND\n /x/\n E { return(\"END_VALUE\") }\n","inputs":["x","y"]},
+  {"id":"and_two_e","source":"Top::AND\n /x/\n /y/\n E { return(\"END_VALUE\") }\n","inputs":["xy","x","y"]},
+  {"id":"and_reversed_e","source":"Top::AND\n I { out = [] }\n /a/\n /b/\n -> Top[1] { push(out, match_text()) }\n -> Top[0] { push(out, match_text()) }\n E { return(array(\"END_VALUE\", copy(out))) }\n","inputs":["ba","b","ab"]},
+  {"id":"default_early_i","source":"Top::\n I { return(\"EARLY_VALUE\") }\n /x/\n E { return(\"END_VALUE\") }\n","inputs":["x","y"]}
+]

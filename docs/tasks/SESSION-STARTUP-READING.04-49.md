@@ -422,29 +422,33 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: `pending` — identical plain/spaced inputs produce preserved text versus empty output, both exit 0.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27`
-  Status: `pending`
+  Status: `active`
   Goal: Resolve and repair the known Perl lifecycle final-value/E-handler divergence.
-  Evidence update: .86.5.2.1 replays no-edge I/E with E{return(42)}: x and y both return7; emitted source omits E. Its explicit-edge twin returns8/undef. The book/test carrier is corrected there; .27.1-.3 still own runtime reconciliation and repair.
+  Evidence: `docs/knowledge/perl-lifecycle-final-value-e-drift.md`.
   Dependencies: `.3`/`.4`/`.5`.
   Children: `.27.1`, `.27.2`, `.27.3`
 - ID: `SESSION-STARTUP-READING.27.1`
-  Status: `pending`
+  Status: `done`
   Goal: Reconcile lifecycle return and mode execution against ADR 0020 and exact cross-backend evidence.
-  Acceptance: Compare no-edge own-regex, explicit self-edge, I/E, constant-return, final-statement, and traced
-    controls. Keep rule entry distinct from mode-driven matching. Do not label Julia wrong or impose a blanket
-    own-regex prohibition from the existing Perl failure; ask the director if normative intent remains unresolved.
-    Define the required handler/return cases and bounded implementation children before changing behavior.
-  Verification: `pending` — the existing lifecycle drift card records the debt; `.31` reverified it. Julia .1.7 adds the no-edge Child:AND E-only case: generated source has no authored E write/return; exact reference controls live in docs/knowledge/julia-recognition-effect-integration-gap.md.
-  Additional Perl AND case: Lua .2.18.1 observes `Top[1],Top[0]` selected in order on `ba`. The emitted `and_acode_seq` preserves both pushes but skips `E { return(copy(hits)) }` and returns its empty collection. Include the explicit reversed dependency shape alongside the existing no-edge cases.
-  Commit: `pending`
+  Activation commit: `62bd50e268bd57453917bd505fa3cbb5febab776`.
+  Acceptance: Compare mode, own-slot, explicit-edge, I/E and trace controls. Keep entry and matching distinct.
+  Verification tier: `focused`
+  Focused checks: Reproduce Perl, Dart and Julia cases, emitted code and Perl trace. Render book.
+  Canonical trigger: .27.3 closure.
+  Claim verification: none: Exact behavior assertions.
+  Verification: Eight cases. Perl loses default E and ordered E. Julia and Dart agree. Stale parse-mode recipe fixed.
+  Commit: `SESSION-STARTUP-READING.27.1: reconcile Perl lifecycle handlers`.
 - ID: `SESSION-STARTUP-READING.27.2`
   Status: `pending`
   Goal: Preserve the lifecycle handlers and final values required by the resolved contract.
   Dependencies: `.27.1`.
-  Acceptance: Correct the demonstrated handler omission/return path while preserving rule-entry invariants,
-    authored edge order, explicit returns, repetitions, and typed diagnostics. Include direct-dependent
-    emitter/SpecEntry and runtime regression proof; split further if the reviewed repair exceeds a safe slice.
+  Acceptance: Repair ordered E, Default finalization and regex-adjacent E ownership in separate slices. Preserve entry, edge order, returns, repetitions and diagnostics.
   Verification: `pending`
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.27.2.1`
+  Status: `pending`
+  Goal: Execute E after completed non-repeating ordered AND actions.
+  Acceptance: Prove source, cursor, early exit, miss and repetition preservation.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
