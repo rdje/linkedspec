@@ -122,12 +122,29 @@ for my $shape ([reversed => 1, 'ba', 'b'], [duplicate => 0, 'aa', 'a']) {
   [[$shape->[2], [[$shape->[3]], 'a', 2], 2]], 2);
 }
 
+my $ordered_end = <<'SPEC';
+Value::AND
+ I { seen = [] }
+ /a/
+ /b/
+ -> Value[1] { push(seen, match_text()) }
+ -> Value[0] { push(seen, match_text()) }
+ E { return([copy(seen), match_text(), cursor_pos()]) }
+SPEC
+check_shape('ordered finalizer sees the last completed slot', $ordered_end,
+ 'AND_ACODE', 'and_acode_seq', 2,
+ [['ba', [['b', 'a'], 'a', 2], 2], ['b', undef, 1], ['ab', undef, 0]], 2);
+
+check_shape('ordered finalizer can return an explicit null',
+ "Value::AND\n /a/\n /b/\n -> Value[1] {set(seen,1)}\n -> Value[0] {set(seen,2)}\n E {return(undef)}\n",
+ 'AND_ACODE', 'and_acode_seq', 2, [['ba', undef, 2]], 2);
+
 check_shape('repeated sparse groups retain minimum and reset behavior',
  "Value::AND{2}\n /H/\n /cat/ -> Value[1] {return(\"BODY\")}\n",
  'REP_AND_ACODE', 'rep_and_acode', 2,
  [['HcatHcat', ['BODY', 'BODY'], 8], ['Hcat', undef, 4]], 2);
 check_shape('explicit early return still unwinds before the structural tail',
- "Value::AND\n /H/\n /cat/\n -> Value[0] {return(\"EARLY\")}\n",
+ "Value::AND\n /H/\n /cat/\n -> Value[0] {return(\"EARLY\")}\n E {return(\"END\")}\n",
  'AND_ACODE', 'and_acode_seq', 2, [['H', 'EARLY', 1]], 2);
 check_shape('no-edge lifecycle behavior is outside this repair',
  "Value::AND\n /H/\n /cat/\n",

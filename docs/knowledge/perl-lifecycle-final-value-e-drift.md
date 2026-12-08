@@ -15,18 +15,45 @@ status: current
 tags: [perl-reference, lifecycle, generated-handlers, mdbook, SPEC-LANG-REFERENCE]
 evidence: "SPEC-LANG-REFERENCE.10.5.9 used the LinkedSpec TOOLBOX while fixing `docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md`. Runtime probes showed `Top:: I { set(out,\"from_i\"); set(ignored,\"not_a_return\") } /x/ E { return(hash(...)) }` returns `\"not_a_return\"` on the Perl reference. `dump_parser_source` for that shape emitted only the `I` block body; the `/x/` regex and `E` finalization path were absent from the generated default handler. A dispatched `Example: /x/ I { set(...); set(...) }` with no explicit return likewise surfaced `[\"not_a_return\"]`, while the same child with explicit `return(hash(...))` surfaced the intended hash. The mdBook page now warns that public lifecycle examples must use explicit `return(...)` and must not depend on host final-statement leakage or direct `E` finalization in handler-sensitive shapes."
 evidence_update_2026_07_08_10520: "SPEC-LANG-REFERENCE.10.5.20 reverified the drift and recorded ADR 0020: this remains a documented current Perl-reference caveat for the language-reference closeout, not an implicit Perl engine-change authorization. Any behavior normalization for lifecycle final-value or direct-default-rule `E` handling needs a separately-owned implementation/parity leaf with focused locks."
-reverify: "Run the managed lifecycle checkpoint below with the authored cases."
+reverify: "Run the focused ordered-finalizer test and the managed lifecycle checkpoint below."
 ---
 
 # Perl Lifecycle Final-Value / E Drift
 
-## December 8 handler reconciliation
+## December 8 ordered AND finalization repair
+
+`.27.2.1` restores `E` after a successful non-repeating ordered AND sequence.
+The Perl emitter retains the rule's compiled end block and makes the last
+accepted local match registers available to it. On `ba`, the reversed-edge
+control returns `[["b","a"],"a",2]` in the native and fresh generated
+parsers, matching Julia and Dart. An explicit null stays null at cursor 2.
+Partial or initial misses and earlier action returns take their existing
+exit path. Repeated AND runs `E` in the enclosing repetition.
+
+The original two focused subtests failed on both native and fresh values.
+The repaired code passed the ordered and repeated Perl suites. Re-run them
+through the managed entry point:
+
+```bash
+bash tools/project_data_run.sh env PERL5LIB= prove -j1 -q -Iperl \
+  t/sparse_and_single_action.t t/repeated_and_falsey_group.t
+```
+
+The single-slot action variant also omits its finalizer. With
+`Top::AND`, `/x/ -> Top[0] { set(out, match_text()) }`, and a separate
+`E { return("END_VALUE") }`, Perl consumes `x` and returns `[]` at cursor 1.
+On `y`, it returns null at cursor 0. The emitted handler has no `END_VALUE`.
+`.27.2.2` owns that variant. Default and regex-adjacent `E` also remain under
+`.27.2`. The canonical carrier gate belongs to `.27.3`.
+
+## December 8 handler reconciliation before the ordered repair
 
 ADR 0020 calls for explicit lifecycle returns. The book defines `E` as the
 finalizer for a completed handler path. The earlier outgoing-edge repair
 governs action-edge candidates and explicitly excluded no-edge handlers.
 Current Dart and Julia choose the same slots and return the same values for
 all eight authored cases, including no-edge matching and early `I` return.
+The Perl column records the checkpoint at `5d83c355c` before `.27.2.1`.
 
 | Case | Perl | Dart and Julia |
 | --- | --- | --- |

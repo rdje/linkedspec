@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair finalization after completed Perl ordered AND action sequences.
+Restore finalization in the separate single-slot Perl AND action handler.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.34 retires 34 superseded generated book renders.
+SESSION-STARTUP-READING.27.2.1 restores E after a completed Perl ordered AND sequence.
 
 ## Next Action
 
-Restore ordered AND finalization under SESSION-STARTUP-READING.27.2.1.
+SESSION-STARTUP-READING.27.2.2 restores E in the one-slot action variant.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.1 — Runs the end block after completed ordered AND actions.
 - REPO-HYGIENE.34 — Retires 34 idle generated book renders and verifies the current review.
 - SESSION-STARTUP-READING.27.1 — Reconciles Perl lifecycle routing and preserves public review cases.
 - JULIA-STARTUP-READING.2.18.2.1 — Verifies Julia grouped named selector relations and source through carriers and MCP.
@@ -29,7 +30,6 @@ Restore ordered AND finalization under SESSION-STARTUP-READING.27.2.1.
 - JULIA-STARTUP-READING.2.16.8.5.1 — Reports common Dart action defaults and retains repetition arrays and known exits.
 - JULIA-STARTUP-READING.2.16.8.4.7 — Retains exact indexed relationships and observations for Rust named selectors.
 - JULIA-STARTUP-READING.2.16.8.4.6 — Preserves exact Rust source spans and indices for grouped regex declarations.
-- JULIA-STARTUP-READING.2.16.8.4.5 — Admits Rust structural slots and reconciles partial ordered results.
 
 ## History
 

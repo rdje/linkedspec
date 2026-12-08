@@ -192,6 +192,7 @@ sub _build_and_acode_sequence_body {
         lxcode      => $args{lxcode}   // '',
         lscode      => $args{lscode}   // '',
         lecode      => $args{lecode}   // '',
+        ecode       => $args{ecode}    // '',
         acodes_ref  => $acodes_ref,
         acode_count => $acode_count,
     };
@@ -1111,6 +1112,8 @@ sub _emit_and_acode_seq_handler {
         . ($ir->{lxcode} ? "$ir->{lxcode};\n   " : '') . 'return undef';
     my $lscode      = $ir->{lscode} || '';
     my $lecode      = $ir->{lecode} || '';
+    my $ecode       = $ir->{ecode} // '';
+    my $finalizer   = length($ecode) ? " $ecode\n" : '';
     my $acode_count = $ir->{acode_count};
     my $required_slot_count = $uses_local_structural_slots
         ? $ir->{required_slot_count}
@@ -1133,7 +1136,11 @@ sub _emit_and_acode_seq_handler {
         dispatch_indices => $ir->{acode_dispatch_indices},
     );
     my $and_icodes = _build_and_icode_slot_dispatch($ir);
-    my $lmatch      = _build_lmatch_extraction(label => $label, handler_kind => $handler_kind);
+    my $lmatch = _build_lmatch_extraction(
+        label => $label,
+        handler_kind => $handler_kind,
+        reuse_preamble_locals => length($ecode),
+    );
     my $match_trace = _trace_branch_statement(
         enabled => $trace_enabled,
         indent => '  ',
@@ -1197,7 +1204,7 @@ sub _emit_and_acode_seq_handler {
   $idx++;
  }
 
- return \@' . $label . '_collect;
+' . $finalizer . ' return \@' . $label . '_collect;
  ';
 }
 
@@ -1728,11 +1735,12 @@ sub _emit_rep_and_acode_handler {
     # separate per-call match flag by reference and clear it only on a real
     # sequence miss. Its loop-local binding is outside the authored code's
     # lexical scope, and the inner body needs no new named author-visible local.
+    # Rule-level E runs in the outer repetition after all groups complete.
     my $and_body = _emit_and_acode_seq_handler({
         %$ir,
         kind        => 'and_acode_seq',
         acode_count => $ir->{acode_count},
-        ecode       => 'return \@' . $label . '_collect',
+        ecode       => '',
         trace_generated_handler_branches => 0,
     }, '${$_[0]} = 0; ');
     return undef unless defined $and_body;

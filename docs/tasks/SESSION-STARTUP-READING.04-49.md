@@ -423,39 +423,53 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27`
   Status: `active`
-  Goal: Resolve and repair the known Perl lifecycle final-value/E-handler divergence.
+  Goal: Repair Perl lifecycle finalization.
   Evidence: `docs/knowledge/perl-lifecycle-final-value-e-drift.md`.
   Dependencies: `.3`/`.4`/`.5`.
   Children: `.27.1`, `.27.2`, `.27.3`
 - ID: `SESSION-STARTUP-READING.27.1`
   Status: `done`
-  Goal: Reconcile lifecycle return and mode execution against ADR 0020 and exact cross-backend evidence.
+  Goal: Reconcile Perl lifecycle behavior against ADR 0020.
   Activation commit: `62bd50e268bd57453917bd505fa3cbb5febab776`.
-  Acceptance: Compare mode, own-slot, explicit-edge, I/E and trace controls. Keep entry and matching distinct.
+  Acceptance: Compare mode, entry, matching, lifecycle and trace.
   Verification tier: `focused`
   Focused checks: Reproduce Perl, Dart and Julia cases, emitted code and Perl trace. Render book.
   Canonical trigger: .27.3 closure.
   Claim verification: none: Exact behavior assertions.
-  Verification: Eight cases. Perl loses default E and ordered E. Julia and Dart agree. Stale parse-mode recipe fixed.
+  Verification: Eight cases and the corrected replay are in the lifecycle card.
   Commit: `SESSION-STARTUP-READING.27.1: reconcile Perl lifecycle handlers`.
 - ID: `SESSION-STARTUP-READING.27.2`
-  Status: `pending`
+  Status: `active`
   Goal: Preserve the lifecycle handlers and final values required by the resolved contract.
   Dependencies: `.27.1`.
-  Acceptance: Repair ordered E, Default finalization and regex-adjacent E ownership in separate slices. Preserve entry, edge order, returns, repetitions and diagnostics.
+  Acceptance: Repair ordered, single-slot, Default and regex-adjacent E. Preserve entry, edges, returns and repetition.
   Verification: `pending`
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.1`
+  Status: `done`
+  Goal: Execute E after ordered AND completes.
+  Activation commit: `2d524652c695246ae1e6cf41914284a4a5fed3cd`.
+  Verification tier: `focused`
+  Focused checks: Sparse and repeated AND, plus book.
+  Canonical trigger: .27.3 closure.
+  Claim verification: none: Exact behavior assertions.
+  Verification: Four failing values, then 29 passing Perl groups.
+  Commit: `SESSION-STARTUP-READING.27.2.1: finalize ordered Perl AND actions`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Completion drops E.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Builder drops ecode.
+  - [x] **FIX** — Emit after sequence.
+  - [x] **NO REGRESSION** — Native, fresh and repeat.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+- ID: `SESSION-STARTUP-READING.27.2.2`
   Status: `pending`
-  Goal: Execute E after completed non-repeating ordered AND actions.
-  Acceptance: Prove source, cursor, early exit, miss and repetition preservation.
+  Goal: Restore E in the single-slot AND action handler.
+  Verification: Current `x` consumes one slot and returns `[]`; lifecycle card retains the source.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
-  Goal: Close supported lifecycle carriers and make the book's lifecycle claims exact.
-  Acceptance: Recompose native, generated/loaded, and trace examples on the required backends; reconcile
-    action-and-lifecycle-placement, trace API, helper-catalog final-statement claims, and the existing Knowledge
-    caveat. Preserve dated evidence and remove a current caveat only when its actual cases pass.
+  Goal: Close lifecycle carriers and public claims.
+  Acceptance: Verify native, loaded, generated and traced routes. Align lifecycle, trace and helper teaching. Preserve dated evidence.
   Verification: `pending`
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.28`
@@ -1099,11 +1113,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     compilation errors; retain valid block behavior and typed diagnostics. Cover all rule-code call sites
     and native/reconstructed/generated routes, census shipped malformed examples, and preserve function-body rejection. Do not broaden accepted syntax or suppress errors to obtain passing tests.
   September22 recurrence: The .83.1 prototype used nonportable infix comparison in an LX block. At the .83.1 activation, Rust exited zero after warning that the block could not parse; compiler.rs:1075-1088 returned Ok(None), and compile_rule:1303-1310 dropped it. The documented num_ne(...) call fixes the prototype spelling, but cannot close compiler rejection. This repair precedes strict-grammar delivery; exact fresh output is .linkedspec-data/scratch/sexpr-contract/compiler-drop-reproduction.json.
-  Verification: .45.1 repairs shared-boundary propagation with full Rust component proof; .45.2 verifies public source and artifact boundaries; .45.3 closes the bounded repair through receipt-bound canonical acceptance. Historical eleven-control diagnosis established five malformed rule blocks accepted with
-    warning, compile:ok/invoke:ok, and null or fallback 42. Three valid controls and three rejecting
-    controls passed their diagnostic assertions. The pre-repair parse_rule_code_block returned Ok(None) outside
-    five governed error prefixes, and compile_rule dropped that absent block. Nested-write and mutation
-    argument errors also took that path.
+  Verification: .45.1 component, .45.2 carriers and .45.3 canonical pass. Exact 11-control baseline: `2d524652c:docs/tasks/SESSION-STARTUP-READING.04-49.md`. See `docs/knowledge/rust-rule-code-rejection-routes.md`.
   Commit: `SESSION-STARTUP-READING.45.3 - close Rust rule-code rejection repair`
 
 - ID: `SESSION-STARTUP-READING.45.1`

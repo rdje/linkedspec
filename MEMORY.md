@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `5d83c355c7eb3b91fb7d0b9e8df73d8b9337c210` — clean activation for artifact cleanup.
-- latest_completed_leaf: `REPO-HYGIENE.34`, subject `REPO-HYGIENE.34: retire superseded December 8 review books`.
-- active_work_unit: `SESSION-STARTUP-READING.27.2.1` owns Perl ordered AND finalization.
+- activation_commit: `2d524652c695246ae1e6cf41914284a4a5fed3cd` — clean activation for ordered AND finalization.
+- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.1`, subject `SESSION-STARTUP-READING.27.2.1: finalize ordered Perl AND actions`.
+- active_work_unit: `SESSION-STARTUP-READING.27.2.2` owns Perl single-slot AND finalization.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Restore E after completed non-repeating ordered AND actions. Use the retained cross-backend cases for RED and verify misses, early returns, and repetition. Canonical Julia .2.18.2 remains deferred.
+- next_action: Reproduce the separate one-slot action variant's missing E and repair its completion path. Preserve early returns and misses. Canonical Julia .2.18.2 remains deferred.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E, Default finalization, and regex-adjacent E scope. Grouped Julia routes are in `docs/knowledge/julia-semantic-authored-selector-gap.md`. Julia .2.18.2 and .2.16.2 retain canonical receipts. Startup .14.2 owns Perl result isolation and Julia .2.16.10/.11 own repeated Perl LX and child entry. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

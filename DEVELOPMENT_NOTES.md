@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize ordered Perl AND actions
+
+Preserve `ecode` in the ordered AND handler and expose the last match to
+`E`. The failing native and fresh cases now agree with their peers. All 29
+focused Perl groups pass, including repeat finalizers and partial misses.
+The single-slot action handler has a separate repair under .27.2.2.
+
 ## 2026-12-08 — retire superseded review books
 
 An open index blocked its candidate. The verified idle plan then removed
