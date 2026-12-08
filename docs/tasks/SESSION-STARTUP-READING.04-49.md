@@ -643,9 +643,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.27.2.10.4`
   Status: `active`
   Goal: Align repeated-choice exhaustion and maximum exits across runtimes.
-  Children: `.27.2.10.4.1`, `.27.2.10.4.2`, `.27.2.10.4.3`, `.27.2.10.4.4`, `.27.2.10.4.5`.
+  Children: `.27.2.10.4.1`, `.27.2.10.4.2`, `.27.2.10.4.3`, `.27.2.10.4.4`, `.27.2.10.4.5`, `.27.2.10.4.6`.
   Acceptance: Correct exhaustion and bound handling, then reconcile maximum EX placement.
-  Verification: Perl, Dart and Julia pass. Rust and Lua remain.
+  Verification: Perl, Dart, Julia and Lua terminal probes pass. Rust and two admitted fixtures remain.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.4.1`
   Status: `done`
@@ -704,9 +704,27 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Warm CLI selects EX on `xx-tail` and gives an empty tail at bound 0. Verify current source and both carriers.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.4.5`
-  Status: `pending`
+  Status: `done`
   Goal: Restore Lua repeated regex-choice maximum E and tail.
-  Acceptance: PUC Lua on `xx-tail` returns EX. Verify both Lua hosts and generated execution.
+  Activation commit: `d87bc450d5228c55144c22b279fcb97f68902225`.
+  Verification tier: `focused`
+  Focused checks: Both Lua ABIs, gap consumer, generated routes and book.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Maximum enters E and exposes the tail. Exhaustion reaches EX.
+  Verification: RED on both ABIs; each passes 425 assertions and the exact book example.
+  Commit: `SESSION-STARTUP-READING.27.2.10.4.5: finalize Lua regex choice at its maximum`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native hosts select EX on `xx-tail`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter uses exhaustion at the cap.
+  - [x] **FIX** — Select E and install its tail.
+  - [x] **NO REGRESSION** — Native, plan and emitted routes pass on both ABIs.
+  - [x] **LOCKSTEP** — Book, Knowledge and admitted fixtures tracked.
+- ID: `SESSION-STARTUP-READING.27.2.10.4.6`
+  Status: `pending`
+  Goal: Align the Dart and Julia admitted target-lifecycle fixtures with ADR 0045.
+  Acceptance: Route the maximum event log through E and verify both admitted consumers. The older fixtures return solely in LX.
+  Verification: Surfaced by the Lua admitted role failing after corrected maximum E. Inspect and replay the same Dart and Julia sources.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
@@ -939,17 +957,10 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.35`
   Status: `done` / repaired through TYPE-REFERENCE-BOOK.1.2.22
   Goal: Preserve typed boolean literals during dynamic Perl codeblock evaluation.
-  Dependencies: TYPE-REFERENCE-BOOK.1.2.22; original diagnosis .3.2.34. ADR0123 supersedes the former blanket .3/.4/.5 reading sequence.
-  Execution update: TYPE-REFERENCE-BOOK.1.2.22 implements this existing defect immediately after clean signed-selector17.2. Its October24 intake re-verifies the September6 finding; it is not a second new boolean issue. ADR0123 supersedes the blanket full-reading sequencing prerequisite. Preserve the acceptance below and the original diagnosis; close this issue only after22 verifies its returned/assigned/container/fixed/rest/contextual boolean cases and compatibility checks. Whole-float kind loss remains the distinct new component owned by22.
-  Acceptance: Reproduce public direct versus dynamic true/false results and inspect the typed AST and
-    CodeblockRuntime boolean branch. Preserve JSON boolean identity for returned, assigned, nested-container,
-    fixed/rest-argument, and contextual-final-block literals without changing numeric 0/1 or string values.
-    Add independently justified neutral and focused live/generated regression evidence; measure other runtimes
-    before claiming parity. Reconcile primitive-literal/codeblock teaching and Knowledge, render the book, and
-    run direct-dependent callable/logical/value checks plus required public signoff. Keep `.19` receiver-guard
-    repair separate; neither defect is closed by the existing callable suite passing.
-  Verification: Original September6 diagnosis is retained byte-exact in22 activation. Corrected native/emitted literals preserve returned/assigned/nested/fixed/rest/contextual booleans; integer/string/null, numeric/logical and direct-dependent controls pass. Complete current book renders and examples execute. Exact claim, original REDs, qualifications and canonical acceptance belong solely to TYPE-REFERENCE-BOOK.1.2.22; no other-runtime parity is claimed.
-  Commit: TYPE-REFERENCE-BOOK.1.2.22 - preserve Perl deferred literal kinds and precision; derive accepted identity from Git.
+  Dependencies: TYPE-REFERENCE-BOOK.1.2.22 and diagnosis .3.2.34.
+  Acceptance: Preserve dynamic JSON booleans across returned, assigned, nested, argument and contextual literals. Keep numeric, string and null identity.
+  Verification: Native/emitted and direct controls pass; the book renders. Full chronology, accepted scope and separate defects: `d87bc450d:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Commit: TYPE-REFERENCE-BOOK.1.2.22 - preserve Perl deferred literal kinds and precision.
 
 - ID: `SESSION-STARTUP-READING.36`
   Status: `pending`

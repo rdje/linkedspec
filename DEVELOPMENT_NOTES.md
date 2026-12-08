@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize Lua regex choice at its maximum
+
+The shared Lua interpreter installs the tail for E at a completed bound.
+The admitted lifecycle fixture now verifies its final log in E. Both ABIs
+pass 425 assertions through native, generated and emitted carriers and
+the exact book example. `.27.2.10.4.6` owns corresponding Dart and Julia
+fixture corrections. Closed boolean-task details remain at `d87bc450d`.
+
 ## 2026-12-08 — finalize Julia regex choice at its maximum
 
 The Julia interpreter installs the tail for E at a completed bound and

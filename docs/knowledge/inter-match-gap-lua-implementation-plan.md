@@ -20,6 +20,7 @@ answers:
   - "what are the Lua gap admission roles"
   - "how does Lua gap admission change rollout and mutations"
   - "is Lua capture_gaps implemented now"
+  - "does Lua run EX or E at the repeated choice maximum"
 date: 2026-08-16
 status: shared implementation admitted at .6.5; recurring and public rollout complete through .7.3
 tags: [lua, luajit, capture, segmentation, named-slots, recognition, source-location, generated-source, emitted-source, primary, plan]
@@ -28,6 +29,20 @@ reverify: "bash tools/run_lua_local.sh && bash tools/check_inter_match_gap_captu
 ---
 
 # Lua inter-match gap implementation plan
+
+## December 8 maximum exit repair
+
+`SESSION-STARTUP-READING.27.2.10.4.5` selects `E` at the regex-choice
+maximum on PUC Lua and LuaJIT. The shared interpreter previously entered
+`EX` at that bound. The corrected route installs the tail for `E`, including
+the whole input at maximum zero. A satisfied exhaustion on `x-tail` still
+returns `["EX","-tail"]`, and a failed minimum keeps the miss result.
+
+The admitted lifecycle fixture previously returned its event log from `LX`
+at maximum one. It now verifies the same LS, action, LE and IT order plus
+the tail in `E`. Native, plan and independently emitted execution pass
+the complete Lua gap consumer. Dart and Julia's corresponding older role
+fixtures are owned by `SESSION-STARTUP-READING.27.2.10.4.6`.
 
 At the behavior-free `.6.0` checkpoint, numeric `Rule[0]` selected normally on PUC Lua and LuaJIT, while
 named declarations, named selectors, and `@capture_gaps` remained raw invalid body syntax. The four accessors

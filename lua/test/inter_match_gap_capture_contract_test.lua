@@ -509,6 +509,56 @@ for index, case in ipairs(terminal_cases) do
     "terminal gap case " .. index)
 end
 
+do
+  local identity = "repetition-exit.spec"
+  local unpack_values = table.unpack or unpack
+  for _, capture_gaps in ipairs({ false, true }) do
+    local directive = capture_gaps and " @capture_gaps\n" or ""
+    local detail = capture_gaps and "gap_text()" or "cursor_pos()"
+    local fixtures = {
+      { "1,2", "x-tail", 1, { 1 }, { "EX", capture_gaps and "-tail" or 1 } },
+      { "1,2", "xx-tail", 2, { 1, 2 }, { "E", capture_gaps and "-tail" or 2 } },
+      { "0,0", "whole", 0, {}, { "E", capture_gaps and "whole" or 0 } },
+      { "1,2", "y", 0, {} },
+    }
+    for _, fixture in ipairs(fixtures) do
+      local bounds, input, cursor, positions, value = unpack_values(fixture, 1, 5)
+      local source = string.format([[Top::OR{%s}
+%s -> Part { return("hit") }
+ EX { return(["EX", %s]) }
+ E { return(["E", %s]) }
+Part: /x/
+]], bounds, directive, detail, detail)
+      local compiled = compile_metadata(source, identity)
+      local selected = json.array()
+      local result = linkedspec.runtime_parse(linkedspec.runtime_engine(compiled), input, {
+        semantic_observation_sink = function(event)
+          if event.event_kind == "regex_slot_selected" then
+            selected[#selected + 1] = event.position
+          end
+        end,
+      })
+      local label = bounds .. " on " .. input .. ", capture gaps " .. tostring(capture_gaps)
+      local expected = value and json.array(value) or json.null
+      check_json_equal(result.value, expected, label .. " native value")
+      check_equal(result.cursor_char_offset, cursor, label .. " cursor")
+      check_json_equal(selected, json.array(positions), label .. " selected slots")
+      check_json_equal(linkedspec.execute_generated_parser_v2(
+        compiled,
+        linkedspec.build_generated_rule_plan(compiled),
+        input,
+        identity
+      ), expected, label .. " generated value")
+    end
+  end
+
+  check_equal(execute_native([[Top::OR{1}
+ /x/ -> Top[0] { return("hit") }
+ LX { return("LX") }
+ E { return("E") }
+]], "x").value, "E", "maximum completion is not a local miss")
+end
+
 local unavailable = native_error("Direct::\n /H/\n I { return(gap_text()) }\n", "H")
 check_equal(unavailable.message,
   "LINKEDSPEC_INTER_MATCH_GAP_ERROR:gap_capture_context_unavailable",
@@ -1341,10 +1391,11 @@ local function role_target_lifecycle()
  LS { push(events, array("ls", gap_kind(), gap_text(), match_text())) }
  LE { push(events, array("le", gap_kind(), gap_text())) }
  IT { push(events, array("it")) }
- LX { push(events, array("lx", gap_kind(), gap_text())); return(copy(events)) }
+ LX { return("unexpected LX") }
+ E { push(events, array("e", gap_kind(), gap_text())); return(copy(events)) }
 Part: /H/
 ]], "aHb").value, json.decode(
-    '[["ls","prefix","a","H"],["action","prefix","a"],["le","prefix","a"],["it"],["lx","tail","b"]]'
+    '[["ls","prefix","a","H"],["action","prefix","a"],["le","prefix","a"],["it"],["e","tail","b"]]'
   ), "admission target lifecycle")
 end
 

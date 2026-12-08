@@ -6536,8 +6536,9 @@ execute_rule = function(engine, label, entry_index, ctx, entry_slot)
     local count = 0
     local failed = false
     local capture_gaps = rule.capture_gaps ~= nil
+    local maximum = rule.mode_metadata.rep_max
     for _ = 1, engine.max_iterations do
-      if rule.mode_metadata.rep_max and count >= rule.mode_metadata.rep_max then break end
+      if maximum and count >= maximum then break end
       local before = ctx.cursor_byte
       local selected_match = nil
       if capture_gaps then
@@ -6638,12 +6639,18 @@ execute_rule = function(engine, label, entry_index, ctx, entry_slot)
       lifecycle(engine, rule, "LX", ctx, accumulator, false)
       return rule_result(false, json.null)
     end
-    if capture_gaps then typed_source.recognition.install_gap_tail(ctx, rule.label, "EX") end
-    typed_source.recognition.set_gap_phase(ctx, rule.label, "EX")
-    lifecycle(engine, rule, "EX", ctx, accumulator, count > 0)
-    if failed or count > 0 then
-      typed_source.recognition.set_gap_phase(ctx, rule.label, "LX")
-      lifecycle(engine, rule, "LX", ctx, accumulator, count > 0)
+    local at_choice_maximum = maximum and count >= maximum
+      and not execution_policy.uses_and_execution and not execution_policy.uses_blind_dispatch
+    if at_choice_maximum then
+      if capture_gaps then typed_source.recognition.install_gap_tail(ctx, rule.label, "E") end
+    else
+      if capture_gaps then typed_source.recognition.install_gap_tail(ctx, rule.label, "EX") end
+      typed_source.recognition.set_gap_phase(ctx, rule.label, "EX")
+      lifecycle(engine, rule, "EX", ctx, accumulator, count > 0)
+      if failed or count > 0 then
+        typed_source.recognition.set_gap_phase(ctx, rule.label, "LX")
+        lifecycle(engine, rule, "LX", ctx, accumulator, count > 0)
+      end
     end
     typed_source.recognition.set_gap_phase(ctx, rule.label, "E")
     lifecycle(engine, rule, "E", ctx, accumulator, count > 0)

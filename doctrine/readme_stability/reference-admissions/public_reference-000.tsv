@@ -17,10 +17,10 @@ docs/linkedspec-book/src/development/documentation-workflow.md	REPO-HYGIENE.30	0
 docs/linkedspec-book/src/development/local-ci-and-regression.md	LUA-STARTUP-READING.2.1.23	cfae1dabb978524f3455fe63d26eebe99d3f0547cd9e69003b7970c9c8d77c5d
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
 docs/linkedspec-book/src/development/regression-fixtures.md	PERL-TRACE-UNICODE-SINK.2	4f14736b6398814f58830da04ecd9107ad161dbf4a28d5a67988a419c452429e
-docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	SESSION-STARTUP-READING.27.2.10.4.3	365bc8ebea7a4ea57aa8d9718031d779964e87a2b0a47cbc6202b8eed5729032
+docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	SESSION-STARTUP-READING.27.2.10.4.5	5f39b5bcf5e0066affeddaa0f88787009300244ce214b3296cb2c5b9cff07191
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279
-docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	SESSION-STARTUP-READING.27.2.10.4.3	c4f2f2e28bc3547eb05866a9b5444f1847c53a4217ae3724b39bddf88dcbb308
+docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	SESSION-STARTUP-READING.27.2.10.4.5	6a282c7e13b4b30a95162b67469f6885d9c3e21f711a72a967090018872d9376
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	SUPPORTING-SOURCE-READING.2.12.4	1806d719f88a862781082dc0ebb9c20e58f1492cee56bc3be2dcd31d60e001d4
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	JULIA-STARTUP-READING.2.11.1	cb6a361c21da94faf255efbff5398f442c9d055b54349d330fbdf273ee46ec64

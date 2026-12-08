@@ -1636,8 +1636,8 @@ reaches `E` without trying a choice.
 
 For this Perl handler, a satisfied exhaustion can run `EX` before `E`.
 An explicit `EX` return supplies the rule value. If `EX` falls through,
-`E` runs next. At the maximum, Perl, Dart, and Julia run `E` directly.
-The local Rust CLI and PUC Lua currently run `EX` at the maximum in the
+`E` runs next. At the maximum, Perl, Dart, Julia, PUC Lua, and LuaJIT run
+`E` directly. The local Rust CLI currently runs `EX` at the maximum in the
 same fixture. A Perl `E` block without an explicit return keeps the action
 collection for a rule with action edges. A rule with only local regexes
 returns null in that case.
