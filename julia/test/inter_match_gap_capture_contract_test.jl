@@ -791,6 +791,54 @@ Part: /H/
     ).value == "legacy"
 end
 
+@testset "Julia repeated regex choice separates exhaustion from maximum" begin
+    identity = "repetition-exit.spec"
+    for capture_gaps in (false, true)
+        directive = capture_gaps ? " @capture_gaps\n" : ""
+        detail = capture_gaps ? "gap_text()" : "cursor_pos()"
+        fixtures = (
+            ("1,2", "x-tail", 1, [1], Any["EX", capture_gaps ? "-tail" : 1]),
+            ("1,2", "xx-tail", 2, [1, 2], Any["E", capture_gaps ? "-tail" : 2]),
+            ("0,0", "whole", 0, Int[], Any["E", capture_gaps ? "whole" : 0]),
+            ("1,2", "y", 0, Int[], nothing),
+        )
+        for (bounds, input, cursor, positions, expected) in fixtures
+            @testset "$bounds on $input, capture gaps $capture_gaps" begin
+                compiled = compile_metadata("""
+Top::OR{$bounds}
+$directive -> Part { return("hit") }
+ EX { return(["EX", $detail]) }
+ E { return(["E", $detail]) }
+Part: /x/
+"""; source_id = identity)
+                events = RuntimeSemanticObservationEvent[]
+                result = runtime_parse(
+                    LinkedSpecRuntimeEngine(compiled),
+                    input;
+                    semantic_observation_sink = event -> push!(events, event),
+                )
+                @test result.value == expected
+                @test result.cursor_char_offset == cursor
+                @test [event["position"] for event in to_json.(events)
+                       if event["event_kind"] == "regex_slot_selected"] == positions
+                @test execute_generated_parser_v2(
+                    compiled,
+                    build_generated_rule_plan(compiled),
+                    input,
+                    identity,
+                ) == expected
+            end
+        end
+    end
+
+    @test execute_native(raw"""
+Top::OR{1}
+ /x/ -> Top[0] { return("hit") }
+ LX { return("LX") }
+ E { return("E") }
+""", "x").value == "E"
+end
+
 @testset "Julia normalized descriptor and generated gap carriers" begin
     carrier_source = raw"""Top::
  I { gaps = [] }

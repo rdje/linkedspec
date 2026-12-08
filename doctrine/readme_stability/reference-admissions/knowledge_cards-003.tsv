@@ -57,7 +57,7 @@ docs/knowledge/input-cursor-scalar-result-boundary.md	TYPE-REFERENCE-BOOK.1.2.20
 docs/knowledge/inter-match-gap-capture-origin-and-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	38bfcf57aad4ce0ac531e49d7b19525435be8f664ce0e6a02ea83cfaade636b6
 docs/knowledge/inter-match-gap-dart-implementation-plan.md	SESSION-STARTUP-READING.27.2.10.4.2	8af12fad5733b1d67be907ac632638c4e4455cb237b42d0e18c3a90cfa11921d
 docs/knowledge/inter-match-gap-executable-contract-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	db43d8884cf994edeb244f6123b56d3e83c0d10507c67c94c5a7ebd6cebff674
-docs/knowledge/inter-match-gap-julia-implementation-plan.md	JULIA-STARTUP-READING.2.22.1	82dfd0e80be1f75acc7abfc40cefda4c4d980fcc3f33448daede8de126ce953e
+docs/knowledge/inter-match-gap-julia-implementation-plan.md	SESSION-STARTUP-READING.27.2.10.4.3	eacae32e553b1987a99dc4336011c8e0bf7e722120e64b4d4e1023ab0e0aa953
 docs/knowledge/inter-match-gap-lua-implementation-plan.md	LUA-STARTUP-READING.2.1.8	2b044c9a81965fe9654bdec2b969d7681e7eb8864a1c3ef3e00be25a7cf6e0fb
 docs/knowledge/inter-match-gap-neutral-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a28ebab557d9ef125ac3674839ba0c946dc051b4956fe41ac58ae7a60591722d
 docs/knowledge/inter-match-gap-perl-implementation-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0abbf145631f92eb24d21b33b9f85f1472e569c81d4d8c0d956d217402fe4a68

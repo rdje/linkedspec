@@ -6,14 +6,15 @@ Align repeated regex-choice maximum exits with the lifecycle contract.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.4.2 runs E with the tail at the Dart repetition maximum.
+SESSION-STARTUP-READING.27.2.10.4.3 runs E with the tail at the Julia repetition maximum.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.10.4.3 applies the same maximum and tail contract to Julia.
+SESSION-STARTUP-READING.27.2.10.4.5 applies the same maximum and tail contract to Lua.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.10.4.3 — Finalizes Julia repeated regex choices with E at maximum.
 - SESSION-STARTUP-READING.27.2.10.4.2 — Finalizes Dart repeated regex choices with E at maximum.
 - SESSION-STARTUP-READING.27.2.10.4.1 — Reports and collects real iterations through EX fallthrough.
 - SESSION-STARTUP-READING.27.2.10.3 — Finalizes repeated Perl choices and reports actual minima.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.10.4.3 applies the same maximum and tail contract t
 - SESSION-STARTUP-READING.27.2.1 — Runs the end block after completed ordered AND actions.
 - REPO-HYGIENE.34 — Retires 34 idle generated book renders and verifies the current review.
 - SESSION-STARTUP-READING.27.1 — Reconciles Perl lifecycle routing and preserves public review cases.
-- JULIA-STARTUP-READING.2.18.2.1 — Verifies Julia grouped named selector relations and source through carriers and MCP.
 
 ## History
 

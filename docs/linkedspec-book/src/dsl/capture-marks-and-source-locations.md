@@ -1662,7 +1662,8 @@ One activated invocation owns an independent committed gap cursor. The live/gene
 | Successful default-loop miss | Expose `[gap_cursor, input_end)` as `tail` to `LX`. |
 | Satisfied repetition miss / maximum | Expose the same tail to `EX` / `E`. |
 
-This example distinguishes the two repeated-choice exit hooks in Perl and Dart:
+This example distinguishes the two repeated-choice exit hooks in Perl,
+Dart, and Julia:
 
 ```spec
 Top::OR{1,2}
@@ -1675,8 +1676,8 @@ Part: /x/
 
 On `x-tail`, the matcher exhausts its choices and `EX` returns
 `["EX","-tail"]` at cursor 1. On `xx-tail`, reaching the maximum makes
-`E` return `["E","-tail"]` at cursor 2. Julia, the local Rust CLI, and
-PUC Lua still return `["EX","-tail"]` at the maximum in this fixture.
+`E` return `["E","-tail"]` at cursor 2. The local Rust CLI and PUC Lua
+still return `["EX","-tail"]` at the maximum in this fixture.
 
 The current shared accessors are deliberately small:
 

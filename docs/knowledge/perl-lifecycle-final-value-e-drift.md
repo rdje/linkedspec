@@ -44,8 +44,9 @@ An authored `E` now follows `EX` on a qualifying exhaustion when `EX` falls
 through. The old fallthrough added a fake third slot at cursor 2 on `xx`.
 At a finite maximum, Perl enters `E` directly. Dart, Julia, Rust and PUC
 Lua all originally entered `EX` in the same probe. ADR 0045 assigns `EX`
-to exhaustion and `E` to the maximum. `.27.2.10.4.2` restores that route in
-Dart. `.27.2.10.4.3`–`.5` own the other observed differences.
+to exhaustion and `E` to the maximum. `.27.2.10.4.2` and `.27.2.10.4.3`
+restore that route in Dart and Julia. `.27.2.10.4.4` and `.27.2.10.4.5` own
+the observed Rust and Lua differences.
 
 ## December 8 exhaustion without E in Perl repeated choice
 

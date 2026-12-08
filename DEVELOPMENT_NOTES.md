@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — finalize Julia regex choice at its maximum
+
+The Julia interpreter installs the tail for E at a completed bound and
+uses EX on satisfied exhaustion. Nine distinguishing assertions failed
+before the repair. All 112 focused assertions and the exact book source
+pass. Rust retains its assigned host handoff; Lua is next.
+
 ## 2026-12-08 — finalize Dart regex choice at its maximum
 
 ADR 0045's distinguishing probe confirms Perl's separate exhaustion and

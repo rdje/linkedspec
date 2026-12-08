@@ -645,7 +645,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Align repeated-choice exhaustion and maximum exits across runtimes.
   Children: `.27.2.10.4.1`, `.27.2.10.4.2`, `.27.2.10.4.3`, `.27.2.10.4.4`, `.27.2.10.4.5`.
   Acceptance: Correct exhaustion and bound handling, then reconcile maximum EX placement.
-  Verification: Perl and Dart pass. Julia, Rust and Lua remain.
+  Verification: Perl, Dart and Julia pass. Rust and Lua remain.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.4.1`
   Status: `done`
@@ -682,10 +682,22 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Exhaustion, minimum and slot checks pass.
   - [x] **LOCKSTEP** — Book, Knowledge and three owned peer repairs.
 - ID: `SESSION-STARTUP-READING.27.2.10.4.3`
-  Status: `pending`
+  Status: `done`
   Goal: Restore Julia repeated regex-choice maximum E and tail.
-  Acceptance: Native probe currently returns EX on `xx-tail` at maximum 2. Repeat the Dart fixture.
-  Commit: `pending`
+  Activation commit: `7b155043adcfc2bf4c5d7d19b295d6397298cedc`.
+  Verification tier: `focused`
+  Focused checks: Native, generated plan, tail, cursor and slot assertions.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Route maximum and zero bound to E. Exhaustion reaches EX.
+  Verification: Nine RED then 112 focused assertions pass.
+  Commit: `SESSION-STARTUP-READING.27.2.10.4.3: finalize Julia regex choice at its maximum`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native and plan select EX/LX at maximum.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter runs miss hooks at the bound.
+  - [x] **FIX** — Enter E with its tail at maximum.
+  - [x] **NO REGRESSION** — Exhaustion, minimum and slot checks pass.
+  - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.10.4.4`
   Status: `pending`
   Goal: Restore Rust repeated regex-choice maximum E and tail.
@@ -1351,22 +1363,18 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Malformed/valid lifecycle and edge RED/GREEN tests, exact public CLI failure controls, complete Rust core/runtime component gate and shipped/corpus compatibility, plus the committed quoted-LF manifest on the rebuilt Rust primary command; Knowledge/memory/history/book/diff and registered doctrines.
   Canonical trigger: Bounded compiler bug correction; no admitted schema or syntax change. Carrier verification .45.2 and designated canonical/public closeout .45.3 remain separate. Escalate if the component gate exposes unresolved cross-cutting uncertainty.
   Goal: Make Rust rule-code parse errors reject compilation through the shared compiler boundary.
-  Dependencies: .83.1 clean checkpoint; read current parse_rule_code_block, all callers and their tests using the existing Knowledge diagnosis.
-  Scope: Compile errors for malformed lifecycle/action/blind blocks, with valid rule and function behavior preserved. Rustfmt prerequisite and full scope: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Dependencies: Clean .83.1 and `docs/knowledge/rust-rule-code-rejection-routes.md`.
   Acceptance: Attribute malformed lifecycle and edge blocks to their source context. Preserve valid values, stderr and shipped/corpus behavior.
   Verification: Native, component, CLI and quoted-LF checks pass. Exact RED/GREEN and counts: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.45.1 - reject malformed Rust rule code`
 
   Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native trace admits 12 invalid blocks.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Five callers drop an absent `parse_rule_code_block` result.
-  - [x] **FIX** — Return an attributed error for malformed blocks.
-  - [x] **ADDRESSED (verified)** — Five core groups and native controls pass.
-  - [x] **NO REGRESSION** — Rust component, CLI and quoted-LF pass.
-  - [x] **LOCKSTEP** — Book, Knowledge and live records agree.
-
-  Reverify: `docs/knowledge/rust-rule-code-rejection-routes.md`. Original commands and proof paths: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
-  Workflow evidence: Original hook diagnoses and wording repair are preserved at the same Git record.
+  - [x] **REPRODUCE / ISSUE** — Native accepts malformed blocks.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Five callers drop absent parse results.
+  - [x] **FIX** — Return attributed errors.
+  - [x] **ADDRESSED (verified)** — Core and native controls pass.
+  - [x] **NO REGRESSION** — Component and CLI pass.
+  - [x] **LOCKSTEP** — Book and Knowledge agree.
 
 - ID: `SESSION-STARTUP-READING.45.2`
   Status: `done`
@@ -1379,7 +1387,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Reject malformed code at public compilation and artifact boundaries while preserving valid round trips.
   Verification: Four route tests pass; fresh direct/traced value 42, compatibility [42]. Exact rejections and component proof: `6e66704d9:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.45.2 - verify Rust rule-code rejection routes`
-  Artifact boundary: Rebuild older warning/drop artifacts from the original specification. Rerun via `docs/knowledge/rust-rule-code-rejection-routes.md`.
+  Artifact boundary: Rebuild warning/drop artifacts from source.
 - ID: `SESSION-STARTUP-READING.45.3`
   Status: `done`
   Activation commit: `30c1ddeeaf22d04dfc11f875636dd7320392cd23`.
@@ -1389,7 +1397,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Close the verified Rust compiler rejection repair and resume strict-document implementation.
   Dependencies: .45.1/.45.2 clean handoffs.
   Acceptance: Align public compile-error guidance and close the verified rule-block scope.
-  Verification: The 10893fb71 component and 30c1ddeea carrier proofs pass. Original staged canonical closeout and scope: `3d3342b73:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Verification: Component, carriers and canonical closeout pass. Full proof: `3d3342b73:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.45.3 - close Rust rule-code rejection repair`
 - ID: `SESSION-STARTUP-READING.46`
   Status: `done`
@@ -1399,7 +1407,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Direct CodeBlock UTF-8 boundary RED/GREEN; core library and rule-code rejection tests; public compiler/traced/loader/semantic routes and native CLI controls; Rust formatting, book, Knowledge, memory, histories, doctrines and diff hygiene.
   Canonical trigger: none — bounded Rust diagnostic repair; no public contract, dependency, generated format or gate change.
   Acceptance: Preserve scalar positions and compiler propagation while bounding malformed UTF-8 diagnostic excerpts.
-  Verification: One core RED split-scalar panic. Core 201, rejection/diagnostic and five native controls pass after repair. Full counts, route proof, offset checks and historical timeout limits: `5c2dcdfc7:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Verification: Core and native checks pass. Full RED/GREEN and timeout limits: `5c2dcdfc7:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.46 - preserve UTF-8 diagnostic boundaries`
   - [x] **REPRODUCE / ISSUE** — Native CLI and CodeBlock reproduce a split-scalar panic.
   - [x] **ROOT CAUSE (WHY + WHERE)** — `unexpected_character_error` slices at an unaligned byte.

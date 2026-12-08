@@ -2483,10 +2483,10 @@ function _execute_runtime_regex_rule!(
     action_iteration_values = _collects_explicit_action_iteration_values(rule) ? Any[] : nothing
     and_iteration_values = uses_and_execution && !isempty(rule.action_edges) ? Any[] : nothing
     has_custom_iteration = any(payload -> payload.lifecycle == "IT", rule.lifecycle_action_payloads)
+    maximum = rule.mode_metadata.rep_max
     matches = 0
     made_failed_attempt = false
     for _ in 1:engine.max_iterations
-        maximum = rule.mode_metadata.rep_max
         if maximum !== nothing && matches >= maximum
             break
         end
@@ -2582,17 +2582,22 @@ function _execute_runtime_regex_rule!(
         return _RuntimeRuleResult(false, nothing)
     end
 
-    capture_gaps && _install_runtime_gap_tail!(context, rule.label, "EX")
-    _set_runtime_gap_phase!(context, rule.label, "EX")
-    extended_exit = _execute_runtime_lifecycle!(engine, rule, "EX", context)
-    if extended_exit !== nothing
-        return _runtime_returned(extended_exit.value; accepted = matches > 0)
-    end
-    if made_failed_attempt || matches > 0
-        _set_runtime_gap_phase!(context, rule.label, "LX")
-        loop_exit = _execute_runtime_lifecycle!(engine, rule, "LX", context)
-        if loop_exit !== nothing
-            return _runtime_returned(loop_exit.value; accepted = matches > 0)
+    at_choice_maximum = !uses_and_execution && maximum !== nothing && matches >= maximum
+    if at_choice_maximum
+        capture_gaps && _install_runtime_gap_tail!(context, rule.label, "E")
+    else
+        capture_gaps && _install_runtime_gap_tail!(context, rule.label, "EX")
+        _set_runtime_gap_phase!(context, rule.label, "EX")
+        extended_exit = _execute_runtime_lifecycle!(engine, rule, "EX", context)
+        if extended_exit !== nothing
+            return _runtime_returned(extended_exit.value; accepted = matches > 0)
+        end
+        if made_failed_attempt || matches > 0
+            _set_runtime_gap_phase!(context, rule.label, "LX")
+            loop_exit = _execute_runtime_lifecycle!(engine, rule, "LX", context)
+            if loop_exit !== nothing
+                return _runtime_returned(loop_exit.value; accepted = matches > 0)
+            end
         end
     end
     _set_runtime_gap_phase!(context, rule.label, "E")

@@ -21,6 +21,7 @@ answers:
   - "do Julia private gap helpers widen the supported ActionIR call inventory"
   - "how does loaded source identity affect Julia descriptor equality"
   - "which Julia descriptor tests changed for gap metadata"
+  - "does Julia run EX or E at the repeated choice maximum"
 date: 2026-08-16
 status: Julia private gap path admitted through exact nine-role primary composition; shared Lua has since advanced governance to 7 complete / 2 pending while public rows remain pending
 tags: [julia, capture, segmentation, named-slots, recognition, source-location, generated-source, emitted-source, primary, plan]
@@ -29,6 +30,17 @@ reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=n
 ---
 
 # Julia inter-match gap implementation plan
+
+## December 8 maximum exit repair
+
+`SESSION-STARTUP-READING.27.2.10.4.3` restores ADR 0045's `E` route at the
+maximum of a repeated regex choice. Julia previously returned
+`["EX","-tail"]` on `xx-tail` with maximum two and an explicit `EX` return.
+It also entered `LX` at the maximum when `EX` was absent. The interpreter
+now selects `E` directly and installs the committed tail first, including
+the whole input at maximum zero. A satisfied exhaustion on `x-tail` still
+returns `["EX","-tail"]` at cursor 1. The native and generated-plan
+fixtures distinguish both phases, bounds and actual selected slots.
 
 `INTER-MATCH-GAP-CAPTURE.5.0` is behavior-free. It confirms that Julia currently accepts numeric selectors but
 treats named declarations, named selectors, and `@capture_gaps` as raw invalid rule-body syntax. The four future
