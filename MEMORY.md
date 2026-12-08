@@ -1,13 +1,14 @@
 # MEMORY
 
-- activation_commit: `3bd54fbb760071c3f25129c92dea8c9e736e87c6` — clean activation for named matchers after blocks.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.2.1`, subject `JULIA-STARTUP-READING.2.16.2.1: parse named matchers after blocks`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.2` owns supported-carrier and canonical verification.
+- activation_commit: `07a724ee72eb077128f5c9861c05b1c3d9d13340` — clean activation for mixed matcher carrier routes.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.2.2`, subject `JULIA-STARTUP-READING.2.16.2.2: exercise mixed matcher carrier routes`.
+- active_work_unit: `JULIA-STARTUP-READING.2.18.1` owns Julia typed authored selector projection.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reconcile supported carrier and transport fixtures for the repaired slot queries, then run the receipt-bound canonical milestone gate.
+- next_action: Reproduce Julia named and grouped selector correlation, then project typed authored selectors and preserve exact compiled target identity.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` and `docs/knowledge/perl-semantic-runtime-observation.md` own .2.16.8. Julia tree .2.16.1/.3-.7/.8.1-.2/.8.6-.9/.9.1-.9 pass focused checks. Startup .27.1 owns completed-result parity, .14.2 owns Perl result isolation, and Julia .2.16.10 owns repeated Perl LX after .27.1. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
+- current_home: `docs/knowledge/julia-semantic-authored-selector-gap.md` owns .2.18.1. Carrier evidence is in `docs/knowledge/julia-semantic-runtime-observation-generated-routes.md`; .2.16.2 retains the canonical gate. Startup .27.1 owns completed-result parity, .14.2 owns Perl result isolation, and Julia .2.16.10/.11 own repeated Perl LX and child-entry parity. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain separate owners.
+- host_coordination: PGEN began its reserved mirror 06:17 UTC December 8 (`msg_01a2544d439c7ab09fa4c89110b35e9d`), estimated OUT 12:20 UTC. LinkedSpec ended its full gate during doctrine checks with no receipt. Replies `msg_01a25455591c7ad09dda089bdbb0d2d6` and `msg_01a2545694de7d3094ddec4837e99602` request the next window and describe the observed warm Cargo command. Wait for actual OUT and the assigned heavy slot. Startup .80 owns the scoped dependency-reuse diagnosis.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

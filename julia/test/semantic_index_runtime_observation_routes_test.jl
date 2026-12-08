@@ -117,6 +117,129 @@ function _julia_runtime_route_host_process(
     return success(process), String(take!(output))
 end
 
+@testset "Mixed matcher positions survive Julia carriers and MCP" begin
+    source = """
+    Top::|
+     -> Child[2] { return(7) }
+    Child:OR /a/ /x/ -> Other[0] { return(5) } second = /β/
+    Other:OR /q/
+    """
+    fixture = "mixed-slot.spec"
+    parsed = parse_spec(source)
+    compiled = compile_spec(parsed)
+    normalized = JSON3.read(JSON3.write(to_json(parsed)))
+    reconstructed = compile_spec(from_json(SpecFile, normalized))
+    plan = build_generated_rule_plan(compiled)
+    base = semantic_index(
+        collect(codeunits(source)); logical_name = fixture,
+        source_detail_ceiling = SemanticSourceTextDetail,
+    )
+    selector_query = SemanticQuery(
+        operation = SemanticQueryRelationsOperation,
+        subjects = ("edge:rule:Top:0",),
+        relation_kinds = ("selects_regex",),
+        budget = SemanticQueryBudget(max_depth = 1),
+    )
+    selectors = semantic_query(base, selector_query)
+    @test selectors == semantic_query_neutral(base, to_json(selector_query))
+    @test only(to_json(selectors)["relations"])["to_id"] == "regex:rule:Child:1"
+
+    request = SemanticQuery(
+        operation = SemanticQueryListOperation,
+        record_kinds = ("execution", "event"),
+        source = SemanticQuerySource(detail = SemanticSourceTextDetail),
+    )
+    neutral_request = to_json(request)
+    selection_source = "second = /β/"
+    start_byte = first(findfirst(selection_source, source)) - 1
+    span = to_json(source_span_for_bytes(base, start_byte, start_byte + ncodeunits(selection_source)))
+
+    mktempdir() do scratch
+        write(joinpath(scratch, fixture), source)
+        loaded = load_and_compile_spec(path_spec_request(fixture), SpecLoadOptions(scratch))
+        emitted_path = joinpath(scratch, "mixed_generated.jl")
+        write(emitted_path, emit_julia_source_v2(compiled, fixture))
+        host = Module(:JuliaMixedSlotGeneratedHost)
+        Base.include(host, emitted_path)
+        parser = Base.invokelatest(getproperty, host, :LinkedSpecGeneratedParser)
+        emitted = Base.invokelatest(getproperty, parser, :execute)
+
+        native_value, native_events = _julia_runtime_route_capture() do sink
+            runtime_parse(
+                LinkedSpecRuntimeEngine(compiled), "β";
+                semantic_observation_sink = sink,
+            ).value
+        end
+        @test native_value == 7
+        @test length(native_events) == 2
+        @test (native_events[1].rule_label, native_events[1].target_rule, native_events[1].regex_index) ==
+              ("Top", "Child", 2)
+        observed_index = with_execution_observation(base, native_events)
+        routes = (
+            loaded = sink -> runtime_parse(
+                create_engine(loaded), "β";
+                semantic_observation_sink = sink,
+            ).value,
+            reconstructed = sink -> runtime_parse(
+                LinkedSpecRuntimeEngine(reconstructed), "β";
+                semantic_observation_sink = sink,
+            ).value,
+            generated = sink -> execute_generated_parser_v2(
+                compiled, plan, "β", fixture;
+                semantic_observation_sink = sink,
+            ),
+            emitted = sink -> Base.invokelatest(emitted, "β"; semantic_observation_sink = sink),
+        )
+        expected = semantic_query(observed_index, request)
+        @test expected == semantic_query_neutral(observed_index, neutral_request)
+        records = to_json(expected)["records"]
+        @test [record["id"] for record in records] == ["execution:0", "event:execution:0:0", "event:execution:0:1"]
+        @test records[2]["source"]["excerpt"] == selection_source
+        @test records[2]["source"]["span"] == span
+        @test records[2]["facts"]["value_shape"]["kind"] == "number"
+        @test records[1]["facts"]["result_shape"]["kind"] == records[3]["facts"]["value_shape"]["kind"] == "number"
+
+        for (name, route) in pairs(routes)
+            @testset "$name" begin
+                value, events = _julia_runtime_route_capture(route)
+                @test value == native_value
+                @test events == native_events
+                derived = with_execution_observation(base, events)
+                @test semantic_query(derived, request) == expected
+                @test semantic_query_neutral(derived, neutral_request) == expected
+            end
+        end
+
+        evidence = to_json(semantic_query(
+            observed_index,
+            SemanticQuery(
+                operation = SemanticQueryRelationsOperation,
+                subjects = ("execution:0",), relation_kinds = ("observed_as",),
+                budget = SemanticQueryBudget(max_depth = 1),
+            ),
+        ))["relations"]
+        @test evidence[1]["evidence_ids"] == ["regex:rule:Child:1"]
+
+        server = McpServer()
+        try
+            authorization = collect(codeunits("mixed-slot-verification"))
+            handle = register_index!(server, observed_index, authorization)
+            frame = LinkedSpecJulia._mcp_frame("query_call_request")
+            frame["params"]["arguments"]["handle"] = handle
+            frame["params"]["arguments"]["request"] = neutral_request
+            reply = dispatch_mcp(server, frame, authorization)
+            @test reply["result"]["structuredContent"] == to_json(expected)
+            @test JSON3.read(only(reply["result"]["content"])["text"], Dict{String,Any}) == to_json(expected)
+
+            output = IOBuffer()
+            serve_mcp_stdio!(server, IOBuffer(JSON3.write(frame) * "\n"), output, authorization; log = IOBuffer())
+            @test JSON3.read(String(take!(output)), Dict{String,Any}) == reply
+        finally
+            shutdown_mcp!(server)
+        end
+    end
+end
+
 @testset "Julia generated and emitted semantic observation routes" begin
     source = _julia_runtime_route_source()
     compiled = _julia_runtime_observation_compile(source)

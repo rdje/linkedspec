@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-08 — verify mixed matcher carrier routes
+
+Julia mixed matcher evidence agrees across native, loaded, reconstructed,
+generated-plan, emitted, and MCP routes, including exact source spans.
+
 ## 2026-12-08 — parse named matchers after same-line blocks
 
 Julia and Dart accept a named regex following an action or lifecycle

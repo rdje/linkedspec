@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — verify mixed matcher carrier routes
+
+The retained Julia example distinguishes compiled `Child[2]` from the
+public slot `regex:rule:Child:1`. Native and emitted execution and both
+MCP dispatch routes agree on the observed Unicode source and value shape.
+
 ## 2026-12-08 — parse named matchers after same-line blocks
 
 Valid named declarations retain priority. The two body parsers consume

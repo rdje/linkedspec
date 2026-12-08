@@ -765,7 +765,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/runtests.jl` lines 3965-5014; `julia/test/semantic_index_call_core_test.jl` lines 1-408; `julia/test/semantic_index_call_staged_test.jl` lines 1-42
   Baseline evidence: 1500 fragments / 56276 bytes; ordered range SHA-256 `7b47b4f02251fe40d23d847a2eabb47ae6de844ac0f3ba3979aa55b132fcf209`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact source coverage, consumer checks and limits are in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.44 - finish main tests and read semantic call core`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.44`.
@@ -781,7 +780,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/semantic_index_call_staged_test.jl` lines 43-311; `julia/test/semantic_index_compilation_foundation_test.jl` lines 1-329; `julia/test/semantic_index_query_kernel_test.jl` lines 1-264; `julia/test/semantic_index_query_public_test.jl` lines 1-293; `julia/test/semantic_index_query_traversal_test.jl` lines 1-196; `julia/test/semantic_index_runtime_observation_routes_test.jl` lines 1-149
   Baseline evidence: 1500 fragments / 59750 bytes; ordered range SHA-256 `eddbaaf9a7df865c269b3d8f30cafa8c4e50cf03ef4e0a4da7eccdfea7c02588`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact source coverage, consumer checks and limits are in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.45 - read semantic compilation and query consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.45`.
@@ -797,7 +795,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/semantic_index_runtime_observation_routes_test.jl` lines 150-489; `julia/test/semantic_index_runtime_observation_test.jl` lines 1-419; `julia/test/semantic_index_runtime_projection_test.jl` lines 1-356; `julia/test/semantic_index_source_foundation_test.jl` lines 1-276; `julia/test/semantic_index_static_graph_test.jl` lines 1-109
   Baseline evidence: 1500 fragments / 55751 bytes; ordered range SHA-256 `b2596c830b8fb70487cc84a152f0eae9f76231e65eb8c3c50913b3a90446ead5`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact observation and source evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.46 - read runtime observation and source consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.46`.
@@ -813,7 +810,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/semantic_index_static_graph_test.jl` lines 110-239; `julia/test/semantic_index_static_remaining_test.jl` lines 1-327; `julia/test/semantic_introspection_julia_admission_test.jl` lines 1-689; `julia/test/source_boundary_compatibility_aliases_test.jl` lines 1-289; `julia/test/source_emitter_test.jl` lines 1-65
   Baseline evidence: 1500 fragments / 56328 bytes; ordered range SHA-256 `c57322277e4b0d44f2c613ee1dc3f75dfccae9985a505bfed82556e25366a9c9`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact admission, graph and alias evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.47 - read static admission and source alias consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.47`.
@@ -829,7 +825,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/source_emitter_test.jl` lines 66-594; `julia/test/spec_loader_test.jl` lines 1-172; `julia/test/staged_ast_enrichment_contract_test.jl` lines 1-799
   Baseline evidence: 1500 fragments / 55261 bytes; ordered range SHA-256 `b4a720ab1e7e8c8f73e6a1d8df05b7a51e6cba6a31b02dca402fab037749b602`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: Exact emitter, loader and staged-carrier evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.48 - read emitter loader and staged marker consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.48`.
@@ -861,7 +856,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/staged_ast_enrichment_contract_test.jl` lines 2300-2568; `julia/test/standalone_lifecycle_block_contract_test.jl` lines 1-155; `julia/test/typed_source_location_contract_test.jl` lines 1-449; `julia/test/unicode_rule_label_classifier_test.jl` lines 1-62; `julia/test/unicode_rule_label_identity_routes_test.jl` lines 1-347; `julia/test/unicode_rule_label_negative_isolation_test.jl` lines 1-218
   Baseline evidence: 1500 fragments / 54647 bytes; ordered range SHA-256 `b7206b21f4f0cb2923ecb0a75f76189431cf6bfea386809d800c7c51a1fc21f5`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: No new defect or repair closure. Exact staged, lifecycle, source-value and Unicode evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.50 - complete staged source and Unicode identity reading`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.50`.
@@ -877,7 +871,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/unicode_rule_label_negative_isolation_test.jl` lines 219-456; `julia/test/unicode_rule_label_routes_test.jl` lines 1-163; `julia/test/uniform_binding_contract_test.jl` lines 1-465; `julia/test/variadic_user_function_contract_test.jl` lines 1-181; `julia/test/write_vivification_contract_test.jl` lines 1-453
   Baseline evidence: 1500 fragments / 55360 bytes; ordered range SHA-256 `d1dc28e662a03774d9df789ad105aba2c9eb250aa94e24cc999e19eca54d05a3`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Findings: No new defect or repair closure. Exact Unicode, binding, variadic and write boundaries remain in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.51 - complete Unicode binding and variadic consumer reading`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.51`.
@@ -1487,7 +1480,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Evidence: `docs/knowledge/julia-semantic-static-correlation-gaps.md`.
   Children: .1 static, .2 carriers, .3 same-line, .4 observed IDs, .5 slot shapes, .6 action shapes, .7 lifecycle shapes, .8 peers, .9 AND misses, .10 repeated Perl LX, .11 child returns.
   Acceptance: Preserve authored source, runtime indices and public record identities.
-  Verification: .1/.3-.7 focused. .2 follows .8/.9.
+  Verification: Focused proof in .2.2. Canonical .2 and lifecycle .10/.11 remain.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.1`
@@ -1509,11 +1502,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.2`
-  Status: `active`
-  Goal: Recur mixed-slot semantic construction through supported carriers and transport.
-  Dependencies: .2.16.1/.3-.9 and startup prerequisites.
-  Acceptance: Prove typed/raw-neutral, reconstructed/generated/observed and MCP routes, census counterparts, sync book/Knowledge and run canonical public proof.
-  Verification: `pending`
+  Status: `deferred`
+  Goal: Close mixed-slot and peer carrier verification with canonical CI.
+  Dependencies: .2.16.1/.3-.9, .2.1/.2.2 and a reserved host window.
+  Acceptance: Exact staged CI receipt; close .8/.9 after proof.
+  Verification: Prior gate stopped during doctrine checks before PGEN's heavy phases. Receipt pending.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.2.1`
@@ -1533,6 +1526,24 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **ADDRESSED (verified)** — Native and query source agree.
   - [x] **NO REGRESSION** — Marker names and invalid diagnostics pass.
   - [x] **LOCKSTEP** — Book and Knowledge updated. Julia named queries remain .2.18.1-owned.
+
+- ID: `JULIA-STARTUP-READING.2.16.2.2`
+  Status: `done`
+  Goal: Verify mixed slots through Julia carriers and MCP.
+  Activation commit: `07a724ee72eb077128f5c9861c05b1c3d9d13340`.
+  Verification tier: `focused`
+  Focused checks: Julia/MCP, peer suites, neutral and book.
+  Canonical trigger: .2.16.2 after PGEN host release.
+  Claim verification: none: Exact behavior assertions.
+  Verification: 31 carrier checks within 548 Julia assertions. Peers, neutral and book pass.
+  Commit: `JULIA-STARTUP-READING.2.16.2.2: exercise mixed matcher carrier routes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Raw and public matcher positions differ.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The filtered matcher consumes a compiled position.
+  - [x] **FIX** — Add exact carrier and transport controls.
+  - [x] **ADDRESSED (verified)** — Source, shape and MCP replies agree.
+  - [x] **NO REGRESSION** — Peers and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.3`
   Status: `done`
@@ -1635,8 +1646,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Dependencies: .2.16.7.
   Children: .1/.2 Perl shapes, .3 Lua, .4 Rust, .5 Dart, .6 Perl direct edges, .7-.9 Perl slot projection.
   Acceptance: Reconcile peer shapes against direct results and typed observations.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Focused children and .2.16.2.2 pass. Canonical .2 pending.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.1`
   Status: `done`
@@ -2387,7 +2397,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.18`
-  Status: `pending`
+  Status: `active`
   Goal: Project direct/indexed edges from typed authored selectors.
   Dependencies: Startup .3/.4/.5, .1.29. Coordinate .2.15/.2.16.
   Evidence: `docs/knowledge/julia-semantic-authored-selector-gap.md`.
@@ -2397,7 +2407,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.18.1`
-  Status: `pending`
+  Status: `active`
   Goal: Repair Julia semantic edge selector projection from typed authored ownership.
   Dependencies: Startup prerequisites and .1.29 committed.
   Acceptance: Cover plain unindexed, explicit zero/nonzero, named selectors, grouped/repeated targets and regex/action/comment/label-prefix decoys. Separate source identity from resolved index, preserve exact graph relations and keep malformed/out-of-range rejection. Review existing neutral fixtures before any necessary contract migration; do not silently re-bless metadata.
@@ -2639,7 +2649,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Verification tier: `focused`
   Focused checks: Independent source/commit/activation/repair/Knowledge audit, complete Julia component gate, exact prior evidence preservation, all doctrines, both histories, Knowledge/memory and rendered book.
   Canonical trigger: `none` — preparatory reading-evidence audit only; .3.2 retains canonical parent-status changes. No production, contract, gate, dependency or infrastructure change.
-  Comprehension: Reading and runtime verification are distinct: all52 exact child records and source trees are preserved, while the unchanged component gate tests current covered behavior. Passing12903 assertions does not close80 known repair nodes, including ineffective isolation assertions and inherited authority gaps. Canonical build-reuse conflict persists in byte-identical drivers from .80.0; no earlier exception authorizes .3.2.
   Evidence: docs/knowledge/julia-reading-commit-closeout-audit.md retains the self-contained audit, four exact record digests, component log hash/markers and concrete one-time closeout proposal. Daily .bin/.log census retains evidence/caches and makes no deletion or inferred liveness claim.
   Commit: `JULIA-STARTUP-READING.3.1 - audit complete Julia reading and component proof`
 

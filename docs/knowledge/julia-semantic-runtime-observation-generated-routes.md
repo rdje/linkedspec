@@ -9,6 +9,7 @@ answers:
   - "does Julia semantic observation change generated-source format"
   - "does Julia generated semantic observation change parser results or trace bytes"
   - "does Julia emitted exit produce a final semantic result event"
+  - "how do Julia carriers and MCP retain exact filtered matcher evidence"
 date: 2026-07-23
 status: generated/emitted propagation admitted; open action callback gap limits historical passthrough proof
 tags: [julia, semantic-introspection, runtime, observation, generated-source, trace, diagnostics]
@@ -20,6 +21,27 @@ reverify:
 ---
 
 # Julia generated and emitted runtime observation routes
+
+## December 8 filtered matcher carrier proof
+
+`Mixed matcher positions survive Julia carriers and MCP` runs a grammar
+whose compiled `Child[2]` is the public slot `regex:rule:Child:1`.
+It combines grouped declarations, a filtered anchor, and the original
+Unicode range `second = /β/`. The native capture and loaded, normalized
+reconstructed, generated-plan, and freshly emitted module runs agree.
+The test checks scalar and UTF-8 query provenance, typed and neutral results,
+and the registered observed index through decoded MCP and stdio.
+The focused run passes 548 Julia assertions, including 31 for this case.
+The peer census passes Perl 131, Rust 15, Dart 47, and Lua 1,992 assertions
+on each ABI. These are native and admission controls for the same repaired
+surfaces. The carrier proof is focused. `.2.16.2` owns the canonical CI
+receipt after the reserved PGEN window.
+
+Run the retained carrier test with its shared helpers:
+
+```bash
+JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 bash tools/run_julia_project_data.sh --project=julia --depwarn=error -e 'using LinkedSpecJulia, JSON3, Test, SHA; const REPO_ROOT=pwd(); include("julia/test/semantic_index_query_kernel_test.jl"); include("julia/test/semantic_index_runtime_observation_test.jl"); include("julia/test/semantic_index_runtime_observation_routes_test.jl")'
+```
 
 **Current qualification (2026-09-11):** historical callback identity evidence below
 covers the tested direct/final seams. A callback thrown from a Child slot inside

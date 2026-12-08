@@ -702,6 +702,13 @@ For this example, Dart semantic queries accept the named selector.
 Julia semantic queries currently use the numeric equivalent `Child[2]`
 to show the exact `second = /β/` source span.
 
+The compiled event identifies `Child[2]`. The static `selects_regex`
+relation points to `regex:rule:Child:1` because the anchor `/x/` is
+filtered from the public slot records. A Julia observed index derived
+from loaded, reconstructed, generated-plan, or emitted execution has
+the same matcher source. When registered with MCP, an event query returns
+the same excerpt and value shape over decoded dispatch or stdio.
+
 ## Method-chain action edges
 
 Short helper-only action edges can be written as method chains.
