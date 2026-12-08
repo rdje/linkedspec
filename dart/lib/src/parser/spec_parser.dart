@@ -662,20 +662,8 @@ _ParsedElement? _parseSingleElement(
   required bool allowBareEdge,
 }) {
   final namedRegexMatch = _namedRegexPattern.firstMatch(trimmed);
-  if (namedRegexMatch != null) {
-    final fullMatch = namedRegexMatch[0]!;
-    return _ParsedElement(
-      element: BodyElement(
-        kind: RegexBodyElementKind(
-          pattern: namedRegexMatch[2]!,
-          slotId: namedRegexMatch[1]!.trim(),
-        ),
-        source: fullMatch,
-        line: lineNumber,
-      ),
-      remainder: trimmed.substring(fullMatch.length),
-      advanced: false,
-    );
+  if (namedRegexMatch != null && isRuleLabel(namedRegexMatch[1]!.trim())) {
+    return _parseNamedRegexElement(trimmed, namedRegexMatch, lineNumber);
   }
 
   final regexMatch = _regexPattern.firstMatch(trimmed);
@@ -942,6 +930,12 @@ _ParsedElement? _parseSingleElement(
     );
   }
 
+  // Recognized body members own their complete source before an invalid slot
+  // name can claim them. Preserve the typed diagnostic for actual declarations.
+  if (namedRegexMatch != null) {
+    return _parseNamedRegexElement(trimmed, namedRegexMatch, lineNumber);
+  }
+
   if (allowBareEdge) {
     final bare = _parseBareEdge(trimmed, lines, cursor, lineNumber);
     if (bare != null) {
@@ -950,6 +944,22 @@ _ParsedElement? _parseSingleElement(
   }
 
   return null;
+}
+
+_ParsedElement _parseNamedRegexElement(
+  String text,
+  RegExpMatch match,
+  int line,
+) {
+  return _ParsedElement(
+    element: BodyElement(
+      kind: RegexBodyElementKind(pattern: match[2]!, slotId: match[1]!.trim()),
+      source: match[0]!,
+      line: line,
+    ),
+    remainder: text.substring(match.end),
+    advanced: false,
+  );
 }
 
 _ParsedElement? _parseBareEdge(

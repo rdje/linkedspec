@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — parse named matchers after same-line blocks
+
+Valid named declarations retain priority. The two body parsers consume
+recognized members before applying the invalid-name diagnostic. Julia's
+named semantic projection remains owned by .2.18.1.
+
 ## 2026-12-08 — project grouped Dart matcher sources
 
 The staged Dart parser can retain exact regex columns for semantic queries.

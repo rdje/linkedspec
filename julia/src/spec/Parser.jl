@@ -693,6 +693,11 @@ function _parsed_regex_element(kind, token, trimmed, lines, line_number, regex_c
     return _ParsedElement(BodyElement(kind, token, line_number), _drop_prefix(trimmed, token), false)
 end
 
+function _parsed_named_regex_element(named, trimmed, lines, line_number, regex_columns)
+    kind = RegexBodyElementKind(named.captures[2]; slot_id = strip(named.captures[1]))
+    return _parsed_regex_element(kind, named.match, trimmed, lines, line_number, regex_columns)
+end
+
 function _parse_single_element(
     trimmed::AbstractString,
     lines,
@@ -702,12 +707,8 @@ function _parse_single_element(
     allow_bare_edge::Bool,
 )
     named_regex_match = match(_NAMED_REGEX_PATTERN, trimmed)
-    if named_regex_match !== nothing
-        kind = RegexBodyElementKind(
-            named_regex_match.captures[2];
-            slot_id = strip(named_regex_match.captures[1]),
-        )
-        return _parsed_regex_element(kind, named_regex_match.match, trimmed, lines, line_number, regex_columns)
+    if named_regex_match !== nothing && is_rule_label(strip(named_regex_match.captures[1]))
+        return _parsed_named_regex_element(named_regex_match, trimmed, lines, line_number, regex_columns)
     end
 
     regex_match = match(_REGEX_PATTERN, trimmed)
@@ -898,6 +899,12 @@ function _parse_single_element(
             block.remainder,
             cursor.index > saved_index,
         )
+    end
+
+    # Recognized body members own their source before an invalid slot name can
+    # claim them. Actual invalid declarations retain their typed diagnostic.
+    if named_regex_match !== nothing
+        return _parsed_named_regex_element(named_regex_match, trimmed, lines, line_number, regex_columns)
     end
 
     if allow_bare_edge

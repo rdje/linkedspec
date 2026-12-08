@@ -684,6 +684,24 @@ as `/x/ /x/`. Each matcher on a shared line has its own source extent.
 A matcher that anchors only cross-rule actions is filtered. Other
 structural matchers on the line keep their source ranges.
 
+### A named matcher after a block
+
+```spec
+Top::|
+ -> Child[second] { return(7) }
+
+Child:OR /a/ /x/ -> Other[0] { return(5) } second = /β/
+Other:OR /q/
+```
+
+Julia and Dart resolve `second` to `Child[2]`. On input `β`, `Top`
+returns `7` and records selection of that matcher. The action block
+belongs to `/x/`, and `second = /β/` is the following declaration.
+A declaration can also follow an explicit or bare lifecycle block.
+For this example, Dart semantic queries accept the named selector.
+Julia semantic queries currently use the numeric equivalent `Child[2]`
+to show the exact `second = /β/` source span.
+
 ## Method-chain action edges
 
 Short helper-only action edges can be written as method chains.

@@ -324,6 +324,46 @@ Other:OR
           '\n',
         ),
         (
+          'named after action',
+          'Child:OR /a/ /x/ -> Other[0] { return(5) } second = /β/',
+          'second',
+          'β',
+          2,
+          1,
+          ['/a/', 'second = /β/'],
+          '\n',
+        ),
+        (
+          'named after explicit lifecycle',
+          'Child:OR /a/ I { set(decoy, 5) } second = /β/',
+          'second',
+          'β',
+          1,
+          1,
+          ['/a/', 'second = /β/'],
+          '\n',
+        ),
+        (
+          'named after bare lifecycle',
+          'Child:OR /a/ { set(decoy, 5) } second = /β/',
+          'second',
+          'β',
+          1,
+          1,
+          ['/a/', 'second = /β/'],
+          '\n',
+        ),
+        (
+          'lifecycle name as a named slot',
+          'Child:OR /a/ I = /β/',
+          'I',
+          'β',
+          1,
+          1,
+          ['/a/', 'I = /β/'],
+          '\n',
+        ),
+        (
           'multiline decoy',
           'fn ignored(value) { return("雪🙂") }\n\nChild:OR\n I {\n  set(decoy, "/b/")\n } /a//b/',
           '1',
@@ -430,6 +470,20 @@ Other:OR
       }
     });
   }
+
+  test('Dart retains the invalid named slot diagnostic', () {
+    final parsed = parseSpec('Top::|\n bad name = /x/\n');
+    expect(
+      () => validateSpec(parsed),
+      throwsA(
+        isA<SpecValidationException>().having(
+          (error) => error.diagnostic?.code,
+          'code',
+          'regex_slot_name_invalid',
+        ),
+      ),
+    );
+  });
 
   // The original eight intake sources, followed by independent lexical twins.
   final cases =

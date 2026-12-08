@@ -7,12 +7,37 @@ answers:
   - "does Julia semantic edge projection preserve authored zero versus omitted selector"
   - "can Julia semantic introspection fabricate a selects_regex relation"
   - "which task repairs Julia semantic authored selector identity"
+  - "why does a Julia named matcher after a block look like an invalid slot name"
 date: 2026-09-11
 status: confirmed native metadata defect; repair pending behind startup prerequisites
 tags: [julia, semantic-introspection, selectors, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.29 at clean 71328d860453dbeaab5c1cc4f4b02bfd15c741d7 completes SemanticStaticProjection and SourceEmitter and reads spec/Ast1-101. Julia .2.18.1/.2 owns typed selector projection and supported-route/public proof. Exact seven-case replay below separates authored selector identity, resolved compiled slot, runtime result and public semantic metadata."
 reverify: "Run both managed blocks below and the neutral semantic/generated-source contract checks."
 ---
+
+## December 8 named matchers after a same-line block
+
+At `3bd54fbb7`, `/a/ /x/ -> Other[0] { return(5) } second = /β/`
+is read in Julia and Dart as a declaration with the invalid name
+`-> Other[0] { return(5) } second`. An anonymous regex in that position
+or the named declaration on its own line runs successfully. Explicit and
+bare lifecycle blocks expose the same greediness. Both body parsers tried
+their loose slot-name recognizer before checking for an authored block.
+
+`.2.16.2.1` keeps valid names first, including `I`, and lets recognized
+body members consume their source before the invalid-name fallback.
+Malformed names still produce the typed declaration diagnostic. Native
+named selectors resolve to the original slot, and Dart named and Julia
+numeric queries cite the exact following matcher.
+
+## December 8 named declaration recurrence
+
+The native parser resolves `Child[I]` when `Child:OR /a/ I = /β/`.
+On input `β`, the native action returns `7` and emits `Child[1]`.
+Semantic construction still rejects the authored edge identity at
+`project_static_semantics`. The numeric twin produces the exact `I = /β/`
+source. `.2.18.1` owns typed named projection for this case. The separate
+named-declaration parser repair `.2.16.2.1` covers placement after blocks.
 
 ## Whole-member search overrides typed authored identity
 

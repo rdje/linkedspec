@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `7d0aacd704363eff3c15088b7363a2071d5d4a5b` — clean activation for grouped Dart matcher sources.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.5.7`, subject `JULIA-STARTUP-READING.2.16.8.5.7: project grouped Dart matcher sources`.
+- activation_commit: `3bd54fbb760071c3f25129c92dea8c9e736e87c6` — clean activation for named matchers after blocks.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.2.1`, subject `JULIA-STARTUP-READING.2.16.2.1: parse named matchers after blocks`.
 - active_work_unit: `JULIA-STARTUP-READING.2.16.2` owns supported-carrier and canonical verification.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Reconcile supported carrier and transport fixtures for the repaired slot queries, then run the receipt-bound canonical milestone gate.

@@ -90,9 +90,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact bounded reading and baseline identity; focused native ActionIR/parser tests and entrypoint smoke through managed Julia; Knowledge, memory, histories, rendered book, scope/whitespace and normal doctrines.
   Canonical trigger: `none` — ordinary reading evidence with no source, contract, dependency, gate or infrastructure change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Both commands delegate to the native facade. The typed ActionAst prefix distinguishes immediate vector copies from immutable staged sequences. See the exact archived narrative and the facade card.
-  Knowledge: Reconciled action AST/parser, frontend JSON, helper contracts and receiver-arity facts; current boundary is docs/knowledge/julia-facade-action-model-reading.md. The parser fact now labels its original structural-only stage historical.
-  Findings: No new runtime defect. Preserve FUTURE-PARITY-BACKLOG.5 contains-arity ownership and extend existing startup .41.7 to README lines 964–965; no unmanaged command ran.
+  Findings: Archived facade evidence supports backlog .5 and startup .41.7.
   Commit: `JULIA-STARTUP-READING.1.2 - read facade and typed action model`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.2`.
@@ -397,7 +395,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Canonical trigger: `none` — ordinary source-reading and repair intake; no source, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
   Exact closed detail: docs/knowledge/julia-staged-registry-pattern-boundaries.md.
-  Findings: .2.13 owns the host gaps reproduced in the card. The exact narrative below preserves the original notes.
+  Findings: .2.13 owns the archived host gaps.
   Commit: `JULIA-STARTUP-READING.1.21 - read staged resolution and own registry pattern validation`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.21`.
@@ -462,7 +460,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; fresh selected casing and six semantic source/outcome/static/call suites; neutral Unicode and semantic contracts; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary reading evidence; no source, data, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Knowledge: Append dated evidence to the existing Unicode, Julia call-plan and empty-function guard facts; prior historical and current repair evidence stays intact.
   Exact closed detail: docs/knowledge/dart-julia-unicode-17-case-mapping.md.
   Commit: `JULIA-STARTUP-READING.1.25 - complete Unicode evaluator and read semantic call projection`.
 
@@ -623,9 +620,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned source reconstruction, complete gap and logical consumers plus neutral direct-dependent proof; Knowledge, prior evidence, memory, histories, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary source reading without production or contract changes.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Verbatim .1.35 field: docs/knowledge/inter-match-gap-julia-implementation-plan.md.
-  Knowledge: Verbatim .1.35 field: docs/knowledge/inter-match-gap-julia-implementation-plan.md.
-  Findings: Verbatim .1.35 field: docs/knowledge/inter-match-gap-julia-implementation-plan.md.
+  Findings: Exact gap and helper evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.35 - complete gap consumer reading and begin logical helper tests`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.35`.
@@ -1520,6 +1515,24 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Acceptance: Prove typed/raw-neutral, reconstructed/generated/observed and MCP routes, census counterparts, sync book/Knowledge and run canonical public proof.
   Verification: `pending`
   Commit: `pending`
+
+- ID: `JULIA-STARTUP-READING.2.16.2.1`
+  Status: `done`
+  Goal: Parse named matchers after Julia and Dart blocks.
+  Activation commit: `3bd54fbb760071c3f25129c92dea8c9e736e87c6`.
+  Verification tier: `focused`
+  Focused checks: Native, semantic, named diagnostics, analysis and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Verification: Three parser RED per backend. Julia 676, Dart 129, neutral and eight book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.2.1: parse named matchers after blocks`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Block plus named matcher becomes one invalid name.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Loose parser pattern consumes the block.
+  - [x] **FIX** — Recognize body members before invalid-name fallback.
+  - [x] **ADDRESSED (verified)** — Native and query source agree.
+  - [x] **NO REGRESSION** — Marker names and invalid diagnostics pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated. Julia named queries remain .2.18.1-owned.
 
 - ID: `JULIA-STARTUP-READING.2.16.3`
   Status: `done`

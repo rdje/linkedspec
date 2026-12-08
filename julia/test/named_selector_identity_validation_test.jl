@@ -76,6 +76,64 @@ function expect_compiled(compiled, authored, index, slot, matched)
     end
 end
 
+@testset "Named regex slots follow same-line body members" begin
+    for (label, child, name, index, excerpt) in (
+        ("action", "Child:OR /a/ /x/ -> Other[0] { return(5) } second = /β/", "second", 2, "second = /β/"),
+        ("explicit lifecycle", "Child:OR /a/ I { set(decoy, 5) } second = /β/", "second", 1, "second = /β/"),
+        ("bare lifecycle", "Child:OR /a/ { set(decoy, 5) } second = /β/", "second", 1, "second = /β/"),
+        ("marker name", "Child:OR /a/ I = /β/", "I", 1, "I = /β/"),
+    )
+        @testset "$label" begin
+            source = "Top::|\n -> Child[$name] { return(7) }\n$child\nOther:OR /q/\n"
+            parsed = parse_spec(source)
+            validate_spec(parsed)
+            compiled = compile_spec(parsed)
+            edge = only(compiled.rules_by_label["Top"].action_edges)
+            @test edge.child_regex_index == index
+            @test edge.target_slot_id == name
+            events = RuntimeSemanticObservationEvent[]
+            run = runtime_parse(
+                LinkedSpecRuntimeEngine(compiled), "β";
+                semantic_observation_sink = event -> push!(events, event),
+            )
+            @test run.value == 7
+            @test (events[1].target_rule, events[1].regex_index) == ("Child", index)
+
+            numeric_source = replace(source, "Child[$name]" => "Child[$index]"; count = 1)
+            numeric_events = RuntimeSemanticObservationEvent[]
+            numeric_run = runtime_parse(
+                LinkedSpecRuntimeEngine(compile_spec(parse_spec(numeric_source))), "β";
+                semantic_observation_sink = event -> push!(numeric_events, event),
+            )
+            @test numeric_run.value == run.value
+            @test numeric_events == events
+            base = semantic_index(
+                numeric_source; logical_name = "same-line-named.spec",
+                source_detail_ceiling = SemanticSourceTextDetail,
+            )
+            observed = with_execution_observation(base, numeric_events)
+            response = to_json(semantic_query(
+                observed,
+                SemanticQuery(
+                    operation = SemanticQueryGetOperation,
+                    subjects = ("event:execution:0:0",),
+                    source = SemanticQuerySource(detail = SemanticSourceTextDetail),
+                ),
+            ))
+            slot_source = only(response["records"])["source"]
+            @test slot_source["excerpt"] == excerpt
+            start_byte = first(findfirst(excerpt, numeric_source)) - 1
+            @test slot_source["span"] == to_json(source_span_for_bytes(
+                base, start_byte, start_byte + ncodeunits(excerpt),
+            ))
+        end
+    end
+
+    invalid = parse_spec("Top::|\n bad name = /x/\n")
+    @test diagnostic(() -> validate_spec(invalid))["diagnostic"]["code"] ==
+          "regex_slot_name_invalid"
+end
+
 @testset "Named selectors require exact identities" begin
     rejected = [
         ("null anonymous first", FIRST, nothing),

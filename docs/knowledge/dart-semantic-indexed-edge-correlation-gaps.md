@@ -10,12 +10,22 @@ answers:
   - "how does Dart publish a named selector's resolved regex slot"
   - "how does Dart correlate filtered compiled matchers to public regex slots"
   - "how does Dart preserve each matcher on a shared line in semantic queries"
+  - "why does a Dart named matcher after an action block look like an invalid slot name"
 date: 2026-11-25
 status: numeric and named selectors pass focused checks; wider grouped and carrier verification remains owned
 tags: [dart, semantic-introspection, source-correlation, grouped-edges, regex, selectors, startup-reading]
 evidence: "DART-STARTUP-READING.1.33 reads semantic_static_projection.dart 382-1664, sha256.dart 1-162 and source_emitter.dart 1-55 from clean 802582d27453e1e27c729c50c18bd5d19b3127cf. Eight public native index/compiled/runtime controls establish four construction failures and four successful controls. Existing startup .70 owns grouped selectors; Dart .2.22 and two children own regex-arrow correlation."
 reverify: "cd dart && bash ../tools/run_dart_project_data.sh test test/semantic_edge_selector_source_test.dart test/semantic_index_static_graph_test.dart test/semantic_index_source_foundation_test.dart test/semantic_index_compilation_foundation_test.dart test/semantic_index_call_projection_test.dart test/semantic_index_query_kernel_test.dart test/semantic_call_source_boundary_test.dart; historical recipes below describe the original failing baseline"
 ---
+
+## December 8 named matchers following blocks
+
+The loose named declaration pattern could capture an action or lifecycle
+block before its real name. Native parser ownership now gives recognized
+body members the complete block before attempting the invalid-name fallback.
+Valid names such as `I` still resolve and malformed names report their
+declaration diagnostic. See [[julia-semantic-authored-selector-gap]] for
+the paired Julia/Dart controls and the independent Julia semantic limitation.
 
 ## December 8 grouped matcher source ranges
 
