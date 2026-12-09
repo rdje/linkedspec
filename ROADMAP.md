@@ -1,6 +1,7 @@
 December 9 frontier. Focused checks cover indexed child entry in Dart, Perl and Julia, Perl empty repeated actions and regex-only repeated choices, Rust ordered maxima and Julia action source correlation. `SESSION-STARTUP-READING.22.2` restores native rule-only call records. `.22.3.1` exposes the selected native plan, and `.22.3` owns carrier and MCP verification. Lifecycle canonical proof awaits the single-choice return decision. RGX publication and downstream warm-build replay remain open.
 
 `SESSION-STARTUP-READING.23` preserves the compiler's actual failing rule and dependency evidence in Perl semantic queries.
+`.24` preserves caller exception state across Perl trace detail callbacks.
 
 December 7 frontier. Long quoted strings, fluent edge diagnostics and the self-hosted function grammar pass canonical verification. LinkedSpec adopts the published [RGX recursive match fix](docs/upstream/rgx/class-before-recursive-body/README.md) and retires Rust's temporary split matcher. Dart native query rejection and Julia switch, callable selector, `input_slice`, bounds, selected-slot mode, staged option, observer error, recognition preflight, progressive identity and MCP pattern repairs pass focused checks. Julia mixed regex-slot correlation is next.
 

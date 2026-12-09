@@ -53,7 +53,7 @@ docs/linkedspec-book/src/specs-and-corpora/tablegrep-spec-walkthrough.md	TYPE-RE
 docs/linkedspec-book/src/user-model/blind-calls-and-parser-orchestration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0ce7d3a854393ba7c06549b7d31ae2ea490fc1e73bc21030aa71bbfee2b8e223
 docs/linkedspec-book/src/user-model/regex-in-spec.md	JULIA-STARTUP-READING.2.21.4	7150d94d93e433ba05d2b1eec8efda26ba835760918076470385c5b95788d250
 docs/linkedspec-book/src/user-model/rule-modes-and-parse-modes.md	JULIA-STARTUP-READING.2.16.11.3.2	02cf8391d7937cd5d4dc0f04e66757d1b2f57caea3a12178db9783fae3857864
-docs/linkedspec-book/src/user-model/runtime-context-and-tracing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4705ecabaab5cb159245172adaf409031680f35538408d0fd0a2f9800b685d3f
+docs/linkedspec-book/src/user-model/runtime-context-and-tracing.md	SESSION-STARTUP-READING.24	09b9c15be984153c8968e6ae51be00b3993e6c3e04e5505428b21c26418f7830
 docs/linkedspec-book/src/user-model/spec-files-and-rule-paragraphs.md	JULIA-STARTUP-READING.2.16.9.1	26de03f0ae6b69980899fb26a08a0cfa0222d7220dfb650e23e2bd24f7072eb0
 docs/linkedspec-book/src/user-model/worked-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	564008087999530f5087c497f7ea035b29368dd7ea337589335a9bd3cf8e6eea
 julia/README.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2430320a4ef885f8788092f1afe8412aac6842862614620aa78c4982ddd42829

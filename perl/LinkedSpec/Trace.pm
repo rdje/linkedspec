@@ -428,6 +428,7 @@ sub trace_generated_handler_branch {
 
  my $details = exists($args{reason}) ? $args{reason} : $args{details};
  if (ref($details) eq 'CODE') {
+  local $@;
   my $ok = eval {
    $details = $details->(%args);
    1

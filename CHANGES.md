@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — preserve caller exceptions during Perl tracing
+
+Lazy trace details preserve the caller's exception text or object identity,
+including on nested calls. Callback failures still appear as `details_error`
+with the original branch result.
+
 ## 2026-12-09 — preserve the cause of Perl compilation failures
 
 Semantic diagnostics use the compiler's identified rule and report a

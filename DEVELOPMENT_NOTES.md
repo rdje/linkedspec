@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — localize exception state in the Perl trace callback
+
+The direct branch helper catches lazy details in a localized `$@` scope.
+Eight assertions failed before the repair, including two nested-caller
+identity checks. The direct/OwnerDispatch matrix now preserves all 20
+incoming values while retaining callback counts, branch results and error
+text. The rendered tracing chapter describes the same behavior.
+The branch helper, generated non-repetition and CLI test files pass 16 groups.
+
 ## 2026-12-09 — use structured compiler failure evidence in Perl
 
 The static projector now matches the compiler's `rule_label` or policy

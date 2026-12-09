@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Align Perl semantic evidence with the compiler and runtime.
+Repair tracked Perl runtime and tool behavior.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.23 preserves the actual failing rule and reports missing dependencies when the compiler supplies that cause.
+SESSION-STARTUP-READING.24 preserves caller exception state across Perl trace detail callbacks.
 
 ## Next Action
 
-SESSION-STARTUP-READING.24 owns Perl trace callbacks. .22.3 retains composed semantic verification and .80.2.1 retains RGX release replay.
+SESSION-STARTUP-READING.25.1 owns gdcheck signed tolerance. .22.3 retains composed semantic verification and .80.2.1 retains RGX release replay.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.24 — Preserves exception state while evaluating lazy trace details.
 - SESSION-STARTUP-READING.23 — Preserves native compilation diagnostics and verified dependency explanations.
 - SESSION-STARTUP-READING.22.3.2 — Aligns the Dart book's plan relation with native and Perl MCP results.
 - SESSION-STARTUP-READING.22.3.1 — Exposes the selected native plan with six runtime paths verified by focused checks.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.24 owns Perl trace callbacks. .22.3 retains composed sem
 - JULIA-STARTUP-READING.2.16.11.2.3 — Matches the initial Perl single-choice child slot and preserves lifecycle authority.
 - JULIA-STARTUP-READING.2.16.11.2.2 — Commits the gap and preserves the selected repeated child slot.
 - JULIA-STARTUP-READING.2.16.11.2.4 — Preserves exact sparse choice slot and selector provenance in emitted Perl.
-- JULIA-STARTUP-READING.2.16.11.2.1 — Retains the first Perl repeated child selector and its SDK evidence.
 
 ## History
 

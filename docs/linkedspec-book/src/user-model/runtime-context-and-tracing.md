@@ -583,8 +583,9 @@ and bcode REP zero-progress cutoffs. Typical branch names are `match`, `no_match
 `required_sequence_index`, `bcode_call_Child`, `bcode_child_result`, `loop_enter`, `iteration_result`,
 `miss_min_satisfied`, `max_continue`, `zero_progress`, and `zero_progress_min_satisfied`.
 
-Those helper events return the normalized original branch boolean and evaluate lazy detail builders only when
-tracing is enabled, so branch tracing should not perturb parser behavior.
+The branch helper returns the original boolean and evaluates lazy details only at an enabled trace level.
+The Perl helper preserves the caller's `$@` across callbacks and nested tracing. A throwing callback
+adds `details_error` to the trace, and the helper returns the branch decision.
 
 Those names are intentionally concrete. Trace output should help users answer:
 

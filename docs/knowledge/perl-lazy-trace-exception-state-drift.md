@@ -11,6 +11,7 @@ status: dated diagnostic evidence; repair state belongs to the owning task-tree
 tags: ["startup-reading","perl","trace","exceptions"]
 evidence: "SESSION-STARTUP-READING.31 preserves the recorded Toolbox/source controls at reading baseline baeb984e36a94a15951cd23d4c52def5064cdaca. The owning task is SESSION-STARTUP-READING.24. No implementation repair or whole-project signoff is claimed."
 reverify:
+  - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/trace_generated_handler_branch.t t/trace_generated_nonrep_dispatch.t t/trace_cli.t"
   - "git diff baeb984e36a94a15951cd23d4c52def5064cdaca -- perl/LinkedSpec/Trace.pm"
   - "sed -n '398,439p' perl/LinkedSpec/Trace.pm"
 ---
@@ -94,3 +95,12 @@ for my $route (qw(direct dispatch)) {
 print JSON::PP->new->canonical(1)->encode(\@rows),"\n";
 STARTUP52_TRACE_CONTROL
 ```
+
+## December 9 repair
+
+`trace_generated_handler_branch` localizes `$@` where it catches a lazy
+detail callback. The caller retains the original exception text or object
+identity. A nested call restores the exception visible to its caller.
+Disabled tracing leaves callbacks unevaluated. Enabled tracing retains the
+branch result, its authored context and the existing `details_error` entry.
+Startup .24 owns the direct helper, generated execution and CLI checks.

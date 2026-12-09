@@ -121,7 +121,7 @@ docs/knowledge/perl-invocation-handler-failure-provenance.md	TYPE-REFERENCE-BOOK
 docs/knowledge/perl-key-count-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.6.1	ccef4742ad2c56cb5107e1ab73b35492c884b4e317460bbab0fb32d4c6deb8fd
 docs/knowledge/perl-key-count-source-domain.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.1	56f0e17f6de4fcba561aae67b142375cf43c25e75aa8ddb7dcf8a50e502cece2
 docs/knowledge/perl-key-count-typed-source.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.1	d9738b4a5767e73344f0f46a4f6f0aead35510a13d9aec15b32bcc9c629e7ad6
-docs/knowledge/perl-lazy-trace-exception-state-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	11531f5b3ec8129ea26f1cba8968e1037b91140f4763a317251c008562630f28
+docs/knowledge/perl-lazy-trace-exception-state-drift.md	SESSION-STARTUP-READING.24	6288f4925ae886fb6ae500db201bf1e3425269a9426aef19bc38d15714cddfa7
 docs/knowledge/perl-legacy-anonymous-capture-source-origins.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f0bc31c0c2cfd0ffd39cb51914d41ae422454324a46b9e221f3ac82c75633158
 docs/knowledge/perl-legacy-call-source-origins.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4ac90ce05f01f892dea7a5dbdb66ddfe56ccf23490fefe406464eaeb130a9d45
 docs/knowledge/perl-legacy-cursor-input-source-origins.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	67cf6771e666020c9263d85e5934cf9a24f3f32758aa959199a2c928a4550037

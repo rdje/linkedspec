@@ -409,18 +409,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** Exact missing-rule span and neutral responses pass.
   - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.24`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `41ff0c3fcccb0dc0a7613e068dcc88a5ad716c29`.
   Goal: Preserve the caller's Perl exception state while evaluating lazy trace detail callbacks.
   Dependencies: `.3`/`.4`/`.5`.
-  Acceptance: Lock quiet, plain-detail, successful-callback, and throwing-callback cases against the same
-    incoming exception. Preserve exception object identity, laziness, nested/reentrant trace calls, parser
-    context, and existing callback/sink failure contracts. Audit the direct callback evaluation paths and
-    validate supported generated/CLI trace consumers without enabling callbacks at quiet levels.
-    Distinguish direct owner/generated calls from dispatch_owner_call: the latter already preserves
-    successful-call exception state, including object identity. Do not describe the wrapper as defective.
-  Verification: `pending` — direct Trace lazy eval replaces incoming $@ on success/failure/nested detail;
-    .3.2.48's 20 controls preserve quiet/plain direct state and all OwnerDispatch-wrapped cases.
-  Commit: `pending`
+  Acceptance: Preserve scalar/object exceptions, branch order, lazy details, nested context and callback errors.
+  Verification tier: `focused`
+  Focused checks: Direct Trace, emitted branch execution, CLI trace and rendered book.
+  Canonical trigger: .22.3 and the next push boundary.
+  Claim verification: none: Exact callback and exception checks.
+  Intake: `41ff0c3fc:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .24.
+  Verification: RED8. Direct/generated/CLI16, paired20 and book PASS.
+  Commit: `SESSION-STARTUP-READING.24: preserve Perl trace callback exception state`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Lazy details overwrite `$@`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** Trace.pm callback eval lacked localization.
+  - [x] **FIX** Localize `$@` in the callback scope.
+  - [x] **ADDRESSED (verified)** `prove -Iperl` and paired probes pass.
+  - [x] **NO REGRESSION** Quiet, branch and error detail checks pass.
+  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.25`
   Status: `pending`
   Goal: Correct gdcheck tolerance, duplicate-row, and DEFAULT cardinality behavior.

@@ -6,6 +6,7 @@ use Test::More;
 use File::Basename qw(dirname);
 use File::Spec;
 use File::Temp qw(tempdir);
+use Scalar::Util qw(refaddr);
 
 BEGIN {
  my $repo_root = File::Spec->rel2abs(File::Spec->catdir(dirname(__FILE__), '..'));
@@ -123,6 +124,65 @@ subtest 'generated handler branch details errors do not perturb branch result' =
  is($taken, 1, 'helper still returns the original true branch decision');
  like($trace, qr/DECISION generated_handler_branch:or_bcode:Child:child_call => TAKEN/, 'trace still emits the branch decision');
  like($trace, qr/details_error=detail boom/, 'trace records the captured details error');
+};
+
+subtest 'generated branch details preserve the caller exception' => sub {
+ my $incoming_object = bless { message => 'incoming' }, 'LinkedSpecTest::TraceException';
+ for my $incoming ("incoming exception\n", $incoming_object) {
+  for my $case (qw(quiet plain successful throwing nested)) {
+   LinkedSpec::Trace::configure_trace(
+    trace_level => $case eq 'quiet' ? 'none' : 'debug',
+    trace_log_file => '',
+    trace_log_mode => 'stdout',
+    trace_topic_spacing => 0,
+   );
+
+   my ($calls, $trace) = (0, '');
+   my $nested_exception = bless {}, 'LinkedSpecTest::TraceException';
+   my ($after, $nested_after, $taken);
+   my $details = $case eq 'plain' ? 'plain details' : sub {
+    ++$calls;
+    die "detail failure\n" if $case eq 'throwing';
+    if ($case eq 'nested') {
+     local $@ = $nested_exception;
+     LinkedSpec::Trace::trace_generated_handler_branch(
+      rule_label => 'Child', branch => 'match', taken => 1,
+      details => sub { return 'nested details' },
+     );
+     $nested_after = $@;
+    }
+    return 'lazy details';
+   };
+
+   {
+    open my $trace_handle, '>', \$trace or die "cannot capture trace: $!";
+    local *STDOUT = $trace_handle;
+    local $@ = $incoming;
+    $taken = LinkedSpec::Trace::trace_generated_handler_branch(
+     rule_label => 'Top', branch => $case, taken => 1, details => $details,
+    );
+    $after = $@;
+   }
+   my $kind = ref($incoming) ? 'object' : 'string';
+   my $label = "$case detail with an incoming $kind exception";
+   if (ref($incoming)) {
+    is(refaddr($after), refaddr($incoming_object), "$label preserves identity");
+   } else {
+    is($after, $incoming, "$label preserves the exception text");
+   }
+   is($taken, 1, "$label retains the branch result");
+   is($calls, $case eq 'quiet' || $case eq 'plain' ? 0 : 1, "$label preserves laziness");
+   if ($case eq 'quiet') {
+    is($trace, '', "$label emits no trace");
+   } elsif ($case eq 'throwing') {
+    like($trace, qr/details_error=detail failure/, "$label still reports the callback error");
+   } elsif ($case eq 'nested') {
+    is(refaddr($nested_after), refaddr($nested_exception), "$label preserves the nested exception");
+    like($trace, qr/generated_handler_branch:Child:match => TAKEN/, "$label emits the nested branch");
+   }
+  }
+ }
+ done_testing();
 };
 
 LinkedSpec::Trace::configure_trace(trace_level => 'none', trace_log_file => '', trace_log_mode => 'stdout');
