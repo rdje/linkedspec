@@ -141,9 +141,9 @@ Proposed non-blocking `RUST-DEPENDENCY-WARNING-ZERO` owns the director-requested
 The historical public-build baseline is 1,870 `pgen` and 26 `rgx-core` warnings, not distinct causal counts.
 LinkedSpec uses only RGX's published interfaces; RGX owns transitive preparation and dependency diagnosis/repair.
 `.1-.7` own warranted public-output census, upstream reports/result verification, LinkedSpec-owned fixes and
-warning denial without global suppression. Dependency implementation inspection, separate PGEN procedures and
-pin changes are forbidden. Projection repair `.8` aligns the roadmaps with this adopted boundary; the runtime
-warning program remains non-blocking.
+warning denial without global suppression. RGX and PGEN source trees are read-only to LinkedSpec. Adopt an
+approved, published RGX revision through Git and verify it through the public integration. Projection repair
+`.8` records the warning task's boundary. The runtime warning program remains non-blocking.
 
 Accepted long-horizon direction: ADR `0064` plus `SPEC-LANGUAGE-SELF-CONTAINMENT` define portable `.spec`
 problem-domain closure without ambient effects and an optional honest EBNF-like frontend over the same canonical

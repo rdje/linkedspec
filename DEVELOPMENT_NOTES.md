@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — confirm the RGX preparation boundary
+
+RGX's published integration guide supports reuse of compatible outputs and
+calls for fresh generation after a transitive PGEN revision change. RGX will
+provide a published hash after its paired warm build and compatibility check.
+Startup .80.2.1 owns public revision verification and downstream replay.
+
 ## 2026-12-09 — verify review render disposal
 
 The held-file control rejects an open index. The checked plan removes 37

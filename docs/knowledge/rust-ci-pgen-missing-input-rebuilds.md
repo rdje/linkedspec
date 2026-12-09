@@ -74,5 +74,12 @@ crates. The path was absent after both builds. `.80.1.1` owns the exact replay
 and `.80.2.1` owns the private RGX/PGEN follow-up. The report retains the public
 Cargo invocation and scope. The historical rebuild cause is still open.
 
+On December 9, RGX confirmed the published PGEN repair `f04f5b807` in its
+1.1.116 candidate. RGX will provide the full pushed revision after its paired
+warm build and compatibility gate. The report retains exact receipts,
+including the 08:58 UTC follow-up. At 10:21 UTC, public `main` still resolves
+to `5f12a381`, carrying the older transitive revision. `.80.2.1` owns
+verified adoption and downstream replay.
+
 Related: [[archogen-rust-lispish-integration]], [[rust-dependency-warning-baseline]],
 [[macos-rust-first-launch-validation-latency]].

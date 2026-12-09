@@ -2728,6 +2728,13 @@ dependencies. Do not inspect or modify implementation or retain internal build
 procedures as LinkedSpec knowledge. Startup `.80` is limited to observable build
 behavior, upstream reports and LinkedSpec-owned retention improvements.
 
+**RGX warm builds.** LinkedSpec uses the published RGX bootstrap for initial
+preparation and reuses compatible prepared outputs on later builds. A
+transitive PGEN revision change requires RGX's documented fresh generation.
+PGEN published the missing-input repair, and RGX includes it in its 1.1.116
+candidate. Startup `.80.2.1` tracks the pending public RGX revision and
+downstream replay of both unchanged-input builds.
+
 **CI performance — measured costs, upstream follow-up pending:** eleven Rust
 build stages in an earlier completed capacity gate totalled78m02s. This is an
 observed elapsed build cost, including compiler/link waits, not a measured saving

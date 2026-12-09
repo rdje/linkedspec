@@ -6,14 +6,15 @@ Align semantic call records with their authored actions and rule ownership.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.35 retires 37 idle older review renders and preserves the current review.
+SESSION-STARTUP-READING.80.2.1.1 records the RGX vendor acknowledgement, warm-build guidance and pending release.
 
 ## Next Action
 
-SESSION-STARTUP-READING.80.2.1 records RGX’s acknowledgement and release follow-up before .22.2 begins the rule-only call repair.
+SESSION-STARTUP-READING.22.2 derives exact rule-only call expectations and repairs the native projections. .80.2.1 retains the RGX release replay.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.80.2.1.1 — Records RGX's pending release and downstream handoff.
 - REPO-HYGIENE.35 — Verifies disposal of 37 superseded book renders.
 - SESSION-STARTUP-READING.22.1 — Reproduces empty rule-only calls and bounds the frozen fixture impact.
 - JULIA-STARTUP-READING.2.15.1 — Correlates Julia call and binding source with the parsed action.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.80.2.1 records RGX’s acknowledgement and release follo
 - SESSION-STARTUP-READING.27.2.9 — Scans bare Perl Default regex rules and preserves selector-only entry.
 - SESSION-STARTUP-READING.27.2.10.4.4 — Finalizes Rust regex choices with E and the correct tail at maximum.
 - SESSION-STARTUP-READING.27.2.10.7.3 — Finalizes ordered regex groups with E at maximum on both Lua ABIs.
-- SESSION-STARTUP-READING.27.2.10.7.2 — Finalizes Julia ordered regex groups with E at maximum.
 
 ## History
 

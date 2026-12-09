@@ -126,8 +126,9 @@ Director-requested Rust warning cleanup is durably owned by proposed non-blockin
 these output counts do not establish distinct causes. LinkedSpec integrates only through RGX's published
 interfaces; RGX owns transitive preparation and dependency diagnosis/repair. `.1-.7` own warranted public-output
 census, upstream reports/result verification, LinkedSpec-owned fixes and warning denial without broad suppression.
-Dependency implementation inspection, separate PGEN procedures and pin changes are forbidden. Projection repair
-`.8` aligns this direction with the adopted boundary; the runtime warning program remains non-blocking.
+RGX and PGEN source trees are read-only to LinkedSpec, and RGX owns transitive preparation. Adopt an approved,
+published RGX revision through Git and verify it through the public integration. Projection repair `.8`
+records the warning task's boundary. The runtime warning program remains non-blocking.
 Capacity `.0` freezes, canonical `.1` implements,
 and focused `.2` independently recomposes one bounded `.14.6.5-.14.8` task member with every pressure ceiling and
 stable ID preserved. The storage prerequisite is composition-closed. Julia `.14.6.5` is split into historical

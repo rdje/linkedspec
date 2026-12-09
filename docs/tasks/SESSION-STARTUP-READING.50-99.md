@@ -1231,7 +1231,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Measure documented public build behavior and LinkedSpec-owned target retention. Report
     dependency issues upstream without implementation inspection or modification. Preserve source/pins,
     compatible artifacts and ordinary correct builds. Startup latency is separately owned by .81.
-  Director boundary (2026-09-20): RGX/PGEN are black boxes; only published interfaces/contracts and observable results may guide this work. No internal inspection, causal reconstruction, patches or pin changes. Older implementation-derived notes are removed and cannot authorize future work.
+  Director boundary: RGX/PGEN are read-only black boxes. Use published contracts and observable results. Adopt an approved upstream RGX revision through Git and verify it through the public integration.
   Earlier build permission (2026-09-13): The prior September10 build-on-update-only/no-rebuild requirement is cancelled. Resume normal Cargo builds, including RGX/PGEN compilation whenever Cargo requests it. Retain caches, preserve nested source/pin work and measure observable build behavior. This performance repair is no longer an integration-guide prerequisite; .80.1-.4 retain correctness and optimization work without a mandatory zero-build lifecycle.
 - ID: `SESSION-STARTUP-READING.80.0`
   Status: `done; focused-signoff-complete`
@@ -1276,11 +1276,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     maintainer owns diagnosis and repair. Verify a supplied resolution through published interfaces
     and adopt the published RGX gitlink through Git when the downstream checks pass.
 - ID: `SESSION-STARTUP-READING.80.2.1`
-  Status: `pending`
+  Status: `active`
   Goal: Track the PGEN-generated input reported missing by Cargo under RGX's published integration.
   Acceptance: Notify RGX and PGEN with the paired public-command result, obtain acknowledgement and an upstream determination, then verify any published fix through RGX's contract.
-  Verification: Cargo repeats `MissingFile`. PGEN acknowledged and identified published repair f04f5b807. The report in `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/` owns exact receipts and the pending RGX pin, downstream verification and director acknowledgement.
+  Verification: PGEN published f04f5b807. RGX acknowledges and includes it in its 1.1.116 candidate. The report retains receipts, pending release, adoption and replay.
+  Children: .80.2.1.1 records acknowledgement and release follow-up.
   Commit: `pending`
+
+- ID: `SESSION-STARTUP-READING.80.2.1.1`
+  Status: `done`
+  Activation commit: `5ce713b3d10dd24a0e01f2af232dee66efd3c044`.
+  Goal: Record RGX acknowledgement, candidate status and the scheduled release follow-up.
+  Verification tier: `focused`
+  Focused checks: Vendor receipts, public main and integration guide, and rendered book.
+  Canonical trigger: .80.2.1 downstream adoption.
+  Claim verification: none: Exact identities and message receipts.
+  Verification: Public main remains 5f12a381 at 10:21 UTC. The report records both acknowledgements, follow-up and the pending adoption.
+  Commit: `SESSION-STARTUP-READING.80.2.1.1: record the RGX warm-build release handoff`.
 - ID: `SESSION-STARTUP-READING.80.3`
   Status: `pending`
   Goal: Assess compatible dependency-target retention in recurring drivers that currently discard fresh targets.

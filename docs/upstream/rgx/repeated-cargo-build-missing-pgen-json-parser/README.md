@@ -67,6 +67,13 @@ observations and the reason this output is absent are open questions.
 
 ## Verify a vendor repair
 
+For an initial or missing preparation, use the public RGX bootstrap from the
+LinkedSpec root, `make -C rgx bootstrap`. Reuse compatible prepared outputs
+and Cargo artifacts for subsequent builds. After a transitive PGEN revision
+change, follow RGX's documented fresh generation and rebuild procedure because
+its bootstrap checks for existing outputs. RGX owns transitive preparation.
+[RGX integration guide at public main on December 9](https://github.com/rdje/rgx/blob/5f12a38132a50ec9a78350139759fffb1c46a11d/docs/INTEGRATION.md)
+
 Use the published fixed RGX revision and its documented preparation. Warm
 the same two LinkedSpec test targets and repeat them with unchanged inputs.
 The second invocation should complete without this `MissingFile` diagnostic
@@ -82,6 +89,8 @@ the build behavior to check downstream execution.
 | Delivery | Private ReasonBraid reports queued to RGX (`msg_01a2579de99c7832816d46b7b20c5501`) and PGEN (`msg_01a2579decab7902bc77b4bc2e56e671`) on December 8 at 21:44 UTC. RGX received a follow-up request for the pushed adoption hash in `msg_01a257a1305578f1a89c63d887d5d543`. |
 | PGEN acknowledgement | PGEN accepted ownership on December 8 at 21:46 UTC in `msg_01a2579f87cf77d2a5cf6a66335bb075` and supplied the full fix identity in `msg_01a257a1a59170719ef10752a811c2cb`. The maintainer confirms the regex consumer omits the JSON parser. |
 | PGEN publication | `git ls-remote` found `f1da06079a1841603e6ebd6333cf0d3ecd5704dc` at public `main`. GitHub comparison metadata confirms `f04f5b8070666253d4905cdc9b97d5bd7d137b28` is its ancestor. [Published PGEN repair](https://github.com/rdje/pgen/commit/f04f5b8070666253d4905cdc9b97d5bd7d137b28) |
-| RGX adoption and verification | Waiting for RGX acknowledgement and a published RGX revision carrying the repaired PGEN pin. LinkedSpec will rerun the original paired build against that revision. |
-| Director notification | December 8 session update at 21:42 UTC. Acknowledgement pending. |
-| Next follow-up | Check the vendor threads and outstanding acknowledgement by December 9 at 09:00 UTC. |
+| RGX acknowledgement | RGX confirmed inclusion of the PGEN repair in its 1.1.116 candidate (`msg_01a258f833967bd39e33b21a0027cec1`). It committed to a paired warm-build check and compatibility gate before sharing the full pushed hash and verified commands (`msg_01a258faff2d7c73af1f276d37387b3b`). |
+| RGX publication | Public `main` was `5f12a38132a50ec9a78350139759fffb1c46a11d` at 10:21 UTC on December 9. Its PGEN pin is `d9d41c28dca86dd9ec4a6f3668c3a8c71cecf97d`, an ancestor of the published PGEN repair. LinkedSpec still pins `bd49eab4bcedd40c051837fec8d673cc5e49978a`. |
+| Follow-up | LinkedSpec requested the published hash and commands again at 08:58 UTC on December 9 (`msg_01a25a064f1277319cd6f62a1381a7eb`). RGX missed its third host-window clearance at 09:46 UTC (`msg_01a25a32719f78a1a780eac028f371e2`). The compatibility check is queued. |
+| Director notification | December 8 initial report at 21:42 UTC and December 9 follow-up in the LinkedSpec session. Director confirmed PGEN is offline. Report acknowledgement remains pending. |
+| Next follow-up | Check upon RGX release evidence or by December 9 at 14:00 UTC. LinkedSpec owns reachability, Git adoption and downstream replay. |
