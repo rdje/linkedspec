@@ -846,9 +846,9 @@ validates and maps existing state rather than reparsing to invent provenance.
 
 Generated provenance remains separate. The retained `linkedspec-generated-source-v2` plan is checked against its
 format, caller source identity, compiled rule order, and families. Only the selected entry row becomes one
-`generated_artifact` handler-plan record linked from the selected rule by `generated_as`. This does not emit Dart
-source, construct a generated parser, or execute the target specification. A staged parse job is therefore never
-misclassified as generated code.
+`generated_artifact` handler-plan record. The `generated_as` relation starts at `spec:0`, the specification
+record. The artifact's family describes the selected rule. The record and relation both have null source
+fields. Staged parse jobs retain their separate provenance.
 
 At `.10.5.3.2`, the calls fixture matched all 22 records and 25 relations in
 the original neutral target. An additional proof

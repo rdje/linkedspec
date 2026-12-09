@@ -6,14 +6,15 @@ Verify rule-only semantic calls and generated-plan provenance on supported route
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.22.3.1 exposes the selected native plan in rule-only semantic queries.
+SESSION-STARTUP-READING.22.3.2 corrects the book's generated-plan relation owner and replays the example through Perl MCP.
 
 ## Next Action
 
-SESSION-STARTUP-READING.22.3 retains carrier and MCP verification. .80.2.1 retains RGX release replay.
+SESSION-STARTUP-READING.22.3 retains composed carrier and MCP verification. .80.2.1 retains RGX release replay.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.22.3.2 — Aligns the Dart book's plan relation with native and Perl MCP results.
 - SESSION-STARTUP-READING.22.3.1 — Exposes the selected native plan with six runtime paths verified by focused checks.
 - SESSION-STARTUP-READING.22.3.1.1 — Executes Perl repeated rules with only local regexes.
 - SESSION-STARTUP-READING.22.2 — Restores rule-only call records and preserves declared defaults.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.22.3 retains carrier and MCP verification. .80.2.1 retai
 - JULIA-STARTUP-READING.2.16.11.2.4 — Preserves exact sparse choice slot and selector provenance in emitted Perl.
 - JULIA-STARTUP-READING.2.16.11.2.1 — Retains the first Perl repeated child selector and its SDK evidence.
 - JULIA-STARTUP-READING.2.16.11.1 — Retains the first Dart repeated child selector and its observed slot.
-- JULIA-STARTUP-READING.2.16.10 — Runs repeated Perl AND LX without losing earlier completed groups.
 
 ## History
 

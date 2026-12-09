@@ -10,6 +10,18 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — correct the documented source of generated provenance
+
+The Dart paragraph entered at `72398d697`. Its projector and the current
+staging test use `spec:0`. For `Top` and `Child` in `graph.spec`, compare
+outgoing `generated_as` from the selected rule and from `spec:0`.
+The latter yields one handler plan, whose family is available through
+`list` with `record_kinds` set to `["generated_artifact"]`. Register each
+index and replay both requests through Perl MCP `tools/call` at source
+detail `none`. The decoded and stdio responses match the native replies.
+One book assertion failed before the edit. All 29 assertions, the exact Dart
+staging test and the HTML render pass afterward.
+
 ## 2026-12-09 — use compiled plan authority for rule-only specs
 
 The function registry no longer gates native plan projection. Perl and Dart

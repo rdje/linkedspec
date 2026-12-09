@@ -1,14 +1,14 @@
 # MEMORY
 
-- activation_commit: `c1bf93d23ffa4e381d5cc9abd63ec5e29c4fcf77` — clean activation for rule-only plan provenance.
-- latest_completed_leaf: `SESSION-STARTUP-READING.22.3.1`, subject `SESSION-STARTUP-READING.22.3.1: expose selected plans for rule-only specs`.
-- active_work_unit: `SESSION-STARTUP-READING.22.3` retains carrier and MCP verification of rule-only semantic records.
+- activation_commit: `da933e85d6c21ffc1738dddbc222816d2a1bc454` — clean activation for the plan-provenance book correction.
+- latest_completed_leaf: `SESSION-STARTUP-READING.22.3.2`, subject `SESSION-STARTUP-READING.22.3.2: clarify generated plan provenance in the book`.
+- active_work_unit: `SESSION-STARTUP-READING.22.3` retains composed carrier and MCP verification.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Verify rule-only calls and selected plan provenance in each supported carrier and MCP route. Check RGX after its window or by 18:00 UTC. .2.16.11.3.3 awaits the single-choice decision before lifecycle .27.3.
+- next_action: Prepare the required composed carrier and MCP checks. Resume product work while broad host verification is queued. Check for an RGX release by 18:00 UTC. .2.16.11.3.3 awaits the single-choice decision before lifecycle .27.3.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
-- host_coordination: .22.3.1 Rust 10 focused tests passed. LinkedSpec released its 16:28 UTC slot at 16:29 (`msg_01a25ba327fe7c23bbad5abfaa41c28f`). RGX is queued after ANVIL's short gap. PGEN is offline. The earlier canonical run ended without a receipt.
+- host_coordination: .22.3.1 Rust 10 focused tests passed. LinkedSpec released its slot at 16:29 UTC (`msg_01a25ba327fe7c23bbad5abfaa41c28f`). RGX missed 16:46 and moved to the tail (`msg_01a25bb2eede72608cae6ec435031d32`). PGEN is offline. The earlier canonical run ended without a receipt.
 - dependency_reuse: Both warm invocations recompiled after Cargo reported the same missing PGEN JSON parser. See `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`. PGEN published f04f5b807. The 16:00 UTC check found public RGX main still at 5f12a381, which references ancestor d9d41c28. RGX's current-pin gate precedes its 1.1.116 compatibility and warm-build checks, including DEFINE-in-lookbehind acceptance (`msg_01a25a97f4047de099acfdd52bc35453`, acknowledged `msg_01a25aa0df7073b39fd0bbe63a49b0e3`). RGX queues after LinkedSpec and will supply the pushed revision and commands. .80.2.1 owns downstream replay.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

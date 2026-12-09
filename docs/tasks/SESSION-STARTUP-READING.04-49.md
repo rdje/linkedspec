@@ -332,9 +332,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Six public A/B pairs, paired Perl and Rust fixture scope, neutral model and book.
   Canonical trigger: .22.3 supported-route and public closure.
   Claim verification: none: Exact finite query comparisons.
-  Goal: Bound the native and frozen-model impact of the empty-function early return.
-  Acceptance: Reproduce six public routes and bound exact fixture changes.
-  Verification: Six compiled 0/5 pairs, graph/runtime witnesses and neutral 20/22/128 pass. Earlier Lua and complete intake evidence remains in `226f9dacb:docs/tasks/SESSION-STARTUP-READING.04-49.md` under .22.1.
+  Goal: Bound the empty-function gate across six native routes.
+  Verification: `226f9dacb:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .22.1.
   Commit: `SESSION-STARTUP-READING.22.1: bound rule-only call projection impact`.
 - ID: `SESSION-STARTUP-READING.22.2`
   Status: `done`
@@ -344,12 +343,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Native rule-only and unused-function queries, exact graph/runtime model and direct shape and privacy controls.
   Canonical trigger: .22.3.
   Claim verification: none: Exact finite semantic contract.
-  Verification: Native and neutral 20/22/128 pass. Complete acceptance and checklist: `16282340f:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .22.2.
+  Verification: `16282340f:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .22.2.
   Commit: `SESSION-STARTUP-READING.22.2: project rule calls without user functions`.
 - ID: `SESSION-STARTUP-READING.22.3`
   Status: `active`
   Goal: Close carriers, MCP and public teaching after .22.3.1.
-  Children: .22.3.1 native plan repair.
+  Children: .22.3.1 native plan, .22.3.2 book and MCP example.
   Acceptance: Recompose exact native, serialized/reconstructed, generated/emitted, and MCP behavior where
     supported. Preserve unchanged transport/security contracts and reject stale missing-record expectations.
     Update governed book examples and ownership facts; complete the required canonical closeout.
@@ -359,20 +358,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `done`
   Activation commit: `c1bf93d23ffa4e381d5cc9abd63ec5e29c4fcf77`.
   Goal: Publish the selected v2 plan for rule-only sources after .22.3.1.1.
-  Acceptance: Preserve failure, privacy and existing digests.
   Verification tier: `focused`
   Focused checks: Native plans, graph/runtime/privacy and exact book.
   Canonical trigger: .22.3.
   Claim verification: none: Exact finite behavior.
-  Verification: Dart RED3. Native, neutral and book PASS.
+  Verification: `da933e85d:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .22.3.1.
   Commit: `SESSION-STARTUP-READING.22.3.1: expose selected plans for rule-only specs`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Dart graph/runtime/privacy RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** Projectors gated plans on functions.
-  - [x] **FIX** Emit the selected plan.
-  - [x] **ADDRESSED (verified)** Native checks and `cargo test` PASS.
-  - [x] **NO REGRESSION** Exact digests, privacy and failure.
-  - [x] **LOCKSTEP** Book and model.
 - ID: `SESSION-STARTUP-READING.22.3.1.1`
   Status: `done`
   Activation commit: `16282340f426b6e88852d0b93148b8bf2da00f21`.
@@ -385,6 +376,16 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: 17 RED. Focused 154 and book 14 pass. Dart cursors agree.
   Commit: `SESSION-STARTUP-READING.22.3.1.1: execute Perl repeated choices with only regexes`.
   Checklist: `c1bf93d:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .22.3.1.1.
+- ID: `SESSION-STARTUP-READING.22.3.2`
+  Status: `done`
+  Activation commit: `da933e85d6c21ffc1738dddbc222816d2a1bc454`.
+  Goal: Correct the plan relation's spec owner in the Dart book.
+  Verification tier: `focused`
+  Focused checks: Native rule-only plan, Perl MCP and rendered book.
+  Canonical trigger: .22.3.
+  Claim verification: none: Exact query identity.
+  Verification: `72398d697` introduced the false rule owner. Book RED1, native/MCP 29, Dart 1 and render PASS.
+  Commit: `SESSION-STARTUP-READING.22.3.2: clarify generated plan provenance in the book`.
 - ID: `SESSION-STARTUP-READING.23`
   Status: `pending`
   Goal: Preserve honest compilation-failure decision and explanation evidence.

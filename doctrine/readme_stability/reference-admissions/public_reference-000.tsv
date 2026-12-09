@@ -41,7 +41,7 @@ docs/linkedspec-book/src/public-api/integration-rust.md	SESSION-STARTUP-READING.
 docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b707048024addf7702807fcc36d20c9d074ce1e25802c188c534a01e3e11fe2f
 docs/linkedspec-book/src/public-api/native-spec-loading.md	LUA-STARTUP-READING.2.1.15	eddbf32de00f16c72f0332d8f01a0b5118760b5beadd34502c1e83cfc48a8124
 docs/linkedspec-book/src/public-api/plugin-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fe00a325064037455df8ffcdc611d5838df9001c5783a350c7900b1ab62ccff9
-docs/linkedspec-book/src/public-api/semantic-introspection.md	SESSION-STARTUP-READING.22.3.1	b7b5c28b017e30da7c70cc05a8218f51100e5385c4ae06c9d4a8e098a5d7c6c3
+docs/linkedspec-book/src/public-api/semantic-introspection.md	SESSION-STARTUP-READING.22.3.2	650abedab4f9b756b0e6eb02d6c5618fed44f3c3101a4207bcafe668310958e0
 docs/linkedspec-book/src/public-api/trace-api.md	PERL-TRACE-UNICODE-SINK.1	d516c325f2befdd0e2820d5734f6fce36cc332b04f0eb2703197f1168d81b5d6
 docs/linkedspec-book/src/specs-and-corpora/ebnf-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e74d2266f2c28d1a5425a94c60718548eb26cc83ed700fe4478cd23593ab1868
 docs/linkedspec-book/src/specs-and-corpora/lispish-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	06cc2056aaddd80631878f99b75922c062f3e441562eed9233592cbae60d3c55
