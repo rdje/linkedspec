@@ -387,21 +387,27 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: `72398d697` introduced the false rule owner. Book RED1, native/MCP 29, Dart 1 and render PASS.
   Commit: `SESSION-STARTUP-READING.22.3.2: clarify generated plan provenance in the book`.
 - ID: `SESSION-STARTUP-READING.23`
-  Status: `pending`
-  Goal: Preserve honest compilation-failure decision and explanation evidence.
+  Status: `done`
+  Activation commit: `66869572923b06f64f03e5fd0825e3cbe7a8c9e9`.
+  Goal: Preserve Perl compiler diagnostics and classify missing dependencies only with evidence.
   Dependencies: `.3`/`.4`/`.5`.
-  Acceptance: Retain the already-correct recognition_token_escape diagnostic code and message while
-    replacing its fabricated dependency_resolution decision/dependency_target_missing explanation.
-    Keep genuine unknown-rule diagnostics correct, avoid uninitialized blank-target warnings, use honest
-    fallback for unclassified failures, and preserve exact source evidence across native/generated/MCP routes.
-    Extend the actual failure-class matrix and synchronize the book and existing authority records.
-  Verification: `pending` — `.3.2.44` refines .31 with two exact public Get/query controls: the original
-    diagnostic code/message survive, but unrelated failure gets a false dependency decision/explanation
-    and an undefined-target warning. The bare missing-rule control retains correct code, span, and explanation.
-    .3.3.32 Rust missing-rule and out-of-range-slot controls retain correct distinct diagnostics; the
-    latter is caught by resolve_selector before slot-failure normalization. Token-use acceptance is .68.
-  Julia .1.28 controls: bare Missing preserves native bare_edge_target_undefined and truthful unknown_rule_reference/source/dependency evidence; Child[9] preserves regex_slot_index_out_of_range/resolve_selector and exact authored source without a fabricated decision. The selector guard precedes failure normalization. Exact67-assertion controls live in docs/knowledge/julia-semantic-static-correlation-gaps.md; no Perl repair or full failure-class closure is claimed.
-  Commit: `pending`
+  Acceptance: Retain exact diagnostics, missing-rule evidence and source policy. Omit unsupported explanations
+    and blank-target warnings. Verify native, failed generated emission and MCP; synchronize the book.
+  Verification tier: `focused`
+  Focused checks: Perl Get, semantic projection and query, failed emission and decoded MCP.
+  Canonical trigger: .22.3 composed semantic routes and the next push boundary.
+  Claim verification: none: Exact failure envelopes.
+  Intake: `668695729:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .23, preserves all prior controls.
+  Verification: RED13. Perl 17 groups, Get/emission/MCP 17 assertions, neutral 20/22/128 and book PASS.
+  Engineering notes rollover 4909 matches the committed source and indexed reader.
+  Commit: `SESSION-STARTUP-READING.23: preserve Perl compilation failure evidence`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Get locates the failure in Child, while the index names Top.
+  - [x] **ROOT CAUSE (WHY + WHERE)** SemanticStaticProjection.pm always emitted a dependency explanation.
+  - [x] **FIX** Match the compiler rule and require a typed missing dependency.
+  - [x] **ADDRESSED (verified)** `LinkedSpec::Get`, emission and decoded MCP agree.
+  - [x] **NO REGRESSION** Exact missing-rule span and neutral responses pass.
+  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.24`
   Status: `pending`
   Goal: Preserve the caller's Perl exception state while evaluating lazy trace detail callbacks.

@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — preserve the cause of Perl compilation failures
+
+Semantic diagnostics use the compiler's identified rule and report a
+missing dependency only when the compiler supplies that cause. Known
+diagnostic excerpts and the genuine missing-rule explanation are preserved.
+
 ## 2026-12-09 — clarify the generated plan's provenance
 
 The Dart book identifies `spec:0` as the source of `generated_as` and

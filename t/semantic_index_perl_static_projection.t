@@ -138,6 +138,74 @@ subtest 'failed compilation normalizes the portable diagnostic and explanation e
  is_deeply($actual, $wanted, 'failed rule intent, unknown-rule diagnostic, decision, explanation, and source evidence are exact');
 };
 
+subtest 'unrelated failures retain only supported diagnostic evidence' => sub {
+ my $nested_escape = <<'SPEC';
+Top::
+ /x/ -> Child { return(call(Child)) }
+Child::
+ I {
+ tx = recognition_checkpoint()
+ matched = recognize_once(tx, call(Leaf))
+ recognition_rollback(tx)
+ return(tx)
+ }
+ /never/
+Leaf::
+ /c/
+SPEC
+ my @failures = (
+  {
+   source => $nested_escape,
+   code => 'recognition_token_escape',
+   message => 'Recognition transaction policy rejected the compiled rule table',
+   rule_id => 'rule:Child',
+  },
+  {
+   source => "Top::AND\n Child[second]\nChild:\n /a/\n second=/b/\n",
+   code => 'bare_edge_index_requires_action',
+   message => "Indexed bare edge in AND rule 'Top' requires explicit action ownership",
+   rule_id => 'rule:Top',
+   excerpt => 'Child[second]',
+  },
+  {
+   source => "Top::\n /x/ -> Missing { return(1) }\n",
+   code => 'compilation_failed',
+   message => 'Final descriptor assembly failed',
+   rule_id => 'rule:Top',
+  },
+  {
+   source => '',
+   code => 'no_rules_defined',
+   message => 'Spec file must define at least one rule',
+  },
+ );
+ for my $failure (@failures) {
+  subtest $failure->{code} => sub {
+   my ($index, undef, $stderr) = capture_index(
+    source => $failure->{source}, logical_name => 'failure.spec', ceiling => 'text',
+   );
+   my $projection = materialize_sources($index->_static_projection);
+   my ($diagnostic) = grep { $_->{kind} eq 'diagnostic' } @{$projection->{records}};
+   my @rule_ids = defined($failure->{rule_id}) ? ($failure->{rule_id}) : ();
+
+   is($projection->{snapshot}{state}, 'failed_compilation', 'compilation failed');
+   is($diagnostic->{facts}{code}, $failure->{code}, 'retains the diagnostic code');
+   is($diagnostic->{facts}{message}, $failure->{message}, 'retains the diagnostic message');
+   is_deeply($diagnostic->{facts}{fields}, @rule_ids ? { rule_id => $rule_ids[0] } : {},
+    'diagnostic names only a known failing rule');
+   is($diagnostic->{source} && $diagnostic->{source}{excerpt}, $failure->{excerpt},
+    'retains the exact diagnostic excerpt when available');
+   is_deeply([map { $_->{id} } grep { $_->{kind} eq 'rule' } @{$projection->{records}}],
+    \@rule_ids, 'retains the authored rule for the failure');
+   is_deeply([map { $_->{to_id} } grep { $_->{kind} eq 'diagnoses' } @{$projection->{relations}}],
+    \@rule_ids, 'diagnoses an authored rule only when its identity is known');
+   is_deeply([grep { $_->{kind} =~ /\A(?:decision|explanation_step|generated_artifact)\z/ } @{$projection->{records}}],
+    [], 'has no dependency explanation or generated artifact for this failure');
+   is($stderr, '', 'emits no projection warning');
+  };
+ }
+};
+
 subtest 'projection copies are immutable and contain no host compiler objects' => sub {
  my $source = read_bytes("$Bin/../capability_conformance/semantic_introspection/graph.spec");
  my ($index) = capture_index(

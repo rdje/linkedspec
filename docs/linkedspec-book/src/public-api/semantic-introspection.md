@@ -129,11 +129,11 @@ default entry gives `and_acode_seq`. Selecting `Child` gives `rep_acode`. The re
 
 ### Diagnostics — inspect failed compilation
 
-A language error still yields an immutable `failed_compilation` snapshot. List its portable diagnostic records
-with `{"operation":"list","record_kinds":["diagnostic"]}`. The response remains a successful semantic query
-(`ok: true`) whose record carries stable stage, code, severity, message, and fields. Malformed query envelopes
-instead return `ok: false` with response diagnostics; transport or host exceptions are not substituted for either
-semantic case.
+A language error yields an immutable `failed_compilation` snapshot. List its portable diagnostics with
+`{"operation":"list","record_kinds":["diagnostic"]}`. The query returns `ok: true` with the diagnostic's code,
+stage, severity and fields. Source policy governs the message. Perl explains confirmed missing-rule failures.
+A recognition transaction error identifies the failing rule when the compiler supplies it.
+Malformed query envelopes return `ok: false` with response diagnostics.
 
 ### Explain — ask why a decision was made
 

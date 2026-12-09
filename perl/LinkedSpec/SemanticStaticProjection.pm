@@ -333,17 +333,20 @@ sub _build_failed {
  my @sections = @{$args{scan}{rules}};
  my %sections = map { $_->{label} => $_ } @sections;
  my $error = ref($args{compilation_error}) eq 'HASH' ? $args{compilation_error} : {};
- my $selection_failed = ($error->{code} // '') eq 'entry_rule_not_found';
+ my $error_code = $error->{code} // 'compilation_failed';
+ my $selection_failed = $error_code eq 'entry_rule_not_found';
  my @labels = $selection_failed
   ? @{$args{descriptor}{meta}{definition_order}}
   : map { $_->{label} } @sections;
- my $label = defined($error->{rule_label}) && length($error->{rule_label})
-  ? $error->{rule_label}
-  : $labels[0];
- my $section = defined($label) ? $sections{$label} : undef;
- my $rule_id = defined($label) ? _rule_id($label) : 'rule:unknown';
+ my ($failed_rule) = grep { defined($_) && exists($sections{$_}) }
+  $error->{rule_label}, $error->{rule};
+ my $label = $failed_rule // $labels[0];
+ my $section = defined($failed_rule) ? $sections{$failed_rule} : undef;
+ my $rule_id = defined($failed_rule) ? _rule_id($failed_rule) : undef;
  my $target = $error->{target};
- my $missing_member = _find_target_member($section, $target);
+ my $target_member = _find_target_member($section, $target);
+ my $missing_dependency = $error_code eq 'bare_edge_target_undefined'
+  && defined($rule_id) && defined($target) && length($target);
  my (@records, @relations);
  my %source_refs;
 
@@ -362,11 +365,12 @@ sub _build_failed {
   },
  );
  push @records, _source_record();
- my @retained_labels = $selection_failed ? @labels : ($label);
+ my @retained_labels = @labels;
+ @retained_labels = defined($label) ? ($label) : () unless $selection_failed;
  foreach my $order (0 .. $#retained_labels) {
   my $retained = $retained_labels[$order];
-  my $retained_id = defined($retained) ? _rule_id($retained) : 'rule:unknown';
-  my $authored = defined($retained) ? ($sections{$retained} || {}) : {};
+  my $retained_id = _rule_id($retained);
+  my $authored = $sections{$retained} || {};
   my $header_facts = _header_facts($authored->{header_text} // '');
   my $header_source = _register_source(
    \%source_refs, "source_ref:$retained_id", $authored->{header}, \%args,
@@ -374,7 +378,7 @@ sub _build_failed {
   my $ownership = 'none';
   if ($selection_failed) {
    $ownership = _neutral_ownership($args{descriptor}{spec}{$retained}{meta}{edge_ownership});
-  } elsif (ref($missing_member) eq 'HASH') {
+  } elsif (ref($target_member) eq 'HASH') {
    $ownership = $header_facts->{family} eq 'and' ? 'blind' : 'action';
   }
   push @records, _record(
@@ -398,19 +402,16 @@ sub _build_failed {
  my $diagnostic_source = _register_source(
   \%source_refs,
   "source_ref:$diagnostic_id",
-  ref($missing_member) eq 'HASH' ? $missing_member->{range} : undef,
+  ref($target_member) eq 'HASH' ? $target_member->{range} : undef,
   \%args,
  );
- my $missing_id = defined($target) ? _rule_id($target) : 'rule:unknown';
- my $portable_code = ($error->{code} // '') eq 'bare_edge_target_undefined'
-  ? 'unknown_rule_reference'
-  : ($error->{code} // 'compilation_failed');
- my $message = $portable_code eq 'unknown_rule_reference'
+ my $portable_code = $missing_dependency ? 'unknown_rule_reference' : $error_code;
+ my $message = $missing_dependency
   ? "Rule $label references unknown rule $target."
   : ($error->{summary} // 'Spec compilation failed.');
- my $fields = { rule_id => $rule_id };
- if ($portable_code eq 'unknown_rule_reference') {
-  $fields->{missing_rule_id} = $missing_id;
+ my $fields = defined($rule_id) ? { rule_id => $rule_id } : {};
+ if ($missing_dependency) {
+  $fields->{missing_rule_id} = _rule_id($target);
  } elsif ($selection_failed) {
   $fields = { entry_rule => $error->{entry_rule} };
  }
@@ -432,9 +433,11 @@ sub _build_failed {
 
  push @relations, _relation('contains', 'spec:0', 'source:0', 0, undef, []);
  push @relations, _relation('contains', 'spec:0', $diagnostic_id, 1, $diagnostic_source, []);
+ push @relations, _relation('diagnoses', $diagnostic_id, $rule_id, 0, $diagnostic_source, [])
+  if defined($rule_id) && !$selection_failed;
  return {
   snapshot => $args{snapshot}, source_refs => \%source_refs, records => \@records, relations => \@relations,
- } if $selection_failed;
+ } unless $missing_dependency;
 
  my $decision_id = "decision:compile:$rule_id";
  push @records, _record(
@@ -462,7 +465,6 @@ sub _build_failed {
   },
  );
 
- push @relations, _relation('diagnoses', $diagnostic_id, $rule_id, 0, $diagnostic_source, []);
  push @relations, _relation('explained_by', $decision_id, $explanation_id, 0, $diagnostic_source, [$diagnostic_id]);
 
  return {

@@ -2,6 +2,8 @@
 
 December 9 frontier. Focused checks cover indexed child entry in Dart, Perl and Julia, Perl empty repeated actions and regex-only repeated choices, Rust ordered maxima and Julia action source correlation. `SESSION-STARTUP-READING.22.2` restores native rule-only call records. `.22.3.1` exposes the selected native plan, and `.22.3` owns carrier and MCP verification. Lifecycle canonical proof awaits the single-choice return decision. RGX publication and downstream warm-build replay remain open.
 
+`SESSION-STARTUP-READING.23` preserves the compiler's actual failing rule and dependency evidence in Perl semantic queries.
+
 December 7 frontier. The long-string, fluent edge and function grammar repairs have canonical proof. `SUPPORTING-SOURCE-READING.2.16.2` adopts the published [RGX recursive match fix](docs/upstream/rgx/class-before-recursive-body/README.md) and retires the temporary Rust matcher. Dart `.2.21.1` and Julia `.2.1.1`, `.2.2.1`, `.2.4.1`, `.2.5.1`, `.2.5.3`, `.2.6.1`, `.2.7.1`, `.2.10.1`, `.2.11.1`, `.2.12.1`, `.2.13.1` and `.2.13.3` pass focused checks. `JULIA-STARTUP-READING.2.16.1` follows for mixed regex-slot correlation.
 
 November29 frontier. Julia suffix2.19, compact arguments2.20 and regex braces2.21 have supported-route admission. Rust .97 fixes ordinary suffixes. Lua .2.2.2 verifies the complete component on PUC 5.4.8 and LuaJIT. Lua .2.8.25 repairs prefix positions and makes the classifier an offline build output. Invocation active-path validation is next. Independent carrier verification retains its task owners.

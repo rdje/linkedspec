@@ -5,11 +5,13 @@ answers:
   - "why does recognition_token_escape appear as dependency_target_missing in Perl semantics"
   - "why is a failed Perl semantic dependency diagnostic target blank"
   - "which task preserves actual compilation failures in semantic projection"
+  - "how does Perl semantic projection identify the failing rule in a recognition transaction"
 date: 2026-09-06
 status: dated diagnostic evidence; repair state belongs to the owning task-tree
 tags: ["startup-reading","perl","semantic","diagnostics"]
 evidence: "SESSION-STARTUP-READING.31 preserves the recorded Toolbox/source controls at reading baseline baeb984e36a94a15951cd23d4c52def5064cdaca. The owning task is SESSION-STARTUP-READING.23. No implementation repair or whole-project signoff is claimed."
 reverify:
+  - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/semantic_index_perl_static_projection.t t/semantic_index_perl_query.t"
   - "git diff baeb984e36a94a15951cd23d4c52def5064cdaca -- perl/LinkedSpec/SemanticStaticProjection.pm"
   - "sed -n '314,345p' perl/LinkedSpec/SemanticStaticProjection.pm"
   - "sed -n '392,432p' perl/LinkedSpec/SemanticStaticProjection.pm"
@@ -79,3 +81,18 @@ regex_slot_index_out_of_range/resolve_selector in native/projected diagnostics,
 with exact authored source and no decision/explanation rows. Its selector guard
 precedes the broader normalization branch. These are positive Julia controls
 under startup .23, not a Perl repair or complete failure-class census.
+
+## December 9 Perl repair
+
+The compiler reports the recognition policy's rule in `rule` and RuleIR's
+rule in `rule_label`. The semantic projector uses either when it matches an
+authored rule. An indexed blind edge to a declared `Child[second]` retains
+its ownership diagnostic and exact excerpt. A recognition escape in
+`Child` keeps that rule's identity. Unclassified failures retain the native
+message and available rule provenance. An empty spec has a diagnostic and
+its source record.
+
+Only a structured `bare_edge_target_undefined` with an authored failing
+rule and concrete target supplies dependency-resolution evidence. The
+neutral missing-rule fixture retains its exact diagnostic and explanation.
+Startup .23 owns this focused repair, and .22.3 retains composed verification.
