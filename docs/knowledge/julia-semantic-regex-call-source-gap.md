@@ -1,20 +1,37 @@
 ---
 id: julia-semantic-regex-call-source-gap
-title: Julia semantic calls can cite grouped or whitespace-prefixed regex text
+title: Julia correlates semantic call and binding sources within the parsed action
 answers:
   - can Julia semantic call source point into a regex matcher
   - why does a grouped regex steal the Julia semantic trim call source
   - which task fixes Julia semantic regex call source correlation
   - does Julia semantic projection retain calls inside arrays
   - does Julia reproduce semantic false arity acceptance or repeated binding identities
-date: 2026-09-11
-status: confirmed public query counterexamples; repair pending behind startup prerequisites
+  - how does Julia retain separate call sources for two actions on one line
+date: 2026-12-09
+status: focused repair complete; supported-route and public admission remain .2.15.2
 tags: [julia, semantic-introspection, source-correlation, regex, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.26 reads SemanticCallProjection1012-1526, SemanticCompilationOutcome1-472 and SemanticIndex1-513 at clean 0a7d2cdf26542c674831b988d1e774ef586bc37b. Twelve public-query and separate typed/runtime controls pass92 diagnostic assertions, confirming three wrong call/binding source cases. Repair .2.15.1/.2 owns implementation and supported-route/public proof."
-reverify: "Run the two managed blocks below; bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py."
+reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no -e 'using LinkedSpecJulia, JSON3, Test; include(\"julia/test/semantic_index_call_core_test.jl\")'"
 ---
 
-## Confirmed source mismatch
+## Current action source authority
+
+`JULIA-STARTUP-READING.2.15.1` records each parsed edge's attached source extent
+as scalar columns in the same private parser sidecar as the regex columns. The
+semantic projector converts the extent to UTF-8 bytes before correlating typed
+calls. This excludes the matcher, neighboring edges and trailing comments.
+Grouped targets share their own attached action. Multiline and fluent
+continuation calls preserve their original source columns.
+
+The focused checks reproduce 50 source mismatches and one projection error
+before the fix. The seven affected test groups then pass 983 assertions total.
+The exact book query returns `trim(" é ")` for both call and binding at bytes
+72–84 with line 4, columns 31–42. Separate execution returns `"é"`.
+Carrier and transport recurrence remain .2.15.2. Aggregate bindings and the
+empty-function guard retain their separate owners.
+
+## September 11 source mismatch
 
 The caller supplies an unused function, bypassing the separate
 [[semantic-rule-calls-empty-function-gate]], and a Top self-edge whose action is
@@ -74,7 +91,10 @@ Neutral semantic validation remains six fixture groups, twenty exact queries,
 success does not cover the three wrong-source cases. Production source remains
 identical to baseline baeb984e36a94a15951cd23d4c52def5064cdaca.
 
-## Exact managed reproduction
+## Historical managed reproduction
+
+This reproduction asserts the original defect. The repaired build uses the
+current check in the header.
 
 ```bash
 bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no - <<'JL'

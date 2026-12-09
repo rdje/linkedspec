@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — locate Julia calls within the attached action
+
+Julia semantic queries cite the exact call and binding source inside each
+attached action, including on lines with a grouped matcher or multiple edges.
+
 ## 2026-12-09 — finalize Rust ordered regex repetition at the maximum
 
 Rust ordered regex loops enter E at a completed maximum. A zero upper bound

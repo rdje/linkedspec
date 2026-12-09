@@ -48,7 +48,7 @@ function parse_spec_with_user_function_definition_asts(
     return _parse_spec_with_user_function_definition_asts(source, definition_nodes, source_id, trace, nothing)
 end
 
-function _parse_spec_with_user_function_definition_asts(source, definition_nodes, source_id, trace, regex_columns)
+function _parse_spec_with_user_function_definition_asts(source, definition_nodes, source_id, trace, source_locations)
     source_text = String(source)
     nodes = collect(definition_nodes)
     scope = trace === nothing ? nothing : enter_trace_scope!(
@@ -65,7 +65,7 @@ function _parse_spec_with_user_function_definition_asts(source, definition_nodes
             trace = trace,
         )
         rule_spec = _parse_spec_with_trace(
-            projection.stripped_source, String(source_id), trace, regex_columns,
+            projection.stripped_source, String(source_id), trace, source_locations,
         )
         spec = SpecFile(
             source_id = rule_spec.source_id,

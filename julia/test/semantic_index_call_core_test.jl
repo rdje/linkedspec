@@ -254,6 +254,76 @@ Done:
         ]["excerpt"] == "fn normalize(value) { return(trim(\"é\")) }"
     end
 
+    @testset "rule calls and bindings use the authored action occurrence" begin
+        function check_action_source(projection, owner, source, rhs)
+            start_byte = first(findfirst(rhs, source)) - 1
+            prefix = String(Vector{UInt8}(codeunits(source)[1:start_byte]))
+            start_column = length(last(split(prefix, '\n'; keepempty = true))) + 1
+            for record_id in ("call:$owner:0", "binding:$owner:value:0")
+                record = _semantic_call_core_record(projection, record_id)
+                source_ref = projection["source_refs"][record["source"]]
+                span = source_ref["span"]
+                @test source_ref["excerpt"] == rhs
+                @test span["start_byte"] == start_byte
+                @test span["end_byte"] == start_byte + ncodeunits(rhs)
+                @test span["start_column"] == start_column
+                @test span["end_column"] == start_column + length(rhs)
+            end
+        end
+
+        preface = "fn unused(value) { return(value) }\n# préface\n"
+        rhs = "trim(\"é trim(x)\")"
+        for (regex, comment) in [
+            ("/trim(x)/", ""),
+            ("/(trim(x))/", ""),
+            ("/(?:trim(x))/", ""),
+            ("/ trim(x)/", ""),
+            ("needle=/(trim(x))/", ""),
+            ("/x/", " # trim("),
+        ]
+            @testset "$regex $comment" begin
+                source = preface * "Top::\n $regex -> Top { value = $rhs; return(value) }$comment\n"
+                projection = LinkedSpecJulia._semantic_static_projection_for_testing(
+                    _semantic_call_core_index(source),
+                )
+                check_action_source(projection, "edge:rule:Top:0", source, rhs)
+            end
+        end
+
+        left_rhs = "trim(\" é left \")"
+        right_rhs = "trim(\" right \")"
+        source = preface * (
+            "Top::| /x/ -> Left { value = $left_rhs; return(value) } " *
+            "/y/ -> Right { value = $right_rhs; return(value) }\n" *
+            "Left: /x/\nRight: /y/\n"
+        )
+        projection = LinkedSpecJulia._semantic_static_projection_for_testing(
+            _semantic_call_core_index(source),
+        )
+        check_action_source(projection, "edge:rule:Top:0", source, left_rhs)
+        check_action_source(projection, "edge:rule:Top:1", source, right_rhs)
+
+        source = preface * """
+Top::
+ /(trim(x))/ -> Top {
+   value = $rhs
+   return(value)
+ }
+"""
+        projection = LinkedSpecJulia._semantic_static_projection_for_testing(
+            _semantic_call_core_index(source),
+        )
+        check_action_source(projection, "edge:rule:Top:0", source, rhs)
+
+        fluent = "return(trim(\"é\"))"
+        source = preface * "Top::\n /x/ -> Top\n .$fluent # trim(\n"
+        projection = LinkedSpecJulia._semantic_static_projection_for_testing(
+            _semantic_call_core_index(source),
+        )
+        fluent_call = _semantic_call_core_record(projection, "call:edge:rule:Top:0:0")
+        @test projection["source_refs"][fluent_call["source"]]["excerpt"] == fluent
+    end
+
     @testset "nested duplicate calls retain occurrence identity" begin
         source = """fn normalize(value) { return(trim(value)) }
 

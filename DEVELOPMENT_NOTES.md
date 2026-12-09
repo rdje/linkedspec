@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — correlate Julia calls within parsed source extents
+
+The private parser sidecar retains each edge's scalar extent. The semantic
+projector scans only the attached source and preserves UTF-8 byte and scalar
+column coordinates. Seven focused Julia groups pass 983 assertions after
+the recorded wrong-source and trailing-comment failures. The exact book
+query and separate execution agree. Carrier closeout remains .2.15.2.
+
 ## 2026-12-09 — check Rust ordered bounds before entering the matcher
 
 Native and generated-plan regex execution apply the same bound check before

@@ -1051,10 +1051,14 @@ function _semantic_call_action_owners(
                     "Compiled action owner has unresolved typed contracts",
                     owner_id,
                 ))
+                edge.action_source === nothing && throw(_semantic_call_correlation_error(
+                    "Compiled action owner has no authored action source",
+                    owner_id,
+                ))
                 push!(owners, _SemanticCallActionOwner(
                     owner_id,
                     payload.action_ast,
-                    member.range,
+                    edge.action_source,
                 ))
             end
         end

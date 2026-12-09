@@ -2092,12 +2092,12 @@ are helper authorities for this target. The emitted signature supports both nati
 rest parameter with unbounded maximum arity. Function return, call argument/return, binding value, edge value, and
 rule value shapes use a conservative fixed point; unsupported expressions remain `unknown`.
 
-Raw authored text owns location, not meaning. A bounded scanner correlates typed preorder to occurrences inside
-the exact function body or action member. It ignores escaped quoted strings and ActionIR regex literals while
-balancing call parentheses. This matters because `/trim(fake())/i` before a real `trim(value)` must not steal the
-typed call's source reference. The copied source map then emits zero-based UTF-8 byte spans and one-based line/
-Unicode-scalar columns. Interleaved `é`, duplicate nested calls, and regex-contained call-looking text retain exact,
-distinct evidence.
+The rule parser records the authored extent of each attached action. A bounded scanner correlates typed
+preorder to occurrences within that extent or the exact function body. The action extent excludes the rule's
+matchers, neighboring actions and trailing comments. The scanner preserves escaped strings and ActionIR regex
+literals while balancing call parentheses. The copied source map emits zero-based UTF-8 byte spans and one-based
+line and Unicode-scalar columns. Interleaved `é` and duplicate nested calls retain exact, distinct evidence.
+Calls and their binding records cite the same authored RHS when the binding has a direct call.
 
 The retained projection stays recursively immutable and host-free; the underscore-only proof materializer returns
 fresh detached plain JSON. No public call accessor, records API, query, runtime observation, path, compiler AST/IR,

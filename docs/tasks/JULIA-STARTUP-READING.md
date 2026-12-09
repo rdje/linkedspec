@@ -1435,22 +1435,35 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: Shared DART-STARTUP-READING.2.17.3.
 
 - ID: `JULIA-STARTUP-READING.2.15`
-  Status: `pending`
+  Status: `active`
   Goal: Correlate calls with their typed action source.
   Dependencies: Startup .3/.4/.5 and .1.26.
   Evidence: Twelve cases and 92 assertions in `docs/knowledge/julia-semantic-regex-call-source-gap.md`.
   Children: .1 repair and .2 carrier/public proof.
   Acceptance: Preserve nested call order, exact byte/scalar source and frozen fixtures while excluding unrelated text.
-  Verification: `pending` repair.
+  Verification: .1 passes focused checks. .2 retains the supported-route and canonical proof.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.15.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `6d8c5f211acb8f05c51be7fdcdb3829e9509ae8f`.
+  Verification tier: `focused`
+  Focused checks: Call, staged, static graph, source and compact Julia tests. Exact public book query and runtime replay.
+  Canonical trigger: .2.15.2 carrier and transport closure.
+  Claim verification: none: Exact source and behavior assertions.
   Goal: Repair Julia semantic call and binding source correlation.
   Dependencies: Startup prerequisites and .1.26 committed.
+  Evidence: Named and grouped matchers steal calls. A trailing comment can abort projection. Two actions on one member line cite the first edge's call.
   Acceptance: Exact RHS byte/scalar spans across matcher, string and comment decoys. Preserve nested/repeated calls, function and edge ownership and the ordinary /trim(x)/ control.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: 50 source REDs and one projection error. 983 focused assertions pass. The book returns UTF-8 bytes 72–84 for both records and é in native execution.
+  Commit: `JULIA-STARTUP-READING.2.15.1: bound Julia call sources to the parsed action`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Queries cite matcher text or the preceding edge and can reject a trailing comment.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — SemanticCallProjection scans the complete member for each action.
+  - [x] **FIX** — Retain edge action extents in the parser sidecar and correlate within them.
+  - [x] **ADDRESSED (verified)** — Exact call and binding offsets, Unicode columns and public query pass.
+  - [x] **NO REGRESSION** — Plain match, duplicate/nested calls, multiline actions, continuation and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge retain the example and separately owned limits.
 
 - ID: `JULIA-STARTUP-READING.2.15.2`
   Status: `pending`
@@ -3111,7 +3124,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.15.1` | `pending` | Repair Julia source correlation while .2.16.11.3.3 awaits a decision. |
+| 1 | `JULIA-STARTUP-READING.2.16.11.3.3` | `pending` | Resolve the default result for an empty single-choice action. |
 
 ## Decisions
 
@@ -3148,6 +3161,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - Source repairs retain startup prerequisites; those dependencies do not block source reading.
 
 ## Verification Log
+
+- `2026-12-09` .2.15.1: 50 REDs and one error, then 983 focused passes. Book query returns the exact RHS span.
 
 - `2026-12-09` .2.16.11.3.2: Six value REDs and 115 focused GREEN groups. Exact emitted bbn yields [null] at 3.
 
@@ -3245,11 +3260,9 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - `2026-09-11` .1.19: Julia reached 19/52 reading groups. Exact verification is in `d3b25da504ee:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 - `2026-09-11` .1.18: Julia reached 18/52 reading groups. Exact verification is in `d3b25da504ee:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 - `2026-09-11` .1.17–.1.14: Exact verification entries remain in `7b7ead9e65b2:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
-- `2026-09-11` .1.13: Julia .1.13 reads Interpreter116-1615: 13/52 groups, 17,925 fragments /694,012 bytes and twenty-two complete files. Existing diagnostics7/typed127/recognition207/observation30/gap319/options53 assertions pass (743); neutral typed231 and recognition138/250/58 pass. Runtime state, recognition/gap adapters and typed projections reconcile with Knowledge while effect repair .2.3 remains open. Governed notes rollover preserves213 lines/12898 bytes as segment4979; prior history and ADR0115 limits remain unchanged. Julia .1.14 is next; no full component/canonical gate or dependency build.
+- `2026-09-11` .1.13: Exact verification remains in `6d8c5f211acb:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 - `2026-09-11` .1.12: Progressive authority intake; exact record and replay are linked from the .2.5 Knowledge card.
-- `2026-09-11` .1.11: Julia .1.11 completes McpWire and StagedParserRegistry and reads UserFunctionDefinitionParser through 231: 11/52 groups, 14,925 fragments /601,796 bytes and twenty complete files. Existing registry39/descriptor28/trace28/function-parser7/stdio170/variadic55 assertions pass (327 total); neutral staged123/public129 and MCP35/10/10/76 pass. Narrow function-body adapter and general-v2 authority remain separate; source-driven shell parsing and strict wire framing reconcile with Knowledge. All source, prior evidence, repairs and ADR0115 controls remain. Julia .1.12 is next; no full component/canonical gate or dependency build.
-- `2026-09-11` .1.10: Julia .1.10 completes McpContract, McpContractRuntime and McpServer, and reads McpWire through 55: 10/52 groups, 13,425 fragments /549,293 bytes and eighteen complete files. Existing MCP binding53/dispatch145/stdio170 pass (368 assertions); native pattern20 and order12 diagnostics plus neutral pattern8 outcomes isolate the documented boundaries. Pending Julia .2.4.1/.2.4.2 own full-pattern matching; startup .36 retains validation precedence. Generator and neutral transport35/10/10/76 remain green. All source, prior evidence, repairs and ADR0115 controls remain. Julia .1.11 is next; no full component/canonical gate or dependency build.
-- `2026-09-11` .1.9: Julia .1.9 reads McpContract lines 373-1002: 9/52 groups, 11,925 fragments /484,254 bytes and fifteen complete files. Check-only generation confirms 120,030 source bytes; independent decoding verifies the 82,882-byte bundle digest. Existing binding tests pass 53 assertions and neutral transport passes 35 frames /10 raw inputs /10 lifecycle cases /76 rejected mutations. Generated schema, frame and policy data reconcile with their neutral authority. All source, prior evidence, repairs and ADR0115 controls remain. Julia .1.10 is next; no full component/canonical gate or dependency build.
+- `2026-09-11` .1.11–.1.9: Exact verification remains in `6d8c5f211acb:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 - `2026-09-11` .1.8: Julia .1.8 completes CorpusManifest and SpecLoader, and reads McpContract through 372: 8/52 groups, 11,295 fragments /418,734 bytes and fifteen complete files. Existing controlled-corpus58, loader82, MCP-binding53 and cursor-option53 assertions pass (246 total); the generator verifies120,030 source bytes and neutral resolution remains14/9/4. Corpus selection/loading, historical counts and removed-option teaching reconcile with current source. All source, prior evidence, repairs and ADR0115 controls remain. Julia .1.9 is next; no complete component/canonical gate or dependency build.
 - `2026-09-11` .1.7: Julia .1.7 completes CompiledSpec and reads CorpusManifest through 161: 7/52 groups, 10,071 fragments /353,238 bytes and thirteen complete files. Existing recognition207, observation30, mutation496, write406 and manifest20 assertions pass (1,159 total); native/causal25 and reference11 diagnostic assertions isolate forbidden recognition writes and omitted structural observation edges. Pending .2.3.1-.2.3.3 own graph reconciliation, enforcement and carrier proof; reference E-only omission stays startup .27-owned. All sources, prior evidence, repairs and ADR0115 controls remain. Julia .1.8 is next; no complete component/canonical gate or dependency build.
 - `2026-09-11` .1.6: Julia .1.6 completes FunctionRegistry and the primary CLI, and reads CompiledSpec through 521: 6/52 groups, 8,571 fragments /296,130 bytes and twelve complete files. Registry 23, compiled state 41, root selection 79 and variadic 55 assertions pass (198 total); the ten-family primary CLI process checker passes. Canonical phase traces remain separate from native internal traces; current registry metadata and compiled-state boundaries reconcile with Knowledge. All source, earlier evidence, pending repairs and ADR0115 controls remain; Julia .1.7 is next, with no complete component/canonical gate or dependency build.
@@ -3264,6 +3277,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - `2026-09-11`: Startup .3.5.0 independently reconstructs all 95 baseline-identical paths,52 groups,146 ranges and every byte once; all child bounds/digests pass. No physical-reading credit.
 
 ## Commit Log
+
+- `2026-12-09` .2.15.1: Bound Julia call sources to the parsed action.
 
 - `2026-12-09` .2.16.11.3.2: Skip empty Perl child edges in repeated collections.
 

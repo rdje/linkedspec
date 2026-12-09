@@ -2357,19 +2357,23 @@ and MCP still require their own census. Exact requests and causal proof:
 `docs/knowledge/semantic-query-budget-contract-gaps.md` and
 `docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md`.
 
-**Known Julia limitation — semantic call source correlation:** an action's
-`trim(" x ")` call can cite `trim(x)` inside a preceding grouped or
-whitespace-prefixed regex. For `/(trim(x))/`, the query cites matcher bytes
-45–52 while the real typed action occupies bytes 72–83. Separate execution
-returns the expected `"x"`; the defect is the call and binding source evidence.
-Julia `.2.15.1/.2` own implementation and supported-route/public proof.
+**Julia semantic call source correlation.** A text-detail query cites the
+exact action RHS for both the call and the binding in this example.
 
-The plain `/trim(x)/` control cites the correct action. Julia also retains calls
-inside arrays and rejects wrong arity in the measured controls; four repeated
-assignments preserve distinct binding identities. An aggregate binding still has
-no RHS source, which remains owned by startup `.67.2`. These controls do not
-close the existing empty-function guard or other pending semantic repairs.
-Exact sources, root cause and replay: `docs/knowledge/julia-semantic-regex-call-source-gap.md`.
+```spec
+fn unused(value) { return(value) }
+
+Top::
+ /(trim(x))/ -> Top { value = trim(" é "); return(value) } # trim(
+```
+
+Both excerpts are `trim(" é ")`. Parsing `trimx` separately returns `"é"`.
+The projector correlates calls within each parsed edge's attached source,
+so grouped and named matchers and adjacent actions retain their own spans.
+Julia `.2.15.2` owns carrier and transport proof. Startup `.67.2` owns
+aggregate binding source, and startup `.22` owns the empty-function guard.
+Exact historical reproducer and updated checks are in
+`docs/knowledge/julia-semantic-regex-call-source-gap.md`.
 
 **Known Julia limitation — staged diagnostic byte limits:** a one-byte allowance
 can retain a 187-byte truncation record; a 64-byte allowance can retain 375 bytes

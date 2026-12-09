@@ -104,7 +104,7 @@ docs/knowledge/julia-semantic-query-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.
 docs/knowledge/julia-semantic-query-kernel.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e80e744e194af15197c826734a0ba81ff5fd8ba7d5d0da545f9dd7024b3b9d19
 docs/knowledge/julia-semantic-query-public-api.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e27b53fafdaa524571ffff5d891655694716ddc444a6972a35ba9eb85f58dc59
 docs/knowledge/julia-semantic-query-traversal.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	57082401f2758232752053ccadc060eac43ceb8929ea19ed7636bc5b1c5599f8
-docs/knowledge/julia-semantic-regex-call-source-gap.md	SESSION-STARTUP-READING.97	a1973daa5f2b1750535bd50ddc543a182d0adb326dee727f6add75c6561747a2
+docs/knowledge/julia-semantic-regex-call-source-gap.md	JULIA-STARTUP-READING.2.15.1	f1e2df8652d4940837f668e02c8369687aac5fbf9f82f5fff325016e6b6c8e94
 docs/knowledge/julia-semantic-runtime-observation-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5c66aadf1b2a2406a78d9b71bd5f5438e12211f50f3de992c43324c4e69b4bb0
 docs/knowledge/julia-semantic-runtime-observation-derivation.md	JULIA-STARTUP-READING.2.16.7	b19f17dc69103bc50ab68d822195168d52033d9675aca3d2229b2a554cada4f5
 docs/knowledge/julia-semantic-runtime-observation-direct-capture.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	382191f710347c3bbf03643d30dac296f66384a8362409c8f431055fdf7b0937

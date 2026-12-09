@@ -25,6 +25,23 @@ struct _ParsedElement
     advanced::Bool
 end
 
+struct _SpecActionSourceExtent
+    start_line::Int
+    start_column::Int
+    stop_line::Int
+    stop_column::Int
+end
+
+struct _SpecSourceLocations
+    regex_columns::Dict{Int,Vector{Int}}
+    action_extents::IdDict{BodyElement,_SpecActionSourceExtent}
+end
+
+_SpecSourceLocations() = _SpecSourceLocations(
+    Dict{Int,Vector{Int}}(),
+    IdDict{BodyElement,_SpecActionSourceExtent}(),
+)
+
 struct _ConsumedBlock
     code::String
     remainder::String
@@ -354,10 +371,10 @@ function _parse_spec_with_trace(
     source_text::String,
     source_id::String,
     trace::Union{Nothing,LinkedSpecTraceEmitter},
-    regex_columns,
+    source_locations,
 )
     if trace === nothing
-        return _parse_spec(source_text, source_id, regex_columns)
+        return _parse_spec(source_text, source_id, source_locations)
     end
 
     scope = enter_trace_scope!(
@@ -368,7 +385,7 @@ function _parse_spec_with_trace(
     )
     exit_details = "status=error error=unknown"
     try
-        spec = _parse_spec(source_text, source_id, regex_columns)
+        spec = _parse_spec(source_text, source_id, source_locations)
         trace_decision!(
             trace,
             "julia_frontend:parse_spec:result",
@@ -394,7 +411,7 @@ function _parse_spec_with_trace(
     end
 end
 
-function _parse_spec(source::String, source_id::String, regex_columns)
+function _parse_spec(source::String, source_id::String, source_locations)
     lines = split(source, '\n'; keepempty = true)
     rules = Rule[]
     index = _skip_blanks_and_comments(lines, 1)
@@ -409,7 +426,7 @@ function _parse_spec(source::String, source_id::String, regex_columns)
 
             if !isempty(rest)
                 inline_cursor = _LineCursor(header.line)
-                parsed_inline = _parse_inline_body(rest, header.line, lines, inline_cursor, regex_columns)
+                parsed_inline = _parse_inline_body(rest, header.line, lines, inline_cursor, source_locations)
                 if parsed_inline !== nothing
                     inline_elements = parsed_inline
                     if inline_cursor.index > body_start_index
@@ -418,7 +435,7 @@ function _parse_spec(source::String, source_id::String, regex_columns)
                 end
             end
 
-            collected = _collect_body(lines, body_start_index, regex_columns)
+            collected = _collect_body(lines, body_start_index, source_locations)
             push!(rules, Rule(header = header, body = vcat(inline_elements, collected.body)))
             index = collected.next_index
             continue
@@ -539,7 +556,7 @@ function _parse_bounded(raw::AbstractString)
     return _BoundedMode(match_result.captures[1], min_value, max_value)
 end
 
-function _parse_inline_body(rest::AbstractString, line_number::Int, lines, cursor::_LineCursor, regex_columns)
+function _parse_inline_body(rest::AbstractString, line_number::Int, lines, cursor::_LineCursor, source_locations)
     elements = BodyElement[]
     remaining = strip(rest)
 
@@ -556,7 +573,7 @@ function _parse_inline_body(rest::AbstractString, line_number::Int, lines, curso
             lines,
             element_cursor,
             line_number,
-            regex_columns;
+            source_locations;
             allow_bare_edge = isempty(elements),
         )
         if parsed === nothing
@@ -564,6 +581,8 @@ function _parse_inline_body(rest::AbstractString, line_number::Int, lines, curso
             break
         end
         push!(elements, parsed.element)
+        stop_line = parsed.advanced ? element_cursor.index - 1 : line_number
+        _record_action_extent!(source_locations, parsed, trimmed, lines, line_number, stop_line)
         if parsed.advanced
             cursor.index = element_cursor.index
             line_number = cursor.index - 1
@@ -577,7 +596,7 @@ function _parse_inline_body(rest::AbstractString, line_number::Int, lines, curso
     return isempty(elements) ? nothing : elements
 end
 
-function _collect_body(lines, start::Int, regex_columns)
+function _collect_body(lines, start::Int, source_locations)
     body = BodyElement[]
     cursor = _LineCursor(start)
 
@@ -594,8 +613,8 @@ function _collect_body(lines, start::Int, regex_columns)
             break
         end
 
-        elements = _parse_body_elements(lines, cursor, regex_columns)
-        _collect_action_edge_fluent_continuation_lines(lines, cursor, elements)
+        elements = _parse_body_elements(lines, cursor, source_locations)
+        _collect_action_edge_fluent_continuation_lines(lines, cursor, elements, source_locations)
         if isempty(elements)
             push!(body, BodyElement(RawBodyElementKind(trimmed), trimmed, line_number))
             cursor.index += 1
@@ -607,7 +626,9 @@ function _collect_body(lines, start::Int, regex_columns)
     return _CollectedBody(body, cursor.index)
 end
 
-function _collect_action_edge_fluent_continuation_lines(lines, cursor::_LineCursor, elements::Vector{BodyElement})
+function _collect_action_edge_fluent_continuation_lines(
+    lines, cursor::_LineCursor, elements::Vector{BodyElement}, source_locations,
+)
     if isempty(elements)
         return nothing
     end
@@ -632,11 +653,22 @@ function _collect_action_edge_fluent_continuation_lines(lines, cursor::_LineCurs
 
         append!(last_kind.fluent_chain, parsed.calls)
         cursor.index = max(cursor.index + 1, call_cursor.index)
+        if source_locations !== nothing
+            element = last(elements)
+            extent = get(source_locations.action_extents, element, nothing)
+            if extent !== nothing
+                stop_line = cursor.index - 1
+                stop_column = length(rstrip(lines[stop_line])) - length(remainder)
+                source_locations.action_extents[element] = _SpecActionSourceExtent(
+                    extent.start_line, extent.start_column, stop_line, stop_column,
+                )
+            end
+        end
     end
     return nothing
 end
 
-function _parse_body_elements(lines, cursor::_LineCursor, regex_columns)
+function _parse_body_elements(lines, cursor::_LineCursor, source_locations)
     elements = BodyElement[]
     line = String(lines[cursor.index])
     line_number = cursor.index
@@ -655,7 +687,7 @@ function _parse_body_elements(lines, cursor::_LineCursor, regex_columns)
             lines,
             element_cursor,
             line_number,
-            regex_columns;
+            source_locations;
             allow_bare_edge = isempty(elements),
         )
         if parsed === nothing
@@ -664,6 +696,8 @@ function _parse_body_elements(lines, cursor::_LineCursor, regex_columns)
         end
 
         push!(elements, parsed.element)
+        stop_line = parsed.advanced ? element_cursor.index - 1 : line_number
+        _record_action_extent!(source_locations, parsed, trimmed, lines, line_number, stop_line)
         remaining = parsed.remainder
         if parsed.advanced
             cursor.index = element_cursor.index
@@ -682,20 +716,40 @@ function _parse_body_elements(lines, cursor::_LineCursor, regex_columns)
     return elements
 end
 
-function _parsed_regex_element(kind, token, trimmed, lines, line_number, regex_columns)
-    if regex_columns !== nothing
+function _record_action_extent!(locations, parsed, trimmed, lines, start_line, stop_line)
+    locations === nothing && return nothing
+    element = parsed.element
+    element.kind isa Union{ActionEdgeBodyElementKind,BlindEdgeBodyElementKind,BareEdgeBodyElementKind} ||
+        return nothing
+
+    start_text = rstrip(lines[start_line])
+    stop_text = rstrip(lines[stop_line])
+    remainder = strip(parsed.remainder)
+    # Both slices come from the same parsed occurrence. Use scalar columns
+    # so function-shell masking leaves locations in the original source valid.
+    endswith(start_text, trimmed) && endswith(stop_text, remainder) || return nothing
+    start_column = length(start_text) - length(trimmed) + length(element.source)
+    stop_column = length(stop_text) - length(remainder)
+    locations.action_extents[element] = _SpecActionSourceExtent(
+        start_line, start_column, stop_line, stop_column,
+    )
+    return nothing
+end
+
+function _parsed_regex_element(kind, token, trimmed, lines, line_number, source_locations)
+    if source_locations !== nothing
         line = rstrip(lines[line_number])
         if endswith(line, trimmed)
             # The function shell preserves scalar columns when masking authored text.
-            push!(get!(Vector{Int}, regex_columns, line_number), length(line) - length(trimmed))
+            push!(get!(Vector{Int}, source_locations.regex_columns, line_number), length(line) - length(trimmed))
         end
     end
     return _ParsedElement(BodyElement(kind, token, line_number), _drop_prefix(trimmed, token), false)
 end
 
-function _parsed_named_regex_element(named, trimmed, lines, line_number, regex_columns)
+function _parsed_named_regex_element(named, trimmed, lines, line_number, source_locations)
     kind = RegexBodyElementKind(named.captures[2]; slot_id = strip(named.captures[1]))
-    return _parsed_regex_element(kind, named.match, trimmed, lines, line_number, regex_columns)
+    return _parsed_regex_element(kind, named.match, trimmed, lines, line_number, source_locations)
 end
 
 function _parse_single_element(
@@ -703,18 +757,18 @@ function _parse_single_element(
     lines,
     cursor::_LineCursor,
     line_number::Int,
-    regex_columns;
+    source_locations;
     allow_bare_edge::Bool,
 )
     named_regex_match = match(_NAMED_REGEX_PATTERN, trimmed)
     if named_regex_match !== nothing && is_rule_label(strip(named_regex_match.captures[1]))
-        return _parsed_named_regex_element(named_regex_match, trimmed, lines, line_number, regex_columns)
+        return _parsed_named_regex_element(named_regex_match, trimmed, lines, line_number, source_locations)
     end
 
     regex_match = match(_REGEX_PATTERN, trimmed)
     if regex_match !== nothing
         kind = RegexBodyElementKind(regex_match.captures[1])
-        return _parsed_regex_element(kind, regex_match.match, trimmed, lines, line_number, regex_columns)
+        return _parsed_regex_element(kind, regex_match.match, trimmed, lines, line_number, source_locations)
     end
 
     action_prefix = _parse_action_edge_prefix(trimmed)
@@ -904,7 +958,7 @@ function _parse_single_element(
     # Recognized body members own their source before an invalid slot name can
     # claim them. Actual invalid declarations retain their typed diagnostic.
     if named_regex_match !== nothing
-        return _parsed_named_regex_element(named_regex_match, trimmed, lines, line_number, regex_columns)
+        return _parsed_named_regex_element(named_regex_match, trimmed, lines, line_number, source_locations)
     end
 
     if allow_bare_edge

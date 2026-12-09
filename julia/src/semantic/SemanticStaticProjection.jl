@@ -67,6 +67,7 @@ end
 struct _SemanticStaticScannedEdge
     ownership::String
     target::EdgeTarget
+    action_source::Union{Nothing,_SemanticStaticSourceRange}
 end
 
 struct _SemanticStaticScannedMember
@@ -114,7 +115,7 @@ function _build_semantic_static_projection(
     content_digest::String,
     snapshot::SemanticSnapshot,
     outcome::_SemanticCompilationOutcome,
-    regex_columns,
+    source_locations,
 )
     if outcome.parsed !== nothing && outcome.compiled !== nothing
         return _build_compiled_semantic_static_projection(
@@ -127,7 +128,7 @@ function _build_semantic_static_projection(
             outcome.compiled,
             outcome.entry,
             outcome.generated_plan;
-            regex_columns = regex_columns,
+            source_locations = source_locations,
         )
     end
     return _build_failed_semantic_static_projection(
@@ -151,9 +152,9 @@ function _build_compiled_semantic_static_projection(
     compiled::CompiledSpec,
     entry::Union{Nothing,SemanticEntrySelection},
     generated_plan::Union{Nothing,SemanticGeneratedPlanInput};
-    regex_columns = Dict{Int,Vector{Int}}(),
+    source_locations::_SpecSourceLocations,
 )
-    scans = _semantic_static_scan_rules(source_text, parsed)
+    scans = _semantic_static_scan_rules(source_text, parsed, source_locations)
     scans_by_label = Dict(scan.label => scan for scan in scans)
     parsed_by_label = Dict(rule.header.label => rule for rule in parsed.rules)
     source_refs = Dict{String,Any}()
@@ -210,7 +211,9 @@ function _build_compiled_semantic_static_projection(
         )
         record_sources[rule_id] = rule_source
         projected_edges = _semantic_static_project_edges(scan, compiled_rule)
-        regex_slots = _semantic_static_project_regex_slots(scan, compiled_rule, source_text, regex_columns)
+        regex_slots = _semantic_static_project_regex_slots(
+            scan, compiled_rule, source_text, source_locations.regex_columns,
+        )
         lifecycles = _semantic_static_project_lifecycles(scan, compiled_rule)
         repetition = _semantic_static_neutral_repetition(parsed_rule.header.mode)
         rep_minimum, rep_maximum = _semantic_static_neutral_bounds(parsed_rule.header.mode)
@@ -921,10 +924,10 @@ function _semantic_static_project_lifecycles(
     return Tuple(result)
 end
 
-function _semantic_static_scan_rules(source::String, parsed::SpecFile)
+function _semantic_static_scan_rules(source::String, parsed::SpecFile, source_locations = nothing)
     lines = _semantic_static_line_ranges(source)
     return Tuple(
-        _semantic_static_scan_rule(source, lines, rule) for rule in parsed.rules
+        _semantic_static_scan_rule(source, lines, rule, source_locations) for rule in parsed.rules
     )
 end
 
@@ -932,6 +935,7 @@ function _semantic_static_scan_rule(
     source::String,
     lines::Tuple,
     rule::Rule,
+    source_locations,
 )
     grouped = Dict{Int,Vector{BodyElement}}()
     ordered_lines = Int[]
@@ -949,6 +953,8 @@ function _semantic_static_scan_rule(
             lines[line],
             grouped[line],
             rule.header.mode,
+            lines,
+            source_locations,
         ) for line in ordered_lines
     )
     return _SemanticStaticScannedRule(
@@ -964,6 +970,8 @@ function _semantic_static_scan_member(
     line_range::_SemanticStaticSourceRange,
     elements::Vector{BodyElement},
     mode::RuleMode,
+    lines::Tuple,
+    source_locations,
 )
     text = _semantic_static_source_slice(source, range)
     regexes = BodyElement[]
@@ -972,14 +980,15 @@ function _semantic_static_scan_member(
     lifecycle_has_payload = false
     for element in elements
         kind = element.kind
+        action_source = _semantic_static_action_source(source, lines, source_locations, element)
         if kind isa RegexBodyElementKind
             push!(regexes, element)
         elseif kind isa ActionEdgeBodyElementKind
             for target in kind.targets
-                push!(edges, _SemanticStaticScannedEdge("action", target))
+                push!(edges, _SemanticStaticScannedEdge("action", target, action_source))
             end
         elseif kind isa BlindEdgeBodyElementKind
-            push!(edges, _SemanticStaticScannedEdge("blind", EdgeTarget(label = kind.target)))
+            push!(edges, _SemanticStaticScannedEdge("blind", EdgeTarget(label = kind.target), action_source))
         elseif kind isa BareEdgeBodyElementKind
             ownership = is_and(mode) ? "blind" : "action"
             for target in kind.targets
@@ -989,7 +998,7 @@ function _semantic_static_scan_member(
                     selector_kind = target.index === nothing ? "unindexed" : "numeric",
                     authored_selector = target.index,
                 )
-                push!(edges, _SemanticStaticScannedEdge(ownership, authored))
+                push!(edges, _SemanticStaticScannedEdge(ownership, authored, action_source))
             end
         elseif kind isa CodeBlockBodyElementKind
             lifecycle = String(kind.lifecycle)
@@ -1007,6 +1016,15 @@ function _semantic_static_scan_member(
         lifecycle,
         lifecycle_has_payload,
     )
+end
+
+function _semantic_static_action_source(source, lines, locations, element)
+    locations === nothing && return nothing
+    extent = get(locations.action_extents, element, nothing)
+    extent === nothing && return nothing
+    start = nextind(source, lines[extent.start_line].start + 1, extent.start_column) - 1
+    stop = nextind(source, lines[extent.stop_line].start + 1, extent.stop_column) - 1
+    return _SemanticStaticSourceRange(start, stop)
 end
 
 function _semantic_static_line_ranges(source::String)

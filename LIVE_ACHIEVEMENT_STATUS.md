@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Align local matching and lifecycle behavior with the finalization contract.
+Align semantic call records with their authored actions and rule ownership.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.7.4 finalizes Rust ordered regex repetition at the maximum.
+JULIA-STARTUP-READING.2.15.1 keeps each Julia call and binding source inside its authored action.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.15.1 repairs Julia call and binding source spans while the single-choice contract awaits a decision.
+SESSION-STARTUP-READING.22.1 bounds the semantic-model impact of enabling rule calls without an unrelated function.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.15.1 — Correlates Julia call and binding source with the parsed action.
 - SESSION-STARTUP-READING.27.2.10.7.4 — Runs E at the Rust ordered maximum, including a one-slot zero bound.
 - JULIA-STARTUP-READING.2.16.11.3.2 — Keeps empty Perl child edges out of repeated result collections.
 - JULIA-STARTUP-READING.2.16.11.3.1 — Retains Julia's first selected child slot and its gap and SDK evidence.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.15.1 repairs Julia call and binding source spans while t
 - SESSION-STARTUP-READING.27.2.10.7.2 — Finalizes Julia ordered regex groups with E at maximum.
 - SESSION-STARTUP-READING.27.2.10.7.1 — Finalizes Dart ordered regex groups with E at maximum.
 - SESSION-STARTUP-READING.80.1.1 — Identifies the repeated warm Cargo invalidation and delivers the upstream report.
-- SESSION-STARTUP-READING.27.2.10.8 — Runs repeated Perl AND IT after complete groups, including local rules whose only hook is IT.
 
 ## History
 

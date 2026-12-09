@@ -35,16 +35,22 @@ end
 function _semantic_call_staged_rebuild(index, generated_plan; entry_selection = nothing)
     outcome = LinkedSpecJulia._semantic_compilation_outcome(index)
     selection = entry_selection === nothing ? outcome.entry : entry_selection
+    source = getfield(index, :_source_text)
+    source_locations = LinkedSpecJulia._SpecSourceLocations()
+    parsed = LinkedSpecJulia._parse_spec_with_staged_user_function_definitions(
+        source, "inline", nothing, nothing, source_locations,
+    )
     return LinkedSpecJulia._build_compiled_semantic_static_projection(
-        getfield(index, :_source_text),
+        source,
         getfield(index, :_source_map),
         getfield(index, :_logical_name),
         getfield(index, :_content_digest),
         semantic_snapshot(index),
-        outcome.parsed,
+        parsed,
         outcome.compiled,
         selection,
-        generated_plan,
+        generated_plan;
+        source_locations,
     )
 end
 
