@@ -34,8 +34,8 @@ AND mode are blind; bare targets in the default mode select action slots.
 Entry markers do not change these rules. Blind indexes and indexed bare AND
 targets remain invalid.
 
-In Dart, a positive entry selector also controls the first attempt of a
-repeated choice when the caller enters the target with `call`.
+In Dart and in Perl repeated choices without `@capture_gaps`, a positive entry
+selector controls the first attempt when the caller enters the target with `call`.
 
 ```spec
 Top::|
@@ -51,8 +51,13 @@ On `bb`, the caller consumes the first `b` and `Child` selects its slot 1
 for the second `b`. The rule returns `"exit"` at cursor 2. Later attempts
 use the child's ordinary choice matcher. On `bbba`, `Child` selects slot 1
 at cursor 2 and its action slot 0 at cursor 4 before returning `"exit"`.
-A zero maximum leaves the child's regex slots unselected. The Dart semantic
-index rejects a child slot event for that bound.
+The named form `Child[second]` works the same way if the second pattern is
+declared as `second=/b/`. In Perl, a selected slot with no outgoing action
+still counts as a match and adds no action value to the repeated result.
+Perl's semantic index links that structural event to the matched regex, with
+an unknown action value shape. A zero maximum skips the child matcher, and
+the Perl and Dart semantic indexes reject a child slot event for that bound.
+Regenerate standalone Perl parsers to apply the selector repair.
 
 Dart's native, restored, plan and emitted controls execute no-regex direct
 calls and AND blind literal returns. Blind `.push` now

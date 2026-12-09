@@ -81,6 +81,8 @@ sub build {
    my $rule = $rule_by_name{$event->{rule_label}};
    _invalid("Observed selecting rule '$event->{rule_label}' does not exist in the semantic index")
     unless ref($rule) eq 'HASH';
+   _invalid("Observed slot for repetition '$event->{rule_label}' whose maximum is zero")
+    if defined($rule->{facts}{rep_max}) && $rule->{facts}{rep_max} == 0;
    my $slot_id = $slot_evidence->{compiled_slot_ids}{$event->{target_rule} . "\0" . $event->{regex_index}};
    my $slot = defined($slot_id) ? $record_by_id{$slot_id} : undef;
    _invalid(
@@ -91,14 +93,16 @@ sub build {
    )
     unless ref($slot) eq 'HASH';
    my $shapes = $shapes_for_selection{$rule->{id} . "\0" . $slot->{id}};
+   my $structural_choice = $event->{rule_label} eq $event->{target_rule}
+    && $slot_evidence->{structural_choice_slots}{$slot_id};
    _invalid(
     "Observed selecting rule '$event->{rule_label}' does not select regex slot '"
      . $event->{target_rule}
      . '[' . $event->{regex_index} . "]'",
-   ) unless defined $shapes;
+   ) unless defined($shapes) || $structural_choice;
    $name = 'slot selected';
    $source = $slot->{source};
-   $shape = LinkedSpec::SemanticStaticProjection::common_value_shape(@$shapes);
+   $shape = LinkedSpec::SemanticStaticProjection::common_value_shape(@{$shapes // []});
    $evidence_id = $slot->{id};
    if ($rule->{id} eq $result_rule->{id}) {
     ++$entry_slots;

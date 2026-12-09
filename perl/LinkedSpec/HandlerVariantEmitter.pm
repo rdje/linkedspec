@@ -394,6 +394,8 @@ sub _build_rep_acode_variant {
         itcode     => $args{itcode}   // '',
         acodes_ref => $acodes_ref,
         local_regexes => $args{local_regexes},
+        entry_regexes => $args{entry_regexes},
+        dependency_refs => $args{dependency_refs},
         rep_min    => $min,
         rep_max    => $max,
         capture_gaps => $args{capture_gaps} ? 1 : 0,
@@ -426,6 +428,28 @@ sub _linkedre_local_choice_expr {
     return "do { use feature 'state'; "
         . "state \$__ls_local_regex = LinkedRE::oredRE(map { qr/\$_/ } ($regexes)); "
         . "LinkedRE::or(\$STRING, \$__ls_local_regex, $cursor_policy, \$info) }";
+}
+
+sub _linkedre_entry_choice_expr {
+    my ($ir, $pending_entry) = @_;
+    my $label = _quote_perl_string($ir->{label});
+    my $cursor_policy = _quote_perl_string($ir->{cursor_policy});
+    my $regexes = join(', ', map { B::perlstring("$_") } @{$ir->{entry_regexes}});
+    my $no_action = scalar @{$ir->{acodes_ref}};
+    my @dispatch = ($no_action) x @{$ir->{entry_regexes}};
+    my $refs = $ir->{dependency_refs};
+    # Equal choices use the first authored action for the exact slot.
+    for my $action (reverse 0 .. $#$refs) {
+        my $ref = $refs->[$action];
+        next unless $ref->{label} eq $ir->{label};
+        $dispatch[$ref->{idx}] = $action;
+    }
+    my $dispatch_indices = join(', ', @dispatch);
+    return "do { use feature 'state'; "
+        . "state \$__ls_entry_regexes = [map { qr/\$_/ } ($regexes)]; "
+        . "my \$slot = $pending_entry; $pending_entry = 0; "
+        . "LinkedRE::match_slot(\$STRING, \$__ls_entry_regexes->[\$slot], "
+        . "($dispatch_indices)[\$slot], $label, $label, \$slot, $cursor_policy, \$info) }";
 }
 
 sub _dependency_ref_expr {
@@ -874,17 +898,17 @@ sub _emit_default_handler {
  }' . ($has_finalizer ? "\n\n $ecode\n return undef;\n" : '');
 }
 
-sub _before_attempt_variable {
-    my ($ir) = @_;
-    # The progress marker spans authored hooks, so choose an unused spelling.
+sub _private_handler_variable {
+    my ($ir, $base_name) = @_;
+    # These variables span authored hooks, so choose unused spellings.
     my $authored_code = join("\n", map { $_ // '' }
         @{$ir}{qw(_source_preamble lscode lecode itcode excode lxcode ecode)},
         @{$ir->{acodes_ref} // []});
-    my %used_names = map { $_ => 1 } $authored_code =~ /\b(__ls_before_attempt(?:_[0-9]+)?)\b/g;
-    my $position_name = '__ls_before_attempt';
+    my %used_names = map { $_ => 1 } $authored_code =~ /\b(\Q$base_name\E(?:_[0-9]+)?)\b/g;
+    my $name = $base_name;
     my $suffix = 0;
-    $position_name = '__ls_before_attempt_' . ++$suffix while $used_names{$position_name};
-    return '$' . $position_name;
+    $name = $base_name . '_' . ++$suffix while $used_names{$name};
+    return '$' . $name;
 }
 
 sub _emit_default_local_handler {
@@ -892,7 +916,7 @@ sub _emit_default_local_handler {
     my $label = $ir->{label};
     my $quoted_label = _quote_perl_string($label);
     my $match_expr = _linkedre_local_choice_expr($ir);
-    my $before_attempt = _before_attempt_variable($ir);
+    my $before_attempt = _private_handler_variable($ir, '__ls_before_attempt');
     # A plain edge supplies its selected entry to the preamble. Only an
     # explicit invocation starts a new scan for a Default rule without E.
     my $entry_guard = length($ir->{ecode}) ? '' : " return undef if \$_[3];\n";
@@ -1993,12 +2017,24 @@ sub _emit_rep_acode_handler {
     my $local_regexes = $ir->{local_regexes};
     my $match_expr = $local_regexes
         ? _linkedre_local_choice_expr($ir) : _linkedre_or_expr(%$ir, label => $label);
+    my $entry_initialization = '';
+    if ($ir->{entry_regexes}) {
+        my $pending_entry = _private_handler_variable($ir, '__ls_pending_entry_slot');
+        $entry_initialization = "my $pending_entry = LinkedSpec::RecognitionTransactionRuntime::entry_regex_index("
+            . '$__ls_recognition_invocation);';
+        my $entry_match = _linkedre_entry_choice_expr($ir, $pending_entry);
+        $match_expr = "$pending_entry ? $entry_match : $match_expr";
+    }
     my $min        = $ir->{rep_min};
     my $max        = $ir->{rep_max};
     my $lscode     = $ir->{lscode} || '';
     my $lecode     = $ir->{lecode} || '';
     my $default_result = $local_regexes ? 'return undef;' : 'return \@' . $label . '_collect;';
-    my $itcode     = $ir->{itcode} || ($local_regexes ? '' : 'push @' . $label . '_collect, $' . $label . ';');
+    my $collect = $local_regexes ? '' : 'push @' . $label . '_collect, $' . $label;
+    if (length($collect) && $ir->{entry_regexes}) {
+        $collect .= ' if $LINDEX < ' . scalar(@{$ir->{acodes_ref}});
+    }
+    my $itcode = $ir->{itcode} || (length($collect) ? "$collect;" : '');
     my $gap_ex = $ir->{capture_gaps}
         ? 'LinkedSpec::InterMatchGapRuntime::install_tail($descr, $STRING, '
             . _quote_perl_string($label) . ', "EX");'
@@ -2117,6 +2153,16 @@ sub _emit_rep_acode_handler {
         selection_role => 'choice',
         local_regexes => $local_regexes,
     );
+    if ($ir->{entry_regexes}) {
+        my $entry_trace = _slot_selection_observation_and_trace(
+            enabled => $trace_enabled,
+            indent => '     ',
+            label => $label,
+            handler_kind => $handler_kind,
+            selection_role => 'ordered_required',
+        );
+        $slot_trace = "if (exists \$\$minfo{regex_index}) {\n$entry_trace    } else {\n$slot_trace    }\n";
+    }
     my $max_continue_trace = _trace_branch_statement(
         enabled => $trace_enabled,
         indent => '    ',
@@ -2134,13 +2180,14 @@ sub _emit_rep_acode_handler {
     );
 
     my $miss = _recognition_miss_statement($label);
-    my $before_attempt = _before_attempt_variable($ir);
+    my $before_attempt = _private_handler_variable($ir, '__ls_before_attempt');
 
     return <<"PERL";
    my \$min = $min;
    my \$max = $max;
    my \@${label}_collect;
    my \$ccount = 0;
+   $entry_initialization
 
    LINKEDSPEC_REPEATED_CHOICE: while (\$ccount < \$max) {
     $loop_enter_trace

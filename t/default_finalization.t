@@ -295,6 +295,71 @@ check_finalization('a dispatched local matcher starts after the indexed entry', 
     ['b', ['b', [], undef, 1], 1, [['Top', 'Part', 1, 1]]],
 ]);
 
+my $repeated_choice_child = <<'SPEC';
+Top::|
+ -> Child[1] { return(call(Child)) }
+Child:OR
+ /a/
+ /b/
+ -> Child[0] { return("edge") }
+ E { return("exit") }
+SPEC
+my $child_entry_slots = [['Top', 'Child', 1, 1], ['Child', 'Child', 1, 2]];
+check_finalization('repeated Perl choice uses its selected child slot only on the first attempt',
+    $repeated_choice_child, [
+        ['bb', 'exit', 2, $child_entry_slots],
+        ['bbba', 'exit', 4, [@$child_entry_slots, ['Child', 'Child', 0, 4]]],
+        ['ba', undef, 1, [['Top', 'Child', 1, 1]]],
+    ]);
+
+(my $named_choice_child = $repeated_choice_child) =~ s/Child\[1\]/Child[second]/;
+$named_choice_child =~ s{ /b/}{ second=/b/};
+check_finalization('named repeated choice entry resolves to the same slot', $named_choice_child,
+    [['bb', 'exit', 2, $child_entry_slots]]);
+
+(my $local_choice_child = $repeated_choice_child) =~ s/^ -> Child\[0\][^\n]*\n//m;
+check_finalization('an action-free repeated choice pins the first child match', $local_choice_child,
+    [['bab', 'exit', 3, [['Top', 'Child', 1, 1], ['Child', 'Child', 1, 3]]]]);
+
+(my $bare_choice_child = $repeated_choice_child) =~ s/ \{ return\(call\(Child\)\) \}//;
+check_finalization('a plain choice edge enters its selected child slot', $bare_choice_child,
+    [['bb', 'exit', 2, $child_entry_slots]]);
+
+(my $zero_index_bare_child = $bare_choice_child) =~ s/-> Child\[1\]/-> Child[0]/;
+check_finalization('the plain choice exit follows the successful child', $zero_index_bare_child,
+    [['aa', 'exit', 2, [['Top', 'Child', 0, 1], ['Child', 'Child', 0, 2]]]]);
+
+(my $repeated_choice_caller = $repeated_choice_child) =~ s/Top::\|/Top::OR{1}/;
+check_finalization('a repeated caller forwards its selected edge to a repeated child', $repeated_choice_caller,
+    [['bb', ['exit'], 2, $child_entry_slots]]);
+
+(my $child_without_exit = $repeated_choice_child) =~ s/^ E [^\n]*\n//m;
+check_finalization('a structural entry creates no implicit action value', $child_without_exit, [
+    ['bb', [], 2, $child_entry_slots],
+    ['bbba', ['edge'], 4, [@$child_entry_slots, ['Child', 'Child', 0, 4]]],
+]);
+
+(my $other_choice_target = $repeated_choice_child) =~ s/-> Child\[1\]/-> Other[1]/;
+$other_choice_target .= "Other:\n /z/\n /b/\n";
+check_finalization('a child call to a different rule starts from its ordinary choice', $other_choice_target,
+    [['bab', 'exit', 2, [['Top', 'Other', 1, 1], ['Child', 'Child', 0, 2]]]]);
+
+my $selected_choice_action = <<'SPEC';
+Top::|
+ -> Child[1] { return(call(Child)) }
+Child:OR{1}
+ /a/
+ /b/
+ -> Child[0] { return("earlier") }
+ -> Child[1] { return("selected") }
+SPEC
+check_finalization('a selected repeated choice action belongs to its actual slot', $selected_choice_action,
+    [['bab', ['selected'], 3, [['Top', 'Child', 1, 1], ['Child', 'Child', 1, 3]]]]);
+
+(my $zero_choice_child = $repeated_choice_child) =~ s/Child:OR/Child:OR{0,0}/;
+check_finalization('a zero child maximum skips the pinned choice match', $zero_choice_child,
+    [['bb', 'exit', 1, [['Top', 'Child', 1, 1]]]]);
+
 my $local_zero_width = <<'SPEC';
 Top::
  /x?/

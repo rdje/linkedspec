@@ -174,7 +174,11 @@ sub create {
   content_digest_available => $source_detail_ceiling eq 'text' ? 1 : 0,
  };
  my $content_digest = 'sha256:' . sha256_hex($source_bytes);
- my $slot_evidence = { compiled_slot_ids => {}, direct_slot_targets => {} };
+ my $slot_evidence = {
+  compiled_slot_ids => {},
+  direct_slot_targets => {},
+  structural_choice_slots => {},
+ };
  my $static_projection = LinkedSpec::SemanticStaticProjection::build(
   source_text => $source_text,
   source_map => $source_map,

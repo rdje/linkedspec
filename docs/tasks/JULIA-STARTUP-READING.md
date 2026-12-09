@@ -2379,9 +2379,48 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Exact book and Knowledge describe the route.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.2`
-  Status: `pending`
+  Status: `active`
   Goal: Preserve the incoming selector in Perl repeated choice.
   Acceptance: Replay the Perl observation, retain the first local match and preserve native and emitted action ownership.
+  Children: `.2.16.11.2.1`, `.2.16.11.2.2`, `.2.16.11.2.3`, `.2.16.11.2.4`.
+
+- ID: `JULIA-STARTUP-READING.2.16.11.2.1`
+  Status: `done`
+  Goal: Preserve initial Perl repeated-choice selection without gap capture.
+  Activation commit: `6ba1da2df31d2731efe77256a160966b160f0331`.
+  Verification tier: `focused`
+  Focused checks: Default finalization, gap capture, Perl SDK observations, standalone book execution and mdBook render.
+  Canonical trigger: `SESSION-STARTUP-READING.27.3`.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve numeric and named entry identity, later outgoing matches, action ownership and accepted SDK observations.
+  Root cause: Repeated matching ignored the incoming logical selector. The SDK required a Child-owned action and accepted an invented action slot at maximum zero.
+  Verification: Five of 83 native/emitted subtests failed at activation. The earlier SDK rejected the genuine child event and accepted a fabricated zero-cap action event. The corrected focused run passes 326 tests and three standalone book cases. Full phase0 execution is deferred to canonical verification.
+  Commit: `JULIA-STARTUP-READING.2.16.11.2.1: preserve Perl repeated choice entry selectors`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get drops the indexed child match on bb.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Repetition omits the entry slot and SDK eligibility omits structural evidence.
+  - [x] **FIX** — Scope the selector to its action and consume it once in the child.
+  - [x] **ADDRESSED (verified)** — Native, standalone and SDK routes pass.
+  - [x] **NO REGRESSION** — Later choices, parent result, misses and zero bounds pass.
+  - [x] **LOCKSTEP** — Book and Knowledge record the supported routes.
+
+- ID: `JULIA-STARTUP-READING.2.16.11.2.2`
+  Status: `pending`
+  Goal: Preserve a Perl repeated child entry through gap capture.
+  Dependencies: `.2.16.11.2.4` corrects the emitted slot map used by gap selection.
+  Evidence: On bb!, the flagged child returns null before selecting its positive entry. Verify the matched slot and committed tail.
+
+- ID: `JULIA-STARTUP-READING.2.16.11.2.3`
+  Status: `pending`
+  Goal: Preserve a Perl single-choice child entry.
+  Evidence: On bb, E returns exit at cursor 1 with only the caller's event. The child should try its positive local slot from that cursor.
+
+- ID: `JULIA-STARTUP-READING.2.16.11.2.4`
+  Status: `pending`
+  Goal: Keep action ordinals and structural slots distinct in emitted Perl choice observations.
+  Evidence: On ccb, Top selects Child[2]; Child:OR{2} has /a/, /b/, /c/ and a single Child[1] action. Both return [selected] at 3. Native reports child slots 2, 1; emitted reports 2, 0.
+  Root cause: Compiler expands the emitted local dependency slot map for sparse choice; choice uses the action ordinal to read that expanded map.
+  Scheduling: After .2.1, before the gap repair that also reads the selected slot map.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.3`
   Status: `pending`
@@ -2978,7 +3017,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.8` | `pending` | Reconcile observed shape evidence in peer runtimes. |
+| 1 | `JULIA-STARTUP-READING.2.16.11.2.4` | `pending` | Correct emitted sparse choice slot identity before gap selection. |
 
 ## Decisions
 
@@ -3015,6 +3054,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - Source repairs retain startup prerequisites; those dependencies do not block source reading.
 
 ## Verification Log
+
+- `2026-12-09` .2.16.11.2.1: Focused native/generated, SDK and gap controls pass. Exact book execution and render agree. Sparse emitted slot identity remains .2.4-owned.
 
 - `2026-11-30` .2.17.1: Julia 1,643 focused assertions retain twenty existing digests.
 
@@ -3056,19 +3097,19 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 - `2026-09-11` .1.39: Julia .1.39 completes recognition, recursive-observation and repeated-result consumers and reads root admission1–344:39/52 groups,56925 lines/1991460 bytes and59 complete files. Recognition207/observation30/repeated162/root137/typed127 pass663 assertions; neutral recognition138/250/58, typed14/0/231, repeated8/0/54 and root7/0/54 pass. Source distinguishes direct private effect validation, detached observation, offline emitted repetition and entry-lifecycle root selection. Root source after344 remains unread. All prior repairs remain open; .1.40 is next.
 
-- `2026-09-11` .1.38: Julia .1.38 completes stdio, progressive-dispatch and punctuation consumers and reads recognition1–469:38/52 groups,55425 lines/1938280 bytes and56 complete files. Fresh stdio170/progressive62/punctuation55/recognition207 pass494 assertions; neutral transport35/10/10/76, progressive9/9/116 plus public6/12/10/60, recognition138/250/58 plus public3/26/45 and guide1/14/18, and punctuation6/4/6 pass. Emitted progressive execution is independent; punctuation reconstructs emitted payload data. Private recognition controls do not close effect/preflight defects. All prior repairs remain open; .1.39 is next.
+- `2026-09-11` .1.38: Julia reached 38/52 reading groups and passed 494 focused assertions. Exact verification is in `6ba1da2df31d:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
 - `2026-09-11` .5 disposition: Containment .13 changes two exact registry scalars under ADR0116;20 production threshold and24 authorization controls pass. Prior evidence and complete actual-plus-reserve checks govern landing with normal doctrines and the explicit .13-only focused exception. Reading remains37/52; .1.38 is next.
 
 - `2026-09-11` .5.1: Julia .5.1 prepares two finite evidence-capacity controls for containment .13: Knowledge lines72000→79000 and decision lines12000→13000, with an explicit .13-only focused-verification request awaiting the director. No limit or exception is applied. The36 unconstrained reading commits add5279 Knowledge lines/315921 bytes/25 files, peak316/17674/1;20 finite units project78320 lines, while all other controls retain capacity. Decision records11997/12000 require a486-line reserve; full current-plus-reserve proof fits both proposed ceilings. Julia reading remains37/52 groups,53925 lines/1880598 bytes and53 complete files; .1.38 awaits verified capacity disposition. All source, prior evidence and repairs remain unchanged.
 
-- `2026-09-11` .1.37: Julia .1.37 completes MCP admission and dispatch consumers and reads stdio1-229: 37/52 groups, 53,925 fragments /1,880,598 bytes and fifty-three complete files. Existing binding53/dispatch145/stdio170/admission257 pass625 assertions, including the actual focused owners referenced by admission markers. Neutral transport35/10/10/76, admission5/5/6/6/141 and check-only generated binding120030 bytes pass. Source distinguishes all20 native identity cases, real registry/lifecycle proof and focused cancellation/failure seams. Stdio source after229 remains unread. No new confirmed defect or closure; Julia patterns .2.4, shared precedence .36, budget .82 and all prior repairs remain. Knowledge72065/72000 initially blocked landing;68 checkpoint lines are preserved exactly in the task with three card pointers, reaching72000. Julia .5 owns finite capacity planning before .1.38; no full component/canonical gate or dependency build ran.
+- `2026-09-11` .1.37: Julia reached 37/52 reading groups and passed 625 focused assertions. Exact verification is in `6ba1da2df31d:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.36: Julia .1.36 completes logical-helper, map-leaves mutation and MCP binding consumers and reads MCP admission1-304: 36/52 groups, 52,425 fragments /1,825,930 bytes and fifty-one complete files. Existing logical232/map-leaves496/binding53/admission257 pass1038 assertions. Neutral mutation167/592, write105, logical8/0/26, MCP admission5/5/6/6/141 and transport35/10/10/76 pass. Exact source distinguishes all in-process logical arity rows from one emitted negative and the map-leaves18-row plus set_key guard controls. Admission source after304 remains unread. No new confirmed defect or closure; prior repairs and source/history remain. Julia .1.37 is next; no full component/canonical gate or dependency build ran.
+- `2026-09-11` .1.36: Julia reached 36/52 reading groups and passed 1,038 focused assertions. Exact verification is in `6ba1da2df31d:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.35: Julia .1.35 completes gap-capture consumer reading and reads logical-helper tests1-196: 35/52 groups, 50,925 fragments /1,769,789 bytes and forty-eight complete files. Complete gap319 and logical232 consumers pass551 assertions. Neutral gap9/0/63 with public8/15/10/34 and logical8/0 with26 mutations pass. Physical source distinguishes independent emitted-host/role-ledger proof and the logical ActionBlock truth fixture; source after logical196 remains unread. No new confirmed defect or repair closure. All prior repairs, source/history and ADR0115 controls remain. Julia .1.36 is next; no full component/canonical gate or dependency build ran.
+- `2026-09-11` .1.35: Julia reached 35/52 reading groups and passed 551 focused assertions. Exact verification is in `6ba1da2df31d:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.34: Julia .1.34 completes callable, named-mark, diagnostic and duplicate-slot consumers and reads gap tests1-319: 34/52 groups, 49,425 fragments /1,721,486 bytes and forty-seven complete files. Five existing consumers pass1017 assertions; actual callable diagnostic controls pass12. The diagnostic codeblock fixture uses an eager block; .2.25 owns permanent typed-literal coverage while native/generated literal printing is correct and inert. All five neutral checks pass. Governed CHANGES rollover preserves213 clean lines/12545 bytes in4979-6e4108166552; root251 lines and collection34 files remain within unchanged ADR0115. All prior repairs and source/history evidence remain. Julia .1.35 is next; no full component/canonical gate or dependency build ran.
+- `2026-09-11` .1.34: Julia reached 34/52 reading groups and passed 1,017 focused assertions. Exact verification is in `6ba1da2df31d:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
 - `2026-09-11` .1.33: Julia .1.33 completes Validator and Trace and reads callable-codeblock tests1-669: 33/52 groups, 47,925 fragments /1,665,590 bytes and forty-three complete files. Fresh frontend/trace/callable/gap1201 and diagnostic162 assertions pass; selection1 is separate. Reconstructed named/null selectors wrongly choose anonymous slots under .2.23; terminal-LF function/parameter names bypass full identifier checks under .2.24. Native trace invalid-config controls preserve a reset-file sentinel. Neutral callable23 mutations, gap9/0/63 plus public8/15/10/34 and duplicate7/0/59 pass. All prior repairs, source, history and ADR0115 controls remain. Julia .1.34 is next; no full component/canonical gate or dependency build ran.
 
@@ -3122,6 +3163,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - `2026-09-11`: Startup .3.5.0 independently reconstructs all 95 baseline-identical paths,52 groups,146 ranges and every byte once; all child bounds/digests pass. No physical-reading credit.
 
 ## Commit Log
+
+- `2026-12-09` .2.16.11.2.1: Preserve first Perl repeated child selection and SDK evidence.
 
 - `2026-11-30` .2.17.1: `JULIA-STARTUP-READING.2.17.1: explain every successful Julia entry selection`.
 
@@ -3336,15 +3379,7 @@ Source card: `docs/knowledge/julia-mcp-strict-stdio.md`
 
 ## September 11 stdio-consumer prefix reading
 
-Julia .1.37 reads `julia/test/mcp_server_julia_stdio_test.jl`1-229:
-229 fragments /6,882 baseline-identical bytes,
-SHAf31bc97019c1aeeb35fa294259e601a222b78aa977060e0edaec00160eb2a400.
-The prefix loads canonical fixtures and defines chunk-width-aware input, immediate
-and later input failures, independent write/flush failures, caller-open state,
-canonical frame/raw encoding and the deterministic before_wire_emit server seam.
-Test bodies after229 remain unread. The complete stdio consumer runs with dispatch,
-binding and admission as direct-dependent focused proof, not additional reading
-credit. Exact replay is in [[julia-mcp-implementation-admission]].
+Julia .1.37 read lines 1–229. Exact source and replay notes are in `6ba1da2df31d:docs/tasks/JULIA-STARTUP-READING.md` under this heading.
 
 ## Capacity proposal .5.1
 

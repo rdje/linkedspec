@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — preserve the first Perl repeated child selector
+
+Unflagged Perl repeated choices honor the caller's positive selector on the
+first attempt in loaded and emitted parsers. Later matches use the ordinary
+choice plan. An entry slot without an action still matches and the semantic
+index can resolve its observed regex source.
+
 ## 2026-12-09 — preserve the first Dart repeated child selector
 
 Dart repeated choices use the incoming positive selector on the first

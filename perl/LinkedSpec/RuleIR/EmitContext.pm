@@ -15,6 +15,7 @@ BEGIN {
  unshift @INC, $perl_root unless grep { defined($_) && $_ eq $perl_root } @INC;
 }
 
+use B ();
 use LinkedSpec::OwnerDispatch ();
 
 use constant {
@@ -1681,6 +1682,13 @@ sub _rewrite_acode_entries {
   if ($acode_entry->{entry_only_call}) {
    my $target = $acode_entry->{relabel};
    $rewritten_acode = '&{$$descr{spec}{'.$target.'}{handler}}($descr, $STRING, $minfo, 1)';
+  }
+  if (($acode_entry->{reidx} // 0) > 0) {
+   # Scope the selected edge to child invocations made by this action.
+   my $target = B::perlstring($acode_entry->{relabel});
+   my $index = 0 + $acode_entry->{reidx};
+   $rewritten_acode = 'local $__ls_recognition_invocation->{child_regex_entry}'
+    . ' = defined($LINDEX) ? [' . $target . ', ' . $index . "] : undef;\n" . $rewritten_acode;
   }
   push @ACODEs, $rewritten_acode;
   my $dependency_ref = {

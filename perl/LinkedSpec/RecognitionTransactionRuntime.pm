@@ -149,6 +149,15 @@ sub enter_invocation {
  return $guard
 }
 
+sub entry_regex_index {
+ my ($guard) = @_;
+ my $guards = $guard->{context}{guards};
+ return 0 if @$guards < 2;
+ my $entry = $guards->[-2]{child_regex_entry};
+ return 0 unless $entry && $entry->[0] eq $guard->{rule};
+ return $entry->[1]
+}
+
 sub begin {
  my ($descr, $string_ref, $info, $boundary_ref, $rule, $token_slot) = @_;
  my $guard = _current_guard($descr, $string_ref, $rule);
@@ -229,6 +238,8 @@ sub attempt_static {
  };
  my ($payload, $ok, $error);
  $ok = eval {
+  # A recognition attempt already owns its anchored entry match.
+  local $guard->{child_regex_entry};
   $payload = $handler->($descr, $string_ref, $child_info);
   1
  };

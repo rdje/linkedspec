@@ -136,6 +136,7 @@ sub _build_compiled {
  push @records, @{$call_projection->{records}};
  push @relations, @{$call_projection->{relations}};
 
+ my %unflagged_repeated_choice;
  foreach my $label (@definition_order) {
   my $rule = ref($descriptor->{spec}{$label}) eq 'HASH' ? $descriptor->{spec}{$label} : {};
   my $rule_meta = ref($rule->{meta}) eq 'HASH' ? $rule->{meta} : {};
@@ -149,6 +150,11 @@ sub _build_compiled {
   );
   my ($rep_min, $rep_max) = _neutral_bounds($rule_meta->{rep_min}, $rule_meta->{rep_max});
   my $is_repetition = defined($rep_min) || defined($rep_max) ? 1 : 0;
+  my $gap_meta = $rule_meta->{capture_gaps} // {};
+  my $unflagged_choice = ($rule_meta->{selected_handler_variant} // '') eq 'REP_ACODE'
+   && !$gap_meta->{enabled} && ($rep_max // 1) > 0;
+  $unflagged_repeated_choice{$label} = $unflagged_choice;
+  my $local_choice = $unflagged_choice && !@{$rule->{dependency_refs} // []};
   my $rule_shape = _rule_value_shape($is_repetition, $component->{edges}, $component->{lifecycles});
   push @records, _record(
    id => $rule_id,
@@ -173,6 +179,7 @@ sub _build_compiled {
    my $slot_id = "regex:$rule_id:$slot->{order}";
    if (defined $slot->{compiled_index}) {
     $args{slot_evidence}{compiled_slot_ids}{$label . "\0" . $slot->{compiled_index}} = $slot_id;
+    $args{slot_evidence}{structural_choice_slots}{$slot_id} = 1 if $local_choice;
    }
    my $source = _register_source(
     \%source_refs,
@@ -293,6 +300,10 @@ sub _build_compiled {
     );
    } else {
     $args{slot_evidence}{direct_slot_targets}{$edge_id} = $slot_id;
+   }
+   if ($edge->{ownership} eq 'action' && $edge->{compiled_target_index} > 0
+       && $unflagged_repeated_choice{$edge->{target}}) {
+    $args{slot_evidence}{structural_choice_slots}{$slot_id} = 1;
    }
   }
  }

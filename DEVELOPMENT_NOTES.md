@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — retain Perl indexed choice entry through repetition
+
+The selected action scopes its resolved target and index to the active
+invocation. The child reads the immediate caller's selection, preserving the
+existing authored bindings and match registers. The first match uses the
+child's local regex catalogue and dispatches only an action for that slot.
+The SDK derives structural eligibility from compiled entry edges and local
+choice catalogues, and rejects selected regex events at a zero maximum.
+
 ## 2026-12-09 — retain Dart indexed choice entry through repetition
 
 The repeated choice path forwards the positive entry index on its first

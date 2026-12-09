@@ -11,6 +11,8 @@ answers:
   - "how does Rust observe the exact matcher on a direct action edge"
   - "why does a Rust named selector appear direct in semantic observations"
   - "how does Rust observe structural matcher slots and incomplete AND groups"
+  - "how does Perl preserve a positive selector in an unflagged repeated choice"
+  - "how does Perl admit structural child regex events to its semantic index"
   - "how is the Rust semantic runtime input identity hashed"
   - "are Rust semantic observations separate from trace and diagnostics"
   - "does a Rust observer panic preserve exact identity"
@@ -138,12 +140,32 @@ also exercises inactive choice, sparse actions, and a nested indexed entry.
 `bb`, `Top::|` dispatches `-> Child[1]` to `Child:OR` with `/a/`, `/b/`,
 `-> Child[0] { return("edge") }` and `E { return("exit") }`. Compare that
 edge to `-> Child[1] { return(call(Child)) }`. Rust returns null then
-`"exit"`; PUC Lua and LuaJIT return `"exit"` in both cases; Perl returns
-null in both. Rust retains the child value in `retv` and requires its own
+`"exit"`; PUC Lua and LuaJIT return `"exit"` in both cases; the original
+Perl replay returned null in both. Rust retains the child value in `retv` and requires its own
 return channel. Lua's ordinary completion calls `finish_value` with
 `ctx.retv` as fallback. Perl `dump_parser_source` retains both slot rows
 but builds the Child body matcher from `/a/` alone. Its `rep_acode` miss
 returns undef below the minimum before the emitted `E` can run.
+
+`.2.16.11.2.1` repairs unflagged Perl repeated choice in native and emitted
+parsers. The selected action scopes its resolved target and positive index
+to the immediate child invocation. The child uses the exact local pattern on
+its first attempt and resumes normal choices thereafter. A structural hit
+contributes a slot event and an iteration without appending an action value.
+In the `bb` example, both Perl callers now reach `E` at cursor 2 and expose
+its `"exit"` value. The zero-index bare control has the same return behavior.
+Flagged repetition, single choice and return authority retain separate owners.
+The Perl SDK admits the structural choice from the compiled entry target or
+the local catalogue of an action-free repeated choice. It resolves the regex
+source with an unknown action shape and rejects slots from zero-cap rules.
+Reverify these Perl routes with `prove -Iperl t/default_finalization.t
+t/semantic_index_perl_runtime_observation.t`.
+
+The focused sparse follow-up observes `Child:OR{2}` with `/a/`, `/b/`, `/c/`
+and only a `Child[1]` action. A `Child[2]` entry on `ccb` produces the same
+value and cursor on both routes. After the pinned slot 2, native reports slot
+1 and emitted reports slot 0. `.2.16.11.2.4` owns the expanded emitted slot map
+whose position disagrees with the choice match's action ordinal.
 
 ## September 7 complete event/sink definition reading
 

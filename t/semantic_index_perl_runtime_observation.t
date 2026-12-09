@@ -842,4 +842,65 @@ subtest 'shared source lines retain each compiled regex occurrence' => sub {
  }
 };
 
+subtest 'unflagged repeated choice admits its structural child entry' => sub {
+ my $spec = <<'SPEC';
+Top::|
+ -> Child[1] { return(call(Child)) }
+Child:OR
+ /a/
+ /b/
+ /c/
+ -> Child[0] { return("edge") }
+ E { return("exit") }
+SPEC
+ my $index = LinkedSpec::semantic_index(
+  \$spec, logical_name => 'repeated-child-entry.spec', source_detail_ceiling => 'text',
+ );
+ my $parser = LinkedSpec::Get(\$spec);
+ my $input = 'bb';
+ my @events;
+ is($parser->(\$input, {semantic_observation_sink => sub { push @events, $_[0] }}),
+  'exit', 'the child reaches its finalizer');
+ my $derived = eval { $index->with_execution_observation(\@events) };
+ ok($derived, 'the derived index accepts the selected child slot') or diag($@);
+ if ($derived) {
+  my $request = clone_plain($runtime_case->{request});
+  $request->{source}{detail} = 'text';
+  my @slots = grep { ($_->{facts}{event_kind} // '') eq 'regex_slot_selected' }
+   @{$derived->query($request)->{records}};
+  is_deeply([map { $_->{source}{excerpt} } @slots], ['/b/', '/b/'],
+   'the caller and child events resolve the same exact regex source');
+  is_deeply(shape_kinds($slots[1]{facts}{value_shape}), ['unknown'],
+   'the structural hit has no action result shape');
+ }
+ my @unreachable = @events;
+ $unreachable[1] = bless {%{$events[1]}, regex_index => 2}, ref($events[1]);
+ eval { $index->with_execution_observation(\@unreachable) };
+ like("$@", qr/does not select regex slot 'Child\[2\]'/, 'an unrelated structural slot is rejected');
+
+ (my $local_spec = $spec) =~ s/^ -> Child\[0\][^\n]*\n//m;
+ my $local_index = LinkedSpec::semantic_index(
+  \$local_spec, logical_name => 'local-child-entry.spec', source_detail_ceiling => 'text',
+ );
+ my $local_parser = LinkedSpec::Get(\$local_spec);
+ my $local_input = 'bbba';
+ my @local_events;
+ is($local_parser->(\$local_input, {semantic_observation_sink => sub { push @local_events, $_[0] }}),
+  'exit', 'the action-free child reaches its finalizer');
+ $derived = eval { $local_index->with_execution_observation(\@local_events) };
+ ok($derived, 'the derived index accepts the local catalogue after the pinned match') or diag($@);
+
+ (my $zero_spec = $spec) =~ s/Child:OR/Child:OR{0,0}/;
+ for my $action_free (0, 1) {
+  $zero_spec =~ s/^ -> Child\[0\][^\n]*\n//m if $action_free;
+  my $zero_index = LinkedSpec::semantic_index(
+   \$zero_spec, logical_name => 'zero-child-entry.spec', source_detail_ceiling => 'text',
+  );
+  my @fake_events = @events;
+  $fake_events[1] = bless {%{$events[1]}, regex_index => $action_free}, ref($events[1]);
+  eval { $zero_index->with_execution_observation(\@fake_events) };
+  like("$@", qr/maximum is zero/, 'a zero maximum prevents an invented child slot');
+ }
+};
+
 done_testing;

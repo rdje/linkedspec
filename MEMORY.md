@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `a75346bd0dd78981da6b7a5828ebe01acf496ef1` — clean activation for Dart repeated child selection.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.11.1`, subject `JULIA-STARTUP-READING.2.16.11.1: preserve Dart repeated choice entry selectors`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.11.2` owns Perl repeated choice entry selectors.
+- activation_commit: `6ba1da2df31d2731efe77256a160966b160f0331` — clean activation for Perl repeated child selection.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.11.2.1`, subject `JULIA-STARTUP-READING.2.16.11.2.1: preserve Perl repeated choice entry selectors`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.11.2.4` owns emitted sparse Perl choice slot identity.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce the dropped Perl repeated child entry and preserve its first positive selection. Rust .7.4 awaits clearance. Follow up under .80.2.1 by December 9 at 09:00 UTC.
+- next_action: Repair the emitted sparse choice slot map before gap capture. Rust .7.4 awaits clearance. Follow up under .80.2.1 by December 9 at 09:00 UTC.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
