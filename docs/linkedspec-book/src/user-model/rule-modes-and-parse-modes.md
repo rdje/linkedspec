@@ -418,6 +418,20 @@ ADR `0048` makes its action-edge results a per-hit collection. The recurring six
 complete. Repeated-action rollout is closed at 8 complete / 0 pending through
 `tools/check_repeated_action_result_five_backend.sh`.
 
+Perl preserves the declared slot number when a choice uses only some of its
+patterns as action targets.
+
+```spec
+Top::|
+ /a/
+ second=/b/
+ -> Top[second] { return("selected") }
+```
+
+On `b`, both the loaded and standalone parsers return `"selected"` and report
+slot 1 in the selection event. Regenerate standalone Perl parsers to update
+their slot records for sparse choices.
+
 ## Single choice: `:|`
 
 `:|` means one successful choice among the configured alternatives:

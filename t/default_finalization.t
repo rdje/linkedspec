@@ -360,6 +360,36 @@ check_finalization('a selected repeated choice action belongs to its actual slot
 check_finalization('a zero child maximum skips the pinned choice match', $zero_choice_child,
     [['bb', 'exit', 1, [['Top', 'Child', 1, 1]]]]);
 
+my $sparse_child_choice = <<'SPEC';
+Top::|
+ -> Child[2] { return(call(Child)) }
+Child:OR{2}
+ /a/
+ second=/b/
+ /c/
+ -> Child[second] { return("selected") }
+SPEC
+check_finalization('the later sparse choice keeps the selected logical slot', $sparse_child_choice, [
+    ['ccb', ['selected'], 3, [['Top', 'Child', 2, 1], ['Child', 'Child', 2, 2], ['Child', 'Child', 1, 3]]],
+]);
+
+for my $mode ('', '|', 'OR{1}') {
+    my $source = "Top::$mode\n /a/ second=/b/\n -> Top[second] { return(\"selected\") }\n";
+    my $expected = $mode eq 'OR{1}' ? ['selected'] : 'selected';
+    check_finalization('sparse action choice preserves its slot in ' . ($mode || 'Default'), $source,
+        [['b', $expected, 1, [['Top', 'Top', 1, 1]]]]);
+}
+
+my $sparse_gap_choice = <<'SPEC';
+Top::OR{1}
+ @capture_gaps
+ /a/
+ second=/b/
+ -> Top[second] { return([match_text(), gap_text()]) }
+SPEC
+check_finalization('sparse gap-enabled choice selects the same slot and prefix', $sparse_gap_choice,
+    [['-b', [['b', '-']], 2, [['Top', 'Top', 1, 2]]]]);
+
 my $local_zero_width = <<'SPEC';
 Top::
  /x?/

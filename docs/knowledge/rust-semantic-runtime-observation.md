@@ -11,8 +11,6 @@ answers:
   - "how does Rust observe the exact matcher on a direct action edge"
   - "why does a Rust named selector appear direct in semantic observations"
   - "how does Rust observe structural matcher slots and incomplete AND groups"
-  - "how does Perl preserve a positive selector in an unflagged repeated choice"
-  - "how does Perl admit structural child regex events to its semantic index"
   - "how is the Rust semantic runtime input identity hashed"
   - "are Rust semantic observations separate from trace and diagnostics"
   - "does a Rust observer panic preserve exact identity"
@@ -164,8 +162,9 @@ t/semantic_index_perl_runtime_observation.t`.
 The focused sparse follow-up observes `Child:OR{2}` with `/a/`, `/b/`, `/c/`
 and only a `Child[1]` action. A `Child[2]` entry on `ccb` produces the same
 value and cursor on both routes. After the pinned slot 2, native reports slot
-1 and emitted reports slot 0. `.2.16.11.2.4` owns the expanded emitted slot map
-whose position disagrees with the choice match's action ordinal.
+1 and the original emitted route reported slot 0. `.2.16.11.2.4` retains the
+action-order rows for emitted choices. Both routes now report slots 2 and 1.
+See [[perl-duplicate-regex-slot-identity-admission]] for Perl verification.
 
 ## September 7 complete event/sink definition reading
 

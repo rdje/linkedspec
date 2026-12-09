@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — retain the action order in emitted Perl choice slot maps
+
+The generated dependency slot map expands sparse local rows only for ordered
+variants. Choice match indices continue to address authored actions, so the
+observer and gap context read the selected slot with its selector provenance.
+
 ## 2026-12-09 — retain Perl indexed choice entry through repetition
 
 The selected action scopes its resolved target and index to the active

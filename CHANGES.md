@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — preserve sparse Perl choice slot identity in emitted parsers
+
+Emitted Perl choices report the same logical slot as loaded parsers for a
+sparse action list. Ordered handlers keep their complete required slots.
+
 ## 2026-12-09 — preserve the first Perl repeated child selector
 
 Unflagged Perl repeated choices honor the caller's positive selector on the

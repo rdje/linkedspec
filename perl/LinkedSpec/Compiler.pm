@@ -187,10 +187,11 @@ sub _dependency_slot_map_source_expression {
  return undef unless ref($owner_info) eq 'HASH' && ref($owner_info->{dependency_refs}) eq 'ARRAY';
  my @dependency_refs = @{$owner_info->{dependency_refs}};
  my $regexes = $owner_info->{re};
- my $use_local_structural_slots = ref($regexes) eq 'ARRAY'
-  && @$regexes > @dependency_refs
-  && (@dependency_refs > 0
-      || ($owner_info->{meta}{selected_handler_variant} // '') =~ /\A(?:AND_(?:SINGLE_ACODE|ACODE)|REP_AND_ACODE)\z/);
+ my $handler_variant = $owner_info->{meta}{selected_handler_variant} // '';
+ # Choice match indices address authored actions. Only ordered handlers can
+ # address additional local slots between those actions.
+ my $use_local_structural_slots = $handler_variant =~ /\A(?:AND_(?:SINGLE_ACODE|ACODE)|REP_AND_ACODE)\z/
+  && ref($regexes) eq 'ARRAY' && @$regexes > @dependency_refs;
  if ($use_local_structural_slots) {
   my $prior_index = -1;
   foreach my $dependency_ref (@dependency_refs) {

@@ -2416,11 +2416,26 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Evidence: On bb, E returns exit at cursor 1 with only the caller's event. The child should try its positive local slot from that cursor.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.2.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `fa9fbbf749ede63c8c7c0833f1482b4dab01f6b2`.
+  Verification tier: `focused`
+  Focused checks: Default finalization, duplicate slot identity, Perl gap capture and SDK observations, standalone book execution and mdBook render.
+  Canonical trigger: `SESSION-STARTUP-READING.27.3`.
+  Claim verification: none: Exact behavior assertions.
   Goal: Keep action ordinals and structural slots distinct in emitted Perl choice observations.
   Evidence: On ccb, Top selects Child[2]; Child:OR{2} has /a/, /b/, /c/ and a single Child[1] action. Both return [selected] at 3. Native reports child slots 2, 1; emitted reports 2, 0.
   Root cause: Compiler expands the emitted local dependency slot map for sparse choice; choice uses the action ordinal to read that expanded map.
+  Acceptance: Preserve exact choice slot identity in Default, single, repeated and gap-enabled routes while retaining complete ordered steps.
   Scheduling: After .2.1, before the gap repair that also reads the selected slot map.
+  Verification: Five new subtests failed only on emitted slot identity. All 343 focused tests and the standalone sparse book example pass with the corrected map.
+  Commit: `JULIA-STARTUP-READING.2.16.11.2.4: preserve emitted sparse choice slots`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get and emitted execution disagree on the last slot of ccb.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Compiler expands choice rows that dispatch by action ordinal.
+  - [x] **FIX** — Expand local structural rows only for ordered handlers.
+  - [x] **ADDRESSED (verified)** — Both routes report the precise choice slot.
+  - [x] **NO REGRESSION** — Ordered, SDK and gap controls pass.
+  - [x] **LOCKSTEP** — Standalone book and Knowledge document the chosen slot.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.3`
   Status: `pending`
@@ -3017,7 +3032,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.11.2.4` | `pending` | Correct emitted sparse choice slot identity before gap selection. |
+| 1 | `JULIA-STARTUP-READING.2.16.11.2.2` | `pending` | Preserve the first selected child slot through gap capture. |
 
 ## Decisions
 
@@ -3054,6 +3069,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - Source repairs retain startup prerequisites; those dependencies do not block source reading.
 
 ## Verification Log
+
+- `2026-12-09` .2.16.11.2.4: Five emitted RED cases, 343 focused tests and the exact standalone sparse-choice book case. Ordered and gap controls pass.
 
 - `2026-12-09` .2.16.11.2.1: Focused native/generated, SDK and gap controls pass. Exact book execution and render agree. Sparse emitted slot identity remains .2.4-owned.
 
@@ -3111,13 +3128,13 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 - `2026-09-11` .1.34: Julia reached 34/52 reading groups and passed 1,017 focused assertions. Exact verification is in `6ba1da2df31d:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.33: Julia .1.33 completes Validator and Trace and reads callable-codeblock tests1-669: 33/52 groups, 47,925 fragments /1,665,590 bytes and forty-three complete files. Fresh frontend/trace/callable/gap1201 and diagnostic162 assertions pass; selection1 is separate. Reconstructed named/null selectors wrongly choose anonymous slots under .2.23; terminal-LF function/parameter names bypass full identifier checks under .2.24. Native trace invalid-config controls preserve a reset-file sentinel. Neutral callable23 mutations, gap9/0/63 plus public8/15/10/34 and duplicate7/0/59 pass. All prior repairs, source, history and ADR0115 controls remain. Julia .1.34 is next; no full component/canonical gate or dependency build ran.
+- `2026-09-11` .1.33: Julia reached 33/52 reading groups. Exact verification is in `fa9fbbf749ed:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.32: Julia .1.32 completes UnicodeRuleLabel and UserFunctionDefinitionShell and reads Validator1-640: 32/52 groups, 46,425 fragments /1,612,089 bytes and forty-one complete files. Fresh frontend/staged/callable/classifier2536 and diagnostic118 assertions pass; selection1 is separate. Five malformed projected metadata cases reach runtime under new .2.22.1-.3; three compact regex-brace cases isolate downstream balance .2.21.3. Thirteen metadata and eight lifecycle controls preserve valid and rejecting comparisons. Neutral callable3/9/7 passes. All prior repairs, source, history and ADR0115 controls remain. Julia .1.33 is next; no full component/canonical gate or dependency build ran.
+- `2026-09-11` .1.32: Julia reached 32/52 reading groups. Exact verification is in `fa9fbbf749ed:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.31: Julia .1.31 completes spec/Parser and reads all806 UnicodeRuleLabel ranges through822: 31/52 groups, 44,925 fragments /1,557,946 bytes and thirty-nine complete files. Fresh Unicode1755/frontend224 and lexical116 assertions pass; selection1 is separate. Body-fluent adapter loss extends .2.19, compact quoted arguments belong to .2.20 and outer regex-brace truncation to .2.21. Eighteen controls distinguish seven limitations from eleven comparisons; unterminated blocks still reject. Shared .52.2/.54.3 retain counterpart ownership. Neutral Unicode806/9/8/2 passes. All prior repairs, source, history and ADR0115 controls remain. Julia .1.32 is next; classifier functions remain unread and no full component/canonical gate or dependency build ran.
+- `2026-09-11` .1.31: Julia reached 31/52 reading groups. Exact verification is in `fa9fbbf749ed:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.30: Julia .1.30 completes spec/Ast and reads spec/Parser1-692: 30/52 groups, 43,425 fragments /1,517,252 bytes and thirty-eight complete files. Fresh original frontend224 plus lifecycle103 and suffix54 assertions pass; one exact test-selection assertion is separate. Unsupported inline/body/E suffixes disappear before default/strict validation; I/arrow/separate-raw controls reject. Julia .2.19 owns complete member consumption and supported-route/public repair. Explicit-return comparison corrects a probe expectation without a runtime defect. All prior repairs, source, history and ADR0115 controls remain. Julia .1.31 is next; no full component/canonical gate or dependency build.
+- `2026-09-11` .1.30: Julia reached 30/52 reading groups. Exact verification is in `fa9fbbf749ed:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
 - `2026-09-11` .1.29: Julia .1.29 completes SemanticStaticProjection and SourceEmitter and reads spec/Ast1-101: 29/52 groups, 41,925 fragments /1,469,930 bytes and thirty-seven complete files. Fresh emitter65/semantic389 and seven selector controls99 assertions pass. Regex/action/label-substring decoys make typed unindexed edges report indexed metadata and selects_regex relations; Julia .2.18 owns typed projection and supported-route/public repair. Both neutral semantic6/20/128 and generated-source checks pass. All prior repairs, source, history and ADR0115 controls remain. Julia .1.30 is next; no full component/canonical gate or dependency build.
 
@@ -3163,6 +3180,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - `2026-09-11`: Startup .3.5.0 independently reconstructs all 95 baseline-identical paths,52 groups,146 ranges and every byte once; all child bounds/digests pass. No physical-reading credit.
 
 ## Commit Log
+
+- `2026-12-09` .2.16.11.2.4: Preserve emitted sparse choice slot identity.
 
 - `2026-12-09` .2.16.11.2.1: Preserve first Perl repeated child selection and SDK evidence.
 
