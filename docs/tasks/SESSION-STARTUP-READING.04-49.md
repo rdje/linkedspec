@@ -1461,6 +1461,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Correct compiler mode, document-input, and leading-trivia API boundaries.
   Dependencies: `.42` for final combined-option contract claims.
+  Progress: .42 covers mode precedence and source capture. Document input and leading-trivia controls remain.
   Acceptance: Teach parse_only as an undef stop before compiled-state generation and generate_only as
     source parsing/validation plus generation ending in undef; document source capture separately.
     Distinguish specification-envelope validation from document input. Public entry skips leading trivia
@@ -1542,24 +1543,24 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.42`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `b50bed512330c2120b9ecd3bc2900b224d1a00b2`.
   Goal: Preserve successful mode-only compilation when return_descriptor is also requested.
   Dependencies: `.3`/`.4`/`.5`.
-  Acceptance: Reconcile existing compiler option precedence with facade and factory validation. Cover all
-    eight parse_only/generate_only/return_descriptor combinations through public Get and get_parser, exact
-    source capture, and preservation of genuine compile failures. The compiler's successful undef stop
-    must not acquire runtime_owner or parser_factory failure merely because descriptor output is also
-    requested. Preserve malformed defined-result rejection and trace classification. Add independently
-    justified failing regressions, repair both validators, update API/book/Knowledge under .41.5, and run
-    focused direct-dependent plus required public proof. Ask only if a newer normative authority actually
-    conflicts with the established option contract.
-  Verification: `pending` — the nine-case public Get control finds false runtime_owner/run_get_pipeline
-    errors for all three descriptor-plus-mode combinations; the five other combinations and invalid-source
-    attribution behave as recorded. Runtime's descriptor-first predicate was introduced by 86d6511c7,
-    while Compiler checks parse_only, then generate_only, then return_descriptor. ParserFactory has the
-    same descriptor-first result check: eight isolated callback controls independently reproduce its three
-    false errors and failed trace classification. The named-source public get_parser matrix remains to be measured.
-  Commit: `pending`
+  Intake: `b50bed512:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .42, preserves acceptance and prior evidence.
+  Verification tier: `focused`
+  Focused checks: Both public option matrices, isolated diagnostics, existing owner checks and rendered book.
+  Canonical trigger: .41.5 related API verification and next push boundary.
+  Claim verification: none: Exact result, source and trace assertions.
+  Verification: RED16, then 205 assertions across 15 groups and rendered book PASS. The worked example emits source.
+  Commit: `SESSION-STARTUP-READING.42: honor Perl compiler mode precedence`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Successful combined modes report errors through Get and get_parser.
+  - [x] **ROOT CAUSE (WHY + WHERE)** Runtime and ParserFactory validated descriptors before compiler modes.
+  - [x] **FIX** Validate mode-only stops first and trace genuine compiler errors as failures.
+  - [x] **ADDRESSED (verified)** Both public matrices and isolated controls PASS.
+  - [x] **NO REGRESSION** Exact source bytes, error identity and ordinary result shapes.
+  - [x] **LOCKSTEP** API and pipeline book, roadmaps and authority card.
 
 - ID: `SESSION-STARTUP-READING.43`
   Status: `pending`

@@ -7,17 +7,30 @@ answers:
   - "which task fixes combined Perl compiler option result validation"
   - "does ParserFactory independently reject successful combined mode-only results"
 date: 2026-09-06
-status: confirmed-open
+status: focused repair verified for the Perl public and isolated owner routes
 tags: [perl, compiler, modes, diagnostics, parser-factory, startup-reading]
 evidence: "SESSION-STARTUP-READING.3.2.42 preserves nine public Get controls and eight isolated ParserFactory controls at unchanged reading baseline baeb984e. Runtime.pm 99–104 and ParserFactory.pm 316–318 choose descriptor validation before mode-only validation; Compiler.pm 1402/1783/1789 chooses mode-only stops first. Full Runtime change 86d6511c7 was read."
-reverify: "Run both managed matrices below; retain source-capture and genuine invalid-source controls."
+reverify: "Run the current Phase 0 cases `perl_compiler_option_precedence` and `perl_compiler_mode_only_result_diagnostics` below."
 ---
 
-The compiler successfully returns undef for `parse_only`, or after generation for `generate_only`,
-even if `return_descriptor` is also true. The runtime result validator instead requires a descriptor
-hash whenever descriptor output is requested. It records a false `runtime_owner/run_get_pipeline`
-error for every descriptor-plus-mode combination. The diagnostic says that the pipeline returned
-undef without structured context; absence of an error is expected at this successful stop.
+## December 10 repair
+
+Both Perl public front doors recognize the compiler's mode-only stop before
+validating descriptor results. `parse_only` wins when both modes are set.
+The paired eight-case matrices and isolated result controls pass 74 focused
+assertions after 16 RED. They confirm generated source identity, a clear
+error channel on success, and malformed defined-result rejection. Public
+calls preserve the compiler's error. An isolated factory callback verifies
+that the same error leads to a failed trace decision.
+Startup .42 owns the repair. The book now explains both modes and source
+capture. The remaining document-input and trivia work stays with .41.5.
+
+## Historical baseline
+
+The compiler returned `undef` after a successful `parse_only` or
+`generate_only` stop. The original validator required a descriptor hash
+whenever that flag was present, so descriptor-plus-mode combinations
+acquired a false `runtime_owner/run_get_pipeline` error.
 
 | parse_only | generate_only | return_descriptor | Return | Generated capture | Public last_error |
 | --- | --- | --- | --- | --- | --- |
@@ -48,13 +61,23 @@ option key from `return_descr` to `return_descriptor` in both the diagnostic and
 this priority. April 4 is the predicate's structural origin; no earlier public reachability date is inferred. Existing mode-only regression subtests
 cover single flags and malformed defined results; they do not establish combined-option correctness.
 
-[[SESSION-STARTUP-READING]] `.42` owns repair of both validators, complete public Get/get_parser
-matrices, genuine-failure preservation, trace classification, and direct-dependent proof. Book repair
-`.41.5` owns the related API teaching. No runtime or public-book repair is claimed here.
-The compiler's source-level ordering remains correctly recorded in
+The compiler's source-level ordering is also recorded in
 [[perl-compiler-pipeline-stage-and-mode-boundaries]].
 
-## Reverify the public compiler boundary
+## Reverify the current behavior
+
+```bash
+mode_checks=.linkedspec-data/scratch/perl-mode-precedence-reverify
+mkdir -p "$mode_checks"
+printf '%s\n' '["perl_compiler_option_precedence","perl_compiler_mode_only_result_diagnostics"]' > "$mode_checks/names.json"
+bash tools/project_data_run.sh env PERL5LIB= perl -Iperl \
+  docs/checkpoints/knowledge-map-capacity-2026-11-10/phase0_selected.pl \
+  "$mode_checks/names.json" "$mode_checks/seen.json"
+```
+
+## Historical public compiler probe
+
+This probe expects the pre-repair diagnostic behavior recorded at `b50bed512`.
 
 ```sh
 bash tools/project_data_run.sh env PERL5LIB= perl -Iperl -MLinkedSpec -MJSON::PP - <<'PERL'
@@ -79,7 +102,9 @@ print $j->encode({case=>'generate_only_invalid_source',returned=>'undef',error_t
 PERL
 ```
 
-## Reverify the isolated factory boundary
+## Historical isolated factory probe
+
+This probe expects the pre-repair diagnostic behavior recorded at `b50bed512`.
 
 ```sh
 bash tools/project_data_run.sh env PERL5LIB= perl -Iperl -MLinkedSpec -MLinkedSpec::ParserFactory -MJSON::PP - <<'PERL'

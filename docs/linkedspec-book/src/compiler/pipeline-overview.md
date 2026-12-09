@@ -491,7 +491,12 @@ native, reconstructed, generated, descriptor, primary, and diagnostic projection
 loader, corpus, staged-parser, and primary-command global override; Julia and dual-ABI Lua remove the corresponding
 high-level state too. Pipeline preparation therefore is not a semantic license for a caller-global cursor policy.
 
-Two specialty compilation modes are also set here: `parse_only` (build compiled rule-table state without generating handlers or emitting parser code) and `generate_only` (regenerate handlers from an already-compiled rule table without re-parsing). These modes support introspection and tooling workflows that need intermediate compiler artifacts.
+Perl's `parse_only` stops after parsing the spec and before building the
+compiled rule table or emitting parser source. `generate_only` parses and
+validates the spec, generates parser source, and stops before returning a
+parser. Either mode takes precedence over `return_descriptor`. When both
+modes are set, `parse_only` wins. A successful stop returns `undef` and
+leaves the runtime context's `last_error` clear.
 
 The preparation stage also makes diagnostics better. If an invalid option or malformed callback surface is detected before parsing starts, the error can still be attributed to `compiler_pipeline:prepare_pipeline` instead of escaping as an arbitrary low-level failure.
 

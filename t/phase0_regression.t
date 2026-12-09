@@ -10721,6 +10721,126 @@ SPEC
     ok(ref($runtime_ctx->{parser_source_chunks_ref}) eq 'ARRAY', 'Runtime::run_get generate_only success still prepares parser-source chunk storage');
     is($runtime_ctx->{top_rule}, 'Top', 'Runtime::run_get generate_only success still records the selected top_rule');
 };
+subtest 'perl_compiler_option_precedence' => sub {
+    require File::Path;
+    require File::Temp;
+    my $scratch = File::Spec->catdir($Bin, '..', '.linkedspec-data', 'scratch');
+    File::Path::make_path($scratch);
+    my $fixture = File::Temp::tempdir(DIR => $scratch, CLEANUP => 1);
+    my $spec = "Top::\n I { return(1) }\n";
+    my $invalid_spec = "not a spec\n";
+    my $path = File::Spec->catfile($fixture, 'mode-probe.spec');
+    my $invalid_path = File::Spec->catfile($fixture, 'invalid.spec');
+    write_text($path, $spec);
+    write_text($invalid_path, $invalid_spec);
+
+    my @cases = (
+        ['ordinary', {}, 'CODE', 1],
+        ['descriptor', { return_descriptor => 1 }, 'HASH', 1],
+        ['parse only', { parse_only => 1 }, 'undef', 0],
+        ['generate only', { generate_only => 1 }, 'undef', 1],
+        ['both modes', { parse_only => 1, generate_only => 1 }, 'undef', 0],
+        ['parse only and descriptor', { parse_only => 1, return_descriptor => 1 }, 'undef', 0],
+        ['generate only and descriptor', { generate_only => 1, return_descriptor => 1 }, 'undef', 1],
+        ['both modes and descriptor', { parse_only => 1, generate_only => 1, return_descriptor => 1 }, 'undef', 0],
+    );
+    for my $route (
+        ['Get', \&LinkedSpec::Get, \$spec, \$invalid_spec],
+        ['get_parser', \&LinkedSpec::get_parser, $path, $invalid_path],
+    ) {
+        my ($name, $compile, $input, $invalid_input) = @$route;
+        my $generated;
+        for my $case (@cases) {
+            my ($label, $flags, $kind, $has_source) = @$case;
+            my ($runtime_ctx, $source, $dump) = (undef, '', '');
+            my $result;
+            {
+                open my $capture, '>', \$dump or die "Cannot capture parse dump: $!";
+                local *STDOUT = $capture;
+                $result = $compile->($input, %$flags, runtime_ctx_ref => \$runtime_ctx,
+                    dump_parser_source => 1, parser_source_ref => \$source);
+            }
+            my $result_kind = defined($result) ? ref($result) : 'undef';
+            is($result_kind, $kind, "$name $label returns the expected kind");
+            is($runtime_ctx->{last_error}, undef, "$name $label leaves the error channel clear");
+            if ($has_source) {
+                like($source, qr/sub\b/, "$name $label captures generated parser source");
+                $generated //= $source;
+                is($source, $generated, "$name $label captures the ordinary parser bytes");
+            } else {
+                is($source, '', "$name $label stops before source generation");
+            }
+        }
+
+        my $runtime_ctx;
+        my $result = $compile->($invalid_input, generate_only => 1, return_descriptor => 1,
+            runtime_ctx_ref => \$runtime_ctx);
+        is($result, undef, "$name invalid source returns undef");
+        is_deeply([@{$runtime_ctx->{last_error}}{qw(type stage)}],
+            ['compiler_pipeline', 'validate_spec_content'], "$name preserves the genuine compiler failure");
+    }
+};
+
+subtest 'perl_compiler_mode_only_result_diagnostics' => sub {
+    require LinkedSpec::Compiler;
+    require LinkedSpec::ParserFactory;
+    require LinkedSpec::Runtime;
+    my $spec = "Top::\n I { return(1) }\n";
+    my $runtime_ctx;
+    {
+        no warnings 'redefine';
+        local *LinkedSpec::Compiler::run_get_pipeline = sub { return {} };
+        my $result = LinkedSpec::Runtime::run_get(\$spec, {
+            parse_only => 1, return_descriptor => 1, runtime_ctx_ref => \$runtime_ctx,
+        });
+        is($result, undef, 'runtime rejects a descriptor returned in parse-only mode');
+        is($runtime_ctx->{last_error}{detail},
+            'run_get_pipeline returned invalid parse_only value: HASH; expected undef',
+            'runtime names the active mode in the malformed-result diagnostic');
+    }
+
+    my $compiler_failure = { type => 'compiler_pipeline', stage => 'validate_spec_content' };
+    for my $case (
+        ['parse success', { parse_only => 1, return_descriptor => 1 }, undef, undef, 1],
+        ['generate success', { generate_only => 1, return_descriptor => 1 }, undef, undef, 1],
+        ['malformed result', { parse_only => 1, return_descriptor => 1 }, {}, undef, 0],
+        ['compiler failure', { generate_only => 1 }, undef, $compiler_failure, 0],
+    ) {
+        my ($label, $flags, $compiled, $failure, $success) = @$case;
+        my ($context, @decisions);
+        my $result = LinkedSpec::ParserFactory::run_get_parser('mode_probe', {
+            %$flags, top_rule => 'Top', runtime_ctx_ref => \$context,
+        }, {
+            apply_trace_options => sub { return 1 },
+            trace_enter => sub { return { scope => 'probe' } },
+            trace_exit => sub { return 1 },
+            trace_decision => sub { push @decisions, [@_]; return 1 },
+            validate_spec_name => sub { return 1 },
+            resolve_spec_path => sub { return '.linkedspec-data/scratch/mode-probe.spec' },
+            load_spec_content => sub { return $spec },
+            compile_spec => sub {
+                $context->{last_error} = $failure if defined $failure;
+                return $compiled;
+            },
+            dump_low => 100,
+            dump_medium => 200,
+        });
+        is($result, undef, "factory $label returns undef");
+        my ($decision) = grep { $_->[0] eq 'get_parser_compilation_result' } @decisions;
+        my $message = $success ? 'mode-only compile path completed'
+            : defined($failure) ? 'mode-only compilation failed' : 'Get() returned invalid compile result';
+        is_deeply($decision ? [@$decision[1, 2]] : undef, [$success, $message],
+            "factory $label records the actual compile outcome");
+        if (defined $compiled) {
+            is($context->{last_error}{detail},
+                'compile_spec returned invalid parse_only value: HASH; expected undef',
+                'factory names the active mode in the malformed-result diagnostic');
+        } else {
+            is($context->{last_error}, $failure, "factory $label preserves the error channel");
+        }
+    }
+};
+
 subtest 'runtime_run_get_records_structured_error_when_run_get_pipeline_returns_defined_value_in_parse_only_mode' => sub {
     plan tests => 10;
 

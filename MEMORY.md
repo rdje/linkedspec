@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `e66cedc37d5ad7b7ba7ecc85a068e544792ead65` — clean activation for Phase 0 utility verification.
-- latest_completed_leaf: `SESSION-STARTUP-READING.26.4`, subject `SESSION-STARTUP-READING.26.4: run timing utility regressions in Phase 0`.
-- active_work_unit: `SESSION-STARTUP-READING.26.5` owns canonical verification for ptchange and gdcheck.
+- activation_commit: `b50bed512330c2120b9ecd3bc2900b224d1a00b2` — clean activation for Perl compiler mode precedence.
+- latest_completed_leaf: `SESSION-STARTUP-READING.42`, subject `SESSION-STARTUP-READING.42: honor Perl compiler mode precedence`.
+- active_work_unit: `SESSION-STARTUP-READING.41.5` owns public API input boundaries and leading-trivia teaching.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Check host availability for the .26.5 canonical run. Continue eligible product repairs during the wait. Check RGX when its candidate is ready. .22.3 retains composed verification, and .2.16.11.3.3 awaits the single-choice decision before lifecycle .27.3.
+- next_action: Reverify public and direct descriptor input handling under .41.5. .26.5 and .22.3 retain canonical proof; .80.2.1 awaits RGX, and .2.16.11.3.3 awaits direct confirmation before lifecycle .27.3.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
@@ -16,7 +16,7 @@
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: S-expression .3 binds the long-string repair to canonical proof. Lua switch .2.7.2, carrier .2.24.6, shared parity .54.3 and Julia selector .2.23.2 retain separate verification.
 - deferred_verification: Lua .2.7.2, .2.8 even proof leaves through .28, .2.9.2/.2.10.2/.2.11.2/.2.12.2/.2.19.3/.2.20.2/.2.21.2/.2.22.2, .2.28.3/.2.29.3 and .2.32.2 through .2.35.2. Julia2.17.2/2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners; startup54.3/full3.2/51.1 remain.
-- deferred_decisions: Single-choice .2.16.11.3.3 requires parity and awaits the exact shared scalar. ReasonBraid parity message `msg_01a25c47631a7ab3ac448ff9842688ab` was acknowledged by `msg_01a25c4d74d574d297f1f4440480dd59`. Hard cap receipt, Mixed2.12.4 and Entry3.2.3.1 retain their prior owners.
+- deferred_decisions: Single-choice .2.16.11.3.3 awaits direct confirmation. ReasonBraid peer relayed null `msg_01a25d3413a27d61919c8cf3af785105` after reporting a failed interactive send. A fresh confirmation was opened and the relay acknowledged `msg_01a25d38607176f1b24449d905b7d4d9`. Hard cap receipt, Mixed2.12.4 and Entry3.2.3.1 retain their owners.
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.

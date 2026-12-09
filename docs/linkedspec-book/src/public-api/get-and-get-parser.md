@@ -507,10 +507,37 @@ Important options include:
 - `return_descriptor`
 - `runtime_ctx_ref`
 
-Two specialty compilation modes are also available:
+Perl's `Get` and `get_parser` also support two compilation modes.
 
-- `parse_only` — parse the `.spec` source and build the compiled rule table, but skip handler generation and parser-code emission. Returns the compiled internal state instead of a parser coderef. Useful for introspection tools that need rule-level metadata without the full runtime surface.
-- `generate_only` — regenerate handlers from an already-compiled rule table without re-parsing the source. Requires a previously built compiled state. Useful for tooling workflows that cache parse results and only need to re-emit handlers.
+- `parse_only` parses the `.spec` and stops before building the compiled
+  rule table or emitting parser source.
+- `generate_only` parses and validates the `.spec`, generates parser source,
+  and stops before returning an executable parser.
+
+Both modes return `undef` on success and leave `last_error` clear. They
+take precedence over `return_descriptor`. If you set both modes,
+`parse_only` wins. A failed compilation also returns `undef` and records
+the underlying failure in the runtime context.
+
+Use `parser_source_ref` with `dump_parser_source` to capture generated
+source. This call captures source and returns `undef` even with the
+descriptor flag set.
+
+```perl
+use LinkedSpec;
+
+my $spec = "Top::\n I { return(1) }\n";
+my $source = '';
+my %context;
+LinkedSpec::Get(\$spec,
+  generate_only => 1,
+  return_descriptor => 1,
+  dump_parser_source => 1,
+  parser_source_ref => \$source,
+  runtime_ctx_ref => \%context,
+);
+die $context{last_error}{summary} if $context{last_error};
+```
 
 ## `top_rule`
 

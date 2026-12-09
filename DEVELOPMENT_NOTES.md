@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — validate the result shape for the active Perl compile mode
+
+Runtime and ParserFactory now check mode-only stops before descriptor
+shape. The factory checks the existing structured error before tracing
+a mode-only `undef` as success. The two public option matrices and
+isolated controls give 16 RED then 74 PASS. Selected direct-dependent
+groups bring the total to 205 assertions. The rendered book and its
+source-capture example pass.
+
 ## 2026-12-10 — include the two timing utility suites in Phase 0
 
 The focused selector rejects the absent utility group in the previous

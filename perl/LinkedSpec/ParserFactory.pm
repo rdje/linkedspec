@@ -49,13 +49,13 @@ sub _describe_compile_spec_result {
   ? 'undef'
   : ref($parser) ? ref($parser) : 'SCALAR';
 
- if (ref($option) eq 'HASH' && $option->{return_descriptor}) {
-  return "compile_spec returned invalid descriptor value: $value_desc; expected HASH";
- }
-
  if (ref($option) eq 'HASH' && ($option->{parse_only} || $option->{generate_only})) {
   my $mode = $option->{parse_only} ? 'parse_only' : 'generate_only';
   return "compile_spec returned invalid $mode value: $value_desc; expected undef";
+ }
+
+ if (ref($option) eq 'HASH' && $option->{return_descriptor}) {
+  return "compile_spec returned invalid descriptor value: $value_desc; expected HASH";
  }
 
  return 'compile_spec returned undef without structured runtime context'
@@ -312,10 +312,6 @@ sub run_get_parser {
   $forward_opt_hash{_preserve_runtime_ctx_spec_identity} = 1 if defined $runtime_ctx;
   my $parser = eval { $compile_spec->(\$content, \%forward_opt_hash) };
   my $compile_spec_error = $@;
-  my $parser_ok =
-     $forward_opt_hash{return_descriptor} ? (defined($parser) && ref($parser) eq 'HASH')
-   : ($forward_opt_hash{parse_only} || $forward_opt_hash{generate_only}) ? !defined($parser)
-   : defined($parser) && ref($parser) eq 'CODE';
   if ($compile_spec_error) {
    _call_runtime_ctx(
     'set_runtime_ctx_last_error_unless_present_for_owner',
@@ -328,6 +324,14 @@ sub run_get_parser {
    );
    return undef;
   }
+  my $mode_only = $forward_opt_hash{parse_only} || $forward_opt_hash{generate_only};
+  my $mode_failed = $mode_only && !defined($parser)
+   && _call_runtime_ctx('has_structured_runtime_ctx_last_error', $runtime_ctx);
+  my $parser_ok = $mode_only
+   ? !defined($parser) && !$mode_failed
+   : $forward_opt_hash{return_descriptor}
+    ? (defined($parser) && ref($parser) eq 'HASH')
+    : (defined($parser) && ref($parser) eq 'CODE');
   if (!$parser_ok) {
    _call_runtime_ctx(
     'set_runtime_ctx_last_error_unless_present_for_owner',
@@ -344,12 +348,12 @@ sub run_get_parser {
    'get_parser_compilation_result',
    $parser_ok ? 1 : 0,
    $parser_ok
-    ? ($forward_opt_hash{return_descriptor}
-       ? 'descriptor hash generated'
-       : ($forward_opt_hash{parse_only} || $forward_opt_hash{generate_only})
-        ? 'mode-only compile path completed'
+    ? ($mode_only
+       ? 'mode-only compile path completed'
+       : $forward_opt_hash{return_descriptor}
+        ? 'descriptor hash generated'
         : 'parser coderef generated')
-    : 'Get() returned invalid compile result',
+    : $mode_failed ? 'mode-only compilation failed' : 'Get() returned invalid compile result',
    $dump_medium
   );
   $trace_exit->(

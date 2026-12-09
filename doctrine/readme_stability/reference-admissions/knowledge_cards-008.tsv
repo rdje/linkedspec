@@ -103,7 +103,7 @@ docs/knowledge/perl-generated-source-contract-v1.md	TYPE-REFERENCE-BOOK.1.2.20.1
 docs/knowledge/perl-generated-source-contract-v2.md	DART-STARTUP-READING.2.9.3.3	e461b20c1eb38665dbeddd1d84c95ef10e3cbb29c8f490d6b542f46459d1fa52
 docs/knowledge/perl-generic-final-codeblock-normalization.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a7ac84fcdacd0dd0912293a93e155d705a601dfa18daa58531ce30113f1f515f
 docs/knowledge/perl-generic-flat-runtime-values.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	97739e712c3fcfaa2e6af4a89c5f93f3763b1b220084792a695295818cdeaceb
-docs/knowledge/perl-get-mode-result-validation-precedence-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	72d57659cdf7823793dff714b68881797d12a930b0f733ce432524354e85adb3
+docs/knowledge/perl-get-mode-result-validation-precedence-drift.md	SESSION-STARTUP-READING.42	1fce0f5419d1af5031e5ad98af453f1573320388eb62ac3a8aa6362d7db84d19
 docs/knowledge/perl-grouped-regex-operand-boundaries.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	86b373ad23f1b677dabce451b93cfa488c9b268cc454fc8a29760b147af3b4c5
 docs/knowledge/perl-handler-error-provenance-target.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2b20bbbe3bf0ad0e7bcf080615f61ff70c885495d3e2de450b002c7157c7084f
 docs/knowledge/perl-hash-constructor-nested-values.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b79a3d50a19aef95ce5eb5bfe69329e610b23eaa569a13c8bcfcdc71a6b4864f

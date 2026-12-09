@@ -58,13 +58,13 @@ sub _describe_run_get_pipeline_result {
  return 'run_get_pipeline returned undef without structured runtime context'
   unless defined($ret);
 
- if (ref($option) eq 'HASH' && $option->{return_descriptor}) {
-  return "run_get_pipeline returned invalid descriptor value: $value_desc; expected HASH";
- }
-
  if (ref($option) eq 'HASH' && ($option->{parse_only} || $option->{generate_only})) {
   my $mode = $option->{parse_only} ? 'parse_only' : 'generate_only';
   return "run_get_pipeline returned invalid $mode value: $value_desc; expected undef";
+ }
+
+ if (ref($option) eq 'HASH' && $option->{return_descriptor}) {
+  return "run_get_pipeline returned invalid descriptor value: $value_desc; expected HASH";
  }
 
  return "run_get_pipeline returned invalid parser value: $value_desc; expected CODE";
@@ -112,10 +112,10 @@ sub run_get {
    );
    return undef;
   }
-  my $ret_ok = (ref($option) eq 'HASH' && $option->{return_descriptor})
-   ? (defined($ret) && ref($ret) eq 'HASH')
-   : ($parse_only || $generate_only)
-    ? !defined($ret)
+  my $ret_ok = ($parse_only || $generate_only)
+   ? !defined($ret)
+   : $option->{return_descriptor}
+    ? (defined($ret) && ref($ret) eq 'HASH')
     : (defined($ret) && ref($ret) eq 'CODE');
   unless ($ret_ok) {
    _call_runtime_ctx(
