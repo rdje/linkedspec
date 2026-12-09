@@ -1258,13 +1258,16 @@ final class LinkedSpecRuntimeEngine {
       if (maximum != null && matches >= maximum) {
         break;
       }
+      final attemptEntryIndex = !usesAndExecution && iteration == 0
+          ? entryRegexIndex
+          : 0;
       final before = context.cursorCodeUnit;
       RuntimeRegexMatch? selectedMatch;
       if (captureGaps) {
         selectedMatch = _selectRegexMatch(
           rule,
           context,
-          entryRegexIndex: 0,
+          entryRegexIndex: attemptEntryIndex,
           cursorPolicy: cursorPolicy,
         );
         _traceRegexDecision(
@@ -1274,7 +1277,7 @@ final class LinkedSpecRuntimeEngine {
           cursorBefore: before,
           cursorPolicy: cursorPolicy,
           match: selectedMatch,
-          reason: 'entry_regex=0 capture_gaps=1',
+          reason: 'entry_regex=$attemptEntryIndex capture_gaps=1',
         );
         if (selectedMatch != null) {
           _prepareGapCandidate(rule, selectedMatch, context);
@@ -1298,6 +1301,7 @@ final class LinkedSpecRuntimeEngine {
           () => _executeRegexOnce(
             rule,
             context,
+            entryRegexIndex: attemptEntryIndex,
             cursorPolicy: cursorPolicy,
             andSequence:
                 andRequiredSteps != null &&

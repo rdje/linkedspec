@@ -456,6 +456,17 @@ Child:|
       ],
       'unknown',
     ),
+    (
+      'indexed repeated choice entry',
+      indexedEntry.replaceFirst('Child:|', 'Child:OR'),
+      'bb',
+      'exit',
+      [
+        ('Top', 'Child', 1, '/b/', 'unknown'),
+        ('Child', 'Child', 1, '/b/', 'unknown'),
+      ],
+      'unknown',
+    ),
   ]) {
     test(
       'Dart structural observations follow native matcher steps: $label',
@@ -518,46 +529,57 @@ Child:|
     );
   }
 
-  test('Dart rejects structural slots outside native choice eligibility', () {
-    final grammar = indexedEntry.replaceFirst('Child:|', 'Child:OR');
-    final parsed = parseSpec(grammar);
-    validateSpec(parsed);
-    final events = <RuntimeSemanticObservationEvent>[];
-    final run = LinkedSpecRuntimeEngine(
-      compileSpec(parsed),
-    ).parse('bb', semanticObservationSink: events.add);
-    expect(run.value, isNull);
-    expect(events, hasLength(2));
-    expect(events.first.ruleLabel, 'Top');
-    final index = SemanticIndex.fromSource(
-      grammar,
-      options: const SemanticIndexOptions(
-        logicalName: 'inactive-selection.spec',
-        sourceDetailCeiling: SemanticSourceDetail.span,
-      ),
-    );
-    expect(
-      index.withExecutionObservation(events).snapshot.hasExecution,
-      isTrue,
-    );
-    final invalid = RuntimeSemanticObservationEvent.regexSlotSelected(
-      ruleLabel: 'Child',
-      targetRule: 'Child',
-      regexIndex: 1,
-      position: 2,
-    );
-    expect(
-      () =>
-          index.withExecutionObservation([events.first, invalid, events.last]),
-      throwsA(
-        isA<SemanticIndexError>().having(
-          (error) => error.code,
-          'code',
-          'semantic_index_invalid_observation',
+  final zeroChoice = indexedEntry.replaceFirst('Child:|', 'Child:OR{0,0}');
+  for (final (label, grammar) in [
+    ('with an action', zeroChoice),
+    (
+      'without an action',
+      zeroChoice.replaceFirst(' -> Child[0] { return("edge") }\n', ''),
+    ),
+  ]) {
+    test('Dart rejects a structural slot at zero choice maximum $label', () {
+      final parsed = parseSpec(grammar);
+      validateSpec(parsed);
+      final events = <RuntimeSemanticObservationEvent>[];
+      final run = LinkedSpecRuntimeEngine(
+        compileSpec(parsed),
+      ).parse('bb', semanticObservationSink: events.add);
+      expect(run.value, 'exit');
+      expect(events, hasLength(2));
+      expect(events.first.ruleLabel, 'Top');
+      final index = SemanticIndex.fromSource(
+        grammar,
+        options: const SemanticIndexOptions(
+          logicalName: 'inactive-selection.spec',
+          sourceDetailCeiling: SemanticSourceDetail.span,
         ),
-      ),
-    );
-  });
+      );
+      expect(
+        index.withExecutionObservation(events).snapshot.hasExecution,
+        isTrue,
+      );
+      final invalid = RuntimeSemanticObservationEvent.regexSlotSelected(
+        ruleLabel: 'Child',
+        targetRule: 'Child',
+        regexIndex: 1,
+        position: 1,
+      );
+      expect(
+        () => index.withExecutionObservation([
+          events.first,
+          invalid,
+          events.last,
+        ]),
+        throwsA(
+          isA<SemanticIndexError>().having(
+            (error) => error.code,
+            'code',
+            'semantic_index_invalid_observation',
+          ),
+        ),
+      );
+    });
+  }
 
   test('an already observed or failed index cannot derive again', () {
     final valid = _expectedEvents();

@@ -34,8 +34,28 @@ AND mode are blind; bare targets in the default mode select action slots.
 Entry markers do not change these rules. Blind indexes and indexed bare AND
 targets remain invalid.
 
-Dart now validates this distinction. Its native, restored, plan and emitted
-controls execute no-regex direct calls and AND blind literal returns. Blind `.push` now
+In Dart, a positive entry selector also controls the first attempt of a
+repeated choice when the caller enters the target with `call`.
+
+```spec
+Top::|
+ -> Child[1] { return(call(Child)) }
+Child:OR
+ /a/
+ /b/
+ -> Child[0] { return("edge") }
+ E { return("exit") }
+```
+
+On `bb`, the caller consumes the first `b` and `Child` selects its slot 1
+for the second `b`. The rule returns `"exit"` at cursor 2. Later attempts
+use the child's ordinary choice matcher. On `bbba`, `Child` selects slot 1
+at cursor 2 and its action slot 0 at cursor 4 before returning `"exit"`.
+A zero maximum leaves the child's regex slots unselected. The Dart semantic
+index rejects a child slot event for that bound.
+
+Dart's native, restored, plan and emitted controls execute no-regex direct
+calls and AND blind literal returns. Blind `.push` now
 calls its enclosing parent on the13 recorded single-pass/repeated routes. Conventional arrays
 are fresh per invocation. Three qualified coordinator examples still collect an
 extra empty nonconsuming iteration; ordinary cutoff/lifecycle authority remains

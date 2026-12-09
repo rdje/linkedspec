@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — retain Dart indexed choice entry through repetition
+
+The repeated choice path forwards the positive entry index on its first
+attempt. Gap preselection and ordinary execution share the same index.
+The observed index admits structural entries for reachable choices and
+rejects zero-maximum slot events with or without action edges.
+
 ## 2026-12-09 — restore rule-level LX in repeated Perl AND actions
 
 The repeated variant retains `LX` in its outer handler. The inner ordered

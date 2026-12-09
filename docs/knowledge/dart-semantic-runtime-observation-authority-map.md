@@ -102,15 +102,16 @@ required groups and repetitions keep the final shape unknown. The tests
 With `Top::|` containing `-> Child[1] { return(call(Child)) }` and a Child containing
 `/a/`, `/b/`, `-> Child[0] { return("edge") }`, and `E { return("exit") }`,
 input `bb` gives `"exit"` for `Child:|` and emits both `Top:Child[1]`
-and `Child:Child[1]`. Changing only the child header to `Child:OR` yields
-null and emits only `Top:Child[1]`. A bare `-> Child[1]` in the same
-repeated case also returns null. `_executeActionEdgeChild` forwards the
-resolved selector. `_executeRegexRule` passes it through to `_executeRegexOnce`
-in the single-match path. The repeated path omits it, so `_matchChoice`
-tries only `/a/`, the outgoing action matcher. `JULIA-STARTUP-READING.2.16.11`
-owns parity and the corresponding observation eligibility update after
-the lifecycle authority work. The current repeated-route guard rejects
-a caller-supplied Child slot event that its native path cannot emit.
+and `Child:Child[1]`. Before `JULIA-STARTUP-READING.2.16.11.1`, changing
+only the child header to `Child:OR` yielded null and emitted only
+`Top:Child[1]`. The repeated path omitted the resolved selector sent by
+`_executeActionEdgeChild`, so the child tried only `/a/`. The first repeated
+choice attempt now receives the positive selector, including gap
+preselection. Later attempts use the outgoing action matcher. The SDK
+accepts the genuine child slot event and rejects zero-maximum slot events
+for choices with or without action edges.
+The Perl selector and bare-edge return cases retain `.2.16.11.2` and
+`.2.16.11.3` as separate owners.
 
 ## December 8 direct action slot observations
 

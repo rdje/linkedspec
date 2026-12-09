@@ -904,13 +904,13 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
       eligible = steps
           .where((step) => step.action == null)
           .map((step) => step.regexIndex);
+    } else if (mode.repMax == 0) {
+      continue;
     } else if (rule.actionEdges.isEmpty) {
       eligible = rule.regexSlots.map((slot) => slot.regexIndex);
-    } else if (mode.repMin == null) {
-      // Single-match choice can pin a positive compiled entry position.
-      eligible = positiveEntries[rule.label] ?? const <int>{};
     } else {
-      continue;
+      // The first choice attempt can pin a positive compiled entry position.
+      eligible = positiveEntries[rule.label] ?? const <int>{};
     }
     for (final index in eligible) {
       final slotId = slotIds[(rule.label, index)];

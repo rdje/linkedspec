@@ -1627,6 +1627,75 @@ Skip:
     check('', 1);
   });
 
+  const repeatedChildEntry = '''
+Top::|
+ -> Child[1] { return(call(Child)) }
+Child:OR
+ /a/
+ /b/
+ -> Child[0] { return("edge") }
+ E { return("exit") }
+''';
+  final repeatedChildGaps = repeatedChildEntry
+      .replaceFirst('Child:OR', 'Child:OR{1}\n @capture_gaps')
+      .replaceFirst('return("exit")', 'return([gap_text(),cursor_pos()])');
+  const callerSlot = ('Top', 'Child', 1, 1);
+  const entrySlot = ('Child', 'Child', 1, 2);
+  for (final (label, source, input, value, cursor, slots) in [
+    ('first', repeatedChildEntry, 'bb', 'exit', 2, [callerSlot, entrySlot]),
+    (
+      'later',
+      repeatedChildEntry,
+      'bbba',
+      'exit',
+      4,
+      [callerSlot, entrySlot, ('Child', 'Child', 0, 4)],
+    ),
+    ('miss', repeatedChildEntry, 'b', null, 1, [callerSlot]),
+    ('gaps', repeatedChildGaps, 'bb!', ['!', 2], 2, [callerSlot, entrySlot]),
+  ]) {
+    test(
+      'repeated regex choice preserves the child entry selector: $label',
+      () {
+        final parsed = parseSpec(source);
+        final restored = SpecFile.fromJson(
+          (jsonDecode(jsonEncode(parsed.toJson())) as Map)
+              .cast<String, Object?>(),
+        );
+        for (final spec in [parsed, restored]) {
+          validateSpec(spec);
+          final compiled = compileSpec(spec);
+          final events = <RuntimeSemanticObservationEvent>[];
+          final run = LinkedSpecRuntimeEngine(
+            compiled,
+          ).parse(input, semanticObservationSink: events.add);
+          expect(run.value, value);
+          expect(run.cursorCodeUnit, cursor);
+          expect([
+            for (final event in events)
+              if (event.eventKind ==
+                  RuntimeSemanticObservationEventKind.regexSlotSelected)
+                (
+                  event.ruleLabel,
+                  event.targetRule,
+                  event.regexIndex,
+                  event.position,
+                ),
+          ], slots);
+          expect(
+            executeGeneratedParserV2(
+              compiled,
+              buildGeneratedRulePlan(compiled),
+              input,
+              'runtime/repeated-child-entry.spec',
+            ),
+            value,
+          );
+        }
+      },
+    );
+  }
+
   test('wraps action runtime failures with structured diagnostics', () {
     final engine = _engine(r'''
 Top::

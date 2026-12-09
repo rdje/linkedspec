@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — preserve the first Dart repeated child selector
+
+Dart repeated choices use the incoming positive selector on the first
+child attempt. Later attempts use their ordinary action matchers, and the
+semantic index accepts the resulting structural slot event.
+
 ## 2026-12-09 — restore LX in repeated Perl AND action rules
 
 An authored `LX` runs at rule scope below the minimum or after a satisfied

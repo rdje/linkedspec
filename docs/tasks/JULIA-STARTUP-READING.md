@@ -2351,12 +2351,42 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Exact book and Knowledge describe the terminal phases.
 
 - ID: `JULIA-STARTUP-READING.2.16.11`
-  Status: `deferred`
+  Status: `active`
   Goal: Reconcile child return authority after a positive structural entry selector.
   Dependencies: SESSION-STARTUP-READING.27.1 establishes lifecycle and return authority.
   Priority / scheduling: After .27.1, before lifecycle carrier signoff.
   Evidence: Rust observation card records Perl/Rust/Lua controls. Dart observation card shows the repetition path drops the incoming index.
   Acceptance: Preserve the incoming slot, explicit caller return and backend parity through native and emitted paths.
+  Children: `.2.16.11.1`, `.2.16.11.2`, `.2.16.11.3`.
+
+- ID: `JULIA-STARTUP-READING.2.16.11.1`
+  Status: `done`
+  Goal: Preserve the first positive selector in a Dart repeated regex choice.
+  Activation commit: `a75346bd0dd78981da6b7a5828ebe01acf496ef1`.
+  Verification tier: `focused`
+  Focused checks: Repeated child-entry and structural observation consumers, strict Dart analysis and format, independently emitted modules and exact book/primary replay.
+  Canonical trigger: `SESSION-STARTUP-READING.27.3`.
+  Claim verification: none: Exact assertions.
+  Acceptance: Forward the incoming slot once, preserve ordinary later matches and zero bounds, and admit genuine observations through the public SDK.
+  Verification: Five RED across entry and zero-bound cases. Twenty focused and five emitted cases pass. Exact book and primary command agree. Zero rejects fabricated slots with or without actions.
+  Commit: `JULIA-STARTUP-READING.2.16.11.1: preserve Dart repeated choice entry selectors`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — The repeated child skips its selected slot on bb and bb!.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter omits the entry index from repeated selection.
+  - [x] **FIX** — Forward it on the first attempt and admit its structural observation.
+  - [x] **ADDRESSED (verified)** — Native, restored, plan, fresh and primary routes pass.
+  - [x] **NO REGRESSION** — Later choices, gap tails, misses and zero bounds pass.
+  - [x] **LOCKSTEP** — Exact book and Knowledge describe the route.
+
+- ID: `JULIA-STARTUP-READING.2.16.11.2`
+  Status: `pending`
+  Goal: Preserve the incoming selector in Perl repeated choice.
+  Acceptance: Replay the Perl observation, retain the first local match and preserve native and emitted action ownership.
+
+- ID: `JULIA-STARTUP-READING.2.16.11.3`
+  Status: `pending`
+  Goal: Reconcile bare action child results with explicit caller returns.
+  Acceptance: Establish return authority against the documented contract, then repair observed runtime drift.
 
 - ID: `JULIA-STARTUP-READING.2.17`
   Status: `active`
@@ -3299,20 +3329,8 @@ Source card: `docs/knowledge/julia-mcp-decoded-server.md`
 
 ## September 11 complete dispatch-consumer reading
 
-Julia .1.37 physically reads all645 lines /24,566 bytes of the dispatch consumer,
-SHA055171759c005b157e6353a05a0137944e72b7cf01bb6f861ff5eefb2c30cbee.
-It checks request immutability, fresh native identity/call counts, explicit lower-only
-policy versus omitted/partial native diagnostics, unavailable states, bounded
-registration/capacity/shutdown, copied authorization, entropy/clock/collision errors,
-opaque public state and source authority fences. Private injected native failures
-are sanitized; cancellation during preparation suppresses the response and releases
-active state, while late cancellation preserves the completed result.
-
-The canonical static rows are separate single-failure cases. They do not settle
-combined validation precedence under startup .36, terminal-LF schema matching under
-Julia .2.4, or semantic-budget correctness under startup .82. The complete focused
-MCP command is appended to [[julia-mcp-implementation-admission]]. All prior evidence
-and repair ownership remain unchanged.
+Julia .1.37 read the full 645-line dispatch consumer. Validation precedence, terminal-LF handling and semantic-budget issues retain their separate owners.
+Exact evidence is in `a75346bd0dd7:docs/tasks/JULIA-STARTUP-READING.md` under this heading.
 
 Source card: `docs/knowledge/julia-mcp-strict-stdio.md`
 
