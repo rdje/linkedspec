@@ -7,6 +7,7 @@ December 9 frontier. Focused checks cover indexed child entry in Dart, Perl and 
 `.25.3` requires exactly one quoted gdcheck DEFAULT pattern.
 `.26.1` reads literal ptchange input paths and reports failures before writing output.
 `.26.2` validates ptchange destinations, preserves literal filenames and checks writes before installation.
+`.26.3` makes ptchange executable through PATH and keeps its default output checkout-local. `.26.4` and `.26.5` own utility regression wiring and canonical proof.
 
 December 7 frontier. Long quoted strings, fluent edge diagnostics and the self-hosted function grammar pass canonical verification. LinkedSpec adopts the published [RGX recursive match fix](docs/upstream/rgx/class-before-recursive-body/README.md) and retires Rust's temporary split matcher. Dart native query rejection and Julia switch, callable selector, `input_slice`, bounds, selected-slot mode, staged option, observer error, recognition preflight, progressive identity and MCP pattern repairs pass focused checks. Julia mixed regex-slot correlation is next.
 

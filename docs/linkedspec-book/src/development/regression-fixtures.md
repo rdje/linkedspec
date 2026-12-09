@@ -104,8 +104,19 @@ the write and close before installing it. A missing clock filename, a directory
 as the clock destination, or a filename collision leaves the input and earlier
 outputs intact. A successful rerun replaces the requested output files.
 
-The regression runs the positional interface with explicit output paths from
-an isolated copy of the utility.
+You can run `./perl/ptchange.pl` directly with Perl on `PATH`. If you omit
+the constraint output, the command writes `.linkedspec-data/scratch/ptchange-of.txt`
+in the script's checkout, even when launched from a different directory.
+An explicit relative input or output path resolves from your working directory.
+
+```bash
+./perl/ptchange.pl \
+  ".linkedspec-data/scratch/current constraints.sdc" \
+  ".linkedspec-data/scratch/boundary clocks.tcl"
+```
+
+The regression runs the explicit and default routes from an isolated copy
+of the utility and checks direct execution outside that copy's directory.
 
 ```bash
 bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/ptchange.t

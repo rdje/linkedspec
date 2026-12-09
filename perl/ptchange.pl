@@ -1,7 +1,8 @@
-#!/apps/perl/5.8.3/bin/perl -w
+#!/usr/bin/env perl
 
-# usage: ptchange.pl <InputPtFile> <OuputClockFile> [OutputPtFile]
+# Usage: ptchange.pl <InputPtFile> [OutputClockFile] [OutputPtFile]
 
+use warnings;
 use Cwd qw(abs_path);
 use Errno qw(EEXIST ENOENT);
 use Fcntl qw(S_ISDIR S_ISREG);
@@ -172,14 +173,19 @@ my $repo_root = abs_path(File::Spec->catdir($RealBin, '..'));
 defined $repo_root or die "[ptchange] -E- Cannot resolve the checkout directory: $!\n";
 my @repo_stat = stat $repo_root;
 @repo_stat or die "[ptchange] -E- Cannot identify the checkout volume: $!\n";
+my $repo_device = $repo_stat[0];
 my $input_identity = file_identity(@input_stat);
-my $output_name = defined $ARGV[2] ? $ARGV[2] : 'ptchange-of.txt';
-my @outputs = (output_destination('constraint', $output_name,
- $repo_stat[0], $input_identity));
+my $scratch;
+my $output_name = $ARGV[2];
+unless (defined $output_name) {
+ $scratch = output_scratch_directory($repo_root, $repo_device);
+ $output_name = File::Spec->catfile($scratch, 'ptchange-of.txt');
+}
+my @outputs = (output_destination('constraint', $output_name, $repo_device, $input_identity));
 $outputs[0]{content} = $new_filecontent;
 
 if (@uniquify_clocklist) {
- my $clock = output_destination('clock', $ARGV[1], $repo_stat[0], $input_identity);
+ my $clock = output_destination('clock', $ARGV[1], $repo_device, $input_identity);
  my $constraint = $outputs[0];
  if ($clock->{path} eq $constraint->{path} ||
      (defined $clock->{identity} && defined $constraint->{identity} &&
@@ -198,7 +204,7 @@ END_OF_SCRIPT
  push @outputs, $clock;
 }
 
-my $scratch = output_scratch_directory($repo_root, $repo_stat[0]);
+$scratch //= output_scratch_directory($repo_root, $repo_device);
 stage_output($_, $scratch) for @outputs;
 install_outputs(@outputs);
 

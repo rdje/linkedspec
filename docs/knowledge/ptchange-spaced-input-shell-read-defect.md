@@ -6,6 +6,7 @@ answers:
   - "where does ptchange split input paths through a shell"
   - "which task owns ptchange portable and safe file IO"
   - "how does ptchange prevent its outputs from overwriting the input or each other"
+  - "where does ptchange put its default constraint output after relocation"
 date: 2026-09-06
 status: dated diagnostic evidence; repair state belongs to the owning task-tree
 tags: ["startup-reading","perl","utility","paths"]
@@ -57,5 +58,15 @@ identities and requires an exclusive link for a new destination. If a
 second new path aliases the first, the command removes only the file it
 created. The focused suite covers exact trailing spaces, replacement of
 regular outputs, invalid clock paths, exact and hard-link input aliases,
-two output aliases and an unused clock argument. The interpreter and
-default output still belong to .26.3.
+two output aliases and an unused clock argument.
+
+## December 9 portable execution
+
+Startup .26.3 selects Perl through `PATH`. Without a third argument,
+`ptchange` derives `.linkedspec-data/scratch/ptchange-of.txt` from the
+script checkout. Explicit relative paths still resolve in the caller's
+directory. A separate working directory and an isolated copy reproduced
+the old interpreter failure and accidental overwrite of an existing
+caller file. All 70 focused assertions pass after six failures on the
+previous implementation. .26.4 owns Phase 0 wiring for the two utility
+suites, and .26.5 owns full verification.

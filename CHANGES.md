@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — make ptchange execution portable
+
+`ptchange` uses Perl on `PATH`. Omitting the constraint output writes
+`.linkedspec-data/scratch/ptchange-of.txt` in the script's checkout.
+Explicit relative paths resolve from the caller's working directory.
+
 ## 2026-12-09 — validate and protect ptchange outputs
 
 `ptchange` keeps literal output names, checks write and close errors,

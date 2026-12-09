@@ -2,6 +2,7 @@ use strict;
 use warnings;
 use utf8;
 
+use Cwd qw(getcwd);
 use File::Copy qw(copy);
 use File::Path qw(make_path);
 use File::Spec;
@@ -20,6 +21,7 @@ make_path($fixture_perl);
 my $script = File::Spec->catfile($fixture_perl, 'ptchange.pl');
 copy(File::Spec->catfile($Bin, '..', 'perl', 'ptchange.pl'), $script)
  or die "cannot copy ptchange into test checkout: $!";
+chmod 0755, $script or die "cannot make the test executable: $!";
 
 sub write_bytes {
  my ($path, $bytes) = @_;
@@ -35,15 +37,19 @@ sub read_bytes {
  return <$file> // '';
 }
 
-sub run_ptchange {
- my (@arguments) = @_;
+sub run_command {
+ my (@command) = @_;
  my $errors = gensym();
- my $pid = open3(undef, my $output, $errors, $^X, $script, @arguments);
+ my $pid = open3(undef, my $output, $errors, @command);
  local $/;
  my $stdout = <$output> // '';
  my $stderr = <$errors> // '';
  waitpid $pid, 0;
  return ($? >> 8, $stdout, $stderr);
+}
+
+sub run_ptchange {
+ return run_command($^X, $script, @_);
 }
 
 my $source = <<'SDC';
@@ -183,6 +189,34 @@ subtest 'a clock destination is unused when the source has no clock references' 
  is($stderr, '', 'unused clock argument produces no diagnostic');
  is(read_bytes($output), "# no clock references\n", 'constraints are still written');
  is(read_bytes($input), "# no clock references\n", 'unused clock argument cannot overwrite input');
+};
+
+subtest 'checkout-local default and direct execution work from another directory' => sub {
+ my $caller = File::Spec->catdir($scratch, 'another working directory');
+ make_path($caller);
+ my $input = File::Spec->catfile($scratch, 'without clocks.sdc');
+ my $caller_output = File::Spec->catfile($caller, 'ptchange-of.txt');
+ my $default_output = File::Spec->catfile($fixture_root, '.linkedspec-data', 'scratch', 'ptchange-of.txt');
+ my $direct_output = File::Spec->catfile($caller, 'direct output.sdc');
+ write_bytes($caller_output, "previous caller data\n");
+
+ my $previous_cwd = getcwd() // die "cannot identify the test working directory: $!";
+ chdir $caller or die "cannot enter test working directory: $!";
+ my ($status, undef, $stderr) = run_ptchange($input);
+ my ($direct_status, undef, $direct_stderr) = eval { run_command($script, $input, '', 'direct output.sdc') };
+ my $direct_error = $@;
+ chdir $previous_cwd or die "cannot restore the test working directory: $!";
+
+ is($status, 0, 'implicit output succeeds from another directory');
+ is($stderr, '', 'implicit output produces no diagnostic');
+ is(-f $default_output ? read_bytes($default_output) : undef, "# no clock references\n",
+  'implicit output is rooted at the script checkout');
+ is(read_bytes($caller_output), "previous caller data\n", 'caller directory file is preserved');
+ is($direct_error, '', 'the executable finds Perl on PATH');
+ is($direct_status, 0, 'direct execution succeeds');
+ is($direct_stderr, '', 'direct execution produces no diagnostic');
+ is(-f $direct_output ? read_bytes($direct_output) : undef, "# no clock references\n",
+  'explicit relative output still uses the caller directory');
 };
 
 done_testing();

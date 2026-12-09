@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — derive the ptchange default from the script checkout
+
+The executable selects Perl through `PATH`. The existing checked scratch
+directory also holds the default constraint file. An isolated script copy
+and a separate caller directory reproduce the interpreter error and
+caller-file overwrite. `prove -Iperl t/ptchange.t` passes 70 assertions
+after six RED, and the updated book renders.
+
 ## 2026-12-09 — stage ptchange output files before installation
 
 `ptchange` validates destinations and checks raw writes and closes in
