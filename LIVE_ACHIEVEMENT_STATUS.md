@@ -6,7 +6,7 @@ Repair tracked Perl runtime and tool behavior.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.26.3 makes ptchange executable through PATH and roots its default output in the checkout.
+SESSION-STARTUP-READING.26.6 reserves ptchange destinations through exclusive creation and installs checked files by rename.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ SESSION-STARTUP-READING.26.4 owns Phase 0 wiring for the two utilities. .26.5 re
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.26.6 — Installs new ptchange outputs when hard links are unavailable.
 - SESSION-STARTUP-READING.26.3 — Runs ptchange directly and keeps its default output in checkout scratch.
 - SESSION-STARTUP-READING.26.2 — Rejects colliding and invalid outputs and preserves literal filenames.
 - SESSION-STARTUP-READING.26.1 — Reads literal input filenames and diagnoses input failures before creating outputs.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.26.4 owns Phase 0 wiring for the two utilities. .26.5 re
 - SESSION-STARTUP-READING.80.2.1.1 — Records RGX's pending release and downstream handoff.
 - REPO-HYGIENE.35 — Verifies disposal of 37 superseded book renders.
 - SESSION-STARTUP-READING.22.1 — Reproduces empty rule-only calls and bounds the frozen fixture impact.
-- JULIA-STARTUP-READING.2.15.1 — Correlates Julia call and binding source with the parsed action.
 
 ## History
 

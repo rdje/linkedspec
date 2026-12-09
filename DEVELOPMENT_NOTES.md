@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — reserve output names before installing staged files
+
+A fixture subprocess simulates `EOPNOTSUPP` for hard links. The former
+installer fails four assertions. Exclusive creation now resolves absent
+filename aliases. Installation uses the reserved file's permission bits
+and removes only new paths with the matching recorded identity on error.
+`prove -Iperl t/ptchange.t` passes 74 assertions, including exact output
+bytes under the simulated error. The updated book renders.
+
 ## 2026-12-09 — derive the ptchange default from the script checkout
 
 The executable selects Perl through `PATH`. The existing checked scratch

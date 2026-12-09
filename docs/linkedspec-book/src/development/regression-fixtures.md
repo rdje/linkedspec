@@ -100,9 +100,11 @@ case-insensitive volume. When the input has no clock references, `ptchange`
 only writes the constraints and ignores the clock argument.
 
 `ptchange` stages each requested file in `.linkedspec-data/scratch` and checks
-the write and close before installing it. A missing clock filename, a directory
-as the clock destination, or a filename collision leaves the input and earlier
-outputs intact. A successful rerun replaces the requested output files.
+the write and close before installing it. It reserves new destinations with
+exclusive file creation and installs the completed files using same-volume
+renames. A missing clock filename, a directory as the clock destination, or a
+filename collision leaves the input and earlier outputs intact. A successful
+rerun replaces the requested output files.
 
 You can run `./perl/ptchange.pl` directly with Perl on `PATH`. If you omit
 the constraint output, the command writes `.linkedspec-data/scratch/ptchange-of.txt`

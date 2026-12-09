@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `4e03dea37c879f980eb6d887e0e34471e54658de` — clean activation for portable ptchange execution.
-- latest_completed_leaf: `SESSION-STARTUP-READING.26.3`, subject `SESSION-STARTUP-READING.26.3: make ptchange execution portable`.
+- activation_commit: `54729a6895ce3dff667345dba5544de4dfcfd2d2` — clean activation for portable output installation.
+- latest_completed_leaf: `SESSION-STARTUP-READING.26.6`, subject `SESSION-STARTUP-READING.26.6: reserve ptchange outputs portably`.
 - active_work_unit: `SESSION-STARTUP-READING.26.4` owns Phase 0 wiring for the ptchange and gdcheck regressions.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Wire the existing utility suites into Phase 0. .26.5 retains canonical proof. Check RGX when its candidate is ready. .22.3 retains composed verification, and .2.16.11.3.3 awaits the single-choice decision before lifecycle .27.3.

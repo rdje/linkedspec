@@ -5,7 +5,7 @@
 use warnings;
 use Cwd qw(abs_path);
 use Errno qw(EEXIST ENOENT);
-use Fcntl qw(S_ISDIR S_ISREG);
+use Fcntl qw(O_CREAT O_EXCL O_WRONLY S_ISDIR S_ISREG);
 use File::Basename qw(fileparse);
 use File::Spec;
 use File::Temp;
@@ -268,49 +268,61 @@ sub stage_output {
  my @file_stat = stat $file;
  @file_stat or die "[ptchange] -E- Cannot inspect staging file for $output->{label}: $!\n";
  close $file or die "[ptchange] -E- Cannot close $output->{label}: $!\n";
- chmod $output->{mode}, $file->filename
-  or die "[ptchange] -E- Cannot set permissions for $output->{label}: $!\n";
  $output->{staged} = $file;
+ $output->{staged_mode} = $file_stat[2] & 0777;
  $output->{staged_identity} = file_identity(@file_stat);
 }
 
 sub install_outputs {
  my @outputs = @_;
- my @installed;
+ my @created;
  my $complete = eval {
-  # Install new files before replacing old ones. An exclusive link also checks
-  # aliases for filenames that did not exist during destination validation.
+  # Reserve new names exclusively so the filesystem detects aliases before
+  # any staged content replaces an output.
   for my $output (grep { !defined $_->{identity} } @outputs) {
-   if (!link $output->{staged}->filename, $output->{path}) {
+   my $slot;
+   if (!sysopen($slot, $output->{path}, O_WRONLY | O_CREAT | O_EXCL, $output->{mode})) {
     my $exists = $! == EEXIST;
     my $reason = "$!";
     if ($exists) {
      my $identity = file_identity(lstat $output->{path});
-     if (defined $identity && grep { $identity eq $_->{staged_identity} } @installed) {
+     if (defined $identity && grep { $identity eq $_->{created_identity} } @created) {
       die "[ptchange] -E- Constraint and clock destinations name the same output file.\n";
      }
     }
-    die "[ptchange] -E- Cannot install $output->{label}: $reason\n";
+    die "[ptchange] -E- Cannot create $output->{label}: $reason\n";
    }
-   push @installed, $output;
+   my @slot_stat = stat $slot;
+   @slot_stat or die "[ptchange] -E- Cannot inspect new $output->{label}: $!\n";
+   $output->{created_identity} = file_identity(@slot_stat);
+   $output->{mode} = $slot_stat[2] & 0777;
+   push @created, $output;
+   close $slot or die "[ptchange] -E- Cannot close the reservation for $output->{label}: $!\n";
   }
-  my @existing = grep { defined $_->{identity} } @outputs;
-  for my $output (@existing) {
+  for my $output (@outputs) {
    my $identity = file_identity(lstat $output->{path});
-   defined $identity && $identity eq $output->{identity}
+   my $expected = $output->{identity} // $output->{created_identity};
+   defined $identity && $identity eq $expected
     or die "[ptchange] -E- Destination changed before installing $output->{label}.\n";
+   if ($output->{staged_mode} != $output->{mode}) {
+    chmod $output->{mode}, $output->{staged}->filename
+     or die "[ptchange] -E- Cannot set permissions for $output->{label}: $!\n";
+   }
   }
-  for my $output (@existing) {
+  for my $output (@outputs) {
    rename $output->{staged}->filename, $output->{path}
     or die "[ptchange] -E- Cannot install $output->{label}: $!\n";
+   if (defined $output->{created_identity}) {
+    $output->{created_identity} = $output->{staged_identity};
+   }
   }
   1;
  };
  return if $complete;
  my $failure = $@;
- for my $output (@installed) {
+ for my $output (@created) {
   my $identity = file_identity(lstat $output->{path});
-  if (defined $identity && $identity eq $output->{staged_identity}) {
+  if (defined $identity && $identity eq $output->{created_identity}) {
    unlink $output->{path} or warn "[ptchange] -E- Cannot remove incomplete $output->{label}: $!\n";
   }
  }

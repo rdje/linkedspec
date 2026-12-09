@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — reserve ptchange outputs portably
+
+`ptchange` reserves new filenames through exclusive creation and installs
+completed output files through same-volume renames. Filename collisions
+still fail before replacing existing outputs.
+
 ## 2026-12-09 — make ptchange execution portable
 
 `ptchange` uses Perl on `PATH`. Omitting the constraint output writes

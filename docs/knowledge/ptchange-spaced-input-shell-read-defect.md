@@ -7,6 +7,7 @@ answers:
   - "which task owns ptchange portable and safe file IO"
   - "how does ptchange prevent its outputs from overwriting the input or each other"
   - "where does ptchange put its default constraint output after relocation"
+  - "how does ptchange install new files when hard links are unavailable"
 date: 2026-09-06
 status: dated diagnostic evidence; repair state belongs to the owning task-tree
 tags: ["startup-reading","perl","utility","paths"]
@@ -52,12 +53,10 @@ resolve to one file. The focused regression reproduced 22 failed
 assertions before the repair, including two new case aliases on the
 checkout volume.
 
-Startup .26.2 checks the output destinations and stages both files under
-`.linkedspec-data/scratch` before installation. It compares existing file
-identities and requires an exclusive link for a new destination. If a
-second new path aliases the first, the command removes only the file it
-created. The focused suite covers exact trailing spaces, replacement of
-regular outputs, invalid clock paths, exact and hard-link input aliases,
+Startup .26.2 added destination checks and staging under
+`.linkedspec-data/scratch`. It compared existing file identities and initially
+used an exclusive link for a new destination. The focused suite covers
+trailing spaces, existing outputs, invalid clock paths, input aliases,
 two output aliases and an unused clock argument.
 
 ## December 9 portable execution
@@ -70,3 +69,15 @@ the old interpreter failure and accidental overwrite of an existing
 caller file. All 70 focused assertions pass after six failures on the
 previous implementation. .26.4 owns Phase 0 wiring for the two utility
 suites, and .26.5 owns full verification.
+
+## December 9 filesystem portability
+
+The .26.2 installer failed on the first new output when a standalone Perl
+runner returned `EOPNOTSUPP` for `link`. Four output assertions failed.
+Startup .26.6 uses exclusive file creation to reserve the new destinations,
+compares their file identities and installs the staged files by renaming
+them on the checkout volume. On error it removes only reservations and new
+outputs whose identity still matches the recorded file. Both files match
+the expected bytes with hard links disabled. The native hard-link and case
+alias controls pass on the checkout volume. The unsupported operation was
+simulated inside the fixture process.

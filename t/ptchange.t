@@ -3,6 +3,7 @@ use warnings;
 use utf8;
 
 use Cwd qw(getcwd);
+use Errno qw(ENOSYS EOPNOTSUPP EPERM);
 use File::Copy qw(copy);
 use File::Path qw(make_path);
 use File::Spec;
@@ -127,6 +128,26 @@ subtest 'regeneration replaces writable regular outputs' => sub {
  is((stat($output))[2] & 0777, 0640, 'replacement keeps the existing output permissions');
 };
 
+subtest 'new outputs install with hard links unavailable' => sub {
+ my $input = File::Spec->catfile($scratch, 'plain.sdc');
+ my $output = File::Spec->catfile($scratch, 'new constraints.sdc');
+ my $clock = File::Spec->catfile($scratch, 'new clocks.tcl');
+ my $expected_clock = read_bytes(File::Spec->catfile($scratch, 'plain-clock.tcl'));
+ my $runner = <<'PERL';
+use Errno qw(EOPNOTSUPP);
+BEGIN { *CORE::GLOBAL::link = sub { $! = EOPNOTSUPP; return 0; } }
+my $program = shift @ARGV;
+$0 = $program;
+do $program;
+die $@ if length $@;
+PERL
+ my ($status, undef, $stderr) = run_command($^X, '-e', $runner, $script, $input, $clock, $output);
+ is($status, 0, 'both new outputs install');
+ is($stderr, '', 'the install produces no diagnostic');
+ is(-f $output ? read_bytes($output) : undef, $expected, 'constraints retain their converted text');
+ is(-f $clock ? read_bytes($clock) : undef, $expected_clock, 'clock script retains its generated text');
+};
+
 subtest 'invalid clock destinations leave existing constraints untouched' => sub {
  my $input = File::Spec->catfile($scratch, 'plain.sdc');
  my $output = File::Spec->catfile($scratch, 'old constraints.sdc');
@@ -146,14 +167,20 @@ subtest 'output aliases cannot replace the input or another output' => sub {
  my $clock = File::Spec->catfile($scratch, 'other clock.tcl');
  my $hard_link = File::Spec->catfile($scratch, 'source hard link.sdc');
  write_bytes($input, $source);
- link $input, $hard_link or die "cannot link test input: $!";
+ my $hard_link_created = link $input, $hard_link;
+ if (!$hard_link_created && $! != EOPNOTSUPP && $! != ENOSYS && $! != EPERM) {
+  die "cannot link test input: $!";
+ }
  for my $alias ($input, $hard_link) {
-  write_bytes($input, $source);
-  my ($status, undef, $stderr) = run_ptchange($input, $clock, $alias);
-  isnt($status, 0, 'input alias fails');
-  like($stderr, qr/same file as input/, 'diagnostic identifies the input collision');
-  is(read_bytes($input), $source, 'source bytes survive');
-  ok(!-e $clock, 'clock output is unwritten');
+  SKIP: {
+   skip 'scratch filesystem lacks hard-link support', 4 if $alias eq $hard_link && !$hard_link_created;
+   write_bytes($input, $source);
+   my ($status, undef, $stderr) = run_ptchange($input, $clock, $alias);
+   isnt($status, 0, 'input alias fails');
+   like($stderr, qr/same file as input/, 'diagnostic identifies the input collision');
+   is(read_bytes($input), $source, 'source bytes survive');
+   ok(!-e $clock, 'clock output is unwritten');
+  }
  }
 
  write_bytes($input, $source);
