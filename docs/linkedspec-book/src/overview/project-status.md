@@ -2375,13 +2375,18 @@ aggregate binding source, and startup `.22` owns the empty-function guard.
 Exact historical reproducer and updated checks are in
 `docs/knowledge/julia-semantic-regex-call-source-gap.md`.
 
-**Known shared limitation — rule-only call records.** A text query filtered to
-helpers, bindings and calls can return an empty list for a rule-only spec.
-On all six tested runtime paths, adding an unused function to an action that
-assigns `value = trim(" x ")` and returns `value` exposes the two helper
-records, the binding and both calls. The graph and runtime fixtures also
-contain ordinary returns whose call records are gated by this behavior.
-Startup `.22.2` owns restoring those records with exact query expectations.
+**Rule-only call records.** Native semantic queries now report supported
+helpers, bindings and calls in attached rule actions independently of any
+top-level function. The graph and runtime fixtures record their edge
+returns and keep the existing query digests. A known `E` default and
+agreement across action shapes govern the rule's value shape.
+Startup `.22.3` retains carrier, MCP and generated-plan provenance work.
+
+**Dart action source.** Even with a matcher such as `/trim(x)/` or
+`/trim(" x ")/`, Dart attributes the call and binding in
+`{ value = trim(" x "); return(value) }` to the action occurrence.
+Nested calls appear in outer-before-inner order. Repeated calls keep their
+positions, and text detail preserves whitespace and Unicode coordinates.
 
 **Known Julia limitation — staged diagnostic byte limits:** a one-byte allowance
 can retain a 187-byte truncation record; a 64-byte allowance can retain 375 bytes

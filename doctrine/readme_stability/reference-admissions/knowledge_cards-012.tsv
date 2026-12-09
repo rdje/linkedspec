@@ -83,7 +83,7 @@ docs/knowledge/semantic-introspection-spec-name-authority.md	TYPE-REFERENCE-BOOK
 docs/knowledge/semantic-introspection-staged-artifact-schema.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a0364e999c3d42c5cba5a11d00141ece0fe7dca12c77ffa85acd5e50af9f34b
 docs/knowledge/semantic-introspection-static-rule-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f8b0e013d8f4723c58a009678df2cfb6697b630e7a0f0be797795494e378ef83
 docs/knowledge/semantic-query-budget-contract-gaps.md	JULIA-STARTUP-READING.2.21.2	a8b950d86e62de195c55bf25871aaeafd5604f5d4693b9dd0208179e76a026a7
-docs/knowledge/semantic-rule-calls-empty-function-gate.md	SESSION-STARTUP-READING.22.1	a19577dae9cc20eeaa50ee350b088841c79db51fc65b0296c3ac2b1b7261074e
+docs/knowledge/semantic-rule-calls-empty-function-gate.md	SESSION-STARTUP-READING.22.2	154306fe6838241022a659862dc89ca8c81e80c6a00281e30ef1101b266d4a7f
 docs/knowledge/semantic-source-ceiling-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfd69ee4858798625bc2212c102695b128f4b85c8ccacc8fca112ea3df7ab831
 docs/knowledge/sexpr-document-design.md	SEXPR-DOCUMENT-INTEGRATION.3	8e9c6bdd88a2c2403aed1fccab4bb1e8b7d683f2fc71d31c7b9069c14baffac4
 docs/knowledge/sexpr-document-entry-prefix-validation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	35a2d3071da04997e183d7bcb75950da8259d8eadad7607ca4705d8fef4999f2

@@ -84,7 +84,6 @@ function _semantic_call_extend_core!(;
     relations::Vector{Dict{String,Any}},
 )
     functions = compiled.function_registry.entries
-    isempty(functions) && return nothing
 
     typed_blocks = Dict{String,ActionBlock}(
         entry.definition.name => _semantic_call_typed_function_body(
@@ -226,14 +225,16 @@ function _semantic_call_extend_core!(;
         end
     end
     _semantic_call_apply_edge_shapes!(builder)
-    _semantic_call_add_generated_plan!(
-        logical_name = logical_name,
-        compiled = compiled,
-        entry_selection = entry_selection,
-        generated_plan = generated_plan,
-        records = records,
-        relations = relations,
-    )
+    if !isempty(functions)
+        _semantic_call_add_generated_plan!(
+            logical_name = logical_name,
+            compiled = compiled,
+            entry_selection = entry_selection,
+            generated_plan = generated_plan,
+            records = records,
+            relations = relations,
+        )
+    end
     return nothing
 end
 
@@ -985,21 +986,28 @@ function _semantic_call_add_function_resolution!(
 end
 
 function _semantic_call_apply_edge_shapes!(builder::_SemanticCallBuilder)
-    rule_shapes = Dict{String,Dict{String,Any}}()
+    rule_shapes = Dict{String,Vector{Dict{String,Any}}}()
+    exit_defaults = Set{String}()
     for record in builder.records
-        record["kind"] == "edge" || continue
-        shape = get(builder.edge_value_shapes, record["id"], nothing)
-        shape === nothing && continue
-        record["facts"]["value_shape"] = shape
-        if _semantic_call_shape_kind(shape) != "unknown"
-            owner_id = record["owner_id"]
-            owner_id === nothing || get!(rule_shapes, owner_id, shape)
+        owner_id = record["owner_id"]
+        owner_id === nothing && continue
+        facts = record["facts"]
+        if record["kind"] == "edge"
+            shape = get(builder.edge_value_shapes, record["id"], nothing)
+            if shape !== nothing && _semantic_call_shape_kind(shape) != "unknown"
+                facts["value_shape"] = shape
+            end
+            push!(get!(Vector{Dict{String,Any}}, rule_shapes, owner_id), facts["value_shape"])
+        elseif record["kind"] == "lifecycle" && facts["marker"] == "E" &&
+               _semantic_call_shape_kind(facts["value_shape"]) != "unknown"
+            push!(exit_defaults, owner_id)
         end
     end
     for record in builder.records
-        record["kind"] == "rule" || continue
-        shape = get(rule_shapes, record["id"], nothing)
-        shape === nothing && continue
+        record["kind"] == "rule" && !(record["id"] in exit_defaults) || continue
+        shapes = get(rule_shapes, record["id"], nothing)
+        shapes === nothing && continue
+        shape = _semantic_static_common_shape(shapes)
         record["facts"]["value_shape"] = record["facts"]["is_repetition"] === true ?
                                            _semantic_static_array_shape(shape) : shape
     end

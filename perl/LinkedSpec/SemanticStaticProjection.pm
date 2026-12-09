@@ -112,7 +112,7 @@ sub _build_compiled {
   my $rule_id = $rule_ids{$label};
   foreach my $edge (@{$components{$label}{edges} || []}) {
    my $shape = $call_projection->{edge_value_shapes}{"edge:$rule_id:$edge->{order}"};
-   $edge->{value_shape} = $shape if ref($shape) eq 'HASH';
+   $edge->{value_shape} = $shape if ref($shape) eq 'HASH' && $shape->{kind} ne 'unknown';
   }
  }
 

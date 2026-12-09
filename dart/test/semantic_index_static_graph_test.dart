@@ -17,7 +17,7 @@ void main() {
     for (final (mode, first, second, input, value, shape, exit) in [
       ('|', '"one"', '7', 'y', 7, 'unknown', ''),
       ('|', '1', '7', 'y', 7, 'number', ''),
-      ('|', '"one"', 'match_text()', 'y', 'y', 'unknown', ''),
+      ('|', '"one"', 'match_text()', 'y', 'y', 'string', ''),
       ('|', 'match_text()', '7', 'y', 7, 'unknown', ''),
       (
         '|',

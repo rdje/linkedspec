@@ -141,8 +141,8 @@ end
             _semantic_static_remaining_runtime_expected(),
         )
         @test actual == wanted
-        @test length(actual["records"]) == 10
-        @test length(actual["relations"]) == 10
+        @test length(actual["records"]) == 13
+        @test length(actual["relations"]) == 12
         @test actual["snapshot"]["has_execution"] == false
         @test !any(record["kind"] in ("execution", "event") for record in actual["records"])
         @test !any(relation["kind"] == "observed_as" for relation in actual["relations"])

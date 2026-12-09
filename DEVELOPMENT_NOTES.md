@@ -10,6 +10,23 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — separate rule actions from function projection
+
+The graph and runtime fixtures gain exact return records, spans and resolution
+relations. Their source bytes and all 20 query digests stay exact. The call
+pass refines known edge shapes and keeps literal shapes when its inference is
+unknown. Known E defaults keep their authority over action shapes.
+The exact book pair passes on all six paths. Focused Perl 11 static/call
+groups and 114 observation tests, Dart 33 static/call and 25 observation
+tests, Julia 699 static/call and 913 direct-dependent assertions, and Lua
+1,901 assertions per ABI pass. One-worker Cargo passes 10 static and 3
+direct observation tests. The neutral 20 queries, 22 entry responses and
+128 mutation controls pass. The mdBook example passes its nine assertions.
+The earlier warm-build claim keeps its experiment and exact input digests.
+All ten inputs match its original report commit, `a3c3a8d6b`. The nine
+pre-existing inputs also match the measurement revision `79ac10b5a`.
+Startup .22.3 retains the generated-plan gate and carrier verification.
+
 ## 2026-12-09 — confirm the RGX preparation boundary
 
 RGX's published integration guide supports reuse of compatible outputs and

@@ -92,24 +92,24 @@ does not collapse structural slot or edge identity.
 
 ### Resolution — inspect calls and targets
 
-List symbols, bindings, and calls together:
-
 ```json
 {"operation":"list","record_kinds":["function","helper","binding","call"]}
 ```
 
-The `calls_and_staging.spec` answer distinguishes the user function `function:normalize`, helpers such as
-`helper:trim`, a result binding, and each source-preorder call. Follow `resolves_to`, `reads`, or `writes`
-relations to inspect resolution without exposing a backend AST, callable, or compiler object. Shape facts state
-only what the portable model knows; `unknown` is preserved instead of guessed.
+The `calls_and_staging.spec` answer distinguishes `function:normalize`, helpers, a result binding and
+source-preorder calls. Follow `resolves_to`, `reads` or `writes` for their relationships.
+The same query works for a spec with only rules.
 
-Dart attributes an action's call and result binding to the action text even when
-the matcher contains identical call-shaped text. For example, within a compiled
-specification, `/trim(x)/ -> Top { value = trim(" x "); return(value) }`
-reports the action's `trim(" x ")` source. A matcher containing `trim(" x ")`
-likewise leaves the call source at the action occurrence. Nested calls remain in outer-before-inner
-order, repeated calls keep distinct positions, and text queries preserve the exact
-authored whitespace and Unicode coordinates under the construction ceiling.
+```spec
+Top::
+ /x/ -> Top { value = trim(" x "); return(value) }
+ E { return(["default"]) }
+```
+
+The list contains `helper:trim`, `helper:return`, `binding:edge:rule:Top:0:value:0`,
+and calls `call:edge:rule:Top:0:0` and `call:edge:rule:Top:0:1`. At text detail
+the excerpts are `trim(" x ")` and `return(value)`. The first call resolves to
+`helper:trim`. A rule query reports the array-of-strings default declared by `E`.
 
 ### Provenance — follow staged and generated artifacts
 

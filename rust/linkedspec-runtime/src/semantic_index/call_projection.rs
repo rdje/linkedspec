@@ -5,8 +5,8 @@
 //! neither host layouts nor generated implementation source are retained.
 
 use super::static_projection::{
-    SemanticSourceReference, SemanticStaticProjection, codeblock_shape, record, relation,
-    value_shape,
+    SemanticSourceReference, SemanticStaticProjection, array_shape, codeblock_shape, common_shape,
+    record, relation, value_shape,
 };
 use super::{
     SemanticEntrySelection, SemanticGeneratedPlanInput, SemanticIndexError, SemanticSourceMap,
@@ -15,7 +15,7 @@ use linkedspec_core::ast::{BodyElementKind, SpecFile};
 use linkedspec_core::expr::{CodeBlock, Expr};
 use linkedspec_core::types::{CompiledSpec, CompiledUserFunction};
 use serde_json::{Value, json};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 const SPEC_ID: &str = "spec:0";
 const SOURCE_ID: &str = "source:0";
@@ -121,10 +121,6 @@ pub(super) struct BuildInput<'a> {
 }
 
 pub(super) fn extend(input: BuildInput<'_>) -> Result<(), SemanticIndexError> {
-    if input.compiled.functions.is_empty() {
-        return Ok(());
-    }
-
     let context = ProjectionContext {
         source_text: input.source_text,
         source_map: input.source_map,
@@ -252,11 +248,13 @@ pub(super) fn extend(input: BuildInput<'_>) -> Result<(), SemanticIndexError> {
     }
 
     builder.apply_edge_shapes();
-    add_generated_plan(
-        builder.projection,
-        input.entry_selection,
-        input.generated_plan,
-    )?;
+    if !input.compiled.functions.is_empty() {
+        add_generated_plan(
+            builder.projection,
+            input.entry_selection,
+            input.generated_plan,
+        )?;
+    }
     Ok(())
 }
 
@@ -612,36 +610,41 @@ impl CallBuilder<'_, '_> {
     }
 
     fn apply_edge_shapes(&mut self) {
-        let mut rule_shapes = BTreeMap::new();
+        let mut rule_shapes: BTreeMap<String, Vec<Value>> = BTreeMap::new();
+        let mut exit_defaults = BTreeSet::new();
         for record in &mut self.projection.records {
-            if record.kind != "edge" {
-                continue;
-            }
-            let Some(shape) = self.edge_value_shapes.get(&record.id) else {
+            let Some(owner) = &record.owner_id else {
                 continue;
             };
-            record.facts["value_shape"] = shape.clone();
-            if shape_kind(shape) != "unknown"
-                && let Some(owner) = &record.owner_id
-            {
+            if record.kind == "edge" {
+                if let Some(shape) = self.edge_value_shapes.get(&record.id)
+                    && shape_kind(shape) != "unknown"
+                {
+                    record.facts["value_shape"] = shape.clone();
+                }
                 rule_shapes
                     .entry(owner.clone())
-                    .or_insert_with(|| shape.clone());
+                    .or_default()
+                    .push(record.facts["value_shape"].clone());
+            } else if record.kind == "lifecycle"
+                && record.facts["marker"] == "E"
+                && shape_kind(&record.facts["value_shape"]) != "unknown"
+            {
+                exit_defaults.insert(owner.clone());
             }
         }
         for record in &mut self.projection.records {
-            if record.kind != "rule" {
+            if record.kind != "rule" || exit_defaults.contains(&record.id) {
                 continue;
             }
-            let Some(shape) = rule_shapes.get(&record.id) else {
+            let Some(shapes) = rule_shapes.remove(&record.id) else {
                 continue;
             };
+            let shape = common_shape(shapes.into_iter());
             record.facts["value_shape"] = if record.facts["is_repetition"] == Value::Bool(true) {
-                let mut array = value_shape("array");
-                array["element"] = shape.clone();
-                array
+                array_shape(shape)
             } else {
-                shape.clone()
+                shape
             };
         }
     }

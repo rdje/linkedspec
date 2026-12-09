@@ -1703,19 +1703,29 @@ end
 
 local function apply_edge_shapes(builder)
   local rule_shapes = {}
+  local exit_defaults = {}
   for _, item in ipairs(builder.records) do
-    if item.kind == "edge" and builder.edge_value_shapes[item.id] ~= nil then
+    if item.kind == "edge" then
       local shape = builder.edge_value_shapes[item.id]
-      item.facts.value_shape = shape
-      if shape_kind(shape) ~= "unknown" and rule_shapes[item.owner_id] == nil then
-        rule_shapes[item.owner_id] = shape
+      if shape ~= nil and shape_kind(shape) ~= "unknown" then
+        item.facts.value_shape = shape
       end
+      local shapes = rule_shapes[item.owner_id]
+      if shapes == nil then
+        shapes = {}
+        rule_shapes[item.owner_id] = shapes
+      end
+      shapes[#shapes + 1] = item.facts.value_shape
+    elseif item.kind == "lifecycle" and item.facts.marker == "E" and
+        shape_kind(item.facts.value_shape) ~= "unknown" then
+      exit_defaults[item.owner_id] = true
     end
   end
   for _, item in ipairs(builder.records) do
-    if item.kind == "rule" and rule_shapes[item.id] ~= nil then
-      item.facts.value_shape = item.facts.is_repetition and
-        array_shape(rule_shapes[item.id]) or rule_shapes[item.id]
+    local shapes = rule_shapes[item.id]
+    if item.kind == "rule" and shapes ~= nil and not exit_defaults[item.id] then
+      local shape = common_shape(shapes)
+      item.facts.value_shape = item.facts.is_repetition and array_shape(shape) or shape
     end
   end
 end
@@ -1911,7 +1921,6 @@ end
 local function extend_call_core(context, scans_by_label, source_refs, records, relations)
   local compiled = context.outcome.compiled
   local functions = compiled.function_registry.entries
-  if #functions == 0 then return end
 
   local typed_blocks = {}
   local body_ranges = {}
@@ -2040,7 +2049,9 @@ local function extend_call_core(context, scans_by_label, source_refs, records, r
     end
   end
   apply_edge_shapes(builder)
-  add_generated_artifact(records, relations, context)
+  if #functions > 0 then
+    add_generated_artifact(records, relations, context)
+  end
 end
 
 local function canonicalize(records, relations)

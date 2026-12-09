@@ -333,28 +333,35 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: .22.3 supported-route and public closure.
   Claim verification: none: Exact finite query comparisons.
   Goal: Bound the native and frozen-model impact of the empty-function early return.
-  Acceptance: Reproduce the same valid rule on Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT; retain the
-    zero-versus-five record evidence now measured on all five backends/six runtime routes: .3.3.30 adds
-    fresh Rust/Perl pairs; the other runtime measurements remain the dated September 6 intake evidence.
-    Inventory affected frozen models, digests, bindings, admissions, and public examples. Define a safe
-    coordinated repair boundary before changing exact expected data; do not silently adapt an oracle.
-  Verification: All six routes reproduce compiled 0/5. Perl and Rust show graph and runtime each gain return plus two calls in the unused-function twin. Neutral 20 query digests, 22 entry responses and 128 mutations pass.
+  Acceptance: Reproduce six public routes and bound exact fixture changes.
+  Verification: Six compiled 0/5 pairs, graph/runtime witnesses and neutral 20/22/128 pass. Earlier Lua and complete intake evidence remains in `226f9dacb:docs/tasks/SESSION-STARTUP-READING.04-49.md` under .22.1.
   Commit: `SESSION-STARTUP-READING.22.1: bound rule-only call projection impact`.
-  Lua .1.19: Fresh public raw queries on both installed hosts reproduce zero helper/binding/call records without a function versus five with an unused function; both independently execute x. The guard still precedes action-owner traversal. Preserve the earlier six-runtime census as dated evidence; these two new host observations do not refresh all backends.
 - ID: `SESSION-STARTUP-READING.22.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `d6353204a5c4c4cbbf1b2544691a646ae02882e8`.
   Goal: Repair the affected projection owners with independently justified shared expectations.
   Dependencies: `.22.1`.
-  Repair boundary: Freeze exact new rule-only records and changed graph/runtime responses independently before the per-backend changes. Review 13 related query envelopes. Keep fixture source bytes and .67 ownership.
+  Repair boundary: Freeze graph/runtime call records before production changes. Preserve E defaults, common shapes, and all unaffected envelopes. Keep fixture bytes and .67 ownership.
+  Verification tier: `focused`
+  Focused checks: Native rule-only and unused-function queries, exact graph/runtime model and direct shape and privacy controls.
+  Canonical trigger: .22.3.
+  Claim verification: none: Exact finite semantic contract.
   Acceptance: Include helper-only rules, unused-function twins, actual user functions, binding/call order,
     exact source IDs/spans, and existing function vocabulary. Coordinate inseparable native/model changes
     in the boundary approved by the impact audit; split further before editing if it exceeds a safe slice.
     Preserve query limits, immutable snapshots, compile failures, and unsupported-source exclusions.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Six native paths pass. Exact book pair, graph/runtime, neutral 20/22/128 and direct observations pass. Prior claim inputs match their recorded Git source.
+  Commit: `SESSION-STARTUP-READING.22.2: project rule calls without user functions`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native queries omit rule calls and the Dart twin loses its E default.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Call projectors exit on empty functions. Shape enrichment takes the first known edge.
+  - [x] **FIX** — Visit rule actions and preserve E and shape agreement.
+  - [x] **ADDRESSED (verified)** — Rule-only and unused-function queries agree.
+  - [x] **NO REGRESSION** — Native static and direct observation checks pass.
+  - [x] **LOCKSTEP** — Book, neutral model and Knowledge match.
 - ID: `SESSION-STARTUP-READING.22.3`
   Status: `pending`
-  Goal: Close supported semantic carriers, MCP projection, and public teaching for the corrected rule records.
+  Goal: Close carriers, MCP and public teaching. Repair the same function gate for generated-plan provenance independently of rule calls.
   Acceptance: Recompose exact native, serialized/reconstructed, generated/emitted, and MCP behavior where
     supported. Preserve unchanged transport/security contracts and reject stale missing-record expectations.
     Update governed book examples and ownership facts; complete the required canonical closeout.

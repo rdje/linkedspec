@@ -20,7 +20,8 @@
       },
       "durability": {
         "status": "checked",
-        "mode": "live",
+        "mode": "historical",
+        "revision": "a3c3a8d6bb149645ef610284ff10b877d3b97d9d",
         "inputs": [
           {
             "path": "docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/reproduce.sh",

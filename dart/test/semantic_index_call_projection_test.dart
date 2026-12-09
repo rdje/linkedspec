@@ -18,6 +18,51 @@ void main() {
     },
   );
 
+  test('an unused function leaves rule calls and the E default unchanged', () {
+    const source = '''Top::
+ /x/ -> Top { value = trim(" x "); return(value) }
+ E { return(["default"]) }
+''';
+    const options = SemanticIndexOptions(
+      logicalName: 'rule-calls.spec',
+      sourceDetailCeiling: SemanticSourceDetail.text,
+    );
+    final request = SemanticQuery(
+      operation: SemanticQueryOperation.list,
+      recordKinds: ['rule', 'helper', 'binding', 'call'],
+      source: const SemanticQuerySource(detail: SemanticSourceDetail.text),
+    );
+    final ruleOnly = SemanticIndex.fromSource(
+      source,
+      options: options,
+    ).query(request);
+    final withUnusedFunction = SemanticIndex.fromSource(
+      '$source\nfn unused(value) { return(value) }\n',
+      options: options,
+    ).query(request);
+
+    expect(ruleOnly.ok, isTrue);
+    expect(ruleOnly.toJson(), withUnusedFunction.toJson());
+    expect(ruleOnly.records.map((record) => record.id), [
+      'rule:Top',
+      'helper:trim',
+      'helper:return',
+      'binding:edge:rule:Top:0:value:0',
+      'call:edge:rule:Top:0:0',
+      'call:edge:rule:Top:0:1',
+    ]);
+    expect(ruleOnly.records.first.facts['value_shape'], {
+      'kind': 'array',
+      'element': ruleOnly.records[1].facts['return_shape'],
+      'key': null,
+      'value': null,
+      'signature': null,
+      'members': <Object?>[],
+    });
+    expect(ruleOnly.records[4].source?.excerpt, 'trim(" x ")');
+    expect(ruleOnly.records[5].source?.excerpt, 'return(value)');
+  });
+
   test('staged roles stay distinct from the selected generated plan', () {
     final projection = _projection(_callsSource);
     final records = (projection['records']! as List<Object?>)

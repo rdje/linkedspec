@@ -1,6 +1,6 @@
 ---
 id: semantic-rule-calls-empty-function-gate
-title: "Rule call projection is gated by an unrelated function definition on all five backends"
+title: "Rule calls project independently of user function definitions"
 answers:
   - "why do helper-only rules expose no semantic helper binding or call records"
   - "why does adding an unused function change semantic rule call projection"
@@ -94,3 +94,28 @@ The function-empty return still precedes rule action-owner traversal. The six
 existing semantic source/outcome/static/call suites pass530 assertions, but
 finite fixture success does not close startup .22/.22.1-.22.3. No fresh
 zero-versus-five census or source repair is claimed; earlier observations remain.
+
+## December 9 native repair
+
+`SESSION-STARTUP-READING.22.2` removes the function-registry prerequisite
+from attached rule actions. The neutral graph and runtime models gain a
+`helper:return` record, two ordered call records, their source ranges and
+resolution relations. Their authored fixture bytes and all 20 existing
+query digests stay exact. The book's rule-only example also tests a binding,
+two helpers and the exact action excerpts.
+
+The unused-function graph control exposed a separate failure within the same
+projection. Dart reported the scalar from its first edge as the default after
+the function opened the call pass, even though the graph declares an array
+default in `E`. The latter pass now keeps the known `E` default or combines
+every edge shape using the existing common-shape rule. A typed `unknown`
+preserves an existing literal shape. A typed string helper can establish
+agreement with a string literal.
+
+The function gate still controls generated-plan provenance. In the Dart
+book pair, a `generated_artifact` list succeeds with no records for the
+rule-only source and returns `generated:handler_plan:0` for its unused-function
+twin. The projection still gates its generated-plan call on the populated
+registry. Startup .22.3 owns this repair and the supported-route and
+canonical checks. The .67 aggregate binding and traversal issues retain
+their owners.

@@ -1369,7 +1369,7 @@ pub(super) fn codeblock_shape(signature: &CallableSignature) -> Value {
     shape
 }
 
-fn array_shape(element: Value) -> Value {
+pub(super) fn array_shape(element: Value) -> Value {
     let mut shape = value_shape("array");
     shape["element"] = element;
     shape
@@ -1579,7 +1579,10 @@ fn correlation_error(message: &str, identity: &str) -> SemanticIndexError {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::semantic_index::{SemanticIndex, SemanticIndexOptions, SemanticSourceDetail};
+    use crate::semantic_index::{
+        SemanticIndex, SemanticIndexOptions, SemanticQuery, SemanticQueryOperation,
+        SemanticSourceDetail,
+    };
 
     const MODEL: &str =
         include_str!("../../../../capability_conformance/semantic_introspection_model.json");
@@ -1737,6 +1740,54 @@ mod tests {
             materialize_sources(projection(GRAPH, "graph.spec", SemanticSourceDetail::Text));
         let wanted = materialize_sources(expected("graph"));
         assert_eq!(actual, wanted);
+    }
+
+    #[test]
+    fn rule_only_calls_and_exit_default_ignore_unused_function() {
+        let source = r#"Top::
+ /x/ -> Top { value = trim(" x "); return(value) }
+ E { return(["default"]) }
+"#;
+        let mut request = SemanticQuery::new(SemanticQueryOperation::List);
+        request.record_kinds = ["rule", "helper", "binding", "call"]
+            .into_iter()
+            .map(str::to_owned)
+            .collect();
+        request.source.detail = SemanticSourceDetail::Text;
+        let query = |source: &str| {
+            SemanticIndex::from_utf8(
+                source.as_bytes(),
+                SemanticIndexOptions::new("rule-calls.spec", SemanticSourceDetail::Text),
+            )
+            .expect("construct semantic index")
+            .query(&request)
+        };
+        let answer = query(source);
+        assert!(answer.ok, "{:#?}", answer.diagnostics);
+        assert_eq!(
+            answer,
+            query(&format!("{source}\nfn unused(value) {{ return(value) }}\n")),
+        );
+        let ids: Vec<_> = answer
+            .records
+            .iter()
+            .map(|record| record.id.as_str())
+            .collect();
+        assert_eq!(
+            ids,
+            [
+                "rule:Top",
+                "helper:trim",
+                "helper:return",
+                "binding:edge:rule:Top:0:value:0",
+                "call:edge:rule:Top:0:0",
+                "call:edge:rule:Top:0:1",
+            ],
+        );
+        assert_eq!(
+            answer.records[0].facts["value_shape"],
+            array_shape(value_shape("string")),
+        );
     }
 
     #[test]

@@ -84,15 +84,6 @@ sub build {
    || $a->{id} cmp $b->{id}
  } @definition_rows;
 
- my $empty = {
-  definition_order_ids => [map { $_->{id} } @definition_rows],
-  edge_value_shapes => {},
-  source_refs => {},
-  records => [],
-  relations => [],
- };
- return $empty unless @function_names;
-
  my (@records, @relations);
  my %source_refs;
  my %function_shapes = map { $_ => _value_shape('unknown') } @function_names;
@@ -302,7 +293,7 @@ sub build {
   relations => \@relations,
   descriptor => $descriptor,
   selected_rule => $args{selected_rule},
- );
+ ) if @function_names;
 
  return {
   definition_order_ids => [map { $_->{id} } @definition_rows],

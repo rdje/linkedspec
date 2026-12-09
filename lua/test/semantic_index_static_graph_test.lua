@@ -109,9 +109,9 @@ local graph_index = linkedspec.semantic_index(graph_source, options("graph.spec"
 local projection = semantic_index_module._static_projection_for_testing(graph_index)
 local expected = expected_snapshot(model, "graph")
 
-check_equal(#projection.records, 12, "graph record count")
-check_equal(#projection.relations, 14, "graph relation count")
-check_equal(count_keys(projection.source_refs), 7, "graph source-reference count")
+check_equal(#projection.records, 15, "graph record count")
+check_equal(#projection.relations, 16, "graph relation count")
+check_equal(count_keys(projection.source_refs), 9, "graph source-reference count")
 check_equal(
   json.encode(materialize_sources(projection)),
   json.encode(materialize_sources(expected)),
@@ -302,6 +302,7 @@ check_equal(relation_counts.declares, 2, "declares relation count")
 check_equal(relation_counts.contains, 6, "contains relation count")
 check_equal(relation_counts.dispatches_to, 2, "dispatch relation count")
 check_equal(relation_counts.selects_regex, 2, "slot-selection relation count")
+check_equal(relation_counts.resolves_to, 2, "helper resolution relation count")
 check_equal(relation_counts.explained_by, 2, "entry explanation relation count")
 
 projection.records[1].facts.definition_order[1] = "rule:Injected"
@@ -432,8 +433,8 @@ local unpack_case = table.unpack or unpack
 for _, case in ipairs({
   { "mixed choice", "|", '"one"', "7", "y", "7", { "unknown" } },
   { "same choice", "|", "1", "7", "y", "7", { "number" } },
-  { "unsupported second action", "|", '"one"', "match_text()", "y", '"y"', { "unknown" } },
-  { "unsupported first action", "|", "match_text()", "7", "y", "7", { "unknown" } },
+  { "string helper agrees", "|", '"one"', "match_text()", "y", '"y"', { "string" } },
+  { "string helper differs", "|", "match_text()", "7", "y", "7", { "unknown" } },
   { "different nested actions", "|", '[["one"]]', "[[7]]", "y", "[[7]]", { "unknown" } },
   { "same nested actions", "|", "[[1]]", "[[7]]", "y", "[[7]]", { "array", "array", "number" } },
   { "mixed repetition", "OR{2}", '"one"', "7", "yy", "[7,7]", { "array", "unknown" } },

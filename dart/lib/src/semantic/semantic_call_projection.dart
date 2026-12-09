@@ -110,10 +110,6 @@ void _extendSemanticCallProjection({
   required List<Map<String, Object?>> relations,
 }) {
   final functions = compiled.functions.toList(growable: false);
-  if (functions.isEmpty) {
-    return;
-  }
-
   final functionRanges = [
     for (final function in functions)
       _semanticFunctionRange(
@@ -266,14 +262,16 @@ void _extendSemanticCallProjection({
     }
   }
   builder.applyEdgeShapes();
-  _addSemanticGeneratedPlan(
-    logicalName: logicalName,
-    compiled: compiled,
-    entry: entry,
-    generatedPlan: generatedPlan,
-    records: records,
-    relations: relations,
-  );
+  if (functions.isNotEmpty) {
+    _addSemanticGeneratedPlan(
+      logicalName: logicalName,
+      compiled: compiled,
+      entry: entry,
+      generatedPlan: generatedPlan,
+      records: records,
+      relations: relations,
+    );
+  }
 }
 
 final class _SemanticEmittedCall {
@@ -667,34 +665,38 @@ final class _SemanticCallBuilder {
   }
 
   void applyEdgeShapes() {
-    final ruleShapes = <String, Map<String, Object?>>{};
+    final ruleShapes = <String, List<Map<String, Object?>>>{};
+    final exitDefaults = <String>{};
     for (final record in records) {
-      if (record['kind'] != 'edge') {
-        continue;
-      }
-      final id = record['id']! as String;
-      final shape = _edgeValueShapes[id];
-      if (shape == null) {
+      final owner = record['owner_id'] as String?;
+      if (owner == null) {
         continue;
       }
       final facts = record['facts']! as Map<String, Object?>;
-      facts['value_shape'] = shape;
-      if (_semanticShapeKind(shape) != 'unknown') {
-        final owner = record['owner_id'] as String?;
-        if (owner != null) {
-          ruleShapes.putIfAbsent(owner, () => shape);
+      if (record['kind'] == 'edge') {
+        final shape = _edgeValueShapes[record['id']];
+        if (shape != null && _semanticShapeKind(shape) != 'unknown') {
+          facts['value_shape'] = shape;
         }
+        ruleShapes
+            .putIfAbsent(owner, () => [])
+            .add(facts['value_shape']! as Map<String, Object?>);
+      } else if (record['kind'] == 'lifecycle' &&
+          facts['marker'] == 'E' &&
+          _semanticShapeKind(facts['value_shape']! as Map<String, Object?>) !=
+              'unknown') {
+        exitDefaults.add(owner);
       }
     }
     for (final record in records) {
-      if (record['kind'] != 'rule') {
+      if (record['kind'] != 'rule' || exitDefaults.contains(record['id'])) {
         continue;
       }
-      final id = record['id']! as String;
-      final shape = ruleShapes[id];
-      if (shape == null) {
+      final shapes = ruleShapes[record['id']];
+      if (shapes == null) {
         continue;
       }
+      final shape = _semanticCommonShape(shapes);
       final facts = record['facts']! as Map<String, Object?>;
       facts['value_shape'] = facts['is_repetition'] == true
           ? _semanticArrayShape(shape)
