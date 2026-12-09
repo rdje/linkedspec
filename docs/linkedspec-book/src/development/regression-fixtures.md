@@ -78,6 +78,26 @@ uses the first pattern for that section.
 bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/gdcheck.t
 ```
 
+## Timing constraint input paths
+
+`perl/ptchange.pl` rewrites a timing constraint file and emits a Tcl script
+when the input references clocks. Give it a nonempty regular input file.
+Spaces, Unicode and punctuation are part of the filename. An input error
+stops the command before either output is written.
+
+```bash
+bash tools/project_data_run.sh perl perl/ptchange.pl \
+  ".linkedspec-data/scratch/current constraints.sdc" \
+  .linkedspec-data/scratch/boundary-clocks.tcl \
+  .linkedspec-data/scratch/updated.sdc
+```
+
+The regression runs the positional interface with explicit output paths.
+
+```bash
+bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/ptchange.t
+```
+
 ## Legacy discovery regression isolation
 
 Phase 0 runs `t/legacy_pathsearch_fallback.t` in a fresh Perl process. It copies

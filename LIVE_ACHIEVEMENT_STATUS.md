@@ -6,14 +6,15 @@ Repair tracked Perl runtime and tool behavior.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.25.3 requires one quoted gdcheck DEFAULT pattern.
+SESSION-STARTUP-READING.26.1 reads literal ptchange input paths with checked I/O.
 
 ## Next Action
 
-SESSION-STARTUP-READING.26 owns ptchange file I/O. .22.3 retains composed semantic verification and .80.2.1 retains RGX release replay.
+SESSION-STARTUP-READING.26.2 owns checked ptchange outputs and portable defaults. .22.3 retains composed semantic verification and .80.2.1 retains RGX release replay.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.26.1 — Reads literal input filenames and diagnoses input failures before creating outputs.
 - SESSION-STARTUP-READING.25.3 — Checks the number of quoted DEFAULT patterns.
 - SESSION-STARTUP-READING.25.2 — Preserves duplicate occurrences and masks in stable row order.
 - SESSION-STARTUP-READING.25.1 — Uses the reference magnitude for signed numeric tolerances.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.26 owns ptchange file I/O. .22.3 retains composed semant
 - JULIA-STARTUP-READING.2.15.1 — Correlates Julia call and binding source with the parsed action.
 - SESSION-STARTUP-READING.27.2.10.7.4 — Runs E at the Rust ordered maximum, including a one-slot zero bound.
 - JULIA-STARTUP-READING.2.16.11.3.2 — Keeps empty Perl child edges out of repeated result collections.
-- JULIA-STARTUP-READING.2.16.11.3.1 — Retains Julia's first selected child slot and its gap and SDK evidence.
 
 ## History
 

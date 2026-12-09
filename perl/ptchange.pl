@@ -26,8 +26,20 @@ my $sfp_start_capture	= qr#$set_false_path $misc_op*#xo;
 my $ftt_start_capture	= qr#$delimiter -(?:from|to|through) $delimiter#xo;
 my $spep_obj_list_spec_start_capture	= qr#\[$get_cmds $delimiter#xo; 
 
--s $ARGV[0] || die "[ptchange] -E- Input file $ARGV[0] doesn't exists !";
-my $istr=qx(cat $ARGV[0]);
+my $input_name = $ARGV[0];
+defined $input_name or die "[ptchange] -E- An input filename is required.\n";
+-f $input_name or die "[ptchange] -E- Input file '$input_name' must be a readable regular file.\n";
+open my $input, '<:raw', $input_name
+ or die "[ptchange] -E- Cannot open input file '$input_name': $!\n";
+my $istr = '';
+while (1) {
+ my $bytes = read($input, my $chunk, 65536);
+ defined $bytes or die "[ptchange] -E- Cannot read input file '$input_name': $!\n";
+ last unless $bytes;
+ $istr .= $chunk;
+}
+close $input or die "[ptchange] -E- Cannot close input file '$input_name': $!\n";
+length($istr) or die "[ptchange] -E- Input file '$input_name' is empty.\n";
 
 # Removing leading './' character from all pins.
 # After this step ports will be those w/o slashe(s)

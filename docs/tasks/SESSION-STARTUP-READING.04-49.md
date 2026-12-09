@@ -450,24 +450,35 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Native uniquify exit status and diagnostics, gdcheck controls and rendered book.
   Canonical trigger: .25 closeout or next push boundary.
   Claim verification: none: Exact pattern cardinality.
-  Verification: RED4. Utility 66 assertions, syntax, original-byte inverse and book PASS.
+  Verification: `2dfbd59a3:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .25.3.
   Commit: `SESSION-STARTUP-READING.25.3: require one gdcheck DEFAULT pattern`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Zero and two DEFAULT patterns pass.
-  - [x] **ROOT CAUSE (WHY + WHERE)** perl/gdcheck.pl counts decimal digits.
-  - [x] **FIX** Compare the number of array elements.
-  - [x] **ADDRESSED (verified)** `prove -Iperl t/gdcheck.t` PASS.
-  - [x] **NO REGRESSION** Valid DEFAULT and named sections.
-  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.26`
-  Status: `pending`
-  Goal: Make ptchange file IO preserve valid caller filenames and diagnose failed reads/writes.
+  Status: `active`
+  Goal: Preserve literal ptchange filenames, checked I/O and portable local defaults.
   Dependencies: `.3`/`.4` and storage-policy review `.5`.
-  Acceptance: Replace shell-split input reading and ambiguous output opens; lock plain, spaced, Unicode, and
-    metacharacter filenames, unchanged transformation/clock output, and safe read/write failure behavior.
-    Resolve the machine-specific shebang and repository-derived default outputs under the reviewed locality
-    policy. Use exact owned fixtures and prevent silent empty output or unintended clobbering.
-  Verification: `pending` — identical plain/spaced inputs produce preserved text versus empty output, both exit 0.
+  Children: .26.1 literal input, .26.2 checked output and defaults.
+  Intake: `2dfbd59a3:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .26.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.26.1`
+  Status: `done`
+  Activation commit: `2dfbd59a323fcfdc0f759d5a4c98b1b7af108389`.
+  Goal: Open ptchange input literally and diagnose input failures.
+  Verification tier: `focused`
+  Focused checks: Native file reads, emitted constraint and clock text, input errors and book.
+  Canonical trigger: .26 portability closeout.
+  Claim verification: none: Exact input/output.
+  Verification: RED11. Native 25 assertions, syntax and mdBook PASS.
+  Commit: `SESSION-STARTUP-READING.26.1: read ptchange input paths literally`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** A spaced input yields empty output.
+  - [x] **ROOT CAUSE (WHY + WHERE)** perl/ptchange.pl consumed a shell-split path.
+  - [x] **FIX** Open the literal filename and check raw reads.
+  - [x] **ADDRESSED (verified)** `prove -Iperl t/ptchange.t` PASS.
+  - [x] **NO REGRESSION** Converted constraints and clock output.
+  - [x] **LOCKSTEP** Roadmaps, book and authority card.
+- ID: `SESSION-STARTUP-READING.26.2`
+  Status: `pending`
+  Goal: Check output errors and collisions, localize defaults and use a portable interpreter.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27`
   Status: `active`
@@ -1752,10 +1763,7 @@ Exact per-checkpoint chunks, encoding observations and digests remain in
   positive twins are unmarked. Its signed margin reverses the interval. Adding/removing two duplicate-key
   rows processes only index zero. DEFAULT with zero or two patterns is accepted because length(@EVAL)
   measures the count's decimal digit length rather than requiring one element.
-- `.26`: A managed Open3 argv-list caller supplied identical plain.txt and "with space.txt" inputs.
-  ptchange preserved the plain input but emitted empty output for the spaced path, both exit 0; cat's
-  stderr shows path splitting. The script uses qx(cat $ARGV[0]) at 30, two-argument output opens at 132/155,
-  and a machine-specific shebang. This is a valid-filename failure; arbitrary command execution was not tested.
+- `.26`: Earlier argv-list evidence remains in `2dfbd59a3:docs/tasks/SESSION-STARTUP-READING.04-49.md` under this heading.
 - `.27`: The existing perl-lifecycle-final-value-e-drift card and ADR 0020 were read before probing.
   Top's no-edge /x/ with E return(match_text()) gives Perl 0 and Julia "x", including Julia trace.
   Explicit self-edge return controls produce "x" on both. Perl's no-edge E constant gives 0; its I constant

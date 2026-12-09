@@ -16,7 +16,7 @@ docs/linkedspec-book/src/development/codegen-inspector.md	TYPE-REFERENCE-BOOK.1.
 docs/linkedspec-book/src/development/documentation-workflow.md	REPO-HYGIENE.30	08110c20873fef141b1105aa464a9f0cef7c5865ea5fe3d7f528827b63927a15
 docs/linkedspec-book/src/development/local-ci-and-regression.md	LUA-STARTUP-READING.2.1.23	cfae1dabb978524f3455fe63d26eebe99d3f0547cd9e69003b7970c9c8d77c5d
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
-docs/linkedspec-book/src/development/regression-fixtures.md	SESSION-STARTUP-READING.25.3	9d245de47db94b5b7b24f58eaf7a24d3aff25ee9c4e1215bdd8c850b62b67727
+docs/linkedspec-book/src/development/regression-fixtures.md	SESSION-STARTUP-READING.26.1	1acb73664e1edffc6eea5ff6731625732aaa53b06c6e3abfc4059bc4e89a95bb
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	SESSION-STARTUP-READING.22.3.1.1	6f7b619e4cb8d963636112b34dbfca2b23fbd85d960521ac580f98d7fdb96331
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279

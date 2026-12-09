@@ -10,6 +10,7 @@ status: dated diagnostic evidence; repair state belongs to the owning task-tree
 tags: ["startup-reading","perl","utility","paths"]
 evidence: "SESSION-STARTUP-READING.31 preserves the recorded Toolbox/source controls at reading baseline baeb984e36a94a15951cd23d4c52def5064cdaca. The owning task is SESSION-STARTUP-READING.26. No implementation repair or whole-project signoff is claimed."
 reverify:
+  - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/ptchange.t"
   - "git diff baeb984e36a94a15951cd23d4c52def5064cdaca -- perl/ptchange.pl"
   - "sed -n '1,38p' perl/ptchange.pl"
   - "sed -n '125,160p' perl/ptchange.pl"
@@ -32,3 +33,12 @@ The prior argv-list spaced-path control remains the runtime evidence; it was not
 The complete transformation path preserves untouched spans, splits mixed pin/port object lists through Cartesian
 combinations, reinserts false-path commands, and writes a separate clock script only when clocks are discovered.
 Those existing transformations are compatibility inputs to `.26`, whose shell-free IO repair remains pending.
+
+## December 9 literal input repair
+
+`ptchange` opens the input path as a raw file and checks read and close
+errors. Plain, spaced, Unicode and punctuation-containing names produce
+the exact same converted constraints and boundary-clock script.
+Missing, empty and directory inputs fail before either output is written.
+Startup .26.1 owns input handling. .26.2 retains output safeguards,
+portable defaults and the interpreter entry point.

@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — preserve literal ptchange input paths
+
+`ptchange` replaces its shell read with a raw regular-file open and
+checked read and close. The fixture retains both transformed constraint
+text and its clock script across four input filename forms. Missing,
+directory and empty inputs fail before writing either output.
+`prove -Iperl t/ptchange.t` passes 25 assertions after 11 RED.
+
 ## 2026-12-09 — use array cardinality for gdcheck DEFAULT
 
 `length(@EVAL)` counted digits in the scalar count. Numeric comparison
