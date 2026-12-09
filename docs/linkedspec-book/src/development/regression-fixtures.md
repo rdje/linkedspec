@@ -53,6 +53,20 @@ Run it with:
 prove -v -Iperl t/phase0_validation_fuzz.t
 ```
 
+## Numeric comparisons with gdcheck
+
+`perl/gdcheck.pl` compares configured numeric columns on rows with matching unique keys.
+A numeric column description of `1 10` applies a 10 percent tolerance to column index `1`.
+The percentage uses the magnitude of the reference value. With a reference of
+`-100` and tolerance `10`, values from `-110` through `-90` are within tolerance.
+`-111` gets the configured below mask, and `-89` gets the above mask. A reference of
+`0` has a zero-width percentage tolerance. The `-` column option uses the configured
+unequal-value mask for any numeric difference.
+
+```bash
+bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/gdcheck.t
+```
+
 ## Legacy discovery regression isolation
 
 Phase 0 runs `t/legacy_pathsearch_fallback.t` in a fresh Perl process. It copies

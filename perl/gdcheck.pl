@@ -98,7 +98,7 @@ my $numre=qr/^-?\d+(?:\.\d+)?$/o;
     if ($checkinfo->{numbers}{$cursection}{$col} !~ /-/) {
      # Check is based on a tolerance (%) of data0 column value(x).
      my $tol	= $checkinfo->{numbers}{$cursection}{$col};
-     my $margin	= ($v0 * $tol)/100;
+     my $margin	= (abs($v0) * $tol)/100;
 
      unless (abs($diff) <= $margin) {
       $gd_msks[$lindex[0]][$col] = $checkinfo->{diff}{$diff > 0 ? 'above' : 'below'}

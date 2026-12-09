@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — compare signed gdcheck values within tolerance
+
+`gd_check` uses the magnitude of the reference value to compute the
+percentage tolerance. Equal negative values and both interval bounds
+now pass the comparison.
+
 ## 2026-12-09 — preserve caller exceptions during Perl tracing
 
 Lazy trace details preserve the caller's exception text or object identity,

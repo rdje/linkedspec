@@ -398,16 +398,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: .22.3 composed semantic routes and the next push boundary.
   Claim verification: none: Exact failure envelopes.
   Intake: `668695729:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .23, preserves all prior controls.
-  Verification: RED13. Perl 17 groups, Get/emission/MCP 17 assertions, neutral 20/22/128 and book PASS.
-  Engineering notes rollover 4909 matches the committed source and indexed reader.
+  Verification: `41ff0c3fc:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .23.
   Commit: `SESSION-STARTUP-READING.23: preserve Perl compilation failure evidence`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Get locates the failure in Child, while the index names Top.
-  - [x] **ROOT CAUSE (WHY + WHERE)** SemanticStaticProjection.pm always emitted a dependency explanation.
-  - [x] **FIX** Match the compiler rule and require a typed missing dependency.
-  - [x] **ADDRESSED (verified)** `LinkedSpec::Get`, emission and decoded MCP agree.
-  - [x] **NO REGRESSION** Exact missing-rule span and neutral responses pass.
-  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.24`
   Status: `done`
   Activation commit: `41ff0c3fcccb0dc0a7613e068dcc88a5ad716c29`.
@@ -419,28 +411,33 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: .22.3 and the next push boundary.
   Claim verification: none: Exact callback and exception checks.
   Intake: `41ff0c3fc:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .24.
-  Verification: RED8. Direct/generated/CLI16, paired20 and book PASS.
+  Verification: `68c0ebfd4:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .24.
   Commit: `SESSION-STARTUP-READING.24: preserve Perl trace callback exception state`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Lazy details overwrite `$@`.
-  - [x] **ROOT CAUSE (WHY + WHERE)** Trace.pm callback eval lacked localization.
-  - [x] **FIX** Localize `$@` in the callback scope.
-  - [x] **ADDRESSED (verified)** `prove -Iperl` and paired probes pass.
-  - [x] **NO REGRESSION** Quiet, branch and error detail checks pass.
-  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.25`
-  Status: `pending`
+  Status: `active`
   Goal: Correct gdcheck tolerance, duplicate-row, and DEFAULT cardinality behavior.
   Dependencies: `.3`/`.4`/`.5`.
   Children: `.25.1`, `.25.2`, `.25.3`
 - ID: `SESSION-STARTUP-READING.25.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `68c0ebfd475d16d4353ccec0b407c3ab5eb5ad8f`.
   Goal: Compare signed values using the intended nonnegative tolerance magnitude.
   Acceptance: Lock equal negative values and values within tolerance beside positive twins; cover zero,
     tolerance boundaries, rejected invalid configuration, exact masks, and existing comparison operators.
     Preserve the configured meaning of tolerance and document the resolved signed-value examples.
-  Verification: `pending` — signed baseline multiplication reverses the interval for negative values.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: gd_check and numeric column configuration through the utility, plus rendered book.
+  Canonical trigger: .25 closeout or next push boundary.
+  Claim verification: none: Exact comparison masks.
+  Verification: RED6. Utility 44 assertions, syntax, original-byte inverse and book PASS.
+  Commit: `SESSION-STARTUP-READING.25.1: use reference magnitude for gdcheck tolerance`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Equal negative values receive a below mask.
+  - [x] **ROOT CAUSE (WHY + WHERE)** Signed margin in perl/gdcheck.pl.
+  - [x] **FIX** Compute percentage from the reference magnitude.
+  - [x] **ADDRESSED (verified)** `prove -Iperl t/gdcheck.t` PASS.
+  - [x] **NO REGRESSION** Exact, zero and outside-range masks.
+  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.25.2`
   Status: `pending`
   Goal: Process every duplicate-key row when data is added or removed.

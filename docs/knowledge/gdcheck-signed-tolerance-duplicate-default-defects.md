@@ -10,6 +10,7 @@ status: dated diagnostic evidence; repair state belongs to the owning task-tree
 tags: ["startup-reading","perl","utility","comparison"]
 evidence: "SESSION-STARTUP-READING.31 preserves the recorded Toolbox/source controls at reading baseline baeb984e36a94a15951cd23d4c52def5064cdaca. The owning task is SESSION-STARTUP-READING.25. No implementation repair or whole-project signoff is claimed."
 reverify:
+  - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/gdcheck.t"
   - "git diff baeb984e36a94a15951cd23d4c52def5064cdaca -- perl/gdcheck.pl"
   - "rg -n 'tol|DEFAULT|length\\(@EVAL\\)|\\[0\\]' perl/gdcheck.pl"
 ---
@@ -55,3 +56,12 @@ for my $case (['DEFAULT',undef],['DEFAULT "one"','one'],['DEFAULT "one" "two"','
 done_testing();
 GDC58
 ```
+
+## December 9 signed-tolerance repair
+
+`gd_check` computes the percentage margin from the magnitude of the
+reference value. At 10 percent, `-100` admits both `-110` and `-90`.
+Values outside the interval retain their direction and configured mask.
+The tests cover signed integer and fractional inputs, zero references,
+zero tolerance, exact comparison and rejected empty column descriptions.
+Startup .25.1 owns this repair. .25.2 and .25.3 retain their separate scopes.

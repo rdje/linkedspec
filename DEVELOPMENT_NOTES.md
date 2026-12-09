@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — compare against the magnitude of the reference value
+
+The legacy numeric checker used a signed reference to compute the
+percentage margin. Using its magnitude gives an inclusive interval
+for either sign and keeps existing outside-range and exact masks.
+`prove -Iperl t/gdcheck.t` passes 44 assertions after six RED. This covers
+decimal and zero references, boundary pairs, both comparison modes, and
+the existing invalid-column diagnostic. The one-line edit preserves
+the original bytes elsewhere in `perl/gdcheck.pl`.
+
 ## 2026-12-09 — localize exception state in the Perl trace callback
 
 The direct branch helper catches lazy details in a localized `$@` scope.
