@@ -540,8 +540,9 @@ sub compile_spec_entry {
  my $structural_lifecycle = LinkedSpec::RuleIR::_has_structural_lifecycle($rule_ir);
  my $or_rule_end = $node_type eq 'OR' && @{$rule_ir->{code_blocks}{ECODE}};
  my $repeated_choice = LinkedSpec::RuleIR::_is_repeated_choice_mode($node_type);
- my $rep_local_regexes = $structural_lifecycle && $repeated_choice ? \@REs : undef;
- if ($lifecycle_only_body || $local_regexes || $structural_lifecycle
+ my $rep_local_regexes = $rule_meta->{handler_variant} eq 'REP_ACODE'
+  && @REs && !$ab_count{ACODE} && !$ab_count{BCODE} ? \@REs : undef;
+ if ($lifecycle_only_body || $local_regexes || $structural_lifecycle || $rep_local_regexes
      || $ab_count{ACODE} || $ab_count{BCODE} || defined($and_icode)
      || $lxcode !~ $notvalid_lcodes || $lscode !~ $notvalid_lcodes || $lecode !~ $notvalid_lcodes) {
   my $actual_lxcode = $lxcode && "$lxcode;" || "";

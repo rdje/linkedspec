@@ -719,6 +719,19 @@ $repeat_zero_width =~ s/\{1,2\}/\{2,3\}/;
 check_finalization('zero progress below a repeated minimum stays a miss without E',
     $repeat_zero_width, [['y', undef, 0, [['Top','Top',0,0]]]]);
 
+my $bare_repeated_local_choice = "Top::OR{2}\n /x/\n /y/\n";
+check_finalization('edge-less repeated choices consume local slots', $bare_repeated_local_choice, [
+    ['xyx', undef, 2, [['Top','Top',0,1], ['Top','Top',1,2]]],
+    ['y', undef, 1, [['Top','Top',1,1]]],
+    ['z', undef, 0, []],
+]);
+my $bare_repeated_local_zero = "Top::OR{0,0}\n /x/\n /y/\n";
+check_finalization('edge-less repeated choices stop before a zero maximum',
+    $bare_repeated_local_zero, [['xy', undef, 0, []]]);
+my $bare_local_descriptor = LinkedSpec::Get(\$bare_repeated_local_choice, return_descriptor => 1);
+is($bare_local_descriptor->{spec}{Top}{meta}{selected_handler_variant}, 'REP_ACODE',
+    'edge-less repeated choices select the repeated plan family');
+
 my $repeated_and_end = ' E { return([match_text(),cursor_pos()]) }';
 my $and_local_slots = " /x/\n /y/\n";
 my @and_once = (['Top','Top',0,1], ['Top','Top',1,2]);

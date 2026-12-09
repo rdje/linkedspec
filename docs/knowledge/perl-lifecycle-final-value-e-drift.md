@@ -109,6 +109,24 @@ the first non-advancing iteration. Its accepted slot remains visible;
 its value contributes only if the minimum is met. A zero maximum bypasses
 the loop and returns an empty collection for the action-rule fixture.
 
+## December 9 regex-only repeated choice prerequisite
+
+`SESSION-STARTUP-READING.22.3.1.1` follows a discrepancy in the generated
+plan for the graph fixture. At `16282340f`, the bare `Top::OR{2}` rule with
+`/x/` and `/y/` returned 0 at cursor 0 on `xy` and `y`. Dart returned null
+at cursors 2 and 1 respectively. Adding `E { return("E") }` let Perl match
+both inputs and return `"E"` on `xy`. A bare Default rule also matched both.
+
+RuleIR chooses a repeated handler for a regex-only choice. SpecEntry now
+builds the selected handler with those local regexes even when the rule has
+no lifecycle block. The repeated local emitter already owns the null result,
+real slot evidence and minimum and maximum behavior.
+
+Reverify with `bash tools/project_data_run.sh env PERL5LIB= prove -Iperl
+t/default_finalization.t t/recognition_rep_handler_effects.t`. The new
+subtests check native and fresh source, exhaustion, bounds, slot identity
+and exact `REP_ACODE` selection.
+
 ## December 8 single-choice OR finalization
 
 `.27.2.10.1` keeps `E` at rule scope for Perl `|` rules. Local regexes

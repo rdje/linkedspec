@@ -1690,6 +1690,19 @@ run `E` directly. A Perl `E` block without an explicit return keeps the action
 collection for a rule with action edges. A rule with only local regexes
 returns null in that case.
 
+A Perl repeated choice can also contain only regexes. It still matches
+its local slots up to the declared bound and returns null.
+
+```spec
+Top::OR{2}
+ /x/
+ /y/
+```
+
+On `xyx`, this rule selects slots 0 and 1 and stops at cursor 2. On `y`, it
+consumes slot 1 and stops at cursor 1 below the minimum. A bound of
+`OR{0,0}` stops at cursor 0 with no selected slots.
+
 A regex choice with action edges also stops after a successful iteration
 that leaves the cursor where it began. For example, on input `y`, this rule
 returns `["action"]` at cursor 0 with one selected slot:

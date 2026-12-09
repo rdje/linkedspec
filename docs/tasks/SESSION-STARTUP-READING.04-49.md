@@ -339,34 +339,48 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.22.2`
   Status: `done`
   Activation commit: `d6353204a5c4c4cbbf1b2544691a646ae02882e8`.
-  Goal: Repair the affected projection owners with independently justified shared expectations.
-  Dependencies: `.22.1`.
-  Repair boundary: Freeze graph/runtime call records before production changes. Preserve E defaults, common shapes, and all unaffected envelopes. Keep fixture bytes and .67 ownership.
+  Goal: Project rule calls and preserve E and common shapes.
   Verification tier: `focused`
   Focused checks: Native rule-only and unused-function queries, exact graph/runtime model and direct shape and privacy controls.
   Canonical trigger: .22.3.
   Claim verification: none: Exact finite semantic contract.
-  Acceptance: Include helper-only rules, unused-function twins, actual user functions, binding/call order,
-    exact source IDs/spans, and existing function vocabulary. Coordinate inseparable native/model changes
-    in the boundary approved by the impact audit; split further before editing if it exceeds a safe slice.
-    Preserve query limits, immutable snapshots, compile failures, and unsupported-source exclusions.
-  Verification: Six native paths pass. Exact book pair, graph/runtime, neutral 20/22/128 and direct observations pass. Prior claim inputs match their recorded Git source.
+  Verification: Native and neutral 20/22/128 pass. Complete acceptance and checklist: `16282340f:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .22.2.
   Commit: `SESSION-STARTUP-READING.22.2: project rule calls without user functions`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native queries omit rule calls and the Dart twin loses its E default.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Call projectors exit on empty functions. Shape enrichment takes the first known edge.
-  - [x] **FIX** — Visit rule actions and preserve E and shape agreement.
-  - [x] **ADDRESSED (verified)** — Rule-only and unused-function queries agree.
-  - [x] **NO REGRESSION** — Native static and direct observation checks pass.
-  - [x] **LOCKSTEP** — Book, neutral model and Knowledge match.
 - ID: `SESSION-STARTUP-READING.22.3`
-  Status: `pending`
-  Goal: Close carriers, MCP and public teaching. Repair the same function gate for generated-plan provenance independently of rule calls.
+  Status: `active`
+  Goal: Close carriers, MCP and public teaching after .22.3.1.
+  Children: .22.3.1 native plan repair.
   Acceptance: Recompose exact native, serialized/reconstructed, generated/emitted, and MCP behavior where
     supported. Preserve unchanged transport/security contracts and reject stale missing-record expectations.
     Update governed book examples and ownership facts; complete the required canonical closeout.
   Verification: `pending`
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.22.3.1`
+  Status: `active`
+  Activation commit: `16282340f426b6e88852d0b93148b8bf2da00f21`.
+  Goal: Populate available generated-plan metadata for compiled rule-only sources.
+  Children: .22.3.1.1 owns the Perl regex-only choice prerequisite.
+  Acceptance: Use the selected entry's retained v2 family. Preserve failed, privacy and exact query controls.
+  Verification: `pending`
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.22.3.1.1`
+  Status: `done`
+  Activation commit: `16282340f426b6e88852d0b93148b8bf2da00f21`.
+  Goal: Execute edge-less Perl repeated choices and publish their actual handler family.
+  Acceptance: Preserve bounds, slots and E controls in native and fresh source.
+  Verification tier: `focused`
+  Focused checks: Perl finalization, recognition, semantic graph and exact book.
+  Canonical trigger: .22.3 and .27.3.
+  Claim verification: none: Exact finite behavior.
+  Verification: 17 RED. Focused 154 and book 14 pass. Dart cursors agree.
+  Commit: `SESSION-STARTUP-READING.22.3.1.1: execute Perl repeated choices with only regexes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get returns 0 at cursor 0.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR and SpecEntry omit the handler.
+  - [x] **FIX** — Select and build the local repeated handler.
+  - [x] **ADDRESSED (verified)** — Native and loaded bounds agree.
+  - [x] **NO REGRESSION** — Lifecycle, recognition and graph checks pass.
+  - [x] **LOCKSTEP** — Book and Knowledge agree.
 - ID: `SESSION-STARTUP-READING.23`
   Status: `pending`
   Goal: Preserve honest compilation-failure decision and explanation evidence.
@@ -659,12 +673,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Keep captures and values. Finalize after a satisfied miss; preserve failed recognition below the minimum.
   Verification: Ten behavior RED groups and zero-bound recognition RED. 83 focused groups pass. Six peer fixtures and book agree.
   Commit: `SESSION-STARTUP-READING.27.2.10.3: finalize repeated Perl OR rules`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get and emitted source misroute E and partial recognition.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR and REP_ACODE conflate finalization with item selection.
-  - [x] **FIX** — Select actual slots, retain captures and finalize once at a valid bound.
-  - [x] **NO REGRESSION** — Native, fresh, recognition and traces pass.
-  - [x] **LOCKSTEP** — Book, Knowledge and the remaining EX owner.
+  Checklist: `16282340f:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.3.
 - ID: `SESSION-STARTUP-READING.27.2.10.4`
   Status: `active`
   Goal: Align repeated-choice exhaustion and maximum exits across runtimes.

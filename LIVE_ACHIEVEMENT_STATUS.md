@@ -6,14 +6,15 @@ Align semantic call records with their authored actions and rule ownership.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.22.2 restores native rule-only calls and preserves the exact existing query responses.
+SESSION-STARTUP-READING.22.3.1.1 restores Perl regex-only repeated choices and their generated family.
 
 ## Next Action
 
-SESSION-STARTUP-READING.22.3 owns rule-only generated-plan provenance and carrier verification. .80.2.1 retains the RGX release replay.
+SESSION-STARTUP-READING.22.3.1 exposes the selected rule-only generated plan. .22.3 retains carrier verification, and .80.2.1 retains RGX release replay.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.22.3.1.1 — Executes Perl repeated rules with only local regexes.
 - SESSION-STARTUP-READING.22.2 — Restores rule-only call records and preserves declared defaults.
 - SESSION-STARTUP-READING.80.2.1.1 — Records RGX's pending release and downstream handoff.
 - REPO-HYGIENE.35 — Verifies disposal of 37 superseded book renders.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.22.3 owns rule-only generated-plan provenance and carrie
 - JULIA-STARTUP-READING.2.16.11.1 — Retains the first Dart repeated child selector and its observed slot.
 - JULIA-STARTUP-READING.2.16.10 — Runs repeated Perl AND LX without losing earlier completed groups.
 - SESSION-STARTUP-READING.27.2.9 — Scans bare Perl Default regex rules and preserves selector-only entry.
-- SESSION-STARTUP-READING.27.2.10.4.4 — Finalizes Rust regex choices with E and the correct tail at maximum.
 
 ## History
 

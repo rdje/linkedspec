@@ -35,7 +35,9 @@ sub _select_rule_handler_variant {
  return 'MIXED_ACTIONS' if $acode_count && $bcode_count;
  return 'REP_AND_ACODE' if $node_type =~ /REP_AND/o && ($acode_count || $structural_lifecycle);
  return 'REP_AND_BCODE' if $node_type =~ /REP_AND/o && $bcode_count;
- return 'REP_ACODE' if $node_type =~ /REP_/o && ($acode_count || $structural_lifecycle);
+ return 'REP_ACODE' if $node_type =~ /REP_/o
+  && ($acode_count || $structural_lifecycle
+   || ($regex_count && !$bcode_count && _is_repeated_choice_mode($node_type)));
  return 'REP_BCODE' if $node_type =~ /REP_/o && $bcode_count;
  return 'REP_BCODE' if $node_type eq 'default' && $bcode_count;
 

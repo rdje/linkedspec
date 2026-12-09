@@ -10,6 +10,17 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — preserve the Perl handler for regex-only repeated choices
+
+The public `OR{2}` control returned 0 at cursor 0 because RuleIR fell back
+and SpecEntry emitted no handler. A known `E` already selected the repeated
+path. Local regexes now carry the same planned handler without that hook.
+Native and fresh source match Dart on the complete and below-minimum cases.
+The compiler's graph plan now names `rep_acode` for `Child`. These checks
+support the next rule-only provenance change under .22.3.1.
+The three focused Perl files pass 154 groups after 17 RED assertions.
+The exact book example passes 14 native and loaded assertions.
+
 ## 2026-12-09 — separate rule actions from function projection
 
 The graph and runtime fixtures gain exact return records, spans and resolution
