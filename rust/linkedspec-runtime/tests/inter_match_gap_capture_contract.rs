@@ -98,6 +98,34 @@ Part: /x/
     }
 }
 
+#[test]
+fn ordered_regex_maximum_runs_end_without_exhaustion() {
+    let bounded = r#"Top::AND{1,2}
+ EX { return(["EX", cursor_pos()]) }
+ /x/
+ /y/
+ E { return(["E", cursor_pos()]) }
+"#;
+    let with_action = bounded.replace(" /y/", " /y/ -> Top[1] { return(\"hit\") }");
+    let zero = bounded.replacen("AND{1,2}", "AND{0,0}", 1);
+    let zero_single_slot = zero.replace(" /y/\n", "");
+    for (source, input, expected) in [
+        (bounded, "xy", json!(["EX", 2])),
+        (bounded, "xyx", json!(["EX", 3])),
+        (bounded, "xyxy", json!(["E", 4])),
+        (bounded, "x", Value::Null),
+        (with_action.as_str(), "xyxy", json!(["E", 4])),
+        (zero.as_str(), "xy", json!(["E", 0])),
+        (zero_single_slot.as_str(), "x", json!(["E", 0])),
+    ] {
+        assert_eq!(
+            native_and_generated_value(source, input),
+            expected,
+            "{source}\ninput {input:?}",
+        );
+    }
+}
+
 fn generated_plan(compiled: &CompiledSpec) -> Vec<GeneratedRuleSpec> {
     compiled
         .rules

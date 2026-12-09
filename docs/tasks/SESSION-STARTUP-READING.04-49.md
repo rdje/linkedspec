@@ -599,7 +599,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Restore regex-adjacent E in Perl OR and repeated modes.
   Acceptance: Test each affected handler. `.27.1` shows OR treating E as a slot action. Preserve repetition minima and phase order.
-  Verification: Perl ordered E, LS, LE and IT and all choice maxima pass focused checks. Rust ordered maximum remains.
+  Verification: Perl ordered E, LS, LE, IT and regex maximum checks pass. Canonical verification remains .27.3.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.1`
   Status: `done`
@@ -802,7 +802,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Reconcile repeated AND maximum completion across runtimes.
   Acceptance: Distinguish E at completed ordered regex bounds from EX on satisfied exhaustion. Preserve minimum and blind routes.
-  Verification: Perl, Dart, Julia and both Lua ABIs select E at positive and zero maxima. Warm Rust CLI selects EX there. All run EX on satisfied exhaustion.
+  Verification: All six tested runtime routes select E at the maximum and EX on satisfied exhaustion. .27.3 retains canonical verification.
   Children: `.27.2.10.7.1`, `.27.2.10.7.2`, `.27.2.10.7.3`, `.27.2.10.7.4`.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.7.1`
@@ -860,10 +860,24 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Exhaustion, minimum failures, choice and blind checks pass.
   - [x] **LOCKSTEP** — Exact book and Knowledge document the terminal distinction.
 - ID: `SESSION-STARTUP-READING.27.2.10.7.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `46624b5b58d638876e2e10a8039ea889dc2fddd0`.
+  Verification tier: `focused`
+  Focused checks: Cargo maximum tests, rustfmt, exact rebuilt CLI book and rendered book.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact maximum and exhaustion assertions.
   Goal: Run E at the completed repeated regex AND bound in Rust.
-  Acceptance: Verify both execution carriers and coordinate the required build slot with .27.2.10.4.4.
-  Commit: `pending`
+  Evidence: CLI enters EX at the maximum. A single /x/ at {0,0} consumes x and returns ["EX",1].
+  Acceptance: Verify native and generated ordered bounds, exhaustion, misses and zero bounds with one slot.
+  Verification: Warm CLI RED, two focused cargo groups GREEN and exact book CLI GREEN. Released the one-worker window at 07:27 UTC.
+  Commit: `SESSION-STARTUP-READING.27.2.10.7.4: finalize Rust ordered regex at maximum`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Rust primary command enters EX at the maximum and spends a single zero-bound slot.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Both engine loops restrict the pre-match and terminal maximum checks.
+  - [x] **FIX** — Check every regex repetition's bound and run E when that bound is reached.
+  - [x] **ADDRESSED (verified)** — Native, generated plan and rebuilt CLI pass.
+  - [x] **NO REGRESSION** — Exhaustion, minimum failures, action groups and choice tail pass.
+  - [x] **LOCKSTEP** — Exact book and Knowledge document positive and zero bounds.
 - ID: `SESSION-STARTUP-READING.27.2.10.8`
   Status: `done`
   Goal: Restore rule-level IT following a regex in Perl repeated AND.

@@ -1381,7 +1381,6 @@ impl GeneratedPlanExecutor<'_> {
         }
 
         let is_rep = rule.rep_min.is_some();
-        let is_rep_choice = is_rep && !rule.mode.is_and();
         let rep_min = rule.rep_min.unwrap_or(0);
         let rep_max = rule.rep_max;
         let collects_action_values = collects_explicit_action_iteration_values(rule);
@@ -1434,7 +1433,7 @@ impl GeneratedPlanExecutor<'_> {
             if !is_rep && is_and_acode_seq && matches >= and_acode_seq_len {
                 break;
             }
-            if (is_rep_and_acode_seq || is_rep_choice)
+            if is_rep
                 && let Some(max) = rep_max
                 && matches >= max
             {
@@ -1706,8 +1705,8 @@ impl GeneratedPlanExecutor<'_> {
             return Ok(RuntimeValue::Undef);
         }
 
-        let at_choice_maximum = is_rep_choice && rep_max.is_some_and(|max| matches >= max);
-        if !at_choice_maximum {
+        let at_regex_maximum = is_rep && rep_max.is_some_and(|max| matches >= max);
+        if !at_regex_maximum {
             if is_rep {
                 ctx.install_gap_tail("EX");
             }
@@ -1719,7 +1718,7 @@ impl GeneratedPlanExecutor<'_> {
             }
         }
 
-        if !is_rep || at_choice_maximum {
+        if !is_rep || at_regex_maximum {
             ctx.install_gap_tail("E");
         }
         ctx.set_gap_phase("E");
@@ -3708,7 +3707,6 @@ impl Engine {
         }
 
         let is_rep = rule.rep_min.is_some();
-        let is_rep_choice = is_rep && !rule.mode.is_and();
         let rep_min = rule.rep_min.unwrap_or(0);
         let rep_max = rule.rep_max;
 
@@ -3988,7 +3986,7 @@ impl Engine {
             if !is_rep && is_and_acode_seq && matches >= and_acode_seq_len {
                 break;
             }
-            if (is_rep_and_acode_seq || is_rep_choice)
+            if is_rep
                 && let Some(max) = rep_max
                 && matches >= max
             {
@@ -4296,8 +4294,8 @@ impl Engine {
         }
 
         // ── EX-block (exhaustion) ──
-        let at_choice_maximum = is_rep_choice && rep_max.is_some_and(|max| matches >= max);
-        if !at_choice_maximum {
+        let at_regex_maximum = is_rep && rep_max.is_some_and(|max| matches >= max);
+        if !at_regex_maximum {
             if is_rep {
                 ctx.install_gap_tail("EX");
             }
@@ -4309,7 +4307,7 @@ impl Engine {
         }
 
         // ── E-block (exit, fires once after all matching/repetition is done) ──
-        if !is_rep || at_choice_maximum {
+        if !is_rep || at_regex_maximum {
             ctx.install_gap_tail("E");
         }
         ctx.set_gap_phase("E");

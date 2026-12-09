@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — check Rust ordered bounds before entering the matcher
+
+Native and generated-plan regex execution apply the same bound check before
+matching and before dispatching EX. The two focused Cargo maximum tests pass
+with one worker. The rebuilt command replays the book's exhaustion, maximum
+and minimum controls and reaches E at cursor 0 with either zero-bound form.
+Canonical lifecycle proof remains with `SESSION-STARTUP-READING.27.3`.
+
 ## 2026-12-09 — skip default append for Perl empty child actions
 
 Perl's repeated-choice emitter receives the entry-only dispatch ordinals

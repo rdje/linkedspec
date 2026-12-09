@@ -17,6 +17,7 @@ answers:
   - "does Perl repeated AND retain a group's recognition after trailing exhaustion"
   - "why did freshly emitted Perl repeated AND fail with regex_slot_identity_invalid"
   - "does a bare Perl Default rule scan its regexes without E"
+  - "does Rust repeated regex AND run E at the maximum with one or more slots"
 date: 2026-09-24
 status: current
 tags: [perl-reference, lifecycle, generated-handlers, mdbook, SPEC-LANG-REFERENCE]
@@ -50,8 +51,18 @@ hooks. Recognition reports true for a completed group and false below the
 minimum, with the authored rollback restoring the entry cursor.
 
 At a completed maximum in the repeated AND action fixture, Perl enters
-`E` directly. Dart and Julia also run `EX` before `E`. `.27.2.10.7` owns
-reconciling that ordered-mode difference with the lifecycle contract.
+`E` directly. Dart and Julia previously ran `EX` before `E`.
+`.27.2.10.7` reconciles the ordered-mode exits with ADR 0045.
+
+Rust's native and generated-plan regex loops now check every repetition's
+bound before matching. The old pre-match guard missed the single local slot
+with a zero upper bound. Both exits route a completed maximum to `E`, using
+`EX` on exhaustion after the minimum. The native and generated-plan test
+covers ordered groups with and without actions. The rebuilt command replays
+the book, including `["E",0]` for a one-regex zero bound.
+Reverify `.27.2.10.7.4` with `bash tools/run_cargo_local.sh test -j1 --locked
+--offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --test
+inter_match_gap_capture_contract maximum -- --test-threads=1`.
 
 ## December 8 repeated OR finalization
 
