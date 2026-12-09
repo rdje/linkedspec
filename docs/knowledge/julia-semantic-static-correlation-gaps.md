@@ -24,6 +24,7 @@ answers:
   - can a Perl regex-adjacent lifecycle leak another parser's result
   - why does Perl LX fallthrough report a missing required-slot identity
   - why does Perl repeated AND omit an authored LX
+  - how does Julia preserve the incoming slot in a repeated choice
 date: 2026-12-07
 status: Julia slot and observed shape and Rust/Dart/Julia/Lua regex-only and action AND misses pass focused checks
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
@@ -362,6 +363,18 @@ completed-group values when `LX` falls through.
 bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/sparse_and_action_slots_perl_regression.t t/trace_generated_nonrep_dispatch.t t/duplicate_regex_slot_identity_perl_contract.t t/repeated_and_falsey_group.t
 ```
 
+## December 9 indexed repeated child entry
+
+`JULIA-STARTUP-READING.2.16.11.3.1` repairs the first Julia repeated child
+match. On `bb`, an explicit `return(call(Child))` previously returned null
+after only the caller's slot event at cursor 1. The repeated matcher omitted
+the incoming index, including when it selected a gap candidate. It now
+uses the positive index for the first attempt and resumes normal choices.
+The immutable semantic projection derives structural slot eligibility from
+compiled entry targets and local choice catalogues, and rejects slot events
+at a zero maximum. Reverify with the Julia runtime observation, projection and
+gap contract consumers.
+
 ## Conditional entry explanations at the reading checkpoint
 
 All three entry controls retain selected entry Top and compile/execute normally.
@@ -488,21 +501,5 @@ end
 JL
 ```
 
-```bash
-bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no -e '
-using LinkedSpecJulia, JSON3, Test
-const REPO_ROOT=pwd()
-include("julia/test/semantic_index_source_foundation_test.jl")
-include("julia/test/semantic_index_compilation_foundation_test.jl")
-include("julia/test/semantic_index_static_graph_test.jl")
-include("julia/test/semantic_index_static_remaining_test.jl")
-include("julia/test/semantic_index_call_core_test.jl")
-include("julia/test/semantic_index_call_staged_test.jl")
-include("julia/test/semantic_index_query_kernel_test.jl")
-include("julia/test/semantic_index_query_traversal_test.jl")
-include("julia/test/semantic_index_query_public_test.jl")
-include("julia/test/semantic_index_runtime_observation_test.jl")
-include("julia/test/semantic_index_runtime_projection_test.jl")
-'
-bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py
-```
+The full September companion test commands remain in `git show d3b25da504ee:docs/knowledge/julia-semantic-static-correlation-gaps.md`
+under this heading, following the original reading controls.

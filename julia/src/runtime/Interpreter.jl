@@ -2486,17 +2486,18 @@ function _execute_runtime_regex_rule!(
     maximum = rule.mode_metadata.rep_max
     matches = 0
     made_failed_attempt = false
-    for _ in 1:engine.max_iterations
+    for attempt in 1:engine.max_iterations
         if maximum !== nothing && matches >= maximum
             break
         end
         before = context.cursor_codeunit
+        attempt_entry_index = attempt == 1 && !uses_and_execution ? entry_regex_index : 0
         selected_match = nothing
         if capture_gaps
             selected_match = _select_runtime_regex_match(
                 rule,
                 context;
-                entry_regex_index = 0,
+                entry_regex_index = attempt_entry_index,
                 cursor_policy,
             )
             _trace_runtime_regex_decision!(
@@ -2505,7 +2506,7 @@ function _execute_runtime_regex_rule!(
                 selected_match,
                 before,
                 "cursor_policy=$(parse_mode_name(cursor_policy)) " *
-                "entry_regex=0 capture_gaps=1",
+                "entry_regex=$attempt_entry_index capture_gaps=1",
             )
             if selected_match !== nothing
                 _prepare_runtime_gap_candidate!(rule, selected_match, context)
@@ -2528,6 +2529,7 @@ function _execute_runtime_regex_rule!(
                 engine,
                 rule,
                 context;
+                entry_regex_index = attempt_entry_index,
                 cursor_policy = cursor_policy,
                 and_sequence = and_required_steps !== nothing &&
                     (length(rule.regex_patterns) > 1 || length(and_required_steps) > 1),

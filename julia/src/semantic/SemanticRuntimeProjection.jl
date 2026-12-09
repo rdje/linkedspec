@@ -150,6 +150,9 @@ function _build_semantic_runtime_projection(
                     "' does not exist in the semantic index",
                 ),
             ))
+            rule["facts"]["rep_max"] == 0 && throw(_invalid_semantic_observation(
+                "Observed slot for repetition '$(event.rule_label)' whose maximum is zero",
+            ))
             target_rule = event.target_rule::String
             regex_index = event.regex_index::Int
             slot_id = get(slot_ids, (_semantic_static_rule_id(target_rule), regex_index), nothing)
@@ -167,7 +170,9 @@ function _build_semantic_runtime_projection(
                 (rule["id"]::String, slot_id),
                 nothing,
             )
-            shapes === nothing && throw(_invalid_semantic_observation(
+            structural_choice = event.rule_label == target_rule &&
+                slot_id in static_projection.structural_choice_slot_ids
+            shapes === nothing && !structural_choice && throw(_invalid_semantic_observation(
                 string(
                     "Observed selecting rule '",
                     event.rule_label,
@@ -180,7 +185,8 @@ function _build_semantic_runtime_projection(
             ))
             name = "slot selected"
             source = record_by_id[slot_id]["source"]
-            value_shape = _semantic_static_common_shape(shapes)
+            value_shape = shapes === nothing ? _semantic_static_value_shape("unknown") :
+                _semantic_static_common_shape(shapes)
             if action_may_preempt_exit && event.rule_label == result_event.rule_label
                 push!(result_shapes, value_shape)
             end
@@ -250,6 +256,7 @@ function _build_semantic_runtime_projection(
         records,
         relations;
         compiled_slot_ids = static_projection.compiled_slot_ids,
+        structural_choice_slot_ids = static_projection.structural_choice_slot_ids,
     )
 end
 

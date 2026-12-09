@@ -20,7 +20,7 @@ docs/linkedspec-book/src/development/regression-fixtures.md	PERL-TRACE-UNICODE-S
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	JULIA-STARTUP-READING.2.16.10	bad41d7d636131686a20529b68ef11103ab344c9460d1232eaa6d9db55f6b3fb
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279
-docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	JULIA-STARTUP-READING.2.16.11.2.2	21b92e7c3ddb4caa49e7828c93a19d58a8b9ddcfb09cd674f0f0b0d8bb014602
+docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	JULIA-STARTUP-READING.2.16.11.3.1	6c52e3da3f1f58a419cce966c5c8b32ad48353806a220f29954d6c1636686c19
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	SUPPORTING-SOURCE-READING.2.12.4	1806d719f88a862781082dc0ebb9c20e58f1492cee56bc3be2dcd31d60e001d4
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	JULIA-STARTUP-READING.2.11.1	cb6a361c21da94faf255efbff5398f442c9d055b54349d330fbdf273ee46ec64
@@ -52,7 +52,7 @@ docs/linkedspec-book/src/specs-and-corpora/shipped-specs-and-corpora.md	TYPE-REF
 docs/linkedspec-book/src/specs-and-corpora/tablegrep-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfbe3a28ec0e9edb53d0ccd2af5a36c4bfb5521a258e7a7d1afd22b135edc982
 docs/linkedspec-book/src/user-model/blind-calls-and-parser-orchestration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0ce7d3a854393ba7c06549b7d31ae2ea490fc1e73bc21030aa71bbfee2b8e223
 docs/linkedspec-book/src/user-model/regex-in-spec.md	JULIA-STARTUP-READING.2.21.4	7150d94d93e433ba05d2b1eec8efda26ba835760918076470385c5b95788d250
-docs/linkedspec-book/src/user-model/rule-modes-and-parse-modes.md	JULIA-STARTUP-READING.2.16.11.2.3	84d415f023ea07ca8feb0f00fbd470bc6587bc1b48981ee7cb50f128ad310d75
+docs/linkedspec-book/src/user-model/rule-modes-and-parse-modes.md	JULIA-STARTUP-READING.2.16.11.3.1	657e253ea87ca1d5f344557e8219a0c526c32400080a3c776e481834e688b729
 docs/linkedspec-book/src/user-model/runtime-context-and-tracing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4705ecabaab5cb159245172adaf409031680f35538408d0fd0a2f9800b685d3f
 docs/linkedspec-book/src/user-model/spec-files-and-rule-paragraphs.md	JULIA-STARTUP-READING.2.16.9.1	26de03f0ae6b69980899fb26a08a0cfa0222d7220dfb650e23e2bd24f7072eb0
 docs/linkedspec-book/src/user-model/worked-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	564008087999530f5087c497f7ea035b29368dd7ea337589335a9bd3cf8e6eea

@@ -116,6 +116,66 @@ function _julia_runtime_observation_capture(call)
     return result, events
 end
 
+@testset "Julia repeated choices preserve the selected child entry" begin
+    source = """
+    Top::|
+     -> Child[second] { return(call(Child)) }
+    Child:OR
+     /a/
+     second=/b/
+     -> Child[0] { return("edge") }
+     E { return("exit") }
+    """
+    gap_source = replace(source,
+        "Child:OR\n" => "Child:OR{1}\n @capture_gaps\n",
+        "return(\"exit\")" => "return([\"exit\", gap_text()])",
+    )
+    local_source = replace(source, " -> Child[0] { return(\"edge\") }\n" => "")
+    zero_source = replace(source, "Child:OR\n" => "Child:OR{0,0}\n")
+    cases = (
+        ("ordinary", source, "bbba", "exit", 4, [("Top", 1, 1), ("Child", 1, 2), ("Child", 0, 4)]),
+        ("local catalogue", local_source, "bbba", "exit", 4,
+            [("Top", 1, 1), ("Child", 1, 2), ("Child", 1, 3), ("Child", 0, 4)]),
+        ("pinned miss", source, "ba", nothing, 1, [("Top", 1, 1)]),
+        ("gap tail", gap_source, "bzb!", ["exit", "!"], 3, [("Top", 1, 1), ("Child", 1, 3)]),
+        ("zero cap", zero_source, "bb", "exit", 1, [("Top", 1, 1)]),
+    )
+    for (name, spec_source, input, expected, cursor, slots) in cases
+        @testset "$name" begin
+            compiled = _julia_runtime_observation_compile(spec_source)
+            engine = LinkedSpecRuntimeEngine(compiled)
+            plan = build_generated_rule_plan(compiled)
+            identity = "semantic-observation/repeated-child-entry.spec"
+            index = semantic_index(spec_source;
+                logical_name = identity, source_detail_ceiling = SemanticSourceTextDetail,
+            )
+            routes = (
+                sink -> runtime_parse(engine, input; semantic_observation_sink = sink).value,
+                sink -> execute_generated_parser_v2(compiled, plan, input, identity;
+                    semantic_observation_sink = sink,
+                ),
+            )
+            for run in routes
+                value, events = _julia_runtime_observation_capture(run)
+                @test isequal(value, expected)
+                @test last(events).position == cursor
+                @test [(event.rule_label, event.regex_index, event.position) for event in events
+                    if event.event_kind == RuntimeSemanticRegexSlotSelected] == slots
+                @test with_execution_observation(index, events) isa SemanticIndex
+                if name == "zero cap"
+                    invented = RuntimeSemanticObservationEvent(
+                        event_kind = RuntimeSemanticRegexSlotSelected, rule_label = "Child",
+                        target_rule = "Child", regex_index = 0, position = 1,
+                    )
+                    @test_throws SemanticIndexError with_execution_observation(
+                        index, [first(events), invented, last(events)],
+                    )
+                end
+            end
+        end
+    end
+end
+
 @testset "Julia typed runtime semantic observation capture" begin
     source = read(
         joinpath(

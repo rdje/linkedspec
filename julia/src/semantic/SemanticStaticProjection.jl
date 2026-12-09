@@ -56,6 +56,7 @@ struct _SemanticStaticProjection <: _AbstractSemanticStaticProjection
     records::_SemanticStaticArray
     relations::_SemanticStaticArray
     compiled_slot_ids::Tuple{Vararg{Pair{Tuple{String,Int},String}}}
+    structural_choice_slot_ids::Tuple{Vararg{String}}
 end
 
 struct _SemanticStaticSourceRange
@@ -444,7 +445,31 @@ function _build_compiled_semantic_static_projection(
     return _semantic_static_projection(
         snapshot, source_refs, records, relations;
         compiled_slot_ids = Tuple(sort!(collect(slot_ids); by = first)),
+        structural_choice_slot_ids = _semantic_static_repeated_choice_slots(compiled, slot_ids),
     )
+end
+
+function _semantic_static_repeated_choice_slots(compiled::CompiledSpec, slot_ids)
+    rules = values(compiled.rules_by_label)
+    choices = Dict(rule.label => rule for rule in rules if
+        !rule.mode_metadata.is_and && rule.mode_metadata.rep_min !== nothing &&
+        rule.mode_metadata.rep_max != 0 && isempty(rule.blind_edges)
+    )
+    structural_slots = Set{Tuple{String,Int}}()
+    for rule in values(choices)
+        isempty(rule.action_edges) || continue
+        owner_id = _semantic_static_rule_id(rule.label)
+        for slot in rule.regex_slots
+            push!(structural_slots, (owner_id, slot.regex_index))
+        end
+    end
+    for rule in rules, edge in rule.action_edges
+        target = only(edge.targets).label
+        if edge.child_regex_index > 0 && haskey(choices, target)
+            push!(structural_slots, (_semantic_static_rule_id(target), edge.child_regex_index))
+        end
+    end
+    return Tuple(sort!([slot_ids[identity] for identity in structural_slots if haskey(slot_ids, identity)]))
 end
 
 function _build_failed_semantic_static_projection(
@@ -1491,6 +1516,7 @@ function _semantic_static_projection(
     records::AbstractVector,
     relations::AbstractVector;
     compiled_slot_ids = (),
+    structural_choice_slot_ids = (),
 )
     return _SemanticStaticProjection(
         snapshot,
@@ -1498,6 +1524,7 @@ function _semantic_static_projection(
         _semantic_static_freeze(records),
         _semantic_static_freeze(relations),
         compiled_slot_ids,
+        structural_choice_slot_ids,
     )
 end
 

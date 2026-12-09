@@ -1237,7 +1237,7 @@ above on native and freshly emitted Perl, including empty input and the Unicode 
 
 ### Indexed child choices with gap capture
 
-In Perl, the child's first repeated choice can use its incoming named or
+In Perl and Julia, the child's first repeated choice can use its incoming named or
 numeric selector. Its own gap starts at child entry, after the caller's match.
 
 ```spec

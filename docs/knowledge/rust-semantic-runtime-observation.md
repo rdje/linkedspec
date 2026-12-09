@@ -167,6 +167,16 @@ value and cursor on both routes. After the pinned slot 2, native reports slot
 action-order rows for emitted choices. Both routes now report slots 2 and 1.
 See [[perl-duplicate-regex-slot-identity-admission]] for Perl verification.
 
+The December 9 return comparison at `d3b25da50` confirms the empty pipe
+action returns the child value in Perl and both Lua hosts, and leaves the
+result null in Dart and Rust. The explicit `return(call(Child))` produces
+`"exit"` in those five routes. Julia initially skipped the child slot even
+in the explicit form. `.2.16.11.3.1` repairs Julia's index forwarding.
+After the repair, both Julia routes reach cursor 2. The empty edge returns
+null and the explicit return produces `"exit"`.
+`.2.16.11.3.2` owns Perl's discarded repeated result placeholder and
+`.2.16.11.3.3` owns the empty single-choice result contract.
+
 ## September 7 complete event/sink definition reading
 
 `SESSION-STARTUP-READING.3.3.33` reads all 133 lines of semantic_observation.rs. Constructors separate

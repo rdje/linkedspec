@@ -34,7 +34,7 @@ AND mode are blind; bare targets in the default mode select action slots.
 Entry markers do not change these rules. Blind indexes and indexed bare AND
 targets remain invalid.
 
-In Dart and Perl, a positive entry selector controls the first repeated choice
+In Dart, Julia and Perl, a positive entry selector controls the first repeated choice
 attempt when the caller enters the target with `call`. This also applies when
 the target uses `@capture_gaps`.
 
@@ -57,7 +57,7 @@ declared as `second=/b/`. In Perl, a selected slot with no outgoing action
 still counts as a match and adds no action value to the repeated result.
 Perl's semantic index links that structural event to the matched regex, with
 an unknown action value shape. A zero maximum skips the child matcher, and
-the Perl and Dart semantic indexes reject a child slot event for that bound.
+the Perl, Dart and Julia semantic indexes reject a child slot event for that bound.
 Regenerate standalone Perl parsers to apply the selector repair.
 
 Dart's native, restored, plan and emitted controls execute no-regex direct

@@ -6,14 +6,15 @@ Align local matching and lifecycle behavior with the finalization contract.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.11.2.3 preserves the incoming slot in a Perl single choice.
+JULIA-STARTUP-READING.2.16.11.3.1 preserves the incoming slot in a Julia repeated choice.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.11.3 reconciles bare and explicit child-result authority.
+JULIA-STARTUP-READING.2.16.11.3.2 removes a fabricated result from a Perl empty repeated action.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.11.3.1 — Retains Julia's first selected child slot and its gap and SDK evidence.
 - JULIA-STARTUP-READING.2.16.11.2.3 — Matches the initial Perl single-choice child slot and preserves lifecycle authority.
 - JULIA-STARTUP-READING.2.16.11.2.2 — Commits the gap and preserves the selected repeated child slot.
 - JULIA-STARTUP-READING.2.16.11.2.4 — Preserves exact sparse choice slot and selector provenance in emitted Perl.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.11.3 reconciles bare and explicit child-result author
 - SESSION-STARTUP-READING.27.2.10.8 — Runs repeated Perl AND IT after complete groups, including local rules whose only hook is IT.
 - SESSION-STARTUP-READING.27.2.10.6 — Runs repeated Perl AND LS and LE with rule-level hook return authority.
 - SESSION-STARTUP-READING.27.2.10.5 — Finalizes repeated Perl AND at rule scope in native and emitted execution.
-- SESSION-STARTUP-READING.27.2.10.4.6 — Verifies the Dart and Julia admitted maximum lifecycle fixtures.
 
 ## History
 
