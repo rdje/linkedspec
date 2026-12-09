@@ -5,6 +5,7 @@ answers:
   - "why do helper-only rules expose no semantic helper binding or call records"
   - "why does adding an unused function change semantic rule call projection"
   - "which backends have the empty-function semantic projection gate"
+  - "which frozen semantic snapshots need review when rule-only calls are projected"
 date: 2026-09-07
 status: dated diagnostic evidence; repair state belongs to the owning task-tree
 tags: ["startup-reading","semantic","perl","rust","dart","julia","lua"]
@@ -50,6 +51,30 @@ PERL
 immediately when compiled.functions is empty, before action-owner traversal. The exact same public
 SemanticIndex queries return zero records without a function and five with an unused function, as Perl does.
 Both snapshots compile; responses have no diagnostics and both process stderr files are empty.
+
+## December 9 repair boundary
+
+`SESSION-STARTUP-READING.22.1` replays the rule-only source and its unused-function
+twin through Perl, Rust, Dart, Julia, PUC Lua 5.4.8 and LuaJIT. Each query compiles
+with empty diagnostics. The rule-only source returns zero records for the
+canonical filter `["helper", "binding", "call"]`. The twin returns the same
+five ordered IDs on all six paths.
+
+The original `graph.spec` and `runtime.spec` fixtures each have two explicit
+action returns and no function. In both Perl and Rust, appending an unused
+function preserves original byte offsets and exposes `helper:return` plus the
+two edge call IDs. This is independent evidence for expanding the graph and
+runtime snapshots. Twelve exact graph queries and one runtime query consume
+those snapshots. Review their complete envelopes and rederive any changed
+digests without changing the original fixture bytes. The calls fixture
+already declares a function. The failed and privacy fixtures supply controls.
+
+Under .22.2, establish the exact rule-only records and compatible projection
+scope before changing native emitters. Existing function declarations and
+query limits retain their authority. Container call traversal and aggregate
+binding source retain the separate .67 tasks. The neutral baseline passes 20
+exact queries, 22 entry responses and 128 mutations. No model or runtime
+behavior changes in the intake.
 Fixtures/full responses and identity are retained in `.linkedspec-data/scratch/startup89-semantic-bindings/`.
 The independent repeated-binding failure in [[rust-semantic-repeated-binding-identity-gap]] is .66-owned.
 

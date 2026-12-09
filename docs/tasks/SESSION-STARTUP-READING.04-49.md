@@ -321,25 +321,31 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: `pending` — quoted token-name text is currently misclassified by the raw search.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.22`
-  Status: `pending`
+  Status: `active`
   Goal: Project rule helpers, bindings, and calls independently of an unrelated user-function definition.
   Dependencies: `.3`/`.4`/`.5`.
   Children: `.22.1`, `.22.2`, `.22.3`
 - ID: `SESSION-STARTUP-READING.22.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `5912eec434a95c4dbf3bad49508cdc2e0af70e62`.
+  Verification tier: `focused`
+  Focused checks: Six public A/B pairs, paired Perl and Rust fixture scope, neutral model and book.
+  Canonical trigger: .22.3 supported-route and public closure.
+  Claim verification: none: Exact finite query comparisons.
   Goal: Bound the native and frozen-model impact of the empty-function early return.
   Acceptance: Reproduce the same valid rule on Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT; retain the
     zero-versus-five record evidence now measured on all five backends/six runtime routes: .3.3.30 adds
     fresh Rust/Perl pairs; the other runtime measurements remain the dated September 6 intake evidence.
     Inventory affected frozen models, digests, bindings, admissions, and public examples. Define a safe
     coordinated repair boundary before changing exact expected data; do not silently adapt an oracle.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: All six routes reproduce compiled 0/5. Perl and Rust show graph and runtime each gain return plus two calls in the unused-function twin. Neutral 20 query digests, 22 entry responses and 128 mutations pass.
+  Commit: `SESSION-STARTUP-READING.22.1: bound rule-only call projection impact`.
   Lua .1.19: Fresh public raw queries on both installed hosts reproduce zero helper/binding/call records without a function versus five with an unused function; both independently execute x. The guard still precedes action-owner traversal. Preserve the earlier six-runtime census as dated evidence; these two new host observations do not refresh all backends.
 - ID: `SESSION-STARTUP-READING.22.2`
   Status: `pending`
   Goal: Repair the affected projection owners with independently justified shared expectations.
   Dependencies: `.22.1`.
+  Repair boundary: Freeze exact new rule-only records and changed graph/runtime responses independently before the per-backend changes. Review 13 related query envelopes. Keep fixture source bytes and .67 ownership.
   Acceptance: Include helper-only rules, unused-function twins, actual user functions, binding/call order,
     exact source IDs/spans, and existing function vocabulary. Coordinate inseparable native/model changes
     in the boundary approved by the impact audit; split further before editing if it exceeds a safe slice.
@@ -1697,13 +1703,7 @@ Exact per-checkpoint chunks, encoding observations and digests remain in
   with token ticket before compiling a bare tx escape makes the latter accept with INVALIDATED/error-null
   state; a fresh bare tx case rejects. RecognitionTransactionPolicy 186–190 interpolates a token name into
   a /o regex, caching the first name. No runtime escape of active authority was demonstrated.
-- `.22`: On the same Top rule whose self-edge assigns trim(" x ") then returns the binding, Perl, Dart,
-  Julia, PUC Lua, and LuaJIT compile/query successfully but return no helper/binding/call records. Prepending
-  an unused function produces exactly helper:trim, helper:return, binding:edge:rule:Top:0:value:0, and calls
-  call:edge:rule:Top:0:0 / :1, in order. Empty-function early returns precede rule projection in Perl
-  SemanticCallProjection 94, Dart semantic_call_projection.dart 113, Julia SemanticCallProjection.jl 87, and Lua
-  semantic_static_projection.lua 1828. Rust remains unprobed. The earlier Julia I-block control returned []
-  in both cases and is not proof of this guard; its edge-only action-owner scope was read explicitly.
+- `.22`: Exact initial platform and I-block controls remain in `5912eec434a9:docs/tasks/SESSION-STARTUP-READING.04-49.md` under this heading. .22.1 records the current six-route replay.
 - `.23`: Get correctly rejects recognition_token_escape, but static semantic projection fabricates
   dependency_target_missing with a blank target and an uninitialized warning. A genuine missing-rule
   control is correct. SemanticStaticProjection's unconditional dependency-failure path (314 onward; 402/416/418)

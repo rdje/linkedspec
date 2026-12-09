@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — identify rule-only call projection impact
+
+Six runtime queries confirm that an unused function enables the missing call
+records. The graph and runtime fixtures now have exact repair witnesses.
+
 ## 2026-12-09 — locate Julia calls within the attached action
 
 Julia semantic queries cite the exact call and binding source inside each

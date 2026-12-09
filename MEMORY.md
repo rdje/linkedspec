@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `6d8c5f211acb8f05c51be7fdcdb3829e9509ae8f` — clean activation for Julia call source spans.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.15.1`, subject `JULIA-STARTUP-READING.2.15.1: bound Julia call sources to the parsed action`.
-- active_work_unit: `SESSION-STARTUP-READING.22.1` owns the empty-function rule-call projection intake.
+- activation_commit: `5912eec434a95c4dbf3bad49508cdc2e0af70e62` — clean activation for the rule-only call intake.
+- latest_completed_leaf: `SESSION-STARTUP-READING.22.1`, subject `SESSION-STARTUP-READING.22.1: bound rule-only call projection impact`.
+- active_work_unit: `SESSION-STARTUP-READING.22.2` owns rule-only call expectations and implementation.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reverify rule-call projection with and without a user function and identify affected frozen expectations. Julia .2.15.2 retains carrier proof. .2.16.11.3.3 awaits the single-choice decision before lifecycle .27.3. Follow up under .80.2.1 by December 9 at 09:00 UTC.
+- next_action: At the clean boundary, complete the due safe artifact cleanup, then freeze exact rule-only graph and runtime expectations for .22.2. Julia .2.15.2 retains carrier proof. .2.16.11.3.3 awaits the single-choice decision before lifecycle .27.3. Follow up under .80.2.1 by December 9 at 09:00 UTC.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

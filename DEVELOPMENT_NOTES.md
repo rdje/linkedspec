@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — scope neutral rule-call projection changes
+
+All six public routes agree on the rule-only and unused-function pair.
+Perl and Rust reproduce three missing records in each graph/runtime fixture.
+The neutral baseline retains 20 query digests, 22 entry responses and 128
+mutation checks. .22.2 owns independently deriving the affected envelopes and
+repairing the native projections.
+
 ## 2026-12-09 — correlate Julia calls within parsed source extents
 
 The private parser sidecar retains each edge's scalar extent. The semantic
