@@ -81,8 +81,8 @@ end
     projection = LinkedSpecJulia._semantic_static_projection_for_testing(graph_index)
     expected = _semantic_static_expected("graph")
 
-    @test length(projection["records"]) == 15
-    @test length(projection["relations"]) == 16
+    @test length(projection["records"]) == 16
+    @test length(projection["relations"]) == 17
     @test length(projection["source_refs"]) == 9
     @test _semantic_static_materialize_sources(projection) ==
           _semantic_static_materialize_sources(expected)
@@ -112,6 +112,7 @@ end
         "helper",
         "call",
         "call",
+        "generated_artifact",
         "decision",
         "explanation_step",
         "explanation_step",

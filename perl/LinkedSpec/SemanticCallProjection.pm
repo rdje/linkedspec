@@ -293,7 +293,7 @@ sub build {
   relations => \@relations,
   descriptor => $descriptor,
   selected_rule => $args{selected_rule},
- ) if @function_names;
+ );
 
  return {
   definition_order_ids => [map { $_->{id} } @definition_rows],

@@ -109,8 +109,8 @@ local graph_index = linkedspec.semantic_index(graph_source, options("graph.spec"
 local projection = semantic_index_module._static_projection_for_testing(graph_index)
 local expected = expected_snapshot(model, "graph")
 
-check_equal(#projection.records, 15, "graph record count")
-check_equal(#projection.relations, 16, "graph relation count")
+check_equal(#projection.records, 16, "graph record count")
+check_equal(#projection.relations, 17, "graph relation count")
 check_equal(count_keys(projection.source_refs), 9, "graph source-reference count")
 check_equal(
   json.encode(materialize_sources(projection)),
@@ -303,6 +303,7 @@ check_equal(relation_counts.contains, 6, "contains relation count")
 check_equal(relation_counts.dispatches_to, 2, "dispatch relation count")
 check_equal(relation_counts.selects_regex, 2, "slot-selection relation count")
 check_equal(relation_counts.resolves_to, 2, "helper resolution relation count")
+check_equal(relation_counts.generated_as, 1, "generated-plan relation count")
 check_equal(relation_counts.explained_by, 2, "entry explanation relation count")
 
 projection.records[1].facts.definition_order[1] = "rule:Injected"

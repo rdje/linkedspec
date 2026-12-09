@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — expose generated plans for rule-only specs
+
+Semantic queries can follow `generated_as` to the selected entry's compiled
+handler plan without a function definition. The plan exposes its handler
+family and provenance while keeping generated source private.
+
 ## 2026-12-09 — run Perl repeated choices with only regexes
 
 Perl now scans regex-only repeated choices up to their declared bounds,

@@ -2380,7 +2380,8 @@ helpers, bindings and calls in attached rule actions independently of any
 top-level function. The graph and runtime fixtures record their edge
 returns and keep the existing query digests. A known `E` default and
 agreement across action shapes govern the rule's value shape.
-Startup `.22.3` retains carrier, MCP and generated-plan provenance work.
+Native rule-only queries also expose the selected generated handler plan.
+Startup `.22.3` retains carrier and MCP verification.
 
 **Dart action source.** Even with a matcher such as `/trim(x)/` or
 `/trim(" x ")/`, Dart attributes the call and binding in

@@ -356,13 +356,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: `pending`
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.22.3.1`
-  Status: `active`
-  Activation commit: `16282340f426b6e88852d0b93148b8bf2da00f21`.
-  Goal: Populate available generated-plan metadata for compiled rule-only sources.
-  Children: .22.3.1.1 owns the Perl regex-only choice prerequisite.
-  Acceptance: Use the selected entry's retained v2 family. Preserve failed, privacy and exact query controls.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `c1bf93d23ffa4e381d5cc9abd63ec5e29c4fcf77`.
+  Goal: Publish the selected v2 plan for rule-only sources after .22.3.1.1.
+  Acceptance: Preserve failure, privacy and existing digests.
+  Verification tier: `focused`
+  Focused checks: Native plans, graph/runtime/privacy and exact book.
+  Canonical trigger: .22.3.
+  Claim verification: none: Exact finite behavior.
+  Verification: Dart RED3. Native, neutral and book PASS.
+  Commit: `SESSION-STARTUP-READING.22.3.1: expose selected plans for rule-only specs`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Dart graph/runtime/privacy RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** Projectors gated plans on functions.
+  - [x] **FIX** Emit the selected plan.
+  - [x] **ADDRESSED (verified)** Native checks and `cargo test` PASS.
+  - [x] **NO REGRESSION** Exact digests, privacy and failure.
+  - [x] **LOCKSTEP** Book and model.
 - ID: `SESSION-STARTUP-READING.22.3.1.1`
   Status: `done`
   Activation commit: `16282340f426b6e88852d0b93148b8bf2da00f21`.
@@ -374,13 +384,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact finite behavior.
   Verification: 17 RED. Focused 154 and book 14 pass. Dart cursors agree.
   Commit: `SESSION-STARTUP-READING.22.3.1.1: execute Perl repeated choices with only regexes`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get returns 0 at cursor 0.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR and SpecEntry omit the handler.
-  - [x] **FIX** — Select and build the local repeated handler.
-  - [x] **ADDRESSED (verified)** — Native and loaded bounds agree.
-  - [x] **NO REGRESSION** — Lifecycle, recognition and graph checks pass.
-  - [x] **LOCKSTEP** — Book and Knowledge agree.
+  Checklist: `c1bf93d:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .22.3.1.1.
 - ID: `SESSION-STARTUP-READING.23`
   Status: `pending`
   Goal: Preserve honest compilation-failure decision and explanation evidence.

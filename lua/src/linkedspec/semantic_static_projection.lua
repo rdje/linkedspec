@@ -2049,9 +2049,7 @@ local function extend_call_core(context, scans_by_label, source_refs, records, r
     end
   end
   apply_edge_shapes(builder)
-  if #functions > 0 then
-    add_generated_artifact(records, relations, context)
-  end
+  add_generated_artifact(records, relations, context)
 end
 
 local function canonicalize(records, relations)

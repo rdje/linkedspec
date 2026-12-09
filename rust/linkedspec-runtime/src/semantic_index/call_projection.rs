@@ -248,13 +248,11 @@ pub(super) fn extend(input: BuildInput<'_>) -> Result<(), SemanticIndexError> {
     }
 
     builder.apply_edge_shapes();
-    if !input.compiled.functions.is_empty() {
-        add_generated_plan(
-            builder.projection,
-            input.entry_selection,
-            input.generated_plan,
-        )?;
-    }
+    add_generated_plan(
+        builder.projection,
+        input.entry_selection,
+        input.generated_plan,
+    )?;
     Ok(())
 }
 

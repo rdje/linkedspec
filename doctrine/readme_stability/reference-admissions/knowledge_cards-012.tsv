@@ -74,7 +74,7 @@ docs/knowledge/self-hosted-rule-label-physical-boundaries.md	TYPE-REFERENCE-BOOK
 docs/knowledge/semantic-call-signature-and-container-projection-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	99f4dd304b7ae7d4fc8c469d463ba2db73d493f1964551980c71458e8d3a01b5
 docs/knowledge/semantic-grouped-edge-source-correlation-gaps.md	DART-STARTUP-READING.2.22.1	35781096d6843ff39992421c9485dc0ef2eb79e2a8672176804b4467e27756cd
 docs/knowledge/semantic-introspection-api-mcp-direction.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4cb2622a4acf7c31ddef5f32df2c59f9741c1d838c6a523ba40212d1973e9195
-docs/knowledge/semantic-introspection-generated-plan-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b7fdbbfa13a2abe576b7a79d210161fc5b6fbaff5e25c8a394471ed0307f9da1
+docs/knowledge/semantic-introspection-generated-plan-authority.md	SESSION-STARTUP-READING.22.3.1	dd6627e452114314e7f26b3c4ee2e40e73a49c8e31af1996f7bd80e1d23e71ab
 docs/knowledge/semantic-introspection-neutral-contract.md	LUA-STARTUP-READING.2.19.4.5	897f9c9b3077b35ce25ee754c739926c7c9033667249e1c96caf14521b7a3ee6
 docs/knowledge/semantic-introspection-public-no-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	04af4c4c1c02a3f654bcda8bf5ac95fb1c0fce87f3d47b20f3d7112b88f074de
 docs/knowledge/semantic-introspection-recurring-gate-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	aa3a5044e67fcea8d4a0b3862660089e2560b12b359d65aa33af1e4427a54999
@@ -83,7 +83,7 @@ docs/knowledge/semantic-introspection-spec-name-authority.md	TYPE-REFERENCE-BOOK
 docs/knowledge/semantic-introspection-staged-artifact-schema.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a0364e999c3d42c5cba5a11d00141ece0fe7dca12c77ffa85acd5e50af9f34b
 docs/knowledge/semantic-introspection-static-rule-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f8b0e013d8f4723c58a009678df2cfb6697b630e7a0f0be797795494e378ef83
 docs/knowledge/semantic-query-budget-contract-gaps.md	JULIA-STARTUP-READING.2.21.2	a8b950d86e62de195c55bf25871aaeafd5604f5d4693b9dd0208179e76a026a7
-docs/knowledge/semantic-rule-calls-empty-function-gate.md	SESSION-STARTUP-READING.22.2	154306fe6838241022a659862dc89ca8c81e80c6a00281e30ef1101b266d4a7f
+docs/knowledge/semantic-rule-calls-empty-function-gate.md	SESSION-STARTUP-READING.22.3.1	cf48d540654e231542cb709975b244c620f19a0abfed8bdadcdc3068bdee8fda
 docs/knowledge/semantic-source-ceiling-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfd69ee4858798625bc2212c102695b128f4b85c8ccacc8fca112ea3df7ab831
 docs/knowledge/sexpr-document-design.md	SEXPR-DOCUMENT-INTEGRATION.3	8e9c6bdd88a2c2403aed1fccab4bb1e8b7d683f2fc71d31c7b9069c14baffac4
 docs/knowledge/sexpr-document-entry-prefix-validation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	35a2d3071da04997e183d7bcb75950da8259d8eadad7607ca4705d8fef4999f2

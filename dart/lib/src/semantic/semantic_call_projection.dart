@@ -262,16 +262,14 @@ void _extendSemanticCallProjection({
     }
   }
   builder.applyEdgeShapes();
-  if (functions.isNotEmpty) {
-    _addSemanticGeneratedPlan(
-      logicalName: logicalName,
-      compiled: compiled,
-      entry: entry,
-      generatedPlan: generatedPlan,
-      records: records,
-      relations: relations,
-    );
-  }
+  _addSemanticGeneratedPlan(
+    logicalName: logicalName,
+    compiled: compiled,
+    entry: entry,
+    generatedPlan: generatedPlan,
+    records: records,
+    relations: relations,
+  );
 }
 
 final class _SemanticEmittedCall {

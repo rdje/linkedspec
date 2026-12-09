@@ -225,16 +225,14 @@ function _semantic_call_extend_core!(;
         end
     end
     _semantic_call_apply_edge_shapes!(builder)
-    if !isempty(functions)
-        _semantic_call_add_generated_plan!(
-            logical_name = logical_name,
-            compiled = compiled,
-            entry_selection = entry_selection,
-            generated_plan = generated_plan,
-            records = records,
-            relations = relations,
-        )
-    end
+    _semantic_call_add_generated_plan!(
+        logical_name = logical_name,
+        compiled = compiled,
+        entry_selection = entry_selection,
+        generated_plan = generated_plan,
+        records = records,
+        relations = relations,
+    )
     return nothing
 end
 

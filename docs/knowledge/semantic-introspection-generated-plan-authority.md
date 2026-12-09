@@ -40,5 +40,20 @@ order, and one selected entry row directly on its retained `SemanticGeneratedPla
 `default` family. It does not rerun the plan builder or source emitter, so the semantic model cannot silently
 reclassify the plan or acquire generated implementation text.
 
+## December 9 rule-only plans
+
+Startup .22.3.1 exposes the selected native plan in compiled snapshots.
+Perl's independently loaded emitted metadata and Dart's public plan
+accessor report `and_acode_seq` for the graph's marked `Top`, `rep_acode`
+for the runtime fixture, and `default` for the privacy fixture. For graph
+`Child`, prerequisite .22.3.1.1 restores the Perl regex-only handler so its
+actual emitted family agrees with Dart's `rep_acode`.
+
+The rule-only projections add one `generated:handler_plan:0` and one
+`generated_as` relation from `spec:0`. Their source fields are null.
+Selecting an entry publishes that row's family. The failed projection
+retains its diagnostic-only behavior. The four exact static or observed
+model snapshots add the plan, and the 20 existing query digests stay exact.
+
 Related facts: [[semantic-introspection-neutral-contract]], [[semantic-introspection-static-rule-authority]],
 [[perl-semantic-introspection-authority-map]], [[perl-generated-source-contract-v2]].

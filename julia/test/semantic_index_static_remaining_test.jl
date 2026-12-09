@@ -114,8 +114,8 @@ end
                 _semantic_static_remaining_expected(snapshot_id),
             )
             @test actual == wanted
-            @test length(actual["records"]) == 7
-            @test length(actual["relations"]) == 5
+            @test length(actual["records"]) == 8
+            @test length(actual["relations"]) == 6
             @test actual["snapshot"]["source_detail_ceiling"] == expected_ceiling
             @test actual["snapshot"]["content_digest_available"] == digest_available
             @test length(raw["source_refs"]) == 2
@@ -141,8 +141,8 @@ end
             _semantic_static_remaining_runtime_expected(),
         )
         @test actual == wanted
-        @test length(actual["records"]) == 13
-        @test length(actual["relations"]) == 12
+        @test length(actual["records"]) == 14
+        @test length(actual["relations"]) == 13
         @test actual["snapshot"]["has_execution"] == false
         @test !any(record["kind"] in ("execution", "event") for record in actual["records"])
         @test !any(relation["kind"] == "observed_as" for relation in actual["relations"])

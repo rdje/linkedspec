@@ -112,10 +112,11 @@ every edge shape using the existing common-shape rule. A typed `unknown`
 preserves an existing literal shape. A typed string helper can establish
 agreement with a string literal.
 
-The function gate still controls generated-plan provenance. In the Dart
+The function gate also controlled generated-plan provenance. In the Dart
 book pair, a `generated_artifact` list succeeds with no records for the
 rule-only source and returns `generated:handler_plan:0` for its unused-function
-twin. The projection still gates its generated-plan call on the populated
-registry. Startup .22.3 owns this repair and the supported-route and
-canonical checks. The .67 aggregate binding and traversal issues retain
-their owners.
+twin. The projection gated generated plans on the populated registry.
+Startup .22.3.1 owns that repair, covered in
+[[semantic-introspection-generated-plan-authority]]. Startup .22.3 retains
+the supported-route and canonical checks. The .67 aggregate binding and
+traversal issues retain their owners.

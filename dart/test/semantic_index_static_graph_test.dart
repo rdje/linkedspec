@@ -95,6 +95,40 @@ void main() {
     );
   });
 
+  test('the rule-only plan follows the chosen entry at no source detail', () {
+    final index = _index(
+      'graph',
+      SemanticSourceDetail.none,
+      entryRule: 'Child',
+    );
+    final answer = index.query(
+      SemanticQuery(
+        operation: SemanticQueryOperation.list,
+        recordKinds: ['generated_artifact'],
+      ),
+    );
+    expect(answer.ok, isTrue);
+    final plan = answer.records.single;
+    expect(plan.id, 'generated:handler_plan:0');
+    expect(plan.source, isNull);
+    expect(plan.facts, {
+      'artifact_kind': 'handler_plan',
+      'contract_id': 'linkedspec-generated-source-v2',
+      'format_version': 2,
+      'plan_family': 'rep_acode',
+    });
+
+    final provenance = index.query(
+      SemanticQuery(
+        operation: SemanticQueryOperation.relations,
+        subjects: ['spec:0'],
+        relationKinds: ['generated_as'],
+      ),
+    );
+    expect(provenance.ok, isTrue);
+    expect(provenance.relations.single.toId, plan.id);
+  });
+
   test('Unicode privacy projections are exact at both ceilings', () {
     for (final (id, ceiling) in [
       ('privacy', SemanticSourceDetail.text),
@@ -250,16 +284,20 @@ final Map<String, Object?> _model =
         )!
         as Map<String, Object?>;
 
-SemanticIndex _index(String fixture, SemanticSourceDetail ceiling) =>
-    SemanticIndex.fromUtf8(
-      File(
-        '../capability_conformance/semantic_introspection/$fixture.spec',
-      ).readAsBytesSync(),
-      options: SemanticIndexOptions(
-        logicalName: '$fixture.spec',
-        sourceDetailCeiling: ceiling,
-      ),
-    );
+SemanticIndex _index(
+  String fixture,
+  SemanticSourceDetail ceiling, {
+  String? entryRule,
+}) => SemanticIndex.fromUtf8(
+  File(
+    '../capability_conformance/semantic_introspection/$fixture.spec',
+  ).readAsBytesSync(),
+  options: SemanticIndexOptions(
+    logicalName: '$fixture.spec',
+    sourceDetailCeiling: ceiling,
+    entryRule: entryRule,
+  ),
+);
 
 Map<String, Object?> _projection(
   String fixture,

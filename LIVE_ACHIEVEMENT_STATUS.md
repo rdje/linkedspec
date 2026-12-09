@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Align semantic call records with their authored actions and rule ownership.
+Verify rule-only semantic calls and generated-plan provenance on supported routes.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.22.3.1.1 restores Perl regex-only repeated choices and their generated family.
+SESSION-STARTUP-READING.22.3.1 exposes the selected native plan in rule-only semantic queries.
 
 ## Next Action
 
-SESSION-STARTUP-READING.22.3.1 exposes the selected rule-only generated plan. .22.3 retains carrier verification, and .80.2.1 retains RGX release replay.
+SESSION-STARTUP-READING.22.3 retains carrier and MCP verification. .80.2.1 retains RGX release replay.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.22.3.1 — Exposes the selected native plan with six runtime paths verified by focused checks.
 - SESSION-STARTUP-READING.22.3.1.1 — Executes Perl repeated rules with only local regexes.
 - SESSION-STARTUP-READING.22.2 — Restores rule-only call records and preserves declared defaults.
 - SESSION-STARTUP-READING.80.2.1.1 — Records RGX's pending release and downstream handoff.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.22.3.1 exposes the selected rule-only generated plan. .2
 - JULIA-STARTUP-READING.2.16.11.2.1 — Retains the first Perl repeated child selector and its SDK evidence.
 - JULIA-STARTUP-READING.2.16.11.1 — Retains the first Dart repeated child selector and its observed slot.
 - JULIA-STARTUP-READING.2.16.10 — Runs repeated Perl AND LX without losing earlier completed groups.
-- SESSION-STARTUP-READING.27.2.9 — Scans bare Perl Default regex rules and preserves selector-only entry.
 
 ## History
 

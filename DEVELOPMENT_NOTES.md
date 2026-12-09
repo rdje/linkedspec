@@ -10,6 +10,23 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — use compiled plan authority for rule-only specs
+
+The function registry no longer gates native plan projection. Perl and Dart
+compiler-plan accessors independently agreed on the graph, runtime and privacy
+families used by the exact model. Failed compilation still exposes no plan.
+The Dart graph, runtime and privacy groups were RED against the new model.
+Focused Perl 11 and Dart 13 groups, Julia 529 assertions, and Lua 1,145
+assertions per ABI pass. The Perl `prove` selection includes static and
+call projection. The Dart `test` selection includes static graph and call
+projection. Julia and both Lua ABIs run static graph and static remaining.
+Neutral 20 query digests, 22 entry responses and
+128 mutation controls pass. The rendered book and all 13 example assertions
+pass, including selecting `Child` and adding an unused function.
+One-worker `cargo test --lib semantic_index::static_projection::tests`
+passes 10 tests, including exact graph/runtime, privacy and failure.
+Carrier and MCP verification remain .22.3.
+
 ## 2026-12-09 — preserve the Perl handler for regex-only repeated choices
 
 The public `OR{2}` control returned 0 at cursor 0 because RuleIR fell back

@@ -123,9 +123,9 @@ Ask which inputs and outputs belong to a staged parse job:
 }
 ```
 
-This returns the payload-to-job-to-result chain in the correct direction. A separate `generated_as` relation from
-`spec:0` reaches `generated:handler_plan:0`; its facts name the portable generated-source contract, format, and
-plan family, never generated implementation text.
+The answer follows the payload, job and result. In a rule-only spec, follow `generated_as` from `spec:0` to
+`generated:handler_plan:0`. Its facts give the v2 contract, format and selected family. For `graph.spec`, the
+default entry gives `and_acode_seq`. Selecting `Child` gives `rep_acode`. The record's source field is null.
 
 ### Diagnostics — inspect failed compilation
 
