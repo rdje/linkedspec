@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — stage ptchange output files before installation
+
+`ptchange` validates destinations and checks raw writes and closes in
+repository-local scratch. Existing files are compared by device and
+inode. Exclusive creation detects aliases for previously absent names,
+including case variants. With no clock references, only the constraint
+output is used. `prove -Iperl t/ptchange.t` passes 62 assertions after
+22 RED. The rendered book describes valid paths and replacement behavior.
+
 ## 2026-12-09 — preserve literal ptchange input paths
 
 `ptchange` replaces its shell read with a raw regular-file open and

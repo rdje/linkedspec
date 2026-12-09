@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — validate and protect ptchange outputs
+
+`ptchange` keeps literal output names, checks write and close errors,
+and rejects aliases and invalid destinations before replacing existing
+outputs.
+
 ## 2026-12-09 — read literal ptchange input filenames
 
 `ptchange` reads ordinary files with spaces, Unicode or punctuation in

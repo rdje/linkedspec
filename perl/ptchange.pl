@@ -2,6 +2,14 @@
 
 # usage: ptchange.pl <InputPtFile> <OuputClockFile> [OutputPtFile]
 
+use Cwd qw(abs_path);
+use Errno qw(EEXIST ENOENT);
+use Fcntl qw(S_ISDIR S_ISREG);
+use File::Basename qw(fileparse);
+use File::Spec;
+use File::Temp;
+use FindBin qw($RealBin);
+
 my $delimiter		= qr/\s\\\n\s|\s/o;
 my $spep_def		= qr#\{?[\w/\[\]\.]+\}?#o; 
 my $spep_spec		= qr#$delimiter?$spep_def#o; 
@@ -31,6 +39,9 @@ defined $input_name or die "[ptchange] -E- An input filename is required.\n";
 -f $input_name or die "[ptchange] -E- Input file '$input_name' must be a readable regular file.\n";
 open my $input, '<:raw', $input_name
  or die "[ptchange] -E- Cannot open input file '$input_name': $!\n";
+my @input_stat = stat $input;
+@input_stat && S_ISREG($input_stat[2])
+ or die "[ptchange] -E- Input file '$input_name' must be a readable regular file.\n";
 my $istr = '';
 while (1) {
  my $bytes = read($input, my $chunk, 65536);
@@ -142,11 +153,7 @@ my $c=0;
 my @last_sfp_list=map {&ftt_setup($_, $c++); &allcombs($_)} @new_sfp_list;
 
 
-my $outputfile_name=(defined($ARGV[2]) ? $ARGV[2] : "ptchange-of.txt");
-open(OUTFILE, "> $outputfile_name") || die "Can't open '$outputfile_name' for writing.";
 my $new_filecontent = &sfp_reinsert(\@spos, \@last_sfp_list, $istr);
-print OUTFILE $new_filecontent;
-close(OUTFILE);
 
 # There is one other thing to do before quitting
 #
@@ -160,12 +167,26 @@ my %uniquify_clocklist;
    $uniquify_clocklist{$_} = 1 unless exists $uniquify_clocklist{$_}; 
  }
 
-my  @uniquify_clocklist = keys %uniquify_clocklist;
+my @uniquify_clocklist = keys %uniquify_clocklist;
+my $repo_root = abs_path(File::Spec->catdir($RealBin, '..'));
+defined $repo_root or die "[ptchange] -E- Cannot resolve the checkout directory: $!\n";
+my @repo_stat = stat $repo_root;
+@repo_stat or die "[ptchange] -E- Cannot identify the checkout volume: $!\n";
+my $input_identity = file_identity(@input_stat);
+my $output_name = defined $ARGV[2] ? $ARGV[2] : 'ptchange-of.txt';
+my @outputs = (output_destination('constraint', $output_name,
+ $repo_stat[0], $input_identity));
+$outputs[0]{content} = $new_filecontent;
 
-if (scalar(@uniquify_clocklist)) {
- # Generating the Tcl script to be sourced later.
- open(TCLSCRIPT, "> $ARGV[1]") || die "Can't open '$ARGV[1]' for writing,";
- print TCLSCRIPT <<END_OF_SCRIPT;
+if (@uniquify_clocklist) {
+ my $clock = output_destination('clock', $ARGV[1], $repo_stat[0], $input_identity);
+ my $constraint = $outputs[0];
+ if ($clock->{path} eq $constraint->{path} ||
+     (defined $clock->{identity} && defined $constraint->{identity} &&
+      $clock->{identity} eq $constraint->{identity})) {
+  die "[ptchange] -E- Constraint and clock destinations name the same output file.\n";
+ }
+ $clock->{content} = <<END_OF_SCRIPT;
 foreach mypotential_clk [list @uniquify_clocklist] {
  if {[get_ports -q \$mypotential_clk -fi "direction == in"] != ""} {
   echo "(ilm2xls) -I- Defining clock '\$mypotential_clk'"
@@ -174,13 +195,121 @@ foreach mypotential_clk [list @uniquify_clocklist] {
  }
 }
 END_OF_SCRIPT
- 
- close(TCLSCRIPT);
+ push @outputs, $clock;
 }
 
-# Done. :)
+my $scratch = output_scratch_directory($repo_root, $repo_stat[0]);
+stage_output($_, $scratch) for @outputs;
+install_outputs(@outputs);
 
+sub file_identity {
+ my @file_stat = @_;
+ return @file_stat ? "$file_stat[0]:$file_stat[1]" : undef;
+}
 
+sub output_destination {
+ my ($kind, $name, $repo_device, $input_identity) = @_;
+ defined $name && length $name
+  or die "[ptchange] -E- A $kind output filename is required.\n";
+ my ($basename, $parent) = fileparse($name);
+ my $label = "$kind output '$name'";
+ length $basename or die "[ptchange] -E- The $label must name a file.\n";
+ my $dir = abs_path($parent);
+ defined $dir && -d $dir && -w $dir && -x $dir
+  or die "[ptchange] -E- The parent directory for $label must exist and be writable.\n";
+ my @dir_stat = stat $dir;
+ @dir_stat && $dir_stat[0] == $repo_device
+  or die "[ptchange] -E- The $label must be on the checkout volume.\n";
+ my $path = File::Spec->catfile($dir, $basename);
+ my @existing = lstat $path;
+ @existing || $! == ENOENT or die "[ptchange] -E- Cannot inspect $label: $!\n";
+ my $identity = file_identity(@existing);
+ if (defined $identity) {
+  S_ISREG($existing[2]) && -w $path
+   or die "[ptchange] -E- The $label must be a writable regular file.\n";
+  $identity ne $input_identity
+   or die "[ptchange] -E- The $label is the same file as input.\n";
+ }
+ my $mode = @existing ? ($existing[2] & 0777) : (0666 & ~umask());
+ return {
+  label => $label, path => $path, identity => $identity,
+  mode => $mode,
+ };
+}
+
+sub output_scratch_directory {
+ my ($dir, $repo_device) = @_;
+ for my $component ('.linkedspec-data', 'scratch') {
+  $dir = File::Spec->catdir($dir, $component);
+  my @info = lstat $dir;
+  if (!@info && $! == ENOENT) {
+   mkdir($dir) || $! == EEXIST
+    or die "[ptchange] -E- Cannot create output staging directory '$dir': $!\n";
+   @info = lstat $dir;
+  }
+  @info && S_ISDIR($info[2]) && $info[0] == $repo_device
+   or die "[ptchange] -E- Output staging directory '$dir' must be a directory on the checkout volume.\n";
+ }
+ return $dir;
+}
+
+sub stage_output {
+ my ($output, $scratch) = @_;
+ my $file = eval { File::Temp->new(TEMPLATE => '.ptchange-XXXXXXXX', DIR => $scratch) }
+  or die "[ptchange] -E- Cannot stage $output->{label}: $@";
+ binmode $file, ':raw' or die "[ptchange] -E- Cannot set raw mode for $output->{label}: $!\n";
+ print {$file} $output->{content} or die "[ptchange] -E- Cannot write $output->{label}: $!\n";
+ my @file_stat = stat $file;
+ @file_stat or die "[ptchange] -E- Cannot inspect staging file for $output->{label}: $!\n";
+ close $file or die "[ptchange] -E- Cannot close $output->{label}: $!\n";
+ chmod $output->{mode}, $file->filename
+  or die "[ptchange] -E- Cannot set permissions for $output->{label}: $!\n";
+ $output->{staged} = $file;
+ $output->{staged_identity} = file_identity(@file_stat);
+}
+
+sub install_outputs {
+ my @outputs = @_;
+ my @installed;
+ my $complete = eval {
+  # Install new files before replacing old ones. An exclusive link also checks
+  # aliases for filenames that did not exist during destination validation.
+  for my $output (grep { !defined $_->{identity} } @outputs) {
+   if (!link $output->{staged}->filename, $output->{path}) {
+    my $exists = $! == EEXIST;
+    my $reason = "$!";
+    if ($exists) {
+     my $identity = file_identity(lstat $output->{path});
+     if (defined $identity && grep { $identity eq $_->{staged_identity} } @installed) {
+      die "[ptchange] -E- Constraint and clock destinations name the same output file.\n";
+     }
+    }
+    die "[ptchange] -E- Cannot install $output->{label}: $reason\n";
+   }
+   push @installed, $output;
+  }
+  my @existing = grep { defined $_->{identity} } @outputs;
+  for my $output (@existing) {
+   my $identity = file_identity(lstat $output->{path});
+   defined $identity && $identity eq $output->{identity}
+    or die "[ptchange] -E- Destination changed before installing $output->{label}.\n";
+  }
+  for my $output (@existing) {
+   rename $output->{staged}->filename, $output->{path}
+    or die "[ptchange] -E- Cannot install $output->{label}: $!\n";
+  }
+  1;
+ };
+ return if $complete;
+ my $failure = $@;
+ for my $output (@installed) {
+  my $identity = file_identity(lstat $output->{path});
+  if (defined $identity && $identity eq $output->{staged_identity}) {
+   unlink $output->{path} or warn "[ptchange] -E- Cannot remove incomplete $output->{label}: $!\n";
+  }
+ }
+ die $failure;
+}
 
 sub	allcombs {
 my ($aref, $index)=@_;

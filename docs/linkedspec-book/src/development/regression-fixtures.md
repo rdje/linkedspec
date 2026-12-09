@@ -78,7 +78,7 @@ uses the first pattern for that section.
 bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/gdcheck.t
 ```
 
-## Timing constraint input paths
+## Timing constraint file paths
 
 `perl/ptchange.pl` rewrites a timing constraint file and emits a Tcl script
 when the input references clocks. Give it a nonempty regular input file.
@@ -88,11 +88,24 @@ stops the command before either output is written.
 ```bash
 bash tools/project_data_run.sh perl perl/ptchange.pl \
   ".linkedspec-data/scratch/current constraints.sdc" \
-  .linkedspec-data/scratch/boundary-clocks.tcl \
-  .linkedspec-data/scratch/updated.sdc
+  ".linkedspec-data/scratch/boundary clocks.tcl" \
+  ".linkedspec-data/scratch/updated constraints.sdc"
 ```
 
-The regression runs the positional interface with explicit output paths.
+Output filenames are literal too. Use existing, writable parent directories
+on the checkout volume. Existing outputs must be writable regular files.
+Both destinations must be different from the input and from each other.
+For example, `clocks.tcl` and `CLOCKS.TCL` identify one destination on a
+case-insensitive volume. When the input has no clock references, `ptchange`
+only writes the constraints and ignores the clock argument.
+
+`ptchange` stages each requested file in `.linkedspec-data/scratch` and checks
+the write and close before installing it. A missing clock filename, a directory
+as the clock destination, or a filename collision leaves the input and earlier
+outputs intact. A successful rerun replaces the requested output files.
+
+The regression runs the positional interface with explicit output paths from
+an isolated copy of the utility.
 
 ```bash
 bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/ptchange.t

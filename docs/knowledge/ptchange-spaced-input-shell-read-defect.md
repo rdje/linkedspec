@@ -5,6 +5,7 @@ answers:
   - "why does ptchange emit empty output for a filename with spaces"
   - "where does ptchange split input paths through a shell"
   - "which task owns ptchange portable and safe file IO"
+  - "how does ptchange prevent its outputs from overwriting the input or each other"
 date: 2026-09-06
 status: dated diagnostic evidence; repair state belongs to the owning task-tree
 tags: ["startup-reading","perl","utility","paths"]
@@ -13,7 +14,7 @@ reverify:
   - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/ptchange.t"
   - "git diff baeb984e36a94a15951cd23d4c52def5064cdaca -- perl/ptchange.pl"
   - "sed -n '1,38p' perl/ptchange.pl"
-  - "sed -n '125,160p' perl/ptchange.pl"
+  - "rg -n 'sub (output_destination|output_scratch_directory|stage_output|install_outputs)' perl/ptchange.pl"
 ---
 
 # ptchange silently emits empty output for a valid spaced input filename
@@ -40,5 +41,21 @@ Those existing transformations are compatibility inputs to `.26`, whose shell-fr
 errors. Plain, spaced, Unicode and punctuation-containing names produce
 the exact same converted constraints and boundary-clock script.
 Missing, empty and directory inputs fail before either output is written.
-Startup .26.1 owns input handling. .26.2 retains output safeguards,
-portable defaults and the interpreter entry point.
+Startup .26.1 owns input handling.
+
+## December 9 output repair
+
+The old output opens stripped trailing spaces and opened the constraint
+file before checking the clock destination. Two arguments could also
+resolve to one file. The focused regression reproduced 22 failed
+assertions before the repair, including two new case aliases on the
+checkout volume.
+
+Startup .26.2 checks the output destinations and stages both files under
+`.linkedspec-data/scratch` before installation. It compares existing file
+identities and requires an exclusive link for a new destination. If a
+second new path aliases the first, the command removes only the file it
+created. The focused suite covers exact trailing spaces, replacement of
+regular outputs, invalid clock paths, exact and hard-link input aliases,
+two output aliases and an unused clock argument. The interpreter and
+default output still belong to .26.3.

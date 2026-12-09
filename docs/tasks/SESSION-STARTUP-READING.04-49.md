@@ -31,11 +31,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification tier: `focused`
   Focused checks: Controlled repository-managed live-process probe; read-only restricted/permitted run and process inspection; exact liveness-owner source review; `bash scripts/check_memory_architecture.sh`; `bash scripts/check_doctrines.sh`; both `tools/roll_document_history.pl --check` surfaces; `git diff --check`.
   Canonical trigger: `none` — diagnostic evidence and startup tracking only; any repair requires a separate infrastructure leaf.
-  Verification: Controlled 45-second managed run confirms restricted PID/group probes return errno 1 / EPERM
-    while permitted probes return success for the same live PIDs. Restricted `--list` says abandoned; permitted
-    `--list` says live. Exact source routes all failed kill-zero checks into false-dead recovery authorization.
-    No recovery/deletion probe executed; the wrapper exited 0 and permitted census then found zero leftovers.
-    Evidence and source locations: `docs/knowledge/project-data-liveness-permission-denial.md`.
+  Verification: `ed50c2014:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .6. Restricted EPERM mislabels a live run as abandoned.
   Commit: `SESSION-STARTUP-READING.6 - diagnose denied liveness probes` — Exact causal evidence and owned repair; no production change or deletion test.
 - ID: `SESSION-STARTUP-READING.7`
   Status: `pending`
@@ -391,8 +387,6 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Activation commit: `66869572923b06f64f03e5fd0825e3cbe7a8c9e9`.
   Goal: Preserve Perl compiler diagnostics and classify missing dependencies only with evidence.
   Dependencies: `.3`/`.4`/`.5`.
-  Acceptance: Retain exact diagnostics, missing-rule evidence and source policy. Omit unsupported explanations
-    and blank-target warnings. Verify native, failed generated emission and MCP; synchronize the book.
   Verification tier: `focused`
   Focused checks: Perl Get, semantic projection and query, failed emission and decoded MCP.
   Canonical trigger: .22.3 composed semantic routes and the next push boundary.
@@ -456,7 +450,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Preserve literal ptchange filenames, checked I/O and portable local defaults.
   Dependencies: `.3`/`.4` and storage-policy review `.5`.
-  Children: .26.1 literal input, .26.2 checked output and defaults.
+  Children: .26.1 input, .26.2 outputs, .26.3 portability.
   Intake: `2dfbd59a3:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .26.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.26.1`
@@ -467,18 +461,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Native file reads, emitted constraint and clock text, input errors and book.
   Canonical trigger: .26 portability closeout.
   Claim verification: none: Exact input/output.
-  Verification: RED11. Native 25 assertions, syntax and mdBook PASS.
+  Verification: `ed50c2014:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .26.1.
   Commit: `SESSION-STARTUP-READING.26.1: read ptchange input paths literally`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** A spaced input yields empty output.
-  - [x] **ROOT CAUSE (WHY + WHERE)** perl/ptchange.pl consumed a shell-split path.
-  - [x] **FIX** Open the literal filename and check raw reads.
-  - [x] **ADDRESSED (verified)** `prove -Iperl t/ptchange.t` PASS.
-  - [x] **NO REGRESSION** Converted constraints and clock output.
-  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.26.2`
+  Status: `done`
+  Activation commit: `ed50c2014669a0571fb878c5fcc91c99b3971e23`.
+  Goal: Check literal outputs, validation and aliases.
+  Verification tier: `focused`
+  Focused checks: Native file and preservation checks, syntax and rendered book.
+  Canonical trigger: .26 portability closeout.
+  Claim verification: none: Exact file checks.
+  Verification: RED22, then 62 assertions and mdBook PASS. Evidence in the ptchange Knowledge card.
+  Commit: `SESSION-STARTUP-READING.26.2: validate and protect ptchange outputs`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Output paths truncate or alias.
+  - [x] **ROOT CAUSE (WHY + WHERE)** ptchange's two-argument writes ran before validation.
+  - [x] **FIX** Validate, stage and check installation.
+  - [x] **ADDRESSED (verified)** `prove -Iperl t/ptchange.t` PASS.
+  - [x] **NO REGRESSION** Exact constraint and clock text.
+  - [x] **LOCKSTEP** Roadmaps, book and authority card.
+- ID: `SESSION-STARTUP-READING.26.3`
   Status: `pending`
-  Goal: Check output errors and collisions, localize defaults and use a portable interpreter.
+  Goal: Use a portable interpreter and repository-derived default output.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27`
   Status: `active`
