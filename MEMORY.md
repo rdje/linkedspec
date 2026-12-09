@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `54729a6895ce3dff667345dba5544de4dfcfd2d2` — clean activation for portable output installation.
-- latest_completed_leaf: `SESSION-STARTUP-READING.26.6`, subject `SESSION-STARTUP-READING.26.6: reserve ptchange outputs portably`.
-- active_work_unit: `SESSION-STARTUP-READING.26.4` owns Phase 0 wiring for the ptchange and gdcheck regressions.
+- activation_commit: `e66cedc37d5ad7b7ba7ecc85a068e544792ead65` — clean activation for Phase 0 utility verification.
+- latest_completed_leaf: `SESSION-STARTUP-READING.26.4`, subject `SESSION-STARTUP-READING.26.4: run timing utility regressions in Phase 0`.
+- active_work_unit: `SESSION-STARTUP-READING.26.5` owns canonical verification for ptchange and gdcheck.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Wire the existing utility suites into Phase 0. .26.5 retains canonical proof. Check RGX when its candidate is ready. .22.3 retains composed verification, and .2.16.11.3.3 awaits the single-choice decision before lifecycle .27.3.
+- next_action: Check host availability for the .26.5 canonical run. Continue eligible product repairs during the wait. Check RGX when its candidate is ready. .22.3 retains composed verification, and .2.16.11.3.3 awaits the single-choice decision before lifecycle .27.3.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

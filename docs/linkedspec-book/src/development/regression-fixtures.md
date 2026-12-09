@@ -55,6 +55,9 @@ prove -v -Iperl t/phase0_validation_fuzz.t
 
 ## Comparisons and patterns with gdcheck
 
+Phase 0 runs the `gdcheck` and `ptchange` suites in fresh Perl processes.
+The commands in these sections replay each utility's suite on its own.
+
 `perl/gdcheck.pl` compares configured numeric columns on rows with matching unique keys.
 A numeric column description of `1 10` applies a 10 percent tolerance to column index `1`.
 The percentage uses the magnitude of the reference value. With a reference of

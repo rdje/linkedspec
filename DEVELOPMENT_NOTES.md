@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — include the two timing utility suites in Phase 0
+
+The focused selector rejects the absent utility group in the previous
+tree. The new group invokes the existing suites through the Phase 0
+subprocess helper. All four selected assertions, both standalone suites,
+Phase 0 syntax and the rendered book pass. Startup .26.5 owns full CI.
+
 ## 2026-12-09 — reserve output names before installing staged files
 
 A fixture subprocess simulates `EOPNOTSUPP` for hard links. The former

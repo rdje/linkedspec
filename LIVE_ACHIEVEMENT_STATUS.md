@@ -6,14 +6,15 @@ Repair tracked Perl runtime and tool behavior.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.26.6 reserves ptchange destinations through exclusive creation and installs checked files by rename.
+SESSION-STARTUP-READING.26.4 runs both timing utility suites in Phase 0. The selected group and standalone suites pass.
 
 ## Next Action
 
-SESSION-STARTUP-READING.26.4 owns Phase 0 wiring for the two utilities. .26.5 retains their canonical proof, .22.3 retains composed semantic verification and .80.2.1 retains RGX release replay.
+SESSION-STARTUP-READING.26.5 owns canonical verification for both utility repairs. .22.3 retains composed semantic verification and .80.2.1 retains RGX release replay.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.26.4 — Runs the existing gdcheck and ptchange regressions in fresh Perl processes in Phase 0.
 - SESSION-STARTUP-READING.26.6 — Installs new ptchange outputs when hard links are unavailable.
 - SESSION-STARTUP-READING.26.3 — Runs ptchange directly and keeps its default output in checkout scratch.
 - SESSION-STARTUP-READING.26.2 — Rejects colliding and invalid outputs and preserves literal filenames.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.26.4 owns Phase 0 wiring for the two utilities. .26.5 re
 - SESSION-STARTUP-READING.22.2 — Restores rule-only call records and preserves declared defaults.
 - SESSION-STARTUP-READING.80.2.1.1 — Records RGX's pending release and downstream handoff.
 - REPO-HYGIENE.35 — Verifies disposal of 37 superseded book renders.
-- SESSION-STARTUP-READING.22.1 — Reproduces empty rule-only calls and bounds the frozen fixture impact.
 
 ## History
 

@@ -4034,6 +4034,16 @@ subtest 'get_parser_pathsearch_fallback' => sub {
     like($out, qr/ok \d+ - owned fixture and excluded-tree decoy are removed/,
         'isolated fallback reaches cleanup');
 };
+
+subtest 'timing_utility_regressions' => sub {
+    for my $suite (qw(gdcheck.t ptchange.t)) {
+        my $test_path = File::Spec->catfile($Bin, $suite);
+        my ($exit_code, $out, $err) = run_perl_test_file_in_subprocess($test_path);
+        is($exit_code, 0, "$suite passes in a fresh Perl process") or diag($out . $err);
+        like($out, qr/^1\.\.[1-9][0-9]*$/m, "$suite completes a nonempty assertion plan");
+    }
+};
+
 subtest 'get_parser_unresolved_spec_reports_error' => sub {
     plan tests => 8;
 

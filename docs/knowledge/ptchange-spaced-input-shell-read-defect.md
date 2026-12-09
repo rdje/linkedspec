@@ -8,6 +8,7 @@ answers:
   - "how does ptchange prevent its outputs from overwriting the input or each other"
   - "where does ptchange put its default constraint output after relocation"
   - "how does ptchange install new files when hard links are unavailable"
+  - "does phase zero run the gdcheck and ptchange utility regressions"
 date: 2026-09-06
 status: dated diagnostic evidence; repair state belongs to the owning task-tree
 tags: ["startup-reading","perl","utility","paths"]
@@ -81,3 +82,11 @@ outputs whose identity still matches the recorded file. Both files match
 the expected bytes with hard links disabled. The native hard-link and case
 alias controls pass on the checkout volume. The unsupported operation was
 simulated inside the fixture process.
+
+## December 10 regression wiring
+
+Phase 0 runs `t/gdcheck.t` and `t/ptchange.t` in fresh Perl processes
+under `timing_utility_regressions`. It checks each result and assertion
+plan. The focused Phase 0 selector rejected the absent group before
+the change and ran its four assertions afterward. The two suites also
+pass directly. Full canonical verification belongs to startup .26.5.

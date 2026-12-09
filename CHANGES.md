@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — run timing utility regressions in Phase 0
+
+Phase 0 runs the existing `gdcheck` and `ptchange` suites in fresh Perl
+processes and checks that each one completes its assertions.
+
 ## 2026-12-09 — reserve ptchange outputs portably
 
 `ptchange` reserves new filenames through exclusive creation and installs
