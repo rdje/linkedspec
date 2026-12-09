@@ -346,13 +346,17 @@ the hook. Required-slot validation still applies to recognized matches.
 The control with an explicit LX return retains its value, and ordered
 matches, minimum failures and completed repetition groups retain theirs.
 
-.2.16.10 owns a separate Perl omission. With `Top::AND{1,2}`,
+.2.16.10 repairs a separate Perl omission. With `Top::AND{1,2}`,
 `LX { print("miss-hook") }` before `/x/ -> Top[0] { set(flag, true) }` and
 `/y/ -> Top[1] { return("action") }`, x returns null at cursor 1 and xyx
-returns `["action"]` at cursor 3. Neither route delivers the authored
-message. `_build_rep_and_acode_variant` drops `lxcode` when constructing
-the repeated handler used by native Get and emitted source. The existing
-`SESSION-STARTUP-READING.27.1` phase and return contract precedes repair.
+returns `["action"]` at cursor 3. Both previously omitted the message.
+`_build_rep_and_acode_variant` now passes `lxcode` to the outer repetition.
+The ordered worker reports a miss to that repetition. Below minimum, `LX`
+can return the rule's value or fall through to a null result. On satisfied
+exhaustion, `EX` can return early. Otherwise `LX` runs before `E`, matching
+the tested Dart and Julia phase order. Maximum and zero-maximum completion
+both reach `E` directly. Native and emitted executions keep the cursor and
+completed-group values when `LX` falls through.
 
 ```bash
 bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/sparse_and_action_slots_perl_regression.t t/trace_generated_nonrep_dispatch.t t/duplicate_regex_slot_identity_perl_contract.t t/repeated_and_falsey_group.t

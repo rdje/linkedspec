@@ -1589,9 +1589,24 @@ Top::AND
 
 Input `x` returns null at cursor 1 and delivers one `miss-hook` event to a
 caller-supplied diagnostic sink. Input `xy` returns `"action"` at cursor 2.
-Regenerate standalone Perl parsers to update their miss branches. Perl's
-repeated AND action handler currently omits the authored `LX` hook. The
-omission is tracked in `JULIA-STARTUP-READING.2.16.10`.
+
+A repeated Perl AND action rule runs `LX` at rule scope when it misses
+its minimum. After satisfying the minimum, an exit before the maximum
+runs `EX`, then `LX`, then `E` as each hook falls through. At the maximum,
+the rule goes directly to `E`.
+
+```spec
+Top::AND{1,2}
+ LX { print("miss-hook") }
+ /x/ -> Top[0] { set(flag, true) }
+ /y/ -> Top[1] { return("action") }
+```
+
+Input `x` returns null at cursor 1 and emits `miss-hook` once. Input `xyx`
+retains the first group's result `["action"]` at cursor 3 and emits the same
+event once. Input `xyxy` reaches the maximum and returns `["action","action"]`
+at cursor 4. An explicit `LX` return supplies the rule value. Regenerate
+standalone Perl parsers to apply these miss branches.
 
 This is an advanced hook. A surprising `LX { ... }` can make a parser look successful when the intended behavior was failure. Document the intent when you use it.
 

@@ -582,8 +582,54 @@ check_finalization('repeated AND E follows a satisfied EX fallthrough', $and_ex_
     $and_action_cases[1],
 ]);
 check_finalization('a repeated AND EX return supplies the rule value before E',
-    "$and_setup$and_local_slots$and_edge_actions EX { return(\"EXIT\") }\n$and_action_end\n",
+    "$and_setup LX { return(\"UNEXPECTED_LX\") }\n$and_local_slots$and_edge_actions EX { return(\"EXIT\") }\n$and_action_end\n",
     [['xy', 'EXIT', 2, \@and_once], $and_action_cases[1]]);
+
+my $ordered_miss_return = <<'SPEC';
+Top::AND{1,2}
+ I { seen = [] }
+ LX { push(seen, "LX"); return([copy(seen), cursor_pos()]) }
+ /x/ -> Top[0] { set(flag, true) }
+ /y/ -> Top[1] { return("action") }
+ EX { push(seen, "EX") }
+ E { push(seen, "E"); return([copy(seen), cursor_pos()]) }
+SPEC
+check_finalization('repeated AND LX returns at rule scope after a miss', $ordered_miss_return, [
+    ['x', [['LX'], 1], 1, [['Top','Top',0,1]]],
+    ['y', [['LX'], 0], 0, []],
+    ['xy', [['EX','LX'], 2], 2, \@and_once],
+    ['xyx', [['EX','LX'], 3], 3, \@and_partial],
+    ['xyxy', [['E'], 4], 4, \@and_twice],
+]);
+(my $ordered_zero_miss = $ordered_miss_return) =~ s/AND\{1,2\}/AND{0,0}/;
+check_finalization('repeated AND at maximum zero enters E before trying a slot',
+    $ordered_zero_miss, [['xy', [['E'], 0], 0, []]]);
+(my $ordered_miss_fallthrough = $ordered_miss_return) =~ s/^ LX \{[^\n]+/ LX { push(seen, "LX") }/m;
+check_finalization('a repeated AND LX falls through to E after a satisfied miss',
+    $ordered_miss_fallthrough, [
+        ['x', undef, 1, [['Top','Top',0,1]]],
+        ['xyx', [['EX','LX','E'], 3], 3, \@and_partial],
+    ]);
+
+subtest 'a repeated AND LX fallthrough keeps minimum and collection results' => sub {
+    my $source = <<'SPEC';
+Top::AND{1,2}
+ LX { print("miss-hook") }
+ /x/ -> Top[0] { set(flag, true) }
+ /y/ -> Top[1] { return("action") }
+SPEC
+    my %context;
+    for my $route (parser_routes($source, \%context)) {
+        for my $case (['x', undef, 1, 1], ['xyx', ['action'], 3, 1], ['xyxy', ['action','action'], 4, 0]) {
+            my ($input, $expected, $cursor, $miss_count) = @$case;
+            my @messages;
+            my $value = $route->[1]->(\$input, {diagnostic_sink => sub { push @messages, $_[0]{message} }});
+            is_deeply($value, $expected, "$route->[0] $input keeps the result");
+            is(pos($input), $cursor, "$route->[0] $input keeps the cursor");
+            is_deeply(\@messages, [('miss-hook') x $miss_count], "$route->[0] $input reports LX once on a miss");
+        }
+    }
+};
 
 my $recognize_repeated_and = <<'SPEC';
 Top:: I {

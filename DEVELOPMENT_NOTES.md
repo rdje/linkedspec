@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — restore rule-level LX in repeated Perl AND actions
+
+The repeated variant retains `LX` in its outer handler. The inner ordered
+worker reports a slot miss separately from its return value. The outer
+handler applies the minimum or exhaustion route and gives an explicit
+`LX` return whole-rule authority. The established recognition outcome and
+completed groups remain available when the hook falls through.
+
 ## 2026-12-09 — preserve caller-owned matching for Perl Default targets
 
 The Perl Default local handler no longer needs `E` to run a scan. Plain

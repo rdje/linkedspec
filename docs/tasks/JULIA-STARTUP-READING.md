@@ -2330,11 +2330,25 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.10`
-  Status: `deferred`
+  Status: `done`
   Goal: Restore an authored LX in Perl repeated AND action handlers.
+  Activation commit: `356d24376af3f1c3985d1b1d85b0effab9b6f6c0`.
+  Verification tier: `focused`
+  Focused checks: Default finalization, repeated AND falsey collection and recognition, and generated repetition trace. Exact Dart and Julia phase replay, book and fresh emitted cases.
+  Canonical trigger: `SESSION-STARTUP-READING.27.3`.
+  Claim verification: none: Exact assertions.
   Dependencies: SESSION-STARTUP-READING.27.1 establishes phase and return authority.
   Priority / scheduling: After the .27.1 phase contract.
   Acceptance: Preserve minimum, cursor, completed values and native/emitted agreement. Exact omission in the mixed-slot Knowledge card.
+  Verification: Three RED groups. All 96 focused groups and three independently emitted book cases pass. Dart and Julia agree with all six phase cases. LX fallthrough keeps minimum failure and completed groups.
+  Commit: `JULIA-STARTUP-READING.2.16.10: restore Perl repeated AND LX`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get and emitted handlers omit the authored LX.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The repeated AND variant drops lxcode.
+  - [x] **FIX** — Run LX at rule scope after minimum failure or qualifying exhaustion.
+  - [x] **ADDRESSED (verified)** — Native and independently emitted parsers pass.
+  - [x] **NO REGRESSION** — Maximum, cursor, recognition and group values pass.
+  - [x] **LOCKSTEP** — Exact book and Knowledge describe the terminal phases.
 
 - ID: `JULIA-STARTUP-READING.2.16.11`
   Status: `deferred`
@@ -3278,42 +3292,8 @@ Source card: `docs/knowledge/julia-mcp-implementation-admission.md`
 
 ## 2026-09-11 — complete admission and dispatch reading at .1.37
 
-Admission305-930 completes the consumer:626 fragments /23,220 baseline-identical
-bytes, SHA76f550580c97f75ebcd560a1980c132c77a8a79e48bb1f16d505419062eaf112.
-Together with dispatch1-645 and stdio1-229, the group reads1,500 fragments
-/54,668 bytes in seven untruncated windows, ordered SHA
-772640d8801fe9ded328f607342886dd284383527fdf5f0397904265f706defb.
-Cumulative credit is37/52 groups,53,925 lines /1,880,598 bytes and53 complete files.
-The stdio suffix remains unread; admission and dispatch are complete.
-
-The twelve ordered admission roles compare all20 capabilities/query cases with
-native payloads, canonical text and frozen digests; exercise raw wire outcomes,
-real registry capacity/expiry, all unavailable states, lower-only policy, late
-cancellation, EOF and hostile I/O sanitation; and check authority/export fences.
-Pre-emission cancellation and injected native failure additionally check source
-markers in their focused stdio/dispatch owners. This slice runs those actual
-consumers too, rather than treating marker presence as execution of their bodies.
-
-Existing binding53/dispatch145/stdio170/admission257 pass625 assertions. Neutral
-transport35/10/10/76 and admission5/5 implementations /6/6 runtimes /141 mutations
-pass; the check-only Julia generator remains byte-fresh at120030 bytes. Finite
-native/MCP identity does not resolve the independent shared budget .82 finding;
-Julia .2.4, startup .36 and all other repairs remain pending. No source, generated
-format, contract or dependency changes; no full backend/canonical gate runs.
-
-```bash
-bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no - <<'JULIA_GROUP37_EXISTING'
-using LinkedSpecJulia,JSON3,Test
-const REPO_ROOT=pwd()
-include("julia/test/mcp_contract_julia_binding_test.jl")
-include("julia/test/mcp_server_julia_dispatch_test.jl")
-include("julia/test/mcp_server_julia_stdio_test.jl")
-include("julia/test/mcp_server_julia_admission_test.jl")
-JULIA_GROUP37_EXISTING
-bash tools/run_python_project_data.sh tools/check_mcp_semantic_transport_contract.py
-bash tools/run_python_project_data.sh tools/check_mcp_implementation_admission.py
-bash tools/run_python_project_data.sh tools/generate_julia_mcp_contract.py
-```
+Julia .1.37 read 1,500 fragments and passed 625 focused assertions. Reading and execution credit remain distinct.
+Exact ranges, digests and commands are in `356d24376af3:docs/tasks/JULIA-STARTUP-READING.md` under this heading.
 
 Source card: `docs/knowledge/julia-mcp-decoded-server.md`
 

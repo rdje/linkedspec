@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `f54a73bcf62ed7879b7b1f32cd8d8668a6cbe82a` — clean activation for Perl bare Default scans.
-- latest_completed_leaf: `SESSION-STARTUP-READING.27.2.9`, subject `SESSION-STARTUP-READING.27.2.9: run bare Perl Default regex scans`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.10` owns the Perl repeated AND LX omission that blocks lifecycle signoff.
+- activation_commit: `356d24376af3f1c3985d1b1d85b0effab9b6f6c0` — clean activation for repeated Perl AND LX.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.10`, subject `JULIA-STARTUP-READING.2.16.10: restore Perl repeated AND LX`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.11` owns child return authority after a positive structural entry selector.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce repeated AND LX through Perl native and emitted handlers, then restore it. Rust .7.4 awaits clearance. Follow up under .80.2.1 by December 9 at 09:00 UTC.
+- next_action: Reverify positive-selector child entry and return behavior before lifecycle signoff. Rust .7.4 awaits clearance. Follow up under .80.2.1 by December 9 at 09:00 UTC.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E, Default finalization, and regex-adjacent E scope. Grouped Julia routes are in `docs/knowledge/julia-semantic-authored-selector-gap.md`. Julia .2.18.2 and .2.16.2 still require canonical receipts. Startup .14.2 owns Perl result isolation and Julia .2.16.10/.11 own repeated Perl LX and child entry. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
+- current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records the repeated LX repair. Julia .2.16.11 owns child entry, .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: LinkedSpec OUT at 00:08 UTC after Rust choice proof (`msg_01a2582158bf74c19d18c9cfb3f08b82`). PGEN queued Rust ordered .7.4 for ten minutes with one Cargo worker (`msg_01a258236d1c76d1950ea4f765cf7b1b`). Wait for an explicit clearance. ARCHOGEN IN until 02:03 UTC at latest (`msg_01a258371e187330a96a0301ab094aa6`). The earlier canonical run ended without a receipt.
 - dependency_reuse: Both warm invocations recompiled after Cargo reported the same missing PGEN JSON parser. Report and private receipts are in `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`. PGEN identifies published repair f04f5b807. .80.2.1 owns RGX adoption and the downstream replay. RGX's bootstrap agreement (`msg_01a2549ca90d72838499266011f5f864`) and future stamp proposal (`msg_01a254c1a8727a01822cc2eda2c812a1`) keep transitive preparation in RGX. The earlier local invalidation remains open.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.

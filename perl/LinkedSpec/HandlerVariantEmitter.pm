@@ -354,6 +354,7 @@ sub _build_rep_and_acode_variant {
         preamble    => $args{preamble} // '',
         lscode      => $args{lscode}   // '',
         lecode      => $args{lecode}   // '',
+        lxcode      => $args{lxcode}   // '',
         excode      => $args{excode}   // '',
         ecode       => $args{ecode}    // '',
         itcode      => $args{itcode}   // '',
@@ -1925,6 +1926,7 @@ sub _emit_rep_and_acode_handler {
         acode_count => $ir->{acode_count},
         lscode      => '',
         lecode      => $lecode,
+        lxcode      => '',
         ecode       => '',
         retain_local_match => 1,
         trace_generated_handler_branches => 0,
@@ -1966,10 +1968,14 @@ sub _emit_rep_and_acode_handler {
     last if (pos($$STRING) // 0) <= $loop_start_pos;
    }
 
-   if ($ccount < $min) { ' . $miss . 'return undef; }
+   if ($ccount < $min) {
+    ' . $miss . $ir->{lxcode} . '
+    return undef;
+   }
    ' . $acceptance . '
    if ($ccount < $max) {
     ' . $ir->{excode} . '
+    ' . $ir->{lxcode} . '
    }
    ' . $ir->{ecode} . '
    ' . $default_result . '
