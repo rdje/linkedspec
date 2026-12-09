@@ -53,7 +53,7 @@ Run it with:
 prove -v -Iperl t/phase0_validation_fuzz.t
 ```
 
-## Numeric comparisons with gdcheck
+## Comparisons and patterns with gdcheck
 
 `perl/gdcheck.pl` compares configured numeric columns on rows with matching unique keys.
 A numeric column description of `1 10` applies a 10 percent tolerance to column index `1`.
@@ -68,6 +68,11 @@ the second with the second, and so on. If the reference has two occurrences and 
 incoming data has one, the second reference row gets a removal mask in every column.
 It remains available for reporting. Unmatched incoming rows are appended in their input
 order with an addition mask in every column. Numeric comparisons run on unique key pairs.
+
+In a `uniquify` configuration, `DEFAULT ".*"` supplies one fallback pattern.
+`DEFAULT` with zero or several quoted patterns exits with status `1` and
+the cardinality diagnostic. A named section such as `Section "one" "two"`
+uses the first pattern for that section.
 
 ```bash
 bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/gdcheck.t

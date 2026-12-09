@@ -73,3 +73,10 @@ rows and receives removal masks at original indices for unmatched
 occurrences. Unmatched incoming rows are copied in their original input
 order with addition masks. The numeric comparison still requires a unique
 pair. Startup .25.2 owns row correspondence. .25.3 retains DEFAULT cardinality.
+
+## December 9 DEFAULT cardinality repair
+
+`checkinfo_uniquify` counts the parsed patterns as array elements. A
+`DEFAULT` row requires one pattern. Zero, two and ten patterns return
+status 1 with the existing diagnostic. A valid DEFAULT uses its sole
+pattern, and a named section uses its first. Startup .25.3 owns focused proof.

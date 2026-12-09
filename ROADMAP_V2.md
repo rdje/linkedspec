@@ -6,6 +6,7 @@ December 9 frontier. Focused checks cover indexed child entry in Dart, Perl and 
 `.24` preserves caller exception state across Perl trace detail callbacks.
 `.25.1` makes `gd_check` use the reference value's magnitude for percentage tolerances.
 `.25.2` marks every unmatched gdcheck row and appends incoming rows in their original order.
+`.25.3` requires exactly one quoted gdcheck DEFAULT pattern.
 
 December 7 frontier. The long-string, fluent edge and function grammar repairs have canonical proof. `SUPPORTING-SOURCE-READING.2.16.2` adopts the published [RGX recursive match fix](docs/upstream/rgx/class-before-recursive-body/README.md) and retires the temporary Rust matcher. Dart `.2.21.1` and Julia `.2.1.1`, `.2.2.1`, `.2.4.1`, `.2.5.1`, `.2.5.3`, `.2.6.1`, `.2.7.1`, `.2.10.1`, `.2.11.1`, `.2.12.1`, `.2.13.1` and `.2.13.3` pass focused checks. `JULIA-STARTUP-READING.2.16.1` follows for mixed regex-slot correlation.
 

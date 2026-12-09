@@ -418,6 +418,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Correct gdcheck tolerance, duplicate-row, and DEFAULT cardinality behavior.
   Dependencies: `.3`/`.4`/`.5`.
   Children: `.25.1`, `.25.2`, `.25.3`
+  Verification: All three implementation leaves pass focused checks. Canonical proof remains at the next push boundary.
 - ID: `SESSION-STARTUP-READING.25.1`
   Status: `done`
   Activation commit: `68c0ebfd475d16d4353ccec0b407c3ab5eb5ad8f`.
@@ -433,29 +434,31 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `done`
   Activation commit: `dc36added18c1416b2177fc57b8cd8e3ca5c27d9`.
   Goal: Process every duplicate-key row when data is added or removed.
-  Acceptance: Lock zero-to-two and two-to-zero duplicate transitions, unequal duplicate counts, stable row
-    correspondence/order, every add/remove mask, and unaffected columns. Preserve existing keyed comparison
-    semantics rather than dropping all but index zero; add focused utility-level regression examples.
+  Acceptance: Ordered duplicate occurrences, exact masks and preserved numeric comparisons.
   Verification tier: `focused`
   Focused checks: Keyed masks, order, duplicate counts, numeric controls and rendered book.
   Canonical trigger: .25 closeout or next push boundary.
   Claim verification: none: Exact keyed comparisons.
-  Verification: RED6. Utility 56 assertions under two hash seeds, syntax and book PASS.
+  Verification: `c288b72a1:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .25.2.
   Commit: `SESSION-STARTUP-READING.25.2: preserve unmatched gdcheck rows`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Duplicate additions and removals lose masks.
-  - [x] **ROOT CAUSE (WHY + WHERE)** perl/gdcheck.pl uses only index zero.
-  - [x] **FIX** Pair occurrences in order and mark unmatched rows.
-  - [x] **ADDRESSED (verified)** `prove -Iperl t/gdcheck.t` PASS.
-  - [x] **NO REGRESSION** Baseline rows, numeric masks and warnings pass.
-  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.25.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `c288b72a1796581b39e1345daa4dc2bc95736b94`.
   Goal: Require exactly one DEFAULT pattern by actual array cardinality.
-  Acceptance: Cover zero, one, two, and more-than-nine authored patterns, consistent diagnostics, and valid
-    non-DEFAULT entries. Replace the decimal-string length test without broadening the configuration grammar.
-  Verification: `pending` — zero and two patterns are accepted because length(@EVAL) tests digit length.
-  Commit: `pending`
+  Acceptance: Cover zero, one, two and ten DEFAULT patterns, exact diagnostics and valid named sections.
+  Verification tier: `focused`
+  Focused checks: Native uniquify exit status and diagnostics, gdcheck controls and rendered book.
+  Canonical trigger: .25 closeout or next push boundary.
+  Claim verification: none: Exact pattern cardinality.
+  Verification: RED4. Utility 66 assertions, syntax, original-byte inverse and book PASS.
+  Commit: `SESSION-STARTUP-READING.25.3: require one gdcheck DEFAULT pattern`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Zero and two DEFAULT patterns pass.
+  - [x] **ROOT CAUSE (WHY + WHERE)** perl/gdcheck.pl counts decimal digits.
+  - [x] **FIX** Compare the number of array elements.
+  - [x] **ADDRESSED (verified)** `prove -Iperl t/gdcheck.t` PASS.
+  - [x] **NO REGRESSION** Valid DEFAULT and named sections.
+  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.26`
   Status: `pending`
   Goal: Make ptchange file IO preserve valid caller filenames and diagnose failed reads/writes.

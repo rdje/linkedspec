@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — use array cardinality for gdcheck DEFAULT
+
+`length(@EVAL)` counted digits in the scalar count. Numeric comparison
+now requires one parsed pattern. Separate Perl processes verify the
+existing exit status and diagnostic for zero, two and ten patterns, and
+check valid DEFAULT and named sections. Four assertions fail on the
+original code. `prove -Iperl t/gdcheck.t` passes all 66 assertions.
+
 ## 2026-12-09 — retain every unmatched row occurrence in gdcheck
 
 Pair each key's rows in occurrence order. The surplus reference indices

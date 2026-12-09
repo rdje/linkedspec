@@ -382,7 +382,7 @@ my %uniquify_info;
   my @EVAL0 = ($secdes =~ /"(.*?)(?!<\\)"/g);
   my @EVAL  = map {s/\\(\(|\)|\\|")/$1/g; $_} @EVAL0; 
 
-  if ($secname eq 'DEFAULT' && length(@EVAL) != 1) {
+  if ($secname eq 'DEFAULT' && @EVAL != 1) {
    print "(a2xhs)(checkinfo-uniquify) -E- 'DEFAULT' should have exactly *one* RE.\n";
    exit 1
   }

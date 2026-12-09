@@ -127,4 +127,31 @@ subtest 'an empty numeric column description is rejected' => sub {
   'configuration emits the existing diagnostic');
 };
 
+subtest 'DEFAULT requires exactly one quoted pattern' => sub {
+ my $program = <<'PERL';
+my ($utility, $description) = @ARGV;
+require $utility;
+my ($section) = $description =~ /^(\S+)/;
+my $patterns = checkinfo_uniquify(['uniquify', [$description]]);
+print defined($patterns->{$section}) ? "$patterns->{$section}\n" : "<undefined>\n";
+PERL
+ my $diagnostic = "(a2xhs)(checkinfo-uniquify) -E- 'DEFAULT' should have exactly *one* RE.\n";
+ for my $case (
+  ['DEFAULT', 1, $diagnostic],
+  ['DEFAULT "one"', 0, "one\n"],
+  ['DEFAULT "one" "two"', 1, $diagnostic],
+  ['DEFAULT ' . join(' ', map { qq{"pattern$_"} } 1 .. 10), 1, $diagnostic],
+  ['Section "one" "two"', 0, "one\n"],
+ ) {
+  my ($description, $expected_status, $expected_output) = @$case;
+  open my $child, '-|', $^X, '-e', $program, "$Bin/../perl/gdcheck.pl", $description
+   or die "cannot run the uniquify parser: $!";
+  my $output = do { local $/; <$child> };
+  close $child;
+  my $status = $? >> 8;
+  is($status, $expected_status, "$description returns the expected status");
+  is($output, $expected_output, "$description returns the expected output");
+ }
+};
+
 done_testing();

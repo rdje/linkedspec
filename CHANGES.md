@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — require one gdcheck DEFAULT pattern
+
+The `uniquify` parser counts quoted DEFAULT patterns. An empty or
+multi-pattern DEFAULT reports the existing error and exits with status 1.
+
 ## 2026-12-09 — mark every unmatched gdcheck row
 
 gdcheck pairs repeated keys in occurrence order and marks all surplus
