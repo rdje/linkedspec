@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — finalize Rust regex choices at their maximum
+
+Rust repeated regex choices run `E` with the final gap at a completed
+maximum. Zero completes before matching and leaves the entire input as the
+tail. Satisfied matcher exhaustion still runs `EX`.
+
 ## 2026-12-09 — finalize Lua ordered regex repetition at its maximum
 
 PUC Lua and LuaJIT run `E` when a repeated regex AND reaches its maximum.

@@ -6,14 +6,15 @@ Align ordered regex repetition with the finalization contract.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.2.10.7.3 runs Lua ordered regex E at zero and positive maxima.
+SESSION-STARTUP-READING.27.2.10.4.4 runs Rust repeated regex choice E at zero and positive maxima.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.2.9 restores bare Perl Default matching while Rust awaits its build slot.
+SESSION-STARTUP-READING.27.2.9 restores bare Perl Default matching while Rust ordered repetition awaits a build slot.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.2.10.4.4 — Finalizes Rust regex choices with E and the correct tail at maximum.
 - SESSION-STARTUP-READING.27.2.10.7.3 — Finalizes ordered regex groups with E at maximum on both Lua ABIs.
 - SESSION-STARTUP-READING.27.2.10.7.2 — Finalizes Julia ordered regex groups with E at maximum.
 - SESSION-STARTUP-READING.27.2.10.7.1 — Finalizes Dart ordered regex groups with E at maximum.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.2.9 restores bare Perl Default matching while Rust aw
 - SESSION-STARTUP-READING.27.2.10.3 — Finalizes repeated Perl choices and reports actual minima.
 - SESSION-STARTUP-READING.27.2.10.2 — Keeps fallback values and reports actual matches.
 - SESSION-STARTUP-READING.27.2.10.1 — Finalizes a single Perl regex choice after its match or miss phases.
-- SESSION-STARTUP-READING.27.2.8 — Runs regex-adjacent E at rule scope after required Perl AND slots.
 
 ## History
 

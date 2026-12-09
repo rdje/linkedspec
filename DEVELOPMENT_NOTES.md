@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — finalize Rust regex choices at their maximum
+
+The native and generated Rust regex-choice loops check the bound before
+matching and install the tail for `E` at the maximum. The zero-cap witness
+used to consume one `x` before `EX`. The exact book source, unflagged
+choices, separate emitted modules and neighboring minimum and blind routes
+pass focused checks. Ordered maximum completion remains separately owned.
+
 ## 2026-12-09 — finalize Lua ordered regex repetition at its maximum
 
 The maximum check includes regex choices and ordered groups. Blind dispatch

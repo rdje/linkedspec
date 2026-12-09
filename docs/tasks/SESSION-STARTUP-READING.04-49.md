@@ -587,7 +587,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Restore regex-adjacent E in Perl OR and repeated modes.
   Acceptance: Test each affected handler. `.27.1` shows OR treating E as a slot action. Preserve repetition minima and phase order.
-  Verification: Perl ordered E, LS, LE and IT and choice E pass focused checks. Ordered EX and Rust choice maximum remain.
+  Verification: Perl ordered E, LS, LE and IT and all choice maxima pass focused checks. Rust ordered maximum remains.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.1`
   Status: `done`
@@ -645,7 +645,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Align repeated-choice exhaustion and maximum exits across runtimes.
   Children: `.27.2.10.4.1`, `.27.2.10.4.2`, `.27.2.10.4.3`, `.27.2.10.4.4`, `.27.2.10.4.5`, `.27.2.10.4.6`.
   Acceptance: Correct exhaustion and bound handling, then reconcile maximum EX placement.
-  Verification: Perl, Dart, Julia and Lua terminal and admitted probes pass. Rust remains.
+  Verification: All five runtimes pass focused choice terminal probes. Canonical verification remains .27.3.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2.10.4.1`
   Status: `done`
@@ -699,10 +699,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Exhaustion, minimum and slot checks pass.
   - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.10.4.4`
-  Status: `pending`
+  Status: `done`
   Goal: Restore Rust repeated regex-choice maximum E and tail.
-  Acceptance: Warm CLI selects EX on `xx-tail` and gives an empty tail at bound 0. Verify current source and both carriers.
-  Commit: `pending`
+  Activation commit: `330e0dd70198d7189e3630bacaacbfb10d375f65`.
+  Verification tier: `focused`
+  Focused checks: Eight Rust choice cases on native and generated-plan routes, thirteen minimum and one blind test, fresh emitted and primary command book cases, and rustfmt.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Run E at positive and zero maxima with the correct tail. Keep EX on satisfied exhaustion. Verify both execution carriers.
+  Verification: Warm CLI and Cargo RED enter EX at maximum two. The zero-cap CLI consumes an `x` before EX. GREEN eight paired cases, fourteen neighboring tests, five emitted and five rebuilt CLI cases. The exact book source agrees with Perl.
+  Commit: `SESSION-STARTUP-READING.27.2.10.4.4: finalize Rust regex choices at maximum`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Rust primary command enters EX at the cap and consumes at zero.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Both regex loops skip the choice entry guard and always run EX.
+  - [x] **FIX** — Check choice bounds before matching and install the E tail at maximum.
+  - [x] **ADDRESSED (verified)** — Native, generated-plan, fresh emitted and rebuilt CLI pass.
+  - [x] **NO REGRESSION** — Exhaustion, minimum failures and blind controls pass.
+  - [x] **LOCKSTEP** — Both book chapters and Knowledge teach the verified boundary.
 - ID: `SESSION-STARTUP-READING.27.2.10.4.5`
   Status: `done`
   Goal: Restore Lua repeated regex-choice maximum E and tail.
@@ -1731,18 +1744,8 @@ The supporting book and tool reading remains credited only at its recorded scope
 Exact path and range evidence is retained in `df88ef856769:docs/tasks/SESSION-STARTUP-READING.04-49.md`
 under this heading.
 #### Resolved questions and remaining ownership
-- `array.length` in the variadic-function example is already supported; the existing variadic-function fact
-  resolves the question. Semantic explain budgets are operation-specific under ADR 0049. Neither becomes a defect.
-- Managed startup-only Julia controls for ordinary, one-interior-empty, and two-interior-empty depot fields
-  yield local depots with optional system depots, always with user_depot_present false. Startup/history and
-  package loading were disabled; exact temporary inputs were cleaned. No home-depot access defect is established.
-- Both baseline and current Git contain exactly thirteen parked `noncore/plugin/*.plg` paths. The existing
-  PPlugin transition card's nineteen-file count is dated June evidence; `.3.2.53` will qualify it and record
-  the current census in that owner. The book's thirteen-file count is correct; enumeration is not plugin reading.
-- Existing lifecycle debt remains linked to ADR 0020 and its original card. No duplicated lifecycle discovery,
-  speculative Julia failure, or new implicit grouped-edge child-call behavior is claimed.
-- MethodExpr's focused control independently confirms three authored values in a distinct returned array,
-  two values through legacy/fixed-arity fallback, an unchanged original list, and rejection below minimum arity.
+The variadic and explain questions are resolved. Plugin census follow-up is owned by .3.2.53 and lifecycle debt by ADR 0020.
+Exact evidence is retained in `330e0dd70198:docs/tasks/SESSION-STARTUP-READING.04-49.md` under this heading.
 #### Supplied-policy comparison evidence
 September donor comparisons were read-only and preserve their scope under .5.
 Exact donor revisions, digests and rechecks are retained in `a3c3a8d6bb14:docs/tasks/SESSION-STARTUP-READING.04-49.md`
@@ -1752,11 +1755,5 @@ Read-only lane drafts remain preparation. Each queued leaf still owns its readin
 Exact draft coverage and local selectors remain in `b38a4f7d7a99:docs/tasks/SESSION-STARTUP-READING.04-49.md`
 under this heading.
 #### Preceding canonical completion
-The unchanged staged candidate for `.3.2.21` completed canonical CI with exit 0 at 2026-09-06 13:58:18 UTC.
-The receipt binds base `ba9a494caa79fdd6fca7833d5bfc1fbce727fc9d` and candidate SHA-256
-`d3dd218a7cbce4742b9bb857f67a54bdaba85ef6c01510ffeb9f1725e83064af`.
-Mandatory checks passed, including both 66/66 CLI environments, Phase 0 1,032 tests, and the complete six-family
-process-locality oracle. Optional environment-selected matrices were unset and skipped normally; no broader
-optional-coverage claim follows. The commit hooks passed all nine doctrines, the post-commit activation pointer
-passed, and the receipt was promoted to `17d3e919118430d4fad0e31d6c1a4a8e2d9dc333`. The brief was cleared to
-zero bytes and Git was clean before activating `.31`; no background job remains.
+.3.2.21 completed mandatory CI and receipt promotion at `17d3e9191184`. Optional matrices were unset.
+Exact evidence is retained in `330e0dd70198:docs/tasks/SESSION-STARTUP-READING.04-49.md` under this heading.

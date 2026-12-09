@@ -55,6 +55,49 @@ fn native_and_generated_value(source: &str, input: &str) -> Value {
     native
 }
 
+#[test]
+fn regex_choice_maximum_runs_end_with_tail() {
+    let bounded = r#"Top::OR{1,2}
+ @capture_gaps
+ -> Part { return("hit") }
+ EX { return(["EX", gap_text()]) }
+ E { return(["E", gap_text()]) }
+Part: /x/
+"#;
+    let zero = bounded.replacen("OR{1,2}", "OR{0,0}", 1);
+    for (source, input, expected) in [
+        (bounded, "x-tail", json!(["EX", "-tail"])),
+        (bounded, "xx-tail", json!(["E", "-tail"])),
+        (bounded, "tail", Value::Null),
+        (zero.as_str(), "xx-tail", json!(["E", "xx-tail"])),
+        (zero.as_str(), "", json!(["E", ""])),
+    ] {
+        assert_eq!(
+            native_and_generated_value(source, input),
+            expected,
+            "{input:?}"
+        );
+    }
+
+    let plain = r#"Top::OR{1,2}
+ /x/
+ EX { return(["EX", cursor_pos()]) }
+ E { return(["E", cursor_pos()]) }
+"#;
+    let zero = plain.replacen("OR{1,2}", "OR{0,0}", 1);
+    for (source, input, expected) in [
+        (plain, "x", json!(["EX", 1])),
+        (plain, "xx", json!(["E", 2])),
+        (zero.as_str(), "xx", json!(["E", 0])),
+    ] {
+        assert_eq!(
+            native_and_generated_value(source, input),
+            expected,
+            "{input:?}"
+        );
+    }
+}
+
 fn generated_plan(compiled: &CompiledSpec) -> Vec<GeneratedRuleSpec> {
     compiled
         .rules

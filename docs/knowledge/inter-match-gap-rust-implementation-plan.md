@@ -27,6 +27,7 @@ answers:
   - "does Rust gap admission change recognition 137 246 58"
   - "what does Rust gap admission change in the rollout mutation ledger"
   - "how can inter match gap capture preserve lists with mixed separators"
+  - "does Rust run E with the final gap at a repeated regex choice maximum"
 date: 2026-09-07
 status: Rust authored, native, reconstructed, descriptor, generated-plan, emitted, primary-command, and private admission roles are signoff-complete under .3.1-.3.5; parent .3 is closed for intended atomic 232
 tags: [capture, segmentation, rust, parser, lifecycle, transaction, generated-source, emitted-source, admission]
@@ -237,3 +238,22 @@ rejects cursor regression before advancing the ordinal. Entry-slot lineage check
 active candidate and target rule. Gap helper values use the immutable source authority for typed spans/text.
 The three adapter unit tests were read, not rerun. Fresh neutral gap proof remains nine complete/zero
 pending, 63 semantic mutations, and public documentation 8 documents/15 denials/10 guards/34 mutations.
+
+## December 9 repeated regex choice completion
+
+`SESSION-STARTUP-READING.27.2.10.4.4` guards the maximum before an ordinary
+regex choice attempt and exposes the final gap to `E` at the maximum.
+On `x-tail`, the documented bounded choice returns `["EX","-tail"]` after
+matcher exhaustion. On `xx-tail`, it returns `["E","-tail"]` at its maximum
+of two. At `{0,0}`, `E` sees the entire input because no choice runs.
+Previously the warm CLI consumed an `x` and returned `["EX","x-tail"]`.
+The focused Rust gap consumer verifies the exact source in native and
+generated-plan execution. The rebuilt primary command and separately
+compiled emitted modules verify the same five gap cases. Rust ordered
+maximum finalization remains owned by `.27.2.10.7.4`.
+
+```bash
+bash tools/run_cargo_local.sh test -j1 --locked --offline \
+  --manifest-path rust/Cargo.toml -p linkedspec-runtime \
+  --test inter_match_gap_capture_contract regex_choice_maximum_runs_end_with_tail
+```

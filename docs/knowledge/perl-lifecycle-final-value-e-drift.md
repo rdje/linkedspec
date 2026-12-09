@@ -74,7 +74,7 @@ At a finite maximum, Perl enters `E` directly. Dart, Julia, Rust and PUC
 Lua all originally entered `EX` in the same probe. ADR 0045 assigns `EX`
 to exhaustion and `E` to the maximum. `.27.2.10.4.2`, `.27.2.10.4.3` and
 `.27.2.10.4.5` restore that route in Dart, Julia and Lua. `.27.2.10.4.4`
-owns the remaining Rust runtime difference.
+restores the same regex-choice route in Rust.
 
 The older Dart and Julia admitted lifecycle fixtures put their event-log
 return in `LX` at maximum one. The direct replay returns an empty
