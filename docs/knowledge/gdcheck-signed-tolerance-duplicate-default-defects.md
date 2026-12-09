@@ -65,3 +65,11 @@ Values outside the interval retain their direction and configured mask.
 The tests cover signed integer and fractional inputs, zero references,
 zero tolerance, exact comparison and rejected empty column descriptions.
 Startup .25.1 owns this repair. .25.2 and .25.3 retain their separate scopes.
+
+## December 9 duplicate row repair
+
+`gd_check` pairs equal keys by occurrence order. The reference keeps its
+rows and receives removal masks at original indices for unmatched
+occurrences. Unmatched incoming rows are copied in their original input
+order with addition masks. The numeric comparison still requires a unique
+pair. Startup .25.2 owns row correspondence. .25.3 retains DEFAULT cardinality.

@@ -60,6 +60,61 @@ subtest 'zero tolerance and exact comparison retain their masks' => sub {
   [[undef, 'different']], 'exact comparison uses the difference mask');
 };
 
+subtest 'added and removed keys retain every occurrence and row mask' => sub {
+ my $config = checkinfo(['checkinfo', [['lineids', ['Sample 0']]]]);
+ my $added = [['same', 11, 'first'], ['other', 7, 'middle'], ['same', 22, 'last']];
+ my $baseline = [];
+ is_deeply(gd_check($config, 'Sample', $baseline, $added),
+  [[[], [], []], [[], [], []], [[], [], []]], 'marks each added column');
+ is_deeply($baseline, $added, 'copies every addition in incoming row order');
+ my ($copied) = grep { $_->[0] eq 'same' } @$baseline;
+ $added->[0][1] = -1;
+ is($copied->[1], 11, 'the baseline receives a copy of the added row');
+
+ my $original = [['same', 11, 'first'], ['keep', 7, 'middle'], ['same', 22, 'last']];
+ my $remaining = [['keep', 7, 'middle']];
+ is_deeply(gd_check($config, 'Sample', $original, $remaining),
+  [[{}, {}, {}], undef, [{}, {}, {}]], 'marks both removals at their original indices');
+ is_deeply($original, [['same', 11, 'first'], ['keep', 7, 'middle'], ['same', 22, 'last']],
+  'removal masks leave the original rows available for reporting');
+};
+
+subtest 'matching duplicate keys keep occurrence order when counts differ' => sub {
+ my $config = checkinfo(['checkinfo', [['lineids', ['Sample 0']]]]);
+ my $baseline = [['same', 11, 'first'], ['keep', 7, 'middle'], ['same', 22, 'second']];
+ my $fewer = [['same', 11, 'first'], ['keep', 7, 'middle']];
+ is_deeply(gd_check($config, 'Sample', $baseline, $fewer),
+  [undef, undef, [{}, {}, {}]], 'only the trailing occurrence is removed');
+ is_deeply($baseline, [['same', 11, 'first'], ['keep', 7, 'middle'], ['same', 22, 'second']],
+  'the baseline retains matched and removed rows');
+
+ my $current = [['same', 11, 'first'], ['keep', 7, 'middle']];
+ my $incoming = [['same', 11, 'first'], ['same', 22, 'second'], ['new', 3, 'new'],
+  ['keep', 7, 'middle'], ['same', 33, 'third']];
+ is_deeply(gd_check($config, 'Sample', $current, $incoming),
+  [undef, undef, [[], [], []], [[], [], []], [[], [], []]],
+  'marks all unmatched incoming rows, including a distinct key');
+ is_deeply($current, [['same', 11, 'first'], ['keep', 7, 'middle'], ['same', 22, 'second'],
+  ['new', 3, 'new'], ['same', 33, 'third']], 'appends unmatched occurrences in incoming order');
+};
+
+subtest 'duplicate keys retain the numeric comparison policy' => sub {
+ my $config = comparison_config('10');
+ my $baseline = [['same', 11], ['unique', 100], ['same', 22]];
+ my $incoming = [['same', 111], ['unique', 125], ['same', 222]];
+ my ($warnings, $masks);
+ {
+  open my $output, '>', \$warnings or die "cannot capture comparison warnings: $!";
+  local *STDOUT = $output;
+  $masks = gd_check($config, 'Sample', $baseline, $incoming);
+ }
+ is_deeply($masks, [undef, [undef, 'above']], 'only the unique matching key gets a numeric mask');
+ like($warnings, qr/LineID \*same\* is \*\*NOT\*\* unique/,
+  'the existing duplicate comparison warning is preserved');
+ is_deeply($baseline, [['same', 11], ['unique', 100], ['same', 22]],
+  'equal duplicate counts leave the baseline unchanged');
+};
+
 subtest 'an empty numeric column description is rejected' => sub {
  my ($message, $config);
  {

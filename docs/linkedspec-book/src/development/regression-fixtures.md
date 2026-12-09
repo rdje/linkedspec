@@ -63,6 +63,12 @@ The percentage uses the magnitude of the reference value. With a reference of
 `0` has a zero-width percentage tolerance. The `-` column option uses the configured
 unequal-value mask for any numeric difference.
 
+For a key that occurs more than once, gdcheck pairs the first occurrence with the first,
+the second with the second, and so on. If the reference has two occurrences and the
+incoming data has one, the second reference row gets a removal mask in every column.
+It remains available for reporting. Unmatched incoming rows are appended in their input
+order with an addition mask in every column. Numeric comparisons run on unique key pairs.
+
 ```bash
 bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/gdcheck.t
 ```

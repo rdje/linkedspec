@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `68c0ebfd475d16d4353ccec0b407c3ab5eb5ad8f` — clean activation for gdcheck signed tolerance.
-- latest_completed_leaf: `SESSION-STARTUP-READING.25.1`, subject `SESSION-STARTUP-READING.25.1: use reference magnitude for gdcheck tolerance`.
-- active_work_unit: `SESSION-STARTUP-READING.25.2` owns gdcheck duplicate row additions and removals.
+- activation_commit: `dc36added18c1416b2177fc57b8cd8e3ca5c27d9` — clean activation for gdcheck duplicate rows.
+- latest_completed_leaf: `SESSION-STARTUP-READING.25.2`, subject `SESSION-STARTUP-READING.25.2: preserve unmatched gdcheck rows`.
+- active_work_unit: `SESSION-STARTUP-READING.25.3` owns gdcheck DEFAULT cardinality.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce gdcheck duplicate additions and removals, then preserve all row masks and order. Check RGX when its candidate is ready. .22.3 retains composed verification, and .2.16.11.3.3 awaits the single-choice decision before lifecycle .27.3.
+- next_action: Verify gdcheck's DEFAULT cardinality and preserve valid non-DEFAULT patterns. Check RGX when its candidate is ready. .22.3 retains composed verification, and .2.16.11.3.3 awaits the single-choice decision before lifecycle .27.3.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
@@ -16,7 +16,7 @@
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: S-expression .3 binds the long-string repair to canonical proof. Lua switch .2.7.2, carrier .2.24.6, shared parity .54.3 and Julia selector .2.23.2 retain separate verification.
 - deferred_verification: Lua .2.7.2, .2.8 even proof leaves through .28, .2.9.2/.2.10.2/.2.11.2/.2.12.2/.2.19.3/.2.20.2/.2.21.2/.2.22.2, .2.28.3/.2.29.3 and .2.32.2 through .2.35.2. Julia2.17.2/2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners; startup54.3/full3.2/51.1 remain.
-- deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
+- deferred_decisions: Single-choice .2.16.11.3.3 requires parity and awaits the exact shared scalar. ReasonBraid parity message `msg_01a25c47631a7ab3ac448ff9842688ab` was acknowledged by `msg_01a25c4d74d574d297f1f4440480dd59`. Hard cap receipt, Mixed2.12.4 and Entry3.2.3.1 retain their prior owners.
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.

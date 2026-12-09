@@ -422,30 +422,33 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `done`
   Activation commit: `68c0ebfd475d16d4353ccec0b407c3ab5eb5ad8f`.
   Goal: Compare signed values using the intended nonnegative tolerance magnitude.
-  Acceptance: Lock equal negative values and values within tolerance beside positive twins; cover zero,
-    tolerance boundaries, rejected invalid configuration, exact masks, and existing comparison operators.
-    Preserve the configured meaning of tolerance and document the resolved signed-value examples.
+  Acceptance: Signed boundaries, zero, invalid configuration, exact masks and worked book examples.
   Verification tier: `focused`
   Focused checks: gd_check and numeric column configuration through the utility, plus rendered book.
   Canonical trigger: .25 closeout or next push boundary.
   Claim verification: none: Exact comparison masks.
-  Verification: RED6. Utility 44 assertions, syntax, original-byte inverse and book PASS.
+  Verification: `dc36added:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .25.1.
   Commit: `SESSION-STARTUP-READING.25.1: use reference magnitude for gdcheck tolerance`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Equal negative values receive a below mask.
-  - [x] **ROOT CAUSE (WHY + WHERE)** Signed margin in perl/gdcheck.pl.
-  - [x] **FIX** Compute percentage from the reference magnitude.
-  - [x] **ADDRESSED (verified)** `prove -Iperl t/gdcheck.t` PASS.
-  - [x] **NO REGRESSION** Exact, zero and outside-range masks.
-  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.25.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `dc36added18c1416b2177fc57b8cd8e3ca5c27d9`.
   Goal: Process every duplicate-key row when data is added or removed.
   Acceptance: Lock zero-to-two and two-to-zero duplicate transitions, unequal duplicate counts, stable row
     correspondence/order, every add/remove mask, and unaffected columns. Preserve existing keyed comparison
     semantics rather than dropping all but index zero; add focused utility-level regression examples.
-  Verification: `pending` — addition/removal currently uses only each key's first indexed row.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Keyed masks, order, duplicate counts, numeric controls and rendered book.
+  Canonical trigger: .25 closeout or next push boundary.
+  Claim verification: none: Exact keyed comparisons.
+  Verification: RED6. Utility 56 assertions under two hash seeds, syntax and book PASS.
+  Commit: `SESSION-STARTUP-READING.25.2: preserve unmatched gdcheck rows`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Duplicate additions and removals lose masks.
+  - [x] **ROOT CAUSE (WHY + WHERE)** perl/gdcheck.pl uses only index zero.
+  - [x] **FIX** Pair occurrences in order and mark unmatched rows.
+  - [x] **ADDRESSED (verified)** `prove -Iperl t/gdcheck.t` PASS.
+  - [x] **NO REGRESSION** Baseline rows, numeric masks and warnings pass.
+  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.25.3`
   Status: `pending`
   Goal: Require exactly one DEFAULT pattern by actual array cardinality.

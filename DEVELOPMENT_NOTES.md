@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — retain every unmatched row occurrence in gdcheck
+
+Pair each key's rows in occurrence order. The surplus reference indices
+receive removal masks, and surplus incoming indices are sorted before
+copying those rows to the reference. Numeric comparisons continue to
+require unique key pairs. Six assertions fail on the original code.
+`prove -Iperl t/gdcheck.t` passes 56 assertions, including the signed
+tolerance controls and exact masks in both directions.
+
 ## 2026-12-09 — compare against the magnitude of the reference value
 
 The legacy numeric checker used a signed reference to compute the

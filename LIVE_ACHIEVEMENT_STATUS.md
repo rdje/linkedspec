@@ -6,14 +6,15 @@ Repair tracked Perl runtime and tool behavior.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.25.1 applies percentage tolerance to the magnitude of the reference value.
+SESSION-STARTUP-READING.25.2 preserves every unmatched gdcheck row and its masks.
 
 ## Next Action
 
-SESSION-STARTUP-READING.25.2 owns gdcheck duplicate rows. .22.3 retains composed semantic verification and .80.2.1 retains RGX release replay.
+SESSION-STARTUP-READING.25.3 owns gdcheck DEFAULT cardinality. .22.3 retains composed semantic verification and .80.2.1 retains RGX release replay.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.25.2 — Preserves duplicate occurrences and masks in stable row order.
 - SESSION-STARTUP-READING.25.1 — Uses the reference magnitude for signed numeric tolerances.
 - SESSION-STARTUP-READING.24 — Preserves exception state while evaluating lazy trace details.
 - SESSION-STARTUP-READING.23 — Preserves native compilation diagnostics and verified dependency explanations.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.25.2 owns gdcheck duplicate rows. .22.3 retains composed
 - JULIA-STARTUP-READING.2.16.11.3.2 — Keeps empty Perl child edges out of repeated result collections.
 - JULIA-STARTUP-READING.2.16.11.3.1 — Retains Julia's first selected child slot and its gap and SDK evidence.
 - JULIA-STARTUP-READING.2.16.11.2.3 — Matches the initial Perl single-choice child slot and preserves lifecycle authority.
-- JULIA-STARTUP-READING.2.16.11.2.2 — Commits the gap and preserves the selected repeated child slot.
 
 ## History
 

@@ -3,6 +3,7 @@ December 9 frontier. Focused checks cover indexed child entry in Dart, Perl and 
 `SESSION-STARTUP-READING.23` preserves the compiler's actual failing rule and dependency evidence in Perl semantic queries.
 `.24` preserves caller exception state across Perl trace detail callbacks.
 `.25.1` makes `gd_check` use the reference value's magnitude for percentage tolerances.
+`.25.2` marks every unmatched gdcheck row and appends incoming rows in their original order.
 
 December 7 frontier. Long quoted strings, fluent edge diagnostics and the self-hosted function grammar pass canonical verification. LinkedSpec adopts the published [RGX recursive match fix](docs/upstream/rgx/class-before-recursive-body/README.md) and retires Rust's temporary split matcher. Dart native query rejection and Julia switch, callable selector, `input_slice`, bounds, selected-slot mode, staged option, observer error, recognition preflight, progressive identity and MCP pattern repairs pass focused checks. Julia mixed regex-slot correlation is next.
 

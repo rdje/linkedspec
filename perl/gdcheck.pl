@@ -12,15 +12,7 @@ my $numre=qr/^-?\d+(?:\.\d+)?$/o;
 
  my $joinstr = $checkinfo->{joinstring}{$cursection} || '_';
  
- # We need to precisely handle the case where multiple LOF line share the
- # same Primary KEY, i.e, Line ID.
- #
- # When Removing/Adding, All lines w/ the same Primary Key should be remove
- # and not anly one of them
- #
- # We will compare a line between DATA0 et DATA1 ONLY and ONLY if that line 
- # DOES NOT share its lineID, with others.
- #
+ # Keep every row index for each key. Numeric comparisons use unique pairs.
  my %lid2pathset;
  my %idset_unique;
  my @idx;
@@ -43,23 +35,25 @@ my $numre=qr/^-?\d+(?:\.\d+)?$/o;
   }
  }
 
- # split identifiers into *common*, *data0* only and *data1* only subsets.
- my %subset;
- foreach my $curid (keys %idset_unique) {
-  if (exists $idx[1]{$curid} && exists $idx[0]{$curid}) {
-   $subset{common}{$curid} = 1;
-  } elsif (! exists $idx[1]{$curid} && exists $idx[0]{$curid}) {
-   $subset{data0}{$curid} = 1;
-  } else {
-   $subset{data1}{$curid} = 1;
-  }
+ # Match occurrences of each key in their input order.
+ my %common_ids;
+ my (@removed_rows, @added_rows);
+ foreach my $id (keys %idset_unique) {
+  my $reference_rows = $idx[0]{$id} || [];
+  my $incoming_rows = $idx[1]{$id} || [];
+  my $reference_count = @$reference_rows;
+  my $incoming_count = @$incoming_rows;
+  my $matched = $reference_count < $incoming_count ? $reference_count : $incoming_count;
+  $common_ids{$id} = 1 if $matched;
+  push @removed_rows, @{$reference_rows}[$matched .. $#$reference_rows];
+  push @added_rows, @{$incoming_rows}[$matched .. $#$incoming_rows];
  }
 
  # Check will be performed only if $cursection has a *numbers* entry
  if (exists $checkinfo->{numbers}{$cursection}) {
   # Only the *common* IDs may have some of their columns checked.
   my @chknum_colist = keys %{$checkinfo->{numbers}{$cursection}};
-  foreach my $cid (keys %{$subset{common}}) {
+  foreach my $cid (keys %common_ids) {
 
    # A given lineID SHOULD be associated to ONLY one Line in EACH data0/data1
    # for the Check to make sense
@@ -115,42 +109,13 @@ my $numre=qr/^-?\d+(?:\.\d+)?$/o;
  }
 
 
- # $subset{data0} lines need to be removed from $data0 in order to get $data1.
- #
- # Of course all lines SHOULD have the same number of columns.
- # for the following instruction to be ok.
- # 
- # Check if the reference data is not empty
- if (exists $$data0[0]) {
-  my $maxcol = scalar(@{$$data0[0]}) -1;
-  foreach my $lid (keys %{$subset{data0}}) {
-   # get the line index in $data0.
-   my $lindex = $idx[0]{$lid}[0];
-
-   # All lines having the same LineID will be removed
-   #
-   # All columns on that line should have a *removed* mask.
-   foreach (0 .. $maxcol) {$gd_msks[$lindex][$_] = {}}; # $checkinfo->{diff}{removed}
-  }
+ # Mark removals at their original indices and append additions in incoming order.
+ foreach my $index (@removed_rows) {
+  $gd_msks[$index] = [map { {} } @{$data0->[$index]}];
  }
-
- # $subset{data1} lines need to be added to $data0 in order to get $data1.
- #
- # Of course all lines SHOULD in both $data0 and $data1 should have the same 
- # number of columns for the following to apply.
- foreach my $lid (keys %{$subset{data1}}) {
-  # get the line index in $data1.
-  my $lindex = $idx[1]{$lid}[0];
-
-  # Get the array at $lindex in $data1 and push it as a reference
-  # into $data0. Added lines will appear at the bottom of $data0.
-  push @$data0, [@{$$data1[$lindex]}];
-
-  # All columns on that line should have a *added* mask.
-  # All lines having the same LineID will be added
-  #
-  my $maxindex=@{$$data0[0]} - 1;
-  foreach (0 .. $maxindex) {$gd_msks[$#$data0][$_] = []}; # $checkinfo->{diff}{added}
+ foreach my $index (sort { $a <=> $b } @added_rows) {
+  push @$data0, [@{$data1->[$index]}];
+  $gd_msks[$#$data0] = [map { [] } @{$data0->[-1]}];
  }
 
  return [@gd_msks]
