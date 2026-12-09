@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — commit Perl gaps for structural child selections
+
+The repeated choice uses the same positive entry matcher with gap capture.
+A structural hit installs the gap span and commits the usual boundary.
+A selected action also attaches its outgoing slot provenance.
+
 ## 2026-12-09 — retain the action order in emitted Perl choice slot maps
 
 The generated dependency slot map expands sparse local rows only for ordered

@@ -40,7 +40,7 @@ sub set_phase {
 }
 
 sub install_candidate {
- my ($descr, $string_ref, $minfo, $rule) = @_;
+ my ($descr, $string_ref, $minfo, $rule, $structural_entry) = @_;
  my $guard = LinkedSpec::RecognitionTransactionRuntime::_current_guard(
   $descr, $string_ref, $rule,
  );
@@ -73,6 +73,9 @@ sub install_candidate {
  };
  $guard->{gap_selected_match_end} = $match_end;
  $guard->{gap_phase} = 'selection';
+
+ # The gap is available for any accepted slot. Only actions own entry-slot provenance.
+ return 1 if $structural_entry;
 
  my $slot = _selected_slot_record($descr, $rule, $minfo);
  $minfo->{$ENTRY_SLOT_KEY} = {

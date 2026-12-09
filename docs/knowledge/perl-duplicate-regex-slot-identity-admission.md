@@ -45,8 +45,8 @@ including gap capture. It expands sparse local rows for ordered handlers.
 On `b`, the sole action for `Top[second]` sees slot 1 in both native and
 emitted execution. `JULIA-STARTUP-READING.2.16.11.2.4` owns this repair.
 
-An unflagged Perl repeated choice uses a positive caller selector for its
-first attempt. Later attempts use the choice plan. The semantic index admits
+Perl repeated choice uses a positive caller selector for its first attempt,
+including when the child captures gaps. Later attempts use the choice plan. The semantic index admits
 a genuine structural match from the positive entry or from a local-only
 catalogue and rejects selections when the maximum is zero. See
 [[rust-semantic-runtime-observation]] for the cross-runtime observations.

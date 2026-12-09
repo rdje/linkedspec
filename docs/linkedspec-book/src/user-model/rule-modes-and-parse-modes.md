@@ -34,8 +34,9 @@ AND mode are blind; bare targets in the default mode select action slots.
 Entry markers do not change these rules. Blind indexes and indexed bare AND
 targets remain invalid.
 
-In Dart and in Perl repeated choices without `@capture_gaps`, a positive entry
-selector controls the first attempt when the caller enters the target with `call`.
+In Dart and Perl, a positive entry selector controls the first repeated choice
+attempt when the caller enters the target with `call`. This also applies when
+the target uses `@capture_gaps`.
 
 ```spec
 Top::|

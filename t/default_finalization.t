@@ -390,6 +390,45 @@ SPEC
 check_finalization('sparse gap-enabled choice selects the same slot and prefix', $sparse_gap_choice,
     [['-b', [['b', '-']], 2, [['Top', 'Top', 1, 2]]]]);
 
+my $gap_choice_child = <<'SPEC';
+Top::|
+ -> Child[second] { return(call(Child)) }
+Child:OR{1}
+ @capture_gaps
+ I { seen = [] }
+ LS { push(seen, [gap_kind(), gap_text(), gap_span()]) }
+ /a/
+ second=/b/
+ -> Child[0] { push(seen, "action") }
+ EX { return("unexpected-ex") }
+ E { return([copy(seen), gap_kind(), gap_text(), gap_span()]) }
+SPEC
+my $gap_span = sub { +{source_id => 'input', start => $_[0], end => $_[1], provenance => 'gap'} };
+check_finalization('a gap-enabled child accepts and commits its structural entry', $gap_choice_child, [
+    ['bb!', [[['prefix', '', $gap_span->(1, 1)]], 'tail', '!', $gap_span->(2, 3)], 2, $child_entry_slots],
+    ['bzb!', [[['prefix', 'z', $gap_span->(1, 2)]], 'tail', '!', $gap_span->(3, 4)], 3,
+        [['Top', 'Child', 1, 1], ['Child', 'Child', 1, 3]]],
+    ['ba!', undef, 1, [['Top', 'Child', 1, 1]]],
+]);
+
+(my $later_gap_choice = $gap_choice_child) =~ s/Child:OR\{1\}/Child:OR{2}/;
+check_finalization('a later choice retains the gap after a structural entry', $later_gap_choice, [
+    ['bzb?a!', [[['prefix', 'z', $gap_span->(1, 2)], ['interstitial', '?', $gap_span->(3, 4)], 'action'],
+        'tail', '!', $gap_span->(5, 6)], 5,
+        [['Top', 'Child', 1, 1], ['Child', 'Child', 1, 3], ['Child', 'Child', 0, 5]]],
+]);
+
+(my $selected_gap_choice = $gap_choice_child) =~ s/-> Child\[0\]/-> Child[second]/;
+check_finalization('a pinned gap-enabled action runs only for its own slot', $selected_gap_choice, [
+    ['bzb!', [[['prefix', 'z', $gap_span->(1, 2)], 'action'], 'tail', '!', $gap_span->(3, 4)], 3,
+        [['Top', 'Child', 1, 1], ['Child', 'Child', 1, 3]]],
+]);
+
+(my $zero_gap_choice = $gap_choice_child) =~ s/Child:OR\{1\}/Child:OR{0,0}/;
+check_finalization('a zero child maximum leaves a complete gap tail', $zero_gap_choice, [
+    ['bb!', [[], 'tail', 'b!', $gap_span->(1, 3)], 1, [['Top', 'Child', 1, 1]]],
+]);
+
 my $local_zero_width = <<'SPEC';
 Top::
  /x?/

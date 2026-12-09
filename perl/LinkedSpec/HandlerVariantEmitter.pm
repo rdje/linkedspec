@@ -2043,9 +2043,12 @@ sub _emit_rep_acode_handler {
         ? 'LinkedSpec::InterMatchGapRuntime::install_tail($descr, $STRING, '
             . _quote_perl_string($label) . ', "E");'
         : '';
+    my $structural_entry_arg = $ir->{entry_regexes}
+        ? ', $LINDEX == ' . scalar(@{$ir->{acodes_ref}})
+        : '';
     my $gap_candidate = $ir->{capture_gaps}
         ? 'LinkedSpec::InterMatchGapRuntime::install_candidate($descr, $STRING, $minfo, '
-            . _quote_perl_string($label) . ');'
+            . _quote_perl_string($label) . $structural_entry_arg . ');'
         : '';
     my $gap_ls = $ir->{capture_gaps}
         ? 'LinkedSpec::InterMatchGapRuntime::set_phase($descr, $STRING, '

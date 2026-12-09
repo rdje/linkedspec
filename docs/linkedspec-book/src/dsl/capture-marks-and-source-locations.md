@@ -1235,6 +1235,31 @@ Keep the unadorned `List::` header with this example's `LX` finalizer. An explic
 termination and does not run this default-loop finalizer. The executable readiness suite checks the exact fence
 above on native and freshly emitted Perl, including empty input and the Unicode example.
 
+### Indexed child choices with gap capture
+
+In Perl, the child's first repeated choice can use its incoming named or
+numeric selector. Its own gap starts at child entry, after the caller's match.
+
+```spec
+Top::|
+ -> Child[second] { return(call(Child)) }
+Child:OR{1}
+ @capture_gaps
+ I { before = [] }
+ LS { before = [gap_kind(), gap_text()] }
+ /a/
+ second=/b/
+ -> Child[0] { return("other") }
+ E { return([copy(before), gap_kind(), gap_text(), cursor_pos()]) }
+```
+
+On `bzb!`, the parent selects the first `b` and `Child` matches its second
+slot at cursor 3. `LS` reads the prefix `z`. After the gap commits, `E` reads
+the tail `!`. The result is `[["prefix", "z"], "tail", "!", 3]`.
+With a higher maximum, later choices resume the outgoing action plan and
+the committed match starts the next interstitial gap. Regenerate standalone
+Perl parsers to apply this repair.
+
 Static diagnostics reject invalid or duplicate slot names, unknown/out-of-range/malformed selectors, duplicate
 or ineligible `@capture_gaps`, and conflicts with anonymous legacy markers. Reading a gap accessor outside its
 candidate or terminal phase raises `gap_capture_context_unavailable` with rule, source, invocation, phase, and

@@ -842,7 +842,7 @@ subtest 'shared source lines retain each compiled regex occurrence' => sub {
  }
 };
 
-subtest 'unflagged repeated choice admits its structural child entry' => sub {
+subtest 'repeated choice admits its structural child entry' => sub {
  my $spec = <<'SPEC';
 Top::|
  -> Child[1] { return(call(Child)) }
@@ -889,6 +889,18 @@ SPEC
   'exit', 'the action-free child reaches its finalizer');
  $derived = eval { $local_index->with_execution_observation(\@local_events) };
  ok($derived, 'the derived index accepts the local catalogue after the pinned match') or diag($@);
+
+ (my $gap_spec = $spec) =~ s/Child:OR\n/Child:OR\n \@capture_gaps\n/;
+ my $gap_index = LinkedSpec::semantic_index(
+  \$gap_spec, logical_name => 'gap-child-entry.spec', source_detail_ceiling => 'text',
+ );
+ my $gap_parser = LinkedSpec::Get(\$gap_spec);
+ my $gap_input = 'bzb!';
+ my @gap_events;
+ is($gap_parser->(\$gap_input, {semantic_observation_sink => sub { push @gap_events, $_[0] }}),
+  'exit', 'the gap-enabled child accepts its pinned slot');
+ $derived = eval { $gap_index->with_execution_observation(\@gap_events) };
+ ok($derived, 'the derived index accepts the gap-enabled structural entry') or diag($@);
 
  (my $zero_spec = $spec) =~ s/Child:OR/Child:OR{0,0}/;
  for my $action_free (0, 1) {

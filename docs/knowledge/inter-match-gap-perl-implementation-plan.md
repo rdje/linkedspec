@@ -52,6 +52,15 @@ end before advancing the gap cursor. Entry-slot reads require the active parent 
 and selected target rule. Gap span reads detach their record; gap text uses the source-location owner. These
 source facts preserve the architecture; this checkpoint does not promote a facade, schema, or capability.
 
+## December 9 indexed repeated child entry
+
+`JULIA-STARTUP-READING.2.16.11.2.2` applies the incoming positive selector
+before the flagged child's first `LS`. A structural hit still installs and
+commits the gap candidate. An actual selected action supplies any outgoing
+`entry_slot()` provenance. The accepted match advances the gap boundary for
+the next interstitial span or `E` tail. The default-finalization, gap-contract
+and semantic-observation Perl tests cover loaded and emitted execution.
+
 ## Verified baseline
 
 At the `.2.0` baseline, Perl descriptors resolved `Rule` to slot zero and `Rule[N]` to the written numeric slot,

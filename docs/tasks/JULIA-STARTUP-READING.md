@@ -2405,10 +2405,25 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge record the supported routes.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.2.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `850af7907dc117dde4c45a8d2e89041ffe633dc2`.
+  Verification tier: `focused`
+  Focused checks: Default finalization, Perl gap capture and SDK observations, standalone book execution, render and exact CHANGES rollover.
+  Canonical trigger: `SESSION-STARTUP-READING.27.3`.
+  Claim verification: none: Exact behavior and archive assertions.
   Goal: Preserve a Perl repeated child entry through gap capture.
   Dependencies: `.2.16.11.2.4` corrects the emitted slot map used by gap selection.
-  Evidence: On bb!, the flagged child returns null before selecting its positive entry. Verify the matched slot and committed tail.
+  Evidence: At activation on bb!, the flagged child returned null before selecting its positive entry.
+  Acceptance: Preserve the selected child regex, real action ownership, prefix/interstitial/tail spans, zero bounds and SDK evidence.
+  Verification: Two native/emitted regression subtests failed on the activation revision. 335 focused tests, the standalone book case and archive 4917 reconstruction pass.
+  Commit: `JULIA-STARTUP-READING.2.16.11.2.2: preserve Perl child selection with gap capture`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get and emitted execution skip the incoming slot on bb!.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The flagged variant bypasses the entry matcher and gap selection assumes an action row.
+  - [x] **FIX** — Select the first entry and commit its gap with action provenance only for an action.
+  - [x] **ADDRESSED (verified)** — Native, standalone and SDK routes pass.
+  - [x] **NO REGRESSION** — Later choices, gap boundaries, missing slots and zero bounds pass.
+  - [x] **LOCKSTEP** — Book and Knowledge document the gap example.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.2.3`
   Status: `pending`
@@ -3032,7 +3047,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.11.2.2` | `pending` | Preserve the first selected child slot through gap capture. |
+| 1 | `JULIA-STARTUP-READING.2.16.11.2.3` | `pending` | Preserve the incoming positive selector in a Perl single choice. |
 
 ## Decisions
 
@@ -3069,6 +3084,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - Source repairs retain startup prerequisites; those dependencies do not block source reading.
 
 ## Verification Log
+
+- `2026-12-09` .2.16.11.2.2: Two RED subtests, 335 focused GREEN and exact native/generated gap evidence. Archive 4917 reconstructs 210 clean-source lines byte for byte.
 
 - `2026-12-09` .2.16.11.2.4: Five emitted RED cases, 343 focused tests and the exact standalone sparse-choice book case. Ordered and gap controls pass.
 
@@ -3136,9 +3153,9 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 - `2026-09-11` .1.30: Julia reached 30/52 reading groups. Exact verification is in `fa9fbbf749ed:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.29: Julia .1.29 completes SemanticStaticProjection and SourceEmitter and reads spec/Ast1-101: 29/52 groups, 41,925 fragments /1,469,930 bytes and thirty-seven complete files. Fresh emitter65/semantic389 and seven selector controls99 assertions pass. Regex/action/label-substring decoys make typed unindexed edges report indexed metadata and selects_regex relations; Julia .2.18 owns typed projection and supported-route/public repair. Both neutral semantic6/20/128 and generated-source checks pass. All prior repairs, source, history and ADR0115 controls remain. Julia .1.30 is next; no full component/canonical gate or dependency build.
+- `2026-09-11` .1.29: Julia reached 29/52 reading groups. Exact verification is in `850af7907dc1:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.28: Julia .1.28 completes SemanticQuery and SemanticRuntimeProjection and reads SemanticStaticProjection1-954: 28/52 groups, 40,425 fragments /1,419,791 bytes and thirty-five complete files. Fresh semantic1,286 and diagnostic67 assertions pass. Valid mixed parent/structural slot order can reject semantic construction; single-rule or unused-function sources omit entry explanations. Julia .2.16/.2.17 own separate implementation and public proof. Missing-rule and out-of-range-slot diagnostics remain distinct under startup .23. Neutral semantic6/20/128 passes. All prior repairs, source, history and ADR0115 controls remain. Julia .1.29 is next; no full component/canonical gate or dependency build.
+- `2026-09-11` .1.28: Julia reached 28/52 reading groups. Exact verification is in `850af7907dc1:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
 - `2026-09-11` .1.27: Julia .1.27 completes SemanticIndex and reads SemanticQuery1-1370: 27/52 groups, 38,925 fragments /1,368,638 bytes and thirty-three complete files. Fresh semantic1,063 and budget26 assertions pass; six full Julia/neutral responses agree while exposing explain relation/depth overruns and a premature page-budget warning. Shared startup .82.1-.82.4 own contract expectations, neutral repair, bounded backend implementation and transport/public proof. Neutral semantic6/20/128 passes. All prior repairs, source, history and ADR0115 controls remain. Julia .1.28 is next; no full component/canonical gate or dependency build.
 
@@ -3180,6 +3197,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - `2026-09-11`: Startup .3.5.0 independently reconstructs all 95 baseline-identical paths,52 groups,146 ranges and every byte once; all child bounds/digests pass. No physical-reading credit.
 
 ## Commit Log
+
+- `2026-12-09` .2.16.11.2.2: Preserve indexed repeated child entry through gap capture.
 
 - `2026-12-09` .2.16.11.2.4: Preserve emitted sparse choice slot identity.
 

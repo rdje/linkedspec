@@ -6,14 +6,15 @@ Align local matching and lifecycle behavior with the finalization contract.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.11.2.4 preserves the selected slot in emitted sparse Perl choices.
+JULIA-STARTUP-READING.2.16.11.2.2 preserves an indexed repeated child selection through Perl gap capture.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.11.2.2 preserves the first repeated child selection with gap capture.
+JULIA-STARTUP-READING.2.16.11.2.3 preserves the incoming selector in Perl single choice.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.11.2.2 — Commits the gap and preserves the selected repeated child slot.
 - JULIA-STARTUP-READING.2.16.11.2.4 — Preserves exact sparse choice slot and selector provenance in emitted Perl.
 - JULIA-STARTUP-READING.2.16.11.2.1 — Retains the first Perl repeated child selector and its SDK evidence.
 - JULIA-STARTUP-READING.2.16.11.1 — Retains the first Dart repeated child selector and its observed slot.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.11.2.2 preserves the first repeated child selection w
 - SESSION-STARTUP-READING.27.2.10.5 — Finalizes repeated Perl AND at rule scope in native and emitted execution.
 - SESSION-STARTUP-READING.27.2.10.4.6 — Verifies the Dart and Julia admitted maximum lifecycle fixtures.
 - SESSION-STARTUP-READING.27.2.10.4.5 — Finalizes both Lua ABIs with E at maximum.
-- SESSION-STARTUP-READING.27.2.10.4.3 — Finalizes Julia repeated regex choices with E at maximum.
 
 ## History
 

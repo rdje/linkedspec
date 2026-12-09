@@ -572,7 +572,7 @@ sub compile_spec_entry {
    or_rule_end => $or_rule_end,
    or_local_regexes => $structural_lifecycle && $or_rule_end ? \@REs : undef,
    rep_local_regexes => $rep_local_regexes,
-   rep_entry_regexes => $repeated_choice && !$capture_gaps && @REs > 1 ? \@REs : undef,
+   rep_entry_regexes => $repeated_choice && @REs > 1 ? \@REs : undef,
    recognition_shapes => \%recognition_shapes,
   );
   my $variants = _build_handler_variants(
