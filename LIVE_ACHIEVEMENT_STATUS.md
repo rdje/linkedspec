@@ -6,14 +6,15 @@ Align semantic call records with their authored actions and rule ownership.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.22.1 identifies the rule-only call records and affected frozen fixtures.
+REPO-HYGIENE.35 retires 37 idle older review renders and preserves the current review.
 
 ## Next Action
 
-SESSION-STARTUP-READING.22.2 begins with exact rule-only call expectations for the affected semantic fixtures.
+SESSION-STARTUP-READING.80.2.1 records RGX’s acknowledgement and release follow-up before .22.2 begins the rule-only call repair.
 
 ## Recent Completions
 
+- REPO-HYGIENE.35 — Verifies disposal of 37 superseded book renders.
 - SESSION-STARTUP-READING.22.1 — Reproduces empty rule-only calls and bounds the frozen fixture impact.
 - JULIA-STARTUP-READING.2.15.1 — Correlates Julia call and binding source with the parsed action.
 - SESSION-STARTUP-READING.27.2.10.7.4 — Runs E at the Rust ordered maximum, including a one-slot zero bound.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.22.2 begins with exact rule-only call expectations for t
 - SESSION-STARTUP-READING.27.2.10.4.4 — Finalizes Rust regex choices with E and the correct tail at maximum.
 - SESSION-STARTUP-READING.27.2.10.7.3 — Finalizes ordered regex groups with E at maximum on both Lua ABIs.
 - SESSION-STARTUP-READING.27.2.10.7.2 — Finalizes Julia ordered regex groups with E at maximum.
-- SESSION-STARTUP-READING.27.2.10.7.1 — Finalizes Dart ordered regex groups with E at maximum.
 
 ## History
 

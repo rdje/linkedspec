@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — verify review render disposal
+
+The held-file control rejects an open index. The checked plan removes 37
+superseded renders and confirms unchanged sibling inventories for 11 parents.
+The Rust target census found 273 incremental .bin files in the warm cache,
+which remains available. The retained review index passes its hash check.
+
 ## 2026-12-09 — scope neutral rule-call projection changes
 
 All six public routes agree on the rule-only and unused-function pair.
