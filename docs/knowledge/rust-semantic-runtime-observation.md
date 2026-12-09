@@ -19,6 +19,7 @@ answers:
   - "does failed Rust execution emit a completed semantic result"
   - "when does Rust emit the entry result relative to staged AST enrichment"
   - "is Rust semantic introspection admitted after runtime observations"
+  - "does a Perl repeated edge with no body collect the child result"
 date: 2026-09-08
 status: current exact runtime observation/query surface; subsequently composed into admitted Rust surface
 tags: [rust, semantic-introspection, runtime, observation, immutability, generated-source, trace, diagnostics]
@@ -174,8 +175,16 @@ result null in Dart and Rust. The explicit `return(call(Child))` produces
 in the explicit form. `.2.16.11.3.1` repairs Julia's index forwarding.
 After the repair, both Julia routes reach cursor 2. The empty edge returns
 null and the explicit return produces `"exit"`.
-`.2.16.11.3.2` owns Perl's discarded repeated result placeholder and
 `.2.16.11.3.3` owns the empty single-choice result contract.
+
+`.2.16.11.3.2` carries Perl's entry-only action ordinals into the repeated
+choice handler. A selected empty edge calls its child, counts toward the bound
+and skips default append. Previously the unconditional append read the
+unassigned package slot, producing null or a value from a preceding action.
+Native and freshly emitted runs on `bbzn` and `zbbn` retain `[0, null]`
+and reach cursor 4. Explicit returns, child slots and custom IT are preserved.
+Reverify with `prove -Iperl t/default_finalization.t
+t/repeated_action_result_perl_contract.t`. Startup .14.2 owns result isolation.
 
 ## September 7 complete event/sink definition reading
 

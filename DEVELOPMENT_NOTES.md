@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — skip default append for Perl empty child actions
+
+Perl's repeated-choice emitter receives the entry-only dispatch ordinals
+from RuleIR. The actual dispatched arm marks the iteration before entering
+the child. The default append skips that iteration without altering the match
+count or the lifecycle order. Six expected-value checks fail before the fix.
+`prove -Iperl t/default_finalization.t t/repeated_action_result_perl_contract.t`
+passes 115 groups after the fix. Result-slot isolation remains owned by
+`SESSION-STARTUP-READING.14.2`.
+
 ## 2026-12-09 — forward Julia's first repeated child slot
 
 The first attempt of a repeated choice uses the incoming compiled index

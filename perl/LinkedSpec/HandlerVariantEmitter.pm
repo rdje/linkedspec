@@ -398,6 +398,7 @@ sub _build_rep_acode_variant {
         local_regexes => $args{local_regexes},
         entry_regexes => $args{entry_regexes},
         dependency_refs => $args{dependency_refs},
+        entry_only_acode_indices => $args{entry_only_acode_indices},
         rep_min    => $min,
         rep_max    => $max,
         capture_gaps => $args{capture_gaps} ? 1 : 0,
@@ -2050,9 +2051,14 @@ sub _emit_rep_acode_handler {
     my $lecode     = $ir->{lecode} || '';
     my $default_result = $local_regexes ? 'return undef;' : 'return \@' . $label . '_collect;';
     my $collect = $local_regexes ? '' : 'push @' . $label . '_collect, $' . $label;
-    if (length($collect) && $ir->{entry_regexes}) {
-        $collect .= ' if $LINDEX < ' . scalar(@{$ir->{acodes_ref}});
-    }
+    my $entry_only_indices = $ir->{entry_only_acode_indices} // [];
+    my $entry_only_flag = length($collect) && !$ir->{itcode} && @$entry_only_indices
+        ? _private_handler_variable($ir, '__ls_entry_only_action')
+        : '';
+    my @collect_guards;
+    push @collect_guards, '$LINDEX < ' . scalar(@{$ir->{acodes_ref}}) if $ir->{entry_regexes};
+    push @collect_guards, '!' . $entry_only_flag if length($entry_only_flag);
+    $collect .= ' if ' . join(' && ', @collect_guards) if length($collect) && @collect_guards;
     my $itcode = $ir->{itcode} || (length($collect) ? "$collect;" : '');
     my $gap_ex = $ir->{capture_gaps}
         ? 'LinkedSpec::InterMatchGapRuntime::install_tail($descr, $STRING, '
@@ -2097,6 +2103,15 @@ sub _emit_rep_acode_handler {
         my $transformed = $acode;
         $transformed =~ s/\breturn\s+/"\$" . $label . " = "/eg;
         push @acodes_transformed, $transformed;
+    }
+    my $entry_only_declaration = '';
+    if (length($entry_only_flag)) {
+        # A child-entry-only action has no caller result to collect.
+        $entry_only_declaration = "    my $entry_only_flag;\n";
+        for my $action_index (@$entry_only_indices) {
+            $acodes_transformed[$action_index] =
+                "$entry_only_flag = 1;\n" . $acodes_transformed[$action_index];
+        }
     }
     my $acodes = _build_acodes_dispatch_block(
         \@acodes_transformed,
@@ -2210,7 +2225,7 @@ sub _emit_rep_acode_handler {
     $gap_ls
     $lscode
     $gap_edge
-    $acodes
+${entry_only_declaration}    $acodes
     $gap_le
     $lecode
     $gap_commit

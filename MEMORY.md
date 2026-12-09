@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `d3b25da504eec5b01a0909796ea66b9b4f77bd7a` — clean activation for Julia repeated child selection.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.11.3.1`, subject `JULIA-STARTUP-READING.2.16.11.3.1: preserve Julia repeated child entry selectors`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.11.3.2` owns Perl repeated results from empty action edges.
+- activation_commit: `7b7ead9e65b22556edf46374e5da75ca37eae9a8` — clean activation for Perl empty repeated actions.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.11.3.2`, subject `JULIA-STARTUP-READING.2.16.11.3.2: skip empty Perl child edges in repeated collections`.
+- active_work_unit: `JULIA-STARTUP-READING.2.15.1` owns Julia call and binding source spans.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Prevent the fabricated Perl repeated result from an empty action edge. .3.3 awaits the director's choice for single-choice empty edges. Rust .7.4 awaits clearance. Follow up under .80.2.1 by December 9 at 09:00 UTC.
+- next_action: Reproduce Julia call and binding source spans against typed action origins. .2.16.11.3.3 awaits the director's single-choice decision. Rust .7.4 awaits clearance. Follow up under .80.2.1 by December 9 at 09:00 UTC.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

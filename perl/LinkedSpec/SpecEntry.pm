@@ -288,6 +288,7 @@ sub _build_handler_variants {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_rep_acode_variant(
    %ir_args, acodes_ref => $acodes_ref, local_regexes => $args{rep_local_regexes},
    entry_regexes => $args{choice_entry_regexes}, dependency_refs => $args{dependency_refs},
+   entry_only_acode_indices => $args{entry_only_acode_indices},
   );
   $handlers{REP_ACODE} = $emit_handler->($ir_v, 'REP_ACODE') if defined $ir_v;
  }
@@ -556,6 +557,10 @@ sub compile_spec_entry {
    bcalls_ref     => \@BCALLs,
    ab_count_ref   => \%ab_count,
    dependency_refs => \@dependency_refs,
+   entry_only_acode_indices => [
+    grep { $rule_ir->{acode_entries}[$_]{entry_only_call} }
+     0 .. $#{$rule_ir->{acode_entries}}
+   ],
    regex_count    => $rule_meta->{regex_count},
    and_icode      => $and_icode,
    and_icode_slots => $emit_ctx->{and_icode_slots},

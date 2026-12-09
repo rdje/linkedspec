@@ -2496,9 +2496,24 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Exact book and Knowledge document both paths.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.3.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `7b7ead9e65b22556edf46374e5da75ca37eae9a8`.
+  Verification tier: `focused`
+  Focused checks: Native and emitted finalization, Perl action-result contract, exact standalone book and render.
+  Canonical trigger: `SESSION-STARTUP-READING.27.3`.
+  Claim verification: none: Exact contract assertions.
   Goal: Prevent fabricated Perl repeated action results when an empty action only calls its child.
   Evidence: On bb, replacing Top with `Top::OR{1}` and a bare Child[1] yields [null] in Perl. The other runtime controls yield []. ADR 0048 collects explicit action returns.
+  Root cause: REP_ACODE appends the scalar unconditionally. In the native suite it can read the prior value. Startup .14.2 owns result isolation.
+  Verification: Six value REDs, then 115 focused groups pass. Exact book bbn yields [null] at cursor 3.
+  Commit: `JULIA-STARTUP-READING.2.16.11.3.2: skip empty Perl child edges in repeated collections`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get and emitted repeated calls add an empty edge's value.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Default append reads the caller scalar regardless of the dispatched action.
+  - [x] **FIX** — Retain entry-only ordinals and skip append when the marked arm dispatches.
+  - [x] **ADDRESSED (verified)** — Native and independently emitted runs agree.
+  - [x] **NO REGRESSION** — Child slots, bounds, cursor, explicit zero/null and custom IT pass.
+  - [x] **LOCKSTEP** — Exact book and Knowledge document the result rule.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.3.3`
   Status: `pending`
@@ -3096,7 +3111,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.11.3.2` | `pending` | Remove the fabricated Perl repeated child result. |
+| 1 | `JULIA-STARTUP-READING.2.15.1` | `pending` | Repair Julia source correlation while .2.16.11.3.3 awaits a decision. |
 
 ## Decisions
 
@@ -3133,6 +3148,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - Source repairs retain startup prerequisites; those dependencies do not block source reading.
 
 ## Verification Log
+
+- `2026-12-09` .2.16.11.3.2: Six value REDs and 115 focused GREEN groups. Exact emitted bbn yields [null] at 3.
 
 - `2026-12-09` .2.16.11.3.1: Julia 1,165 focused GREEN after 14 RED. The two fresh book examples retain exact slots, cursor and gap tail.
 
@@ -3227,10 +3244,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - `2026-09-11` .1.20: Julia reached 20/52 reading groups. Exact verification is in `d3b25da504ee:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 - `2026-09-11` .1.19: Julia reached 19/52 reading groups. Exact verification is in `d3b25da504ee:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 - `2026-09-11` .1.18: Julia reached 18/52 reading groups. Exact verification is in `d3b25da504ee:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
-- `2026-09-11` .1.17: Julia .1.17 reads Interpreter6116-7615: 17/52 groups, 23,925 fragments /889,323 bytes and twenty-two complete files. Existing scalar-text5/numeric4/string-numeric14/array2/hash1/tree2/uniform61/mutation496 assertions pass (585 plus selection1); numeric/range diagnostics pass128 Julia and64 Perl assertions. New .2.9/.2.10 own finite-number loss/wrapping and unsafe range arithmetic; startup .55.2/.60.2 retain cross-backend coordination. Neutral numeric55/18 and uniform11/7/6/8 pass. All prior repairs, source, history and ADR0115 controls remain. Julia .1.18 is next; no full component/canonical gate or dependency build.
-- `2026-09-11` .1.16: Julia .1.16 reads Interpreter4616-6115: 16/52 groups, 22,425 fragments /841,618 bytes and twenty-two complete files. Existing array2/hash1/function9/tree2/callable125/contextual118/construction239/mutation496 assertions pass (992 plus selection1); nine native/reconstructed callback cases pass84 diagnostic assertions. New .2.8.1/.2.8.2 own false helper-name recursion and lost bound callback identity. Neutral callable23, mutation167+592 and write105 checks pass. All prior repairs, source, history and ADR0115 controls remain. Julia .1.17 is next; no full component/canonical gate or dependency build.
-- `2026-09-11` .1.15: Julia .1.15 reads Interpreter3116-4615: 15/52 groups, 20,925 fragments /794,451 bytes and twenty-two complete files. Existing marker1/control6/function9/cursor17/progressive62/staged491/recognition207 assertions pass (793 plus selection1); token preflight diagnostic80 proves child execution before missing/repeated/post-commit rejection across four public routes. Neutral progressive116/public60, staged123/public129 and recognition138/250/58 pass. New .2.7.1/.2.7.2 own preflight and static-sequence/carrier recurrence; all prior repairs, source, history and ADR0115 controls remain. Julia .1.16 is next; no full component/canonical gate or dependency build.
-- `2026-09-11` .1.14: Julia .1.14 reads Interpreter1616-3115: 14/52 groups, 19,425 fragments /743,537 bytes and twenty-two complete files. Existing rule39/control6/emitter65/capture66 assertions pass (176 plus selection1); the 108-assertion public observer diagnostic isolates action-child exception identity loss across four routes. Neutral semantic6/20/128, rollout9/0 and admission6/0 pass. New .2.6.1/.2.6.2 own passthrough repair and supported-route recurrence; all prior repairs, source, evidence and ADR0115 controls remain. Julia .1.15 is next; no full component/canonical gate or dependency build.
+- `2026-09-11` .1.17–.1.14: Exact verification entries remain in `7b7ead9e65b2:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 - `2026-09-11` .1.13: Julia .1.13 reads Interpreter116-1615: 13/52 groups, 17,925 fragments /694,012 bytes and twenty-two complete files. Existing diagnostics7/typed127/recognition207/observation30/gap319/options53 assertions pass (743); neutral typed231 and recognition138/250/58 pass. Runtime state, recognition/gap adapters and typed projections reconcile with Knowledge while effect repair .2.3 remains open. Governed notes rollover preserves213 lines/12898 bytes as segment4979; prior history and ADR0115 limits remain unchanged. Julia .1.14 is next; no full component/canonical gate or dependency build.
 - `2026-09-11` .1.12: Progressive authority intake; exact record and replay are linked from the .2.5 Knowledge card.
 - `2026-09-11` .1.11: Julia .1.11 completes McpWire and StagedParserRegistry and reads UserFunctionDefinitionParser through 231: 11/52 groups, 14,925 fragments /601,796 bytes and twenty complete files. Existing registry39/descriptor28/trace28/function-parser7/stdio170/variadic55 assertions pass (327 total); neutral staged123/public129 and MCP35/10/10/76 pass. Narrow function-body adapter and general-v2 authority remain separate; source-driven shell parsing and strict wire framing reconcile with Knowledge. All source, prior evidence, repairs and ADR0115 controls remain. Julia .1.12 is next; no full component/canonical gate or dependency build.
@@ -3250,6 +3264,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - `2026-09-11`: Startup .3.5.0 independently reconstructs all 95 baseline-identical paths,52 groups,146 ranges and every byte once; all child bounds/digests pass. No physical-reading credit.
 
 ## Commit Log
+
+- `2026-12-09` .2.16.11.3.2: Skip empty Perl child edges in repeated collections.
 
 - `2026-12-09` .2.16.11.3.1: Preserve Julia repeated child entry selectors.
 

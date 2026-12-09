@@ -333,6 +333,31 @@ check_finalization('the plain choice exit follows the successful child', $zero_i
 check_finalization('a repeated caller forwards its selected edge to a repeated child', $repeated_choice_caller,
     [['bb', ['exit'], 2, $child_entry_slots]]);
 
+(my $repeated_plain_child = $bare_choice_child) =~ s/Top::\|/Top::OR{1}/;
+check_finalization('an empty repeated edge consumes its child without contributing a value',
+    $repeated_plain_child, [['bb', [], 2, $child_entry_slots]]);
+
+my $mixed_repeated_child = <<'SPEC';
+Top::OR{3}
+ -> Child[1]
+ /z/ -> Top[0] { return(0) }
+ /n/ -> Top[1] { return(undef) }
+Child:OR{1}
+ /a/
+ /b/
+ E { return("ignored") }
+SPEC
+check_finalization('repeated choice collects explicit zero and null around empty edges',
+    $mixed_repeated_child, [
+        ['bbzn', [0, undef], 4, [@$child_entry_slots, ['Top', 'Top', 0, 3], ['Top', 'Top', 1, 4]]],
+        ['zbbn', [0, undef], 4, [['Top', 'Top', 0, 1], ['Top', 'Child', 1, 2],
+            ['Child', 'Child', 1, 3], ['Top', 'Top', 1, 4]]],
+    ]);
+
+(my $repeated_plain_it = $repeated_plain_child) =~ s/( -> Child\[1\]\n)/$1 IT { return("iteration") }\n/;
+check_finalization('an empty repeated edge still reaches custom IT',
+    $repeated_plain_it, [['bb', 'iteration', 2, $child_entry_slots]]);
+
 (my $child_without_exit = $repeated_choice_child) =~ s/^ E [^\n]*\n//m;
 check_finalization('a structural entry creates no implicit action value', $child_without_exit, [
     ['bb', [], 2, $child_entry_slots],

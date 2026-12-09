@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — collect only caller values from Perl child-entry edges
+
+A repeated Perl choice still counts an empty action's accepted child
+invocation toward its bound. The empty edge adds no result. Explicit zero and
+null results and custom iteration hooks retain their behavior.
+
 ## 2026-12-09 — preserve indexed Julia repeated child entry
 
 Julia forwards the incoming positive selector to the first repeated child

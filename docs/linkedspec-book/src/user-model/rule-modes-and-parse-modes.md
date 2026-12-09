@@ -538,6 +538,24 @@ Input `ab` has the accepted result `["A", "B"]`. Use `::|` instead when the
 intended result is one scalar choice. Returned arrays remain nested as one outer
 element, and an explicit null result remains one null element.
 
+An empty action edge can consume input through its child without adding a value
+to the parent's collection.
+
+```text
+Top::OR{2}
+ -> Child[1]
+ /n/ -> Top[0] { return(undef) }
+Child:OR{1}
+ /a/
+ /b/
+ E { return("child") }
+```
+
+On input `bbn`, the empty edge and the `/n/` edge both count toward the bound.
+The parent ends at cursor 3 and returns `[null]` from the explicit
+`return(undef)`. Regenerate existing standalone Perl parsers to install
+this correction.
+
 This is the accepted ADR `0048` contract and current Perl/Rust/Dart/Julia/Lua behavior.
 All five backends publish bare `OR` as minimum-one repetition and generated
 `rep_acode`/`rep_bcode` without a generated-source format bump. PUC Lua and LuaJIT
