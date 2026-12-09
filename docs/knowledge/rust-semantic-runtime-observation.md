@@ -152,8 +152,8 @@ its first attempt and resumes normal choices thereafter. A structural hit
 contributes a slot event and an iteration without appending an action value.
 In the `bb` example, both Perl callers now reach `E` at cursor 2 and expose
 its `"exit"` value. The zero-index bare control has the same return behavior.
-Flagged repetition follows under `.2.16.11.2.2`. Single choice and return
-authority retain separate owners.
+Flagged repetition follows under `.2.16.11.2.2` and single choice under
+`.2.16.11.2.3`. The bare versus explicit return comparison remains separately owned.
 The Perl SDK admits the structural choice from the compiled entry target or
 the local catalogue of an action-free repeated choice. It resolves the regex
 source with an unknown action shape and rejects slots from zero-cap rules.

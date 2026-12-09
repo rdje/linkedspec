@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `850af7907dc117dde4c45a8d2e89041ffe633dc2` — clean activation for Perl gap-enabled repeated child entry.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.11.2.2`, subject `JULIA-STARTUP-READING.2.16.11.2.2: preserve Perl child selection with gap capture`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.11.2.3` owns Perl single-choice child entry.
+- activation_commit: `b53f22bd824dcf9e272eb91533fb73b7c17a9d2f` — clean activation for Perl single-choice child entry.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.11.2.3`, subject `JULIA-STARTUP-READING.2.16.11.2.3: preserve Perl single-choice child entry`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.11.3` owns bare and explicit child-result authority.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Preserve the positive child selector in Perl single choice. Rust .7.4 awaits clearance. Follow up under .80.2.1 by December 9 at 09:00 UTC.
+- next_action: Establish the documented return authority for bare and explicit child calls and replay the differing routes. Rust .7.4 awaits clearance. Follow up under .80.2.1 by December 9 at 09:00 UTC.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

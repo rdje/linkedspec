@@ -262,6 +262,7 @@ sub _build_handler_variants {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_or_acode_variant(
    %ir_args, acodes_ref => $acodes_ref,
    local_regexes => $args{or_local_regexes}, has_rule_end => $args{or_rule_end},
+   entry_regexes => $args{choice_entry_regexes}, dependency_refs => $args{dependency_refs},
   );
   $handlers{OR_ACODE} = $emit_handler->($ir_v, 'OR_ACODE') if defined $ir_v;
  }
@@ -286,7 +287,7 @@ sub _build_handler_variants {
  if ($isREP && ($has_acodes || $args{rep_local_regexes})) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_rep_acode_variant(
    %ir_args, acodes_ref => $acodes_ref, local_regexes => $args{rep_local_regexes},
-   entry_regexes => $args{rep_entry_regexes}, dependency_refs => $args{dependency_refs},
+   entry_regexes => $args{choice_entry_regexes}, dependency_refs => $args{dependency_refs},
   );
   $handlers{REP_ACODE} = $emit_handler->($ir_v, 'REP_ACODE') if defined $ir_v;
  }
@@ -572,7 +573,7 @@ sub compile_spec_entry {
    or_rule_end => $or_rule_end,
    or_local_regexes => $structural_lifecycle && $or_rule_end ? \@REs : undef,
    rep_local_regexes => $rep_local_regexes,
-   rep_entry_regexes => $repeated_choice && @REs > 1 ? \@REs : undef,
+   choice_entry_regexes => ($node_type eq 'OR' || $repeated_choice) && @REs > 1 ? \@REs : undef,
    recognition_shapes => \%recognition_shapes,
   );
   my $variants = _build_handler_variants(

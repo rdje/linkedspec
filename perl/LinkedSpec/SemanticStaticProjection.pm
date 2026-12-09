@@ -136,7 +136,7 @@ sub _build_compiled {
  push @records, @{$call_projection->{records}};
  push @relations, @{$call_projection->{relations}};
 
- my %repeated_choice;
+ my %body_choice;
  foreach my $label (@definition_order) {
   my $rule = ref($descriptor->{spec}{$label}) eq 'HASH' ? $descriptor->{spec}{$label} : {};
   my $rule_meta = ref($rule->{meta}) eq 'HASH' ? $rule->{meta} : {};
@@ -150,10 +150,10 @@ sub _build_compiled {
   );
   my ($rep_min, $rep_max) = _neutral_bounds($rule_meta->{rep_min}, $rule_meta->{rep_max});
   my $is_repetition = defined($rep_min) || defined($rep_max) ? 1 : 0;
-  my $repeated_choice = ($rule_meta->{selected_handler_variant} // '') eq 'REP_ACODE'
+  my $body_choice = ($rule_meta->{selected_handler_variant} // '') =~ /\A(?:OR|REP)_ACODE\z/
    && ($rep_max // 1) > 0;
-  $repeated_choice{$label} = $repeated_choice;
-  my $local_choice = $repeated_choice && !@{$rule->{dependency_refs} // []};
+  $body_choice{$label} = $body_choice;
+  my $local_choice = $body_choice && !@{$rule->{dependency_refs} // []};
   my $rule_shape = _rule_value_shape($is_repetition, $component->{edges}, $component->{lifecycles});
   push @records, _record(
    id => $rule_id,
@@ -301,7 +301,7 @@ sub _build_compiled {
     $args{slot_evidence}{direct_slot_targets}{$edge_id} = $slot_id;
    }
    if ($edge->{ownership} eq 'action' && $edge->{compiled_target_index} > 0
-       && $repeated_choice{$edge->{target}}) {
+       && $body_choice{$edge->{target}}) {
     $args{slot_evidence}{structural_choice_slots}{$slot_id} = 1;
    }
   }

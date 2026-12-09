@@ -8,6 +8,7 @@ answers:
   - "why did an emitted Perl sparse choice report the wrong regex slot"
   - "how does Perl preserve a positive selector in an unflagged repeated choice"
   - "how does Perl admit structural child regex events to its semantic index"
+  - "how does a positive selector control a single Perl choice"
   - "how are duplicate regex slot selections traced in Perl"
   - "why did cross-target AND use the default handler"
   - "where are regex slot match captures snapshotted"
@@ -50,6 +51,12 @@ including when the child captures gaps. Later attempts use the choice plan. The 
 a genuine structural match from the positive entry or from a local-only
 catalogue and rejects selections when the maximum is zero. See
 [[rust-semantic-runtime-observation]] for the cross-runtime observations.
+
+Perl single-choice bodies share that exact slot matcher under
+`JULIA-STARTUP-READING.2.16.11.2.3`. A pinned hit uses only its action or
+structural event and reaches an authored `E` when execution falls through.
+A pinned miss retains `LX` and `E` authority. The ordinary `LX` action-zero
+fallback remains available when the caller provides no positive selector.
 
 Related: [[duplicate-regex-slot-identity-contract]],
 [[duplicate-regex-slot-identity-cross-backend-audit]],

@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — preserve indexed Perl single-choice child entry
+
+Perl single-choice children try the incoming positive selector. The selected
+slot controls the action and semantic event, and misses retain rule finalization.
+
 ## 2026-12-09 — retain indexed Perl child entry through gap capture
 
 Perl repeated children honor a positive entry selector when they capture

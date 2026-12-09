@@ -460,6 +460,25 @@ Use `:|` when exactly one alternative should provide the rule's result. Do not u
 For action edges, a selected `return(value)` in a pipe rule is the direct scalar
 rule value. It is not wrapped in a one-element collection.
 
+An incoming positive selector also controls the body match of a Perl single
+choice. The child tries that slot from its current cursor.
+
+```spec
+Top::|
+ -> Child[second] { return(call(Child)) }
+Child:|
+ /a/
+ second=/b/
+ -> Child[0] { return("other") }
+ E { return(["done", cursor_pos()]) }
+```
+
+On `bab`, `Child` selects slot 1 and `E` returns `["done", 3]`. On `ba`,
+the requested slot misses. `E` returns `["done", 1]`, with only the caller's
+slot in the observed events. A configured `LX` can still return its own value
+on a miss. Ordinary choices retain their existing `LX` fallthrough behavior.
+Regenerate standalone Perl parsers to apply the selector repair.
+
 ## Compact repetition: `:+`, `:*`, and `:?`
 
 `:+` is compact one-or-more repeated choice:

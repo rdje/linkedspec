@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — share the exact entry matcher across Perl choices
+
+Single and repeated choice use the same compiled target and local slot.
+Only repeated choice consumes the entry marker before its next attempt.
+The single-choice miss path preserves its own lifecycle handlers.
+
 ## 2026-12-09 — commit Perl gaps for structural child selections
 
 The repeated choice uses the same positive entry matcher with gap capture.

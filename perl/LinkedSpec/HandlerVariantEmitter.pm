@@ -266,6 +266,8 @@ sub _build_or_acode_variant {
         preamble   => $args{preamble} // '',
         lxcode     => $args{lxcode}   // '',
         acodes_ref => $acodes_ref,
+        entry_regexes => $args{entry_regexes},
+        dependency_refs => $args{dependency_refs},
     };
     if ($args{has_rule_end}) {
         $ir->{has_rule_end} = 1;
@@ -431,7 +433,7 @@ sub _linkedre_local_choice_expr {
 }
 
 sub _linkedre_entry_choice_expr {
-    my ($ir, $pending_entry) = @_;
+    my ($ir, $entry_index) = @_;
     my $label = _quote_perl_string($ir->{label});
     my $cursor_policy = _quote_perl_string($ir->{cursor_policy});
     my $regexes = join(', ', map { B::perlstring("$_") } @{$ir->{entry_regexes}});
@@ -445,11 +447,25 @@ sub _linkedre_entry_choice_expr {
         $dispatch[$ref->{idx}] = $action;
     }
     my $dispatch_indices = join(', ', @dispatch);
+    my $consume_index = $ir->{kind} eq 'rep_acode' ? "$entry_index = 0; " : '';
     return "do { use feature 'state'; "
         . "state \$__ls_entry_regexes = [map { qr/\$_/ } ($regexes)]; "
-        . "my \$slot = $pending_entry; $pending_entry = 0; "
+        . "my \$slot = $entry_index; $consume_index"
         . "LinkedRE::match_slot(\$STRING, \$__ls_entry_regexes->[\$slot], "
         . "($dispatch_indices)[\$slot], $label, $label, \$slot, $cursor_policy, \$info) }";
+}
+
+sub _choice_match_source {
+    my ($ir) = @_;
+    my $ordinary_match = $ir->{local_regexes}
+        ? _linkedre_local_choice_expr($ir) : _linkedre_or_expr(%$ir);
+    return ('', $ordinary_match, undef) unless $ir->{entry_regexes};
+
+    my $entry_index = _private_handler_variable($ir, '__ls_pending_entry_slot');
+    my $initialization = "my $entry_index = LinkedSpec::RecognitionTransactionRuntime::entry_regex_index("
+        . '$__ls_recognition_invocation);';
+    my $entry_match = _linkedre_entry_choice_expr($ir, $entry_index);
+    return ($initialization, "$entry_index ? $entry_match : $ordinary_match", $entry_index);
 }
 
 sub _dependency_ref_expr {
@@ -556,6 +572,23 @@ sub _slot_selection_observation_and_trace {
         details_expr => 'sub { "compiled_structural_slot" }',
     );
     return $observation . $trace;
+}
+
+sub _choice_slot_observation_and_trace {
+    my ($ir, $indent) = @_;
+    my %args = (
+        enabled => _trace_branches_enabled($ir),
+        indent => $indent,
+        label => $ir->{label},
+        handler_kind => $ir->{kind},
+    );
+    my $ordinary = _slot_selection_observation_and_trace(
+        %args, selection_role => 'choice', local_regexes => $ir->{local_regexes},
+    );
+    return $ordinary unless $ir->{entry_regexes};
+
+    my $pinned = _slot_selection_observation_and_trace(%args, selection_role => 'ordered_required');
+    return "if (exists \$\$minfo{regex_index}) {\n$pinned$indent} else {\n$ordinary$indent}\n";
 }
 
 #------------------------------------------------------------------------------
@@ -1441,8 +1474,7 @@ sub _emit_or_acode_handler {
     my $label      = $ir->{label};
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
-    my $match_expr = $ir->{local_regexes}
-        ? _linkedre_local_choice_expr($ir) : _linkedre_or_expr(%$ir, label => $label);
+    my ($entry_initialization, $match_expr, $entry_index) = _choice_match_source($ir);
     my $miss      = _recognition_miss_statement($label);
     my $acodes     = _build_acodes_dispatch_block(
         $ir->{acodes_ref},
@@ -1469,14 +1501,7 @@ sub _emit_or_acode_handler {
         ],
         details_expr => 'sub { defined($minfo) ? "match_index=$$minfo{index}" : "no_match" }',
     );
-    my $slot_trace = _slot_selection_observation_and_trace(
-        enabled => $trace_enabled,
-        indent => ' ',
-        label => $label,
-        handler_kind => $handler_kind,
-        selection_role => 'choice',
-        local_regexes => $ir->{local_regexes},
-    );
+    my $slot_trace = _choice_slot_observation_and_trace($ir, ' ');
     my $lx_trace = _trace_branch_statement(
         enabled => $trace_enabled,
         indent => '  ',
@@ -1501,6 +1526,7 @@ sub _emit_or_acode_handler {
 PERL
     if ($ir->{has_rule_end}) {
         return <<"PERL";
+ $entry_initialization
  if ($selected) {
   $acodes
   $ir->{lecode}
@@ -1515,10 +1541,12 @@ PERL
 
     # A legacy LX fallthrough dispatches action zero with no local match.
     # Keep its cursor baseline for action helpers without recording a selection.
+    my $entry_miss = defined($entry_index) ? " return undef if $entry_index;" : '';
     my $lxcode = $ir->{lxcode}
-        ? $ir->{lxcode} . '; $LSPOS = pos $$STRING;'
+        ? $ir->{lxcode} . ';' . $entry_miss . ' $LSPOS = pos $$STRING;'
         : 'return undef;';
     return <<"PERL";
+ $entry_initialization
  unless ($selected) {
   $lx_trace
   $miss$lxcode
@@ -2015,16 +2043,7 @@ sub _emit_rep_acode_handler {
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
     my $local_regexes = $ir->{local_regexes};
-    my $match_expr = $local_regexes
-        ? _linkedre_local_choice_expr($ir) : _linkedre_or_expr(%$ir, label => $label);
-    my $entry_initialization = '';
-    if ($ir->{entry_regexes}) {
-        my $pending_entry = _private_handler_variable($ir, '__ls_pending_entry_slot');
-        $entry_initialization = "my $pending_entry = LinkedSpec::RecognitionTransactionRuntime::entry_regex_index("
-            . '$__ls_recognition_invocation);';
-        my $entry_match = _linkedre_entry_choice_expr($ir, $pending_entry);
-        $match_expr = "$pending_entry ? $entry_match : $match_expr";
-    }
+    my ($entry_initialization, $match_expr) = _choice_match_source($ir);
     my $min        = $ir->{rep_min};
     my $max        = $ir->{rep_max};
     my $lscode     = $ir->{lscode} || '';
@@ -2148,24 +2167,7 @@ sub _emit_rep_acode_handler {
         ],
         details_expr => 'sub { "return_ref=" . (ref($' . $label . ') || "") }',
     );
-    my $slot_trace = _slot_selection_observation_and_trace(
-        enabled => $trace_enabled,
-        indent => '    ',
-        label => $label,
-        handler_kind => $handler_kind,
-        selection_role => 'choice',
-        local_regexes => $local_regexes,
-    );
-    if ($ir->{entry_regexes}) {
-        my $entry_trace = _slot_selection_observation_and_trace(
-            enabled => $trace_enabled,
-            indent => '     ',
-            label => $label,
-            handler_kind => $handler_kind,
-            selection_role => 'ordered_required',
-        );
-        $slot_trace = "if (exists \$\$minfo{regex_index}) {\n$entry_trace    } else {\n$slot_trace    }\n";
-    }
+    my $slot_trace = _choice_slot_observation_and_trace($ir, '    ');
     my $max_continue_trace = _trace_branch_statement(
         enabled => $trace_enabled,
         indent => '    ',

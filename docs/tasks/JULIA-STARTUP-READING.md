@@ -2380,9 +2380,10 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.2`
   Status: `active`
-  Goal: Preserve the incoming selector in Perl repeated choice.
+  Goal: Preserve the incoming selector in Perl single and repeated choice.
   Acceptance: Replay the Perl observation, retain the first local match and preserve native and emitted action ownership.
   Children: `.2.16.11.2.1`, `.2.16.11.2.2`, `.2.16.11.2.3`, `.2.16.11.2.4`.
+  Verification: All implementation children pass focused checks. Canonical verification remains `SESSION-STARTUP-READING.27.3`.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.2.1`
   Status: `done`
@@ -2426,9 +2427,24 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge document the gap example.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.2.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `b53f22bd824dcf9e272eb91533fb73b7c17a9d2f`.
+  Verification tier: `focused`
+  Focused checks: Default finalization, duplicate slot identity, Perl gap capture and SDK observations, standalone book execution and mdBook render.
+  Canonical trigger: `SESSION-STARTUP-READING.27.3`.
+  Claim verification: none: Exact behavior assertions.
   Goal: Preserve a Perl single-choice child entry.
-  Evidence: On bb, E returns exit at cursor 1 with only the caller's event. The child should try its positive local slot from that cursor.
+  Evidence: Before repair, bb reached E at cursor 1 with only the caller's event. The ordinary matcher ignored the positive child slot.
+  Acceptance: Preserve the numeric/named first slot, its own action or structural evidence, and existing `LX`/`E` behavior.
+  Verification: Five initial RED subtests. All 353 focused tests and both standalone book cases pass.
+  Commit: `JULIA-STARTUP-READING.2.16.11.2.3: preserve Perl single-choice child entry`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get and emitted single choices omit the incoming child event on bb.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The single handler tries outgoing action patterns without the incoming slot.
+  - [x] **FIX** — Reuse the exact choice entry matcher and its structural evidence.
+  - [x] **ADDRESSED (verified)** — Native, standalone and SDK routes retain slot identity.
+  - [x] **NO REGRESSION** — Pinned misses and ordinary LX, repeated choices and gap boundaries pass.
+  - [x] **LOCKSTEP** — Book and Knowledge document hit and miss.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.2.4`
   Status: `done`
@@ -3047,7 +3063,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.11.2.3` | `pending` | Preserve the incoming positive selector in a Perl single choice. |
+| 1 | `JULIA-STARTUP-READING.2.16.11.3` | `pending` | Reconcile bare action child results with explicit caller returns. |
 
 ## Decisions
 
@@ -3084,6 +3100,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - Source repairs retain startup prerequisites; those dependencies do not block source reading.
 
 ## Verification Log
+
+- `2026-12-09` .2.16.11.2.3: Five RED, 353 focused GREEN and two independent emitted book controls preserve single-choice entry, SDK and miss behavior.
 
 - `2026-12-09` .2.16.11.2.2: Two RED subtests, 335 focused GREEN and exact native/generated gap evidence. Archive 4917 reconstructs 210 clean-source lines byte for byte.
 
@@ -3157,11 +3175,11 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 - `2026-09-11` .1.28: Julia reached 28/52 reading groups. Exact verification is in `850af7907dc1:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.27: Julia .1.27 completes SemanticIndex and reads SemanticQuery1-1370: 27/52 groups, 38,925 fragments /1,368,638 bytes and thirty-three complete files. Fresh semantic1,063 and budget26 assertions pass; six full Julia/neutral responses agree while exposing explain relation/depth overruns and a premature page-budget warning. Shared startup .82.1-.82.4 own contract expectations, neutral repair, bounded backend implementation and transport/public proof. Neutral semantic6/20/128 passes. All prior repairs, source, history and ADR0115 controls remain. Julia .1.28 is next; no full component/canonical gate or dependency build.
+- `2026-09-11` .1.27: Julia reached 27/52 reading groups. Exact verification is in `b53f22bd824d:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.26: Julia .1.26 completes SemanticCallProjection and SemanticCompilationOutcome and reads SemanticIndex1-513: 26/52 groups, 37,425 fragments /1,316,130 bytes and thirty-two complete files. Fresh semantic1,063 and diagnostic92 assertions pass; three public queries cite grouped/whitespace matcher text for real action calls. New Julia .2.15 owns source correlation; startup .67.2 retains the null aggregate binding source despite correct Julia array-call traversal. Neutral semantic6/20/128 passes. All prior repairs, source, history and ADR0115 controls remain. Julia .1.27 is next; no full component/canonical gate or dependency build.
+- `2026-09-11` .1.26: Julia reached 26/52 reading groups. Exact verification is in `b53f22bd824d:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
-- `2026-09-11` .1.25: Julia .1.25 completes UnicodeCaseMapping and reads SemanticCallProjection1-1011: 25/52 groups, 35,925 fragments /1,264,877 bytes and thirty complete files. Final Sigma uses original code points and generated properties; call projection retains typed ownership, staged authority and deterministic call/binding evidence. Fresh casing39 plus semantic530 assertions pass, alongside Unicode regeneration and semantic6/20/128. The unchanged empty-function guard remains startup .22-owned; all prior repairs, source, history and ADR0115 controls remain. Julia .1.26 is next; no full component/canonical gate or dependency build.
+- `2026-09-11` .1.25: Julia reached 25/52 reading groups. Exact verification is in `b53f22bd824d:docs/tasks/JULIA-STARTUP-READING.md` under Verification Log.
 
 - `2026-09-11` .1.24: Julia .1.24 reads UnicodeCaseMapping1844-3343: 24/52 groups, 34,425 fragments /1,219,544 bytes and twenty-nine complete files. Both mapping tables and all158 cased ranges are read; case-ignorable ranges reach U+0605. Fresh Unicode regeneration preserves1563/1581 mappings,158/464 ranges,12 fixtures and every generated byte. Julia casing39 remains .1.22/194265ff4 evidence against unchanged source. No new defect or repair closure; all prior repairs, source, history and ADR0115 controls remain. Julia .1.25 is next; no full component/canonical gate or dependency build.
 
@@ -3197,6 +3215,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 - `2026-09-11`: Startup .3.5.0 independently reconstructs all 95 baseline-identical paths,52 groups,146 ranges and every byte once; all child bounds/digests pass. No physical-reading credit.
 
 ## Commit Log
+
+- `2026-12-09` .2.16.11.2.3: Preserve incoming selectors in a Perl single choice.
 
 - `2026-12-09` .2.16.11.2.2: Preserve indexed repeated child entry through gap capture.
 

@@ -429,6 +429,32 @@ check_finalization('a zero child maximum leaves a complete gap tail', $zero_gap_
     ['bb!', [[], 'tail', 'b!', $gap_span->(1, 3)], 1, [['Top', 'Child', 1, 1]]],
 ]);
 
+(my $single_choice_child = $repeated_choice_child) =~ s/Child:OR/Child:|/;
+check_finalization('a single choice matches its incoming slot before finalization', $single_choice_child, [
+    ['bb', 'exit', 2, $child_entry_slots],
+    ['bbba', 'exit', 2, $child_entry_slots],
+    ['ba', 'exit', 1, [['Top', 'Child', 1, 1]]],
+]);
+
+(my $single_named_choice = $named_choice_child) =~ s/Child:OR/Child:|/;
+check_finalization('a named single-choice entry resolves its logical slot', $single_named_choice,
+    [['bb', 'exit', 2, $child_entry_slots]]);
+
+(my $single_local_choice = $local_choice_child) =~ s/Child:OR/Child:|/;
+check_finalization('an action-free single choice matches its incoming slot', $single_local_choice,
+    [['bab', 'exit', 3, [['Top', 'Child', 1, 1], ['Child', 'Child', 1, 3]]]]);
+
+(my $single_selected_choice = $selected_choice_action) =~ s/Child:OR\{1\}/Child:|/;
+check_finalization('a selected single-choice action belongs to the pinned slot', $single_selected_choice,
+    [['bab', 'selected', 3, [['Top', 'Child', 1, 1], ['Child', 'Child', 1, 3]]]]);
+
+(my $single_choice_lx = $single_choice_child) =~ s/^ E [^\n]*\n/ LX { set(missed, true) }\n/m;
+check_finalization('a missed positive entry skips the legacy single-choice fallback action', $single_choice_lx,
+    [['b', undef, 1, [['Top', 'Child', 1, 1]]]]);
+(my $unpinned_choice_lx = $single_choice_lx) =~ s/-> Child\[1\]/-> Child[0]/;
+check_finalization('an ordinary single-choice LX can still fall through to action zero', $unpinned_choice_lx,
+    [['a', 'edge', 1, [['Top', 'Child', 0, 1]]]]);
+
 my $local_zero_width = <<'SPEC';
 Top::
  /x?/

@@ -842,7 +842,7 @@ subtest 'shared source lines retain each compiled regex occurrence' => sub {
  }
 };
 
-subtest 'repeated choice admits its structural child entry' => sub {
+subtest 'choice admits its structural child entry' => sub {
  my $spec = <<'SPEC';
 Top::|
  -> Child[1] { return(call(Child)) }
@@ -901,6 +901,19 @@ SPEC
   'exit', 'the gap-enabled child accepts its pinned slot');
  $derived = eval { $gap_index->with_execution_observation(\@gap_events) };
  ok($derived, 'the derived index accepts the gap-enabled structural entry') or diag($@);
+
+ (my $single_spec = $spec) =~ s/Child:OR/Child:|/;
+ my $single_index = LinkedSpec::semantic_index(
+  \$single_spec, logical_name => 'single-child-entry.spec', source_detail_ceiling => 'text',
+ );
+ my $single_parser = LinkedSpec::Get(\$single_spec);
+ my $single_input = 'bb';
+ my @single_events;
+ is($single_parser->(\$single_input, {semantic_observation_sink => sub { push @single_events, $_[0] }}),
+  'exit', 'the single choice reaches E');
+ is(pos($single_input), 2, 'the single choice consumes its pinned slot');
+ $derived = eval { $single_index->with_execution_observation(\@single_events) };
+ ok($derived, 'the derived index accepts the single-choice structural entry') or diag($@);
 
  (my $zero_spec = $spec) =~ s/Child:OR/Child:OR{0,0}/;
  for my $action_free (0, 1) {
