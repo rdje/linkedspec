@@ -16,6 +16,7 @@ answers:
   - "does a Perl repeated OR without E stop on zero progress"
   - "does Perl repeated AND retain a group's recognition after trailing exhaustion"
   - "why did freshly emitted Perl repeated AND fail with regex_slot_identity_invalid"
+  - "does a bare Perl Default rule scan its regexes without E"
 date: 2026-09-24
 status: current
 tags: [perl-reference, lifecycle, generated-handlers, mdbook, SPEC-LANG-REFERENCE]
@@ -172,9 +173,15 @@ and `minfo` bindings. The matcher storage is now local to the match block,
 and the progress variable uses an unused name. The native and fresh test
 checks the three authored values and an occupied numbered suffix.
 
-The bare `Top:: /x/` control still omits Perl's local scan. Dart and Julia
-select twice at positions `1` and `2` on `xx`. `.27.2.9` owns that behavior
-and its compatibility with callers that use regex declarations as entry slots.
+Before `.27.2.9`, the bare `Top:: /x/` rule returned `0` at cursor 0 on
+`xx`, with no slot selected. Its descriptor showed `<none>` for the handler
+and the emitted source omitted the local scan. The rule now selects twice
+at positions `1` and `2` and returns null. Bootstrap synthesizes a call for
+a plain action edge. RuleIR preserves that provenance so a Default target
+that has local patterns, no outgoing edges and no `E` can run its preamble
+and leave matching with the caller. Numeric arrow and bare edges keep
+their original value, cursor and slot events. An explicit call enters
+the target's local matcher after the selected entry.
 
 ## December 8 finalization with zero regexes and edges
 

@@ -892,6 +892,9 @@ sub _emit_default_local_handler {
     my $quoted_label = _quote_perl_string($label);
     my $match_expr = _linkedre_local_choice_expr($ir);
     my $before_attempt = _before_attempt_variable($ir);
+    # A plain edge supplies its selected entry to the preamble. Only an
+    # explicit invocation starts a new scan for a Default rule without E.
+    my $entry_guard = length($ir->{ecode}) ? '' : " return undef if \$_[3];\n";
     my $trace_enabled = _trace_branches_enabled($ir);
     my $match_trace = _trace_branch_statement(
         enabled => $trace_enabled,
@@ -918,7 +921,7 @@ sub _emit_default_local_handler {
     );
 
     return <<"PERL";
- my $before_attempt;
+${entry_guard} my $before_attempt;
  LINKEDSPEC_LOCAL_SCAN: while (1) {
   $before_attempt = pos(\$\$STRING) // 0;
   $ir->{lscode}

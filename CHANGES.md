@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-09 — restore Perl Default scans without an end hook
+
+Perl Default rules can scan local regexes without `E` and return null on
+fallthrough. Plain numeric action edges retain their entry preamble and
+the caller's slot sequence. An explicit child call runs the child's scan.
+
 ## 2026-12-09 — finalize Rust regex choices at their maximum
 
 Rust repeated regex choices run `E` with the final gap at a completed

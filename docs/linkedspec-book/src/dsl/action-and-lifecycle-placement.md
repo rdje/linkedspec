@@ -1493,7 +1493,21 @@ inside `I` returns zero. Some other Perl handler shapes can still surface
 the final statement's value, so write an explicit return when the rule
 needs to produce a value.
 
-Perl Default rules with only local regex declarations can still skip the local scan.
+A Perl Default rule scans its own regex declarations even when its body
+contains only patterns.
+
+```spec
+Top::
+ /x/
+```
+
+On `xx`, the rule selects the slot twice and returns null at cursor 2.
+On `y`, it returns null at cursor 0 with no slot selected. An action edge
+such as `-> Part[1]` selects the declared slot on `Part`. For a Default
+target with local regexes, no outgoing edges and no `E`, a plain edge
+uses that entry for the target's `I` preamble and leaves the scan with
+the caller. An explicit `call(Part)` starts the target's own scan at the
+current cursor.
 
 ## `LX { ... }`: local exit and failure paths
 

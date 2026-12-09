@@ -444,6 +444,7 @@ sub _collect_rule_ir {
    );
   }
   elsif ($entry_type eq 'ACODE') {
+   my $descriptor_edge = $$centry[1]{descriptor_edge};
    push @{$rule_ir->{acode_entries}}, {
     relabel => $$centry[1]{relabel},
     reidx   => $$centry[1]{reidx},
@@ -451,10 +452,12 @@ sub _collect_rule_ir {
     authored_selector => $$centry[1]{authored_selector},
     selector_provenance => exists($$centry[1]{selector_kind}) ? 1 : 0,
     line => $$centry[1]{line},
+    entry_only_call => ref($descriptor_edge) eq 'HASH'
+     && !$descriptor_edge->{block} && !defined($descriptor_edge->{fluent}),
     code    => $$centry[1]{code},
    };
-   if (ref($$centry[1]{descriptor_edge}) eq 'HASH') {
-    push @{$rule_ir->{edge_sequence}}, { %{$$centry[1]{descriptor_edge}} };
+   if (ref($descriptor_edge) eq 'HASH') {
+    push @{$rule_ir->{edge_sequence}}, { %$descriptor_edge };
    }
    _trace_rule_ir_decision(
     phase => 'collect',
@@ -784,6 +787,7 @@ sub _normalize_rule_ir_edges {
      authored_selector => $target->{authored_selector},
      selector_provenance => exists($target->{selector_kind}) ? 1 : 0,
      line => $target->{line},
+     entry_only_call => !$bare->{has_block} && !defined($bare->{fluent}),
      code => $bare->{action_code},
     };
    }

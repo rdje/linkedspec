@@ -347,7 +347,7 @@ sub _build_runtime_handler {
  }
 
  return sub {
-  my ($descr, $STRING, $info) = @_;
+  my ($descr, $STRING, $info, $entry_only_call) = @_;
   my $runtime_scope = _trace_enter(
   "LinkedSpec::rule_handler:$label",
    {
@@ -368,7 +368,7 @@ sub _build_runtime_handler {
 
   my $retv;
   my $eval_ok = eval {
-   $retv = $compiled_handler->($descr, $STRING, $info);
+   $retv = $compiled_handler->($descr, $STRING, $info, $entry_only_call);
    1
   };
   my $eval_error = $@;
@@ -533,7 +533,7 @@ sub compile_spec_entry {
  my $lifecycle_only_body = $default_without_edges && !@REs
   && ($lscode !~ $notvalid_lcodes || length($actual_excode)
    || $lxcode !~ $notvalid_lcodes || length($actual_ecode));
- my $local_regexes = $default_without_edges && @REs && length($actual_ecode) ? \@REs : undef;
+ my $local_regexes = $default_without_edges && @REs ? \@REs : undef;
  my $structural_lifecycle = LinkedSpec::RuleIR::_has_structural_lifecycle($rule_ir);
  my $or_rule_end = $node_type eq 'OR' && @{$rule_ir->{code_blocks}{ECODE}};
  my $rep_local_regexes = $structural_lifecycle && LinkedSpec::RuleIR::_is_repeated_choice_mode($node_type)

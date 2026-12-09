@@ -578,11 +578,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Native, fresh, LX, I and recognition.
   - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.9`
-  Status: `pending`
+  Status: `done`
   Goal: Restore local matcher execution for Default rules without E.
-  Acceptance: `Top:: /x/` on `xx` skips Perl matches. Check selector-only caller compatibility.
-  Verification: Pending after .27.2.7 and regex-adjacent E.
-  Commit: `pending`
+  Activation commit: `f54a73bcf62ed7879e3630bacaacbfb10d375f65`.
+  Verification tier: `focused`
+  Focused checks: Default finalization and Perl rule-local cursor contract, execution and descriptor consumers. Exact book specimen, primary command and fresh emitted process.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact assertions.
+  Acceptance: Scan local regexes when a Default rule is invoked. Preserve selector-only caller compatibility.
+  Verification: Two RED groups on the committed runtime. An unguarded draft reassigned `bab` slots to Part, and the native wrapper initially dropped the entry flag. GREEN 481 focused groups and three separate book cases. The primary command returns null.
+  Commit: `SESSION-STARTUP-READING.27.2.9: run bare Perl Default regex scans`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get returns 0 at cursor 0 on `xx` with no selected slots.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The Default local handler requires E. Plain action lowering synthesizes a target call.
+  - [x] **FIX** — Select the local matcher and preserve entry-only calls across native and emitted handlers.
+  - [x] **ADDRESSED (verified)** — Native, loaded, fresh emitted and primary routes pass.
+  - [x] **NO REGRESSION** — Plain and bare selectors retain caller slots and the target I preamble. Explicit child calls scan locally.
+  - [x] **LOCKSTEP** — Exact book, Knowledge and the committed fixture agree.
 - ID: `SESSION-STARTUP-READING.27.2.10`
   Status: `active`
   Goal: Restore regex-adjacent E in Perl OR and repeated modes.
@@ -873,6 +885,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
   Goal: Close lifecycle carriers and public claims.
+  Dependencies: Ordered Rust `.27.2.10.7.4` plus `JULIA-STARTUP-READING.2.16.10` and `JULIA-STARTUP-READING.2.16.11`.
   Acceptance: Verify native, loaded, generated and traced routes. Align lifecycle, trace and helper teaching. Preserve dated evidence.
   Verification: `pending`
   Commit: `pending`
@@ -1709,23 +1722,7 @@ Exact per-checkpoint chunks, encoding observations and digests remain in
   error-free. HandlerVariantEmitter's action dispatcher (489–519) emits authored blocks and does not
   synthesize the missing child call. The documentation fix must preserve that semantic boundary.
 #### Measured public-checker gaps
-- `.28.1`: The full value/container helper reference still calls string zero false, empty aggregates true,
-  and the five-backend rollout pending at 1431–1436, with a stale pending heading at 1273. Five public Perl
-  truth controls match the admitted contract. The actual logical checker passes 17 truth cases / 10 helpers /
-  3 effect cases / 8 complete and its 19-document / 14-denial / 26-mutation public checks. Its required markers
-  and exact denial strings omit the real contradictory paragraph (source 256–399 and 815–829).
-- `.28.2`: The values/containers guide's 76–77 paragraph retains the prior-backends hash-selector claim,
-  although the same chapter records all-five-backend closure. The actual mutation public checker passes
-  63 files / 14 documents / 11 example classes / 10 denials / 50 mutations. It already normalizes whitespace
-  (257–281); its denial inventory (154–172) lacks the observed claim.
-- `.28.3`: What LinkedSpec Is 32–43 says parse_job is future/unavailable. The existing portable authoring
-  owner proves the current assignment-annotation form. The staged contract checker passes 123 neutral
-  mutations and public 6/17/10/129; its actual public reader excludes that introduction
-  (412 onward, 1438–1448, 1557–1567). Reserved import/provider boundaries remain unchanged.
-- `.28.4`: Semantic Introspection near 984 says the global ledgers are "now 3/9 and 2/6" instead of 9/9 and
-  6/6. The real public_contract_text_errors function receives the page with that sentence and returns [].
-  All 28 declared pages are present; the gap is denial coverage, not a missing page. The checker passes
-  6 groups / 20 queries / 128 mutations and current 9/0 plus 6/0 ledgers.
+- .28.1–.28.4 own the measured truth, hash-selector, parse_job and status gaps. Exact prior measurements are under this heading in `f54a73bcf62e:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
 - `.28.5`: Helper Catalog 298/313 says definedness is condition-only despite its own current expression
   support note. Four true and four false returned/nested-with controls all compile/run without error;
   Perl represents those observed results as 1 and empty string. MethodLowering 4114/4116 emits defined/

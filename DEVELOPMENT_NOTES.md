@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-09 — preserve caller-owned matching for Perl Default targets
+
+The Perl Default local handler no longer needs `E` to run a scan. Plain
+action edges carry the intent of their synthesized target call through
+native and emitted dispatch. Without `E`, the target's preamble still
+uses the selected entry while the new matcher leaves the cursor with the
+caller. An authored child call runs the local matcher after entry.
+
 ## 2026-12-09 — finalize Rust regex choices at their maximum
 
 The native and generated Rust regex-choice loops check the bound before

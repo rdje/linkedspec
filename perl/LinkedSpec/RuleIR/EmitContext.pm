@@ -1678,6 +1678,10 @@ sub _rewrite_acode_entries {
   my ($rewritten_acode, $diag) = _rewrite_action_code_with_diagnostics($label, $acode_entry->{code}, $rewrite_rules,
    {kind => 'acode', index => $source_index++, source => $acode_entry->{code}});
   _accumulate_action_rewrite_diagnostics($rewrite_diag_acc, $diag);
+  if ($acode_entry->{entry_only_call}) {
+   my $target = $acode_entry->{relabel};
+   $rewritten_acode = '&{$$descr{spec}{'.$target.'}{handler}}($descr, $STRING, $minfo, 1)';
+  }
   push @ACODEs, $rewritten_acode;
   my $dependency_ref = {
    label => $acode_entry->{relabel},

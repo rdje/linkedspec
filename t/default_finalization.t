@@ -207,6 +207,55 @@ check_finalization('local choice retains earliest match, authored ties and captu
     ['axy', ['x', 'x', 2], 2, [['Top', 'Top', 2, 1], ['Top', 'Top', 0, 2]]],
 ]);
 
+my $bare_local = "Top::\n /x/\n";
+check_finalization('local Default regexes scan without an end hook', $bare_local, [
+    ['xx', undef, 2, [['Top', 'Top', 0, 1], ['Top', 'Top', 0, 2]]],
+    ['yxx', undef, 3, [['Top', 'Top', 0, 2], ['Top', 'Top', 0, 3]]],
+    ['y', undef, 0, []],
+]);
+
+my $bare_part = "Part:\n /a/\n /b/\n";
+my $selected_entry = [['Top', 'Part', 1, 1]];
+my $selector_action = ' -> Part[1] { return([match_text(),cursor_pos()]) }';
+check_finalization('an action edge selects the declared slot without calling its rule',
+    "Top::\n$selector_action\n$bare_part", [
+        ['bab', ['b', 1], 1, $selected_entry],
+        ['a', undef, 0, []],
+    ]);
+
+for my $edge ('-> Part[1]', 'Part[1]') {
+    check_finalization("$edge without a block selects only its declared slot",
+        "Top::\n $edge\n$bare_part", [
+        ['bab', undef, 3, [@$selected_entry, ['Top', 'Part', 1, 3]]],
+        ['a', undef, 0, []],
+    ]);
+}
+
+subtest 'a plain edge preserves the target entry preamble' => sub {
+    my $source = <<'SPEC';
+Top::
+ -> Part[1]
+Part:
+ I { print(entry_text()) }
+ /a/
+ /b/
+SPEC
+    my %context;
+    for my $route (parser_routes($source, \%context)) {
+        my $input = 'bab';
+        my @messages;
+        $route->[1]->(\$input, {diagnostic_sink => sub { push @messages, $_[0]{message} }});
+        is_deeply(\@messages, ['b', 'b'], "$route->[0] runs I for each selected slot");
+    }
+};
+
+my $call_selected_child = ' -> Part[1] { result = call(Part); return([result,cursor_pos()]) }';
+check_finalization('calling a Default child scans its local regexes after entry',
+    "Top::\n$call_selected_child\n$bare_part", [
+        ['bab', [undef, 3], 3, [@$selected_entry, ['Part', 'Part', 0, 2], ['Part', 'Part', 1, 3]]],
+        ['b', [undef, 1], 1, $selected_entry],
+    ]);
+
 my $quoted_text = "\x{3b1}'";
 my $quoted_local = "Top::\n /$quoted_text/\n E { return(match_text()) }\n";
 check_finalization('local regex source preserves quotes and Unicode', $quoted_local, [
