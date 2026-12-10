@@ -104,14 +104,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: CLI RED; core/runtime CLI/native/restored/generated-plan, malformed lines, source-fidelity and formatting PASS. Full admission deferred.
   Outcome: Spaced arguments and typed unfinished-call errors survive every caller; marker/line provenance remains. Literal52.2 was separate.
   Commit: `SESSION-STARTUP-READING.52.1: accept Rust fluent argument whitespace`.
-
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
-  - [x] **FIX** — PASS; Verification/card.
-  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
-  - [x] **NO REGRESSION** — PASS; Verification/card.
-  - [x] **LOCKSTEP** — PASS; Verification/card.
+  Exact evidence: `d326b87ad:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .52.1.
 
 - ID: `SESSION-STARTUP-READING.52.3`
   Status: `pending`
@@ -133,26 +126,10 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     Lock I.return(")") against the braced twin, then quotes, escaped quotes, regex delimiters, nested calls,
     multiline calls, attached conditions and malformed endings across every actual caller. Preserve exact
     source/diagnostics and valid helper behavior; verify native/generated carriers and public recurrence.
-  Historical intake: September pre-repair evidence — compact I.return(")") fails Rust compilation while its braced twin returns
-    ")" on both Rust and Perl; Perl accepts the compact form. extract_paren_content_with_end counts every
-    parenthesis without quote/regex state, unlike the separate completeness scanner.
-  Additional evidence: Julia .1.31 quoted-close/open-empty failures remain JULIA-STARTUP-READING.2.20.1/.2-owned; controls: docs/knowledge/julia-spec-lexical-boundary-defects.md.
-  Reference finding: Perl52.5 owns compact-regex repair; canonical card corrects the hypothesis. Dump255 earns no producer-exit credit.
-  Existing escape boundary: Compact/braced backslash values stay unchanged; decoder SUPPORTING-SOURCE-READING.2.4 deferred.
-  Compatibility blocker: Division-chain null versus braced3 requires expr.rs slash-call lookahead; retain parenthesized regex precedence.
+  Exact intake and adjacent owners: `b81c7cc88:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .52.2.
   Verification: CLI RED; native25/emitted1 PASS, including callers/source/lines/malformed and spacing/source-fidelity. Canonical card retains details; full51.1 deferred.
   Outcome: Lexical boundaries fixed; values/formats preserved. Perl52.5 separate.
   Commit: `SESSION-STARTUP-READING.52.2: preserve compact fluent literal boundaries`.
-
-  Landing blocker: Collection size; compact these notes only, details retained in canonical card/tests. No cap/gate change.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
-  - [x] **FIX** — PASS; Verification/card.
-  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
-  - [x] **NO REGRESSION** — PASS; Verification/card.
-  - [x] **LOCKSTEP** — PASS; Verification/card.
-
 
 - ID: `SESSION-STARTUP-READING.52.5`
   Status: `done`
@@ -353,7 +330,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     existing CLI controls expose only generic invocation failure. Exact artifacts and cause are in the numeric Knowledge card.
   Commit: `SESSION-STARTUP-READING.55.1 - preserve Rust numeric values at conversion boundaries`
 - ID: `SESSION-STARTUP-READING.55.2`
-  Status: `pending`
+  Status: `active`
   Goal: Reconcile scalar-text scientific/decimal spelling outside the existing small numeric fixture.
   Acceptance: Apply the reference-owned finite-number text contract to positive/negative magnitudes, small
     fractions, exponents, signed zero and shortest stable spelling. Resolve any remaining normative ambiguity
@@ -364,7 +341,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     decimal text but its numeric examples are only -0.0, 1.0 and 1.25; it does not establish this magnitude.
     Current Rust to_scalar_text formats finite f64 directly, while Perl cat lowering stringifies the host value.
     Julia .1.17 adds decimal-literal cat(100000000000000000000.0, "") as full decimal versus Perl scientific text; exact paired controls remain in docs/knowledge/julia-large-number-and-slice-boundaries.md. Julia .2.9 separately owns numeric value preservation.
+  Children: .55.2.1 current public evidence, .55.2.2 selected contract and implementation.
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.55.2.1`
+  Status: `done`
+  Activation commit: `87c6c4619262de95a738ccde2fc0ce972a231ac6`.
+  Goal: Verify finite-number formatting through the six public runtime routes and qualify the book.
+  Acceptance: Preserve exact positive/negative, fractional, integral, signed-zero and string controls. Seek director choice before implementation changes the text contract.
+  Verification tier: `focused`
+  Focused checks: Eight fixed expressions through six public CLI routes, Perl scalar-text contract, and rendered portability table.
+  Canonical trigger: .55.3 shared text closeout and next push boundary.
+  Claim verification: none: Exact fixed-example outputs, no population measurement.
+  Verification: All six routes exit zero. Large and small spellings diverge. Perl contract 13 PASS. Rust uses cached CLI. Direct choice requested.
+  Commit: `SESSION-STARTUP-READING.55.2.1: document finite-number text differences`.
+- ID: `SESSION-STARTUP-READING.55.2.2`
+  Status: `pending`
+  Goal: Implement a shared finite-number text representation after director choice.
+  Acceptance: Freeze exact examples, then align affected backends through owned slices. Preserve numeric values, existing text controls and arity. Await the plain-versus-exponent decision.
 - ID: `SESSION-STARTUP-READING.55.3`
   Status: `pending`
   Goal: Close large-number public guidance and recurring parity after value/spelling repairs.

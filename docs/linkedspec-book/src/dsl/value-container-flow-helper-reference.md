@@ -920,12 +920,24 @@ standard context rules and no implicit normalization. Thus `uppercase("ß")` is 
 `"i\u{0307}"`, and `uppercase("ﬃ")` is `"FFI"`. Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT execute generated
 tables for function, receiver, and array forms; these special cases are portable across every variant.
 
-`cat` now uses one scalar-to-text contract on every variant. Strings are unchanged; booleans become `1` or `0`;
-finite numbers use stable decimal text, so negative zero becomes `0`, `1.0` becomes `1`, and `1.25` remains
-`1.25`. Null, array, harray, and codeblock values are not scalar text, so any such argument makes the whole `cat`
-result null rather than silently contributing an empty fragment. The codeblock rule is a value-kind contract;
-portable explicit final-codeblock call syntax remains separately tracked and is not implied here. The current
-helper is `cat`; retired `concat` remains unsupported.
+`cat` passes strings through and converts booleans to `1` and `0`. A null,
+array, harray, or codeblock argument makes the result null. The shared
+numeric controls render `-0.0` as `0`, `1.0` as `1`, and `1.25` as `1.25`.
+`concat` is a retired spelling.
+
+Large and small finite numbers currently produce different text across
+runtimes. These examples pass a number and an empty string to `cat`.
+
+| Runtime | `cat(100000000000000000000.0, "")` | `cat(0.0000001, "")` |
+| --- | --- | --- |
+| Perl | `1e+20` | `1e-07` |
+| Rust | `100000000000000000000` | `0.0000001` |
+| Dart | `100000000000000000000` | `1e-7` |
+| Julia | `100000000000000000000` | `1.0e-7` |
+| PUC Lua and LuaJIT | `100000000000000000000` | `1e-07` |
+
+A string fragment keeps its written digits across all six runtime routes.
+For example, `cat("100000000000000000000", "")` returns that exact string.
 
 Free `cat(...)` requires at least two fragments. `cat()` and `cat("a")` return null without evaluating
 operands or adding a runtime diagnostic. A valid call evaluates every operand once, from left to right,

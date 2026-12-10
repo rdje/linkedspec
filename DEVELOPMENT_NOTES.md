@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — verify finite-number text at two magnitudes
+
+Six public CLIs complete the same fixture. Perl renders the large positive
+and negative control in scientific notation. A small fraction also differs
+among Rust, Dart, Julia and both Lua ABIs. Rust uses the cached CLI.
+The Perl scalar fixture passes 13 checks and the chapter renders the exact
+comparison. Startup .55.2.2 awaits the director's notation choice.
+
 ## 2026-12-10 — bound Perl staged marker identity to object lifetime
 
 Weak processed-marker references expire when their objects retire. The

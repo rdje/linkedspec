@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — document finite-number text differences
+
+The book records exact public `cat` results for large magnitudes and
+small fractions across the six runtime routes. Shared finite-number
+spelling awaits a choice between plain decimal and normalized exponents.
+
 ## 2026-12-10 — preserve live Perl staged marker identities
 
 Perl's recursive staged scheduler tracks processed markers only while

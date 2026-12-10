@@ -6,14 +6,15 @@ Repair tracked Perl runtime and tool behavior.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.44.1 keeps recursive Perl marker processing tied to object lifetime.
+SESSION-STARTUP-READING.55.2.1 records exact finite-number text across six public runtime routes.
 
 ## Next Action
 
-SESSION-STARTUP-READING.55.2 owns finite-number text authority. .44.2, .26.5 and .22.3 retain composed proof. .80.2.1 awaits RGX replay and publication.
+SESSION-STARTUP-READING.56.1 owns Rust built-in function-name reservation evidence. .55.2.2 awaits a notation choice. .80.2.1 awaits RGX replay and publication.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.55.2.1 — Verifies wide numeric text on six public runtime routes and corrects the book.
 - SESSION-STARTUP-READING.44.1 — Completes the retired-marker address model with weak identity and depth-local lineage.
 - SESSION-STARTUP-READING.43.4 — Preserves adjacent edge excerpts and action call provenance.
 - SESSION-STARTUP-READING.43.3 — Reports fluent and marker-only lifecycle sources in authored order.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.55.2 owns finite-number text authority. .44.2, .26.5 and
 - SESSION-STARTUP-READING.25.3 — Checks the number of quoted DEFAULT patterns.
 - SESSION-STARTUP-READING.25.2 — Preserves duplicate occurrences and masks in stable row order.
 - SESSION-STARTUP-READING.25.1 — Uses the reference magnitude for signed numeric tolerances.
-- SESSION-STARTUP-READING.24 — Preserves exception state while evaluating lazy trace details.
 
 ## History
 
