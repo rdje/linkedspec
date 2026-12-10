@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — enforce reserved helper names in compiled Rust parsers
+
+Rust rejects a compiled user function that uses a reserved helper name.
+Native execution, generated-plan execution, source emission, and generated
+source loading apply the same check. Valid `gap_text` calls keep their
+captured text.
+
 ## 2026-12-10 — release Perl action lowering state
 
 Perl releases its recursive action compiler callbacks after a result or

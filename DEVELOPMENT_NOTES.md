@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — validate Rust function names after compiled-state reconstruction
+
+The compiled registry could bypass the source declaration check and replace
+`gap_text` on native execution. The emitter also accepted that registry.
+The runtime and emitter now reuse the compiler's reservation predicate at
+their own entry points. The existing generated error stages carry the
+name-specific detail.
+
 ## 2026-12-10 — bound the lifetime of recursive Perl lowering callbacks
 
 The method value lowerer captured its callback slots recursively. Those

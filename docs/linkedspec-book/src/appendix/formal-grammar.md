@@ -97,6 +97,8 @@ Perl and Rust reject `fn gap_text() { return("replacement") }` and
 name for a user function, such as `custom_gap_text`. Rust checks the name
 before it compiles the function body, including when a caller supplies a
 restored or programmatically constructed specification.
+Rust applies the same reserved-name check before it runs a compiled registry,
+emits a parser, or loads a generated parser's compiled state.
 
 Perl, Rust, Dart, Julia, Lua 5.4 and LuaJIT also reserve names such as `CAPTURE`,
 `capture_take_slice`, `exit` and `__array_value_trim_each` for built-in

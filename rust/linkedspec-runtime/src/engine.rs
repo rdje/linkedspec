@@ -47,8 +47,8 @@ use crate::{
 use linkedspec_core::ast::RuleMode;
 use linkedspec_core::callable_contract::{CallableSurface, builtin_contract};
 use linkedspec_core::compiler::{
-    validate_compiled_regex_slot_identities, validate_nested_write_nodes,
-    validate_receiver_mutation_nodes,
+    validate_compiled_regex_slot_identities, validate_compiled_user_function_names,
+    validate_nested_write_nodes, validate_receiver_mutation_nodes,
 };
 use linkedspec_core::entry_rule::{
     ENTRY_RULE_NOT_FOUND_CODE, EntryRuleSelectionBasis, NO_RULES_DEFINED_CODE,
@@ -2880,7 +2880,8 @@ impl Engine {
         }
     }
 
-    fn validate_compiled_slot_identities(&self, ctx: &mut RuntimeContext) -> Result<(), String> {
+    fn validate_compiled_runtime_state(&self, ctx: &mut RuntimeContext) -> Result<(), String> {
+        validate_compiled_user_function_names(&self.spec).map_err(|error| error.to_string())?;
         validate_compiled_regex_slot_identities(&self.spec).map_err(|error| {
             if let Some(diagnostic) = error.diagnostic() {
                 let target_rule = diagnostic
@@ -2912,7 +2913,7 @@ impl Engine {
 
     fn execute_with_context(&self, ctx: &mut RuntimeContext) -> Result<Value, String> {
         self.validate_typed_write_state()?;
-        self.validate_compiled_slot_identities(ctx)?;
+        self.validate_compiled_runtime_state(ctx)?;
         let (label, basis) = self.resolve_entry_rule_label(ctx, None)?;
         ctx.set_pos(public_input_start(&ctx.input));
         ctx.trace_decision(
@@ -2941,7 +2942,7 @@ impl Engine {
         ctx.install_semantic_observation_sink(options.semantic_observation_sink());
         ctx.install_bounded_child_parse_authority(options.bounded_child_parse_authority())?;
         self.validate_typed_write_state()?;
-        self.validate_compiled_slot_identities(ctx)?;
+        self.validate_compiled_runtime_state(ctx)?;
         let (label, basis) = self.resolve_entry_rule_label(ctx, options.entry_rule())?;
         ctx.set_pos(public_input_start(&ctx.input));
         ctx.trace_decision(
@@ -2974,7 +2975,7 @@ impl Engine {
             .map_err(|error| error.to_string())?;
         ctx.install_semantic_observation_sink(options.semantic_observation_sink());
         ctx.install_bounded_child_parse_authority(options.bounded_child_parse_authority())?;
-        self.validate_compiled_slot_identities(ctx)?;
+        self.validate_compiled_runtime_state(ctx)?;
         let (label, basis) = self.resolve_entry_rule_label(ctx, options.entry_rule())?;
         ctx.set_pos(public_input_start(&ctx.input));
         ctx.trace_decision(
@@ -3017,7 +3018,7 @@ impl Engine {
             .map_err(|error| error.to_string())?;
         ctx.install_semantic_observation_sink(options.semantic_observation_sink());
         ctx.install_bounded_child_parse_authority(options.bounded_child_parse_authority())?;
-        self.validate_compiled_slot_identities(ctx)?;
+        self.validate_compiled_runtime_state(ctx)?;
         let (label, basis) = self.resolve_entry_rule_label(ctx, options.entry_rule())?;
         ctx.set_pos(public_input_start(&ctx.input));
         ctx.trace_decision(

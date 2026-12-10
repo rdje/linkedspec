@@ -165,6 +165,19 @@ Parsed and restored specs now report the collision, and the callable suite
 and CLI parameter control pass on both. `.56.3.4` owns the Rust compiled-state
 replay, and `.56.3` retains the canonical shared gate.
 
+The compiled-state probe first produced the exact gaps `""`, `", "`, and
+`"!"` with a valid custom function in the registry. Renaming that compiled
+function to `gap_text` replaced the gaps with three `"sentinel"` strings
+through `Engine::execute_value`. The source emitter also accepted the
+modified registry. These paths bypassed the check used for source
+declarations.
+
+`.56.3.4` applies the same reserved-helper check to the compiled registry
+before native or generated-plan execution, emission, and generated state
+loading. The `compiled_registries_cannot_replace_built_in_helpers` test in
+`rust/linkedspec-runtime/tests/variadic_user_function_contract.rs` exercises
+those entry points and the valid gap result.
+
 Exact managed comparison:
 
 ```bash

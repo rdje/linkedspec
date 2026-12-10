@@ -18,8 +18,8 @@ use crate::{
 use linkedspec_core::ast::RuleMode;
 use linkedspec_core::compiler::{
     REGEX_SLOT_IDENTITY_CONTRACT, validate_compiled_regex_slot_identities,
-    validate_nested_write_nodes, validate_no_removed_aggregate_selectors,
-    validate_receiver_mutation_nodes,
+    validate_compiled_user_function_names, validate_nested_write_nodes,
+    validate_no_removed_aggregate_selectors, validate_receiver_mutation_nodes,
 };
 use linkedspec_core::entry_rule::{ENTRY_RULE_NOT_FOUND_CODE, NO_RULES_DEFINED_CODE};
 use linkedspec_core::error::LinkedSpecError;
@@ -376,6 +376,16 @@ pub fn emit_rust_source_v2(
         )
         .with_detail("source_identity is required"));
     }
+
+    validate_compiled_user_function_names(compiled).map_err(|error| {
+        GeneratedSourceError::new(
+            GeneratedSourceStage::EmitSource,
+            GeneratedSourceCode::GeneratedSourceEmitFailed,
+            "Generated Rust source has an invalid user function registry",
+            source_identity,
+        )
+        .with_detail(error.to_string())
+    })?;
 
     validate_no_removed_aggregate_selectors(compiled).map_err(|error| {
         GeneratedSourceError::new(
@@ -1009,6 +1019,9 @@ fn decode_generated_compiled_spec_v2(
             source_identity,
             format!("generated CompiledSpec JSON is invalid: {error}"),
         )
+    })?;
+    validate_compiled_user_function_names(&compiled).map_err(|error| {
+        GeneratedSourceError::compile_failed(source_identity, error.to_string())
     })?;
     validate_no_removed_aggregate_selectors(&compiled).map_err(|error| {
         GeneratedSourceError::compile_failed(source_identity, error.to_string())

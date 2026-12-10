@@ -1046,6 +1046,14 @@ pub fn validate_compiled_regex_slot_identities(spec: &CompiledSpec) -> Result<()
     Ok(())
 }
 
+/// Check the reserved helper names in a reconstructed or assembled registry.
+pub fn validate_compiled_user_function_names(spec: &CompiledSpec) -> Result<()> {
+    for function in &spec.functions {
+        crate::validation::check_function_helper_name(&function.name)?;
+    }
+    Ok(())
+}
+
 fn compile_function(function: &crate::ast::FunctionDefinition) -> Result<CompiledUserFunction> {
     crate::validation::check_function_helper_name(&function.name)?;
     let body = if let Some(body_ast) = &function.body_ast {

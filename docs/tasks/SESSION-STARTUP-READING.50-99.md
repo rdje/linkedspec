@@ -370,13 +370,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Dependency lifetime RED/GREEN, typed lowering, full Perl scalar numeric suite and book.
   Canonical trigger: .55.3 shared numeric closeout.
   Claim verification: none: Exact reference-lifetime and result assertions.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Weak dependency probes fail.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — MethodLowering recursive callbacks retain the compiler invocation.
-  - [x] **FIX** — Hold strong local owners with weak recursive slots.
-  - [x] **ADDRESSED (verified)** — Typed success, absent input and exceptions release the bundle.
-  - [x] **NO REGRESSION** — All 1008 numeric subcases and typed lowering checks pass.
-  - [x] **LOCKSTEP** — LinkedSpec lowering probe and book replay agree.
+  Exact checklist: `b45513033:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.3.2.
   Verification: Ordinary Perl numeric suite completes with all cases. Canonical CI remains pending.
   Commit: `SESSION-STARTUP-READING.55.3.2: release Perl action lowering state`.
 - ID: `SESSION-STARTUP-READING.55.3.3`
@@ -463,8 +457,24 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.56.3.3: reserve reference function names in Lua`.
   Exact checklist: `67a440897:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.3.3.
 - ID: `SESSION-STARTUP-READING.56.3.4`
-  Status: `pending`
-  Goal: Replay Rust compiled and emitted registration through their public APIs.
+  Status: `done`
+  Activation commit: `b4551303332cecf9c4826d1c03e7a907295380f9`.
+  Goal: Reject reserved Rust function names in compiled registries.
+  Evidence: Renaming a compiled function to `gap_text` changes the three gap values to `sentinel`. Source emission succeeds.
+  Acceptance: Keep valid gaps and custom functions. Reject the name in Engine, emission and restored generated execution.
+  Verification tier: `focused`
+  Focused checks: Compiler, native/generated runtime and valid gap controls with book replay.
+  Canonical trigger: .56.3 shared closeout.
+  Claim verification: none: Exact reserved-name and valid-gap assertions.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Engine returns sentinel gaps and emission succeeds.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Compiled entry points miss the source name check.
+  - [x] **FIX** — Reuse the compiled-registry validator at entry points.
+  - [x] **ADDRESSED (verified)** — Native, plan, emission and restored tests reject.
+  - [x] **NO REGRESSION** — All 18 focused tests pass.
+  - [x] **LOCKSTEP** — Public CLI control and book render pass.
+  Verification: Warm-library RED. Variadic9 and gap9 PASS. Shared canonical proof stays with .56.3.
+  Commit: `SESSION-STARTUP-READING.56.3.4: reject reserved names in compiled Rust registries`.
 - ID: `SESSION-STARTUP-READING.56.4`
   Status: `done`
   Activation commit: `f71af0934b767c9790f13a859f39d3125b913f10`.

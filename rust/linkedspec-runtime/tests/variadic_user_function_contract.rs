@@ -5,7 +5,9 @@ use linkedspec_core::types::CompiledSpec;
 use linkedspec_core::validation::validate;
 use linkedspec_runtime::engine::{Engine, ExecutionOptions};
 use linkedspec_runtime::source_emitter::{
-    GeneratedPlanRow, classify_generated_rule_family, emit_rust_source, execute_generated_parser,
+    GENERATED_SOURCE_CONTRACT, GeneratedPlanRow, GeneratedRuleSpec, GeneratedSourceStage,
+    classify_generated_rule_family, emit_rust_source, emit_rust_source_v2,
+    execute_generated_parser, execute_generated_parser_v2,
 };
 use linkedspec_runtime::spec_parser::{
     parse_spec_with_user_functions, parse_user_function_definition_asts,
@@ -269,4 +271,96 @@ fn compiled_json_and_generated_source_preserve_variadic_signature() {
         execute_generated_parser(&encoded, &generated_rules, "xx").unwrap(),
         json!([contract()["fixture"]["expected"]])
     );
+}
+
+#[test]
+fn compiled_registries_cannot_replace_built_in_helpers() {
+    let source = r#"fn custom_value() { return("sentinel") }
+
+Top::
+ @capture_gaps
+ I { parts=[] }
+ -> Item[word] { push(parts, gap_text()) }
+ LX { return([copy(parts), gap_text()]) }
+
+Item:
+ word=/[a-z]+/
+ I { return(entry_text()) }
+"#;
+    let mut compiled = compile_source(source);
+    let input = "alpha, beta!";
+    let source_identity = "compiled-function-registry.spec";
+    let expected = json!([["", ", "], "!"]);
+    let plan = [
+        GeneratedPlanRow {
+            label: "Top",
+            family: classify_generated_rule_family(&compiled.rules[0]).contract_name(),
+        },
+        GeneratedPlanRow {
+            label: "Item",
+            family: classify_generated_rule_family(&compiled.rules[1]).contract_name(),
+        },
+    ];
+
+    assert_eq!(
+        Engine::new(compiled.clone())
+            .execute_value(input, &ExecutionOptions::default())
+            .unwrap(),
+        expected
+    );
+    assert!(emit_rust_source_v2(&compiled, source_identity).is_ok());
+    assert_eq!(
+        execute_generated_parser_v2(
+            &serde_json::to_string(&compiled).unwrap(),
+            &plan,
+            input,
+            source_identity,
+            GENERATED_SOURCE_CONTRACT,
+        )
+        .unwrap(),
+        expected
+    );
+
+    compiled.functions[0].name = "gap_text".into();
+    let encoded = serde_json::to_string(&compiled).unwrap();
+    let collision =
+        "user function 'gap_text' collides with built-in helper/control name 'gap_text'";
+    let engine = Engine::new(compiled.clone());
+    let native = engine
+        .execute_value(input, &ExecutionOptions::default())
+        .unwrap_err();
+    assert!(native.contains(collision), "{native}");
+
+    let runtime_plan = [
+        GeneratedRuleSpec {
+            label: "Top",
+            family: classify_generated_rule_family(&compiled.rules[0]),
+        },
+        GeneratedRuleSpec {
+            label: "Item",
+            family: classify_generated_rule_family(&compiled.rules[1]),
+        },
+    ];
+    let generated = engine
+        .execute_generated_value_with_plan(&runtime_plan, input)
+        .unwrap_err();
+    assert!(generated.contains(collision), "{generated}");
+
+    let emission = emit_rust_source_v2(&compiled, source_identity).unwrap_err();
+    assert_eq!(emission.stage, GeneratedSourceStage::EmitSource);
+    assert!(emission.detail.as_deref().unwrap().contains(collision));
+
+    let restored = execute_generated_parser_v2(
+        &encoded,
+        &plan,
+        input,
+        source_identity,
+        GENERATED_SOURCE_CONTRACT,
+    )
+    .unwrap_err();
+    assert_eq!(
+        restored.stage,
+        GeneratedSourceStage::CompileOrLoadGeneratedSource
+    );
+    assert!(restored.detail.as_deref().unwrap().contains(collision));
 }
