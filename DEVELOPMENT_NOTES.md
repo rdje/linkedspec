@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — keep long decimal digits out of Perl numeric tokens
+
+The Perl handler failed with `Number too long` after typed lowering copied
+the decimal digits into a host lexer token. The shared value emitter leaves
+short expressions intact and converts long decimal digits in a numeric
+expression. Source spans and deferred literals keep the authored spelling.
+
 ## 2026-12-10 — preserve the reference function namespace in Lua
 
 The shared Lua validator checks declaration-only reservations on both ABIs.

@@ -11,6 +11,7 @@ BEGIN {
 use LinkedSpec::OwnerDispatch ();
 use LinkedSpec::ActionIR::Trace ();
 use LinkedSpec::ActionIR::BoundaryLabels ();
+use LinkedSpec::ActionIR::ValueExpr ();
 use LinkedSpec::Numeric ();
 use LinkedSpec::ScalarText ();
 use LinkedSpec::UnicodeCaseMapping ();
@@ -5684,7 +5685,7 @@ my $lower_numeric_array_reducer_source_expr = sub {
    if (defined($source) && $source =~ /\A-?\d+(?:\.\d+)?\z/o) {
     # DSL numerals are decimal even when Perl would read an octal integer.
     $source =~ s/\A(-?)0+(?=[0-9])/$1/;
-    return $source;
+    return LinkedSpec::ActionIR::ValueExpr::emit_decimal_literal($source);
    }
    return defined($node->{value}) ? (''.$node->{value}) : undef;
   }

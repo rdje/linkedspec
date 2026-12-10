@@ -301,13 +301,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact authored numeric and String assertions.
   Verification: Native and emitted scalar results RED before repair. Perl scalar, ActionIR and generated-source suites, four Phase 0 lowering assertions and fresh book examples pass.
   Commit: `SESSION-STARTUP-READING.55.2.2: render finite Perl cat fragments in plain decimal`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get emits exponents, loses digits and rewrites quoted zero fragments.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — The lowerer and deferred runtime stringify the host scalar before checking its kind.
-  - [x] **FIX** — Shared typed converter finds short round-trip text and writes it in plain decimal.
-  - [x] **ADDRESSED (verified)** — Native, emitted, receiver and deferred text agree on fixed values.
-  - [x] **NO REGRESSION** — Native integer text, signed zero, non-text and arity pass.
-  - [x] **LOCKSTEP** — ADR0145 and tested book examples record the rule and remaining rollout.
+  Exact checklist: `e24def1b4:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.2.2.
 - ID: `SESSION-STARTUP-READING.55.2.3`
   Status: `done`
   Activation commit: `e24def1b4ee0f4473548fdd1dbd7350029ff3528`.
@@ -320,13 +314,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact authored numeric and String assertions.
   Verification: Both ABIs reproduce the old text. Neutral text, native/emitted/deferred cases, String continuations and book examples pass on both ABIs.
   Commit: `SESSION-STARTUP-READING.55.2.3: render finite Lua cat fragments in plain decimal`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native and emitted scalar text differ from ADR0145 controls.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — `cat` uses the ordinary Lua host-string conversion.
-  - [x] **FIX** — Format `cat` numbers in their own converter.
-  - [x] **ADDRESSED (verified)** — Both ABIs pass native, emitted and deferred cases.
-  - [x] **NO REGRESSION** — Non-text, Strings, integer and signed-zero controls pass.
-  - [x] **LOCKSTEP** — Exact book replay and render pass.
+  Exact checklist: `7a2492dc7:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.2.3.
 - ID: `SESSION-STARTUP-READING.55.2.4`
   Status: `done`
   Activation commit: `7a2492dc74402dc96418348e102e9f124d033ce2`.
@@ -352,22 +340,34 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact authored numeric and String assertions.
   Verification: `1.0e-7!` reproduced through three carriers. Focused 62, public CLI and book render pass.
   Commit: `SESSION-STARTUP-READING.55.2.5: render finite Julia cat fragments in plain decimal`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native, plan and emitted `cat` return exponent text.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — `cat` uses generic Julia scalar formatting.
-  - [x] **FIX** — Expand shortest floating text for `cat`.
-  - [x] **ADDRESSED (verified)** — All three carriers pass.
-  - [x] **NO REGRESSION** — Neutral scalar contract and text continuations pass.
-  - [x] **LOCKSTEP** — Exact CLI replay and book render pass.
+  Exact checklist: `5c14e61da:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.2.5.
 - ID: `SESSION-STARTUP-READING.55.3`
   Status: `pending`
   Goal: Close large-number public guidance and recurring parity after value/spelling repairs.
   Dependencies: `.55.1`, `.55.2`.
+  Children: `.55.3.1` Perl decimal literals, `.55.3.2` scalar numeric suite memory.
   Acceptance: Document the actual finite precision/range and canonical text behavior with worked examples;
     verify exact supported backend and reconstructed/generated/emitted routes before renewing broad parity
     claims. Own any additional gaps, retain dated pre-repair evidence, and run canonical closeout proof.
   Verification: `pending`
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.55.3.1`
+  Status: `done`
+  Activation commit: `67a44089734927e500074d6934ffd81c6c637853`.
+  Goal: Compile long decimal DSL numerals in Perl actions.
+  Evidence: `Get` reports `rule_handler_compile` and `Number too long` for the smallest binary64 decimal.
+  Acceptance: Preserve numeric value and authored strings in native and standalone actions, with shared CLI replay.
+  Verification tier: `focused`
+  Focused checks: Reproduce handler lowering and compilation, replay Perl scalar/ActionIR/source tests, public CLI and book.
+  Canonical trigger: .55.3 shared numeric closeout.
+  Claim verification: none: Exact authored decimal results and compiler regression.
+  Verification: Lexer rejects 251-character control. Perl scalar text, ActionIR, generated source, selected numeric/Phase0, six CLI routes and book pass. Full scalar numeric run stopped for memory.
+  Commit: `SESSION-STARTUP-READING.55.3.1: compile long Perl decimal literals`.
+- ID: `SESSION-STARTUP-READING.55.3.2`
+  Status: `pending`
+  Goal: Bound Perl scalar numeric verification memory before .55.3 canonical closeout.
+  Reproduction: `prove -Iperl t/scalar_numeric_contract.t` retained growing RSS and was stopped in deferred cases. The loop loads each emitted parser into a unique package.
+  Acceptance: Isolate the retained state, preserve every case, and verify bounded full-suite completion.
 - ID: `SESSION-STARTUP-READING.56`
   Status: `active`
   Goal: Restore complete Rust built-in function-name reservation without accidental helper shadowing.

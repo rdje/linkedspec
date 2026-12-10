@@ -60,7 +60,7 @@ docs/knowledge/rust-with-final-callback-snapshot.md	TYPE-REFERENCE-BOOK.1.2.20.1
 docs/knowledge/rust-working-vars-auto-vivify.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	14ae7eb0001a50f4cbff4473572426f51c6dd02c57b7122e00605b1d9ec1c27a
 docs/knowledge/scalar-numeric-unicode-digit-oracle-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ff21d319a9a3d3b51a56a5795f14a0c5b40b0f86443103cffdc050e4cb316ac4
 docs/knowledge/scalar-text-contract-home.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a922b674db3ffa61848cdb00f7968f378c46e12e6b320f7940664958983a7944
-docs/knowledge/scalar-to-text-coercion-cross-backend-gap.md	SESSION-STARTUP-READING.55.2.5	85e815df11e6543e59b06a423928c08e653cf80f0fa27664f52b55e56bfec327
+docs/knowledge/scalar-to-text-coercion-cross-backend-gap.md	SESSION-STARTUP-READING.55.3.1	dc7dd1e50e50a3c6ab545085c869e5c74063c32440d0e32c4423a86655c431f8
 docs/knowledge/scalaref-implementation-removed.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	679a238cc99a524c06fc1da9d240e5029781a292d78785b2e18841d82abb6b15
 docs/knowledge/scalaref-live-surface-migrated.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	30665c23d8e25c674893a834a9bb192cf1601501dbc515211a100fb9c5691fea
 docs/knowledge/scalaref-retirement-directive.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	08a5b053b77a04773c83de297a54a3b1618cf8ec56d386ffeb590989800efbb1

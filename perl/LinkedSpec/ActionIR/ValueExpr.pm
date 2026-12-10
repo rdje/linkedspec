@@ -93,6 +93,15 @@ sub _is_reserved_hash_symbol_name {
  return defined($name) && $RESERVED_HASH_SYMBOL_NAMES{$name} ? 1 : 0
 }
 
+sub emit_decimal_literal {
+ my ($source) = @_;
+ # Perl's lexer rejects long numeric tokens even when their value is finite.
+ # Coercion from quoted digits avoids that token limit and preserves signed zero.
+ return "(1 * q{$source})"
+  if length($source) > 250 && $source =~ /\A-?[0-9]+(?:\.[0-9]+)?\z/;
+ return $source
+}
+
 #------------------------------------------------------------------------------
 # Function: _lower_primitive_literal_expr
 # Purpose : Lower primitive DSL literals to backend-visible Perl values.
@@ -131,7 +140,8 @@ sub _lower_primitive_literal_expr {
  my $trimmed = $trim_action_ir_value->($expr);
  return $finish->(undef, 'empty_expr', {}) unless defined($trimmed) && length($trimmed);
 
- return $finish->($trimmed, 'number_literal', { expr => $trimmed }) if $trimmed =~ /^-?\d+(?:\.\d+)?$/o;
+ return $finish->(emit_decimal_literal($trimmed), 'number_literal', { expr => $trimmed })
+  if $trimmed =~ /^-?\d+(?:\.\d+)?$/o;
  return $finish->($trimmed, 'string_literal', { expr => $trimmed }) if $trimmed =~ /^\"(?:\\.|[^\"])*\"$/s || $trimmed =~ /^'(?:\\.|[^'])*'$/s;
  return $finish->('undef', 'undef_literal', { expr => $trimmed }) if $trimmed eq 'undef';
  return $finish->('do { require JSON::PP; JSON::PP::true }', 'true_literal', { expr => $trimmed }) if $trimmed eq 'true';

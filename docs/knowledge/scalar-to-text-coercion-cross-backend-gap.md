@@ -10,6 +10,7 @@ answers:
   - how do runtimes spell large numbers and small fractions through cat
   - how does Perl retain shortest plain decimal digits in cat
   - why are quoted negative-zero fragments preserved in cat
+  - why did long decimal literals fail to compile in Perl actions
 date: 2026-11-20
 status: current
 tags: [scalar, string, coercion, cat, perl, rust, dart, julia, lua, parity]
@@ -108,3 +109,21 @@ source. The prior Julia `cat` borrowed generic scalar formatting, printing
 `cat`. Native integer and quoted fragments keep their exact characters.
 Numeric value transport has separate owners, and `.55.3` retains shared
 text verification.
+
+## Perl long decimal literals
+
+`LinkedSpec::Get` failed at `compiler_pipeline:rule_handler_compile` for
+the smallest positive binary64 decimal and the largest finite binary64
+decimal with a fractional part. `call_spec_handler_subst` showed the
+original digits in a bare Perl token. On the host, a 250-character
+fractional token compiled and the 251-character control gave
+`Number too long`. The same long sequences compiled as quoted strings.
+
+The Perl value lowerer now emits long ASCII decimal literals as quoted
+digits multiplied by numeric one. Perl performs numeric conversion while
+compiling the generated expression, including preserving the sign of a
+floating zero. The DSL source spelling and spans remain available to the
+AST and deferred action runtime. Run the Perl scalar-text contract test
+from the reverify command above to exercise native and fresh standalone
+results with the positive and negative smallest values, maximum, lexer
+boundary pair, quoted strings, and receiver and deferred calls.
