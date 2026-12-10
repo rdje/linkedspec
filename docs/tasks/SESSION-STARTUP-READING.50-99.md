@@ -30,7 +30,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Historical intake: Exact probes in `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
   Verification: RED and focused carrier proof in `docs/knowledge/rust-hash-separator-and-cat-arity-defects.md`.
   Verification limits: Full gate deferred to .51.1. Exact outcomes in `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
-  Outcome: Rust invalid free cat skips operands; Perl cat cannot fall into bound-variable invocation. Valid coercion/receiver/source contracts unchanged; shared book example recurs in existing CI selection.
+  Outcome: Rust skips operands for invalid `cat` arity. Perl retains helper precedence.
   Commit: `SESSION-STARTUP-READING.51: align cat arity and helper precedence`.
   Exact checklist: `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
 
@@ -429,16 +429,24 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact authored declaration cases.
   Verification: CLI and test RED. CLI, parsed/restored tests, variadic suite, analysis and book pass.
   Commit: `SESSION-STARTUP-READING.56.3.1: reserve reference function names in Dart`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Dart CLI admits reference names.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Validator checks Dart call names only.
-  - [x] **FIX** — Extend declaration reservations.
-  - [x] **ADDRESSED (verified)** — CLI and restored reproducers reject.
-  - [x] **NO REGRESSION** — Variadic and parameter controls pass.
-  - [x] **LOCKSTEP** — Book replay and render pass.
+  Exact checklist: `30d1ae404:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.3.1.
 - ID: `SESSION-STARTUP-READING.56.3.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `30d1ae404838815b3d7ed63b67eb7d14c6f8c0b6`.
   Goal: Align Julia with the same reference reservations.
+  Verification tier: `focused`
+  Focused checks: Parsed/restored declarations, CLI, variadic controls and book.
+  Canonical trigger: .56.3 shared closeout.
+  Claim verification: none: Exact authored declaration cases.
+  Verification: CLI RED and 30 failing checks. Eighty-five focused assertions, CLI and book pass.
+  Commit: `SESSION-STARTUP-READING.56.3.2: reserve reference function names in Julia`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Julia CLI admits reference names.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Validator lacks reference-only names.
+  - [x] **FIX** — Extend declaration reservations.
+  - [x] **ADDRESSED (verified)** — Parsed, restored and CLI routes reject.
+  - [x] **NO REGRESSION** — Variadic and parameter controls pass.
+  - [x] **LOCKSTEP** — Exact CLI example and book render pass.
 - ID: `SESSION-STARTUP-READING.56.3.3`
   Status: `pending`
   Goal: Align Lua reservations on both ABIs.
@@ -458,13 +466,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact authored API regression cases.
   Verification: RED32; both Perl suites PASS90, including the 36 added assertions. Both book examples and rendering pass.
   Commit: `SESSION-STARTUP-READING.56.4: reserve Perl contextual and diagnostic helper names`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Perl Get and emission admit both declarations. Added regression RED32.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Registry consulted only MethodLowering's ordinary value-call predicate.
-  - [x] **FIX** — Consult diagnostic and contextual helper name owners during registration.
-  - [x] **ADDRESSED (verified)** — Runtime, descriptor and emission report exact collision detail.
-  - [x] **NO REGRESSION** — Parameters and contextual result preserved, with one observed diagnostic event.
-  - [x] **LOCKSTEP** — Grammar chapter examples and render checked.
+  Exact checklist: `5fecb8afc:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.4.
 - ID: `SESSION-STARTUP-READING.57`
   Status: `pending`
   Goal: Preserve valid bare action selectors and reject forbidden bare blind selectors.

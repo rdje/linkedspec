@@ -12,7 +12,7 @@ answers:
   - "which task owns current helper name reservation drift"
   - "which reference helper names were missing from Dart Julia and Lua registration"
 date: 2026-12-10
-status: focused Rust and Dart repairs verified; Julia, Lua and compiled-carrier verification are owned separately
+status: focused Rust, Dart and Julia repairs verified; Lua rollout and compiled-carrier verification are owned separately
 tags: [rust, perl, user-functions, registry, helpers, gap-capture, defect]
 evidence: "SESSION-STARTUP-READING.56.1 at activation 7eaded6062a3da56e62562ac4107d7fee53cf7a5; public Perl Get and cached Rust CLI before repair; rust/linkedspec-core/src/validation.rs check_function_registry/is_known_actionir_call_name; perl/LinkedSpec/UserFunctionRegistry.pm _validate_function_name/_known_actionir_call_name and perl/LinkedSpec/ActionIR/MethodLowering.pm _actionir_ast_known_value_call_method."
 reverify: "Run the managed public comparison and the fixed declaration controls below. Build the exact candidate with bash tools/run_cargo_local.sh build --manifest-path rust/Cargo.toml --locked --offline -p linkedspec-runtime --bin linkedspec-rust."
@@ -155,7 +155,11 @@ The pre-repair Dart CLI compiled all these declarations in a spec whose normal
 entry returns `42`. `.56.3.1` adds the reservations to Dart's declaration validator.
 Native and restored `SpecFile` cases reject the exact names. The action-call
 catalogue still governs helper availability, and a parameter may use a helper
-spelling. `.56.3.2` and `.56.3.3` own the Julia and Lua declaration checks.
+spelling. `.56.3.2` applies the same rule to Julia. The old CLI compiled
+`fn capture_take_slice() { return(1) }` and returned the entry's `42`.
+Parsed and restored Julia specs now reject the fifteen names with the same
+name-specific diagnostic. The public CLI rejects the example and accepts
+`capture` as an ordinary parameter. `.56.3.3` owns both Lua ABIs.
 
 Exact managed comparison:
 

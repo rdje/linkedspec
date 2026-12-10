@@ -328,7 +328,8 @@ function _check_function_registry(spec::SpecFile)
             throw(SpecValidationException("user function '$name' collides with lifecycle marker '$name'"))
         end
         if _is_function_keyword(name) ||
-                _is_known_action_ir_call_name(name)
+                _is_known_action_ir_call_name(name) ||
+                name in _REFERENCE_RESERVED_USER_FUNCTION_NAMES
             throw(SpecValidationException("user function '$name' collides with built-in helper/control name '$name'"))
         end
         if function_definition.arity != length(function_definition.params)
@@ -1041,6 +1042,25 @@ end
 function _is_known_action_ir_call_name(name::AbstractString)
     return is_known_action_ir_call_name(name)
 end
+
+# These names reserve declarations. ActionIR keeps its own helper catalogue.
+const _REFERENCE_RESERVED_USER_FUNCTION_NAMES = Set{String}([
+    "CAPTURE",
+    "CAPTURE_IF",
+    "__array_value_filter_match",
+    "__array_value_filter_nonempty",
+    "__array_value_lowercase_each",
+    "__array_value_split_each",
+    "__array_value_trim_each",
+    "__array_value_uniq",
+    "__array_value_uppercase_each",
+    "_trace_runtime_mark_event",
+    "capture",
+    "capture_if",
+    "capture_take_slice",
+    "capture_take_slice_len",
+    "exit",
+])
 
 const _LIFECYCLE_MARKER_NAMES = Set{String}([
     "I",

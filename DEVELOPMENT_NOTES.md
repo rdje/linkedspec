@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — preserve the reference function namespace in Julia
+
+Julia checks the audited reference-only names in declaration validation. Its
+action-helper catalogue stays responsible for calls. The variadic contract
+tests replay the name-specific error before and after restoring `SpecFile`.
+
 ## 2026-12-10 — preserve the reference function namespace in Dart
 
 The Dart validator includes the audited reference-only names in its function

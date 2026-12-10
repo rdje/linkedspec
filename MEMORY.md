@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `a6e5efd724c230c7c2d1a91e9d99364e4cc8c005` — clean activation for the Dart registry follow-up.
-- latest_completed_leaf: `SESSION-STARTUP-READING.56.3.1`, subject `SESSION-STARTUP-READING.56.3.1: reserve reference function names in Dart`.
-- active_work_unit: `SESSION-STARTUP-READING.56.3.2` owns Julia reservation parity.
+- activation_commit: `30d1ae404838815b3d7ed63b67eb7d14c6f8c0b6` — clean activation for the Julia registry follow-up.
+- latest_completed_leaf: `SESSION-STARTUP-READING.56.3.2`, subject `SESSION-STARTUP-READING.56.3.2: reserve reference function names in Julia`.
+- active_work_unit: `SESSION-STARTUP-READING.56.3.3` owns Lua reservation parity.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Align Julia, then both Lua ABIs under .56.3.3. Rust compiled-state probe .56.3.4 awaits host access.
+- next_action: Align both Lua ABIs. Rust compiled-state probe .56.3.4 awaits host access. Shared numeric verification .55.3 and lifecycle .27.3 remain owned.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

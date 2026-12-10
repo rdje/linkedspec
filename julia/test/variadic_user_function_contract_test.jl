@@ -14,6 +14,36 @@ function _callable_fixture_source()
 end
 
 @testset "Julia variadic user-function contract" begin
+    @testset "reference helper names are reserved in function declarations" begin
+        for name in (
+            "CAPTURE",
+            "CAPTURE_IF",
+            "__array_value_filter_match",
+            "__array_value_filter_nonempty",
+            "__array_value_lowercase_each",
+            "__array_value_split_each",
+            "__array_value_trim_each",
+            "__array_value_uniq",
+            "__array_value_uppercase_each",
+            "_trace_runtime_mark_event",
+            "capture",
+            "capture_if",
+            "capture_take_slice",
+            "capture_take_slice_len",
+            "exit",
+        )
+            spec = parse_spec_with_staged_user_function_definitions(
+                "fn $name() { return(42) }\nTop::\n /x/\n",
+            )
+            restored = from_json(SpecFile, JSON3.read(JSON3.write(to_json(spec))))
+            collision = SpecValidationException(
+                "user function '$name' collides with built-in helper/control name '$name'",
+            )
+            @test_throws collision validate_spec(spec)
+            @test_throws collision compile_spec(restored)
+        end
+    end
+
     @testset "definition shell emits exact v1 and v2 signature unions" begin
         nodes = parse_user_function_definition_asts(_callable_fixture_source())
         @test length(nodes) == 3

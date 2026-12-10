@@ -98,7 +98,7 @@ name for a user function, such as `custom_gap_text`. Rust checks the name
 before it compiles the function body, including when a caller supplies a
 restored or programmatically constructed specification.
 
-Perl, Rust and Dart also reserve names such as `CAPTURE`,
+Perl, Rust, Dart and Julia also reserve names such as `CAPTURE`,
 `capture_take_slice`, `exit` and `__array_value_trim_each` for built-in
 compatibility. `fn capture_take_slice() { return(1) }` is rejected at
 registration. Each backend's helper catalogue defines which names you can
