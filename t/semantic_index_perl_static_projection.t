@@ -103,22 +103,55 @@ subtest 'Unicode privacy projections are exact at full and limited construction 
  }
 };
 
-subtest 'explicit lifecycle members in rule headers retain their authored spans' => sub {
+subtest 'parsed lifecycle members retain their exact authored spans' => sub {
  my @cases = map {
   my $member = "$_ { return(7) }";
-  [$_, "Top:: $member\n /x/\n", "Top:: $member", [["Top:: ", $member, 1, 1]]]
+  ["inline $_", $_, "Top:: $member\n /x/\n", "Top:: $member", [["Top:: ", $member, 1, 1]]]
  } qw(I E EX IT LX LS LE);
 
  my $prefix = "# café 🙂\r\nTop::   ";
  my $multiline = "I {\r\n return(\"é\")\r\n }";
  my $following_prefix = "$prefix$multiline\r\n ";
  my $following = 'I { return(9) }';
- push @cases, ['I', "$following_prefix$following\r\n", 'Top::   I {', [
+ push @cases, ['multiline inline I followed by I', 'I', "$following_prefix$following\r\n", 'Top::   I {', [
   [$prefix, $multiline, 2, 4], [$following_prefix, $following, 5, 5],
  ]];
 
+ my $bare = '{ return(7) }';
+ for my $placement (
+  ['inline bare', 'Top:: ', 1, "$bare"],
+  ['following-line bare', "Top::\n ", 2, "$bare"],
+  ['bare after a mode', 'Top:: | ', 1, "$bare"],
+  ['bare after a quantified mode', 'Top:: OR{2} ', 1, "$bare"],
+  ['bare after a regex', 'Top:: /x/ ', 1, "$bare"],
+  ['explicit after a mode', 'Top::AND ', 1, "I $bare"],
+ ) {
+  my ($label, $start, $line, $block) = @$placement;
+  my ($header) = split /\n/, $start . $block;
+  push @cases, [$label, 'I', "$start$block\n /x/\n", $header, [[$start, $block, $line, $line]]];
+ }
+
+ my $first = 'I { set(out, 7) }';
+ my $second = '{ return(out) }';
+ my $shared_header = "Top:: $first $second # comment includes I { return(0) }";
+ push @cases, ['explicit and bare before a same-line comment', 'I', "$shared_header\n", $shared_header, [
+  ['Top:: ', $first, 1, 1], ["Top:: $first ", $second, 1, 1],
+ ]];
+
+ my $nested = "{\r\n if(true) { return(\"é}\") }\r\n }";
+ push @cases, ['multiline bare with a nested block and quoted brace', 'I', "$prefix$nested\r\n", 'Top::   {', [
+  [$prefix, $nested, 2, 4],
+ ]];
+
+ my $ownership = read_json("$Bin/../capability_conformance/standalone_lifecycle_block_contract.json");
+ for my $control (@{$ownership->{ownership_cases}}) {
+  next if $control->{expected_kind} eq 'code_block';
+  my ($header) = $control->{source} =~ /^(Top::.*)$/m;
+  push @cases, [$control->{id}, 'I', $control->{source}, $header, []];
+ }
+
  for my $case (@cases) {
-  my ($marker, $source, $header, $members) = @$case;
+  my ($label, $marker, $source, $header, $members) = @$case;
   my ($index, undef, $stderr) = capture_index(
    source => $source, logical_name => 'inline-lifecycle.spec', ceiling => 'text',
   );
@@ -129,7 +162,6 @@ subtest 'explicit lifecycle members in rule headers retain their authored spans'
    budget => { max_records => 1000, max_relations => 2000, max_depth => 4 },
    source => { detail => 'text', include_content_digest => JSON::PP::false },
   });
-  my $label = @$members == 1 ? "inline $marker" : 'multiline inline I followed by I';
   is($answer->{snapshot}{state}, 'compiled', "$label compiles");
   ok($answer->{ok}, "$label is queryable");
   is($stderr, '', "$label emits no projection warning");

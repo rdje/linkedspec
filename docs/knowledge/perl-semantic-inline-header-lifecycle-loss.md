@@ -6,15 +6,15 @@ answers:
   - "does moving an I block to the next line change semantic lifecycle records"
   - "which task fixes semantic rule-header tail loss"
 date: 2026-09-06
-status: explicit lifecycle projection repaired; bare-block parity has a separate owner
+status: explicit and bare braced lifecycle sources use bootstrap token ranges in Perl
 tags: [perl, semantic-introspection, lifecycle, source-scanning, startup-reading]
 evidence: "SESSION-STARTUP-READING.3.2.42 preserves forward .3.2.44 diagnostic evidence: four public Get/query controls and two outward descriptor controls at unchanged baseline baeb984e. SemanticStaticProjection.pm 483–493/568–611/676–700 directly explains the omitted member."
 reverify:
-  - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/semantic_index_perl_static_projection.t t/semantic_index_perl_query.t"
+  - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/semantic_index_perl_static_projection.t t/semantic_index_perl_query.t t/standalone_lifecycle_block_perl_contract.t"
   - "Run the managed public matrix below. Compare explicit I forms separately from the bare-block controls."
 ---
 
-## December 10 repair and census
+## December 10 repairs and census
 
 Startup .43.1 passes an explicit lifecycle header tail through the existing
 member scanner. Seven inline markers compile and acquire matching lifecycle
@@ -25,9 +25,29 @@ pass after eight RED.
 Dart, Julia, PUC Lua, LuaJIT and the cached Rust runtime produced
 `lifecycle:rule:Top:I:0` for all four spellings below. The Rust probe reused
 the runtime library from the rule-call checkpoint; the lifecycle projection
-source matches the current tree. Perl's bare forms still omit the record.
-Startup .43.2 owns their parity under ADR 0094, which gives the bare block
-an implicit `I` role and preserves the exact authored brace source.
+source matches the current tree. At .43.1, both bare forms still omit
+their records. ADR 0094 gives them an implicit `I` role and preserves the
+exact authored braces.
+
+The line-based projection also omits braced members after a mode or
+regex, merges two inline `I` blocks, and includes a trailing comment in
+the member span. A direct bootstrap parse of those compiled sources
+returns every block separately and stops each source at its closing brace.
+Startup .43.2 carries those parser ranges to the semantic index through
+an optional compilation output alongside the existing regex token ranges.
+The projector assigns `I` occurrences in authored order and exposes the
+original brace bytes. Edge, function and callable blocks retain their
+prior owners.
+
+## Fluent and marker-only follow-up
+
+`Top:: I.return(7)` and `Top::` followed by ` I` and ` /x/` both compile
+and yield successful `rule` plus `lifecycle` list queries. Perl lists
+only `rule:Top`. Dart, Julia, both Lua ABIs and cached Rust also list
+`lifecycle:rule:Top:I:0`. The bootstrap's fluent and marker-only handlers
+emit the lifecycle roles, but the semantic range capture receives only
+the two brace handlers. Startup .43.3 owns exact source and occurrence
+parity for those two forms.
 
 ## Historical baseline
 

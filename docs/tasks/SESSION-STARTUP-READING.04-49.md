@@ -532,14 +532,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Sparse and repeated AND, plus book.
   Canonical trigger: .27.3 closure.
   Claim verification: none: Exact behavior assertions.
-  Verification: Four failing values, then 29 passing Perl groups.
+  Verification: `51fb17ced:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.1.
   Commit: `SESSION-STARTUP-READING.27.2.1: finalize ordered Perl AND actions`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Completion drops E.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Builder drops ecode.
-  - [x] **FIX** — Emit after sequence.
-  - [x] **NO REGRESSION** — Native, fresh and repeat.
-  - [x] **LOCKSTEP** — Book and Knowledge updated.
 - ID: `SESSION-STARTUP-READING.27.2.2`
   Status: `done`
   Goal: Restore E in the single-slot AND action handler.
@@ -548,14 +542,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Sparse and single AND, plus book.
   Canonical trigger: .27.3 closure.
   Claim verification: none: Exact behavior assertions.
-  Verification: Two value REDs, then 18 passing groups.
+  Verification: `0a47b6c0d:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.2.
   Commit: `SESSION-STARTUP-READING.27.2.2: finalize single-slot Perl AND actions`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Single-slot completion drops E.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Builder loses ecode.
-  - [x] **FIX** — Emit after the action.
-  - [x] **NO REGRESSION** — Native, fresh, miss and early exit.
-  - [x] **LOCKSTEP** — Book and Knowledge updated.
 - ID: `SESSION-STARTUP-READING.27.2.3`
   Status: `done`
   Goal: Restore E after Default action-edge dispatch and validate its transaction paths.
@@ -1542,21 +1530,14 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Both public option matrices, isolated diagnostics, existing owner checks and rendered book.
   Canonical trigger: .41.5 related API verification and next push boundary.
   Claim verification: none: Exact result, source and trace assertions.
-  Verification: RED16, then 205 assertions across 15 groups and rendered book PASS. The worked example emits source.
+  Verification: `5e5abc8ad:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .42. RED16, 205 assertions and book PASS.
   Commit: `SESSION-STARTUP-READING.42: honor Perl compiler mode precedence`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Successful combined modes report errors through Get and get_parser.
-  - [x] **ROOT CAUSE (WHY + WHERE)** Runtime and ParserFactory validated descriptors before compiler modes.
-  - [x] **FIX** Validate mode-only stops first and trace genuine compiler errors as failures.
-  - [x] **ADDRESSED (verified)** Both public matrices and isolated controls PASS.
-  - [x] **NO REGRESSION** Exact source bytes, error identity and ordinary result shapes.
-  - [x] **LOCKSTEP** API and pipeline book, roadmaps and authority card.
 
 - ID: `SESSION-STARTUP-READING.43`
   Status: `active`
   Goal: Preserve explicit and normalized lifecycle members in semantic introspection.
   Dependencies: `.3`/`.4`/`.5`.
-  Children: .43.1 explicit header members, .43.2 shorthand parity.
+  Children: .43.1 header blocks, .43.2 exact braced spans, .43.3 fluent and marker-only parity.
   Intake: `1688c790e:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .43.
   Evidence: Perl omits inline I and both bare forms. Dart, Julia, both Lua ABIs and cached Rust emit I for all four forms. ADR 0094 preserves implicit marker normalization and exact bare source.
   Commit: `pending`
@@ -1569,19 +1550,30 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Native static and query suites, exact lifecycle spans and rendered book.
   Canonical trigger: .22.3 composed semantic proof and next push boundary.
   Claim verification: none: Exact record and span assertions.
-  Verification: RED8, then 40 new assertions and 18 focused groups PASS. Book renders.
+  Verification: `faf90c6c7:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .43.1. RED8, then 40 new assertions and 18 groups PASS.
   Commit: `SESSION-STARTUP-READING.43.1: retain explicit inline lifecycle records`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Seven inline markers and one multiline block lack their record.
-  - [x] **ROOT CAUSE (WHY + WHERE)** SemanticStaticProjection skips the rule-header tail.
-  - [x] **FIX** Scan explicit lifecycle tails with the existing member scanner.
-  - [x] **ADDRESSED (verified)** `prove -Iperl t/semantic_index_perl_static_projection.t t/semantic_index_perl_query.t` PASS.
-  - [x] **NO REGRESSION** Header spans, authored order, and existing query controls.
-  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.43.2`
+  Status: `done`
+  Activation commit: `faf90c6c7fe70a4ff8aa006938491fe0d82135ea`.
+  Goal: Project explicit and bare Perl lifecycle blocks from exact parsed member spans.
+  Acceptance: Keep authored braces, repeated order, comments and other owners distinct. Test mode/regex successors, nested braces and exact offsets.
+  Verification tier: `focused`
+  Focused checks: Perl static, query and standalone suites plus exact mdBook snippets and render.
+  Canonical trigger: .22.3 composed semantic proof and next push boundary.
+  Claim verification: none: Exact authored records and offsets.
+  Verification: RED8, then 105 lifecycle assertions and 25 groups PASS. Rendered example excerpts match.
+  Commit: `SESSION-STARTUP-READING.43.2: project parsed lifecycle block spans`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Public queries omit bare blocks and misattribute mode, comment and same-line boundaries.
+  - [x] **ROOT CAUSE (WHY + WHERE)** The line scanner discards actual block boundaries that BootstrapSpec/Core already identifies.
+  - [x] **FIX** Carry exact braced lifecycle positions through the existing optional source capture path.
+  - [x] **ADDRESSED (verified)** Native semantic static, query and standalone lifecycle `prove` suites PASS.
+  - [x] **NO REGRESSION** Header spans and edge, function and callable ownership controls PASS.
+  - [x] **LOCKSTEP** Lifecycle book, Knowledge and roadmaps.
+- ID: `SESSION-STARTUP-READING.43.3`
   Status: `pending`
-  Goal: Project normalized bare lifecycle I in Perl with exact authored brace spans.
-  Acceptance: Match the five peer paths, preserve authored occurrence order, and avoid synthetic marker source.
+  Goal: Project fluent lifecycle and marker-only members from parsed token boundaries.
+  Acceptance: Preserve exact sources, marker order, return shapes and ownership. Perl omits both records while the five peer paths expose I. See the lifecycle card.
 
 - ID: `SESSION-STARTUP-READING.44`
   Status: `pending`

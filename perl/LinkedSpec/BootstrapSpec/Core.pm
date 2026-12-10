@@ -628,6 +628,7 @@ sub _build_spec_root_rule {
   handler => sub {
    my ($rule_descriptors, $string, $dispatch_state) = @_;
    my $regex_source_tokens = $dispatch_state->{regex_source_tokens};
+   my $lifecycle_source_tokens = $dispatch_state->{lifecycle_source_tokens};
    my @specentry;
    my @specs;
    while (1) {
@@ -639,19 +640,30 @@ sub _build_spec_root_rule {
 
     my $dispatch_idx = $dispatch_state->{start_rule_dispatch}[$$minfo{index}];
     return undef unless defined $dispatch_idx;
+    my $rule_descriptor = $rule_descriptors->[$dispatch_idx];
+    my $dispatch_id = $rule_descriptor->{id};
 
     my ($token_start, $token_end);
-    if ($regex_source_tokens && $$rule_descriptors[$dispatch_idx]{id} =~ /\A(?:NAMED_)?RE_PATTERN\z/) {
+    if ($regex_source_tokens && $dispatch_id =~ /\A(?:NAMED_)?RE_PATTERN\z/) {
      $token_end = pos($$string);
      $token_start = $token_end - length($$minfo{match});
     }
-    my $retv = &{$$rule_descriptors[$dispatch_idx]{handler}}($minfo, $rule_descriptors, $string, $dispatch_state);
+    my $retv = $rule_descriptor->{handler}->($minfo, $rule_descriptors, $string, $dispatch_state);
     return undef unless $retv;
     if (defined $token_start && defined $dispatch_state->{current_rule_label}) {
      push @{$regex_source_tokens->{$dispatch_state->{current_rule_label}}}, {
       start => $token_start,
       end => $token_end,
       pattern => $retv->[0] eq 'RE_SLOT' ? $retv->[1]{pattern} : $retv->[1],
+     };
+    }
+    if ($lifecycle_source_tokens && defined $dispatch_state->{current_rule_label}
+     && ($dispatch_id eq 'NON_ACTION_CODE_BLOCK' || $dispatch_id eq 'STANDALONE_I_CODE_BLOCK')) {
+     my $provenance = $retv->[2];
+     my $end = pos($$string);
+     push @{$lifecycle_source_tokens->{$dispatch_state->{current_rule_label}}}, {
+      start => $end - length($provenance->{source}), end => $end,
+      marker => $provenance->{marker},
      };
     }
 

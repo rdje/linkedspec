@@ -519,8 +519,19 @@ Top::
 
 With `source.detail` and the index's source ceiling set to `text`, each
 record keeps the authored excerpt `I { return(7) }`. Its span begins at
-the `I` on the corresponding line. Repeated `I` members are numbered in
-authored order within the rule.
+the `I` on the corresponding line.
+
+An explicit block and a bare block share the lifecycle marker `I` and
+the same occurrence sequence, even on one line.
+
+```spec
+Top:: I { set(out, 7) } { return(out) } # entry setup
+```
+
+The excerpts for `lifecycle:rule:Top:I:0` and `lifecycle:rule:Top:I:1`
+are `I { set(out, 7) }` and `{ return(out) }`. Each span starts at the
+written marker or the opening brace and ends at the closing brace. The
+same boundaries apply when a rule mode or regex precedes the block.
 
 ### Early returns and observed shapes
 

@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — take lifecycle provenance from Perl bootstrap tokens
+
+The bootstrap parser already separates explicit and bare lifecycle
+blocks and retains each exact source. Its optional range output follows
+the existing regex-token path through compilation to the semantic index.
+Eight exact source assertions fail before the change. All 105 lifecycle
+assertions and all 25 focused groups across three files pass afterward.
+The rendered example returns both documented record excerpts.
+
 ## 2026-12-10 — scan explicit lifecycle header tails as rule members
 
 The Perl static projector sends explicit lifecycle tails into the existing

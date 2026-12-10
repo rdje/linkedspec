@@ -95,11 +95,12 @@ sub cached_bootstrap_state {
 # Purpose : Execute the hardcoded bootstrap parser against `.spec` content using
 #           shared cached bootstrap grammar state unless an explicit state hash
 #           is injected for tests or controlled internal callers.
-# Args    : ($spec_content_ref, $bootstrap_state?, $regex_source_tokens?)
+# Args    : ($spec_content_ref, $bootstrap_state?, $regex_source_tokens?,
+#            $lifecycle_source_tokens?)
 # Returns : ($parse_success, $retv, $error)
 #------------------------------------------------------------------------------
 sub run_bootstrap_parse {
- my ($spec_content_ref, $bootstrap_state, $regex_source_tokens) = @_;
+ my ($spec_content_ref, $bootstrap_state, $regex_source_tokens, $lifecycle_source_tokens) = @_;
  $bootstrap_state = cached_bootstrap_state() unless ref($bootstrap_state) eq 'HASH';
 
  # Run spec.spec-generated parser for diagnostic comparison (MEDIUM-IMPACT.3.5).
@@ -123,8 +124,10 @@ sub run_bootstrap_parse {
   my $rule_descriptors = $bootstrap_state->{rule_descriptors};
   my $bootstrap_rule_index = $bootstrap_state->{bootstrap_rule_index};
   my $dispatch_state = $bootstrap_state->{dispatch_state};
-  if (ref($regex_source_tokens) eq 'HASH') {
-   $dispatch_state = { %$dispatch_state, regex_source_tokens => $regex_source_tokens };
+  if (ref($regex_source_tokens) eq 'HASH' || ref($lifecycle_source_tokens) eq 'HASH') {
+   $dispatch_state = { %$dispatch_state };
+   $dispatch_state->{regex_source_tokens} = $regex_source_tokens if ref($regex_source_tokens) eq 'HASH';
+   $dispatch_state->{lifecycle_source_tokens} = $lifecycle_source_tokens if ref($lifecycle_source_tokens) eq 'HASH';
   }
   $retv = &{$$rule_descriptors[$$bootstrap_rule_index{SPEC_ROOT}]{handler}}($rule_descriptors, $spec_content_ref, $dispatch_state);
  } or do {

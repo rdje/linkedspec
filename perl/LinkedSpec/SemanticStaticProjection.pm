@@ -98,6 +98,7 @@ sub _build_compiled {
   my $section = $args{scan}{by_label}{$label};
   $components{$label} = _compiled_components(
    $label, $rule_meta, $section, $args{source_text}, $args{regex_source_tokens}{$label} || [],
+   $args{lifecycle_source_tokens}{$label} || [],
   );
  }
  my $call_projection = LinkedSpec::SemanticCallProjection::build(
@@ -476,7 +477,7 @@ sub _build_failed {
 }
 
 sub _compiled_components {
- my ($label, $rule_meta, $section, $source_text, $regex_tokens) = @_;
+ my ($label, $rule_meta, $section, $source_text, $regex_tokens, $lifecycle_tokens) = @_;
  $section = { members => [] } unless ref($section) eq 'HASH';
  my @edge_members = grep { ref($_->{edge}) eq 'HASH' } @{$section->{members} || []};
  my @resolved = ref($rule_meta->{resolved_edges}) eq 'ARRAY' ? @{$rule_meta->{resolved_edges}} : ();
@@ -509,14 +510,13 @@ sub _compiled_components {
 
  my %marker_order;
  my @lifecycles;
- foreach my $member (@{$section->{members} || []}) {
-  next unless defined $member->{lifecycle_marker};
-  my $marker = $member->{lifecycle_marker};
+ foreach my $token (@$lifecycle_tokens) {
+  my ($marker, $start, $end) = @$token{qw(marker start end)};
   push @lifecycles, {
    marker => $marker,
    order => $marker_order{$marker} // 0,
-   value_shape => _infer_return_shape($member->{text}),
-   range => $member->{range},
+   value_shape => _infer_return_shape(substr($source_text, $start, $end - $start)),
+   range => { start => $start, end => $end },
   };
   ++$marker_order{$marker};
  }
@@ -767,7 +767,6 @@ sub _finish_member {
   regex => $regex,
   edge => $edge,
   action_block => $action_block,
-  lifecycle_marker => _explicit_lifecycle_marker($text),
  };
  return
 }
