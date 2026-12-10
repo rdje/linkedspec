@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — make the decimal-text replay repeatable
+
+The supplemental manifest uses the book's complete spec and checks
+stdout bytes, the final newline, empty stderr, and exit zero. The same
+manifest serves all six runtime variants. Shared carrier admission
+remains with SESSION-STARTUP-READING.55.3.
+
 ## 2026-12-10 — keep long decimal digits out of Perl numeric tokens
 
 The Perl handler failed with `Number too long` after typed lowering copied

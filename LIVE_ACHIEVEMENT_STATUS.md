@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.55.3.1 compiles long decimal numeric literals in Perl actions.
+SESSION-STARTUP-READING.55.3.3 retains the common plain-decimal CLI regression.
 
 ## Next Action
 
-Retain the six-runtime decimal case under SESSION-STARTUP-READING.55.3. .56.3.4 awaits host access for the Rust compiled-state replay. .80.2.1 awaits RGX.
+SESSION-STARTUP-READING.55.3.2 owns Perl scalar numeric suite memory. .56.3.4 awaits host access for Rust compiled-state replay. .80.2.1 awaits RGX.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.55.3.3 — Shared CLI example checks exact decimal strings on six runtime variants.
 - SESSION-STARTUP-READING.55.3.1 — Perl compiles and formats full decimal literals at the binary64 ends.
 - SESSION-STARTUP-READING.56.3.3 — Lua 5.4 and LuaJIT reject audited reference helper names in function declarations.
 - SESSION-STARTUP-READING.56.3.2 — Julia reserves the reference helper names in parsed and restored user function declarations.
@@ -29,7 +30,6 @@ Retain the six-runtime decimal case under SESSION-STARTUP-READING.55.3. .56.3.4 
 - SESSION-STARTUP-READING.56.4 — Rejects `with` and `print_each` declarations in Perl and preserves normal calls.
 - SESSION-STARTUP-READING.56.1 — Verifies exact function declaration collisions and documents portable parameter naming.
 - SESSION-STARTUP-READING.55.2.1 — Verifies wide numeric text on six public runtime routes and corrects the book.
-- SESSION-STARTUP-READING.44.1 — Completes the retired-marker address model with weak identity and depth-local lineage.
 
 ## History
 

@@ -345,7 +345,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Close large-number public guidance and recurring parity after value/spelling repairs.
   Dependencies: `.55.1`, `.55.2`.
-  Children: `.55.3.1` Perl decimal literals, `.55.3.2` scalar numeric suite memory.
+  Children: `.55.3.1` Perl literals, `.55.3.2` suite memory, `.55.3.3` CLI fixture.
   Acceptance: Document the actual finite precision/range and canonical text behavior with worked examples;
     verify exact supported backend and reconstructed/generated/emitted routes before renewing broad parity
     claims. Own any additional gaps, retain dated pre-repair evidence, and run canonical closeout proof.
@@ -355,7 +355,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `done`
   Activation commit: `67a44089734927e500074d6934ffd81c6c637853`.
   Goal: Compile long decimal DSL numerals in Perl actions.
-  Evidence: `Get` reports `rule_handler_compile` and `Number too long` for the smallest binary64 decimal.
+  Evidence: `Get` fails handler compilation. Exact report: `a21340bb8`, .55.3.1.
   Acceptance: Preserve numeric value and authored strings in native and standalone actions, with shared CLI replay.
   Verification tier: `focused`
   Focused checks: Reproduce handler lowering and compilation, replay Perl scalar/ActionIR/source tests, public CLI and book.
@@ -368,6 +368,17 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Bound Perl scalar numeric verification memory before .55.3 canonical closeout.
   Reproduction: `prove -Iperl t/scalar_numeric_contract.t` retained growing RSS and was stopped in deferred cases. The loop loads each emitted parser into a unique package.
   Acceptance: Isolate the retained state, preserve every case, and verify bounded full-suite completion.
+- ID: `SESSION-STARTUP-READING.55.3.3`
+  Status: `done`
+  Activation commit: `a21340bb86347fbb809fe7a1eba23f9770855179`.
+  Goal: Retain the plain-decimal CLI case as a reusable fixture.
+  Acceptance: Same authored specimen and output through six primary commands.
+  Verification tier: `focused`
+  Focused checks: Supplemental manifest, six existing CLIs, mismatch control and mdBook.
+  Canonical trigger: .55.3 full numeric closeout.
+  Claim verification: none: Exact authored expected strings.
+  Verification: CLI conformance rejects pre-fix Perl. Six CLIs pass in default/POSIX environments. Book renders.
+  Commit: `SESSION-STARTUP-READING.55.3.3: retain plain-decimal CLI fixture`.
 - ID: `SESSION-STARTUP-READING.56`
   Status: `active`
   Goal: Restore complete Rust built-in function-name reservation without accidental helper shadowing.
@@ -384,7 +395,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Compare the two source resolvers and replay exact public definition, invocation and parameter controls.
   Canonical trigger: .56.3 supported-route closeout and the next push boundary.
   Claim verification: none: Exact named declarations and diagnostics used to scope the separate implementation leaf.
-  Verification: Exact source and public controls are in `docs/knowledge/rust-user-function-helper-reservation-gap.md`. The cached Rust CLI accepts the Perl-only reservations and actual `gap_text` and `entry_slot` calls. Perl's three focused function suites pass 82 tests. The book renders. .56.4 owns the reverse mismatch.
+  Verification: Rust CLI RED, Perl82 and book PASS. Exact replay: `f71af0934:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.1.
   Commit: `SESSION-STARTUP-READING.56.1: verify reserved user-function names`.
 - ID: `SESSION-STARTUP-READING.56.2`
   Status: `done`
@@ -439,13 +450,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact authored declaration cases.
   Verification: CLI and 30 checks RED per ABI. Callable suite 479 each, CLI and book pass.
   Commit: `SESSION-STARTUP-READING.56.3.3: reserve reference function names in Lua`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Both Lua ABIs admit reference names.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Validator uses Lua call names alone.
-  - [x] **FIX** — Extend declaration reservations.
-  - [x] **ADDRESSED (verified)** — Parsed, restored and CLI routes reject.
-  - [x] **NO REGRESSION** — Callable suite and parameter pass on both ABIs.
-  - [x] **LOCKSTEP** — CLI examples and book render pass.
+  Exact checklist: `67a440897:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.3.3.
 - ID: `SESSION-STARTUP-READING.56.3.4`
   Status: `pending`
   Goal: Replay Rust compiled and emitted registration through their public APIs.

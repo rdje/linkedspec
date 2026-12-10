@@ -942,6 +942,15 @@ To write the smallest positive binary64 value as a DSL literal, start with
 an empty string returns the same decimal spelling. Perl accepts these long
 decimal literals through native and generated parsers.
 
+This complete example combines large values, small fractions, a receiver
+call, and a deferred call. With input `xx`, the result ends with the smallest
+positive and largest finite binary64 values as strings. The largest value's
+text starts with `17976931348623157` followed by 292 zeroes.
+
+```text
+{{#include ../../../../examples/cat-finite-decimal.spec}}
+```
+
 Free `cat(...)` requires at least two fragments. `cat()` and `cat("a")` return null without evaluating
 operands or adding a runtime diagnostic. A valid call evaluates every operand once, from left to right,
 before checking fragment types, so later effects still run when an earlier fragment is null. Rust and Perl

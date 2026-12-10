@@ -29,6 +29,18 @@ canonical 66-case suite. `unicode_case/self_hosted_cli/manifest.json` is the cur
 contract: one aggregate case covers all neutral label fixtures and physical-line boundary behavior while compiling
 canonical `specs/spec.spec` only once per runtime/environment.
 
+The [plain-decimal case](../tests/scalar-text/plain-decimal.json) checks exact
+`cat` results for finite binary64 extremes, receiver and deferred calls, and
+quoted strings. The five-command matrix and the separate LuaJIT command use
+the same fixture.
+
+```bash
+bash tools/run_primary_cli_matrix.sh --manifest tests/scalar-text/plain-decimal.json
+bash tools/project_data_run.sh env PERL5LIB= perl tools/run_cli_conformance.pl \
+  --manifest tests/scalar-text/plain-decimal.json --display-command 'LuaJIT' \
+  -- bash '{{REPO_ROOT}}/tools/run_lua_project_data.sh' luajit '{{REPO_ROOT}}/lua/bin/linkedspec-lua'
+```
+
 The recurring root-selection gate runs a 5x2x6 selected root-rule matrix through
 `bash tools/check_root_rule_selection_five_backend.sh`: first authored marker, markerless first rule, explicit
 override, unknown explicit selection, default request trace, and escaped explicit request-trace failure.

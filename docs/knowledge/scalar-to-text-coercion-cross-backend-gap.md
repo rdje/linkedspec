@@ -127,3 +127,11 @@ AST and deferred action runtime. Run the Perl scalar-text contract test
 from the reverify command above to exercise native and fresh standalone
 results with the positive and negative smallest values, maximum, lexer
 boundary pair, quoted strings, and receiver and deferred calls.
+
+The [shared CLI fixture](../../tests/scalar-text/plain-decimal.json) runs
+`examples/cat-finite-decimal.spec` on input `xx`. It checks all eleven output
+strings byte for byte, including the final JSON newline, and expects empty
+stderr and exit zero. The [CLI conformance guide](../../cli_conformance/README.md)
+gives the matrix and LuaJIT replays. The fixture establishes primary CLI
+behavior for those values. The shared carrier closeout remains open in
+`SESSION-STARTUP-READING.55.3`.
