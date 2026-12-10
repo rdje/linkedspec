@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — preserve the reference function namespace in Lua
+
+The shared Lua validator checks declaration-only reservations on both ABIs.
+The callable suite replays the exact error in parsed and JSON-restored
+specifications. The CLI continues to accept those spellings as parameters.
+
 ## 2026-12-10 — preserve the reference function namespace in Julia
 
 Julia checks the audited reference-only names in declaration validation. Its

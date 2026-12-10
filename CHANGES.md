@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — reject reference helper names in Lua function declarations
+
+Lua 5.4 and LuaJIT reject the audited reference compatibility and lowering
+spellings in parsed and restored user function declarations.
+
 ## 2026-12-10 — reject reference helper names in Julia function declarations
 
 Julia rejects the reference's compatibility and lowering spellings in user

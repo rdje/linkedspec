@@ -12,7 +12,7 @@ answers:
   - "which task owns current helper name reservation drift"
   - "which reference helper names were missing from Dart Julia and Lua registration"
 date: 2026-12-10
-status: focused Rust, Dart and Julia repairs verified; Lua rollout and compiled-carrier verification are owned separately
+status: focused declaration repairs verified on six runtimes; compiled-carrier and canonical closeout remain open
 tags: [rust, perl, user-functions, registry, helpers, gap-capture, defect]
 evidence: "SESSION-STARTUP-READING.56.1 at activation 7eaded6062a3da56e62562ac4107d7fee53cf7a5; public Perl Get and cached Rust CLI before repair; rust/linkedspec-core/src/validation.rs check_function_registry/is_known_actionir_call_name; perl/LinkedSpec/UserFunctionRegistry.pm _validate_function_name/_known_actionir_call_name and perl/LinkedSpec/ActionIR/MethodLowering.pm _actionir_ast_known_value_call_method."
 reverify: "Run the managed public comparison and the fixed declaration controls below. Build the exact candidate with bash tools/run_cargo_local.sh build --manifest-path rust/Cargo.toml --locked --offline -p linkedspec-runtime --bin linkedspec-rust."
@@ -159,7 +159,11 @@ spelling. `.56.3.2` applies the same rule to Julia. The old CLI compiled
 `fn capture_take_slice() { return(1) }` and returned the entry's `42`.
 Parsed and restored Julia specs now reject the fifteen names with the same
 name-specific diagnostic. The public CLI rejects the example and accepts
-`capture` as an ordinary parameter. `.56.3.3` owns both Lua ABIs.
+`capture` as an ordinary parameter. `.56.3.3` applies the same declaration
+check to Lua 5.4 and LuaJIT. The same CLI example reproduced on both hosts.
+Parsed and restored specs now report the collision, and the callable suite
+and CLI parameter control pass on both. `.56.3.4` owns the Rust compiled-state
+replay, and `.56.3` retains the canonical shared gate.
 
 Exact managed comparison:
 

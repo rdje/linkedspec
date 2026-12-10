@@ -339,13 +339,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact authored numeric and String assertions.
   Verification: Old `1e-7!` reproduced. Nine Dart tests, targeted analysis, exact CLI example and book render pass.
   Commit: `SESSION-STARTUP-READING.55.2.4: render finite Dart cat fragments in plain decimal`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native deferred `cat` returns exponent text.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — `_callCat` uses generic scalar formatting.
-  - [x] **FIX** — Expand shortest numeric text for `cat`.
-  - [x] **ADDRESSED (verified)** — Native, restored and generated-plan cases pass.
-  - [x] **NO REGRESSION** — Other kinds and exact integer controls pass.
-  - [x] **LOCKSTEP** — CLI examples, book and remaining rollout agree.
+  Exact checklist: `0e3c60829:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.2.4.
 - ID: `SESSION-STARTUP-READING.55.2.5`
   Status: `done`
   Activation commit: `0e3c60829afe8670dd9d23e00e0129b3e2902f63`.
@@ -404,13 +398,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Replayed declarations, core validation and compilation, portable positive controls, CLI and book.
   Canonical trigger: .56.3 shared routes and next push.
   Claim verification: none: Exact named correctness cases, no population measurement.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Cached CLI admits .56.1 names.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Outdated list in `validation.rs`.
-  - [x] **FIX** — Shared name check before body compilation.
-  - [x] **ADDRESSED (verified)** — Core and rebuilt CLI pass.
-  - [x] **NO REGRESSION** — Aliases, custom names and variadic test pass.
-  - [x] **LOCKSTEP** — Book replay and render pass.
+  Exact checklist: `a6e5efd72:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.2.
 - ID: `SESSION-STARTUP-READING.56.3`
   Status: `active`
   Goal: Close registry-reservation public teaching and recurring supported-route proof.
@@ -440,16 +428,24 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact authored declaration cases.
   Verification: CLI RED and 30 failing checks. Eighty-five focused assertions, CLI and book pass.
   Commit: `SESSION-STARTUP-READING.56.3.2: reserve reference function names in Julia`.
+  Exact checklist: `10ea40d88:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.3.2.
+- ID: `SESSION-STARTUP-READING.56.3.3`
+  Status: `done`
+  Activation: `10ea40d8898d8dff184dd46cbc66b444c6446fcb`.
+  Goal: Align Lua reservations on both ABIs.
+  Verification tier: `focused`
+  Focused checks: Native/restored declarations, CLI, callable suite and book on both ABIs.
+  Canonical trigger: .56.3 shared closeout.
+  Claim verification: none: Exact authored declaration cases.
+  Verification: CLI and 30 checks RED per ABI. Callable suite 479 each, CLI and book pass.
+  Commit: `SESSION-STARTUP-READING.56.3.3: reserve reference function names in Lua`.
   Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Julia CLI admits reference names.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Validator lacks reference-only names.
+  - [x] **REPRODUCE / ISSUE** — Both Lua ABIs admit reference names.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Validator uses Lua call names alone.
   - [x] **FIX** — Extend declaration reservations.
   - [x] **ADDRESSED (verified)** — Parsed, restored and CLI routes reject.
-  - [x] **NO REGRESSION** — Variadic and parameter controls pass.
-  - [x] **LOCKSTEP** — Exact CLI example and book render pass.
-- ID: `SESSION-STARTUP-READING.56.3.3`
-  Status: `pending`
-  Goal: Align Lua reservations on both ABIs.
+  - [x] **NO REGRESSION** — Callable suite and parameter pass on both ABIs.
+  - [x] **LOCKSTEP** — CLI examples and book render pass.
 - ID: `SESSION-STARTUP-READING.56.3.4`
   Status: `pending`
   Goal: Replay Rust compiled and emitted registration through their public APIs.

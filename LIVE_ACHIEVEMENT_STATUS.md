@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.56.3.2 rejects the missing reference helper names in Julia declarations.
+SESSION-STARTUP-READING.56.3.3 rejects the missing reference helper names on both Lua ABIs.
 
 ## Next Action
 
-SESSION-STARTUP-READING.56.3.3 aligns both Lua ABIs. .56.3.4 retains the Rust compiled-state replay and .80.2.1 awaits RGX.
+SESSION-STARTUP-READING.56.3.4 retains the Rust compiled-state replay. .55.3 retains shared numeric checks and .80.2.1 awaits RGX.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.56.3.3 — Lua 5.4 and LuaJIT reject audited reference helper names in function declarations.
 - SESSION-STARTUP-READING.56.3.2 — Julia reserves the reference helper names in parsed and restored user function declarations.
 - SESSION-STARTUP-READING.56.3.1 — Dart rejects the reference's compatibility and lowering spellings in user function declarations.
 - SESSION-STARTUP-READING.56.2 — Rust rejects reserved helper names in function declarations before body compilation.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.56.3.3 aligns both Lua ABIs. .56.3.4 retains the Rust co
 - SESSION-STARTUP-READING.55.2.1 — Verifies wide numeric text on six public runtime routes and corrects the book.
 - SESSION-STARTUP-READING.44.1 — Completes the retired-marker address model with weak identity and depth-local lineage.
 - SESSION-STARTUP-READING.43.4 — Preserves adjacent edge excerpts and action call provenance.
-- SESSION-STARTUP-READING.43.3 — Reports fluent and marker-only lifecycle sources in authored order.
 
 ## History
 

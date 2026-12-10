@@ -51,7 +51,7 @@ docs/knowledge/rust-typed-source-authority-materialization.md	TYPE-REFERENCE-BOO
 docs/knowledge/rust-typed-source-compatibility-alias-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4310a0105e77ec153b46f53c7ef2d2c17245d534eb1c4636c9d80b69de4a4a4b
 docs/knowledge/rust-uniform-binding-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9255d8ac3da08d7f2a83ddde83932dad6ccdb9b60b83c86b7f37a729152f9415
 docs/knowledge/rust-untargeted-regex-body-dispatch.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	feedbeff57b9659bb71f19d79d714674174667aa737c6c1d6808b7213080ed26
-docs/knowledge/rust-user-function-helper-reservation-gap.md	SESSION-STARTUP-READING.56.3.2	5728e1f474d686318366d0d5d3ef671c022228e819edf4dd1591d2efde962a21
+docs/knowledge/rust-user-function-helper-reservation-gap.md	SESSION-STARTUP-READING.56.3.3	398cd47b34e062a526a2edc8d36966bfbfd2e0fe1cfc72e9d5822dc9fefa628f
 docs/knowledge/rust-user-function-registry-parity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d84698d20c7fbc543720508b7435fa462aa0ae7b3e2a1f8e7f727d7af01e5fa5
 docs/knowledge/rust-user-function-runtime-parity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0475234eab1c2ba1e547133f2cadb19ccd508a8654ae258d0808b03790d92053
 docs/knowledge/rust-variadic-user-functions.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	caa0c129a8660c9c6260b7c78c2d2080f6f51646f51eedb5b6fad6f3594df367

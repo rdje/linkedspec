@@ -45,6 +45,25 @@ local LIFECYCLE_NAMES = {
   LX = true,
 }
 
+-- These names reserve declarations. The ActionIR catalogue governs helper calls.
+local REFERENCE_RESERVED_USER_FUNCTION_NAMES = {
+  CAPTURE = true,
+  CAPTURE_IF = true,
+  __array_value_filter_match = true,
+  __array_value_filter_nonempty = true,
+  __array_value_lowercase_each = true,
+  __array_value_split_each = true,
+  __array_value_trim_each = true,
+  __array_value_uniq = true,
+  __array_value_uppercase_each = true,
+  _trace_runtime_mark_event = true,
+  capture = true,
+  capture_if = true,
+  capture_take_slice = true,
+  capture_take_slice_len = true,
+  exit = true,
+}
+
 local function validation_fail(message, code, stage, fields)
   error(setmetatable({
     message = message,
@@ -403,7 +422,8 @@ local function check_function_registry(spec)
       validation_fail("user function '" .. name .. "' uses a reserved runtime symbol")
     elseif LIFECYCLE_NAMES[name] then
       validation_fail("user function '" .. name .. "' collides with lifecycle marker '" .. name .. "'")
-    elseif name == "fn" or action_call_names.is_known(name) then
+    elseif name == "fn" or action_call_names.is_known(name) or
+        REFERENCE_RESERVED_USER_FUNCTION_NAMES[name] then
       validation_fail("user function '" .. name .. "' collides with built-in helper/control name '" .. name .. "'")
     end
     if definition.arity ~= #definition.params then

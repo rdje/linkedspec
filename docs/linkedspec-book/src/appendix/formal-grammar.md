@@ -98,18 +98,18 @@ name for a user function, such as `custom_gap_text`. Rust checks the name
 before it compiles the function body, including when a caller supplies a
 restored or programmatically constructed specification.
 
-Perl, Rust, Dart and Julia also reserve names such as `CAPTURE`,
+Perl, Rust, Dart, Julia, Lua 5.4 and LuaJIT also reserve names such as `CAPTURE`,
 `capture_take_slice`, `exit` and `__array_value_trim_each` for built-in
 compatibility. `fn capture_take_slice() { return(1) }` is rejected at
 registration. Each backend's helper catalogue defines which names you can
 call in an action.
 
-Both Perl and Rust reserve `with` and `print_each` as function names.
+These runtimes also reserve `with` and `print_each` as function names.
 For example, `fn with(callback: codeblock) { return(callback()) }` collides with
 the contextual helper. `fn print_each(...items) { return(items) }` collides with
 the diagnostic helper. The registry checks the name for every declaration form.
 
-A parameter can share a helper's name. This Perl and Rust example binds `trim`
+A parameter can share a helper's name. This example binds `trim`
 as a parameter and returns `"sentinel"`.
 
 ```spec

@@ -402,6 +402,40 @@ check_equal(variadic_ok, false, "nullable literal signature does not weaken vari
 check(tostring(variadic_failure):find("rest_param", 1, true) ~= nil,
   "variadic function rejection names rest parameter")
 
+do
+  for _, name in ipairs({
+    "CAPTURE",
+    "CAPTURE_IF",
+    "__array_value_filter_match",
+    "__array_value_filter_nonempty",
+    "__array_value_lowercase_each",
+    "__array_value_split_each",
+    "__array_value_trim_each",
+    "__array_value_uniq",
+    "__array_value_uppercase_each",
+    "_trace_runtime_mark_event",
+    "capture",
+    "capture_if",
+    "capture_take_slice",
+    "capture_take_slice_len",
+    "exit",
+  }) do
+    local spec = linkedspec.parse_spec_with_staged_user_function_definitions(
+      "fn " .. name .. "() { return(42) }\nTop::\n /x/\n"
+    )
+    local restored = linkedspec.spec_ast.from_json(
+      "SpecFile", json.decode(json.encode(linkedspec.spec_ast.to_json(spec)))
+    )
+    local expected = "user function '" .. name .. "' collides with built-in helper/control name '" .. name .. "'"
+    local validated, validation_error = capture(function() return linkedspec.validate_spec(spec) end)
+    check(not validated and linkedspec.is_spec_validation_error(validation_error) and
+      validation_error.message == expected, "parsed reservation for " .. name)
+    local compiled, compile_error = capture(function() return linkedspec.compile_spec(restored) end)
+    check(not compiled and linkedspec.is_spec_validation_error(compile_error) and
+      compile_error.message == expected, "restored reservation for " .. name)
+  end
+end
+
 -- Literal bodies are deferred from eager contracts and removed-selector scanning.
 local deferred = linkedspec.parse_action_expression(
   "{|| state = \"wrong\"; missing(); call(Done); return(retv) }"
