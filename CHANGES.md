@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — reject reserved helper names in Rust function declarations
+
+Rust rejects `gap_text`, `entry_slot` and the other audited helper names at
+registration and before direct compilation reads the function body.
+
 ## 2026-12-10 — retire superseded review books
 
 Removed 17 idle generated mdBook renders with exact allocation and residue

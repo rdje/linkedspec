@@ -1047,6 +1047,7 @@ pub fn validate_compiled_regex_slot_identities(spec: &CompiledSpec) -> Result<()
 }
 
 fn compile_function(function: &crate::ast::FunctionDefinition) -> Result<CompiledUserFunction> {
+    crate::validation::check_function_helper_name(&function.name)?;
     let body = if let Some(body_ast) = &function.body_ast {
         serde_json::from_value::<CodeBlock>(body_ast.clone()).map_err(|e| {
             LinkedSpecError::Compile(format!(

@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.36 removes verified superseded review books and refreshes the latest cleanup record.
+SESSION-STARTUP-READING.56.2 rejects audited helper-name collisions in Rust validation and compilation.
 
 ## Next Action
 
-SESSION-STARTUP-READING.56.2 repairs Rust helper-name validation. .55.3 retains shared numeric verification and .80.2.1 awaits RGX.
+SESSION-STARTUP-READING.56.3 starts with compiled Rust inputs. .55.3 retains shared numeric verification and .80.2.1 awaits RGX.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.56.2 — Rust rejects reserved helper names in function declarations before body compilation.
 - REPO-HYGIENE.36 — Removed 17 superseded mdBook renders after ownership, liveness and residue checks.
 - SESSION-STARTUP-READING.55.2.5 — Julia emits plain decimal numeric fragments through `cat`.
 - SESSION-STARTUP-READING.55.2.4 — Dart emits plain decimal numeric fragments through `cat`.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.56.2 repairs Rust helper-name validation. .55.3 retains 
 - SESSION-STARTUP-READING.43.3 — Reports fluent and marker-only lifecycle sources in authored order.
 - SESSION-STARTUP-READING.43.2 — Keeps exact explicit and bare block sources with authored lifecycle order.
 - SESSION-STARTUP-READING.43.1 — Reports explicit lifecycle blocks in rule headers and preserves their source spans.
-- SESSION-STARTUP-READING.41.5 — Verifies the public and direct entry examples and clarifies the bootstrap comparison.
 
 ## History
 

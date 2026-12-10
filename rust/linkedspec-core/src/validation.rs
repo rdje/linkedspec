@@ -294,12 +294,7 @@ fn check_function_registry(spec: &SpecFile) -> Result<()> {
                 function.name, function.name
             )));
         }
-        if is_function_keyword(name) || is_known_actionir_call_name(name) {
-            return Err(LinkedSpecError::Validation(format!(
-                "user function '{}' collides with built-in helper/control name '{}'",
-                function.name, function.name
-            )));
-        }
+        check_function_helper_name(name)?;
 
         if let Some(signature) = &function.signature {
             if signature.kind != "callable_signature"
@@ -390,23 +385,49 @@ fn is_reserved_runtime_symbol(name: &str) -> bool {
     )
 }
 
+pub(crate) fn check_function_helper_name(name: &str) -> Result<()> {
+    if is_function_keyword(name) || is_known_actionir_call_name(name) {
+        return Err(LinkedSpecError::Validation(format!(
+            "user function '{name}' collides with built-in helper/control name '{name}'"
+        )));
+    }
+    Ok(())
+}
+
 fn is_known_actionir_call_name(name: &str) -> bool {
     is_numeric_word_alias_name(name)
         || matches!(
             name,
-            "and"
+            "CAPTURE"
+                | "CAPTURE_IF"
+                | "__array_value_filter_match"
+                | "__array_value_filter_nonempty"
+                | "__array_value_lowercase_each"
+                | "__array_value_split_each"
+                | "__array_value_trim_each"
+                | "__array_value_uniq"
+                | "__array_value_uppercase_each"
+                | "_trace_runtime_mark_event"
+                | "and"
                 | "array"
                 | "call"
+                | "capture"
                 | "capture_between"
                 | "capture_from"
+                | "capture_from_rule_start"
+                | "capture_if"
                 | "capture_len_between"
                 | "capture_len_from"
+                | "capture_len_from_rule_start"
                 | "capture_rest"
                 | "capture_rest_from"
                 | "capture_rest_len"
                 | "capture_rest_len_from"
+                | "capture_rest_length"
                 | "capture_slice"
+                | "capture_slice_here"
                 | "capture_slice_len"
+                | "capture_slice_length"
                 | "capture_slice_line"
                 | "capture_slice_pos"
                 | "capture_slice_col"
@@ -420,6 +441,8 @@ fn is_known_actionir_call_name(name: &str) -> bool {
                 | "capture_take_rest_from"
                 | "capture_take_rest_len"
                 | "capture_take_rest_len_from"
+                | "capture_take_slice"
+                | "capture_take_slice_len"
                 | "capture_take_between"
                 | "capture_take_between_len"
                 | "capture_take_until_cursor"
@@ -456,6 +479,8 @@ fn is_known_actionir_call_name(name: &str) -> bool {
                 | "ends_with"
                 | "endswitch"
                 | "entry_col"
+                | "entry_end_col"
+                | "entry_end_line"
                 | "entry_end_pos"
                 | "entry_group"
                 | "entry_groups"
@@ -465,9 +490,12 @@ fn is_known_actionir_call_name(name: &str) -> bool {
                 | "entry_map"
                 | "entry_named"
                 | "entry_named_map"
+                | "entry_slot"
+                | "entry_start_col"
                 | "entry_start_line"
                 | "entry_start_pos"
                 | "entry_text"
+                | "exit"
                 | "exit_now"
                 | "filter_match"
                 | "filter_nonempty"
@@ -475,6 +503,9 @@ fn is_known_actionir_call_name(name: &str) -> bool {
                 | "flat"
                 | "flat_array"
                 | "flat_hash"
+                | "gap_kind"
+                | "gap_span"
+                | "gap_text"
                 | "has_key"
                 | "hash"
                 | "i"
@@ -509,6 +540,8 @@ fn is_known_actionir_call_name(name: &str) -> bool {
                 | "mark_match_start"
                 | "mark_pos"
                 | "match_col"
+                | "match_end_col"
+                | "match_end_line"
                 | "match_end_pos"
                 | "match_group"
                 | "match_groups"
@@ -518,6 +551,8 @@ fn is_known_actionir_call_name(name: &str) -> bool {
                 | "match_map"
                 | "match_named"
                 | "match_named_map"
+                | "match_start_col"
+                | "match_start_line"
                 | "match_start_pos"
                 | "match_text"
                 | "matches"
@@ -549,9 +584,13 @@ fn is_known_actionir_call_name(name: &str) -> bool {
                 | "num_sum"
                 | "otherwise"
                 | "pick_keys"
+                | "pop_back"
+                | "pop_front"
                 | "print"
                 | "print_each"
                 | "push"
+                | "push_back"
+                | "push_front"
                 | "rename_key"
                 | "replace_substr"
                 | "return"
@@ -572,6 +611,7 @@ fn is_known_actionir_call_name(name: &str) -> bool {
                 | "sorted_values"
                 | "split"
                 | "split_each"
+                | "split_tagged_records"
                 | "start_capture_slice"
                 | "start_capture_slice_from"
                 | "starts_with"
@@ -1375,6 +1415,112 @@ mod tests {
                 .to_string()
                 .contains("built-in helper")
         );
+    }
+
+    fn reference_region<'a>(source: &'a str, start: &str, end: &str) -> &'a str {
+        source
+            .split_once(start)
+            .unwrap_or_else(|| panic!("review Perl reservation authority after change to {start}"))
+            .1
+            .split_once(end)
+            .unwrap_or_else(|| panic!("review Perl reservation authority after change to {end}"))
+            .0
+    }
+
+    #[test]
+    fn rust_reserves_names_from_perl_reference_catalogs() {
+        let lowering = include_str!("../../../perl/LinkedSpec/ActionIR/MethodLowering.pm");
+        let callables = include_str!("../../../perl/LinkedSpec/CallableContract.pm");
+        let ordinary = reference_region(
+            lowering,
+            "sub _actionir_ast_known_value_call_method {",
+            "sub reserves_user_function_name {",
+        );
+        let ordinary_names = reference_region(ordinary, "state %known = map { $_ => 1 } qw(", ");")
+            .split_ascii_whitespace();
+        let aliases = reference_region(
+            lowering,
+            "sub _numeric_word_alias_helper_name {",
+            "sub _number_receiver_value_chain_return_family {",
+        );
+        let word_aliases =
+            reference_region(aliases, "return 'num_'.$method if $method =~ /^(?:", ")$/o")
+                .split('|');
+        let diagnostics =
+            reference_region(lowering, "sub _is_diagnostic_output_call_name {", "\n}");
+        let diagnostic_names = reference_region(diagnostics, r"\A(?:", r")\z").split('|');
+        let contextual_names =
+            reference_region(callables, "\n helper => {\n", "\n receiver => {\n")
+                .lines()
+                .filter_map(|line| {
+                    let entry = line.strip_prefix("  ")?;
+                    if entry.is_empty() || entry.starts_with([' ', '}']) {
+                        return None;
+                    }
+                    let (key, _) = entry.split_once(" => {").expect("contextual helper key");
+                    let name = key.trim_matches(['\'', '"']);
+                    assert!(is_identifier(name), "invalid contextual helper key: {key}");
+                    Some(name)
+                });
+
+        let missing: Vec<_> = ordinary_names
+            .chain(word_aliases)
+            .chain(diagnostic_names)
+            .chain(contextual_names)
+            .filter(|name| !is_known_actionir_call_name(name))
+            .collect();
+        assert!(
+            missing.is_empty(),
+            "unreserved Perl helper names: {missing:?}"
+        );
+    }
+
+    #[test]
+    fn reserved_helper_names_fail_before_function_body_compilation() {
+        use crate::compiler::{compile, compile_with_trace};
+
+        for name in [
+            "gap_text",
+            "entry_slot",
+            "with",
+            "print_each",
+            "add",
+            "trim",
+        ] {
+            let assembled =
+                spec_with_user_functions(vec![user_function(name, &["value"])], "Top::\n /x/\n");
+            let restored: SpecFile =
+                serde_json::from_value(serde_json::to_value(&assembled).unwrap())
+                    .expect("restore reserved definition");
+            let mut malformed = assembled.clone();
+            malformed.functions[0].body_ast = Some(serde_json::Value::Bool(false));
+            let expected = format!(
+                "user function '{name}' collides with built-in helper/control name '{name}'"
+            );
+
+            let trace = TraceConfig::enabled(TraceLevel::LOW);
+            for (origin, spec) in [
+                ("assembled", assembled),
+                ("restored", restored),
+                ("malformed body", malformed),
+            ] {
+                let results = [
+                    ("validate", validate(&spec)),
+                    ("traced validate", validate_with_trace(&spec, trace.clone())),
+                    ("compile", compile(&spec).map(|_| ())),
+                    (
+                        "traced compile",
+                        compile_with_trace(&spec, trace.clone()).map(|_| ()),
+                    ),
+                ];
+                for (route, result) in results {
+                    assert!(
+                        matches!(&result, Err(LinkedSpecError::Validation(message)) if message == &expected),
+                        "{route} of {origin} {name} declaration returned {result:?}",
+                    );
+                }
+            }
+        }
     }
 
     #[test]

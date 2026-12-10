@@ -2,7 +2,7 @@ USER_GUIDE.md	JULIA-STARTUP-READING.2.2.1	c5c61a63eecb1055f0df1d45302558b2ba18ce
 dart/README.md	DART-STARTUP-READING.2.6	9a92d7a396a9d80da57770e8cb053060581b80fcb80d2a8b203c85e2c1b826ce
 docs/linkedspec-book/src/SUMMARY.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c03d98fa7402249761b77e240abcd7a8f634566088f6ea49640d1019f6736a6c
 docs/linkedspec-book/src/appendix/backend-handoff.md	JULIA-STARTUP-READING.2.16.9.1	58baeeb48e6f91b27ecebed7e0e85d1fced73c6c75604a06195f7587ed74a5fa
-docs/linkedspec-book/src/appendix/formal-grammar.md	SESSION-STARTUP-READING.56.4	cd69d1a2c5e032418ea50db961a5f49dec86a57a01e5d094564fc00732ac2ddb
+docs/linkedspec-book/src/appendix/formal-grammar.md	SESSION-STARTUP-READING.56.2	c86555783405d727d136fd60a205de415515f5aee98507285e02e2ce91a78a61
 docs/linkedspec-book/src/appendix/helper-contract-catalog.md	JULIA-STARTUP-READING.2.10.1	1a645c2f41b066cb8bd3bffb74a3a6e9dc843f345ab52a30d3cf55c2d0f9db42
 docs/linkedspec-book/src/appendix/runtime-semantics.md	JULIA-STARTUP-READING.2.12.1	fce230f87d5baf831c1a8f419fe0303ae9daad7086ffb4769de22a2d7dff9fb8
 docs/linkedspec-book/src/architecture/owner-tree.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b6d390a59b5ed6f91da6a544e6a5bf85f63251a25a1cf6dfc6c73cd8849aa575

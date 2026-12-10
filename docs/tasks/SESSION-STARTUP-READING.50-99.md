@@ -385,11 +385,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `done`
   Activation commit: `7eaded6062a3da56e62562ac4107d7fee53cf7a5`.
   Goal: Freeze current callable-name reservation authority and exact missing-name diagnostics.
-  Acceptance: Compare the actual Perl registry resolver and current contract owners with Rust's manual list.
-    Lock gap_text and entry_slot rejection beside custom_value success and existing trim rejection; audit
-    other current helper/control names, numeric aliases, private/public helper distinctions and intentional
-    parameter-name rules. Keep namespace reservation separate from helper arity, invocation and method syntax.
-    Establish any wider missing-name population with evidence before expanding the repair.
+  Acceptance: Register exact differences and controls. Full scope in `f71af0934:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.1.
   Verification tier: `focused`
   Focused checks: Compare the two source resolvers and replay exact public definition, invocation and parameter controls.
   Canonical trigger: .56.3 supported-route closeout and the next push boundary.
@@ -397,19 +393,24 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: Exact source and public controls are in `docs/knowledge/rust-user-function-helper-reservation-gap.md`. The cached Rust CLI accepts the Perl-only reservations and actual `gap_text` and `entry_slot` calls. Perl's three focused function suites pass 82 tests. The book renders. .56.4 owns the reverse mismatch.
   Commit: `SESSION-STARTUP-READING.56.1: verify reserved user-function names`.
 - ID: `SESSION-STARTUP-READING.56.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `dc0b7e0c03aea6686e0e4c81516601ca8dc73b74`.
   Goal: Repair Rust registry validation and prevent recurrence as helper authority evolves.
   Dependencies: .56.1.
-  Acceptance: Reject every authority-bound collision before function body/runtime execution on source and
-    reconstructed/programmatic definition routes, ordinary/traced validation and supported compilation paths.
-    Replace or mechanically govern the stale is_known_actionir_call_name inventory without admitting retired
-    names or blocking valid custom functions. Preserve numeric aliases, lifecycle/runtime reservations, arity,
-    parameter rules and callable semantics. Verify exact RED/GREEN and direct dependents.
-  Verification: `pending` — validation.rs manual helper-name list omits the two observed gap helpers; Engine
-    resolves registered functions before ordinary eager-helper fallback, making the admitted name executable.
-    Use the complete fixed .56.1 inventory, preserve Rust's `with`/`print_each` reservations, and retain
-    `custom_value`, `concat` and a `trim` parameter as positive controls.
-  Commit: `pending`
+  Acceptance: Reject reference helper names before body compilation in parsed, restored and assembled specs. Keep callable and parameter rules. Exact scope in `dc0b7e0c0:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.2.
+  Verification: CLI and catalogue RED. Rebuilt CLI, two traced cases, Rust core25 and runtime1, Perl84, format and book pass.
+  Commit: `SESSION-STARTUP-READING.56.2: reject reserved Rust function names`.
+  Verification tier: `focused`
+  Focused checks: Replayed declarations, core validation and compilation, portable positive controls, CLI and book.
+  Canonical trigger: .56.3 shared routes and next push.
+  Claim verification: none: Exact named correctness cases, no population measurement.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Cached CLI admits .56.1 names.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Outdated list in `validation.rs`.
+  - [x] **FIX** — Shared name check before body compilation.
+  - [x] **ADDRESSED (verified)** — Core and rebuilt CLI pass.
+  - [x] **NO REGRESSION** — Aliases, custom names and variadic test pass.
+  - [x] **LOCKSTEP** — Book replay and render pass.
 - ID: `SESSION-STARTUP-READING.56.3`
   Status: `pending`
   Goal: Close registry-reservation public teaching and recurring supported-route proof.

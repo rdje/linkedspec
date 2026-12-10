@@ -92,10 +92,11 @@ The registry rejects:
 - names that collide with built-in helper/control names, including numeric word aliases such as `add`
 - names that collide with rule labels
 
-The Perl reference rejects `fn gap_text() { return("replacement") }` and
-`fn entry_slot() { return(0) }` during function registration. A known Rust
-validation gap allows those declarations. For portable code, use a distinct name
-such as `custom_gap_text`.
+Perl and Rust reject `fn gap_text() { return("replacement") }` and
+`fn entry_slot() { return(0) }` during function registration. Use a distinct
+name for a user function, such as `custom_gap_text`. Rust checks the name
+before it compiles the function body, including when a caller supplies a
+restored or programmatically constructed specification.
 
 Both Perl and Rust reserve `with` and `print_each` as function names.
 For example, `fn with(callback: codeblock) { return(callback()) }` collides with

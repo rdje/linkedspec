@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — share Rust helper-name checks across validation and compilation
+
+Parsed or rebuilt `SpecFile` definitions use the same helper-name check in
+validation and compilation. A Rust test compares the reservation check with
+the Perl ordinary, numeric alias, diagnostic and contextual catalogues.
+
 ## 2026-12-10 — verify shared-directory render cleanup
 
 The December 10 selector checks references to individual render roots when

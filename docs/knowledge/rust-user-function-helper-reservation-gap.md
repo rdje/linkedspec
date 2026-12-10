@@ -1,6 +1,6 @@
 ---
 id: rust-user-function-helper-reservation-gap
-title: Rust accepts user-function names reserved by the Perl reference
+title: Rust registration now checks helper names against the Perl reference catalogues
 answers:
   - "can a Rust user function be named gap_text"
   - "can a Rust user function replace entry_slot"
@@ -11,7 +11,7 @@ answers:
   - "why does Perl reserve with and print_each as user function names"
   - "which task owns current helper name reservation drift"
 date: 2026-12-10
-status: confirmed defect; SESSION-STARTUP-READING.56 owns repair
+status: focused Rust repair verified in .56.2; shared carrier verification in .56.3
 tags: [rust, perl, user-functions, registry, helpers, gap-capture, defect]
 evidence: "SESSION-STARTUP-READING.56.1 at activation 7eaded6062a3da56e62562ac4107d7fee53cf7a5; public Perl Get and cached Rust CLI before repair; rust/linkedspec-core/src/validation.rs check_function_registry/is_known_actionir_call_name; perl/LinkedSpec/UserFunctionRegistry.pm _validate_function_name/_known_actionir_call_name and perl/LinkedSpec/ActionIR/MethodLowering.pm _actionir_ast_known_value_call_method."
 reverify: "Run the managed public comparison and the fixed declaration controls below. Build the exact candidate with bash tools/run_cargo_local.sh build --manifest-path rust/Cargo.toml --locked --offline -p linkedspec-runtime --bin linkedspec-rust."
@@ -34,8 +34,8 @@ Perl subprocesses exit zero; the invalid definitions return no parser and retain
 `owner_stage=compiler_pipeline:function_registry` in `last_error`. Each detail
 names the exact colliding helper. None of the eight subprocesses times out.
 
-Rust's `check_function_registry` consults a manually copied helper/control-name
-list that omits these two current helpers. `Engine::eval_expr` checks registered
+Rust's `check_function_registry` consulted a manually copied helper/control-name
+list that omitted these two helpers. `Engine::eval_expr` checks registered
 functions before ordinary eager-helper fallback, so the admitted definition
 actually replaces the helper at the observed call. Earlier special dispatch and
 arity checks still exist. At the observation boundary Perl delegated reservation
@@ -123,8 +123,18 @@ and reads parameters named `with` and `print_each`.
 bash tools/project_data_run.sh prove -Iperl t/variadic_user_function_contract.t t/diagnostic_output_perl_contract.t
 ```
 
-`.56.2` owns Rust repair and mechanically maintained coverage. `.56.3` owns
-supported backend/carrier recurrence and public closeout.
+## Rust validation and compilation
+
+`.56.2` adds the audited missing names to Rust's declaration check. Normal
+and traced compilation call the same check as validation before lowering the
+function body. The regression reads the Perl ordinary, numeric alias,
+diagnostic and contextual helper catalogues and reports omitted reservations.
+Core tests assert the name-specific error on assembled and restored specs, even
+when the staged body is malformed. The rebuilt CLI rejects the same named
+declarations at compilation, including traced `gap_text` and `entry_slot`.
+Valid custom functions, a `trim` parameter and the selected variadic runtime
+case pass. `.56.3` owns shared runtime and generated-carrier verification,
+including already compiled inputs.
 
 Exact managed comparison:
 
