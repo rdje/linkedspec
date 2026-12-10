@@ -209,6 +209,50 @@ subtest 'parsed lifecycle members retain their exact authored spans' => sub {
  }
 };
 
+subtest 'parsed lifecycles do not take adjacent edge or action call sources' => sub {
+ my $call = 'cat("edge", "!")';
+ my $indexed = qq{/x/ -> Child[1] { return($call) }};
+ my $other = '/y/ -> Other { return("other") }';
+ my $rules = "\nChild: /x/ /z/\nOther: /y/\n";
+
+ my @cases = (
+  ['fluent before indexed edge', "Top::\n I.return(7)\n ", $indexed, [$indexed, $other]],
+  ['marker before indexed edge', "Top::\n I\n ", $indexed, [$indexed, $other]],
+  ['marker before bare edge', "Top::\n I\n ", qq{Child { return($call) }}, [qq{Child { return($call) }}]],
+  ['fluent before blind edge', "Top::AND\n I.return(7)\n ", qq{=> Child { return($call) }}, [qq{=> Child { return($call) }}]],
+  ['explicit block before indexed edge', "Top::\n I { return(7) }\n ", $indexed, [$indexed, $other]],
+  ['quoted arrow before indexed edge', "# café 🙂\r\nTop::\r\n { return(\"-> Ghost\") }\r\n ", $indexed, [$indexed, $other]],
+  ['comment after fluent', "Top::\n I.return(7) # -> Ghost\n ", $indexed, [$indexed, $other]],
+  ['same-line fluent before edge', "Top::\n I.return(7) ", $indexed, [$indexed, $other]],
+  ['indexed edge without lifecycle', "Top::\n ", $indexed, [$indexed, $other]],
+ );
+
+ for my $case (@cases) {
+  my ($label, $prefix, $first, $edges) = @$case;
+  my $source = $prefix . $first . (@$edges > 1 ? "\n $other" : '') . $rules;
+  my ($index, undef, $stderr) = capture_index(
+   source => $source, logical_name => 'adjacent-edge.spec', ceiling => 'text',
+  );
+  my $answer = $index->query({
+   contract => 'linkedspec-semantic-query-v1', operation => 'list',
+   subjects => [], record_kinds => ['edge', 'call'], relation_kinds => [], direction => 'outgoing',
+   page => { after_id => undef, limit => 100 },
+   budget => { max_records => 1000, max_relations => 2000, max_depth => 4 },
+   source => { detail => 'text', include_content_digest => JSON::PP::false },
+  });
+  is($answer->{snapshot}{state}, 'compiled', "$label compiles");
+  ok($answer->{ok}, "$label is queryable");
+  is($stderr, '', "$label emits no projection warning");
+
+  my @edges = grep { $_->{kind} eq 'edge' } @{$answer->{records}};
+  is_deeply([map { $_->{source}{excerpt} } @edges], $edges, "$label preserves the authored edge sources and order");
+  is($edges[0]{source}{span}{start_byte}, length(encode_utf8($prefix)), "$label preserves the first edge byte offset");
+  my ($call_record) = grep { $_->{kind} eq 'call' && $_->{name} eq 'cat' } @{$answer->{records}};
+  is($call_record && $call_record->{owner_id}, 'edge:rule:Top:0', "$label retains the helper's actual edge owner");
+  is($call_record && $call_record->{source}{excerpt}, $call, "$label retains the helper's actual source");
+ }
+};
+
 subtest 'runtime fixture static half preserves self-indexed slot identity before observation' => sub {
  my $source = read_bytes("$Bin/../capability_conformance/semantic_introspection/runtime.spec");
  my ($index) = capture_index(

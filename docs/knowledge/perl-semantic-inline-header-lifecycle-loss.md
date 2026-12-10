@@ -12,6 +12,7 @@ tags: [perl, semantic-introspection, lifecycle, source-scanning, startup-reading
 evidence: "SESSION-STARTUP-READING.3.2.42 preserves forward .3.2.44 diagnostic evidence: four public Get/query controls and two outward descriptor controls at unchanged baseline baeb984e. SemanticStaticProjection.pm 483–493/568–611/676–700 directly explains the omitted member."
 reverify:
   - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/semantic_index_perl_static_projection.t t/semantic_index_perl_query.t t/standalone_lifecycle_block_perl_contract.t"
+  - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/semantic_index_perl_static_projection.t t/semantic_index_perl_calls_projection.t"
   - "Run the managed public matrix below. Compare explicit I forms separately from the bare-block controls."
 ---
 
@@ -63,14 +64,21 @@ Top::
 Child: /x/
 ```
 
-The edge record `edge:rule:Top:0` wrongly uses excerpt `I.return(7)`.
-Replacing the fluent with standalone `I` moves the edge excerpt to `I`.
+Before .43.4 the edge record `edge:rule:Top:0` used excerpt `I.return(7)`.
+Replacing the fluent with standalone `I` moved the edge excerpt to `I`.
 An explicit `I { return(7) }` or an empty line gives the actual edge
 excerpt `/x/ -> Child { return(1) }`. `SemanticStaticProjection::_edge_fields`
 classifies the fluent and marker-only text as a bare target, and
 `_compiled_components` pairs those false candidates with the compiled
 edge by position. Broken excerpts misidentify the edge in review and
-source-linked tools. Startup .43.4 owns the repair and recurrence proof.
+source-linked tools.
+
+Startup .43.4 blanks parser-owned lifecycle spans in the edge scanner's
+view while retaining their character offsets. Adjacent edges and their
+action calls keep their original source ranges. The public query verifies
+indexed, bare and blind edges, same-line fluent adjacency, and arrows in
+lifecycle text or a trailing comment. The book example returns the full
+action edge excerpt and its nested `cat` call source.
 
 ## Historical baseline
 

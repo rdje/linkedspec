@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — separate lifecycle spans from Perl edge matching
+
+Edge matching gets a source view with parsed lifecycle ranges blanked
+in place. Rule, regex and lifecycle source views keep their existing
+coordinates. The edge and nested call excerpts come from original text.
+Twenty-two assertions fail before the change. All 63 adjacent edge
+assertions and all 25 static, query and call groups pass afterward.
+The book example returns the edge excerpt and its `cat` call source.
+
 ## 2026-12-10 — use parsed positions for all Perl lifecycle members
 
 The bootstrap's lifecycle tag selects braced, fluent, and marker-only

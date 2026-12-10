@@ -545,6 +545,19 @@ The first record has the excerpt `I` and an `unknown` value shape. The
 second has the excerpt `I.return(7)` and a `number` value shape. A fluent
 member's source includes the clauses attached to that member.
 
+An adjacent action edge has its own source excerpt.
+
+```spec
+Top::
+ I.return(7)
+ /x/ -> Child { return(cat("edge", "!")) }
+Child: /x/
+```
+
+With `edge` and `call` included in `record_kinds`, `edge:rule:Top:0`
+points to `/x/ -> Child { return(cat("edge", "!")) }`. Its `cat` call
+points to `cat("edge", "!")` inside the edge's action block.
+
 ### Early returns and observed shapes
 
 For example, parsing `x` with this rule returns `true` before selecting a slot.

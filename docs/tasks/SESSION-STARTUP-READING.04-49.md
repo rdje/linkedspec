@@ -563,14 +563,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: AND admission, carriers and book.
   Canonical trigger: .27.3.
   Claim verification: none: Exact assertions.
-  Verification: Seven failing groups, then 48 pass.
+  Verification: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.4.
   Commit: `SESSION-STARTUP-READING.27.2.4: validate Perl AND finalizers`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get rejects E rollback.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Flow graph omits E.
-  - [x] **FIX** — Route success to E.
-  - [x] **NO REGRESSION** — Carriers, LX, early return.
-  - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.5`
   Status: `done`
   Goal: Restore completion in Default rules without regexes or edges.
@@ -1533,7 +1527,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Dependencies: `.3`/`.4`/`.5`.
   Children: .43.1 header blocks, .43.2 exact braced spans, .43.3 fluent and marker-only parity, .43.4 adjacent edge sources.
   Intake: `1688c790e:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .43.
-  Evidence: Perl omits inline I and both bare forms. Dart, Julia, both Lua ABIs and cached Rust emit I for all four forms. ADR 0094 preserves implicit marker normalization and exact bare source.
+  Verification: All implementation leaves pass focused checks. .22.3 retains composed proof.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.43.1`
   Status: `done`
@@ -1565,19 +1559,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Native static, query and standalone lifecycle suites, exact book example and render.
   Canonical trigger: .22.3 and next push boundary.
   Claim verification: none: Exact spans, markers and shapes.
-  Verification: RED21, 170 lifecycle assertions and 25 groups PASS. Book example exact.
+  Verification: `1287a5538:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .43.3. RED21, 170 assertions and 25 groups PASS.
   Commit: `SESSION-STARTUP-READING.43.3: report fluent and marker-only lifecycle members`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Both accepted forms lack public lifecycle records.
-  - [x] **ROOT CAUSE (WHY + WHERE)** BootstrapSpec/Core range collection selects only braced handlers.
-  - [x] **FIX** Capture all parsed lifecycle member ranges and authored markers.
-  - [x] **ADDRESSED (verified)** Perl static, query and standalone regression suites PASS.
-  - [x] **NO REGRESSION** Existing block ranges, shapes, order and ownership controls PASS.
-  - [x] **LOCKSTEP** Book, Knowledge and roadmaps. .43.4 owns edge source attribution.
 - ID: `SESSION-STARTUP-READING.43.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `1287a5538fd036f43966d066c8477a5a6099fda5`.
   Goal: Keep lifecycle lines out of Perl edge source attribution.
-  Acceptance: Fix public edge excerpts after fluent or marker-only I. Preserve authored edge order, indexed and bare edges, and actual action call sources. See the lifecycle card.
+  Verification tier: `focused`
+  Focused checks: Native Perl static, query and call suites, exact book example and render.
+  Canonical trigger: .22.3 and next push boundary.
+  Claim verification: none: Exact edge and action call source assertions.
+  Verification: RED22, then 63 adjacent edge assertions and 25 groups PASS. Book example exact.
+  Commit: `SESSION-STARTUP-READING.43.4: retain edge sources beside lifecycle members`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Public edges and nested calls acquire preceding lifecycle sources.
+  - [x] **ROOT CAUSE (WHY + WHERE)** SemanticStaticProjection treats lifecycle lines as edge candidates.
+  - [x] **FIX** Mask only parsed lifecycle ranges for edge matching and keep original source offsets.
+  - [x] **ADDRESSED (verified)** Perl static, query and calls `prove` suites PASS.
+  - [x] **NO REGRESSION** Indexed, bare, blind, braced and same-line controls PASS.
+  - [x] **LOCKSTEP** Lifecycle book, Knowledge and roadmaps.
 
 - ID: `SESSION-STARTUP-READING.44`
   Status: `pending`

@@ -54,7 +54,14 @@ sub build {
  $args{snapshot} = $snapshot;
 
  my $scan_text = _mask_function_definitions($source_text, $args{descriptor});
- my $scan = _scan_source($scan_text);
+ # Edge correlation uses its own view with the parsed lifecycle spans blanked.
+ my $edge_scan_text = $scan_text;
+ if ($snapshot->{state} eq 'compiled') {
+  for my $tokens (values %{$args{lifecycle_source_tokens} || {}}) {
+   _blank_source_range(\$edge_scan_text, $_) for @$tokens;
+  }
+ }
+ my $scan = _scan_source($scan_text, $edge_scan_text);
  my $projection = $snapshot->{state} eq 'compiled'
   ? _build_compiled(
      %args,
@@ -498,8 +505,8 @@ sub _compiled_components {
    target_index => $target_index,
    compiled_target_index => $descriptor_edge->{regex_index},
    has_block => $descriptor_edge->{block} ? 1 : 0,
-   value_shape => ref($member) eq 'HASH' ? _infer_return_shape($member->{text}) : _value_shape('unknown'),
-   range => ref($member) eq 'HASH' ? $member->{range} : undef,
+   value_shape => ref($member) eq 'HASH' ? _infer_return_shape($member->{edge_range}{text}) : _value_shape('unknown'),
+   range => ref($member) eq 'HASH' ? $member->{edge_range} : undef,
    action_block => ref($member) eq 'HASH' ? $member->{action_block} : undef,
   };
  }
@@ -631,7 +638,7 @@ sub _add_entry_explanation {
 }
 
 sub _scan_source {
- my ($source_text) = @_;
+ my ($source_text, $edge_scan_text) = @_;
  my @lines = _source_lines($source_text);
  my @rules;
  my %by_label;
@@ -643,7 +650,7 @@ sub _scan_source {
    $current_member->{end} = $trimmed->{end} if $trimmed->{end} > $current_member->{end};
    $current_member->{depth} += _nesting_delta($trimmed->{text});
    if ($current_member->{depth} <= 0) {
-    _finish_member($source_text, $current_rule, $current_member);
+    _finish_member($source_text, $edge_scan_text, $current_rule, $current_member);
     $current_member = undef;
    }
    next;
@@ -675,11 +682,11 @@ sub _scan_source {
    depth => _nesting_delta($trimmed->{text}),
   };
   if ($current_member->{depth} <= 0) {
-   _finish_member($source_text, $current_rule, $current_member);
+   _finish_member($source_text, $edge_scan_text, $current_rule, $current_member);
    $current_member = undef;
   }
  }
- _finish_member($source_text, $current_rule, $current_member)
+ _finish_member($source_text, $edge_scan_text, $current_rule, $current_member)
   if ref($current_member) eq 'HASH';
  return { rules => \@rules, by_label => \%by_label }
 }
@@ -707,13 +714,17 @@ sub _mask_function_definitions {
   }
   keys %$functions;
  my $masked = $source_text;
- foreach my $range (@ranges) {
-  my $length = $range->{end} - $range->{start};
-  my $replacement = substr($masked, $range->{start}, $length);
-  $replacement =~ s/[^\n]/ /g;
-  substr($masked, $range->{start}, $length, $replacement);
- }
+ _blank_source_range(\$masked, $_) for @ranges;
  return $masked
+}
+
+sub _blank_source_range {
+ my ($source_text, $range) = @_;
+ my $length = $range->{end} - $range->{start};
+ my $replacement = substr($$source_text, $range->{start}, $length);
+ $replacement =~ s/[^\n]/ /g;
+ substr($$source_text, $range->{start}, $length, $replacement);
+ return
 }
 
 sub _source_lines {
@@ -755,17 +766,21 @@ sub _explicit_lifecycle_marker {
 }
 
 sub _finish_member {
- my ($source_text, $rule, $member) = @_;
+ my ($source_text, $edge_scan_text, $rule, $member) = @_;
  return unless ref($rule) eq 'HASH' && ref($member) eq 'HASH';
  my $text = substr($source_text, $member->{start}, $member->{end} - $member->{start});
  my $regex = _leading_regex($text);
- my $edge = _edge_fields($text, $regex && defined($regex->{name}) ? $regex->{end} : 0);
- my $action_block = _edge_action_block($text, $member->{start}, $edge);
+ my $edge_range = _trimmed_line($edge_scan_text, $member);
+ my $edge_text = $edge_range->{text};
+ my $edge_regex = $edge_text eq $text ? $regex : _leading_regex($edge_text);
+ my $edge = $edge_text =~ /\A(?:#|\z)/ ? undef
+  : _edge_fields($edge_text, $edge_regex && defined($edge_regex->{name}) ? $edge_regex->{end} : 0);
+ my $action_block = _edge_action_block($edge_text, $edge_range->{start}, $edge);
  push @{$rule->{members}}, {
-  text => $text,
   range => { start => $member->{start}, end => $member->{end} },
   regex => $regex,
   edge => $edge,
+  edge_range => $edge_range,
   action_block => $action_block,
  };
  return

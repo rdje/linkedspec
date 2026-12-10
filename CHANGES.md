@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — retain Perl edge sources beside lifecycle members
+
+Perl semantic queries keep each action or blind edge and its action
+calls linked to their authored source when lifecycle members precede them.
+
 ## 2026-12-10 — report fluent and marker-only Perl lifecycle members
 
 Perl semantic queries include fluent and marker-only lifecycle members
