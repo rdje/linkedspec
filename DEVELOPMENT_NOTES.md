@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — scan explicit lifecycle header tails as rule members
+
+The Perl static projector sends explicit lifecycle tails into the existing
+member scanner and retains the original rule header span. Seven inline
+markers and the multiline UTF-8 case give eight RED before the change.
+All 40 new assertions pass, and the static and query suites pass 18
+groups. The book renders the explicit forms. Startup .43.2 owns the
+bare-block difference found in the five peer checks.
+
 ## 2026-12-10 — verify the public and direct Perl input examples
 
 The four input controls retain their original results. The worked example

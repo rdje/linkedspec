@@ -3,6 +3,7 @@ use strict;
 use warnings;
 use utf8;
 
+use Encode qw(encode_utf8);
 use FindBin qw($Bin);
 use JSON::PP ();
 use Test::More;
@@ -99,6 +100,53 @@ subtest 'Unicode privacy projections are exact at full and limited construction 
   delete $wanted->{id};
   delete $wanted->{fixture};
   is_deeply($actual, $wanted, "$snapshot_id retains exact UTF-8 id, span, pattern, ceiling, and source identity");
+ }
+};
+
+subtest 'explicit lifecycle members in rule headers retain their authored spans' => sub {
+ my @cases = map {
+  my $member = "$_ { return(7) }";
+  [$_, "Top:: $member\n /x/\n", "Top:: $member", [["Top:: ", $member, 1, 1]]]
+ } qw(I E EX IT LX LS LE);
+
+ my $prefix = "# café 🙂\r\nTop::   ";
+ my $multiline = "I {\r\n return(\"é\")\r\n }";
+ my $following_prefix = "$prefix$multiline\r\n ";
+ my $following = 'I { return(9) }';
+ push @cases, ['I', "$following_prefix$following\r\n", 'Top::   I {', [
+  [$prefix, $multiline, 2, 4], [$following_prefix, $following, 5, 5],
+ ]];
+
+ for my $case (@cases) {
+  my ($marker, $source, $header, $members) = @$case;
+  my ($index, undef, $stderr) = capture_index(
+   source => $source, logical_name => 'inline-lifecycle.spec', ceiling => 'text',
+  );
+  my $answer = $index->query({
+   contract => 'linkedspec-semantic-query-v1', operation => 'list',
+   subjects => [], record_kinds => ['rule', 'lifecycle'], relation_kinds => [], direction => 'outgoing',
+   page => { after_id => undef, limit => 100 },
+   budget => { max_records => 1000, max_relations => 2000, max_depth => 4 },
+   source => { detail => 'text', include_content_digest => JSON::PP::false },
+  });
+  my $label = @$members == 1 ? "inline $marker" : 'multiline inline I followed by I';
+  is($answer->{snapshot}{state}, 'compiled', "$label compiles");
+  ok($answer->{ok}, "$label is queryable");
+  is($stderr, '', "$label emits no projection warning");
+  my ($rule) = grep { $_->{kind} eq 'rule' } @{$answer->{records}};
+  is($rule->{source}{excerpt}, $header, "$label retains the rule source");
+
+  my @actual = map {
+   my $span = $_->{source}{span};
+   [$_->{id}, $_->{facts}{marker}, $_->{source}{excerpt}, @$span{qw(start_byte end_byte start_line end_line)}]
+  } grep { $_->{kind} eq 'lifecycle' } @{$answer->{records}};
+  my $order = 0;
+  my @expected = map {
+   my ($before, $member, $start_line, $end_line) = @$_;
+   ["lifecycle:rule:Top:$marker:" . $order++, $marker, $member,
+    length(encode_utf8($before)), length(encode_utf8($before . $member)), $start_line, $end_line]
+  } @$members;
+  is_deeply(\@actual, \@expected, "$label retains the exact lifecycle members, order and UTF-8 ranges");
  }
 };
 

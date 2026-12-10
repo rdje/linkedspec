@@ -87,8 +87,8 @@ envelope and change these fields:
 }
 ```
 
-The answer is a canonically ordered pair of relations, one for each authored edge. Duplicate regex text therefore
-does not collapse structural slot or edge identity.
+The answer is a canonically ordered pair of relations, one for each authored edge. Duplicate regex text therefore does not collapse structural slot or edge identity.
+See [Inspect lifecycle records in Perl](../dsl/action-and-lifecycle-placement.md#inspect-lifecycle-records-in-perl) to list lifecycle records and retrieve their authored spans.
 
 ### Resolution — inspect calls and targets
 

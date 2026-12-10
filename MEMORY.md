@@ -1,15 +1,15 @@
 # MEMORY
 
-- activation_commit: `5e5abc8adacfc95f79bb95b46951b1d62feb0915` — clean activation for Perl input documentation.
-- latest_completed_leaf: `SESSION-STARTUP-READING.41.5`, subject `SESSION-STARTUP-READING.41.5: explain Perl parser input boundaries`.
-- active_work_unit: `SESSION-STARTUP-READING.43` owns inline lifecycle member projection in semantic queries.
+- activation_commit: `1688c790e64a8331463c1595720ae26e550c92f5` — clean activation for explicit inline lifecycle records.
+- latest_completed_leaf: `SESSION-STARTUP-READING.43.1`, subject `SESSION-STARTUP-READING.43.1: retain explicit inline lifecycle records`.
+- active_work_unit: `SESSION-STARTUP-READING.43.2` owns normalized bare lifecycle records and source parity.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce Perl's missing inline lifecycle record under .43 and compare the multiline and bare controls. .26.5 and .22.3 retain canonical proof; .80.2.1 awaits RGX, and .2.16.11.3.3 awaits direct confirmation before lifecycle .27.3.
+- next_action: Project Perl's bare rule-body blocks as implicit I records with their authored brace spans. .26.5 and .22.3 retain canonical proof; .80.2.1 awaits RGX, and .2.16.11.3.3 awaits direct confirmation before lifecycle .27.3.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
-- host_coordination: .22.3.1 focused Rust 10 passed and released its slot at 16:29 UTC. RGX released its slot at 18:33 UTC after the current-pin gate and C ABI tests exited zero (`msg_01a25c154d3570d19e8d81990028f443`). PGEN is offline.
-- dependency_reuse: See `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`. PGEN published f04f5b807. RGX public main at 18:34 UTC was 5f12a381, referencing ancestor d9d41c28. RGX tracks the 1.1.116 compatibility and warm-build replay in PCRE2-1047-SYNTAX.9.16 and DEFINE-in-lookbehind in .9.20. No candidate pin/build yet. Public release follows RGX's 500-commit cadence or director exception (`msg_01a25c172b247be2876ae1dabb118c4f`, acknowledged `msg_01a25c1e8a557830a20a06cda7787c18`). .80.2.1 owns downstream replay.
+- host_coordination: RGX OUT at 01:02 UTC after focused nested lazy-repeat tests on the current pin. Its commit gate awaits a local Lua 5.4 retry (`msg_01a25d7b5be77f01a0bc5526ad9cec5b`). PGEN is offline.
+- dependency_reuse: See `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`. PGEN published f04f5b807. RGX public main at 01:03 UTC was 5f12a381, referencing d9d41c28. After follow-up `msg_01a25d7a7edf7a03918b1acd895df045`, RGX confirmed PCRE2-1047-SYNTAX.9.16 had not started. .9.20 owns DEFINE-in-lookbehind. Public release follows RGX's 500-commit cadence or director exception. .80.2.1 owns downstream warm-build replay.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

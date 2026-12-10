@@ -662,7 +662,11 @@ sub _scan_source {
    };
    push @rules, $current_rule;
    $by_label{$header->{label}} = $current_rule;
-   next;
+   my $tail = _trimmed_line($source_text, {
+    start => $trimmed->{end} - length($header->{tail}), end => $trimmed->{end},
+   });
+   next unless defined _explicit_lifecycle_marker($tail->{text});
+   $trimmed = $tail;
   }
   next unless ref($current_rule) eq 'HASH';
   $current_member = {
@@ -744,6 +748,12 @@ sub _parse_header {
  return { label => $1, is_marker => $2 eq '::' ? 1 : 0, tail => $3 }
 }
 
+sub _explicit_lifecycle_marker {
+ my ($text) = @_;
+ return $1 if $text =~ /\A\s*(I|E|EX|IT|LX|LS|LE)\s*\{/s;
+ return undef
+}
+
 sub _finish_member {
  my ($source_text, $rule, $member) = @_;
  return unless ref($rule) eq 'HASH' && ref($member) eq 'HASH';
@@ -751,15 +761,13 @@ sub _finish_member {
  my $regex = _leading_regex($text);
  my $edge = _edge_fields($text, $regex && defined($regex->{name}) ? $regex->{end} : 0);
  my $action_block = _edge_action_block($text, $member->{start}, $edge);
- my $lifecycle_marker;
- $lifecycle_marker = $1 if $text =~ /\A(?:\s*)(I|E|EX|IT|LX|LS|LE)\s*\{/s;
  push @{$rule->{members}}, {
   text => $text,
   range => { start => $member->{start}, end => $member->{end} },
   regex => $regex,
   edge => $edge,
   action_block => $action_block,
-  lifecycle_marker => $lifecycle_marker,
+  lifecycle_marker => _explicit_lifecycle_marker($text),
  };
  return
 }

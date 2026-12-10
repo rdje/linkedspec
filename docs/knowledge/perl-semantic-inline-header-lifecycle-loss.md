@@ -6,11 +6,30 @@ answers:
   - "does moving an I block to the next line change semantic lifecycle records"
   - "which task fixes semantic rule-header tail loss"
 date: 2026-09-06
-status: confirmed-open
+status: explicit lifecycle projection repaired; bare-block parity has a separate owner
 tags: [perl, semantic-introspection, lifecycle, source-scanning, startup-reading]
 evidence: "SESSION-STARTUP-READING.3.2.42 preserves forward .3.2.44 diagnostic evidence: four public Get/query controls and two outward descriptor controls at unchanged baseline baeb984e. SemanticStaticProjection.pm 483–493/568–611/676–700 directly explains the omitted member."
-reverify: "Run the managed public matrix below; compare explicit I forms separately from the bare-block controls."
+reverify:
+  - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/semantic_index_perl_static_projection.t t/semantic_index_perl_query.t"
+  - "Run the managed public matrix below. Compare explicit I forms separately from the bare-block controls."
 ---
+
+## December 10 repair and census
+
+Startup .43.1 passes an explicit lifecycle header tail through the existing
+member scanner. Seven inline markers compile and acquire matching lifecycle
+records. A CRLF fixture with a UTF-8 prefix confirms exact multiline source
+ranges and the order of consecutive `I` members. All 40 new assertions
+pass after eight RED.
+
+Dart, Julia, PUC Lua, LuaJIT and the cached Rust runtime produced
+`lifecycle:rule:Top:I:0` for all four spellings below. The Rust probe reused
+the runtime library from the rule-call checkpoint; the lifecycle projection
+source matches the current tree. Perl's bare forms still omit the record.
+Startup .43.2 owns their parity under ADR 0094, which gives the bare block
+an implicit `I` role and preserves the exact authored brace source.
+
+## Historical baseline
 
 An explicit `I` block on the same physical line as its rule header executes successfully but is absent
 from the public semantic query. Moving that same block onto the following line preserves execution and
@@ -42,10 +61,9 @@ The existing static projection suite deep-compares five fixture groups/controls,
 missing-dependency failure and clone/privacy boundaries. Its five top-level tests pass in the preceding
 canonical run. Those fixtures do not prove this inline/multiline equivalence.
 
-[[SESSION-STARTUP-READING]] `.43` owns precise member/source-span authority, supported inline-form and
-six-runtime census, bounded repair decomposition, independent regressions, and book/Knowledge/recurrence
-closure. Other runtimes were not measured here. The separate empty-function call gate remains `.22`,
-and the fabricated failure explanation remains `.23`. No runtime or public-book repair is claimed.
+[[SESSION-STARTUP-READING]] `.43` owns the lifecycle projection and its
+source authority. The empty-function call gate remains under `.22`, and
+the fabricated failure explanation under `.23`.
 
 ## Reverify
 

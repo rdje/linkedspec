@@ -502,6 +502,26 @@ The shorthand rollout is closed on Perl, Rust, Dart, Julia, Lua, and the self-ho
 contract executes the five backends through six runtime routes; `I` remains useful when explicit lifecycle intent
 is clearer to a reader.
 
+### Inspect lifecycle records in Perl
+
+In the [semantic query envelope](../public-api/semantic-introspection.md#worked-semantic-query-patterns),
+use `{"operation":"list","record_kinds":["lifecycle"]}`. These two Perl
+specifications both expose `lifecycle:rule:Top:I:0`.
+
+```spec
+Top:: I { return(7) }
+```
+
+```spec
+Top::
+ I { return(7) }
+```
+
+With `source.detail` and the index's source ceiling set to `text`, each
+record keeps the authored excerpt `I { return(7) }`. Its span begins at
+the `I` on the corresponding line. Repeated `I` members are numbered in
+authored order within the rule.
+
 ### Early returns and observed shapes
 
 For example, parsing `x` with this rule returns `true` before selecting a slot.

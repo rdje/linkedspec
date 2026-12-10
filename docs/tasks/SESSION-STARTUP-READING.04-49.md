@@ -485,15 +485,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Selected Phase 0 utility group, both suites and rendered book.
   Canonical trigger: .26.5.
   Claim verification: none: Exact suite execution.
-  Verification: Selection mismatch before wiring. Selected 4, both suites and book PASS.
+  Verification: `b50bed512:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .26.4.
   Commit: `SESSION-STARTUP-READING.26.4: run timing utility regressions in Phase 0`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Phase 0 omits both utility suites.
-  - [x] **ROOT CAUSE (WHY + WHERE)** Phase 0 has no calls to the test files.
-  - [x] **FIX** Invoke both in fresh Perl subprocesses.
-  - [x] **ADDRESSED (verified)** `prove -Iperl t/gdcheck.t t/ptchange.t` PASS.
-  - [x] **NO REGRESSION** Both suites complete on their own.
-  - [x] **LOCKSTEP** Roadmaps, book and authority card.
 - ID: `SESSION-STARTUP-READING.26.5`
   Status: `pending`
   Goal: Close .25 and .26 with canonical proof after .26.4 and .26.6.
@@ -1560,22 +1553,35 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** API and pipeline book, roadmaps and authority card.
 
 - ID: `SESSION-STARTUP-READING.43`
-  Status: `pending`
-  Goal: Preserve explicit inline lifecycle members in semantic introspection.
+  Status: `active`
+  Goal: Preserve explicit and normalized lifecycle members in semantic introspection.
   Dependencies: `.3`/`.4`/`.5`.
-  Acceptance: Reproduce equivalent header-inline and following-line I blocks through public Get,
-    descriptor/source tools, and semantic queries. Both execute return(7), but only the multiline form
-    currently produces lifecycle:rule:Top:I:0. The scanner recognizes the header then skips its remaining
-    text, leaving no member for lifecycle projection. Reconcile lifecycle/source-span authority, census
-    supported inline members and all six runtimes, and decompose affected repairs before editing. Preserve
-    authored member order, exact Unicode/newline/header/member spans, function masking, and multiline
-    nesting; bare action blocks must not gain an invented explicit I marker. Add independent regressions,
-    update semantic teaching/Knowledge, and run focused plus required public/cross-runtime proof.
-  Verification: `pending` — four public controls return seven without errors and query successfully;
-    explicit inline I has zero lifecycle records, explicit multiline I has one, and both bare controls have
-    none. SemanticStaticProjection _scan_source 589–601 ignores _parse_header's tail before member capture.
-    This is separate from .22's function-registry gate and .23's fabricated failure explanation.
+  Children: .43.1 explicit header members, .43.2 shorthand parity.
+  Intake: `1688c790e:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .43.
+  Evidence: Perl omits inline I and both bare forms. Dart, Julia, both Lua ABIs and cached Rust emit I for all four forms. ADR 0094 preserves implicit marker normalization and exact bare source.
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.43.1`
+  Status: `done`
+  Activation commit: `1688c790e64a8331463c1595720ae26e550c92f5`.
+  Goal: Capture explicit lifecycle members in Perl rule-header tails.
+  Acceptance: Preserve authored member offsets, rule header spans, multiline nesting, and surrounding members.
+  Verification tier: `focused`
+  Focused checks: Native static and query suites, exact lifecycle spans and rendered book.
+  Canonical trigger: .22.3 composed semantic proof and next push boundary.
+  Claim verification: none: Exact record and span assertions.
+  Verification: RED8, then 40 new assertions and 18 focused groups PASS. Book renders.
+  Commit: `SESSION-STARTUP-READING.43.1: retain explicit inline lifecycle records`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Seven inline markers and one multiline block lack their record.
+  - [x] **ROOT CAUSE (WHY + WHERE)** SemanticStaticProjection skips the rule-header tail.
+  - [x] **FIX** Scan explicit lifecycle tails with the existing member scanner.
+  - [x] **ADDRESSED (verified)** `prove -Iperl t/semantic_index_perl_static_projection.t t/semantic_index_perl_query.t` PASS.
+  - [x] **NO REGRESSION** Header spans, authored order, and existing query controls.
+  - [x] **LOCKSTEP** Roadmaps, book and authority card.
+- ID: `SESSION-STARTUP-READING.43.2`
+  Status: `pending`
+  Goal: Project normalized bare lifecycle I in Perl with exact authored brace spans.
+  Acceptance: Match the five peer paths, preserve authored occurrence order, and avoid synthetic marker source.
 
 - ID: `SESSION-STARTUP-READING.44`
   Status: `pending`

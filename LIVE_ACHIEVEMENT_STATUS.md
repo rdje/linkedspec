@@ -6,14 +6,15 @@ Repair tracked Perl runtime and tool behavior.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.41.5 clarifies spec validation, document input, cursor preparation and the bootstrap rule-count comparison.
+SESSION-STARTUP-READING.43.1 projects explicit inline Perl lifecycle members with exact authored spans.
 
 ## Next Action
 
-SESSION-STARTUP-READING.43 owns inline lifecycle members in semantic queries. .26.5 and .22.3 retain canonical proof. .80.2.1 retains RGX release replay.
+SESSION-STARTUP-READING.43.2 owns bare lifecycle parity in Perl semantic queries. .26.5 and .22.3 retain canonical proof. .80.2.1 awaits RGX replay and publication.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.43.1 — Reports explicit lifecycle blocks in rule headers and preserves their source spans.
 - SESSION-STARTUP-READING.41.5 — Verifies the public and direct entry examples and clarifies the bootstrap comparison.
 - SESSION-STARTUP-READING.42 — Validates mode-only compile results and preserves genuine error attribution.
 - SESSION-STARTUP-READING.26.4 — Runs the existing gdcheck and ptchange regressions in fresh Perl processes in Phase 0.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.43 owns inline lifecycle members in semantic queries. .2
 - SESSION-STARTUP-READING.22.3.2 — Aligns the Dart book's plan relation with native and Perl MCP results.
 - SESSION-STARTUP-READING.22.3.1 — Exposes the selected native plan with six runtime paths verified by focused checks.
 - SESSION-STARTUP-READING.22.3.1.1 — Executes Perl repeated rules with only local regexes.
-- SESSION-STARTUP-READING.22.2 — Restores rule-only call records and preserves declared defaults.
 
 ## History
 
