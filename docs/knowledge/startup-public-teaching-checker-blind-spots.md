@@ -81,6 +81,14 @@ That runtime bug is distinct from correcting the book's mode-only description.
 A separate forward static-projection control finds explicit inline I record loss, owned by .43 in
 [[perl-semantic-inline-header-lifecycle-loss]]; stale admission counts do not establish that runtime defect.
 
+On December 10, .42 repaired both compiler entry points and updated the
+mode-only documentation. .41.5 replayed the four input controls and the
+new public API example, which returns `8 0` for public and direct entry.
+The pipeline chapter now distinguishes spec validation from document
+input and describes the dual-bootstrap check at the measured boundary.
+The harness compares rule and paragraph counts, and a two-rule specimen
+returned two on both paths.
+
 Remaining lifecycle/helper/representation assertions under `.41.6` are assessment candidates only.
 The Rust compatibility execute wrapper was checked against its documented direct-value route and is not
 classified as an output defect. No unmeasured cross-runtime behavior is inferred from Perl controls.

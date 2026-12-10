@@ -1458,20 +1458,17 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.41.5`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `5e5abc8adacfc95f79bb95b46951b1d62feb0915`.
   Goal: Correct compiler mode, document-input, and leading-trivia API boundaries.
   Dependencies: `.42` for final combined-option contract claims.
-  Progress: .42 covers mode precedence and source capture. Document input and leading-trivia controls remain.
-  Acceptance: Teach parse_only as an undef stop before compiled-state generation and generate_only as
-    source parsing/validation plus generation ending in undef; document source capture separately.
-    Distinguish specification-envelope validation from document input. Public entry skips leading trivia
-    once; direct descriptor handlers bypass that wrapper. Preserve four input/direct controls and the
-    nine-case option/invalid-source matrix, add copyable examples, cover the actual false prose, and render.
-    Reverify the separate dual-bootstrap-equivalence claim before changing its scope.
-  Verification: `pending` — public empty and ordinary non-spec document input succeed; leading
-    blank/comment input starts at cursor 8 publicly and 0 directly. Compiler/API prose conflates those
-    boundaries; .42 owns the independent combined-mode false diagnostic.
-  Commit: `pending`
+  Intake: `5e5abc8ad:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .41.5.
+  Verification tier: `focused`
+  Focused checks: Four input controls, direct book example, bootstrap count boundary and rendered book.
+  Canonical trigger: Next push boundary.
+  Claim verification: none: Exact cursor and count controls.
+  Verification: Four public/direct rows, rendered example 8/0, and two-rule count PASS. .42 owns compiler option proof.
+  Commit: `SESSION-STARTUP-READING.41.5: explain Perl parser input boundaries`.
 
 - ID: `SESSION-STARTUP-READING.41.6`
   Status: `pending`

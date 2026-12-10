@@ -594,14 +594,16 @@ Before bootstrap parsing, LinkedSpec validates obvious `.spec` source-shape prob
 
 This stage exists to reject malformed input early and clearly. The validation owner provides three layers of defense:
 
-**Envelope validation** (`validate_spec_content`): checks the input is a non-empty SCALAR ref and verifies that the
-first content line is a valid rule label. The Perl reference validator now requires one or more rules rather than a
-`RuleName::` marker. Its ordered resolver applies ADR `0046` / `linkedspec-root-rule-selection-v1`: explicit
+**Envelope validation** (`validate_spec_content`) checks that the authored `.spec` arrives as a nonempty scalar
+reference and verifies that its first content line is a valid rule label. The Perl validator requires at least
+one rule and accepts files without a `RuleName::` marker. Its ordered resolver applies ADR `0046` /
+`linkedspec-root-rule-selection-v1`: explicit
 selector > first authored marker > first authored rule. Rust and Dart implement the same marker-optional envelope
 and ordered resolver across composed routes. Julia core validation plus loaded/normalized/generated/emitted
 direct/traced routes now do too; its generated plan still validates before selection and remains the minimal
 ordered label/family shape. Lua core and composed routes now apply the same marker-optional resolver on PUC Lua
-and LuaJIT, including portable zero/unknown failures and generated-plan-first ordering.
+and LuaJIT, including portable zero/unknown failures and generated-plan-first ordering. The compiled parser
+receives document text separately. See [Runtime input validation](../appendix/runtime-semantics.md#103-input-validation).
 
 **Paragraph-level validation** (`validate_dsl_syntax`): the deepest layer. It detects duplicate rule definitions, rejects rule definitions inside still-open blocks, checks that action edges (`->`) and blind-call edges (`=>`) have valid target labels and block-depth balance, rejects mixed action/blind-call modes within one rule, validates Perl regex literals for compile-ability, verifies rule-header right-hand-side content, checks split-marker syntax, and reports unused/undefined rule references. When `strict_syntax => 1` is set, unused-rule and undefined-reference warnings become hard errors, which is useful for CI regressions.
 
@@ -623,7 +625,12 @@ The bootstrap parser reads the `.spec` source and produces parsed rule entries.
 
 This stage is still special because LinkedSpec uses a bootstrap grammar to parse the language that defines LinkedSpec parsers. That bootstrap layer is owned separately from the main compiler state model.
 
-**Dual-path parse**: LinkedSpec also runs a second parse through the self-hosted `spec.spec` grammar as a diagnostic side channel. `BootstrapSpec::run_bootstrap_parse()` executes both the hardcoded bootstrap parser (always the primary output for format compatibility) and the `spec.spec`-generated parser, enabling cross-check comparisons via `tools/cross_check_spec_parsers.pl`. A recursion guard prevents infinite loops when `spec.spec` tries to parse itself. The self-hosted parser reproduces the bootstrap oracle's paragraph grouping across the shipped specifications.
+`BootstrapSpec::run_bootstrap_parse()` takes its primary result from the
+hardcoded bootstrap parser. The parser generated from `spec.spec` runs as
+a diagnostic comparison when available. A guard prevents that comparison
+during its own bootstrap. `tools/cross_check_spec_parsers.pl` compares the
+compiled descriptor's rule count with the self-hosted parser's paragraph
+count for each shipped spec.
 
 Both the primary Perl parse and the self-hosted diagnostic grammar retain a
 bare edge immediately after a rule header. They also recognize the start of

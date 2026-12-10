@@ -6,14 +6,15 @@ Repair tracked Perl runtime and tool behavior.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.42 honors Perl compiler mode precedence and preserves true errors. Both public option matrices pass.
+SESSION-STARTUP-READING.41.5 clarifies spec validation, document input, cursor preparation and the bootstrap rule-count comparison.
 
 ## Next Action
 
-SESSION-STARTUP-READING.41.5 owns the remaining public API input and leading-trivia corrections. .26.5 and .22.3 retain canonical proof. .80.2.1 retains RGX release replay.
+SESSION-STARTUP-READING.43 owns inline lifecycle members in semantic queries. .26.5 and .22.3 retain canonical proof. .80.2.1 retains RGX release replay.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.41.5 — Verifies the public and direct entry examples and clarifies the bootstrap comparison.
 - SESSION-STARTUP-READING.42 — Validates mode-only compile results and preserves genuine error attribution.
 - SESSION-STARTUP-READING.26.4 — Runs the existing gdcheck and ptchange regressions in fresh Perl processes in Phase 0.
 - SESSION-STARTUP-READING.26.6 — Installs new ptchange outputs when hard links are unavailable.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.41.5 owns the remaining public API input and leading-tri
 - SESSION-STARTUP-READING.22.3.1 — Exposes the selected native plan with six runtime paths verified by focused checks.
 - SESSION-STARTUP-READING.22.3.1.1 — Executes Perl repeated rules with only local regexes.
 - SESSION-STARTUP-READING.22.2 — Restores rule-only call records and preserves declared defaults.
-- SESSION-STARTUP-READING.80.2.1.1 — Records RGX's pending release and downstream handoff.
 
 ## History
 

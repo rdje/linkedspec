@@ -9,7 +9,7 @@ December 9 frontier. Focused checks cover indexed child entry in Dart, Perl and 
 `.26.2` validates ptchange destinations, preserves literal filenames and checks writes before installation.
 `.26.3` makes ptchange executable through PATH and keeps its default output checkout-local. `.26.4` runs both utility suites in Phase 0 and passes focused checks. `.26.5` retains canonical proof.
 `.26.6` removes ptchange's hard-link requirement and preserves collision handling.
-`.42` aligns Perl `Get` and `get_parser` with the compiler's mode precedence and passes focused checks. `.41.5` owns the remaining public API input and leading-trivia alignment.
+`.42` aligns Perl `Get` and `get_parser` with the compiler's mode precedence and passes focused checks. `.41.5` verifies and documents public and direct input handling. `.43` owns inline lifecycle member projection.
 
 December 7 frontier. Long quoted strings, fluent edge diagnostics and the self-hosted function grammar pass canonical verification. LinkedSpec adopts the published [RGX recursive match fix](docs/upstream/rgx/class-before-recursive-body/README.md) and retires Rust's temporary split matcher. Dart native query rejection and Julia switch, callable selector, `input_slice`, bounds, selected-slot mode, staged option, observer error, recognition preflight, progressive identity and MCP pattern repairs pass focused checks. Julia mixed regex-slot correlation is next.
 

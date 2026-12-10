@@ -3,7 +3,7 @@ docs/knowledge/staged-prototype-function-body-selection.md	TYPE-REFERENCE-BOOK.1
 docs/knowledge/staged-target-preparation-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fc1600cdc6fad658e2a62698dd359d440a54a8a33d2e8a2ca3812b26c93a9414
 docs/knowledge/standalone-lifecycle-block-audit.md	DART-STARTUP-READING.2.24.2	b8f98834e87d5184fe8eaa92bdb443c492ed4e3aee1bd418bfd06da7baab6f71
 docs/knowledge/startup-codebase-reading-inventory.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	28c9a78315e9d20747b0de1e2b84618b060f40f2a17911f01201cacf6701b4ae
-docs/knowledge/startup-public-teaching-checker-blind-spots.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	485e63211e64a49e71db9422fc9888a557fd07b14db2c9dc71e2d78ae9ab057f
+docs/knowledge/startup-public-teaching-checker-blind-spots.md	SESSION-STARTUP-READING.41.5	1b9f64a79712dec2c1287fce77f706fbd4f9c250cd417795b09f83576e537a47
 docs/knowledge/startup-task-chronology-compaction.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	18f6e8bf14bb10760962851d21406f8e986bbe617ab58d0318c919d20432b4de
 docs/knowledge/startup-task-partition-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	80e74171947f5ee4eed9176f827cdf7904054944c8a0618b452bef6a7c34e7b0
 docs/knowledge/static-named-capture-lowering-and-function-fence.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	11c348472b5ead1e2f64e3804ac52af8ccac3be57720c3c4c58fa83a5efa679f

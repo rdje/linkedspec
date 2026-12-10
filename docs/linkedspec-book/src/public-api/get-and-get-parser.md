@@ -434,6 +434,23 @@ its scalar-reference input cursor and skips complete leading blank lines (spaces
 `#` comment lines, including a comment ending at EOF. It preserves the full source and absolute Unicode scalar
 positions. Child rule calls do not repeat this preparation.
 
+A direct call to a Perl descriptor handler starts at the position supplied
+by the caller. This example compares both calls on the same document.
+
+```perl
+use LinkedSpec;
+
+my $spec = "Top::\n I { return(cursor_pos()) }\n";
+my $parser = LinkedSpec::Get(\$spec);
+my $descriptor = LinkedSpec::Get(\$spec, return_descriptor => 1);
+my $input = "\n# lead\nx";
+
+my $public_pos = $parser->(\$input);
+pos($input) = 0;
+my $handler_pos = $descriptor->{spec}{Top}{handler}->($descriptor, \$input);
+print "$public_pos $handler_pos\n"; # 8 0
+```
+
 For a grammar whose entry action returns `cursor_pos()`:
 
 | Input | Entry position |

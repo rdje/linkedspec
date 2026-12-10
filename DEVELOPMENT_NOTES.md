@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — verify the public and direct Perl input examples
+
+The four input controls retain their original results. The worked example
+returns `8 0` for public and direct invocation. The bootstrap check's
+predicate compares compiled rule and self-hosted paragraph counts. A
+two-rule specimen gives two on each path. The rendered book matches these
+boundaries, and .42 retains the compiler mode proof.
+
 ## 2026-12-10 — validate the result shape for the active Perl compile mode
 
 Runtime and ParserFactory now check mode-only stops before descriptor
