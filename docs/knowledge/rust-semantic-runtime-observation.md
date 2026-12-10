@@ -188,6 +188,15 @@ without a parent `E`. Native and emitted results agree on Lua 5.4 and LuaJIT.
 An explicit `return(call(Child))` or `E { return(cat("parent-", retv)) }`
 continues to read the child result. `.27.3` owns shared carrier verification.
 
+Startup `.27.3.1` isolates the Perl case with
+`E { return(cat("parent-", retv)) }` on the same `bb` input. The primary
+CLI and both Perl parser routes returned null. `LinkedSpec::Get` reported
+slot 1 in the parent and child at positions 1 and 2. `dump_parser_source`
+showed a child call with no assignment before E read `$retv`. The
+entry-only bridge now assigns to the parent's per-invocation binding when
+the single-choice rule has E. An authored top-level initializer can supply
+that binding. Reverify with `prove -Iperl t/default_finalization.t`.
+
 `.2.16.11.3.2` carries Perl's entry-only action ordinals into the repeated
 choice handler. A selected empty edge calls its child, counts toward the bound
 and skips default append. Previously the unconditional append read the

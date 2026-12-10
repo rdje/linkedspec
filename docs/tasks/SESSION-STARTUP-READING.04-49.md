@@ -890,13 +890,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Preserve blind dispatch and verify native and emitted ordered routes.
   Verification: Both ABIs returned EX at positive and zero maxima before the fix. Each passed 1,404 focused assertions and 12 separate emitted value and slot checks. The committed choice fixture returned null at maximum. Its explicit E now distinguishes the two routes.
   Commit: `SESSION-STARTUP-READING.27.2.10.7.3: finalize Lua ordered regex at maximum`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Both primary commands enter EX at the ordered maximum.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter excludes AND from regex maximum completion.
-  - [x] **FIX** — Select E at the regex cap and preserve blind dispatch.
-  - [x] **ADDRESSED (verified)** — Native, restored, plan and fresh emitted checks pass.
-  - [x] **NO REGRESSION** — Exhaustion, minimum failures, choice and blind checks pass.
-  - [x] **LOCKSTEP** — Exact book and Knowledge document the terminal distinction.
+  Exact checklist: `330e0dd70:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.7.3.
 - ID: `SESSION-STARTUP-READING.27.2.10.7.4`
   Status: `done`
   Activation commit: `46624b5b58d638876e2e10a8039ea889dc2fddd0`.
@@ -909,13 +903,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Verify native and generated ordered bounds, exhaustion, misses and zero bounds with one slot.
   Verification: Warm CLI RED, two focused cargo groups GREEN and exact book CLI GREEN. Released the one-worker window at 07:27 UTC.
   Commit: `SESSION-STARTUP-READING.27.2.10.7.4: finalize Rust ordered regex at maximum`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Rust primary command enters EX at the maximum and spends a single zero-bound slot.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Both engine loops restrict the pre-match and terminal maximum checks.
-  - [x] **FIX** — Check every regex repetition's bound and run E when that bound is reached.
-  - [x] **ADDRESSED (verified)** — Native, generated plan and rebuilt CLI pass.
-  - [x] **NO REGRESSION** — Exhaustion, minimum failures, action groups and choice tail pass.
-  - [x] **LOCKSTEP** — Exact book and Knowledge document positive and zero bounds.
+  Exact checklist: `6d8c5f211:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.7.4.
 - ID: `SESSION-STARTUP-READING.27.2.10.8`
   Status: `done`
   Goal: Restore rule-level IT following a regex in Perl repeated AND.
@@ -927,19 +915,37 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Run prefix and adjacent IT after completed local or action groups, including local rules whose only hook is IT. Preserve per-regex I and authored action edges.
   Verification: 4 of 67 RED groups, then 151 focused groups pass. Dart and Julia agree in all 24 cases per peer. Native/emitted book plus prefix replay pass with zero authored actions and exact slot identities. The old descriptor reported a synthesized Top[0] dependency after `/y/`.
   Commit: `SESSION-STARTUP-READING.27.2.10.8: run Perl AND IT at group scope`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — LinkedSpec::Get runs adjacent IT on the first slot and skips a local prefix IT without E.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR emits adjacent IT as an action and gates edge-less repeated AND on E.
-  - [x] **FIX** — Select the structural lifecycle handler for repeated AND IT and keep that hook at rule scope.
-  - [x] **ADDRESSED (verified)** — Native and independently emitted parsers pass `prove -j1 -Iperl` checks.
-  - [x] **NO REGRESSION** — Actual edges, earlier phase hooks, recognition and RuleIR trace pass.
-  - [x] **LOCKSTEP** — Book and Knowledge teach both placements.
+  Exact checklist: `79ac10b5a:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.8.
 - ID: `SESSION-STARTUP-READING.27.3`
   Status: `pending`
   Goal: Close lifecycle carriers and public claims.
   Dependencies: Ordered Rust `.27.2.10.7.4` plus `JULIA-STARTUP-READING.2.16.10` and `JULIA-STARTUP-READING.2.16.11`.
   Acceptance: Verify native, loaded, generated and traced routes. Align lifecycle, trace and helper teaching. Preserve dated evidence.
   Verification: `pending`
+  Commit: `pending`
+  Children: `.27.3.1` Perl end result and `.27.3.2` shared focused replay.
+- ID: `SESSION-STARTUP-READING.27.3.1`
+  Status: `done`
+  Activation commit: `de119f0bb0f249212a7913ef395f1101b3f10959`.
+  Goal: Preserve the empty single-choice child's result for Perl parent E.
+  Acceptance: Keep child match, slot and cursor. Let E read the result in its own invocation and honor I.
+  Verification tier: `focused`
+  Focused checks: Native and emitted finalization, Perl primary CLI and exact book replay.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact contract assertions.
+  Verification: Six value assertions RED. All 113 finalization groups and the exact book CLI pass. Book renders.
+  Commit: `SESSION-STARTUP-READING.27.3.1: preserve Perl empty-edge child values for E`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — CLI returns null for `E { return(cat("parent-", retv)) }` on bb.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — LinkedSpec::Get reaches cursor 2 on both slot 1 matches. dump_parser_source shows the unassigned call in the entry-only bridge.
+  - [x] **FIX** — EmitContext binds the child value for single choice with E.
+  - [x] **ADDRESSED (verified)** — Native and loaded emitted parsers return parent-exit.
+  - [x] **NO REGRESSION** — Initializer, repeated reuse, miss, cursor and slot checks pass.
+  - [x] **LOCKSTEP** — ADR0144, Knowledge and the exact rendered book example agree.
+- ID: `SESSION-STARTUP-READING.27.3.2`
+  Status: `pending`
+  Dependencies: .27.3.1.
+  Goal: Retain and replay the shared CLI fixture for empty edge results and lifecycle controls.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.28`
   Status: `pending`

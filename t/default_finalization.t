@@ -343,6 +343,25 @@ check_finalization('a named empty edge preserves the resolved child slot and ret
 check_finalization('a parent E supplies the result after empty child dispatch',
     $empty_choice_with_end, [['bb', 'parent', 2, $child_entry_slots]]);
 
+(my $empty_choice_result_in_end = $empty_choice_with_end)
+    =~ s/return\("parent"\)/return(cat("parent-", retv))/;
+check_finalization('parent E reads the empty edge child result for this invocation',
+    $empty_choice_result_in_end, [
+        ['bb', 'parent-exit', 2, $child_entry_slots],
+        ['aa', undef, 0, []],
+        ['bb', 'parent-exit', 2, $child_entry_slots],
+        ['ba', undef, 1, [['Top', 'Child', 1, 1]]],
+    ]);
+
+(my $empty_choice_initialized_result = $empty_choice_result_in_end)
+    =~ s/(Top::\|\n)/$1 I { my \$retv = "initial" }\n/;
+check_finalization('an authored parent retv initializer remains visible to E',
+    $empty_choice_initialized_result, [
+        ['aa', 'parent-initial', 0, []],
+        ['bb', 'parent-exit', 2, $child_entry_slots],
+        ['aa', 'parent-initial', 0, []],
+    ]);
+
 (my $repeated_choice_caller = $repeated_choice_child) =~ s/Top::\|/Top::OR{1}/;
 check_finalization('a repeated caller forwards its selected edge to a repeated child', $repeated_choice_caller,
     [['bb', ['exit'], 2, $child_entry_slots]]);

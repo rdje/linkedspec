@@ -1359,7 +1359,18 @@ Child:OR
 On input `bb`, the edge selects the child's second slot, the child matches
 the second `b`, and the final cursor is `2`. The parent returns null.
 Replace the edge with `-> Child[1] { return(call(Child)) }` to return `"exit"`
-at the same cursor. A parent `E` can supply its own result after the empty edge.
+at the same cursor.
+
+To keep the empty edge and use the child's result at finalization, add this
+block to `Top` after the edge:
+
+```spec
+ E { return(cat("parent-", retv)) }
+```
+
+On `bb`, `retv` contains `"exit"`, so `Top` returns `"parent-exit"` at cursor
+`2`. If you use an older emitted Perl parser, regenerate it to carry the
+child result through this path.
 
 When the parent needs to inspect or reshape the child result, use the explicit helper form instead:
 

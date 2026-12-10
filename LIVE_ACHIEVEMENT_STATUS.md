@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.55.3.4 verifies the shared decimal fixture through parser carriers.
+SESSION-STARTUP-READING.27.3.1 preserves the Perl empty action's child result for E.
 
 ## Next Action
 
-SESSION-STARTUP-READING.27.3 owns focused lifecycle replay before shared closeout. .55.3 and .56.3 retain canonical gates. .80.2.1 awaits RGX.
+SESSION-STARTUP-READING.27.3.2 owns the shared CLI fixture. .27.3 retains the lifecycle carrier closeout. .55.3 and .56.3 retain canonical gates. .80.2.1 awaits RGX.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.27.3.1 — Perl parent E reads the empty edge's child result from its invocation.
 - SESSION-STARTUP-READING.55.3.4 — The decimal fixture agrees on the tested native, restored and emitted parser paths.
 - SESSION-STARTUP-READING.56.3.4 — Rust execution and emission reject compiled helper-name collisions.
 - SESSION-STARTUP-READING.55.3.2 — Perl typed lowering releases temporary callbacks on success and failure.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.27.3 owns focused lifecycle replay before shared closeou
 - SESSION-STARTUP-READING.55.2.3 — Lua 5.4 and LuaJIT emit plain decimal numeric fragments through `cat`.
 - SESSION-STARTUP-READING.55.2.2 — Perl `cat` emits plain decimal numeric fragments and preserves quoted strings.
 - JULIA-STARTUP-READING.2.16.11.3.4 — Empty Lua single-choice actions return null while the child remains available in `retv`.
-- JULIA-STARTUP-READING.2.16.11.3.3 — Empty Perl single-choice actions consume the child and return null on fallthrough.
 
 ## History
 

@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — bind an empty single-choice child result for Perl finalization
+
+The generated entry-only arm consumed the child and discarded its value.
+A Perl parent with `E` now captures that value in its invocation before
+finalization. The binding is shared with the authored initializer and `E`.
+Native and independently emitted parsers preserve the selected slots,
+cursor, miss behavior, and fallthrough without a finalizer.
+
 ## 2026-12-10 — replay one decimal specimen through parser restoration and emission
 
 The published spec and exact CLI fixture supply the common input and

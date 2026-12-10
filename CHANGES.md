@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — preserve the Perl empty-edge child value for E
+
+`SESSION-STARTUP-READING.27.3.1` lets Perl's single-choice finalizer read the
+empty edge's child result through `retv`. The native and emitted finalization
+suite, exact book CLI example, and book render pass.
+
 ## 2026-12-10 — verify plain decimal across parser carriers
 
 The shared decimal fixture returns the same strings through the tested

@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `7bbd29d356c6244a7b975038b4254c1102fa782f` — clean activation for shared decimal carrier verification.
-- latest_completed_leaf: `SESSION-STARTUP-READING.55.3.4`, subject `SESSION-STARTUP-READING.55.3.4: verify plain decimal across parser carriers`.
-- active_work_unit: `SESSION-STARTUP-READING.27.3` owns the lifecycle carrier replay.
+- activation_commit: `de119f0bb0f249212a7913ef395f1101b3f10959` — clean activation for the Perl empty-edge end result.
+- latest_completed_leaf: `SESSION-STARTUP-READING.27.3.1`, subject `SESSION-STARTUP-READING.27.3.1: preserve Perl empty-edge child values for E`.
+- active_work_unit: `SESSION-STARTUP-READING.27.3.2` owns the shared lifecycle CLI fixture.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Replay ADR0144 empty single-choice actions on all six variants with explicit-return and E controls. .55.3 and .56.3 retain separate canonical closeouts.
+- next_action: Retain and run the indexed, named, unindexed, explicit-return, E and repetition examples across the six primary commands. .27.3 retains the full carrier closeout.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

@@ -2505,13 +2505,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Claim verification: none: Exact authored runtime assertions.
   Verification: Eight native/emitted value REDs in four groups. All 111 finalization groups and book examples pass.
   Commit: `JULIA-STARTUP-READING.2.16.11.3.3: return null after empty Perl single-choice actions`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Parent returns child value on the four empty dispatches.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — The Perl selection arm ends on the child handler expression.
-  - [x] **FIX** — Emit undef after entry-only arms without parent E.
-  - [x] **ADDRESSED (verified)** — Native and emitted scalar, cursor and slot results agree.
-  - [x] **NO REGRESSION** — Child miss, explicit parent return and E controls pass.
-  - [x] **LOCKSTEP** — ADR0144 and tested book examples record the rule.
+  Exact checklist: `ae6a8bc63:docs/tasks/JULIA-STARTUP-READING.md`, .2.16.11.3.3.
 - ID: `JULIA-STARTUP-READING.2.16.11.3.4`
   Status: `done`
   Activation commit: `ae6a8bc6380252b72731afe9d48d6e2ff7b77860`.
@@ -2524,13 +2518,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Claim verification: none: Exact authored action-result assertions.
   Verification: Eight value REDs per ABI; 210 focused GREEN per ABI, plus exact book examples and render.
   Commit: `JULIA-STARTUP-READING.2.16.11.3.4: return null after empty Lua single-choice actions`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native and emitted empty edges return the child value.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Ordinary Lua completion returns `ctx.retv` as fallback.
-  - [x] **FIX** — Carry the selected empty action to completion and return null without a parent E.
-  - [x] **ADDRESSED (verified)** — Both ABIs preserve the cursor and exact selected slots.
-  - [x] **NO REGRESSION** — Parent E still sees `retv`; explicit return, child miss and repetition pass.
-  - [x] **LOCKSTEP** — Book replay passes on both ABIs and the chapter renders.
+  Exact checklist: `b35a7f8c4:docs/tasks/JULIA-STARTUP-READING.md`, .2.16.11.3.4.
 
 - ID: `JULIA-STARTUP-READING.2.17`
   Status: `active`
@@ -3122,7 +3110,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.11.3.3` | `pending` | Resolve the default result for an empty single-choice action. |
+| 1 | `SESSION-STARTUP-READING.27.3.2` | `pending` | Replay the agreed empty-edge results across the primary commands. |
 
 ## Decisions
 

@@ -1670,7 +1670,7 @@ sub _normalize_rule_code_chunks {
 }
 
 sub _rewrite_acode_entries {
- my ($label, $acode_entries, $rewrite_rules, $rewrite_diag_acc) = @_;
+ my ($label, $acode_entries, $rewrite_rules, $rewrite_diag_acc, $preserve_entry_result) = @_;
 
  my @ACODEs;
  my @dependency_refs;
@@ -1682,6 +1682,7 @@ sub _rewrite_acode_entries {
   if ($acode_entry->{entry_only_call}) {
    my $target = $acode_entry->{relabel};
    $rewritten_acode = '&{$$descr{spec}{'.$target.'}{handler}}($descr, $STRING, $minfo, 1)';
+   $rewritten_acode = '$retv = ' . $rewritten_acode if $preserve_entry_result;
   }
   if (($acode_entry->{reidx} // 0) > 0) {
    # Scope the selected edge to child invocations made by this action.
@@ -2729,11 +2730,15 @@ sub build_rule_ir_emit_context {
  );
  my $rewrite_diag_acc = _build_rewrite_diag_acc();
 
+ my $preserve_entry_result = $rule_ir->{node_type} eq 'OR'
+  && @{$rule_ir->{code_blocks}{ECODE}}
+  && grep { $_->{entry_only_call} } @{$rule_ir->{acode_entries}};
  my ($acodes, $dependency_refs) = _rewrite_acode_entries(
   $label,
   $rule_ir->{acode_entries},
   $rewrite_rules,
   $rewrite_diag_acc,
+  $preserve_entry_result,
  );
  my ($bcalls, $bcodes) = _rewrite_bcode_entries(
   $label,
@@ -2801,6 +2806,13 @@ sub build_rule_ir_emit_context {
  );
  my $auto_var_decls = _collect_auto_working_var_decls($rule_ir, $lowered_text);
  my %declared = map { $_ => 1 } @$auto_var_decls;
+ if ($preserve_entry_result && !$declared{'my $retv;'}) {
+  # A top-level declaration in I already supplies the binding for E.
+  my $authored_binding = grep { /\A\s*my(?:\s+\$retv\b|\s*\([^)]*\$retv\b)/ }
+   @{_split_action_ir_statements($lifecycle_code->{icode})};
+  push @$auto_var_decls, 'my $retv;' unless $authored_binding;
+  $declared{'my $retv;'} = 1;
+ }
  push @$auto_var_decls, grep { !$declared{$_}++ }
   map { 'my $'.$_.';' } sort keys %recognition_bindings;
  push @$auto_var_decls, 'my %__ls_binding_presence;'
