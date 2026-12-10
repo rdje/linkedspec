@@ -175,7 +175,15 @@ result null in Dart and Rust. The explicit `return(call(Child))` produces
 in the explicit form. `.2.16.11.3.1` repairs Julia's index forwarding.
 After the repair, both Julia routes reach cursor 2. The empty edge returns
 null and the explicit return produces `"exit"`.
-`.2.16.11.3.3` owns the empty single-choice result contract.
+The director selected null on December 10. [ADR0144](../decisions/0144-single-choice-empty-action-null-result.md)
+defines the empty single-choice result. Perl formerly ended the selected
+action arm on the child handler expression. `.2.16.11.3.3` passes the existing
+entry-only ordinals to the single-choice emitter and makes those arms fall
+through to undef when the parent has no `E`. Native and independently emitted
+parsers keep the slots and cursor for unindexed, numeric and named edges.
+Explicit parent returns and `E` retain their existing results. Lua still uses
+its child `retv` as the fallback. `.2.16.11.3.4` owns that repair and `.27.3`
+owns shared carrier verification.
 
 `.2.16.11.3.2` carries Perl's entry-only action ordinals into the repeated
 choice handler. A selected empty edge calls its child, counts toward the bound

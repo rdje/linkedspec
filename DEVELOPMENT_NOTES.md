@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — keep the parent result after single-choice child entry
+
+The director selected null for an empty single-choice action when the
+parent has no explicit return or `E`. ADR0144 records the decision. Perl
+uses the existing entry-only ordinals so the child expression cannot
+become the parent result during normal fallthrough. Native and emitted
+fixtures distinguish cursor and slot evidence from the returned value.
+Julia startup .2.16.11.3.4 owns the Lua repair.
+
 ## 2026-12-10 — validate Perl helper reservations before execution
 
 The Perl registry delegates to the existing ActionIR name owners for

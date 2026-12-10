@@ -322,12 +322,26 @@ check_finalization('an action-free repeated choice pins the first child match', 
     [['bab', 'exit', 3, [['Top', 'Child', 1, 1], ['Child', 'Child', 1, 3]]]]);
 
 (my $bare_choice_child = $repeated_choice_child) =~ s/ \{ return\(call\(Child\)\) \}//;
-check_finalization('a plain choice edge enters its selected child slot', $bare_choice_child,
-    [['bb', 'exit', 2, $child_entry_slots]]);
+check_finalization('an empty choice edge consumes its selected child and returns null', $bare_choice_child,
+    [['bb', undef, 2, $child_entry_slots], ['ba', undef, 1, [['Top', 'Child', 1, 1]]]]);
 
 (my $zero_index_bare_child = $bare_choice_child) =~ s/-> Child\[1\]/-> Child[0]/;
-check_finalization('the plain choice exit follows the successful child', $zero_index_bare_child,
-    [['aa', 'exit', 2, [['Top', 'Child', 0, 1], ['Child', 'Child', 0, 2]]]]);
+my $zero_index_slots = [['Top', 'Child', 0, 1], ['Child', 'Child', 0, 2]];
+check_finalization('an explicit slot zero empty edge returns null after consuming the child',
+    $zero_index_bare_child, [['aa', undef, 2, $zero_index_slots]]);
+
+(my $unindexed_bare_child = $zero_index_bare_child) =~ s/-> Child\[0\]/-> Child/;
+check_finalization('an unindexed empty edge follows the same result rule',
+    $unindexed_bare_child, [['aa', undef, 2, $zero_index_slots]]);
+
+(my $named_bare_child = $bare_choice_child) =~ s/Child\[1\]/Child[second]/;
+$named_bare_child =~ s{ /b/}{ second=/b/};
+check_finalization('a named empty edge preserves the resolved child slot and returns null',
+    $named_bare_child, [['bb', undef, 2, $child_entry_slots]]);
+
+(my $empty_choice_with_end = $bare_choice_child) =~ s/( -> Child\[1\]\n)/$1 E { return("parent") }\n/;
+check_finalization('a parent E supplies the result after empty child dispatch',
+    $empty_choice_with_end, [['bb', 'parent', 2, $child_entry_slots]]);
 
 (my $repeated_choice_caller = $repeated_choice_child) =~ s/Top::\|/Top::OR{1}/;
 check_finalization('a repeated caller forwards its selected edge to a repeated child', $repeated_choice_caller,

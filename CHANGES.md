@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — return null after empty Perl single-choice action dispatch
+
+Perl preserves a selected child's match and cursor while an empty
+single-choice action falls through to null. Explicit parent returns and
+`E` retain their result. The book records the rule and remaining Lua work.
+
 ## 2026-12-10 — reserve Perl's contextual and diagnostic helper names
 
 Perl rejects user-function declarations named `with` and `print_each`

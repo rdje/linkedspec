@@ -1,6 +1,6 @@
 # ROADMAP V2
 
-December 9 frontier. Focused checks cover indexed child entry in Dart, Perl and Julia, Perl empty repeated actions and regex-only repeated choices, Rust ordered maxima and Julia action source correlation. `SESSION-STARTUP-READING.22.2` restores native rule-only call records. `.22.3.1` exposes the selected native plan, and `.22.3` owns carrier and MCP verification. Lifecycle canonical proof awaits the single-choice return decision. RGX publication and downstream warm-build replay remain open.
+December 10 frontier. Focused checks cover indexed child entry in Dart, Perl and Julia, Perl empty repeated actions and regex-only repeated choices, Rust ordered maxima and Julia action source correlation. `SESSION-STARTUP-READING.22.2` restores native rule-only call records. `.22.3.1` exposes the selected native plan, and `.22.3` owns carrier and MCP verification. ADR0144 sets the empty single-choice result to null. Perl is aligned, and `JULIA-STARTUP-READING.2.16.11.3.4` owns Lua before lifecycle verification. RGX publication and warm-build replay remain open.
 
 `SESSION-STARTUP-READING.23` preserves the compiler's actual failing rule and dependency evidence in Perl semantic queries.
 `.24` preserves caller exception state across Perl trace detail callbacks.
@@ -13,7 +13,7 @@ December 9 frontier. Focused checks cover indexed child entry in Dart, Perl and 
 `.26.6` removes ptchange's hard-link requirement and preserves collision handling.
 `.42` aligns Perl `Get` and `get_parser` with the compiler's mode precedence and passes focused checks. `.41.5` verifies and documents public and direct input handling. `.43` owns inline lifecycle member projection.
 `.43.1`–`.43.3` project exact Perl lifecycle sources for braced, fluent and marker-only forms. `.43.4` preserves adjacent edge and call sources. Focused checks pass, and `.22.3` retains composed proof.
-`.44.1` repairs recursive Perl marker lifetime under the recorded address-reuse model. `.44.2` retains composed proof. `.55.2.1` verifies cross-runtime number spelling differences. `.55.2.2` awaits the notation choice. `.56.1` verifies built-in registration differences. `.56.4` reserves Perl's `with` and `print_each`. `.56.2` owns Rust repair before `.56.3` shared verification.
+`.44.1` repairs recursive Perl marker lifetime under the recorded address-reuse model. `.44.2` retains composed proof. `.55.2.1` verifies cross-runtime number spelling differences. `.55.2.2` owns the approved plain-decimal finite-number text rule. `.56.1` verifies built-in registration differences. `.56.4` reserves Perl's `with` and `print_each`. `.56.2` owns Rust repair before `.56.3` shared verification.
 
 December 7 frontier. The long-string, fluent edge and function grammar repairs have canonical proof. `SUPPORTING-SOURCE-READING.2.16.2` adopts the published [RGX recursive match fix](docs/upstream/rgx/class-before-recursive-body/README.md) and retires the temporary Rust matcher. Dart `.2.21.1` and Julia `.2.1.1`, `.2.2.1`, `.2.4.1`, `.2.5.1`, `.2.5.3`, `.2.6.1`, `.2.7.1`, `.2.10.1`, `.2.11.1`, `.2.12.1`, `.2.13.1` and `.2.13.3` pass focused checks. `JULIA-STARTUP-READING.2.16.1` follows for mixed regex-slot correlation.
 

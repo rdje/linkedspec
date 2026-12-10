@@ -1341,7 +1341,26 @@ An empty action edge is a compact call shape:
 -> Child
 ```
 
-It means the rule includes the child dispatch without writing an explicit action body. This is useful when the default behavior is enough.
+The edge dispatches the child. In a single-choice rule (`Top::|`), a successful
+empty edge yields null when the parent has no explicit return or `E` block.
+The child still matches and advances the cursor. Perl, Rust, Dart and Julia
+follow this result rule. The current Lua runtime can still return the child
+value on this path.
+
+```spec
+Top::|
+ -> Child[1]
+Child:OR
+ /a/
+ /b/
+ -> Child[0] { return("edge") }
+ E { return("exit") }
+```
+
+On input `bb`, the edge selects the child's second slot, the child matches
+the second `b`, and the final cursor is `2`. The parent returns null.
+Replace the edge with `-> Child[1] { return(call(Child)) }` to return `"exit"`
+at the same cursor. A parent `E` can supply its own result after the empty edge.
 
 When the parent needs to inspect or reshape the child result, use the explicit helper form instead:
 

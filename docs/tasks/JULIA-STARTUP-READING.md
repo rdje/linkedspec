@@ -2410,13 +2410,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Root cause: Repeated matching ignored the incoming logical selector. The SDK required a Child-owned action and accepted an invented action slot at maximum zero.
   Verification: Five of 83 native/emitted subtests failed at activation. The earlier SDK rejected the genuine child event and accepted a fabricated zero-cap action event. The corrected focused run passes 326 tests and three standalone book cases. Full phase0 execution is deferred to canonical verification.
   Commit: `JULIA-STARTUP-READING.2.16.11.2.1: preserve Perl repeated choice entry selectors`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get drops the indexed child match on bb.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Repetition omits the entry slot and SDK eligibility omits structural evidence.
-  - [x] **FIX** — Scope the selector to its action and consume it once in the child.
-  - [x] **ADDRESSED (verified)** — Native, standalone and SDK routes pass.
-  - [x] **NO REGRESSION** — Later choices, parent result, misses and zero bounds pass.
-  - [x] **LOCKSTEP** — Book and Knowledge record the supported routes.
+  Exact checklist: `fa9fbbf74:docs/tasks/JULIA-STARTUP-READING.md`, .2.16.11.2.1.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.2.2`
   Status: `done`
@@ -2431,13 +2425,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Acceptance: Preserve the selected child regex, real action ownership, prefix/interstitial/tail spans, zero bounds and SDK evidence.
   Verification: Two native/emitted regression subtests failed on the activation revision. 335 focused tests, the standalone book case and archive 4917 reconstruction pass.
   Commit: `JULIA-STARTUP-READING.2.16.11.2.2: preserve Perl child selection with gap capture`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get and emitted execution skip the incoming slot on bb!.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — The flagged variant bypasses the entry matcher and gap selection assumes an action row.
-  - [x] **FIX** — Select the first entry and commit its gap with action provenance only for an action.
-  - [x] **ADDRESSED (verified)** — Native, standalone and SDK routes pass.
-  - [x] **NO REGRESSION** — Later choices, gap boundaries, missing slots and zero bounds pass.
-  - [x] **LOCKSTEP** — Book and Knowledge document the gap example.
+  Exact checklist: `b53f22bd8:docs/tasks/JULIA-STARTUP-READING.md`, .2.16.11.2.2.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.2.3`
   Status: `done`
@@ -2451,13 +2439,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Acceptance: Preserve the numeric/named first slot, its own action or structural evidence, and existing `LX`/`E` behavior.
   Verification: Five initial RED subtests. All 353 focused tests and both standalone book cases pass.
   Commit: `JULIA-STARTUP-READING.2.16.11.2.3: preserve Perl single-choice child entry`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get and emitted single choices omit the incoming child event on bb.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — The single handler tries outgoing action patterns without the incoming slot.
-  - [x] **FIX** — Reuse the exact choice entry matcher and its structural evidence.
-  - [x] **ADDRESSED (verified)** — Native, standalone and SDK routes retain slot identity.
-  - [x] **NO REGRESSION** — Pinned misses and ordinary LX, repeated choices and gap boundaries pass.
-  - [x] **LOCKSTEP** — Book and Knowledge document hit and miss.
+  Exact checklist: `d3b25da50:docs/tasks/JULIA-STARTUP-READING.md`, .2.16.11.2.3.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.2.4`
   Status: `done`
@@ -2473,20 +2455,14 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scheduling: After .2.1, before the gap repair that also reads the selected slot map.
   Verification: Five new subtests failed only on emitted slot identity. All 343 focused tests and the standalone sparse book example pass with the corrected map.
   Commit: `JULIA-STARTUP-READING.2.16.11.2.4: preserve emitted sparse choice slots`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get and emitted execution disagree on the last slot of ccb.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Compiler expands choice rows that dispatch by action ordinal.
-  - [x] **FIX** — Expand local structural rows only for ordered handlers.
-  - [x] **ADDRESSED (verified)** — Both routes report the precise choice slot.
-  - [x] **NO REGRESSION** — Ordered, SDK and gap controls pass.
-  - [x] **LOCKSTEP** — Standalone book and Knowledge document the chosen slot.
+  Exact checklist: `850af7907:docs/tasks/JULIA-STARTUP-READING.md`, .2.16.11.2.4.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.3`
   Status: `active`
   Activation commit: `d3b25da504eec5b01a0909796ea66b9b4f77bd7a`.
   Goal: Reconcile bare action child results with explicit caller returns.
   Acceptance: Establish return authority against the documented contract, then repair observed runtime drift.
-  Children: `.2.16.11.3.1`, `.2.16.11.3.2`, `.2.16.11.3.3`.
+  Children: `.2.16.11.3.1`, `.2.16.11.3.2`, `.2.16.11.3.3`, `.2.16.11.3.4`.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.3.1`
   Status: `done`
@@ -2529,10 +2505,30 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Exact book and Knowledge document the result rule.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.3.3`
+  Status: `done`
+  Activation commit: `5fecb8afcfbda31c888801a5ec02d41ec0ea3676`.
+  Goal: Record the chosen result rule and align Perl single-choice entry-only actions.
+  Decision: ADR0144 records the director's December 10 choice of null for a successful empty single-choice action without parent return or E.
+  Evidence: Perl and both Lua hosts returned exit on bb; Rust, Dart and repaired Julia return null at cursor 2. Explicit `return(call(Child))` returns exit on all six reported routes.
+  Acceptance: Update the decision record and book. In Perl, align empty dispatch by ordinal; preserve explicit returns, E, misses, cursor and slot identity through native and emitted source.
+  Verification tier: `focused`
+  Focused checks: Native and fresh emitted Perl value, cursor and slot observations, book example and render.
+  Canonical trigger: .2.16.11.3.4 Lua alignment then `SESSION-STARTUP-READING.27.3`.
+  Claim verification: none: Exact authored runtime assertions.
+  Verification: Eight native/emitted value REDs in four groups. All 111 finalization groups and book examples pass.
+  Commit: `JULIA-STARTUP-READING.2.16.11.3.3: return null after empty Perl single-choice actions`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Parent returns child value on the four empty dispatches.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The Perl selection arm ends on the child handler expression.
+  - [x] **FIX** — Emit undef after entry-only arms without parent E.
+  - [x] **ADDRESSED (verified)** — Native and emitted scalar, cursor and slot results agree.
+  - [x] **NO REGRESSION** — Child miss, explicit parent return and E controls pass.
+  - [x] **LOCKSTEP** — ADR0144 and tested book examples record the rule.
+- ID: `JULIA-STARTUP-READING.2.16.11.3.4`
   Status: `pending`
-  Goal: Resolve the single-choice default child-result authority.
-  Evidence: Perl and both Lua hosts return exit for the same empty pipe action. Rust, Dart and repaired Julia return null and preserve the child cursor. Explicit `return(call(Child))` returns exit on all six paths. ADR 0044 defines dispatch and result-channel ownership. The book leaves the empty-edge scalar result unspecified.
-  Decision pending: Director choice between explicit-return authority and default propagation of the empty edge's child value.
+  Goal: Align Lua's empty single-choice action result with the approved null rule.
+  Evidence: Both Lua hosts fall back to the dispatched child's retv. See the Rust runtime observation Knowledge card.
+  Acceptance: Preserve child dispatch, cursor and slot evidence, contextual retv, parent returns and existing other mode results. Verify native and generated carriers on both ABIs before .27.3.
 
 - ID: `JULIA-STARTUP-READING.2.17`
   Status: `active`

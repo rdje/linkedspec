@@ -188,3 +188,5 @@ changed* lives in git (layer D), not here.
 - [0142 — Dart regex type views](0142-dart-regex-type-views.md) — accepted; owned views implemented25.2, SDK identity/metadata retained, public admission25.3 and broader3.2/51.1 separately scoped.
 
 - [0143 — Hard staged diagnostic byte caps](0143-hard-staged-diagnostic-byte-caps.md) — accepted repair target; logical accounting, complete fallback recheck and bounded terminal error; native/executable adoption pending.
+
+- [0144 — Empty single-choice action dispatch returns null](0144-single-choice-empty-action-null-result.md) — accepted result rule; Lua and shared verification pending.

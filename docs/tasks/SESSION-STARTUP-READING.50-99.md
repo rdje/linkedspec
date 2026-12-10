@@ -331,8 +331,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.55.2.1: document finite-number text differences`.
 - ID: `SESSION-STARTUP-READING.55.2.2`
   Status: `pending`
-  Goal: Implement a shared finite-number text representation after director choice.
-  Acceptance: Freeze exact examples, then align affected backends through owned slices. Preserve numeric values, existing text controls and arity. Await the plain-versus-exponent decision.
+  Goal: Implement the director's December 10 choice of plain decimal for every finite number in `cat`.
+  Acceptance: Freeze exact examples, then align affected backends through owned slices. Preserve numeric values, existing text controls and arity.
 - ID: `SESSION-STARTUP-READING.55.3`
   Status: `pending`
   Goal: Close large-number public guidance and recurring parity after value/spelling repairs.

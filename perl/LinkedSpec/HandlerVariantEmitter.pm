@@ -259,6 +259,14 @@ sub _build_or_acode_variant {
     my $acodes_ref = $args{acodes_ref};
     my $has_acodes = ref($acodes_ref) eq 'ARRAY' && @$acodes_ref;
     return undef unless $has_acodes || $args{local_regexes};
+    my $entry_only_indices = $args{entry_only_acode_indices} // [];
+    if (!$args{has_rule_end} && @$entry_only_indices) {
+        # A child call as the last Perl expression would become the parent's result.
+        $acodes_ref = [@$acodes_ref];
+        for my $index (@$entry_only_indices) {
+            $acodes_ref->[$index] .= ";\n    undef";
+        }
+    }
     my $ir = {
         kind       => 'or_acode',
         label      => $args{label},

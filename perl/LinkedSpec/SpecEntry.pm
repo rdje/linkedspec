@@ -263,6 +263,7 @@ sub _build_handler_variants {
    %ir_args, acodes_ref => $acodes_ref,
    local_regexes => $args{or_local_regexes}, has_rule_end => $args{or_rule_end},
    entry_regexes => $args{choice_entry_regexes}, dependency_refs => $args{dependency_refs},
+   entry_only_acode_indices => $args{entry_only_acode_indices},
   );
   $handlers{OR_ACODE} = $emit_handler->($ir_v, 'OR_ACODE') if defined $ir_v;
  }
