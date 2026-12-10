@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — expand Dart `cat` numeric text independently of JSON
+
+Dart `cat` expands the shortest `num.toString()` spelling and preserves
+native integer text. Native, restored and generated-plan checks cover
+free calls, receivers, deferred bodies and binary64 extremes. The generic
+scalar-string and numeric JSON helpers keep their existing behavior.
+
 ## 2026-12-10 — align Lua's numerical text with ADR0145
 
 Both Lua ABIs use a `cat`-only formatter that finds shortest round-trip

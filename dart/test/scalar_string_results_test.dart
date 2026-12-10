@@ -35,6 +35,49 @@ void assertConsumers(String source, Object? expected) {
 }
 
 void main() {
+  test('cat renders finite numeric fragments in plain decimal', () {
+    final smallest = '0.${'0' * 323}5';
+    final largest = '17976931348623157${'0' * 292}';
+    assertConsumers(
+      '''
+Top::
+ I {
+   small = 0.0000001;
+   deferred = {|| return(cat(0.0000001, "!")) };
+   return([
+     cat(100000000000000000000.0, ""),
+     cat(-100000000000000000000.0, ""),
+     small.cat("!"),
+     cat(1.0000000000000002, ""),
+     cat(num_div(1, 16777216), ""),
+     cat(1000000000000000100.0, ""),
+     cat(-0.0, ""),
+     cat("-0", "", "-0.0", "1e+20"),
+     deferred(),
+     cat(9007199254740993, ""),
+     cat($smallest, ""),
+     cat($largest.0, "")
+   ])
+ }
+ /x/
+''',
+      [
+        '100000000000000000000',
+        '-100000000000000000000',
+        '0.0000001!',
+        '1.0000000000000002',
+        '0.00000005960464477539063',
+        '1000000000000000100',
+        '0',
+        '-0-0.01e+20',
+        '0.0000001!',
+        '9007199254740993',
+        smallest,
+        largest,
+      ],
+    );
+  });
+
   test(
     'basic scalar String producers retain Unicode strict null and eager order',
     () {

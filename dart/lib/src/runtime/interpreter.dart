@@ -9815,13 +9815,45 @@ bool _coalesceAccepts(Object? value, {required bool requireNonempty}) {
 Object? _callCat(List<Object?> values) {
   final buffer = StringBuffer();
   for (final value in values) {
-    final string = _scalarString(value);
+    final string = value is num
+        ? _plainDecimalNumber(value)
+        : _scalarString(value);
     if (string == null) {
       return null;
     }
     buffer.write(string);
   }
   return buffer.toString();
+}
+
+String? _plainDecimalNumber(num value) {
+  if (!value.isFinite) {
+    return null;
+  }
+  if (value == 0) {
+    return '0';
+  }
+
+  final scientificParts = value.toString().split('e');
+  final coefficient = scientificParts.first;
+  final mantissa = coefficient.endsWith('.0')
+      ? coefficient.substring(0, coefficient.length - 2)
+      : coefficient;
+  if (scientificParts.length == 1) {
+    return mantissa;
+  }
+
+  final sign = mantissa.startsWith('-') ? '-' : '';
+  final decimalParts = mantissa.substring(sign.length).split('.');
+  final digits = decimalParts.join();
+  final point = decimalParts.first.length + int.parse(scientificParts[1]);
+  if (point <= 0) {
+    return '${sign}0.${'0' * -point}$digits';
+  }
+  if (point >= digits.length) {
+    return '$sign$digits${'0' * (point - digits.length)}';
+  }
+  return '$sign${digits.substring(0, point)}.${digits.substring(point)}';
 }
 
 Object? _stringTransform(

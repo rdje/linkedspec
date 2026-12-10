@@ -33,24 +33,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     Full canonical/cross-backend admission is separately owned by51.1 under rule22. Preserve
     accepted two-or-more concatenation behavior and existing source provenance. Split implementation and
     cross-backend admission if needed; ask only if normative authority remains ambiguous after reconciliation.
-  Historical intake: September7 pre-repair controls — a constant control and two-argument cat both return their expected
-    text through Rust primary CLI and Perl public Get on an explicit action-edge spec. cat("a") returns
-    "a" on Rust and null on Perl, with no exceptions, recorded last_error, or stderr. Perl lowering requires
-    at least two arguments (MethodLowering.pm 5330–5332); Rust engine.rs 8213–8222 concatenates converted
-    arguments without an arity guard. The public helper table spells cat(value, value, ...). Earlier no-edge
-    E probes returned zero for both Perl cases and are excluded as arity evidence under known .27 debt.
+  Historical intake: Exact probes in `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
   Verification: Authored CLI RED; cat3/String4, emitted Rust1 and integrated Perl scalar-text13 PASS. Native/restored/generated/CLI cover arity/effects/shadowing. Canonical detail: docs/knowledge/rust-hash-separator-and-cat-arity-defects.md.
   Verification limits: Initial Perl same-name callable fallback is genuinely RED; initial Rust xz miss control was corrected to zz. Broad Phase0 was stopped143 under rule22, with no PASS; full51.1 deferred.
   Outcome: Rust invalid free cat skips operands; Perl cat cannot fall into bound-variable invocation. Valid coercion/receiver/source contracts unchanged; shared book example recurs in existing CI selection.
   Commit: `SESSION-STARTUP-READING.51: align cat arity and helper precedence`.
-
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Normal CLI/Get arity divergence and same-name fallback; authored RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Unguarded Rust cat; Perl MethodLowering bound-variable fallback. Canonical card retains probes.
-  - [x] **FIX** — Minimum arity before operands/dispatch; cat-only Perl precedence guard.
-  - [x] **ADDRESSED (verified)** — Shared CLI/native/restored/generated/emitted example; Perl13 PASS.
-  - [x] **NO REGRESSION** — Cat3/String4 and neutral Perl contract pass; stopped143 is not full51.1 proof.
-  - [x] **LOCKSTEP** — Tested book source and Knowledge/live pointers; maintenance/full admission deferred.
+  Exact checklist: `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
 
 
 - ID: `SESSION-STARTUP-READING.51.1`
@@ -350,10 +338,24 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Non-text, Strings, integer and signed-zero controls pass.
   - [x] **LOCKSTEP** — Exact book replay and render pass.
 - ID: `SESSION-STARTUP-READING.55.2.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `7a2492dc74402dc96418348e102e9f124d033ce2`.
   Goal: Align Dart `cat` plain-decimal output.
   Evidence: Dart renders the small example as `1e-7`.
   Acceptance: Preserve shortest digits and String fragments, and keep numeric JSON output separate.
+  Verification tier: `focused`
+  Focused checks: Native, restored and plan Dart scalar cases, float extremes, exact public examples and book render.
+  Canonical trigger: .55.3 shared fixture and all-runtime closeout.
+  Claim verification: none: Exact authored numeric and String assertions.
+  Verification: Old `1e-7!` reproduced. Nine Dart tests, targeted analysis, exact CLI example and book render pass.
+  Commit: `SESSION-STARTUP-READING.55.2.4: render finite Dart cat fragments in plain decimal`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native deferred `cat` returns exponent text.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `_callCat` uses generic scalar formatting.
+  - [x] **FIX** — Expand shortest numeric text for `cat`.
+  - [x] **ADDRESSED (verified)** — Native, restored and generated-plan cases pass.
+  - [x] **NO REGRESSION** — Other kinds and exact integer controls pass.
+  - [x] **LOCKSTEP** — CLI examples, book and remaining rollout agree.
 - ID: `SESSION-STARTUP-READING.55.2.5`
   Status: `pending`
   Goal: Align Julia `cat` plain-decimal output.

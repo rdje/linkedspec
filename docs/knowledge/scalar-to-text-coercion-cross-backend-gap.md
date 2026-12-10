@@ -98,6 +98,9 @@ ordinary, receiver, deferred and emitted calls. The old Lua routes rounded
 `1.0000000000000002` to `1.0` and printed the full binary integer for a large
 integral float. Its `cat` dispatcher now uses `linkedspec.scalar_text` for
 Number fragments, choosing round-trip digits before expanding the exponent.
-The original Dart and Julia results remain recorded above and have separate
-repair leaves. Numeric JSON value transport remains owned by `.55.1`, and
-shared text proof by `.55.3`.
+`.55.2.4` aligns native, restored and plan Dart execution. Its original `cat`
+path reused `_jsonNumber`, producing `1000000000000000128` for
+`1000000000000000100.0`. The Dart helper now expands the shortest value text
+directly. The original Julia result remains above and `.55.2.5` owns its
+repair. Numeric JSON value transport remains owned by `.55.1`, and shared
+text proof by `.55.3`.

@@ -14,5 +14,5 @@ docs/decisions/0141-source-driven-task-indexes.md	GENERATED-TASK-INDEX.1.1	9bf1c
 docs/decisions/0142-dart-regex-type-views.md	DART-STARTUP-READING.2.25.3	fbb88772ee4d2a59a7d90f62e70cccdd5fd2e74705667370aeb7efee81352870
 docs/decisions/0143-hard-staged-diagnostic-byte-caps.md	DART-STARTUP-READING.2.17.1.2	33cd1ca567fe5c6039a747921611217ad502c20c6e815eba2f921f8d2ef52c3d
 docs/decisions/0144-single-choice-empty-action-null-result.md	JULIA-STARTUP-READING.2.16.11.3.4	183a83d1179fa79405b5b4b54643761267d7decd6acd0ae32136d81b61685518
-docs/decisions/0145-plain-decimal-cat-numeric-fragments.md	SESSION-STARTUP-READING.55.2.3	a6fdca713c9f2adc77e50b62838df42dc58ff052c5f24cc61fadbab5f88dec92
-docs/decisions/INDEX.md	SESSION-STARTUP-READING.55.2.3	0a12171ed923ca20e7d8460dd4d207ad26b4b3f6d347c7d16a6ab6146ef46724
+docs/decisions/0145-plain-decimal-cat-numeric-fragments.md	SESSION-STARTUP-READING.55.2.4	e130f4f0b08e09b9653389823f23134e9e24a294ba6e1ca8b71f54fa42469b00
+docs/decisions/INDEX.md	SESSION-STARTUP-READING.55.2.4	bf316541bf3c5a009f9e0997bd959da5cda785be50dab4cae6bf820ec5cba421
