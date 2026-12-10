@@ -1,17 +1,19 @@
 ---
 id: rust-user-function-helper-reservation-gap
-title: Rust permits current gap helpers to be shadowed by user-defined functions
+title: Rust accepts user-function names reserved by the Perl reference
 answers:
   - "can a Rust user function be named gap_text"
   - "can a Rust user function replace entry_slot"
   - "why does Perl reject a gap_text function that Rust accepts"
   - "is the Rust built-in function reservation list complete"
+  - "which helper names does Perl reserve that Rust allows as functions"
+  - "are helper names reserved as user function parameters"
   - "which task owns current helper name reservation drift"
-date: 2026-09-07
+date: 2026-12-10
 status: confirmed defect; SESSION-STARTUP-READING.56 owns repair
 tags: [rust, perl, user-functions, registry, helpers, gap-capture, defect]
-evidence: "SESSION-STARTUP-READING.3.3.12 at activation 75ce8db839888a5091d25ee4e5e1c3c501daf3b8; four paired public native controls; rust/linkedspec-core/src/validation.rs check_function_registry/is_known_actionir_call_name; rust/linkedspec-runtime/src/engine.rs eval_expr; perl/LinkedSpec/UserFunctionRegistry.pm _validate_function_name/_known_actionir_call_name."
-reverify: "Run the exact managed comparison below after building the primary CLI with bash tools/run_cargo_local.sh build --manifest-path rust/Cargo.toml --locked --offline -p linkedspec-runtime --bin linkedspec-rust."
+evidence: "SESSION-STARTUP-READING.56.1 at activation 7eaded6062a3da56e62562ac4107d7fee53cf7a5; public Perl Get and cached Rust CLI before repair; rust/linkedspec-core/src/validation.rs check_function_registry/is_known_actionir_call_name; perl/LinkedSpec/UserFunctionRegistry.pm _validate_function_name/_known_actionir_call_name and perl/LinkedSpec/ActionIR/MethodLowering.pm _actionir_ast_known_value_call_method."
+reverify: "Run the managed public comparison and the fixed declaration controls below. Build the exact candidate with bash tools/run_cargo_local.sh build --manifest-path rust/Cargo.toml --locked --offline -p linkedspec-runtime --bin linkedspec-rust."
 ---
 
 Four same-shape definitions return `"sentinel"` through an ordinary user-function
@@ -39,12 +41,75 @@ arity checks still exist; this is not a claim that every reserved name can be
 overridden. Perl delegates reservation to MethodLowering's current known-value-call
 resolver through `UserFunctionRegistry::_known_actionir_call_name`.
 
-`SESSION-STARTUP-READING.56.1` owns complete reference-authority comparison and
-exact diagnostic fixtures; `.56.2` owns Rust repair and mechanically maintained
-coverage; `.56.3` owns supported backend/carrier recurrence and public closeout.
-No other omitted helper, method-only name, parameter collision or generated route
-is asserted freshly measured. The existing 21 core validation tests pass, including
-their older trim/numeric-alias controls; they do not cover these two names.
+## Declaration controls before repair
+
+At activation `7eaded606`, the Perl resolver's literal name set and numeric word
+aliases were compared with both Rust validation match tables. The ordinary
+definition grammar accepts identifiers, so `=` is outside this comparison. The
+following fixed names are accepted by the available cached Rust CLI and rejected
+by Perl at `function_registry` when declared as `fn NAME() { return("sentinel") }`.
+Use the program below with `return(42)` in the `I` block to observe registration
+independently of invocation or arity.
+
+```text
+CAPTURE CAPTURE_IF _trace_runtime_mark_event
+__array_value_filter_match __array_value_filter_nonempty
+__array_value_lowercase_each __array_value_split_each __array_value_trim_each
+__array_value_uniq __array_value_uppercase_each
+capture capture_from_rule_start capture_if capture_len_from_rule_start
+capture_rest_length capture_slice_here capture_slice_length capture_take_slice
+capture_take_slice_len
+entry_start_col entry_end_line entry_end_col entry_slot
+exit gap_kind gap_span gap_text
+match_start_line match_start_col match_end_line match_end_col
+pop_back pop_front push_back push_front split_tagged_records
+```
+
+For each fixed name Perl reports `User function 'NAME' collides with built-in
+helper/control name 'NAME' at line 1. Choose a function name outside the built-in
+helper surface` followed by a newline in `last_error.detail`. Rust's repair should
+use its existing validation message `user function 'NAME' collides with built-in
+helper/control name 'NAME'`, as for `trim`. The Rust CLI runs here used a cached
+binary and provide pre-repair behavior. The exact candidate build and reconstructed
+validation belong to `.56.2`.
+
+The Perl resolver includes private lowering names and compatibility spellings.
+Their declaration rejection does not grant source-level helper support or establish
+invocation precedence. In the fixed public controls, `custom_value` and retired
+helper spelling `concat` remain available for user functions. `fn custom_value(trim)
+{ return(trim) }` returns its argument on both runtimes. `return` as a parameter is
+rejected on both. `trim` and numeric alias `add` still reject as function names.
+
+## Perl `with` and `print_each` reservations
+
+Rust already rejects both definitions. Perl's known-name resolver omits them.
+Perl lowers contextual `with` through its callable contract and handles
+`print_each` in `_lower_ast_diagnostic_output_call`. These built-in dispatches
+can win even though the same-name declaration compiled successfully.
+
+For `xhello`, replace the name in this spec with `with` or `print_each`.
+
+```spec
+fn with() { return("sentinel") }
+Top::
+ I { return(with()) }
+ /x/ -> Done
+Done:
+ /[a-z]+/
+```
+
+Perl Get returns a parser in both cases. `with()` produces null without
+`last_error`; `print_each()` raises
+`LINKEDSPEC_RUNTIME_DIAGNOSTIC_OUTPUT_ERROR:helper_arity_mismatch`. The valid
+`with("base") { return(value) }` and
+`print_each(["base"], "<", ">"); return("stable")` controls return `"base"`
+and `"stable"`, respectively. Those results also hold beside declarations
+`fn with(input, callback: codeblock)` and `fn print_each(input, prefix, suffix)`
+whose bodies return `"sentinel"`. `.56.4` owns the Perl registry repair before
+the shared closeout. `.56.2` must preserve the existing Rust reservations.
+
+`.56.2` owns Rust repair and mechanically maintained coverage. `.56.3` owns
+supported backend/carrier recurrence and public closeout.
 
 Exact managed comparison:
 

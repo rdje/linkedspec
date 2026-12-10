@@ -164,23 +164,10 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: Deferred51.1/final clean push; existing invalid-suffix repair, no public/serialized format or gate change.
   Claim verification: none: Authored correctness regressions, no measurement.
   Dependencies: `.3`/`.4`/`.5`; coordinate malformed-block propagation with `.45` and public examples with `.41.6`.
-  Acceptance: Lock Top:: I { return("ok") } @unexpected against the body-line twin and valid compact/multiline
-    controls. Preserve unconsumed invalid text instead of discarding it in parse_inline_body; reconcile
-    intentional legacy Raw compatibility without silently widening it. Cover explicit/bare I, recognized
-    successors, comments, multiline continuation origin and exact diagnostic positions through supported
-    parsed/reconstructed/generated routes. Review the neighboring body loop's unreachable advanced &&
-    !consumed_line branch, whose consumed_line is assigned true immediately beforehand; retain correct line
-    advancement and split mechanical cleanup if needed. Add recurrence and accurate book coverage.
+  Acceptance: Preserve invalid header suffixes and their lines like body-line twins. Full scope and checklist in `15dd4b4e8:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
   Verification: Core RED; core5/runtime4/source8/standalone8 and CLI/carriers PASS; full51.1 deferred.
   Outcome: Header/body suffix and closing-line validation fixed; canonical boundary card retains detail.
   Commit: `SESSION-STARTUP-READING.53: retain invalid header lifecycle suffixes`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
-  - [x] **FIX** — PASS; Verification/card.
-  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
-  - [x] **NO REGRESSION** — PASS; Verification/card.
-  - [x] **LOCKSTEP** — PASS; Verification/card.
 
 - ID: `SESSION-STARTUP-READING.54`
   Status: `active`
@@ -368,25 +355,27 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: `pending`
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.56`
-  Status: `pending`
+  Status: `active`
   Goal: Restore complete Rust built-in function-name reservation without accidental helper shadowing.
   Dependencies: prerequisite .3/.4/.5; coordinate current helper authority and callable/typed-source/gap owners.
-  Children: `.56.1`, `.56.2`, `.56.3`
+  Children: `.56.1`, `.56.2`, `.56.3`, `.56.4`
   Acceptance: Reference-owned built-in names must not become user-defined functions through a stale copied list.
     Preserve ordinary custom functions and deliberate callable precedence; do not widen names or hide failures.
 - ID: `SESSION-STARTUP-READING.56.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `7eaded6062a3da56e62562ac4107d7fee53cf7a5`.
   Goal: Freeze current callable-name reservation authority and exact missing-name diagnostics.
   Acceptance: Compare the actual Perl registry resolver and current contract owners with Rust's manual list.
     Lock gap_text and entry_slot rejection beside custom_value success and existing trim rejection; audit
     other current helper/control names, numeric aliases, private/public helper distinctions and intentional
     parameter-name rules. Keep namespace reservation separate from helper arity, invocation and method syntax.
     Establish any wider missing-name population with evidence before expanding the repair.
-  Verification: `pending` repair — four paired public native controls at clean activation 75ce8db8 prove
-    custom_value() returns "sentinel" on both runtimes and trim definitions are rejected by both.
-    Rust accepts gap_text/entry_slot definitions and returns "sentinel"; Perl rejects each at function_registry
-    with the exact built-in helper/control collision detail. No timeout; completed native subprocesses.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Compare the two source resolvers and replay exact public definition, invocation and parameter controls.
+  Canonical trigger: .56.3 supported-route closeout and the next push boundary.
+  Claim verification: none: Exact named declarations and diagnostics used to scope the separate implementation leaf.
+  Verification: Exact source and public controls are in `docs/knowledge/rust-user-function-helper-reservation-gap.md`. The cached Rust CLI accepts the Perl-only reservations and actual `gap_text` and `entry_slot` calls. Perl's three focused function suites pass 82 tests. The book renders. .56.4 owns the reverse mismatch.
+  Commit: `SESSION-STARTUP-READING.56.1: verify reserved user-function names`.
 - ID: `SESSION-STARTUP-READING.56.2`
   Status: `pending`
   Goal: Repair Rust registry validation and prevent recurrence as helper authority evolves.
@@ -398,17 +387,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     parameter rules and callable semantics. Verify exact RED/GREEN and direct dependents.
   Verification: `pending` — validation.rs manual helper-name list omits the two observed gap helpers; Engine
     resolves registered functions before ordinary eager-helper fallback, making the admitted name executable.
-    Perl UserFunctionRegistry delegates to MethodLowering's current known-value-call resolver.
+    Use the complete fixed .56.1 inventory, preserve Rust's `with`/`print_each` reservations, and retain
+    `custom_value`, `concat` and a `trim` parameter as positive controls.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.56.3`
   Status: `pending`
   Goal: Close registry-reservation public teaching and recurring supported-route proof.
-  Dependencies: .56.2.
+  Dependencies: .56.2, .56.4.
   Acceptance: Reverify supported backends and native/reconstructed/generated/emitted routes, own additional
     gaps, update public namespace examples and negative diagnostics, retain dated pre-repair controls,
     and run the canonical public/cross-backend closeout. No broad registry parity claim before recurrence.
   Verification: `pending`
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.56.4`
+  Status: `pending`
+  Goal: Reject Perl `with` and `print_each` function names at registration.
+  Priority: Before shared closeout .56.3. Can proceed while the host's heavy-build window is occupied.
+  Reproduction and impact: Perl Get accepts both declarations. `return(with())` yields null and `return(print_each())` raises diagnostic arity mismatch in place of the declared bodies. Exact source and valid built-in controls are in the reservation Knowledge card.
+  Acceptance: Preserve built-in contextual and diagnostic routing, reject definitions through public and reconstructed paths with the existing collision diagnostic, and keep both names within the shared authority checks. Preserve ordinary custom functions and parameter rules. Teach the actual scope in the book.
+  Verification: `pending` — observe RED/GREEN over registration, built-in calls and nearby controls.
 - ID: `SESSION-STARTUP-READING.57`
   Status: `pending`
   Goal: Preserve valid bare action selectors and reject forbidden bare blind selectors.

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair tracked Perl runtime and tool behavior.
+Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.55.2.1 records exact finite-number text across six public runtime routes.
+SESSION-STARTUP-READING.56.1 verifies public function-name reservations and parameter controls.
 
 ## Next Action
 
-SESSION-STARTUP-READING.56.1 owns Rust built-in function-name reservation evidence. .55.2.2 awaits a notation choice. .80.2.1 awaits RGX replay and publication.
+SESSION-STARTUP-READING.56.4 repairs Perl registration while the heavy-build window is occupied. .56.2 owns Rust registry repair. .55.2.2 awaits a notation choice. .80.2.1 awaits RGX replay and publication.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.56.1 — Verifies exact function declaration collisions and documents portable parameter naming.
 - SESSION-STARTUP-READING.55.2.1 — Verifies wide numeric text on six public runtime routes and corrects the book.
 - SESSION-STARTUP-READING.44.1 — Completes the retired-marker address model with weak identity and depth-local lineage.
 - SESSION-STARTUP-READING.43.4 — Preserves adjacent edge excerpts and action call provenance.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.56.1 owns Rust built-in function-name reservation eviden
 - SESSION-STARTUP-READING.26.1 — Reads literal input filenames and diagnoses input failures before creating outputs.
 - SESSION-STARTUP-READING.25.3 — Checks the number of quoted DEFAULT patterns.
 - SESSION-STARTUP-READING.25.2 — Preserves duplicate occurrences and masks in stable row order.
-- SESSION-STARTUP-READING.25.1 — Uses the reference magnitude for signed numeric tolerances.
 
 ## History
 

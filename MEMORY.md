@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `87c6c4619262de95a738ccde2fc0ce972a231ac6` — clean activation for finite-number text evidence.
-- latest_completed_leaf: `SESSION-STARTUP-READING.55.2.1`, subject `SESSION-STARTUP-READING.55.2.1: document finite-number text differences`.
-- active_work_unit: `SESSION-STARTUP-READING.56.1` owns Rust built-in function-name reservation evidence.
+- activation_commit: `7eaded6062a3da56e62562ac4107d7fee53cf7a5` — clean activation for Rust reservation evidence.
+- latest_completed_leaf: `SESSION-STARTUP-READING.56.1`, subject `SESSION-STARTUP-READING.56.1: verify reserved user-function names`.
+- active_work_unit: `SESSION-STARTUP-READING.56.4` owns Perl built-in function-name reservation.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Compare Perl's built-in name resolver and Rust's validation inventory through .56.1 public controls. .55.2.2 awaits the notation choice. .44.2, .26.5 and .22.3 retain composed proof. .80.2.1 awaits RGX.
+- next_action: Repair `with` and `print_each` registration in .56.4, then complete .56.2 Rust registry repair with host coordination. .55.2.2 awaits the notation choice. .44.2, .26.5 and .22.3 retain composed proof. .80.2.1 awaits RGX.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

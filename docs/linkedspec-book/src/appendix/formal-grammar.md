@@ -92,6 +92,27 @@ The registry rejects:
 - names that collide with built-in helper/control names, including numeric word aliases such as `add`
 - names that collide with rule labels
 
+The Perl reference rejects `fn gap_text() { return("replacement") }` and
+`fn entry_slot() { return(0) }` during function registration. A known Rust
+validation gap allows those declarations. For portable code, use a distinct name
+such as `custom_gap_text`.
+
+A parameter can share a helper's name. This Perl and Rust example binds `trim`
+as a parameter and returns `"sentinel"`.
+
+```spec
+fn custom_value(trim) { return(trim) }
+Top::
+ I { return(custom_value("sentinel")) }
+ /x/ -> Done
+Done:
+ /[a-z]+/
+```
+
+With input `xhello`, the rule returns the bound parameter. A parameter named
+`return` is reserved, and `fn trim() { return("sentinel") }` collides with the
+built-in helper.
+
 The finalized MVP function surface is deliberately narrow. The only accepted definition
 spelling is top-level `fn name(args) { ... }`, with explicit parentheses for every
 arity and a braced body. Zero-argument functions therefore use `fn name() { ... }`;

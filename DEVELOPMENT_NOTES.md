@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — identify reserved user-function names
+
+The fixed public declarations distinguish Perl reference reservations from
+cached Rust validation. The Perl registry rejects the listed names with
+exact collision detail. Controls preserve custom names, helper-named
+parameters, and numeric alias rejection. Perl accepts `with` and
+`print_each` declarations whose calls select built-ins. Startup .56.2 owns
+the Rust repair, .56.4 the Perl repair, and .56.3 the shared closeout.
+
 ## 2026-12-10 — verify finite-number text at two magnitudes
 
 Six public CLIs complete the same fixture. Perl renders the large positive
