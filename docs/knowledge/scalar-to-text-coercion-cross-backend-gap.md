@@ -135,3 +135,26 @@ stderr and exit zero. The [CLI conformance guide](../../cli_conformance/README.m
 gives the matrix and LuaJIT replays. The fixture establishes primary CLI
 behavior for those values. The shared carrier closeout remains open in
 `SESSION-STARTUP-READING.55.3`.
+
+## December 10 carrier replay
+
+The same spec, input, and JSON string array passed on these routes.
+
+| Runtime | Roles replayed |
+| --- | --- |
+| Perl | `LinkedSpec::Get` and an emitted file loaded in a fresh Perl process |
+| Rust | Native Engine, JSON-restored `SpecFile`, JSON-restored `CompiledSpec`, generated plan v2, and independently compiled emitted source |
+| Dart | Native engine, JSON-restored `SpecFile`, generated plan v2, and emitted source launched in a fresh Dart process |
+| Julia | Native engine, JSON-restored `SpecFile`, generated plan v2, and emitted source loaded into a fresh Julia module |
+| Lua 5.4 | Native engine, JSON-restored spec AST, generated plan v2, and loaded emitted source |
+| LuaJIT | Native engine, JSON-restored spec AST, generated plan v2, and loaded emitted source |
+
+Use the spec and expected JSON in the shared fixture above to replay these
+roles. The native and restored checks call the compiler, with the restored
+source model first passing through the runtime's JSON codec. The plan
+checks use the compiled spec and its generated plan. The emitted checks
+invoke the emitted parser's direct `execute` or `Execute` entry. The Rust
+plan runner reads JSON-serialized compiled state.
+
+This focused result belongs to `SESSION-STARTUP-READING.55.3.4`.
+`.55.3` retains the canonical gate.

@@ -935,7 +935,14 @@ and LuaJIT.
 | `cat(100000000000000000000.0, "")` | `"100000000000000000000"` |
 | `cat(0.0000001, "")` | `"0.0000001"` |
 | `cat(1.0000000000000002, "")` | `"1.0000000000000002"` |
+| `cat(num_div(1, 16777216), "")` | `"0.00000005960464477539063"` |
 | `cat("-0", "/", "1e+20")` | `"-0/1e+20"` |
+
+The floating examples use binary64 precision. Within its finite range, a
+floating literal rounds to the nearest representable value.
+`1.0000000000000002` is the next value above `1`. Quote digits that must
+keep their authored spelling, including trailing zeroes or more digits
+than the runtime can represent as a number.
 
 To write the smallest positive binary64 value as a DSL literal, start with
 `0.`, append 323 zeroes, then append `5`. Passing that number to `cat` with
@@ -950,6 +957,11 @@ text starts with `17976931348623157` followed by 292 zeroes.
 ```text
 {{#include ../../../../examples/cat-finite-decimal.spec}}
 ```
+
+The example returns the same strings in native and freshly emitted
+parsers on Perl, Rust, Dart, Julia, Lua 5.4, and LuaJIT. Restoring the
+parsed specification also preserves those strings in Rust, Dart, Julia,
+and both Lua variants.
 
 Free `cat(...)` requires at least two fragments. `cat()` and `cat("a")` return null without evaluating
 operands or adding a runtime diagnostic. A valid call evaluates every operand once, from left to right,

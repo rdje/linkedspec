@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — verify plain decimal across parser carriers
+
+The shared decimal fixture returns the same strings through the tested
+native, restored and emitted parser paths. The book explains the examples'
+binary64 precision and shows how to preserve authored digits as text.
+
 ## 2026-12-10 — enforce reserved helper names in compiled Rust parsers
 
 Rust rejects a compiled user function that uses a reserved helper name.

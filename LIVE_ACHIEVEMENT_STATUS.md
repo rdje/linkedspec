@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.56.3.4 rejects reserved function names in compiled Rust registries.
+SESSION-STARTUP-READING.55.3.4 verifies the shared decimal fixture through parser carriers.
 
 ## Next Action
 
-SESSION-STARTUP-READING.55.3 retains shared numeric closeout. .56.3 retains registry closeout and .80.2.1 awaits RGX.
+SESSION-STARTUP-READING.27.3 owns focused lifecycle replay before shared closeout. .55.3 and .56.3 retain canonical gates. .80.2.1 awaits RGX.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.55.3.4 — The decimal fixture agrees on the tested native, restored and emitted parser paths.
 - SESSION-STARTUP-READING.56.3.4 — Rust execution and emission reject compiled helper-name collisions.
 - SESSION-STARTUP-READING.55.3.2 — Perl typed lowering releases temporary callbacks on success and failure.
 - SESSION-STARTUP-READING.55.3.3 — Shared CLI example checks exact decimal strings on six runtime variants.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.55.3 retains shared numeric closeout. .56.3 retains regi
 - SESSION-STARTUP-READING.55.2.2 — Perl `cat` emits plain decimal numeric fragments and preserves quoted strings.
 - JULIA-STARTUP-READING.2.16.11.3.4 — Empty Lua single-choice actions return null while the child remains available in `retv`.
 - JULIA-STARTUP-READING.2.16.11.3.3 — Empty Perl single-choice actions consume the child and return null on fallthrough.
-- SESSION-STARTUP-READING.56.4 — Rejects `with` and `print_each` declarations in Perl and preserves normal calls.
 
 ## History
 

@@ -245,7 +245,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: Core36, native/spec/compiled/plan212 and public metadata23 pass; actual progressive bridge66, emitted49+function4, primary CLI52/104 plus4 function controls and private AST77 checks pass. Exact JSON integer tokens and independent IEEE bits distinguish value preservation. Runtime/core libraries189/202 and core types8 pass; eight direct suites260 and fresh unchanged readiness parent6/emitted4/4/3 pass with actual source/workspace/executable custody.
   Exact physical controls: `87c6c4619:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.1.
   Exact documentation and qualifications: `87c6c4619:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.1.
-  Canonical1 document correction: The original numeric proof is sealed409 claim inputs. The staged gate finds a cross-tree-only startup frontier row; its metadata/routing failures and intentional143 termination are retained separately in rust-numeric-frontier/. Actual unchanged validator RED1 becomes GREEN0 after only that root row names queued55.2; overall Dart17.4 handoff stays explicit. The canonical Knowledge retrieval is extended; no numeric source, original claim item or sealed checkpoint is refreshed. Run a fresh exact-staged approved-host canonical gate before landing.
+  Exact canonical frontier correction: `87c6c4619:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.1.
   Next boundary: Commit this leaf cleanly before Dart signed17.4. Numeric55.2/55.3 and comprehensive fluent23 retain their independent owners. Exact staged approved-host canonical CI and normal hooks are mandatory before acceptance; keep the process sandbox intact and do not push during PNT.
   Acceptance: Lock direct positive/negative 1e20 output against 42 and independent native value controls.
     Avoid unchecked f64-to-i64 conversion outside its exact supported range; review to_json, to_str, len, Display,
@@ -341,14 +341,14 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.55.2.5: render finite Julia cat fragments in plain decimal`.
   Exact checklist: `5c14e61da:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.2.5.
 - ID: `SESSION-STARTUP-READING.55.3`
-  Status: `pending`
+  Status: `active`
   Goal: Close large-number public guidance and recurring parity after value/spelling repairs.
   Dependencies: `.55.1`, `.55.2`.
-  Children: `.55.3.1` Perl literals, `.55.3.2` suite memory, `.55.3.3` CLI fixture.
+  Children: `.55.3.1` Perl literals, `.55.3.2` suite memory, `.55.3.3` CLI fixture, `.55.3.4` parser carriers.
   Acceptance: Document the actual finite precision/range and canonical text behavior with worked examples;
     verify exact supported backend and reconstructed/generated/emitted routes before renewing broad parity
     claims. Own any additional gaps, retain dated pre-repair evidence, and run canonical closeout proof.
-  Verification: `pending`
+  Verification: .55.3.4 focused carrier replay passes. Canonical gate pending.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.55.3.1`
   Status: `done`
@@ -384,6 +384,17 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact authored expected strings.
   Verification: CLI conformance rejects pre-fix Perl. Six CLIs pass in default/POSIX environments. Book renders.
   Commit: `SESSION-STARTUP-READING.55.3.3: retain plain-decimal CLI fixture`.
+- ID: `SESSION-STARTUP-READING.55.3.4`
+  Status: `done`
+  Activation commit: `7bbd29d356c6244a7b975038b4254c1102fa782f`.
+  Goal: Verify the shared decimal fixture through restored and generated parsers.
+  Acceptance: Record exact routes and public precision guidance.
+  Verification tier: `focused`
+  Focused checks: Native, restored, plan and emitted controls on the available routes; book render.
+  Canonical trigger: .55.3 numeric closeout.
+  Claim verification: none: Exact expected strings and named carrier controls.
+  Verification: The exact shared fixture passes the six recorded carrier rows, including fresh emitted parsers. Book renders.
+  Commit: `SESSION-STARTUP-READING.55.3.4: verify plain decimal across parser carriers`.
 - ID: `SESSION-STARTUP-READING.56`
   Status: `active`
   Goal: Restore complete Rust built-in function-name reservation without accidental helper shadowing.
@@ -466,13 +477,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Compiler, native/generated runtime and valid gap controls with book replay.
   Canonical trigger: .56.3 shared closeout.
   Claim verification: none: Exact reserved-name and valid-gap assertions.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Engine returns sentinel gaps and emission succeeds.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Compiled entry points miss the source name check.
-  - [x] **FIX** — Reuse the compiled-registry validator at entry points.
-  - [x] **ADDRESSED (verified)** — Native, plan, emission and restored tests reject.
-  - [x] **NO REGRESSION** — All 18 focused tests pass.
-  - [x] **LOCKSTEP** — Public CLI control and book render pass.
+  Exact checklist: `7bbd29d35:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.3.4.
   Verification: Warm-library RED. Variadic9 and gap9 PASS. Shared canonical proof stays with .56.3.
   Commit: `SESSION-STARTUP-READING.56.3.4: reject reserved names in compiled Rust registries`.
 - ID: `SESSION-STARTUP-READING.56.4`

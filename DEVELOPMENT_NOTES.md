@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — replay one decimal specimen through parser restoration and emission
+
+The published spec and exact CLI fixture supply the common input and
+expected result. Native, restored, generated-plan and emitted checks use
+the same strings. Rust also replays the JSON-restored compiled model.
+SESSION-STARTUP-READING.55.3 retains the canonical gate.
+
 ## 2026-12-10 — validate Rust function names after compiled-state reconstruction
 
 The compiled registry could bypass the source declaration check and replace
