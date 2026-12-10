@@ -181,9 +181,12 @@ action arm on the child handler expression. `.2.16.11.3.3` passes the existing
 entry-only ordinals to the single-choice emitter and makes those arms fall
 through to undef when the parent has no `E`. Native and independently emitted
 parsers keep the slots and cursor for unindexed, numeric and named edges.
-Explicit parent returns and `E` retain their existing results. Lua still uses
-its child `retv` as the fallback. `.2.16.11.3.4` owns that repair and `.27.3`
-owns shared carrier verification.
+Explicit parent returns and `E` retain their existing results. Lua's original
+completion fell back to the child `retv`. `.2.16.11.3.4` carries the selected
+empty action through the ordinary match attempt and returns null for `Pipe`
+without a parent `E`. Native and emitted results agree on Lua 5.4 and LuaJIT.
+An explicit `return(call(Child))` or `E { return(cat("parent-", retv)) }`
+continues to read the child result. `.27.3` owns shared carrier verification.
 
 `.2.16.11.3.2` carries Perl's entry-only action ordinals into the repeated
 choice handler. A selected empty edge calls its child, counts toward the bound

@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — keep Lua child context separate from the single-choice result
+
+The match attempt records whether the selected action had a body.
+The selected empty `Pipe` action completes with null when no parent `E` runs.
+Both ABIs check native and emitted values, cursor and slot evidence, child
+misses, explicit return and an `E` that reads `retv`.
+
 ## 2026-12-10 — keep the parent result after single-choice child entry
 
 The director selected null for an empty single-choice action when the

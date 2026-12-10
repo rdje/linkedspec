@@ -1,7 +1,7 @@
 # ADR0144: Empty single-choice action dispatch returns null
 
 - Date: 2026-12-10
-- Status: accepted; Perl implementation in `.2.16.11.3.3`, Lua and shared verification pending.
+- Status: accepted; Perl and both Lua ABIs pass focused checks, shared verification pending.
 - Owner: `JULIA-STARTUP-READING.2.16.11.3.3`.
 - Tags: action-edge, single-choice, lifecycle, result-shape, portability
 
@@ -31,8 +31,8 @@ empty edges use the same result rule.
 
 ## Consequences
 
-The compiled emitter can use the existing entry-only action identity.
-The Lua runtime must distinguish an empty action's completion from its
-available child value. `.2.16.11.3.4` owns that repair, and
-`SESSION-STARTUP-READING.27.3` owns carrier verification. Choice selection,
-blind dispatch and repeated action collection keep their existing contracts.
+The Perl emitter uses the existing entry-only action identity. Lua carries
+the selected empty action through nonrepeating completion and preserves the
+child value for lifecycle reads. `SESSION-STARTUP-READING.27.3` owns shared
+carrier verification. Choice selection, blind dispatch and repeated action
+collection keep their existing contracts.

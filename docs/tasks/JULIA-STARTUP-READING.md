@@ -2476,13 +2476,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Root cause: Julia's repetition loop supplies zero to gap preselection and omits the entry index from ordinary matching.
   Verification: Fourteen RED assertions in the initial selector checks. 1,165 focused assertions and both compiled standalone book examples pass.
   Commit: `JULIA-STARTUP-READING.2.16.11.3.1: preserve Julia repeated child entry selectors`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native and generated-plan input bb omit Child[1].
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter drops the entry index from repeated selection.
-  - [x] **FIX** — Forward it once in the ordinary and gap paths and admit genuine structural events.
-  - [x] **ADDRESSED (verified)** — Native, plan, fresh source and semantic index agree.
-  - [x] **NO REGRESSION** — Later choices, gap tails, misses and zero bounds pass.
-  - [x] **LOCKSTEP** — Exact book and Knowledge document both paths.
+  Exact checklist: `7b7ead9e6:docs/tasks/JULIA-STARTUP-READING.md`, .2.16.11.3.1.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.3.2`
   Status: `done`
@@ -2496,13 +2490,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Root cause: REP_ACODE appends the scalar unconditionally. In the native suite it can read the prior value. Startup .14.2 owns result isolation.
   Verification: Six value REDs, then 115 focused groups pass. Exact book bbn yields [null] at cursor 3.
   Commit: `JULIA-STARTUP-READING.2.16.11.3.2: skip empty Perl child edges in repeated collections`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get and emitted repeated calls add an empty edge's value.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Default append reads the caller scalar regardless of the dispatched action.
-  - [x] **FIX** — Retain entry-only ordinals and skip append when the marked arm dispatches.
-  - [x] **ADDRESSED (verified)** — Native and independently emitted runs agree.
-  - [x] **NO REGRESSION** — Child slots, bounds, cursor, explicit zero/null and custom IT pass.
-  - [x] **LOCKSTEP** — Exact book and Knowledge document the result rule.
+  Exact checklist: `46624b5b5:docs/tasks/JULIA-STARTUP-READING.md`, .2.16.11.3.2.
 
 - ID: `JULIA-STARTUP-READING.2.16.11.3.3`
   Status: `done`
@@ -2525,10 +2513,24 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **NO REGRESSION** — Child miss, explicit parent return and E controls pass.
   - [x] **LOCKSTEP** — ADR0144 and tested book examples record the rule.
 - ID: `JULIA-STARTUP-READING.2.16.11.3.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `ae6a8bc6380252b72731afe9d48d6e2ff7b77860`.
   Goal: Align Lua's empty single-choice action result with the approved null rule.
   Evidence: Both Lua hosts fall back to the dispatched child's retv. See the Rust runtime observation Knowledge card.
   Acceptance: Preserve child dispatch, cursor and slot evidence, contextual retv, parent returns and existing other mode results. Verify native and generated carriers on both ABIs before .27.3.
+  Verification tier: `focused`
+  Focused checks: Lua 5.4 and LuaJIT action-result tests, native and emitted values, selected-slot traces and book replay.
+  Canonical trigger: `SESSION-STARTUP-READING.27.3` shared verification and the next push boundary.
+  Claim verification: none: Exact authored action-result assertions.
+  Verification: Eight value REDs per ABI; 210 focused GREEN per ABI, plus exact book examples and render.
+  Commit: `JULIA-STARTUP-READING.2.16.11.3.4: return null after empty Lua single-choice actions`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native and emitted empty edges return the child value.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Ordinary Lua completion returns `ctx.retv` as fallback.
+  - [x] **FIX** — Carry the selected empty action to completion and return null without a parent E.
+  - [x] **ADDRESSED (verified)** — Both ABIs preserve the cursor and exact selected slots.
+  - [x] **NO REGRESSION** — Parent E still sees `retv`; explicit return, child miss and repetition pass.
+  - [x] **LOCKSTEP** — Book replay passes on both ABIs and the chapter renders.
 
 - ID: `JULIA-STARTUP-READING.2.17`
   Status: `active`

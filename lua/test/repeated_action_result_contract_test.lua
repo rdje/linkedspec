@@ -1,5 +1,6 @@
 local linkedspec = require("linkedspec")
 local json = linkedspec.json
+local unpack_values = table.unpack or unpack
 
 local assertions = 0
 local failures = {}
@@ -140,7 +141,7 @@ local function traced_native(row)
     row.input,
     { trace = emitter }
   )
-  return result.value, output
+  return result.value, output, result.cursor_code_unit
 end
 
 local function load_generated_module(source, chunk_name)
@@ -370,6 +371,45 @@ Top::OR{,3}
   check_equal(result.cursor_code_unit, 0, "zero-progress cursor")
 end
 
+local function check_empty_single_choice_actions()
+  local child = [[
+Child:OR
+ /a/
+ second=/b/
+ -> Child[0] { return("edge") }
+ E { return("exit") }
+]]
+  local cases = {
+    { "empty indexed", "Child[1]", "bb", json.null, 2, "Child#1,Child#1" },
+    { "empty named", "Child[second]", "bb", json.null, 2, "Child#1,Child#1" },
+    { "empty slot zero", "Child[0]", "aa", json.null, 2, "Child#0,Child#0" },
+    { "empty unindexed", "Child", "aa", json.null, 2, "Child#0,Child#0" },
+    { "child entry miss", "Child[1]", "ba", json.null, 1, "Child#1" },
+    { "explicit child return", "Child[1] { return(call(Child)) }", "bb", "exit", 2, "Child#1,Child#1" },
+    { "parent end reads child", "Child[1]\n E { return(cat(\"parent-\", retv)) }", "bb",
+      "parent-exit", 2, "Child#1,Child#1" },
+  }
+  for _, case in ipairs(cases) do
+    local label, edge, input, expected, expected_cursor, expected_slots = unpack_values(case)
+    local source = "Top::|\n -> " .. edge .. "\n" .. child
+    local result, trace_output, cursor = traced_native({ source = source, input = input })
+    check_same_json(result, expected, label .. " native value")
+    check_equal(cursor, expected_cursor, label .. " native cursor")
+    check_equal(table.concat(selected_identities(trace_output), ","), expected_slots, label .. " native slots")
+
+    local emitted = linkedspec.emit_lua_source_v2(compile_source(source), generated_identity)
+    local generated = load_generated_module(emitted, "@empty-single-choice-action")
+    local output = {}
+    local generated_value = generated.execute_with_trace(
+      input,
+      linkedspec.trace_config_enabled(linkedspec.TRACE_HIGH),
+      { stdout_writer = function(line) output[#output + 1] = line end }
+    )
+    check_same_json(generated_value, expected, label .. " emitted value")
+    check_equal(table.concat(selected_identities(output), ","), expected_slots, label .. " emitted slots")
+  end
+end
+
 local role_map = {
   neutral_contract = role_neutral_contract,
   ast_metadata = role_ast_metadata,
@@ -400,6 +440,7 @@ for _, role in ipairs(declared_roles) do
   role_map[role](contract)
 end
 check_equal(sorted_keys(completed), sorted_keys(role_map), "every declared role completes once")
+check_empty_single_choice_actions()
 
 if #failures == 0 then
   io.stdout:write("repeated action-result dual-ABI admission: ", assertions, " assertions passed\n")

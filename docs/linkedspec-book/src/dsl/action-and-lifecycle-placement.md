@@ -1343,9 +1343,8 @@ An empty action edge is a compact call shape:
 
 The edge dispatches the child. In a single-choice rule (`Top::|`), a successful
 empty edge yields null when the parent has no explicit return or `E` block.
-The child still matches and advances the cursor. Perl, Rust, Dart and Julia
-follow this result rule. The current Lua runtime can still return the child
-value on this path.
+The child still matches and advances the cursor. Focused examples cover Perl,
+Rust, Dart, Julia, Lua 5.4 and LuaJIT.
 
 ```spec
 Top::|

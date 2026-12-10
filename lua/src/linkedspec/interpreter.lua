@@ -70,8 +70,8 @@ local function flow(kind, value)
 end
 
 local function nextable(callback)
-  local ok, result = pcall(callback)
-  if ok then return { value = result, nexted = false } end
+  local ok, result, entry_only_action = pcall(callback)
+  if ok then return { value = result, nexted = false, entry_only_action = entry_only_action } end
   if getmetatable(result) == FLOW_MT and result.kind == "next" then
     return { value = false, nexted = true }
   end
@@ -5900,8 +5900,10 @@ execute_block = function(engine, block, ctx, accumulator, edge_state)
 end
 
 local function lifecycle(engine, rule, name, ctx, accumulator, accepted)
+  local ran = false
   for _, payload in ipairs(rule.lifecycle_action_payloads) do
     if payload.lifecycle == name then
+      ran = true
       ctx.lifecycle_events[#ctx.lifecycle_events + 1] = setmetatable({
         rule_label = rule.label,
         lifecycle = name,
@@ -5924,6 +5926,7 @@ local function lifecycle(engine, rule, name, ctx, accumulator, accepted)
       end
     end
   end
+  return ran
 end
 
 local function execute_rule_slot_events(rule, regex_index, ctx)
@@ -6105,6 +6108,7 @@ local function accept_match(
   ctx.registers = ctx.registers:with_local_match(one)
   typed_source.recognition.note_match(ctx, one)
   typed_source.recognition.set_gap_phase(ctx, rule.label, "edge")
+  local entry_only_action
   for _, edge in ipairs(rule.action_edges) do
     if edge.regex_index == one.alternative_index and
         (required_action == nil or edge == required_action) then
@@ -6115,6 +6119,7 @@ local function accept_match(
         child_dispatched = false,
       }
       if edge.action_payload then
+        entry_only_action = nil
         local action_ok, action_flow = pcall(
           execute_block,
           engine,
@@ -6142,12 +6147,14 @@ local function accept_match(
         end
       else
         dispatch_edge_child(engine, edge_state, ctx)
+        entry_only_action = true
       end
     end
   end
   execute_rule_slot_events(rule, one.alternative_index, ctx)
   typed_source.recognition.set_gap_phase(ctx, rule.label, "LE")
   lifecycle(engine, rule, "LE", ctx, accumulator, true)
+  return entry_only_action
 end
 
 function M.emit_semantic_regex_slot(ctx, rule, one, required_action)
@@ -6274,11 +6281,11 @@ local function regex_once(
     )
     M.emit_semantic_regex_slot(ctx, rule, one)
   end
-  accept_match(
+  local entry_only_action = accept_match(
     engine, rule, one, ctx, accumulator, action_iteration_values, collect_and_group_value, nil,
     match_preselected
   )
-  return true
+  return true, entry_only_action
 end
 
 local function blind_once(
@@ -6499,6 +6506,7 @@ execute_rule = function(engine, label, entry_index, ctx, entry_slot)
     local matched = false
     if minimum == nil then
       local matched_any = false
+      local entry_only_action
       for _ = 1, engine.max_iterations do
         local before = ctx.cursor_byte
         local attempt = nextable(function()
@@ -6523,13 +6531,17 @@ execute_rule = function(engine, label, entry_index, ctx, entry_slot)
             return rule_result(matched_any, json.null)
           end
           matched = attempt.value or matched_any
+          entry_only_action = attempt.entry_only_action
           break
         end
         matched_any = true
         if ctx.cursor_byte == before then matched = true; break end
       end
       if not matched then lifecycle(engine, rule, "LX", ctx, accumulator, false) end
-      lifecycle(engine, rule, "E", ctx, accumulator, matched)
+      local ran_rule_end = lifecycle(engine, rule, "E", ctx, accumulator, matched)
+      if entry_only_action and rule.mode_metadata.name == "Pipe" and not ran_rule_end then
+        return rule_result(true, json.null)
+      end
       return rule_result(matched, finish_value(accumulator, ctx.retv))
     end
 

@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — return null after empty Lua single-choice action dispatch
+
+Lua 5.4 and LuaJIT preserve the child's match and cursor while an empty
+single-choice action falls through to null. A parent `E` can still read `retv`.
+
 ## 2026-12-10 — return null after empty Perl single-choice action dispatch
 
 Perl preserves a selected child's match and cursor while an empty

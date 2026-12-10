@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.11.3.3 adopts the confirmed empty single-choice result in Perl.
+JULIA-STARTUP-READING.2.16.11.3.4 aligns both Lua ABIs with the empty single-choice result.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.11.3.4 aligns Lua. Startup .55.2.2 owns approved plain-decimal finite numeric text. .56.2 retains Rust registry repair and .80.2.1 awaits RGX.
+SESSION-STARTUP-READING.55.2.2 owns approved plain-decimal finite numeric text. .27.3 retains shared lifecycle verification, .56.2 retains Rust registry repair and .80.2.1 awaits RGX.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.11.3.4 — Empty Lua single-choice actions return null while the child remains available in `retv`.
 - JULIA-STARTUP-READING.2.16.11.3.3 — Empty Perl single-choice actions consume the child and return null on fallthrough.
 - SESSION-STARTUP-READING.56.4 — Rejects `with` and `print_each` declarations in Perl and preserves normal calls.
 - SESSION-STARTUP-READING.56.1 — Verifies exact function declaration collisions and documents portable parameter naming.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.11.3.4 aligns Lua. Startup .55.2.2 owns approved plai
 - SESSION-STARTUP-READING.26.6 — Installs new ptchange outputs when hard links are unavailable.
 - SESSION-STARTUP-READING.26.3 — Runs ptchange directly and keeps its default output in checkout scratch.
 - SESSION-STARTUP-READING.26.2 — Rejects colliding and invalid outputs and preserves literal filenames.
-- SESSION-STARTUP-READING.26.1 — Reads literal input filenames and diagnoses input failures before creating outputs.
 
 ## History
 
