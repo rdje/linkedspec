@@ -331,10 +331,24 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Native integer text, signed zero, non-text and arity pass.
   - [x] **LOCKSTEP** — ADR0145 and tested book examples record the rule and remaining rollout.
 - ID: `SESSION-STARTUP-READING.55.2.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `e24def1b4ee0f4473548fdd1dbd7350029ff3528`.
   Goal: Align Lua `cat` plain-decimal output on both ABIs.
   Evidence: Both Lua ABIs render the small example as `1e-07`.
   Acceptance: Preserve String and numeric kinds, correct floating formatting on both ABIs and cover normal and deferred `cat`.
+  Verification tier: `focused`
+  Focused checks: Native, emitted and deferred scalar text on Lua 5.4 and LuaJIT, exact book examples and render.
+  Canonical trigger: .55.3 shared fixture and all-runtime closeout.
+  Claim verification: none: Exact authored numeric and String assertions.
+  Verification: Both ABIs reproduce the old text. Neutral text, native/emitted/deferred cases, String continuations and book examples pass on both ABIs.
+  Commit: `SESSION-STARTUP-READING.55.2.3: render finite Lua cat fragments in plain decimal`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native and emitted scalar text differ from ADR0145 controls.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `cat` uses the ordinary Lua host-string conversion.
+  - [x] **FIX** — Format `cat` numbers in their own converter.
+  - [x] **ADDRESSED (verified)** — Both ABIs pass native, emitted and deferred cases.
+  - [x] **NO REGRESSION** — Non-text, Strings, integer and signed-zero controls pass.
+  - [x] **LOCKSTEP** — Exact book replay and render pass.
 - ID: `SESSION-STARTUP-READING.55.2.4`
   Status: `pending`
   Goal: Align Dart `cat` plain-decimal output.

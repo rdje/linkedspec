@@ -6,6 +6,7 @@ local json = require("linkedspec.json")
 local matching = require("linkedspec.matching")
 local runtime_scoped_binding = require("linkedspec.runtime_scoped_binding")
 local scalar_numeric = require("linkedspec.scalar_numeric")
+local scalar_text = require("linkedspec.scalar_text")
 local trace = require("linkedspec.trace")
 local trace_support = require("linkedspec.trace_support")
 local unicode_case = require("linkedspec.unicode_case_mapping")
@@ -1620,7 +1621,12 @@ local function evaluate_pure_string_helper(engine, name, values)
   if name == "cat" then
     local parts = {}
     for index, value in ipairs(values) do
-      local part = scalar_string(value, false)
+      local part
+      if type(value) == "number" then
+        part = scalar_text.plain_decimal_number(value)
+      else
+        part = scalar_string(value, false)
+      end
       if part == nil then return json.null end
       parts[index] = part
     end

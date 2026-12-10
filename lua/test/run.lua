@@ -8078,6 +8078,54 @@ test("cat and scalar receiver text match the neutral six-variant contract", func
   end
 end)
 
+test("cat uses shortest plain decimals in native and emitted Lua", function()
+  local source = [[
+Top::
+ /x/ -> Done {
+   small = 0.0000001;
+   deferred = {|| return(cat(0.0000001, "!")) };
+   return([
+     cat(100000000000000000000.0, ""),
+     cat(-100000000000000000000.0, ""),
+     small.cat("!"),
+     cat(1.0000000000000002, ""),
+     cat(num_div(1, 16777216), ""),
+     cat(1000000000000000100.0, ""),
+     cat(-0.0, ""),
+     cat("-0", "", "-0.0", "1e+20"),
+     deferred()
+   ])
+ }
+Done::
+ /x/
+]]
+  local expected = json.array({
+    "100000000000000000000", "-100000000000000000000", "0.0000001!",
+    "1.0000000000000002", "0.00000005960464477539063", "1000000000000000100",
+    "0", "-0-0.01e+20", "0.0000001!",
+  })
+  local compiled = linkedspec.compile_spec(linkedspec.parse_spec(source))
+  local native = linkedspec.runtime_parse(linkedspec.runtime_engine(compiled), "xx").value
+  local emitted = linkedspec.emit_lua_source_v2(compiled, "ascii-cat-decimal.spec")
+  local load_source = loadstring or load
+  local generated = assert(load_source(emitted))()
+  assert_equal(
+    json.encode(json.array({ native, generated.execute("xx") })),
+    json.encode(json.array({ expected, expected })),
+    "free, receiver and deferred text in native and emitted Lua"
+  )
+
+  local scalar_text = require("linkedspec.scalar_text")
+  assert_equal(scalar_text.plain_decimal_number(tonumber("5e-324")),
+    "0." .. string.rep("0", 323) .. "5", "smallest positive binary64")
+  assert_equal(scalar_text.plain_decimal_number(tonumber("1.7976931348623157e308")),
+    "17976931348623157" .. string.rep("0", 292), "largest finite binary64")
+  if math.type then
+    assert_equal(scalar_text.plain_decimal_number(9007199254740993),
+      "9007199254740993", "exact native integer")
+  end
+end)
+
 test("helper regex flags and matches are strict in function and receiver form", function()
   local source = [[
 Top::

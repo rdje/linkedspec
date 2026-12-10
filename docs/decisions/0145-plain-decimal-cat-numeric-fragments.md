@@ -1,7 +1,7 @@
 # ADR0145: `cat` renders finite numbers in plain decimal
 
 - Date: 2026-12-10
-- Status: accepted. Perl passes focused checks. Backend rollout and shared verification remain pending.
+- Status: accepted. Perl, Lua 5.4 and LuaJIT pass focused checks. Dart and Julia rollout and shared verification remain pending.
 - Owner: `SESSION-STARTUP-READING.55.2.2`.
 - Tags: scalar, number, string, portability
 
@@ -36,5 +36,7 @@ can miss the rounding interval even when its adjacent decimal succeeds.
 The Perl implementation checks both candidates and the regression expects
 `0.00000005960464477539063` for `num_div(1, 16777216)`.
 
-Startup `.55.2.3`–`.55.2.5` cover the Lua, Dart and Julia rollout.
+Lua uses the same precision search in `cat` on both ABIs. The interpreter
+preserves its other string and numeric conversions. Startup `.55.2.4` and
+`.55.2.5` cover Dart and Julia.
 Startup `.55.3` owns the shared executable fixture and carrier verification.

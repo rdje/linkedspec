@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — align Lua's numerical text with ADR0145
+
+Both Lua ABIs use a `cat`-only formatter that finds shortest round-trip
+digits before expanding scientific notation. Checks cover free calls,
+receivers, deferred bodies, emitted source and binary64 extremes. Native
+integer text and quoted strings keep their original digits.
+
 ## 2026-12-10 — share plain-decimal conversion between Perl `cat` routes
 
 ADR0145 records the director's plain-decimal choice. Emitted actions and

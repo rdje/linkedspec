@@ -93,6 +93,11 @@ formatting, preserves authored text and exact native integers, and expands
 finite floating values after finding a shortest round-trip candidate.
 `num_div(1, 16777216)` exercises the alternate decimal at an asymmetric
 rounding interval. The fixed Perl cases also cover the minimum subnormal and
-maximum finite binary64 values. The previous Lua, Dart and Julia results
-remain recorded above and have separate repair leaves. Numeric JSON value
-transport remains owned by `.55.1`, and shared text proof by `.55.3`.
+maximum finite binary64 values. `.55.2.3` aligns Lua 5.4 and LuaJIT through
+ordinary, receiver, deferred and emitted calls. The old Lua routes rounded
+`1.0000000000000002` to `1.0` and printed the full binary integer for a large
+integral float. Its `cat` dispatcher now uses `linkedspec.scalar_text` for
+Number fragments, choosing round-trip digits before expanding the exponent.
+The original Dart and Julia results remain recorded above and have separate
+repair leaves. Numeric JSON value transport remains owned by `.55.1`, and
+shared text proof by `.55.3`.

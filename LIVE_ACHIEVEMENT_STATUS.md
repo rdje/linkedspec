@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.55.2.2 adopts plain-decimal numeric text in Perl `cat`.
+SESSION-STARTUP-READING.55.2.3 adopts plain-decimal numeric text on both Lua ABIs.
 
 ## Next Action
 
-SESSION-STARTUP-READING.55.2.3 aligns Lua numeric `cat` text. .27.3 retains shared lifecycle verification, .56.2 retains Rust registry repair and .80.2.1 awaits RGX.
+SESSION-STARTUP-READING.55.2.4 aligns Dart numeric `cat` text. .27.3 retains shared lifecycle verification, .56.2 retains Rust registry repair and .80.2.1 awaits RGX.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.55.2.3 — Lua 5.4 and LuaJIT emit plain decimal numeric fragments through `cat`.
 - SESSION-STARTUP-READING.55.2.2 — Perl `cat` emits plain decimal numeric fragments and preserves quoted strings.
 - JULIA-STARTUP-READING.2.16.11.3.4 — Empty Lua single-choice actions return null while the child remains available in `retv`.
 - JULIA-STARTUP-READING.2.16.11.3.3 — Empty Perl single-choice actions consume the child and return null on fallthrough.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.55.2.3 aligns Lua numeric `cat` text. .27.3 retains shar
 - SESSION-STARTUP-READING.42 — Validates mode-only compile results and preserves genuine error attribution.
 - SESSION-STARTUP-READING.26.4 — Runs the existing gdcheck and ptchange regressions in fresh Perl processes in Phase 0.
 - SESSION-STARTUP-READING.26.6 — Installs new ptchange outputs when hard links are unavailable.
-- SESSION-STARTUP-READING.26.3 — Runs ptchange directly and keeps its default output in checkout scratch.
 
 ## History
 
