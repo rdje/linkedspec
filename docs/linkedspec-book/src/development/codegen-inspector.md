@@ -51,3 +51,16 @@ That distinction matters because the Phase 1A facade extraction removed obsolete
 Calling the removed names through the facade falls into plugin AUTOLOAD and misreports them as unknown plugins.
 The recurring `t/inspect_spec_codegen.t` test locks the explicit owner call sites and executes raw helper,
 lifecycle block, lifecycle chain, action-edge block, and action-edge chain cases in canonical CI.
+
+### Repeated inspection
+
+The Perl lowerer releases its recursive compiler callbacks after each
+expression, including when a compile-time callback raises an error.
+One process can inspect multiple expressions with independent lowering
+state. Each result includes the generated expression for its own snippet.
+
+```bash
+perl tools/inspect_spec_codegen.pl --label Top \
+  --snippet 'return(cat(0.0000001, ""))' \
+  --snippet 'return(cat(1.0000000000000002, ""))'
+```

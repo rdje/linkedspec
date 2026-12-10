@@ -4,6 +4,7 @@ docs/knowledge/julia-lifecycle-regex-brace-validation.md	JULIA-STARTUP-READING.2
 docs/knowledge/julia-outer-regex-brace-collection.md	JULIA-STARTUP-READING.2.17.1	86767ecf3f9b6c20c3661db01b42733d7133419abf6f7b0ecda4d101911ac968
 docs/knowledge/julia-typed-ast-integer-bounds.md	JULIA-STARTUP-READING.2.28	40cdbcad452470b64400b89ad526d612e0e04d51f385937c89ec83afca462cc1
 docs/knowledge/lua-declared-runtime-package-failures.md	LUA-STARTUP-READING.2.2.2	63296825aa3b6dd4b4383d8ab7eedf373c4f2ef1b22f9a4ab2250b7765cab00d
+docs/knowledge/perl-actionir-method-lowering-callback-lifetime.md	SESSION-STARTUP-READING.55.3.2	cb5b43719e304d96ff14be878f947c2886fefd47c33928d89d63f5d05984a4b6
 docs/knowledge/perl-native-trace-unicode-sink.md	PERL-TRACE-UNICODE-SINK.2	811e0336c0ed038c98d804b1b83adcf436eb642578eb5d62b3f41988e17353d5
 docs/knowledge/trace-parity-proof-closed.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ea435b5bed05d513bc4d91e1680baae077125f6eb01fa15352fbf9166751a87a
 docs/knowledge/trace-ruleir-planning-decisions.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ebbdabf6e76a7215fc01d7db39b67c18bfd485d3433920317338f1491f6823ce

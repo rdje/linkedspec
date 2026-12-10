@@ -1,7 +1,7 @@
 use strict;
 use warnings;
 use Test::More;
-use Scalar::Util qw(refaddr);
+use Scalar::Util qw(refaddr weaken);
 use JSON::PP ();
 use LinkedSpec::ActionIR::MethodLowering ();
 use LinkedSpec::ActionIR::SourceOrigins ();
@@ -382,4 +382,28 @@ for my $row (@{$observed->{branches}}) {
  my ($pipeline_call) = grep {$_->{role} eq 'lower_array_pipeline_expr'} @{$pipeline->{trace}};
  is($pipeline_call->{actual_span}, 1, 'pipeline callback retains actual source-span reference');
 }
+
+subtest 'method lowering releases invocation dependencies' => sub {
+ my @cases = (
+  ['typed value', '42', sub { $_[0] }, '42', ''],
+  ['absent value', undef, sub { die "unexpected trim\n" }, undef, ''],
+  ['exception', '42', sub { die "trim failed\n" }, undef, "trim failed\n"],
+ );
+ foreach my $case (@cases) {
+  my ($name, $input, $trim, $expected, $expected_error) = @$case;
+  my $deps = { map { $_ => sub { return undef } } @eager };
+  $deps->{trim_action_ir_value} = $trim;
+  my $weak_deps = $deps;
+  weaken($weak_deps);
+  my $ast = {kind => 'number', source => '42', value => 42};
+  my $value = eval {
+   LinkedSpec::ActionIR::MethodLowering::_lower_method_value_expr($input, $deps, $ast)
+  };
+  is($@, $expected_error, "$name preserves the error channel");
+  is($value, $expected, "$name preserves the lowered expression");
+  undef $deps;
+  ok(!defined($weak_deps), "$name releases the dependency bundle");
+ }
+};
+
 done_testing;

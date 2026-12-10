@@ -7554,6 +7554,18 @@ my $lower_numeric_array_reducer_source_expr = sub {
   return $current_expr
  };
 
+ # Keep recursive lowering callbacks alive for this invocation. Weak links
+ # break their cycles so returns and exceptions release the captured state.
+ my @recursive_slots = (
+  \$ast_expr_source_node, \$lower_ast_value_node,
+  \$lower_ast_fluent_chain_node, \$lower_ast_value_only_call_node,
+  \$looks_like_array_value_expr, \$looks_like_hash_value_expr,
+  \$block_exit_looks_array_like, \$lower_shape_member_expr,
+ );
+ my @recursive_callbacks = map { $$_ } @recursive_slots;
+ require Scalar::Util;
+ Scalar::Util::weaken($$_) for @recursive_slots;
+
  return undef unless defined $expr;
  my $trimmed = $trim_action_ir_value->($expr);
  return undef unless defined($trimmed) && length($trimmed);

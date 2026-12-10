@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — bound the lifetime of recursive Perl lowering callbacks
+
+The method value lowerer captured its callback slots recursively. Those
+references retained the invocation's dependency map. Strong local owners
+now keep the callbacks available during lowering, and weak recursive
+slots release them on return or exception. Package teardown alone had
+little effect on the sampled suite memory.
+
 ## 2026-12-10 — make the decimal-text replay repeatable
 
 The supplemental manifest uses the book's complete spec and checks

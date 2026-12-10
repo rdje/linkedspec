@@ -243,9 +243,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Direct-dependent numeric, binding, source-record/registry and signed-selector contracts; historical source integrity and exact canonical admission.
   - [x] **LOCKSTEP** — Current book, canonical facts, live pointers, task frontier and clean committed handoff agree without claiming .55.2/.55.3 or other backends complete.
   Verification: Core36, native/spec/compiled/plan212 and public metadata23 pass; actual progressive bridge66, emitted49+function4, primary CLI52/104 plus4 function controls and private AST77 checks pass. Exact JSON integer tokens and independent IEEE bits distinguish value preservation. Runtime/core libraries189/202 and core types8 pass; eight direct suites260 and fresh unchanged readiness parent6/emitted4/4/3 pass with actual source/workspace/executable custody.
-  Physical controls: Five production faults distinguish saturation, exclusive host bound, raw-serde parsing, signed zero and the private AST guard. Each actually fails, restores exact bytes/mode and passes fresh GREEN. The pair-only admission gap is reproduced during the helper fault and repaired with five support bindings; six primary/five support/nine direct denials and actual auditor rollback/two bypasses reject. Exact restoration reproduces original134 streams/84613241 bytes/22 controls without refreshing historical runtime.
-  Documentation/custody: Book95 inputs/90 outputs, two executed examples, five source/two semantic denials pass. Neutral containment changes four search bodies only in whitespace and source lines decrease by one. Existing numeric/book Knowledge routes are bounded and directly reverify the proof. Final publish.py requires exact whole source/executable/input custody and four physical missing/bytes/mode/required-omission denials, actual validator bypasses and exact restoration. Claim and normal doctrine/canonical receipt gates govern landing.
-  Qualifications: Complete pre-final task/live bytes are retained in live-documents-before.json.gz. Checkpoint README/AUDIT and original epochs preserve the overstrict wide-text oracle, initial helper-custody omission, invalid dispatch/key probes, correction parse failure, book capacity/search-reference rejections, invalid compatibility target and wrong readiness-wrapper path without false product RED. No arbitrary precision,32-bit execution, other-backend admission or portable55.2 spelling decision. Sealed signed predecessors and all other repositories remain unchanged.
+  Exact physical controls: `87c6c4619:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.1.
+  Exact documentation and qualifications: `87c6c4619:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.1.
   Canonical1 document correction: The original numeric proof is sealed409 claim inputs. The staged gate finds a cross-tree-only startup frontier row; its metadata/routing failures and intentional143 termination are retained separately in rust-numeric-frontier/. Actual unchanged validator RED1 becomes GREEN0 after only that root row names queued55.2; overall Dart17.4 handoff stays explicit. The canonical Knowledge retrieval is extended; no numeric source, original claim item or sealed checkpoint is refreshed. Run a fresh exact-staged approved-host canonical gate before landing.
   Next boundary: Commit this leaf cleanly before Dart signed17.4. Numeric55.2/55.3 and comprehensive fluent23 retain their independent owners. Exact staged approved-host canonical CI and normal hooks are mandatory before acceptance; keep the process sandbox intact and do not push during PNT.
   Acceptance: Lock direct positive/negative 1e20 output against 42 and independent native value controls.
@@ -364,10 +363,22 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: Lexer rejects 251-character control. Perl scalar text, ActionIR, generated source, selected numeric/Phase0, six CLI routes and book pass. Full scalar numeric run stopped for memory.
   Commit: `SESSION-STARTUP-READING.55.3.1: compile long Perl decimal literals`.
 - ID: `SESSION-STARTUP-READING.55.3.2`
-  Status: `pending`
-  Goal: Bound Perl scalar numeric verification memory before .55.3 canonical closeout.
-  Reproduction: `prove -Iperl t/scalar_numeric_contract.t` retained growing RSS and was stopped in deferred cases. The loop loads each emitted parser into a unique package.
-  Acceptance: Isolate the retained state, preserve every case, and verify bounded full-suite completion.
+  Status: `done`
+  Activation commit: `4dd47e143f183897b5573e8eca66a45277356490`.
+  Goal: Release Perl action lowering callbacks and bound scalar numeric suite memory.
+  Verification tier: `focused`
+  Focused checks: Dependency lifetime RED/GREEN, typed lowering, full Perl scalar numeric suite and book.
+  Canonical trigger: .55.3 shared numeric closeout.
+  Claim verification: none: Exact reference-lifetime and result assertions.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Weak dependency probes fail.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — MethodLowering recursive callbacks retain the compiler invocation.
+  - [x] **FIX** — Hold strong local owners with weak recursive slots.
+  - [x] **ADDRESSED (verified)** — Typed success, absent input and exceptions release the bundle.
+  - [x] **NO REGRESSION** — All 1008 numeric subcases and typed lowering checks pass.
+  - [x] **LOCKSTEP** — LinkedSpec lowering probe and book replay agree.
+  Verification: Ordinary Perl numeric suite completes with all cases. Canonical CI remains pending.
+  Commit: `SESSION-STARTUP-READING.55.3.2: release Perl action lowering state`.
 - ID: `SESSION-STARTUP-READING.55.3.3`
   Status: `done`
   Activation commit: `a21340bb86347fbb809fe7a1eba23f9770855179`.
