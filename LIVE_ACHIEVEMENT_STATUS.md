@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.56.2 rejects audited helper-name collisions in Rust validation and compilation.
+SESSION-STARTUP-READING.56.3.1 rejects the missing reference helper names in Dart declarations.
 
 ## Next Action
 
-SESSION-STARTUP-READING.56.3 starts with compiled Rust inputs. .55.3 retains shared numeric verification and .80.2.1 awaits RGX.
+SESSION-STARTUP-READING.56.3.2 aligns Julia declarations, followed by both Lua ABIs. .56.3.4 retains the Rust compiled-state replay and .80.2.1 awaits RGX.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.56.3.1 — Dart rejects the reference's compatibility and lowering spellings in user function declarations.
 - SESSION-STARTUP-READING.56.2 — Rust rejects reserved helper names in function declarations before body compilation.
 - REPO-HYGIENE.36 — Removed 17 superseded mdBook renders after ownership, liveness and residue checks.
 - SESSION-STARTUP-READING.55.2.5 — Julia emits plain decimal numeric fragments through `cat`.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.56.3 starts with compiled Rust inputs. .55.3 retains sha
 - SESSION-STARTUP-READING.43.4 — Preserves adjacent edge excerpts and action call provenance.
 - SESSION-STARTUP-READING.43.3 — Reports fluent and marker-only lifecycle sources in authored order.
 - SESSION-STARTUP-READING.43.2 — Keeps exact explicit and bare block sources with authored lifecycle order.
-- SESSION-STARTUP-READING.43.1 — Reports explicit lifecycle blocks in rule headers and preserves their source spans.
 
 ## History
 

@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — preserve the reference function namespace in Dart
+
+The Dart validator includes the audited reference-only names in its function
+registration check. ActionIR keeps its own catalogue for helper calls.
+Parsed and restored declarations use the same name-specific diagnostic.
+
 ## 2026-12-10 — share Rust helper-name checks across validation and compilation
 
 Parsed or rebuilt `SpecFile` definitions use the same helper-name check in

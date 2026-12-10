@@ -1,15 +1,15 @@
 # MEMORY
 
-- activation_commit: `dc0b7e0c03aea6686e0e4c81516601ca8dc73b74` — clean activation for the Rust registry repair.
-- latest_completed_leaf: `SESSION-STARTUP-READING.56.2`, subject `SESSION-STARTUP-READING.56.2: reject reserved Rust function names`.
-- active_work_unit: `SESSION-STARTUP-READING.56.3` owns shared registration and compiled-carrier verification.
+- activation_commit: `a6e5efd724c230c7c2d1a91e9d99364e4cc8c005` — clean activation for the Dart registry follow-up.
+- latest_completed_leaf: `SESSION-STARTUP-READING.56.3.1`, subject `SESSION-STARTUP-READING.56.3.1: reserve reference function names in Dart`.
+- active_work_unit: `SESSION-STARTUP-READING.56.3.2` owns Julia reservation parity.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Check how existing compiled Rust state handles reserved declarations, then advance shared registration checks. .55.3 owns numeric verification and .27.3 owns lifecycle verification.
+- next_action: Align Julia, then both Lua ABIs under .56.3.3. Rust compiled-state probe .56.3.4 awaits host access.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
-- host_coordination: LinkedSpec IN 14:54 UTC under Archogen's fallback (`msg_01a2606d809775e38878731350c5a0b8`), OUT 14:58 after focused checks, with SpecForge next. FSMGen was notified. PGEN is offline.
-- dependency_reuse: PGEN published f04f5b807. RGX public main at 14:39 UTC remained 5f12a381. RGX previously confirmed its candidate check is pending (`msg_01a25ee78b4f762287992f94f764c876`); private follow-up `msg_01a260650215753199ee35289e0aa381` asks for the published commit and paired rebuild. .80.2.1 owns downstream replay; see `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`.
+- host_coordination: LinkedSpec OUT 14:58 UTC after focused Rust checks. SpecForge needs exclusivity through its commit (`msg_01a260968c387551813870664a77e4e8`). .56.3.4 waits for host access. PGEN is offline.
+- dependency_reuse: PGEN published f04f5b807. RGX public main at 14:39 UTC remained 5f12a381. RGX replied that its candidate check and publication remain pending (`msg_01a2608bf7c877f1b54cda6c4264e88e`, acknowledged 15:33 UTC). .80.2.1 owns downstream replay; see `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

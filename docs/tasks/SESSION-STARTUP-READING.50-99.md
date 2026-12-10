@@ -19,17 +19,17 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `done`
   Goal: Reconcile and repair Rust cat minimum-arity divergence against the supported helper contract.
   Activation: `d326b87ad6314e672fdf7722079b58ba5270fed1`.
-  Scope: Rust ordinary cat evaluation/dispatch; minimum Perl cat helper-precedence repair required by the shadowing acceptance; authored normal-entrypoint/carrier/effect/shadowing regressions and public teaching. Preserve existing receiver, valid scalar conversion and source provenance contracts.
+  Scope: Rust cat arity and Perl helper precedence. Exact scope in `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
   Verification tier: `focused`
   Focused checks: Current primary Rust CLI and Perl Get normal-edge controls; changed cat arity/effects/native/reconstructed/generated/emitted tests; direct scalar-text compatibility and required book/document/commit checks.
   Canonical trigger: Feature/cross-backend admission and final clean push; existing documented helper repair changes no public signature, generated format or shared gate.
   Claim verification: none: Authored correctness regressions against the current helper contract; no population, performance or completeness measurement.
-  Blocking reference defect: Shared normal example returns null with value_not_callable when a variable named cat exists, even before its assignment. Actual call_spec_handler_subst shows unary cat lowered to CodeblockRuntime::invoke while two-argument cat retains helper lowering. MethodLowering's value-only arity recognition falls through to codeblock-variable lowering before unsupported-helper handling. This violates existing governed-helper precedence and blocks the stated shadowing acceptance. Own the cat-only fallback guard here; do not broaden to other helpers or a maintenance audit.
+  Blocking reference defect: Unary `cat` falls into callable-variable lowering. Exact evidence in `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
   Dependencies: `.3`/`.4`/`.5`; coordinate public cat teaching with `.28.5`.
   Acceptance: Free `cat` arity, effects and reservation across native and generated routes. Exact scope in `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
   Historical intake: Exact probes in `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
-  Verification: Authored CLI RED; cat3/String4, emitted Rust1 and integrated Perl scalar-text13 PASS. Native/restored/generated/CLI cover arity/effects/shadowing. Canonical detail: docs/knowledge/rust-hash-separator-and-cat-arity-defects.md.
-  Verification limits: Initial Perl same-name callable fallback is genuinely RED; initial Rust xz miss control was corrected to zz. Broad Phase0 was stopped143 under rule22, with no PASS; full51.1 deferred.
+  Verification: RED and focused carrier proof in `docs/knowledge/rust-hash-separator-and-cat-arity-defects.md`.
+  Verification limits: Full gate deferred to .51.1. Exact outcomes in `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
   Outcome: Rust invalid free cat skips operands; Perl cat cannot fall into bound-variable invocation. Valid coercion/receiver/source contracts unchanged; shared book example recurs in existing CI selection.
   Commit: `SESSION-STARTUP-READING.51: align cat arity and helper precedence`.
   Exact checklist: `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
@@ -412,21 +412,46 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Aliases, custom names and variadic test pass.
   - [x] **LOCKSTEP** — Book replay and render pass.
 - ID: `SESSION-STARTUP-READING.56.3`
-  Status: `pending`
+  Status: `active`
   Goal: Close registry-reservation public teaching and recurring supported-route proof.
   Dependencies: .56.2, .56.4.
-  Acceptance: Reverify supported backends and native/reconstructed/generated/emitted routes, own additional
-    gaps, update public namespace examples and negative diagnostics, retain dated pre-repair controls,
-    and run the canonical public/cross-backend closeout. No broad registry parity claim before recurrence.
+  Acceptance: Shared carriers, recurring tests, public teaching and canonical closeout. Exact scope in `a6e5efd72:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.3.
+  Children: `.56.3.1` through `.56.3.4`
   Verification: `pending`
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.56.3.1`
+  Status: `done`
+  Activation: `a6e5efd724c230c7c2d1a91e9d99364e4cc8c005`.
+  Goal: Reject 15 audited reference names in Dart declarations.
+  Verification tier: `focused`
+  Focused checks: Native/restored validators, compile and CLI, callable controls, book.
+  Canonical trigger: .56.3 shared closeout.
+  Claim verification: none: Exact authored declaration cases.
+  Verification: CLI and test RED. CLI, parsed/restored tests, variadic suite, analysis and book pass.
+  Commit: `SESSION-STARTUP-READING.56.3.1: reserve reference function names in Dart`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Dart CLI admits reference names.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Validator checks Dart call names only.
+  - [x] **FIX** — Extend declaration reservations.
+  - [x] **ADDRESSED (verified)** — CLI and restored reproducers reject.
+  - [x] **NO REGRESSION** — Variadic and parameter controls pass.
+  - [x] **LOCKSTEP** — Book replay and render pass.
+- ID: `SESSION-STARTUP-READING.56.3.2`
+  Status: `pending`
+  Goal: Align Julia with the same reference reservations.
+- ID: `SESSION-STARTUP-READING.56.3.3`
+  Status: `pending`
+  Goal: Align Lua reservations on both ABIs.
+- ID: `SESSION-STARTUP-READING.56.3.4`
+  Status: `pending`
+  Goal: Replay Rust compiled and emitted registration through their public APIs.
 - ID: `SESSION-STARTUP-READING.56.4`
   Status: `done`
   Activation commit: `f71af0934b767c9790f13a859f39d3125b913f10`.
   Goal: Reject Perl `with` and `print_each` function names at registration.
   Priority: Before shared closeout .56.3. Can proceed while the host's heavy-build window is occupied.
-  Reproduction and impact: Perl Get accepts both declarations. `return(with())` yields null and `return(print_each())` raises diagnostic arity mismatch in place of the declared bodies. Exact source and valid built-in controls are in the reservation Knowledge card.
-  Acceptance: Preserve built-in contextual and diagnostic routing, reject definitions through public and reconstructed paths with the existing collision diagnostic, and keep both names within the shared authority checks. Preserve ordinary custom functions and parameter rules. Teach the actual scope in the book.
+  Reproduction and impact: Exact `with`/`print_each` observations in the reservation Knowledge card.
+  Acceptance: Reserve both names while preserving calls and parameters. Exact scope in `5fecb8afc:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .56.4.
   Verification tier: `focused`
   Focused checks: Public parser and descriptor registration, emitted-source refusal, typed/variadic collision controls, valid helper results and observed diagnostic events, book render.
   Canonical trigger: .56.3 supported-route closeout and the next push boundary.

@@ -259,7 +259,9 @@ void _checkFunctionRegistry(SpecFile spec) {
         "user function '$name' collides with lifecycle marker '$name'",
       );
     }
-    if (_isFunctionKeyword(name) || isKnownActionIrCallName(name)) {
+    if (_isFunctionKeyword(name) ||
+        isKnownActionIrCallName(name) ||
+        _referenceReservedUserFunctionNames.contains(name)) {
       throw SpecValidationException(
         "user function '$name' collides with built-in helper/control name '$name'",
       );
@@ -1072,6 +1074,26 @@ bool _isIdentifier(String value) {
 }
 
 bool _isFunctionKeyword(String name) => name == 'fn' || name == 'return';
+
+// These reference spellings reserve declaration names. The action-call
+// catalogue controls availability as a Dart helper.
+const _referenceReservedUserFunctionNames = <String>{
+  'CAPTURE',
+  'CAPTURE_IF',
+  '__array_value_filter_match',
+  '__array_value_filter_nonempty',
+  '__array_value_lowercase_each',
+  '__array_value_split_each',
+  '__array_value_trim_each',
+  '__array_value_uniq',
+  '__array_value_uppercase_each',
+  '_trace_runtime_mark_event',
+  'capture',
+  'capture_if',
+  'capture_take_slice',
+  'capture_take_slice_len',
+  'exit',
+};
 
 bool _isLifecycleMarkerName(String name) {
   return name == 'I' ||

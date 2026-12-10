@@ -1,6 +1,6 @@
 ---
 id: rust-user-function-helper-reservation-gap
-title: Rust registration now checks helper names against the Perl reference catalogues
+title: User-function reservations follow the Perl reference helper catalogues
 answers:
   - "can a Rust user function be named gap_text"
   - "can a Rust user function replace entry_slot"
@@ -10,8 +10,9 @@ answers:
   - "are helper names reserved as user function parameters"
   - "why does Perl reserve with and print_each as user function names"
   - "which task owns current helper name reservation drift"
+  - "which reference helper names were missing from Dart Julia and Lua registration"
 date: 2026-12-10
-status: focused Rust repair verified in .56.2; shared carrier verification in .56.3
+status: focused Rust and Dart repairs verified; Julia, Lua and compiled-carrier verification are owned separately
 tags: [rust, perl, user-functions, registry, helpers, gap-capture, defect]
 evidence: "SESSION-STARTUP-READING.56.1 at activation 7eaded6062a3da56e62562ac4107d7fee53cf7a5; public Perl Get and cached Rust CLI before repair; rust/linkedspec-core/src/validation.rs check_function_registry/is_known_actionir_call_name; perl/LinkedSpec/UserFunctionRegistry.pm _validate_function_name/_known_actionir_call_name and perl/LinkedSpec/ActionIR/MethodLowering.pm _actionir_ast_known_value_call_method."
 reverify: "Run the managed public comparison and the fixed declaration controls below. Build the exact candidate with bash tools/run_cargo_local.sh build --manifest-path rust/Cargo.toml --locked --offline -p linkedspec-runtime --bin linkedspec-rust."
@@ -135,6 +136,26 @@ declarations at compilation, including traced `gap_text` and `entry_slot`.
 Valid custom functions, a `trim` parameter and the selected variadic runtime
 case pass. `.56.3` owns shared runtime and generated-carrier verification,
 including already compiled inputs.
+
+## Reference reservations on Dart, Julia and Lua
+
+The December 10 follow-up checked the same Perl catalogues against each
+backend's name predicate. Dart, Julia and Lua reserve `gap_text`, `entry_slot`,
+`capture_from_rule_start`, `with`, `print_each` and `trim`. Their catalogues
+all omitted these reference names:
+
+```text
+CAPTURE CAPTURE_IF __array_value_filter_match __array_value_filter_nonempty
+__array_value_lowercase_each __array_value_split_each __array_value_trim_each
+__array_value_uniq __array_value_uppercase_each _trace_runtime_mark_event
+capture capture_if capture_take_slice capture_take_slice_len exit
+```
+
+The pre-repair Dart CLI compiled all these declarations in a spec whose normal
+entry returns `42`. `.56.3.1` adds the reservations to Dart's declaration validator.
+Native and restored `SpecFile` cases reject the exact names. The action-call
+catalogue still governs helper availability, and a parameter may use a helper
+spelling. `.56.3.2` and `.56.3.3` own the Julia and Lua declaration checks.
 
 Exact managed comparison:
 

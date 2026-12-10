@@ -31,6 +31,40 @@ Object? _expectedFixtureValue() {
 }
 
 void main() {
+  test('reserves reference helper names in function declarations', () {
+    for (final name in [
+      'CAPTURE',
+      'CAPTURE_IF',
+      '__array_value_filter_match',
+      '__array_value_filter_nonempty',
+      '__array_value_lowercase_each',
+      '__array_value_split_each',
+      '__array_value_trim_each',
+      '__array_value_uniq',
+      '__array_value_uppercase_each',
+      '_trace_runtime_mark_event',
+      'capture',
+      'capture_if',
+      'capture_take_slice',
+      'capture_take_slice_len',
+      'exit',
+    ]) {
+      final parsed = parseSpecWithStagedUserFunctionDefinitions(
+        'fn $name() { return(42) }\nTop::\n /x/\n',
+      );
+      final restored = SpecFile.fromJson(parsed.toJson());
+      final collision = throwsA(
+        isA<SpecValidationException>().having(
+          (error) => error.message,
+          'message',
+          "user function '$name' collides with built-in helper/control name '$name'",
+        ),
+      );
+      expect(() => validateSpec(parsed), collision, reason: name);
+      expect(() => compileSpec(restored), collision, reason: name);
+    }
+  });
+
   test('definition shell emits exact v1 and v2 signature unions', () {
     final nodes = parseUserFunctionDefinitionAsts(_fixtureSource());
     expect(nodes, hasLength(3));
