@@ -925,19 +925,22 @@ array, harray, or codeblock argument makes the result null. The shared
 numeric controls render `-0.0` as `0`, `1.0` as `1`, and `1.25` as `1.25`.
 `concat` is a retired spelling.
 
-Large and small finite numbers currently produce different text across
-runtimes. These examples pass a number and an empty string to `cat`.
+The shared target for finite numbers is plain decimal with the significant
+digits needed to recover the numeric value. Perl now follows this rule for
+the examples below. Several runtimes still use exponent notation for the
+small fraction.
 
 | Runtime | `cat(100000000000000000000.0, "")` | `cat(0.0000001, "")` |
 | --- | --- | --- |
-| Perl | `1e+20` | `1e-07` |
+| Perl | `100000000000000000000` | `0.0000001` |
 | Rust | `100000000000000000000` | `0.0000001` |
 | Dart | `100000000000000000000` | `1e-7` |
 | Julia | `100000000000000000000` | `1.0e-7` |
 | PUC Lua and LuaJIT | `100000000000000000000` | `1e-07` |
 
-A string fragment keeps its written digits across all six runtime routes.
-For example, `cat("100000000000000000000", "")` returns that exact string.
+Perl also returns `"1.0000000000000002"` from
+`cat(1.0000000000000002, "")`. `cat("-0", "/", "1e+20")` yields the
+literal string `"-0/1e+20"`. An exponent in a String fragment is ordinary text.
 
 Free `cat(...)` requires at least two fragments. `cat()` and `cat("a")` return null without evaluating
 operands or adding a runtime diagnostic. A valid call evaluates every operand once, from left to right,

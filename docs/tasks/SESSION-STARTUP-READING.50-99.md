@@ -11,27 +11,10 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification tier: `focused`
   Focused checks: Public Rust CLI plus Perl Get/call_spec_handler_subst RED/GREEN; both Rust block parser modes, exact AST/scalar spans, full core tests, affected runtime integration and native/reconstructed/generated/emitted carriers; book examples/render, Knowledge/history/memory and all doctrines.
   Canonical trigger: Final clean push boundary; this leaf repairs the existing colon-key contract without changing a neutral contract or generated format.
-  Director continuity (September24): Remote main is reverified at a8d34c845; all three SEMULITH reports have published remedies (LS-002 uses the opt-in document entry). The director will notify ARCHOGEN only after LS-004 is verified fixed. No external message or new push is authorized by this status discussion.
-  Probe boundary: Exclude set(clé,...) from portable success evidence: uniform_binding_contract.json fixes binding names to ASCII identifiers. Raw Perl lowering retains that unsupported call and runtime_ctx_ref attributes its failure; exact output is retained in .linkedspec-data/scratch/hash-colon50/perl-unsupported-name.stdout. Unicode key values use supported ASCII bindings, quoted keys and computed expressions instead; no identifier expansion is admitted.
-  Verification: Core RED4 becomes full core GREEN258; selected runtime226 (source2, hash-key1 covering13x2, integration197, punctuation5, symbol5, binding16), keyword-policy1 and emitted-book1 pass. The final compact/emitted2 rerun passes after unnecessary-mut cleanup, with no first-party warning. Perl shared book26 and public13 exact RED/GREEN pairs pass, including a final replay after Cargo refreshed the CLI to a2058123. Book render/exact source-result extraction, neutral cursor/binding, formatting and task metadata pass. Checkpoints .50-hash-separator.json and .50-verification.json retain exact sources, both correct post-fix binaries, commands, source/log hashes and proof scope. Normal memory/Knowledge/history/doctrine checks govern landing.
-  Acceptance: Distinguish the single hash-pair colon from supported identifier/namespace syntax without
-    requiring whitespace before the separator. Preserve evaluated dynamic keys and literal quoted keys;
-    cover spaced/compact, parenthesized/computed, nested and Unicode key expressions, namespace and keyword
-    negative controls, and exact AST/source spans. Verify parser/native and supported reconstructed/generated
-    routes, with independent Perl lowering/portable authority. Add recurrence and accurate book examples.
-    Coordinate .45 so invalid source rejects while these valid key forms retain their initializer.
-  Historical verification (September7): six asserted managed Rust CLI/Perl Toolbox lowering controls show
-    spaced and left-space bare keys, compact quoted keys, and compact two-argument computed keys returning
-    {"a":7} on Rust. Bare key:7 and key: 7 instead return null with expected-colon warnings at positions
-    23/24, despite compile:ok/invoke:ok. Perl lowers all six without an unsupported marker. parse_name
-    consumes the colon as an identifier character before parse_hash_literal expects its separator.
+  Acceptance: Keep compact hash separators distinct from namespace syntax, with exact dynamic key and source behavior across carriers.
+  Verification: Core RED4, full core258 and runtime226 PASS. Public paired13 and Perl book26 pass.
+  Exact scope, probes and checklist: `4631568ab:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .50.
   Commit: `SESSION-STARTUP-READING.50 - preserve compact hash-key separators`
-  - [x] **REPRODUCE / ISSUE** — Public Rust trace rejects five of13 unchanged sources before repair; Perl Get/call_spec_handler_subst accepts all13 with correct values and no context error.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — parse_name consumed the isolated separator; both parser modes and exact namespace/keyword/retired-syntax controls delimit the fix.
-  - [x] **FIX** — Stop at isolated colons while retaining namespace-style colon runs and evaluated-key semantics.
-  - [x] **ADDRESSED (verified)** — Exact AST/source/scalar spans, native/reconstructed/generated13x2 and independently emitted shared book values pass; initial and final public binaries agree.
-  - [x] **NO REGRESSION** — Full core258, selected runtime226, keyword policy and neutral cursor/binding checks pass. No Perl production change; reference book26 passes and activation retains canonical Phase0 1033.
-  - [x] **LOCKSTEP** — One included book source is consumed by Perl/Rust tests; current Knowledge/roadmap/live pointers reflect .50 completion, immediate .88 and subsequent containment .16 before .51.
 - ID: `SESSION-STARTUP-READING.51`
   Status: `done`
   Goal: Reconcile and repair Rust cat minimum-arity divergence against the supported helper contract.
@@ -316,7 +299,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     decimal text but its numeric examples are only -0.0, 1.0 and 1.25; it does not establish this magnitude.
     Current Rust to_scalar_text formats finite f64 directly, while Perl cat lowering stringifies the host value.
     Julia .1.17 adds decimal-literal cat(100000000000000000000.0, "") as full decimal versus Perl scientific text; exact paired controls remain in docs/knowledge/julia-large-number-and-slice-boundaries.md. Julia .2.9 separately owns numeric value preservation.
-  Children: .55.2.1 current public evidence, .55.2.2 selected contract and implementation.
+  Children: .55.2.1 evidence, .55.2.2 decision and Perl, .55.2.3 Lua, .55.2.4 Dart, .55.2.5 Julia.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.55.2.1`
   Status: `done`
@@ -330,9 +313,38 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: All six routes exit zero. Large and small spellings diverge. Perl contract 13 PASS. Rust uses cached CLI. Direct choice requested.
   Commit: `SESSION-STARTUP-READING.55.2.1: document finite-number text differences`.
 - ID: `SESSION-STARTUP-READING.55.2.2`
+  Status: `done`
+  Activation commit: `b35a7f8c4abeebd8e8531c97d209b91667d3e413`.
+  Goal: Record the director's plain-decimal choice and align Perl's `cat` routes.
+  Acceptance: Freeze exact numeric examples. Render finite numbers without exponents, preserve shortest stable significant digits, and pass String fragments through unchanged. Preserve arity, null/aggregate rejection and evaluation order through ordinary, receiver, deferred and emitted paths.
+  Verification tier: `focused`
+  Focused checks: Native, emitted and deferred Perl scalar-text fixtures and book examples; Rust supplies dated comparison evidence.
+  Canonical trigger: .55.3 shared fixture and all-runtime closeout.
+  Claim verification: none: Exact authored numeric and String assertions.
+  Verification: Native and emitted scalar results RED before repair. Perl scalar, ActionIR and generated-source suites, four Phase 0 lowering assertions and fresh book examples pass.
+  Commit: `SESSION-STARTUP-READING.55.2.2: render finite Perl cat fragments in plain decimal`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get emits exponents, loses digits and rewrites quoted zero fragments.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The lowerer and deferred runtime stringify the host scalar before checking its kind.
+  - [x] **FIX** — Shared typed converter finds short round-trip text and writes it in plain decimal.
+  - [x] **ADDRESSED (verified)** — Native, emitted, receiver and deferred text agree on fixed values.
+  - [x] **NO REGRESSION** — Native integer text, signed zero, non-text and arity pass.
+  - [x] **LOCKSTEP** — ADR0145 and tested book examples record the rule and remaining rollout.
+- ID: `SESSION-STARTUP-READING.55.2.3`
   Status: `pending`
-  Goal: Implement the director's December 10 choice of plain decimal for every finite number in `cat`.
-  Acceptance: Freeze exact examples, then align affected backends through owned slices. Preserve numeric values, existing text controls and arity.
+  Goal: Align Lua `cat` plain-decimal output on both ABIs.
+  Evidence: Both Lua ABIs render the small example as `1e-07`.
+  Acceptance: Preserve String and numeric kinds, correct floating formatting on both ABIs and cover normal and deferred `cat`.
+- ID: `SESSION-STARTUP-READING.55.2.4`
+  Status: `pending`
+  Goal: Align Dart `cat` plain-decimal output.
+  Evidence: Dart renders the small example as `1e-7`.
+  Acceptance: Preserve shortest digits and String fragments, and keep numeric JSON output separate.
+- ID: `SESSION-STARTUP-READING.55.2.5`
+  Status: `pending`
+  Goal: Align Julia `cat` plain-decimal output.
+  Evidence: Julia renders the small example as `1.0e-7`.
+  Acceptance: Preserve shortest digits, signed zero, numeric kinds and ordinary/deferred/receiver routes.
 - ID: `SESSION-STARTUP-READING.55.3`
   Status: `pending`
   Goal: Close large-number public guidance and recurring parity after value/spelling repairs.

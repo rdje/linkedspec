@@ -36986,9 +36986,10 @@ subtest 'emit_context_lowers_concat_value_helpers' => sub {
     plan tests => 4;
     require LinkedSpec::RuleIR::EmitContext;
 
+    my $lowered_cat = q{do { my @__ls_cat_parts = (do { my $__ls_lower = do { my $__ls_trim = $raw_name; if (defined($__ls_trim)) { $__ls_trim =~ s/^\s+|\s+$//g; } $__ls_trim }; defined($__ls_lower) ? LinkedSpec::UnicodeCaseMapping::lowercase($__ls_lower) : $__ls_lower }, "_", $stage); LinkedSpec::ScalarText::concatenate(@__ls_cat_parts) }};
     is(
         LinkedSpec::RuleIR::EmitContext::_lower_method_value_expr('cat(lowercase(trim(raw_name)), "_", stage)'),
-        q{do { my @__ls_cat_parts = (do { my $__ls_lower = do { my $__ls_trim = $raw_name; if (defined($__ls_trim)) { $__ls_trim =~ s/^\s+|\s+$//g; } $__ls_trim }; defined($__ls_lower) ? LinkedSpec::UnicodeCaseMapping::lowercase($__ls_lower) : $__ls_lower }, "_", $stage); my $__ls_cat_ok = 1; for my $__ls_cat_part (@__ls_cat_parts) { if (!defined($__ls_cat_part)) { $__ls_cat_ok = 0; last; } if (ref($__ls_cat_part)) { if (ref($__ls_cat_part) eq 'JSON::PP::Boolean') { $__ls_cat_part = $__ls_cat_part ? '1' : '0'; } else { $__ls_cat_ok = 0; last; } } else { $__ls_cat_part = "$__ls_cat_part"; $__ls_cat_part = '0' if $__ls_cat_part =~ /\A-0(?:\.0+)?\z/; } } $__ls_cat_ok ? join('', @__ls_cat_parts) : undef }},
+        $lowered_cat,
         'cat(...) lowers normalized scalar fragments into one guarded pure scalar expression'
     );
     is(
@@ -37001,7 +37002,8 @@ subtest 'emit_context_lowers_concat_value_helpers' => sub {
     );
     is(
         LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('str_eq(cat(lowercase(trim(raw_name)), "_", stage), "node_init")'),
-        q{do { my $__ls_str_cmp_lhs = do { my @__ls_cat_parts = (do { my $__ls_lower = do { my $__ls_trim = $raw_name; if (defined($__ls_trim)) { $__ls_trim =~ s/^\s+|\s+$//g; } $__ls_trim }; defined($__ls_lower) ? LinkedSpec::UnicodeCaseMapping::lowercase($__ls_lower) : $__ls_lower }, "_", $stage); my $__ls_cat_ok = 1; for my $__ls_cat_part (@__ls_cat_parts) { if (!defined($__ls_cat_part)) { $__ls_cat_ok = 0; last; } if (ref($__ls_cat_part)) { if (ref($__ls_cat_part) eq 'JSON::PP::Boolean') { $__ls_cat_part = $__ls_cat_part ? '1' : '0'; } else { $__ls_cat_ok = 0; last; } } else { $__ls_cat_part = "$__ls_cat_part"; $__ls_cat_part = '0' if $__ls_cat_part =~ /\A-0(?:\.0+)?\z/; } } $__ls_cat_ok ? join('', @__ls_cat_parts) : undef }; my $__ls_str_cmp_rhs = "node_init"; ($__ls_str_cmp_lhs eq $__ls_str_cmp_rhs) ? 1 : 0 }},
+        'do { my $__ls_str_cmp_lhs = ' . $lowered_cat
+            . '; my $__ls_str_cmp_rhs = "node_init"; ($__ls_str_cmp_lhs eq $__ls_str_cmp_rhs) ? 1 : 0 }',
         'cat(...) composes inside flow comparisons over normalized scalar expressions'
     );
     is(

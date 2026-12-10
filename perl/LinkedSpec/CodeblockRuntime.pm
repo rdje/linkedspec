@@ -12,6 +12,7 @@ use LinkedSpec::RuntimeLogical ();
 use LinkedSpec::BindingRuntime ();
 use LinkedSpec::CallableContract ();
 use LinkedSpec::Numeric ();
+use LinkedSpec::ScalarText ();
 
 # Execute version-1 callable-codeblock records as typed data. Generated handlers
 # provide explicit references to caller working slots; this module never captures
@@ -562,9 +563,7 @@ sub _eval_call {
  # Governed helpers retain precedence over same-named codeblock variables.
  if ($name eq 'cat') {
   _error('unknown_helper', name => $name) if @values < 2;
-  my @parts = map { _scalar_text($_) } @values;
-  return undef if grep { !defined($_) } @parts;
-  return join('', @parts)
+  return LinkedSpec::ScalarText::concatenate(@values)
  }
  if ($name eq 'length') {
   _error('unknown_helper', name => $name) unless @values == 1;
@@ -726,8 +725,7 @@ sub _eval_fluent_chain {
    next;
   }
   if ($method eq 'cat') {
-   my @parts = map { _scalar_text($_) } ($value, @args);
-   $value = grep({ !defined($_) } @parts) ? undef : join('', @parts);
+   $value = LinkedSpec::ScalarText::concatenate($value, @args);
    next;
   }
   _error('unknown_helper', name => $method)

@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — share plain-decimal conversion between Perl `cat` routes
+
+ADR0145 records the director's plain-decimal choice. Emitted actions and
+deferred calls use one typed converter. A power-of-two fixture distinguishes
+the nearest decimal from an adjacent candidate at the shortest precision.
+Exact integer, signed zero, quoted text and binary64 extremes pass. Lua,
+Dart and Julia rollout and composed verification have separate owners.
+
 ## 2026-12-10 — keep Lua child context separate from the single-choice result
 
 The match attempt records whether the selected action had a body.

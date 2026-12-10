@@ -7,6 +7,7 @@ use Test::More;
 use File::Basename qw(dirname);
 use File::Spec;
 use JSON::PP ();
+use POSIX ();
 
 BEGIN {
  my $repo_root = File::Spec->rel2abs(File::Spec->catdir(dirname(__FILE__), '..'));
@@ -14,6 +15,7 @@ BEGIN {
 }
 
 use LinkedSpec;
+use LinkedSpec::ScalarText ();
 
 my $repo_root = File::Spec->rel2abs(File::Spec->catdir(dirname(__FILE__), '..'));
 my $contract_path = File::Spec->catfile(
@@ -61,5 +63,53 @@ my $collision_parser = LinkedSpec::Get(\$collision, runtime_ctx_ref => \%collisi
 ok(ref($collision_parser) ne 'CODE', 'user functions cannot replace the builtin cat helper');
 like($collision_ctx{last_error}{detail}, qr/collides with built-in helper\/control name 'cat'/,
  'cat function collision retains its registry diagnostic');
+
+subtest 'finite numeric fragments use shortest plain decimal on every Perl route' => sub {
+ my $source = <<'SPEC';
+Top::
+ /x/ -> Done {
+   small = 0.0000001;
+   deferred = {|| return(cat(0.0000001, "!")) };
+   return([
+     cat(100000000000000000000.0, ""),
+     cat(-100000000000000000000.0, ""),
+     small.cat("!"),
+     cat(1.0000000000000002, ""),
+     cat(num_div(1, 16777216), ""),
+     cat(1000000000000000100.0, ""),
+     cat(-0.0, ""),
+     cat("-0", "", "-0.0", "1e+20"),
+     deferred()
+   ])
+ }
+Done::
+ /x/
+SPEC
+ my $expected = [
+  '100000000000000000000', '-100000000000000000000', '0.0000001!',
+  '1.0000000000000002', '0.00000005960464477539063', '1000000000000000100',
+  '0', '-0-0.01e+20', '0.0000001!',
+ ];
+ my $native = LinkedSpec::Get(\$source);
+ ok(ref($native) eq 'CODE', 'native source compiles');
+ my $native_input = 'xx';
+ is_deeply(ref($native) eq 'CODE' ? $native->(\$native_input) : undef, $expected,
+  'native free, receiver and deferred text');
+ my $emitted = LinkedSpec::emit_generated_source(\$source, source_identity => 'finite-decimal-cat.spec');
+ my $loaded = eval "package ScalarTextDecimalProbe; $emitted; 1;";
+ ok($loaded, 'standalone source loads') or diag($@);
+ my $emitted_input = 'xx';
+ is_deeply($loaded ? ScalarTextDecimalProbe::Execute(\$emitted_input) : undef, $expected,
+  'standalone free, receiver and deferred text');
+
+ my $smallest = POSIX::strtod('5e-324');
+ my $largest = POSIX::strtod('1.7976931348623157e308');
+ is(LinkedSpec::ScalarText::concatenate($smallest, ''), '0.' . ('0' x 323) . '5',
+  'the smallest positive binary64 has a plain-decimal spelling');
+ is(LinkedSpec::ScalarText::concatenate($largest, ''), '17976931348623157' . ('0' x 292),
+  'the largest finite binary64 has a plain-decimal spelling');
+ is(LinkedSpec::ScalarText::concatenate(9007199254740993, ''), '9007199254740993',
+  'an exact native integer keeps digits beyond binary64 integer precision');
+};
 
 done_testing;

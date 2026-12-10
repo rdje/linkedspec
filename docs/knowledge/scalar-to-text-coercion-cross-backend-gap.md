@@ -8,6 +8,8 @@ answers:
   - what task closed scalar string coercion parity
   - is concat still an alias for cat
   - how do runtimes spell large numbers and small fractions through cat
+  - how does Perl retain shortest plain decimal digits in cat
+  - why are quoted negative-zero fragments preserved in cat
 date: 2026-11-20
 status: current
 tags: [scalar, string, coercion, cat, perl, rust, dart, julia, lua, parity]
@@ -37,10 +39,9 @@ SESSION-STARTUP-READING.51 now repairs the former with focused ordinary-entrypoi
 checks: zero/unary cat returns null without operand effects, and Perl preserves
 helper precedence over a same-named variable. Normal CLI/native/reconstructed/
 generated/emitted tests share examples/cat-arity.spec; full admission is separate.
-Two-argument `cat(100000000000000000000, "")` still has the separately owned
-Rust/full-decimal versus Perl/exponent spelling gap (`.55.2`). That requires
-reference-policy reconciliation before changing the frozen authority. Neither
-bounded fixture parity nor the cat arity repair closes it. Commands and limits:
+The original two-argument `cat(100000000000000000000, "")` probe exposed the
+separately owned Rust/full-decimal versus Perl/exponent spelling gap (`.55.2`).
+Commands and limits:
 [[rust-hash-separator-and-cat-arity-defects]], [[rust-large-number-conversion-defect]].
 
 `cat` is the current helper name. The old `concat` spelling remains retired and is not an alias.
@@ -80,10 +81,18 @@ Pass the same specimen to each standard CLI wrapper with `--spec-file`
 and `--input x`. Use the project-managed Perl, Dart, Julia and Lua
 wrappers. Use the existing Rust CLI when rechecking this recorded epoch.
 
-ADR 0028 specifies shortest stable decimal text. The fixture fixes
-signed zero, ordinary integral text, and `1.25`. Exponent use and spelling
-remain open.
-Startup .55.2 awaits the director's choice between plain decimal and
-shortest round-trip text with normalized exponents. .55.2.2 owns the
-resulting contract and implementation. This evidence covers strings
-returned by `cat`, with numeric value transport owned separately by .55.1.
+The director selected plain decimal in `cat` on December 10.
+[ADR0145](../decisions/0145-plain-decimal-cat-numeric-fragments.md) records
+the rule alongside ADR0028's scalar kind contract. Before the Perl repair,
+`cat(1.0000000000000002, "")` returned `"1"` and
+`cat("-0", "", "-0.0", "1e+20")` returned `"001e+20"`.
+
+Perl now delegates generated actions and deferred calls to
+`LinkedSpec::ScalarText::concatenate`. The helper checks scalar flags before
+formatting, preserves authored text and exact native integers, and expands
+finite floating values after finding a shortest round-trip candidate.
+`num_div(1, 16777216)` exercises the alternate decimal at an asymmetric
+rounding interval. The fixed Perl cases also cover the minimum subnormal and
+maximum finite binary64 values. The previous Lua, Dart and Julia results
+remain recorded above and have separate repair leaves. Numeric JSON value
+transport remains owned by `.55.1`, and shared text proof by `.55.3`.

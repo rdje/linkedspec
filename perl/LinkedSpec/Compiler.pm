@@ -148,6 +148,7 @@ sub _generated_source_preamble {
   . "use LinkedSpec::RuntimeDiagnosticOutput ();\n"
   . "use LinkedSpec::RuntimeSemanticObservation ();\n"
   . "use LinkedSpec::Numeric ();\n"
+  . "use LinkedSpec::ScalarText ();\n"
   . "use LinkedSpec::UnicodeCaseMapping ();\n"
   . "use LinkedSpec::RecognitionTransactionRuntime ();\n"
   . "use LinkedSpec::InterMatchGapRuntime ();\n"

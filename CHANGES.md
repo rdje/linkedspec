@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — render finite Perl `cat` fragments in plain decimal
+
+Perl preserves shortest numeric text and omits exponents in `cat`.
+Quoted strings keep their characters, including `"-0"` and `"1e+20"`.
+
 ## 2026-12-10 — return null after empty Lua single-choice action dispatch
 
 Lua 5.4 and LuaJIT preserve the child's match and cursor while an empty
