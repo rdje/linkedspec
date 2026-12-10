@@ -9,7 +9,7 @@ use Digest::SHA qw(sha256_hex);
 use Encode qw(encode_utf8);
 use File::Spec ();
 use JSON::PP ();
-use Scalar::Util qw(refaddr);
+use Scalar::Util qw(refaddr weaken);
 use Test::More;
 
 use LinkedSpec ();
@@ -1458,6 +1458,74 @@ subtest 'recursive scheduling is breadth-first with one shared authority' => sub
  is($output->{resources}{remaining_steps}, 6, 'the shared step budget does not reset at a new depth');
  is($output->{ast}{nodes}[0]{child}{text}, 'a', 'the first depth-two result stitches at its final path');
  is($output->{ast}{nodes}[1]{child}{text}, 'b', 'the second depth-two result stitches at its final path');
+};
+
+subtest 'retired marker addresses do not suppress new recursive work' => sub {
+ my $job_count = 24;
+ for my $retain (0, 1) {
+  my (@lengths, @depths, @returned_markers, @retained, @identity_slots);
+  my $recycled = 0;
+  my $authority = build_enrichment_authority(
+   executor => sub {
+    my ($request) = @_;
+    my $length = length($request->{text});
+    push @lengths, $length;
+    push @depths, scalar @{$request->{stage_chain}};
+    return 'done' if $length == 1;
+
+    my $marker = make_inert_marker(text => 'a' x ($length - 1));
+    push @returned_markers, $marker;
+    weaken($returned_markers[-1]);
+    push @retained, $marker if $retain;
+    return $marker;
+   },
+  );
+
+  my $output;
+  {
+   # The model assigns a new slot only when a marker's weak reference clears.
+   no warnings qw(once redefine);
+   local *LinkedSpec::StagedASTEnrichment::refaddr = sub {
+    my ($object) = @_;
+    my $address = refaddr($object);
+    return $address unless LinkedSpec::StagedParseJob::is_marker($object);
+    for my $slot (0 .. $#identity_slots) {
+     return $slot + 1 if defined($identity_slots[$slot]) && refaddr($identity_slots[$slot]) == $address;
+    }
+    my $slot = 0;
+    ++$slot while $slot < @identity_slots && defined $identity_slots[$slot];
+    ++$recycled if $slot < @identity_slots;
+    $identity_slots[$slot] = $object;
+    weaken($identity_slots[$slot]);
+    return $slot + 1;
+   };
+   $output = $authority->enrich_recursively(
+    { payload => make_inert_marker(text => 'a' x $job_count) },
+    recursive_args(max_depth => $job_count + 1),
+   );
+  }
+
+  my $label = $retain ? 'retained controls' : 'retired address reuse';
+  is_deeply(\@lengths, [reverse 1 .. $job_count], "$label executes every decreasing payload");
+  is_deeply(\@depths, [1 .. $job_count], "$label keeps complete recursive lineage");
+  is($output->{resources}{total_calls}, $job_count, "$label charges each callback once");
+  is($output->{ast}{payload}, 'done', "$label stitches the final result");
+  is(scalar(grep { defined } @returned_markers), $retain ? $job_count - 1 : 0,
+   "$label preserves the caller's ownership of returned markers");
+  if ($retain) {
+   is($recycled, 0, 'live marker identities remain distinct');
+  } else {
+   cmp_ok($recycled, '>', 0, 'the model reuses at least one retired marker address');
+  }
+ }
+};
+
+subtest 'returning the same live processed marker leaves it inert' => sub {
+ my $marker = make_inert_marker(text => 'abc');
+ my $authority = build_enrichment_authority(executor => sub { return $marker });
+ my $output = $authority->enrich_recursively({ payload => $marker }, recursive_args());
+ is($output->{resources}{total_calls}, 1, 'a live marker is processed once');
+ is(refaddr($output->{ast}{payload}), refaddr($marker), 'the intentional marker remains in the result');
 };
 
 subtest 'payload identity includes exact text and full typed provenance' => sub {

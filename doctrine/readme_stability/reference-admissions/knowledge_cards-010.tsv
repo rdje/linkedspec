@@ -22,7 +22,7 @@ docs/knowledge/perl-staged-ast-enrichment-dormant-red.md	TYPE-REFERENCE-BOOK.1.2
 docs/knowledge/perl-staged-ast-enrichment-marker-provenance.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	734c7ff49c4151832b2068a574d42e26be7a2b016c3326a6b168c42760a868ec
 docs/knowledge/perl-staged-ast-enrichment-recursive-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4c2c8f7576879183f76992fe04866efd566be5d3eb6830dfb725677fdb0a1add
 docs/knowledge/perl-staged-diagnostic-hard-caps.md	DART-STARTUP-READING.2.17.3	181d8c15afa62577c812f80d5a375510e1071aadef69fab1556617caf629d8bf
-docs/knowledge/perl-staged-marker-retired-identity-risk.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	75ff9ad2cf164bfc1e85b73118b589e7fb13cbd6826f3d44eb004369d0796279
+docs/knowledge/perl-staged-marker-retired-identity-risk.md	SESSION-STARTUP-READING.44.1	faecda859842548c46716d828c17665cbc5d000469e10bccea33a19bda8b4d8e
 docs/knowledge/perl-string-predicate-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	854a040955aac53e6136ccf4d6cfbc86dc5776a3731d850320b4cdf427e7d7c0
 docs/knowledge/perl-switch-callable-literal-gap.md	DART-STARTUP-READING.2.1.4	8e4796663bf6d5c822045cd7fdb16dfe61b0182edf19317d698e79f5f7a568ae
 docs/knowledge/perl-trace-wrapper-source-observation-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	025b0939c814b4935a34c50d221aef5f9f8a4194d55b4e63334eb750d513873c

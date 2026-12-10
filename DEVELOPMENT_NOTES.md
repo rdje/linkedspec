@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — bound Perl staged marker identity to object lifetime
+
+Weak processed-marker references expire when their objects retire. The
+scheduler carries only the just-settled depth's lineage into discovery.
+The recorded public address-reuse model completes all 24 callbacks and
+releases every unretained output marker. Five fixture assertions fail on
+the old scheduler. All 184 focused groups pass after the change, with
+same-live-marker, retained and diagnostic controls. .44.2 retains composed proof.
+
 ## 2026-12-10 — separate lifecycle spans from Perl edge matching
 
 Edge matching gets a source view with parsed lifecycle ranges blanked

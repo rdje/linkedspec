@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `1287a5538fd036f43966d066c8477a5a6099fda5` — clean activation for edge sources beside lifecycle members.
-- latest_completed_leaf: `SESSION-STARTUP-READING.43.4`, subject `SESSION-STARTUP-READING.43.4: retain edge sources beside lifecycle members`.
-- active_work_unit: `SESSION-STARTUP-READING.44` owns recursive staged marker identity.
+- activation_commit: `f317a7f137f9239d64ff53a1da390bdc76f63233` — clean activation for Perl staged marker lifetime.
+- latest_completed_leaf: `SESSION-STARTUP-READING.44.1`, subject `SESSION-STARTUP-READING.44.1: preserve live recursive staged marker identities`.
+- active_work_unit: `SESSION-STARTUP-READING.55.2` owns finite-number text parity.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Recheck the staged marker's lifetime and identity through the existing recycling control and split .44 into a bounded implementation slice. .26.5 and .22.3 retain canonical proof. .80.2.1 awaits RGX. .2.16.11.3.3 awaits direct confirmation before lifecycle .27.3.
+- next_action: Read the finite-number text authority and recheck the decimal/exponent controls for .55.2. .44.2, .26.5 and .22.3 retain composed proof. .80.2.1 awaits RGX. .2.16.11.3.3 awaits direct confirmation before lifecycle .27.3.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

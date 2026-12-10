@@ -15,7 +15,7 @@ use Digest::SHA qw(sha256_hex);
 use Encode qw(encode_utf8);
 use Hash::Util ();
 use JSON::PP ();
-use Scalar::Util qw(blessed refaddr);
+use Scalar::Util qw(blessed refaddr weaken);
 use LinkedSpec::StagedParseJob ();
 
 my %STATE_BY_ADDRESS;
@@ -159,7 +159,7 @@ sub enrich_recursively {
  my $invocation = _validated_recursive_invocation(\%args, $common);
  my $working = _clone_ast($ast);
  my %processed_marker;
- my %lineage_by_marker;
+ my $lineage_by_marker = {};
  my @sidecars;
  my @diagnostics;
  my $depth = 1;
@@ -168,7 +168,7 @@ sub enrich_recursively {
   my @all_discovered;
   _discover_current_depth($working, [], \@all_discovered);
   my @discovered = grep {
-   !$processed_marker{refaddr($_->{marker})}
+   !defined($processed_marker{refaddr($_->{marker})})
   } @all_discovered;
   last unless @discovered;
 
@@ -178,7 +178,7 @@ sub enrich_recursively {
    \@discovered,
    $common,
    $depth,
-   \%lineage_by_marker,
+   $lineage_by_marker,
    $invocation,
   );
   my $settled = _execute_depth(
@@ -189,9 +189,14 @@ sub enrich_recursively {
    \%processed_marker,
    $invocation,
   );
-  $processed_marker{refaddr($_->{marker})} = 1 for @$plans;
-  @lineage_by_marker{keys %{$settled->{lineage_by_marker}}}
-   = values %{$settled->{lineage_by_marker}};
+  for my $plan (@$plans) {
+   my $marker = $plan->{marker};
+   my $address = refaddr($marker);
+   # An address identifies the processed marker only while that object lives.
+   $processed_marker{$address} = $marker;
+   weaken($processed_marker{$address});
+  }
+  $lineage_by_marker = $settled->{lineage_by_marker};
   push @sidecars, map { _clone_plain($_->{sidecar}) } @$plans;
   push @diagnostics, @{$settled->{diagnostics}};
   ++$depth;
@@ -813,7 +818,7 @@ sub _collect_new_marker_lineage {
  my ($value, $chain, $processed_marker, $out) = @_;
  if (LinkedSpec::StagedParseJob::is_marker($value)) {
   my $address = refaddr($value);
-  return if $processed_marker->{$address};
+  return if defined($processed_marker->{$address});
   if (exists($out->{$address})) {
    _internal_error('one returned marker acquired conflicting recursive lineages')
     unless $JSON->encode($out->{$address}) eq $JSON->encode($chain);

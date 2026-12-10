@@ -6,10 +6,12 @@ answers:
   - "what proves the Perl staged marker address-reuse risk"
   - "which task makes recursive staged marker identity lifetime safe"
 date: 2026-09-06
-status: latent risk demonstrated by isolated identity substitution; native address reuse not reproduced
+status: Perl scheduler repaired with weak processed-marker references and depth-local lineage
 tags: [perl, staged-parsing, recursion, marker-identity, lifecycle, startup-reading]
 evidence: "SESSION-STARTUP-READING.3.2.46 at unchanged baseline baeb984e; 16 ordinary, four weak-reference, and four pooled native trials all finish 24 calls. Two isolated recycling trials stop at three calls with an inert marker; two held-marker controls finish 24. Repair owner SESSION-STARTUP-READING.44."
-reverify: "Run the four repository-managed controls below; distinguish actual refaddr observations from the isolated substitution."
+reverify:
+  - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/staged_ast_enrichment_perl_contract.t t/staged_diagnostic_byte_limits_perl.t"
+  - "Replay the historical controls below with observed native and modeled addresses recorded separately."
 ---
 
 The public Get parent emits one legal assignment-form parse_job marker. Its caller-frozen child callback
@@ -50,6 +52,25 @@ supported carriers. Other backends have not been inspected for this risk. Passin
 checks and current 9/9 staged admission do not close this separately identified assumption.
 See [[perl-staged-ast-enrichment-recursive-authority]] and
 [[perl-staged-ast-enrichment-carriers-admission]].
+
+## December 10 repair
+
+Startup .44.1 reproduced the public three-callback exit under the
+recycling model at `f317a7f13`. The scheduler now keeps weak references
+for processed markers and replaces the lineage map after each depth
+settles. A retired reference clears and a distinct new marker can queue
+at the same address. Returning the same live marker still leaves it inert.
+The focused regression checks decreasing payloads, complete lineage,
+resource charges, final stitching, weak lifetime and retained controls.
+The public model finishes all 24 callbacks and releases every unretained
+marker after the repair. Native trials in the historical record observed
+no address reuse.
+
+Rust, Dart, Julia and Lua maintain a next-depth queue from settled child
+results in their respective staged-enrichment modules. The inspected
+loops do not retain Perl's address-keyed set across depths. This source
+census covers the identity mechanism. Startup .44.2 retains composed
+carrier verification.
 
 ## Exact controls
 

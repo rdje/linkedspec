@@ -574,14 +574,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: .27.3.
   Claim verification: none: Exact assertions.
   Acceptance: Preserve phase order, early exits and recognition.
-  Verification: 9 initial and 3 lone-hook REDs, then 50 passing groups.
+  Verification: `6e66704d9:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.5.
   Commit: `SESSION-STARTUP-READING.27.2.5: finalize lifecycle-only Perl Default rules`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get and emitted source omit hooks.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — No body variant selected.
-  - [x] **FIX** — Emit and validate authored phases.
-  - [x] **NO REGRESSION** — Native, fresh, traces and admission.
-  - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.6`
   Status: `done`
   Goal: Restore local matcher execution for Perl Default finalizers with zero edges.
@@ -591,14 +585,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: .27.3.
   Claim verification: none: Exact assertions.
   Acceptance: Preserve slot and entry identity, bindings and progress.
-  Verification: Seven initial REDs and one binding RED, then 59 passing groups.
+  Verification: `4d080d9b0:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.6.
   Commit: `SESSION-STARTUP-READING.27.2.6: scan Perl Default local regexes before E`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get emits no local selections.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Only the preamble was emitted.
-  - [x] **FIX** — Emit local scan and corresponding recognition flow.
-  - [x] **NO REGRESSION** — Native, fresh, bindings, progress and entry slots.
-  - [x] **LOCKSTEP** — Book and Knowledge.
 - ID: `SESSION-STARTUP-READING.27.2.7`
   Status: `done`
   Goal: Normalize entry-only Default fallthrough.
@@ -1580,25 +1568,35 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** Lifecycle book, Knowledge and roadmaps.
 
 - ID: `SESSION-STARTUP-READING.44`
-  Status: `pending`
+  Status: `active`
   Goal: Make recursive staged-marker identity safe across retired host-address reuse.
   Dependencies: `.3`/`.4`/`.5`.
-  Acceptance: Preserve the distinction between a live previously processed marker and a newly allocated
-    marker that could occupy its retired host address. Native ordinary/weak/pool controls currently finish
-    all 24 calls without reuse; they do not demonstrate a native failure. An isolated scheduler-refaddr
-    substitute that preserves every live identity and recycles only dead weak-reference slots stops after
-    three calls and returns an unprocessed marker without error; retained-marker controls finish all 24.
-    Audit marker identity lifetime and existing processed/lineage semantics, verify supported host behavior,
-    and implement a bounded stable identity strategy with independent recycling/lifetime regressions.
-    Preserve intentional same-marker handling, authored path order, failure/stitch policies, source lineage,
-    resource ceilings, detached output, and fresh native/generated/reconstructed/emitted invocation state.
-    Census the other backends before claiming parity; split bounded repair children before implementation.
-    Update Knowledge and relevant book/recurrence evidence; do not relabel the isolated model as observed
-    native allocator reuse or close the risk merely because the original fixture suite passes.
-  Verification: `pending` — .3.2.46 records native controls and weak-reference lifetime proof, then the
-    isolated recycling counterexample. StagedASTEnrichment 156–187 and 793–806 key durable processed/lineage
-    state by refaddr after obsolete markers can be released; no installed runtime source was altered.
+  Intake: `f317a7f13:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .44. Exact deferred and modeled evidence is in the marker identity card.
+  Acceptance: Preserve live marker identity, typed lineage, order, stitch policies, resources and carrier state. Distinguish modeled reuse from observed native behavior.
+  Verification: Perl implementation passes focused checks. .44.2 retains composed proof.
+  Children: .44.1 Perl identity lifetime, .44.2 peer census and composed proof.
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.44.1`
+  Status: `done`
+  Activation commit: `f317a7f137f9239d64ff53a1da390bdc76f63233`.
+  Goal: Make Perl's processed-marker and recursive lineage lifetimes safe.
+  Verification tier: `focused`
+  Focused checks: Modeled public replay, Perl staged and diagnostic suites and rendered book.
+  Canonical trigger: .44.2 composed proof and next push boundary.
+  Claim verification: none: Exact fixed-fixture outcomes and resource counts.
+  Verification: RED5, public modeled 3 to 24 callbacks, 184 focused groups PASS. Native address reuse unobserved.
+  Commit: `SESSION-STARTUP-READING.44.1: preserve live recursive staged marker identities`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Modeled retired marker reuse suppresses a new job after three callbacks.
+  - [x] **ROOT CAUSE (WHY + WHERE)** Perl StagedASTEnrichment keeps retired addresses as processed and retains old lineage.
+  - [x] **FIX** Keep weak processed refs and only the just-settled depth's lineage.
+  - [x] **ADDRESSED (verified)** Model completes all 24 jobs. Both staged Perl `prove` suites PASS.
+  - [x] **NO REGRESSION** Same-marker, retained, lineage, diagnostics and carrier controls PASS.
+  - [x] **LOCKSTEP** Staged book, Knowledge and roadmaps.
+- ID: `SESSION-STARTUP-READING.44.2`
+  Status: `pending`
+  Goal: Census peer staged identity owners and close composed carrier verification.
+  Acceptance: Reverify peer and carrier execution at the canonical boundary. Initial source census finds next-depth queues on Rust, Dart, Julia and Lua. No execution proof claimed.
 
 - ID: `SESSION-STARTUP-READING.45`
   Status: `done`

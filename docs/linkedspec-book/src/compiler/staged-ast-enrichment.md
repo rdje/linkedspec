@@ -581,10 +581,10 @@ proof even though that historical slice did not move staged behavior.
 The direct Perl oracle is:
 
 ```bash
-PERL5LIB= prove -Iperl t/staged_ast_enrichment_perl_contract.t
+bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/staged_ast_enrichment_perl_contract.t
 ```
 
-It returns success with 143 top-level checks. The established groups prove the complete neutral inventory,
+The contract suite checks the complete neutral inventory,
 unchanged function-body-v1 resolution/cache/compile/execute behavior, original wrong-top diagnostic context,
 exclusive marker lowering, strict literal options, typed direct/ordered-derived provenance, detached opaque
 sidecars, malformed/smuggled-text rejection, residual-helper closure, recognition-transaction denial, frozen
@@ -622,6 +622,12 @@ complete stage-N AST
   -> collect only newly returned markers for depth N+1
   -> settle every depth-N sibling before starting depth N+1
 ```
+
+Perl remembers a processed marker while that marker object is live. A
+callback can return a newly constructed marker even if the host reuses
+the address of a retired marker. The returned marker carries the exact
+lineage of the child result into the next depth. If a callback returns
+the same live marker, the scheduler leaves it inert after its first dispatch.
 
 For example, markers at `nodes[2]` and `nodes[10]` execute in that numeric order. Both may hit the same immutable
 compiled-plan cache key, but both callbacks still run on their own text and fresh cursor/mark/capture/variable

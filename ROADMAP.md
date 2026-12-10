@@ -11,6 +11,7 @@ December 9 frontier. Focused checks cover indexed child entry in Dart, Perl and 
 `.26.6` removes ptchange's hard-link requirement and preserves collision handling.
 `.42` aligns Perl `Get` and `get_parser` with the compiler's mode precedence and passes focused checks. `.41.5` verifies and documents public and direct input handling. `.43` owns inline lifecycle member projection.
 `.43.1`–`.43.3` project exact Perl lifecycle sources for braced, fluent and marker-only forms. `.43.4` preserves adjacent edge and call sources. Focused checks pass, and `.22.3` retains composed proof.
+`.44.1` repairs recursive Perl marker lifetime under the recorded address-reuse model. `.44.2` retains composed proof. `.55.2` owns finite-number text parity.
 
 December 7 frontier. Long quoted strings, fluent edge diagnostics and the self-hosted function grammar pass canonical verification. LinkedSpec adopts the published [RGX recursive match fix](docs/upstream/rgx/class-before-recursive-body/README.md) and retires Rust's temporary split matcher. Dart native query rejection and Julia switch, callable selector, `input_slice`, bounds, selected-slot mode, staged option, observer error, recognition preflight, progressive identity and MCP pattern repairs pass focused checks. Julia mixed regex-slot correlation is next.
 
