@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `0e3c60829afe8670dd9d23e00e0129b3e2902f63` — clean activation for the Julia decimal-text repair.
-- latest_completed_leaf: `SESSION-STARTUP-READING.55.2.5`, subject `SESSION-STARTUP-READING.55.2.5: render finite Julia cat fragments in plain decimal`.
-- active_work_unit: `SESSION-STARTUP-READING.56.2` owns Rust registry repair after the due cleanup.
+- activation_commit: `5c14e61dabe8a316cd705a31efaec4b839ddd809` — clean activation for the daily artifact cleanup.
+- latest_completed_leaf: `REPO-HYGIENE.36`, subject `REPO-HYGIENE.36: retire superseded December 10 review books`.
+- active_work_unit: `SESSION-STARTUP-READING.56.2` owns Rust registry repair.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Check for safely removable generated artifacts and finish the daily cleanup. Resume Rust registry repair .56.2, with .55.3 and .27.3 retaining shared verification.
+- next_action: Align Rust function registration with the reference helper reservations. .55.3 retains shared numeric verification and .27.3 retains shared lifecycle verification.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

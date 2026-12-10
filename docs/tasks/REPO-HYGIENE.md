@@ -6,7 +6,7 @@
 - Status: `active` / .24.1/.24.2 complete; remaining checker/residue work scheduled
 - Roadmap lane: `Overall roadmap — repository maintenance`
 - Created: `2026-06-16`
-- Last updated: `2026-12-08`
+- Last updated: `2026-12-10`
 - Owner: repo-local workflow
 
 ## Goal
@@ -32,7 +32,19 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.35`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.36`.
+
+- ID: `REPO-HYGIENE.36`
+  Status: `done`
+  Activation commit: `5c14e61dabe8a316cd705a31efaec4b839ddd809`.
+  Goal: Retire provably idle superseded review books on December 10.
+  Acceptance: Preserve current renders and reusable caches. Verify exact generated layout, liveness and residue.
+  Verification tier: `focused`
+  Focused checks: Held file, independent allocation count, residue and book inclusion.
+  Canonical trigger: Final clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.36.json`
+  Verification: Removed 17 roots. Independent count, held-file control, residue, retained hashes and book render pass. Retained Rust compiler caches.
+  Commit: `REPO-HYGIENE.36: retire superseded December 10 review books`.
 
 - ID: `REPO-HYGIENE.35`
   Status: `done`
@@ -43,7 +55,7 @@ the durable handoff state current.
   Focused checks: Held file, independent allocation count, residue and book inclusion.
   Canonical trigger: Final clean push.
   Claim verification: `docs/claims/REPO-HYGIENE.35.json`
-  Verification: Removed 37 roots and 3,330 files. Independent check confirms 1,005,019,136 allocated file bytes and preserved readers. Warm Cargo files retained.
+  Verification: Guarded removal and retained-reader proof in the claim record.
   Commit: `REPO-HYGIENE.35: retire superseded December 9 review books`.
 
 - ID: `REPO-HYGIENE.34`
@@ -55,7 +67,7 @@ the durable handoff state current.
   Focused checks: Held file, independent allocation count, residue and book.
   Canonical trigger: Final clean push.
   Claim verification: `docs/claims/REPO-HYGIENE.34.json`
-  Verification: Removed 34 roots and 3,060 files, 919,392,256 allocated bytes. Retained index and siblings verified.
+  Verification: Exact counts and retained-reader proof in the claim record.
   Commit: `REPO-HYGIENE.34: retire superseded December 8 review books`.
 
 - ID: `REPO-HYGIENE.33`
@@ -172,7 +184,7 @@ the durable handoff state current.
   Status: `active`
   Goal: Prevent the recurring document-history regression from accumulating completed disposable fixture views.
   Dependencies: `REPO-HYGIENE.23`; the former17.7 ordering constraint was scheduling, not a technical dependency.
-  Priority / scheduling: P1 after the completed physical cleanup45.2.0/.1, before further feature work. The director's November18 renewed cleanup request at a reported331GB supersedes the older feature-first deferral. The current metadata census finds about60GB under history-rollover-eof; exact disposition must be measured by this repair. Intake/reprioritization is owned by TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0; implementation starts only after a clean boundary.
+  Priority / scheduling: Required .24.1 and .24.2 completed; remaining P2 work stays deferred. Exact intake in `5c14e61da:docs/tasks/REPO-HYGIENE.md`, .24.
   Reproduce / root cause: The current tools/test_document_history_rollover.py source creates run_tree using tempfile.mkdtemp at the fixed history-rollover-eof root, then reaches report/return with no cleanup. Run the public successful regression under its existing managed wrapper and compare named fixture directories before/after; retain actual proof before changing it. No claim that every historical tree is disposable follows from source alone.
   Impact: Routine canonical/doctrine invocations accumulate completed fixture copies outside the normal per-run automatic cleanup. Confirm the exact created byte population with actual commands; do not infer sizes from old notes.
   Owned paths: tools/test_document_history_rollover.py and its direct lifecycle/retention consumers, required exact historical source-evolution admission if affected, new bounded proof under docs/checkpoints/REPO-HYGIENE.24/, and normal Knowledge/book/live/task continuity. Preserve all original immutable evidence and retired capture producers.

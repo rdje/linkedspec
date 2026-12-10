@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.36",
+  "claims": [
+    {
+      "name": "december-ten-review-book-disposition",
+      "statement": "The cleanup removed 17 superseded mdBook renders, 1,530 files and 462,663,680 allocated file bytes.",
+      "scope": "The exact LinkedSpec render roots selected at 5c14e61da. Allocation sums macOS file blocks. The current review and two retained readers were checked independently.",
+      "rederive": {
+        "status": "checked",
+        "command": "Generate the planner with bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.36/render_cleanup_recipe.py. Run the generated script from ignored project storage. The apply uses only the reviewed plan digest.",
+        "granularity": "Exact render identities, generated layout, allocation, retained readers, liveness and residue.",
+        "result": "Independent find and /usr/bin/stat agreed on 1,530 files and 462,663,680 allocated bytes. The apply matched plan 38cd9521de3032dfa3d95bdfd351b000f75bcaa063e5040703abe176d3a57bf1. All 17 roots are absent. Index hashes match for the current review, rule-call intake and RGX release review."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "The planner accepts a superseded review book while another process has its index open.",
+        "oracle": "The --check-held-file control holds a selected index open while a child runs the same planner.",
+        "red_control": "The planner refused mdbook-perl-mode-precedence-20261210/index.html with an open descriptor. The idle plan applied after closure."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "The authored selector and guarded recipe survive. Original generated file allocations and historical process liveness cannot be replayed after disposal."
+      }
+    }
+  ]
+}
