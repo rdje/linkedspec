@@ -143,6 +143,30 @@ subtest 'parsed lifecycle members retain their exact authored spans' => sub {
   [$prefix, $nested, 2, 4],
  ]];
 
+ for my $marker (qw(I E EX IT LX LS LE)) {
+  my $fluent = "$marker .return (7)";
+  my $header = "Top:: $fluent # neighbor";
+  push @cases, ["inline fluent $marker", $marker, "$header\n /x/\n", $header,
+   [['Top:: ', $fluent, 1, 1]], ['number']];
+ }
+ for my $marker (qw(I EX)) {
+  my $start = "# café 🙂\r\nTop::\r\n \t";
+  push @cases, ["marker-only $marker", $marker, "$start$marker \t\r\n /x/\r\n", 'Top::',
+   [[$start, $marker, 3, 3]], ['unknown']];
+ }
+
+ my $fluent_first = '{ set(out, 7) }';
+ my $fluent_second = 'I.return(7)';
+ my $fluent_header = "Top:: $fluent_first $fluent_second # note";
+ push @cases, ['bare block followed by a fluent', 'I', "$fluent_header\n", $fluent_header, [
+  ['Top:: ', $fluent_first, 1, 1], ["Top:: $fluent_first ", $fluent_second, 1, 1],
+ ], ['unknown', 'number']];
+
+ my $if_start = "Top::&\n ";
+ my $with_else = "I.if(true) {\n return(7)\n} else {\n return(8)\n}";
+ push @cases, ['fluent lifecycle with an attached else clause', 'I',
+  "$if_start$with_else\n /a/ -> Top { return(1) }\n", 'Top::&', [[$if_start, $with_else, 2, 6]]];
+
  my $ownership = read_json("$Bin/../capability_conformance/standalone_lifecycle_block_contract.json");
  for my $control (@{$ownership->{ownership_cases}}) {
   next if $control->{expected_kind} eq 'code_block';
@@ -151,7 +175,7 @@ subtest 'parsed lifecycle members retain their exact authored spans' => sub {
  }
 
  for my $case (@cases) {
-  my ($label, $marker, $source, $header, $members) = @$case;
+  my ($label, $marker, $source, $header, $members, $shapes) = @$case;
   my ($index, undef, $stderr) = capture_index(
    source => $source, logical_name => 'inline-lifecycle.spec', ceiling => 'text',
   );
@@ -168,10 +192,11 @@ subtest 'parsed lifecycle members retain their exact authored spans' => sub {
   my ($rule) = grep { $_->{kind} eq 'rule' } @{$answer->{records}};
   is($rule->{source}{excerpt}, $header, "$label retains the rule source");
 
+  my @lifecycles = grep { $_->{kind} eq 'lifecycle' } @{$answer->{records}};
   my @actual = map {
    my $span = $_->{source}{span};
    [$_->{id}, $_->{facts}{marker}, $_->{source}{excerpt}, @$span{qw(start_byte end_byte start_line end_line)}]
-  } grep { $_->{kind} eq 'lifecycle' } @{$answer->{records}};
+  } @lifecycles;
   my $order = 0;
   my @expected = map {
    my ($before, $member, $start_line, $end_line) = @$_;
@@ -179,6 +204,8 @@ subtest 'parsed lifecycle members retain their exact authored spans' => sub {
     length(encode_utf8($before)), length(encode_utf8($before . $member)), $start_line, $end_line]
   } @$members;
   is_deeply(\@actual, \@expected, "$label retains the exact lifecycle members, order and UTF-8 ranges");
+  is_deeply([map { $_->{facts}{value_shape}{kind} } @lifecycles], $shapes, "$label retains its value shapes")
+   if defined $shapes;
  }
 };
 

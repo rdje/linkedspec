@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — use parsed positions for all Perl lifecycle members
+
+The bootstrap's lifecycle tag selects braced, fluent, and marker-only
+members for the existing optional source capture. The parser supplies
+the full consumed span through attached branches. The projector preserves
+markers, source order, and expected shapes. Twenty-one assertions fail
+before the change. All 170 lifecycle assertions and 25 focused groups
+pass afterward. The book example returns `I` and `I.return(7)` in order.
+
 ## 2026-12-10 — take lifecycle provenance from Perl bootstrap tokens
 
 The bootstrap parser already separates explicit and bare lifecycle

@@ -553,14 +553,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Default finalization, recognition handler effects, trace and book.
   Canonical trigger: .27.3 closure.
   Claim verification: none: Exact behavior assertions.
-  Verification: Six value REDs and three policy REDs, then 32 passing groups. Julia and Dart controls agree.
+  Verification: `d9575dd70:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.3.
   Commit: `SESSION-STARTUP-READING.27.2.3: finalize Perl Default action handlers`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Default completion misses E.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Builder drops ecode and recognition graph omits E.
-  - [x] **FIX** — Emit and validate E after LX fallthrough.
-  - [x] **NO REGRESSION** — Native, fresh, LX return, trace and recognition admission.
-  - [x] **LOCKSTEP** — Book and Knowledge updated.
 - ID: `SESSION-STARTUP-READING.27.2.4`
   Status: `done`
   Goal: Validate Perl AND E.
@@ -1537,7 +1531,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Preserve explicit and normalized lifecycle members in semantic introspection.
   Dependencies: `.3`/`.4`/`.5`.
-  Children: .43.1 header blocks, .43.2 exact braced spans, .43.3 fluent and marker-only parity.
+  Children: .43.1 header blocks, .43.2 exact braced spans, .43.3 fluent and marker-only parity, .43.4 adjacent edge sources.
   Intake: `1688c790e:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .43.
   Evidence: Perl omits inline I and both bare forms. Dart, Julia, both Lua ABIs and cached Rust emit I for all four forms. ADR 0094 preserves implicit marker normalization and exact bare source.
   Commit: `pending`
@@ -1561,19 +1555,29 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Perl static, query and standalone suites plus exact mdBook snippets and render.
   Canonical trigger: .22.3 composed semantic proof and next push boundary.
   Claim verification: none: Exact authored records and offsets.
-  Verification: RED8, then 105 lifecycle assertions and 25 groups PASS. Rendered example excerpts match.
+  Verification: `c708438c9:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .43.2. RED8, 105 assertions and 25 groups PASS.
   Commit: `SESSION-STARTUP-READING.43.2: project parsed lifecycle block spans`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Public queries omit bare blocks and misattribute mode, comment and same-line boundaries.
-  - [x] **ROOT CAUSE (WHY + WHERE)** The line scanner discards actual block boundaries that BootstrapSpec/Core already identifies.
-  - [x] **FIX** Carry exact braced lifecycle positions through the existing optional source capture path.
-  - [x] **ADDRESSED (verified)** Native semantic static, query and standalone lifecycle `prove` suites PASS.
-  - [x] **NO REGRESSION** Header spans and edge, function and callable ownership controls PASS.
-  - [x] **LOCKSTEP** Lifecycle book, Knowledge and roadmaps.
 - ID: `SESSION-STARTUP-READING.43.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `c708438c9736312f196a58b4c1cc890b491e5e27`.
   Goal: Project fluent lifecycle and marker-only members from parsed token boundaries.
-  Acceptance: Preserve exact sources, marker order, return shapes and ownership. Perl omits both records while the five peer paths expose I. See the lifecycle card.
+  Verification tier: `focused`
+  Focused checks: Native static, query and standalone lifecycle suites, exact book example and render.
+  Canonical trigger: .22.3 and next push boundary.
+  Claim verification: none: Exact spans, markers and shapes.
+  Verification: RED21, 170 lifecycle assertions and 25 groups PASS. Book example exact.
+  Commit: `SESSION-STARTUP-READING.43.3: report fluent and marker-only lifecycle members`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** Both accepted forms lack public lifecycle records.
+  - [x] **ROOT CAUSE (WHY + WHERE)** BootstrapSpec/Core range collection selects only braced handlers.
+  - [x] **FIX** Capture all parsed lifecycle member ranges and authored markers.
+  - [x] **ADDRESSED (verified)** Perl static, query and standalone regression suites PASS.
+  - [x] **NO REGRESSION** Existing block ranges, shapes, order and ownership controls PASS.
+  - [x] **LOCKSTEP** Book, Knowledge and roadmaps. .43.4 owns edge source attribution.
+- ID: `SESSION-STARTUP-READING.43.4`
+  Status: `pending`
+  Goal: Keep lifecycle lines out of Perl edge source attribution.
+  Acceptance: Fix public edge excerpts after fluent or marker-only I. Preserve authored edge order, indexed and bare edges, and actual action call sources. See the lifecycle card.
 
 - ID: `SESSION-STARTUP-READING.44`
   Status: `pending`

@@ -12,7 +12,7 @@ December 9 frontier. Focused checks cover indexed child entry in Dart, Perl and 
 `.26.3` makes ptchange executable through PATH and keeps its default output checkout-local. `.26.4` runs both utility suites in Phase 0 and passes focused checks. `.26.5` retains canonical proof.
 `.26.6` removes ptchange's hard-link requirement and preserves collision handling.
 `.42` aligns Perl `Get` and `get_parser` with the compiler's mode precedence and passes focused checks. `.41.5` verifies and documents public and direct input handling. `.43` owns inline lifecycle member projection.
-`.43.1` projects explicit inline lifecycle members. `.43.2` uses exact parsed spans for explicit and bare `I` blocks, with focused checks passing. `.43.3` owns fluent and marker-only records.
+`.43.1`–`.43.3` project exact Perl lifecycle sources for braced, fluent and marker-only forms, with focused checks passing. `.43.4` owns adjacent edge sources.
 
 December 7 frontier. The long-string, fluent edge and function grammar repairs have canonical proof. `SUPPORTING-SOURCE-READING.2.16.2` adopts the published [RGX recursive match fix](docs/upstream/rgx/class-before-recursive-body/README.md) and retires the temporary Rust matcher. Dart `.2.21.1` and Julia `.2.1.1`, `.2.2.1`, `.2.4.1`, `.2.5.1`, `.2.5.3`, `.2.6.1`, `.2.7.1`, `.2.10.1`, `.2.11.1`, `.2.12.1`, `.2.13.1` and `.2.13.3` pass focused checks. `JULIA-STARTUP-READING.2.16.1` follows for mixed regex-slot correlation.
 

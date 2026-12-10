@@ -533,6 +533,18 @@ are `I { set(out, 7) }` and `{ return(out) }`. Each span starts at the
 written marker or the opening brace and ends at the closing brace. The
 same boundaries apply when a rule mode or regex precedes the block.
 
+Fluent and marker-only members share that occurrence sequence.
+
+```spec
+Top::
+ I
+ I.return(7)
+```
+
+The first record has the excerpt `I` and an `unknown` value shape. The
+second has the excerpt `I.return(7)` and a `number` value shape. A fluent
+member's source includes the clauses attached to that member.
+
 ### Early returns and observed shapes
 
 For example, parsing `x` with this rule returns `true` before selecting a slot.

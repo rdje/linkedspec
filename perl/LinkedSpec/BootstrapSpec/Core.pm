@@ -641,29 +641,32 @@ sub _build_spec_root_rule {
     my $dispatch_idx = $dispatch_state->{start_rule_dispatch}[$$minfo{index}];
     return undef unless defined $dispatch_idx;
     my $rule_descriptor = $rule_descriptors->[$dispatch_idx];
-    my $dispatch_id = $rule_descriptor->{id};
+    my $capture_regex = $regex_source_tokens && $rule_descriptor->{id} =~ /\A(?:NAMED_)?RE_PATTERN\z/;
+    my $capture_lifecycle = $lifecycle_source_tokens && $rule_descriptor->{tags}{lifecycle_member};
 
     my ($token_start, $token_end);
-    if ($regex_source_tokens && $dispatch_id =~ /\A(?:NAMED_)?RE_PATTERN\z/) {
+    if ($capture_regex || $capture_lifecycle) {
      $token_end = pos($$string);
      $token_start = $token_end - length($$minfo{match});
     }
     my $retv = $rule_descriptor->{handler}->($minfo, $rule_descriptors, $string, $dispatch_state);
     return undef unless $retv;
-    if (defined $token_start && defined $dispatch_state->{current_rule_label}) {
-     push @{$regex_source_tokens->{$dispatch_state->{current_rule_label}}}, {
+    my $rule_label = $dispatch_state->{current_rule_label};
+    if ($capture_regex && defined $rule_label) {
+     push @{$regex_source_tokens->{$rule_label}}, {
       start => $token_start,
       end => $token_end,
       pattern => $retv->[0] eq 'RE_SLOT' ? $retv->[1]{pattern} : $retv->[1],
      };
     }
-    if ($lifecycle_source_tokens && defined $dispatch_state->{current_rule_label}
-     && ($dispatch_id eq 'NON_ACTION_CODE_BLOCK' || $dispatch_id eq 'STANDALONE_I_CODE_BLOCK')) {
-     my $provenance = $retv->[2];
+    if ($capture_lifecycle && defined $rule_label) {
      my $end = pos($$string);
-     push @{$lifecycle_source_tokens->{$dispatch_state->{current_rule_label}}}, {
-      start => $end - length($provenance->{source}), end => $end,
-      marker => $provenance->{marker},
+     my $source = substr($$string, $token_start, $end - $token_start);
+     my ($indent) = $source =~ /\A([ \t]*)/;
+     my ($padding) = $source =~ /([ \t]*)\z/;
+     my ($marker) = $retv->[0] =~ /\A(.+)CODE\z/;
+     push @{$lifecycle_source_tokens->{$rule_label}}, {
+      start => $token_start + length($indent), end => $end - length($padding), marker => $marker,
      };
     }
 
@@ -886,7 +889,7 @@ sub _build_non_action_code_block_rule {
  my ($ctx) = @_;
  return {
   id => 'NON_ACTION_CODE_BLOCK',
-  tags => { start_token => 1 },
+  tags => { start_token => 1, lifecycle_member => 1 },
   re=> [qr/(?m:(?:^[ \t]*)?(?:I|LS|LE|LX|E|EX|IT)\s*\{)/o, qr/\}/o],
   handler=> sub {
    my ($info, $rule_descriptors, $string, $dispatch_state) = @_;
@@ -926,7 +929,7 @@ sub _build_standalone_i_code_block_rule {
  my ($ctx) = @_;
  return {
   id => 'STANDALONE_I_CODE_BLOCK',
-  tags => { start_token => 1 },
+  tags => { start_token => 1, lifecycle_member => 1 },
   re => [qr/\{/o, qr/\}/o],
   handler => sub {
    my ($info, $rule_descriptors, $string, $dispatch_state) = @_;
@@ -1092,7 +1095,7 @@ sub _build_empty_blind_code_block_rule {
 sub _build_method_empty_non_action_code_block_rule {
  return {
   id => 'METHOD_EMPTY_NON_ACTION_CODE_BLOCK',
-  tags => { start_token => 1 },
+  tags => { start_token => 1, lifecycle_member => 1 },
   re=> [qr/(?m:(?:^[ \t]*)?)(?<TYPE>I|LS|LE|LX|E|EX|IT)(?<CHAIN>\s*\.\s*\w+)/o],
   handler=> sub {
    my ($info, undef, $string, $dispatch_state) = @_;
@@ -1119,7 +1122,7 @@ sub _build_method_empty_non_action_code_block_rule {
 sub _build_empty_non_action_code_block_rule {
  return {
   id => 'EMPTY_NON_ACTION_CODE_BLOCK',
-  tags => { start_token => 1 },
+  tags => { start_token => 1, lifecycle_member => 1 },
   re => [qr/(?m:^[ \t]*(?<TYPE>I|LS|LE|LX|E|EX|IT)[ \t]*(?=\r?$))/o],
   handler => sub {
    my ($info) = @_;

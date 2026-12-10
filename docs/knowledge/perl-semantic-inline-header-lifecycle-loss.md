@@ -5,8 +5,9 @@ answers:
   - "why is an inline I lifecycle block absent from Perl semantic introspection"
   - "does moving an I block to the next line change semantic lifecycle records"
   - "which task fixes semantic rule-header tail loss"
+  - "why does a Perl action edge point to a preceding lifecycle line"
 date: 2026-09-06
-status: explicit and bare braced lifecycle sources use bootstrap token ranges in Perl
+status: braced, fluent, and marker-only lifecycle sources use Perl bootstrap token ranges
 tags: [perl, semantic-introspection, lifecycle, source-scanning, startup-reading]
 evidence: "SESSION-STARTUP-READING.3.2.42 preserves forward .3.2.44 diagnostic evidence: four public Get/query controls and two outward descriptor controls at unchanged baseline baeb984e. SemanticStaticProjection.pm 483–493/568–611/676–700 directly explains the omitted member."
 reverify:
@@ -43,11 +44,33 @@ prior owners.
 
 `Top:: I.return(7)` and `Top::` followed by ` I` and ` /x/` both compile
 and yield successful `rule` plus `lifecycle` list queries. Perl lists
-only `rule:Top`. Dart, Julia, both Lua ABIs and cached Rust also list
-`lifecycle:rule:Top:I:0`. The bootstrap's fluent and marker-only handlers
-emit the lifecycle roles, but the semantic range capture receives only
-the two brace handlers. Startup .43.3 owns exact source and occurrence
-parity for those two forms.
+only `rule:Top` before .43.3. Dart, Julia, both Lua ABIs and cached Rust
+also list `lifecycle:rule:Top:I:0`. Startup .43.3 gives the optional
+source capture all four lifecycle handlers' parsed boundaries, including
+attached clauses and marker-only positions. The public tests verify all
+seven fluent markers and distinguish `I`'s unknown shape from
+`I.return(7)`'s number shape.
+
+## Adjacent action edge provenance
+
+List `edge` and `lifecycle` records with source detail `text` for this
+compiled Perl specification.
+
+```spec
+Top::
+ I.return(7)
+ /x/ -> Child { return(1) }
+Child: /x/
+```
+
+The edge record `edge:rule:Top:0` wrongly uses excerpt `I.return(7)`.
+Replacing the fluent with standalone `I` moves the edge excerpt to `I`.
+An explicit `I { return(7) }` or an empty line gives the actual edge
+excerpt `/x/ -> Child { return(1) }`. `SemanticStaticProjection::_edge_fields`
+classifies the fluent and marker-only text as a bare target, and
+`_compiled_components` pairs those false candidates with the compiled
+edge by position. Broken excerpts misidentify the edge in review and
+source-linked tools. Startup .43.4 owns the repair and recurrence proof.
 
 ## Historical baseline
 

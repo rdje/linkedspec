@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — report fluent and marker-only Perl lifecycle members
+
+Perl semantic queries include fluent and marker-only lifecycle members
+in the same authored order as braced blocks. Their excerpts include the
+exact token or fluent source, including attached clauses.
+
 ## 2026-12-10 — project exact parsed Perl lifecycle blocks
 
 Perl semantic queries report bare rule-item blocks as lifecycle `I`.
