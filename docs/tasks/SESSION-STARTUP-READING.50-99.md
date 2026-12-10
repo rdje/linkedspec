@@ -122,10 +122,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Current CLI/Perl public controls; core exact argument/remainder/line cases; native/reconstructed/generated/CLI and affected source-fidelity/spacing tests; independently compiled emitted example, formatting/book/document/commit integrity.
   Canonical trigger: Feature admission/final clean push; no public signature, generated format or shared gate change. Wider verification remains separately owned51.1.
   Claim verification: none: Correctness repair with authored literal-boundary regression expectations; no population, performance or completeness measurement.
-  Acceptance: Replace delimiter-only extraction with the established lexical argument boundary rules.
-    Lock I.return(")") against the braced twin, then quotes, escaped quotes, regex delimiters, nested calls,
-    multiline calls, attached conditions and malformed endings across every actual caller. Preserve exact
-    source/diagnostics and valid helper behavior; verify native/generated carriers and public recurrence.
+  Acceptance: Preserve authored literal, nesting and continuation boundaries across compact call forms.
   Exact intake and adjacent owners: `b81c7cc88:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .52.2.
   Verification: CLI RED; native25/emitted1 PASS, including callers/source/lines/malformed and spacing/source-fidelity. Canonical card retains details; full51.1 deferred.
   Outcome: Lexical boundaries fixed; values/formats preserved. Perl52.5 separate.
@@ -140,19 +137,10 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Get/context, captured arguments, emitted execution, strings/regex/division/conditions/effects and malformed calls.
   Canonical trigger: Deferred51.1/final clean push; existing syntax repair, no public format or gate change.
   Claim verification: none: Authored correctness expectations, no measurement.
-  Reproduction/impact: Compact regex truncation; braced1 succeeds. Canonical boundary card retains diagnosis.
-  Acceptance: Preserve complete source, strings/regex/nested calls/effects and malformed diagnostics through normal/emitted routes; teach the supported result. Do not infer outer-brace54 closure.
+  Acceptance: Preserve compact regex/quoted arguments and malformed diagnostics through normal and emitted routes.
   Verification: RED14/27; compact34/AST24/contract759 PASS; b36b1e9ae all11/post-pointer/brief0/clean. Full51.1 deferred.
-  Outcome: Arguments/conditions preserved; canonical tests/card retain detail. Outer54 separate.
-  Landing: Compact recent notes only for capacity; no cap/gate change.
+  Exact scope and checklist: `b36b1e9ae:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .52.5.
   Commit: `SESSION-STARTUP-READING.52.5: preserve Perl compact fluent literals`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
-  - [x] **FIX** — PASS; Verification/card.
-  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
-  - [x] **NO REGRESSION** — PASS; Verification/card.
-  - [x] **LOCKSTEP** — PASS; Verification/card.
 
 
 - ID: `SESSION-STARTUP-READING.53`
@@ -400,12 +388,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: `pending`
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.56.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `f71af0934b767c9790f13a859f39d3125b913f10`.
   Goal: Reject Perl `with` and `print_each` function names at registration.
   Priority: Before shared closeout .56.3. Can proceed while the host's heavy-build window is occupied.
   Reproduction and impact: Perl Get accepts both declarations. `return(with())` yields null and `return(print_each())` raises diagnostic arity mismatch in place of the declared bodies. Exact source and valid built-in controls are in the reservation Knowledge card.
   Acceptance: Preserve built-in contextual and diagnostic routing, reject definitions through public and reconstructed paths with the existing collision diagnostic, and keep both names within the shared authority checks. Preserve ordinary custom functions and parameter rules. Teach the actual scope in the book.
-  Verification: `pending` — observe RED/GREEN over registration, built-in calls and nearby controls.
+  Verification tier: `focused`
+  Focused checks: Public parser and descriptor registration, emitted-source refusal, typed/variadic collision controls, valid helper results and observed diagnostic events, book render.
+  Canonical trigger: .56.3 supported-route closeout and the next push boundary.
+  Claim verification: none: Exact authored API regression cases.
+  Verification: RED32; both Perl suites PASS90, including the 36 added assertions. Both book examples and rendering pass.
+  Commit: `SESSION-STARTUP-READING.56.4: reserve Perl contextual and diagnostic helper names`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Perl Get and emission admit both declarations. Added regression RED32.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Registry consulted only MethodLowering's ordinary value-call predicate.
+  - [x] **FIX** — Consult diagnostic and contextual helper name owners during registration.
+  - [x] **ADDRESSED (verified)** — Runtime, descriptor and emission report exact collision detail.
+  - [x] **NO REGRESSION** — Parameters and contextual result preserved, with one observed diagnostic event.
+  - [x] **LOCKSTEP** — Grammar chapter examples and render checked.
 - ID: `SESSION-STARTUP-READING.57`
   Status: `pending`
   Goal: Preserve valid bare action selectors and reject forbidden bare blind selectors.

@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.56.1 verifies public function-name reservations and parameter controls.
+SESSION-STARTUP-READING.56.4 reserves contextual and diagnostic helper names in Perl.
 
 ## Next Action
 
-SESSION-STARTUP-READING.56.4 repairs Perl registration while the heavy-build window is occupied. .56.2 owns Rust registry repair. .55.2.2 awaits a notation choice. .80.2.1 awaits RGX replay and publication.
+SESSION-STARTUP-READING.56.2 owns Rust registry repair. .56.3 owns shared verification. .55.2.2 awaits a notation choice. .80.2.1 awaits RGX replay and publication.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.56.4 — Rejects `with` and `print_each` declarations in Perl and preserves normal calls.
 - SESSION-STARTUP-READING.56.1 — Verifies exact function declaration collisions and documents portable parameter naming.
 - SESSION-STARTUP-READING.55.2.1 — Verifies wide numeric text on six public runtime routes and corrects the book.
 - SESSION-STARTUP-READING.44.1 — Completes the retired-marker address model with weak identity and depth-local lineage.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.56.4 repairs Perl registration while the heavy-build win
 - SESSION-STARTUP-READING.26.2 — Rejects colliding and invalid outputs and preserves literal filenames.
 - SESSION-STARTUP-READING.26.1 — Reads literal input filenames and diagnoses input failures before creating outputs.
 - SESSION-STARTUP-READING.25.3 — Checks the number of quoted DEFAULT patterns.
-- SESSION-STARTUP-READING.25.2 — Preserves duplicate occurrences and masks in stable row order.
 
 ## History
 

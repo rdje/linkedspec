@@ -407,6 +407,58 @@ for my $case (@{$contract->{invalid_definition_cases}}) {
  like($bad_ctx{last_error}{detail} // '', $invalid_detail{$case->{id}}, "$case->{id} reports a stable definition diagnostic");
 }
 
+subtest 'contextual and diagnostic helper names are reserved at registration' => sub {
+ for my $case (['with', ''], ['print_each', ''],
+               ['with', 'callback: codeblock'], ['print_each', '...items']) {
+  my ($name, $signature) = @$case;
+  my $source = "fn $name($signature) { return(\"sentinel\") }\nTop::\n /x/\n";
+  my $detail = "User function '$name' collides with built-in helper/control name '$name' at line 1. "
+   . "Choose a function name outside the built-in helper surface\n";
+  for my $descriptor (0, 1) {
+   my %ctx;
+   my $result = LinkedSpec::Get(\$source, return_descriptor => $descriptor, runtime_ctx_ref => \%ctx);
+   my $route = $descriptor ? 'descriptor' : 'runtime';
+   ok(!defined($result), "$route rejects fn $name($signature)");
+   my $error = $ctx{last_error} // {};
+   is($error->{owner_stage}, 'compiler_pipeline:function_registry', "$route owns rejection in the registry");
+   is($error->{detail}, $detail, "$route reports the exact name collision");
+  }
+  my $emitted = eval { LinkedSpec::emit_generated_source(\$source) };
+  my $error = $@;
+  ok(!defined($emitted), "emission rejects fn $name($signature)");
+  is_deeply(
+   ref($error) eq 'HASH' ? [$error->{code}, $error->{detail}] : $error,
+   ['generated_source_emit_failed', $detail],
+   'source emission preserves the underlying collision detail',
+  );
+ }
+};
+
+subtest 'helper-named parameters and both built-ins remain usable' => sub {
+ my $source = <<'SPEC';
+fn custom_value(with, print_each) { return([with, print_each]) }
+Top::
+ I {
+  print_each(["base"], "<", ">");
+  return([custom_value("left", "right"), with("scoped") { return(value) }])
+ }
+ /x/ -> Done
+Done:
+ /[a-z]+/
+SPEC
+ my %ctx;
+ my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%ctx);
+ ok(ref($parser) eq 'CODE', 'the custom declaration and the built-ins compile');
+ my $input = 'xhello';
+ my @events;
+ my $value = ref($parser) eq 'CODE'
+  ? $parser->(\$input, {diagnostic_sink => sub { push @events, { %{$_[0]} } }}) : undef;
+ is_deeply($value, [['left', 'right'], 'scoped'], 'parameters and contextual with preserve exact results');
+ is_deeply(\@events, [{helper_name => 'print_each', rule_label => 'Top', message => '<base>'}],
+  'print_each delivers the original diagnostic event');
+ is($ctx{last_error}, undef, 'the successful invocation leaves no error');
+};
+
 my $wrong_arity_spec = <<'SPEC';
 fn pair(left, right) { return([left, right]) }
 fn collect(prefix, ...items) { return(items) }

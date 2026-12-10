@@ -853,12 +853,17 @@ sub _lower_recognition_intrinsic_ast {
  return $prefix.$expression;
 }
 
+sub _is_diagnostic_output_call_name {
+ my ($name) = @_;
+ return $name =~ /\A(?:print|say|print_each)\z/;
+}
+
 sub _lower_ast_diagnostic_output_call {
  my ($node, $deps) = @_;
  return undef unless ref($node) eq 'HASH' && ($node->{kind} // '') eq 'call'
   && !$node->{trailing_block_arg};
  my $method = $node->{name} // '';
- return undef unless $method =~ /\A(?:print|say|print_each)\z/;
+ return undef unless _is_diagnostic_output_call_name($method);
  my $args = $node->{args};
  return undef unless ref($args) eq 'ARRAY';
  my $label = ref($deps) eq 'HASH' ? $deps->{rule_label} : '';
@@ -2117,6 +2122,15 @@ sub _actionir_ast_known_value_call_method {
  );
  return $method if $known{$method};
  return undef
+}
+
+sub reserves_user_function_name {
+ my ($name) = @_;
+ return 0 unless defined($name) && length($name);
+ return 1 if defined(_actionir_ast_known_value_call_method($name));
+ return 1 if _is_diagnostic_output_call_name($name);
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::CallableContract');
+ return defined(LinkedSpec::CallableContract::builtin_contract('helper', $name));
 }
 
 sub _user_function_registry_by_name {

@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — validate Perl helper reservations before execution
+
+The Perl registry delegates to the existing ActionIR name owners for
+ordinary calls, diagnostic output and contextual helper contracts. Fixed,
+final-codeblock and variadic declarations reject across runtime,
+descriptor and emitted-source entry points. The existing diagnostic event
+and contextual result are checked alongside helper-named parameters.
+
 ## 2026-12-10 — identify reserved user-function names
 
 The fixed public declarations distinguish Perl reference reservations from

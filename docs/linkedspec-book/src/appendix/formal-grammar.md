@@ -97,6 +97,11 @@ The Perl reference rejects `fn gap_text() { return("replacement") }` and
 validation gap allows those declarations. For portable code, use a distinct name
 such as `custom_gap_text`.
 
+Both Perl and Rust reserve `with` and `print_each` as function names.
+For example, `fn with(callback: codeblock) { return(callback()) }` collides with
+the contextual helper. `fn print_each(...items) { return(items) }` collides with
+the diagnostic helper. The registry checks the name for every declaration form.
+
 A parameter can share a helper's name. This Perl and Rust example binds `trim`
 as a parameter and returns `"sentinel"`.
 

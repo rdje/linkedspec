@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-10 — reserve Perl's contextual and diagnostic helper names
+
+Perl rejects user-function declarations named `with` and `print_each`
+with the existing function registry diagnostic. Helper-named parameters
+and ordinary built-in calls keep their existing behavior.
+
 ## 2026-12-10 — verify reserved user-function names
 
 The grammar chapter shows which gap-helper declarations Perl rejects and

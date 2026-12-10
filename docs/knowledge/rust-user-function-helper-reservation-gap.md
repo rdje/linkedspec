@@ -8,6 +8,7 @@ answers:
   - "is the Rust built-in function reservation list complete"
   - "which helper names does Perl reserve that Rust allows as functions"
   - "are helper names reserved as user function parameters"
+  - "why does Perl reserve with and print_each as user function names"
   - "which task owns current helper name reservation drift"
 date: 2026-12-10
 status: confirmed defect; SESSION-STARTUP-READING.56 owns repair
@@ -37,9 +38,9 @@ Rust's `check_function_registry` consults a manually copied helper/control-name
 list that omits these two current helpers. `Engine::eval_expr` checks registered
 functions before ordinary eager-helper fallback, so the admitted definition
 actually replaces the helper at the observed call. Earlier special dispatch and
-arity checks still exist; this is not a claim that every reserved name can be
-overridden. Perl delegates reservation to MethodLowering's current known-value-call
-resolver through `UserFunctionRegistry::_known_actionir_call_name`.
+arity checks still exist. At the observation boundary Perl delegated reservation
+to MethodLowering's known-value-call resolver through
+`UserFunctionRegistry::_known_actionir_call_name`.
 
 ## Declaration controls before repair
 
@@ -82,7 +83,8 @@ rejected on both. `trim` and numeric alias `add` still reject as function names.
 
 ## Perl `with` and `print_each` reservations
 
-Rust already rejects both definitions. Perl's known-name resolver omits them.
+Rust already rejects both definitions. Perl's known-name resolver omitted them
+from reservation before `.56.4`.
 Perl lowers contextual `with` through its callable contract and handles
 `print_each` in `_lower_ast_diagnostic_output_call`. These built-in dispatches
 can win even though the same-name declaration compiled successfully.
@@ -98,15 +100,28 @@ Done:
  /[a-z]+/
 ```
 
-Perl Get returns a parser in both cases. `with()` produces null without
-`last_error`; `print_each()` raises
+Before `.56.4`, Perl Get returned a parser in both cases. `with()` produced null without
+`last_error`; `print_each()` raised
 `LINKEDSPEC_RUNTIME_DIAGNOSTIC_OUTPUT_ERROR:helper_arity_mismatch`. The valid
 `with("base") { return(value) }` and
 `print_each(["base"], "<", ">"); return("stable")` controls return `"base"`
 and `"stable"`, respectively. Those results also hold beside declarations
 `fn with(input, callback: codeblock)` and `fn print_each(input, prefix, suffix)`
-whose bodies return `"sentinel"`. `.56.4` owns the Perl registry repair before
-the shared closeout. `.56.2` must preserve the existing Rust reservations.
+whose bodies return `"sentinel"`.
+
+`.56.4` routes Perl registry validation through
+`LinkedSpec::ActionIR::MethodLowering::reserves_user_function_name`. The
+predicate checks ordinary known value calls, the diagnostic-output dispatcher’s
+name check, and helper-form contextual callable contracts. The registry keeps
+ordinary parameter validation and its existing collision diagnostic. The same
+declarations now fail in `Get` runtime and descriptor modes and through
+`emit_generated_source`. Focused recurrence lives in
+`t/variadic_user_function_contract.t`; the positive specimen calls both built-ins
+and reads parameters named `with` and `print_each`.
+
+```bash
+bash tools/project_data_run.sh prove -Iperl t/variadic_user_function_contract.t t/diagnostic_output_perl_contract.t
+```
 
 `.56.2` owns Rust repair and mechanically maintained coverage. `.56.3` owns
 supported backend/carrier recurrence and public closeout.

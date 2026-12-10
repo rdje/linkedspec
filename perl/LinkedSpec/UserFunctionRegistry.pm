@@ -567,8 +567,9 @@ sub _validate_function_name {
  if (_is_lifecycle_marker_name($name)) {
   _die_definition_error($definition, "User function '$name' collides with lifecycle marker '$name'", 'Choose a non-lifecycle function name');
  }
- my $known = _known_actionir_call_name($name);
- if (defined($known) && length($known)) {
+ if (LinkedSpec::OwnerDispatch::dispatch_owner_call(
+  __PACKAGE__, 'LinkedSpec::ActionIR::MethodLowering', 'reserves_user_function_name', $name,
+ )) {
   _die_definition_error($definition, "User function '$name' collides with built-in helper/control name '$name'", 'Choose a function name outside the built-in helper surface');
  }
  return 1
@@ -582,16 +583,6 @@ sub _validate_parameter_name {
   _die_definition_error($definition, "User function '$definition->{name}' parameter '$param' is reserved", 'Choose a non-reserved parameter name');
  }
  return 1
-}
-
-sub _known_actionir_call_name {
- my ($name) = @_;
- return undef unless defined($name) && length($name);
- return LinkedSpec::OwnerDispatch::call_preserving_err(sub {
-  LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::MethodLowering');
-  no strict 'refs';
-  return LinkedSpec::ActionIR::MethodLowering::_actionir_ast_known_value_call_method($name);
- })
 }
 
 sub _is_function_keyword {
