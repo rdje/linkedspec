@@ -925,22 +925,17 @@ array, harray, or codeblock argument makes the result null. The shared
 numeric controls render `-0.0` as `0`, `1.0` as `1`, and `1.25` as `1.25`.
 `concat` is a retired spelling.
 
-The shared target for finite numbers is plain decimal with the significant
-digits needed to recover the numeric value. Perl, Rust, Dart and both Lua
-ABIs follow this rule for the examples below. Julia still uses exponent
-notation for the small fraction.
+Finite numeric fragments use plain decimal. Floating values keep the fewest
+significant digits needed to recover the same value. Exact integers keep all
+their digits. The examples below agree on Perl, Rust, Dart, Julia, Lua 5.4,
+and LuaJIT.
 
-| Runtime | `cat(100000000000000000000.0, "")` | `cat(0.0000001, "")` |
-| --- | --- | --- |
-| Perl | `100000000000000000000` | `0.0000001` |
-| Rust | `100000000000000000000` | `0.0000001` |
-| Dart | `100000000000000000000` | `0.0000001` |
-| Julia | `100000000000000000000` | `1.0e-7` |
-| Lua 5.4 and LuaJIT | `100000000000000000000` | `0.0000001` |
-
-Perl, Dart and both Lua ABIs also return `"1.0000000000000002"` from
-`cat(1.0000000000000002, "")`. `cat("-0", "/", "1e+20")` yields the
-literal string `"-0/1e+20"`. An exponent in a String fragment is ordinary text.
+| Expression | String result |
+| --- | --- |
+| `cat(100000000000000000000.0, "")` | `"100000000000000000000"` |
+| `cat(0.0000001, "")` | `"0.0000001"` |
+| `cat(1.0000000000000002, "")` | `"1.0000000000000002"` |
+| `cat("-0", "/", "1e+20")` | `"-0/1e+20"` |
 
 Free `cat(...)` requires at least two fragments. `cat()` and `cat("a")` return null without evaluating
 operands or adding a runtime diagnostic. A valid call evaluates every operand once, from left to right,

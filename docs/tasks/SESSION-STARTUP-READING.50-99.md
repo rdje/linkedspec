@@ -26,13 +26,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Authored correctness regressions against the current helper contract; no population, performance or completeness measurement.
   Blocking reference defect: Shared normal example returns null with value_not_callable when a variable named cat exists, even before its assignment. Actual call_spec_handler_subst shows unary cat lowered to CodeblockRuntime::invoke while two-argument cat retains helper lowering. MethodLowering's value-only arity recognition falls through to codeblock-variable lowering before unsupported-helper handling. This violates existing governed-helper precedence and blocks the stated shadowing acceptance. Own the cat-only fallback guard here; do not broaden to other helpers or a maintenance audit.
   Dependencies: `.3`/`.4`/`.5`; coordinate public cat teaching with `.28.5`.
-  Acceptance: Establish the portable minimum-arity and invalid-call result/diagnostic boundary from current
-    authority, then align Rust without silently widening the public helper. Cover zero, one, two and
-    variadic scalar arguments, null/aggregate failures, evaluated-argument effects and helper-name shadowing;
-    verify native and supported reconstructed/generated/emitted routes plus public recurrence.
-    Full canonical/cross-backend admission is separately owned by51.1 under rule22. Preserve
-    accepted two-or-more concatenation behavior and existing source provenance. Split implementation and
-    cross-backend admission if needed; ask only if normative authority remains ambiguous after reconciliation.
+  Acceptance: Free `cat` arity, effects and reservation across native and generated routes. Exact scope in `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
   Historical intake: Exact probes in `f34ae1561:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .51.
   Verification: Authored CLI RED; cat3/String4, emitted Rust1 and integrated Perl scalar-text13 PASS. Native/restored/generated/CLI cover arity/effects/shadowing. Canonical detail: docs/knowledge/rust-hash-separator-and-cat-arity-defects.md.
   Verification limits: Initial Perl same-name callable fallback is genuinely RED; initial Rust xz miss control was corrected to zz. Broad Phase0 was stopped143 under rule22, with no PASS; full51.1 deferred.
@@ -282,11 +276,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     fractions, exponents, signed zero and shortest stable spelling. Resolve any remaining normative ambiguity
     before changing the frozen authority; then repair actual divergent consumers without widening cat arity
     or changing null/aggregate rejection. Keep numeric JSON value preservation under .55.1 separate.
-  Verification: `pending` repair — cat(100000000000000000000,"") returns the full decimal string on Rust and
-    "1e+20" on Perl, with successful execution and no errors. The scalar-text fixture says shortest stable
-    decimal text but its numeric examples are only -0.0, 1.0 and 1.25; it does not establish this magnitude.
-    Current Rust to_scalar_text formats finite f64 directly, while Perl cat lowering stringifies the host value.
-    Julia .1.17 adds decimal-literal cat(100000000000000000000.0, "") as full decimal versus Perl scientific text; exact paired controls remain in docs/knowledge/julia-large-number-and-slice-boundaries.md. Julia .2.9 separately owns numeric value preservation.
+  Progress: ADR0145 and all focused repair children landed. .55.3 owns recurring shared verification. Exact pre-repair evidence in the scalar-to-text Knowledge card and `0e3c60829:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.2.
   Children: .55.2.1 evidence, .55.2.2 decision and Perl, .55.2.3 Lua, .55.2.4 Dart, .55.2.5 Julia.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.55.2.1`
@@ -357,10 +347,24 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Other kinds and exact integer controls pass.
   - [x] **LOCKSTEP** — CLI examples, book and remaining rollout agree.
 - ID: `SESSION-STARTUP-READING.55.2.5`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `0e3c60829afe8670dd9d23e00e0129b3e2902f63`.
   Goal: Align Julia `cat` plain-decimal output.
   Evidence: Julia renders the small example as `1.0e-7`.
   Acceptance: Preserve shortest digits, signed zero, numeric kinds and ordinary/deferred/receiver routes.
+  Verification tier: `focused`
+  Focused checks: Native, plan and fresh emitted Julia scalar cases, float extremes, public CLI and book render.
+  Canonical trigger: .55.3 shared fixture and all-runtime closeout.
+  Claim verification: none: Exact authored numeric and String assertions.
+  Verification: `1.0e-7!` reproduced through three carriers. Focused 62, public CLI and book render pass.
+  Commit: `SESSION-STARTUP-READING.55.2.5: render finite Julia cat fragments in plain decimal`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native, plan and emitted `cat` return exponent text.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `cat` uses generic Julia scalar formatting.
+  - [x] **FIX** — Expand shortest floating text for `cat`.
+  - [x] **ADDRESSED (verified)** — All three carriers pass.
+  - [x] **NO REGRESSION** — Neutral scalar contract and text continuations pass.
+  - [x] **LOCKSTEP** — Exact CLI replay and book render pass.
 - ID: `SESSION-STARTUP-READING.55.3`
   Status: `pending`
   Goal: Close large-number public guidance and recurring parity after value/spelling repairs.

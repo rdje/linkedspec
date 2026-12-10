@@ -14,6 +14,49 @@ function check_scalar_string_consumers(source, expected; verify=identity)
     same(Base.invokelatest(Base.invokelatest(getfield, parser, :execute), "x"))
 end
 
+@testset "cat renders finite numeric fragments in plain decimal" begin
+    smallest = "0." * repeat("0", 323) * "5"
+    largest = "17976931348623157" * repeat("0", 292)
+    check_scalar_string_consumers(
+        """
+        Top::
+         I {
+           small = 0.0000001;
+           deferred = {|| return(cat(0.0000001, "!")) };
+           return([
+             cat(100000000000000000000.0, ""),
+             cat(-100000000000000000000.0, ""),
+             small.cat("!"),
+             cat(1.0000000000000002, ""),
+             cat(num_div(1, 16777216), ""),
+             cat(1000000000000000100.0, ""),
+             cat(-0.0, ""),
+             cat("-0", "", "-0.0", "1e+20"),
+             deferred(),
+             cat(9007199254740993, ""),
+             cat($(smallest), ""),
+             cat($(largest).0, "")
+           ])
+         }
+         /x/
+        """,
+        [
+            "100000000000000000000",
+            "-100000000000000000000",
+            "0.0000001!",
+            "1.0000000000000002",
+            "0.00000005960464477539063",
+            "1000000000000000100",
+            "0",
+            "-0-0.01e+20",
+            "0.0000001!",
+            "9007199254740993",
+            smallest,
+            largest,
+        ],
+    )
+end
+
 @testset "Healthy existing scalar String producers" begin
     check_scalar_string_consumers(raw"""Top:: I { source="a-b";order="";value=replace_substr({order=cat(order,"S");source},{order=cat(order,"O");source="changed";"-"},{order=cat(order,"N");"_"});return([[trim(" a "),lowercase("AB"),uppercase("ab"),replace_substr("a-b","-","_"),rm_prefix("pre_a","pre_"),rm_suffix("a_end","_end"),substr("abc",1),cat("a","b")],[lowercase("ΟΣ"),uppercase("Straße ﬃ"),substr("a🙂b",1,1)],cat(undef,"x"),value,order,source]); }""", JSON3.read(raw"""[["a","ab","AB","a_b","a","a","bc","ab"],["ος","STRASSE FFI","🙂"],null,"a_b","SON","changed"]""", Any))
 end

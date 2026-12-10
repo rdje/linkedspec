@@ -8010,7 +8010,7 @@ function _call_runtime_pure_helper(helper_name::String, values::Vector{Any})
     elseif helper_name == "cat"
         parts = String[]
         for value in values
-            part = _runtime_scalar_string(value)
+            part = value isa AbstractFloat ? _runtime_plain_decimal(value) : _runtime_scalar_string(value)
             if part === nothing
                 return nothing
             end
@@ -8376,6 +8376,26 @@ function _runtime_scalar_string(value; null_as_empty::Bool = false)
         return string(value)
     end
     return string(value)
+end
+
+function _runtime_plain_decimal(value::AbstractFloat)
+    isfinite(value) || return nothing
+    iszero(value) && return "0"
+
+    scientific_parts = split(string(value), 'e'; limit = 2)
+    mantissa = chopsuffix(first(scientific_parts), ".0")
+    length(scientific_parts) == 1 && return mantissa
+
+    sign = startswith(mantissa, '-') ? "-" : ""
+    decimal_parts = split(chopprefix(mantissa, sign), '.'; limit = 2)
+    digits = join(decimal_parts)
+    point = length(first(decimal_parts)) + parse(Int, scientific_parts[2])
+    if point <= 0
+        return sign * "0." * repeat("0", -point) * digits
+    elseif point >= length(digits)
+        return sign * digits * repeat("0", point - length(digits))
+    end
+    return sign * digits[1:point] * "." * digits[point+1:end]
 end
 
 function _runtime_string_transform(values, transform)

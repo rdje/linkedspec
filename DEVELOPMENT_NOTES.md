@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — expand Julia `cat` floating text
+
+Julia routes `cat` floating fragments through its shortest host spelling,
+then expands the exponent. The generic scalar formatter continues to serve
+other helpers. Native, plan and fresh emitted cases cover receiver and
+deferred calls, integer precision and both ends of the binary64 range.
+
 ## 2026-12-10 — expand Dart `cat` numeric text independently of JSON
 
 Dart `cat` expands the shortest `num.toString()` spelling and preserves

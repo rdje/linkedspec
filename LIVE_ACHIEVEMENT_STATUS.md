@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.55.2.4 adopts plain-decimal numeric text in Dart.
+SESSION-STARTUP-READING.55.2.5 adopts plain-decimal numeric text in Julia.
 
 ## Next Action
 
-SESSION-STARTUP-READING.55.2.5 aligns Julia numeric `cat` text. .55.3 retains shared numeric verification, .56.2 retains Rust registry repair and .80.2.1 awaits RGX.
+REPO-HYGIENE owns the due artifact cleanup before Rust registry repair .56.2. .55.3 retains shared numeric verification and .80.2.1 awaits RGX.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.55.2.5 — Julia emits plain decimal numeric fragments through `cat`.
 - SESSION-STARTUP-READING.55.2.4 — Dart emits plain decimal numeric fragments through `cat`.
 - SESSION-STARTUP-READING.55.2.3 — Lua 5.4 and LuaJIT emit plain decimal numeric fragments through `cat`.
 - SESSION-STARTUP-READING.55.2.2 — Perl `cat` emits plain decimal numeric fragments and preserves quoted strings.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.55.2.5 aligns Julia numeric `cat` text. .55.3 retains sh
 - SESSION-STARTUP-READING.43.1 — Reports explicit lifecycle blocks in rule headers and preserves their source spans.
 - SESSION-STARTUP-READING.41.5 — Verifies the public and direct entry examples and clarifies the bootstrap comparison.
 - SESSION-STARTUP-READING.42 — Validates mode-only compile results and preserves genuine error attribution.
-- SESSION-STARTUP-READING.26.4 — Runs the existing gdcheck and ptchange regressions in fresh Perl processes in Phase 0.
 
 ## History
 

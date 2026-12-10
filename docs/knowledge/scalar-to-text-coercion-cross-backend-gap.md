@@ -1,6 +1,6 @@
 ---
 id: scalar-to-text-coercion-cross-backend-gap
-title: Scalar-to-text fixture parity has bounded coverage and an open large-number spelling gap
+title: Plain-decimal scalar text rollout has focused coverage, with shared verification pending
 answers:
   - does cat convert booleans identically on all LinkedSpec backends
   - does cat accept null arrays hashes identically on all variants
@@ -101,6 +101,10 @@ Number fragments, choosing round-trip digits before expanding the exponent.
 `.55.2.4` aligns native, restored and plan Dart execution. Its original `cat`
 path reused `_jsonNumber`, producing `1000000000000000128` for
 `1000000000000000100.0`. The Dart helper now expands the shortest value text
-directly. The original Julia result remains above and `.55.2.5` owns its
-repair. Numeric JSON value transport remains owned by `.55.1`, and shared
-text proof by `.55.3`.
+directly. `.55.2.5` aligns native Julia, the generated plan and freshly emitted
+source. The prior Julia `cat` borrowed generic scalar formatting, printing
+`1.0e-7` for a small fraction and `1000000000000000128` for
+`1000000000000000100.0`. Julia now expands the shortest floating spelling in
+`cat`. Native integer and quoted fragments keep their exact characters.
+Numeric value transport has separate owners, and `.55.3` retains shared
+text verification.
