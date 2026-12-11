@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-11 — preserve the next line when Perl emits a branch
+
+The ControlFlow statement joiner places `; ` between ordinary statements.
+When a trailing comment is present, it puts the
+separator before the comment and ends the comment before emitting further
+code. The early-default switch producer uses the same joiner when
+reconstructing the branch source. Focused tests cover authored and
+implicit separators, nested conditions, a terminal while comment and the
+case/default order.
+
 ## 2026-12-11 — keep Perl assignment comments outside generated code
 
 Perl's scalar lowerer keeps the original trailing comment outside the

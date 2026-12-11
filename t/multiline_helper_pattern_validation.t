@@ -515,6 +515,50 @@ subtest 'generated newline separators precede trailing line comments' => sub {
  }
 };
 
+subtest 'attached control bodies keep comment lines separate from following code' => sub {
+ my $body = qq{\n name = "ok#literal" # note; )\n return(name)\n};
+ my @cases = (
+  ['ordinary if', 'if(1) { name = "ok"; return(name) }', 'ok'],
+  ['explicit if', qq{if(1) {\n name = "ok"; # note; )\n return(name)\n}}, 'ok'],
+  ['inline if', "if(1) {$body}", 'ok#literal'],
+  ['standalone', qq{if(1) {\n # note; )\n return("ok")\n}}, 'ok'],
+  ['terminal if', qq{if(1) {\n name = "ok" # final\n}\nreturn(name)}, 'ok'],
+  ['elseif', qq{if(0) { return("wrong") } elseif(1) {$body} else { return("wrong") }}, 'ok#literal'],
+  ['else', qq{if(0) { return("wrong") } else {$body}}, 'ok#literal'],
+  ['nested if', "if(1) {\n if(1) {$body}\n}", 'ok#literal'],
+  ['while', qq{n = 0;\nwhile(num_lt(n, 1)) {\n n = 1 # final\n}\nreturn(n)}, 1],
+  ['case', qq{switch(1) { case(1) {$body} default { return("wrong") } }}, 'ok#literal'],
+  ['default', qq{switch(0) { case(1) { return("wrong") } default {$body} }}, 'ok#literal'],
+  ['early default', qq{switch(1) { default { return("wrong") } case(1) {$body} }}, 'ok#literal'],
+ );
+ my $serial = 0;
+ for my $newline ("\n", "\r\n") {
+  for my $case (@cases) {
+   my ($kind, $action, $expected) = @$case;
+   my $source = "Top::\n /x/ -> Top {\n$action\n }\n";
+   $source =~ s/\n/$newline/g;
+   my $label = "$kind " . ($newline eq "\n" ? 'LF' : 'CRLF');
+   my %context;
+   my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
+   my $input = 'x';
+   is($parser ? $parser->(\$input) : undef, $expected, "$label runs")
+    or diag(explain(\%context));
+   is($context{last_error}, undef, "$label has no deferred compilation error");
+
+   next unless $kind =~ /\A(?:explicit if|nested if|while|early default)\z/;
+   my $emitted = eval { LinkedSpec::emit_generated_source(\$source, source_identity => 'attached-control-comment.spec') };
+   my $comment = $kind eq 'while' ? '# final' : '# note; )';
+   like($emitted // '', qr/\Q$comment\E\r?\n/, "$label retains the comment boundary in emitted code");
+   my $package = 'AttachedControlCommentGenerated' . ++$serial;
+   my $loaded = defined($emitted) ? eval "package $package; $emitted; 1" : undef;
+   ok($loaded, "$label emits and loads") or diag(explain($@));
+   my $execute = $loaded && $package->can('Execute');
+   $input = 'x';
+   is($execute ? $execute->(\$input) : undef, $expected, "$label emitted result");
+  }
+ }
+};
+
 subtest 'final slash calls before physical-line-ending block closers' => sub {
  my @cases = (
   ['compact', 'I {out=/(14,2)}'],

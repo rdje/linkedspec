@@ -68,7 +68,7 @@ docs/knowledge/terse-nested-value-path-assignment.md	TYPE-REFERENCE-BOOK.1.2.20.
 docs/knowledge/terse-number-receiver-value-chains.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6baf6d262897101011135bb499ed05b6b7c5e15da3686c6dda74d6967ab693fd
 docs/knowledge/terse-numeric-comparison-symbol-callees.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6148ec0fdff975d1a15576dc88c1c7dc9662b01e49a1a29a5519f04c23b0a0da
 docs/knowledge/terse-numeric-comparison-word-aliases.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f5957d8864f38d054c8b216a88753c7acd0681572f53e8f87a4532307ebc7e7
-docs/knowledge/terse-perl-attached-if-statement-split-seam.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	35c0e6b293f0b79ada3356d367435f8a64b6416402449c00e3f87d9362592f17
+docs/knowledge/terse-perl-attached-if-statement-split-seam.md	SESSION-STARTUP-READING.34.1.6	716e715136cd79a366e55eab970732e4ea6e70ac64540be4030426de04b2043c
 docs/knowledge/terse-perl-colon-scalar-retired.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5e38e74e6985c2d1510878e8af126f34d7457781c931466daa8cb98d2bf3c6d8
 docs/knowledge/terse-perl-expression-valued-blocks.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	67abde4f80437a8f74c2cade95033dffcf67953f8964aadcd8aada1bbc9220fb
 docs/knowledge/terse-primitive-literal-parity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	62a0b4477b97362bc180ca8ec30f62b9da92a071321f5f929d6fd730ee1e6464

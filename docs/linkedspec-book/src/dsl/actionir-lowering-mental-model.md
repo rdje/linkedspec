@@ -229,18 +229,21 @@ block, or fluent continuation.
 
 ```spec
 Top:: I {
- value = "literal # )" # ignored )
- return(value)
+ if(true) {
+  value = "literal # )" # ignored )
+  return(value)
+ }
 }
 Next: /x/
 ```
 
-The rule returns `"literal # )"`. On LF and CRLF, Perl puts the generated
-separator after the assignment and before the comment. A helper statement
-such as `set(value, "ok")` still needs an explicit semicolon before its
-trailing comment. Keep comments outside Perl's attached control bodies
-while their newline handling is being repaired. CR-only comments can
-absorb the following statement.
+The rule returns `"literal # )"`. On LF and CRLF, the comment inside the
+attached body ends before the following `return`. Perl inserts the assignment
+separator before the comment and keeps generated branch-closing braces
+outside the comment. At the outer action or lifecycle level, a helper
+statement such as `set(value, "ok")` still needs an explicit semicolon
+before its trailing comment. CR-only comments can absorb the following
+statement.
 
 The lowering pipeline retains the canonical contract ID while deciding whether a newline
 boundary needs host syntax. This matters for marker-style `switch`: its Perl representation is

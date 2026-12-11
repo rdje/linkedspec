@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.34.1.2 preserves Perl scalar assignment separators before comments.
+SESSION-STARTUP-READING.34.1.6 preserves comments in Perl attached control bodies.
 
 ## Next Action
 
-SESSION-STARTUP-READING.34.1.6 owns newlines in Perl attached control bodies. .34.1.7 owns helper separators. .34.1.4 and .34.1.5 retain peer gaps. .80.2.1 awaits RGX.
+SESSION-STARTUP-READING.34.1.7 owns helper separators at the outer action or lifecycle level. .34.1.4 and .34.1.5 retain peer gaps. .80.2.1 awaits RGX.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.34.1.6 — Perl ends comments before the next attached-branch statement or generated brace.
 - SESSION-STARTUP-READING.34.1.2 — Perl places the generated scalar assignment separator before the trailing comment.
 - SESSION-STARTUP-READING.34.1.3 — Perl and the comparison grammar preserve complete bare members before trailing comments.
 - SESSION-STARTUP-READING.34.1.1 — Perl validation ignores commented delimiters and targets while preserving raw quote boundaries.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.34.1.6 owns newlines in Perl attached control bodies. .3
 - SESSION-STARTUP-READING.56.3.1 — Dart rejects the reference's compatibility and lowering spellings in user function declarations.
 - SESSION-STARTUP-READING.56.2 — Rust rejects reserved helper names in function declarations before body compilation.
 - REPO-HYGIENE.36 — Removed 17 superseded mdBook renders after ownership, liveness and residue checks.
-- SESSION-STARTUP-READING.55.2.5 — Julia emits plain decimal numeric fragments through `cat`.
 
 ## History
 

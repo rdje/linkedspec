@@ -27,3 +27,8 @@ The remaining gap was compact same-line branch continuation. `.2.2.2` closes it 
 splitting a complete attached `if`/`elseif` branch body before same-line attached `elseif(...) { ... }` and
 bare `else { ... }`. That narrow split does not make plain same-line marker-helper chains into implicit
 statements.
+
+`SESSION-STARTUP-READING.34.1.6` preserves line comments when the branch
+writer combines the lowered statements. The following action and generated
+closing braces start outside a trailing comment in LF and CRLF bodies.
+See [[perl-comment-newline-lowering-drift]] for the focused execution test.

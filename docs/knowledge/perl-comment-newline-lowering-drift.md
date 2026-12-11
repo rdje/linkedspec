@@ -154,16 +154,26 @@ without changing the original-source event or its span. Live and independently
 emitted LF and CRLF cases are covered by
 `t/multiline_helper_pattern_validation.t`.
 
-Two later layers still need repair. `ControlFlow` joins statements in an
-attached body with same-line separators, so the authored comment in
-`if(1) { name="ok"; # note<EOL>return(name) }` absorbs the return and closing
-brace. The uncommented twin returns `"ok"`. `.34.1.6` owns that execution
-failure. `set(name, "ok") # note<EOL>return(name)` yields both an enclosing
-raw statement and an unmatched `set_value` event. The latter is rewritten
+At the outer action or lifecycle level,
+`set(name, "ok") # note<EOL>return(name)` yields both an enclosing raw
+statement and an unmatched `set_value` event. The latter is rewritten
 without a separator. `.34.1.7` owns that execution failure. An explicit
 semicolon before the comment works for this `set` example.
 
 CR-only comment handling remains `.34.2` work.
+
+## Comments in attached Perl control bodies
+
+Before `.34.1.6`, `ControlFlow` joined branch statements with same-line
+separators. The authored comment in
+`if(1) { name="ok"; # note<EOL>return(name) }` absorbed the return and closing
+brace. The uncommented twin returned `"ok"`. The branch writer now ends the
+comment before the next statement or generated brace. It uses the same
+lexical boundary to put any needed separator before the comment. Early
+default switch reconstruction uses that writer before lowering the recorded
+branch. The attached-control subtest in `t/multiline_helper_pattern_validation.t`
+covers LF and CRLF, standalone comments, comment-free and explicit separators,
+nested conditionals, a while tail, and case and default branches.
 
 ## Comments after complete bare members
 

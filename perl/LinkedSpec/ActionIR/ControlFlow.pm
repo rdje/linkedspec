@@ -579,7 +579,7 @@ sub _lower_if_flow_statement {
  if (defined $attached_block) {
   my $actions = _lower_flow_branch_action_list([$attached_block], $ctx, $deps);
   return $finish->(undef, 'attached_actions_failed', {}) unless ref($actions) eq 'ARRAY';
-  my $body = @$actions ? ' '.join('; ', @$actions) : '';
+  my $body = _join_flow_statements($actions, ' ');
   $ctx->{if_stack} ||= [];
   push @{$ctx->{if_stack}}, {else_seen => 0, implicit_close => 1, body_carrier => 'attached'};
   return $finish->("if ($cond_expr) {$body", 'attached_if', { action_count => scalar(@$actions) });
@@ -613,7 +613,7 @@ sub _lower_if_flow_statement {
   my $actions = _lower_flow_branch_action_list(\@if_action_exprs, $ctx, $deps);
   return $finish->(undef, 'inline_actions_failed', {}) unless ref($actions) eq 'ARRAY';
 
-  my $body = @$actions ? ' '.join('; ', @$actions) : '';
+  my $body = _join_flow_statements($actions, ' ');
   my $suffix = @clauses ? ' '.join(' ', @clauses) : '';
   return $finish->("do { if ($cond_expr) {$body$suffix } }", 'inline_if', {
    action_count => scalar(@$actions),
@@ -662,7 +662,7 @@ sub _lower_elseif_flow_statement {
  if (defined $attached_block) {
   my $actions = _lower_flow_branch_action_list([$attached_block], $ctx, $deps);
   return undef unless ref($actions) eq 'ARRAY';
-  my $body = @$actions ? ' '.join('; ', @$actions) : '';
+  my $body = _join_flow_statements($actions, ' ');
   $current_if->{body_carrier} = 'attached';
   $current_if->{implicit_close} = 1;
   return "} elsif ($cond_expr) {$body";
@@ -708,7 +708,7 @@ sub _lower_else_flow_statement {
  if (defined $attached_block) {
   my $actions = _lower_flow_branch_action_list([$attached_block], $ctx, $deps);
   return undef unless ref($actions) eq 'ARRAY';
-  my $body = @$actions ? ' '.join('; ', @$actions) : '';
+  my $body = _join_flow_statements($actions, ' ');
   pop @$if_stack;
   return "} else {$body }";
  }
@@ -1082,6 +1082,34 @@ sub _lower_flow_branch_action_expr {
  return \@lowered_actions
 }
 
+sub _join_flow_statements {
+ my ($statements, $prefix) = @_;
+ return '' unless @$statements;
+ return $prefix . join('; ', @$statements)
+  unless grep { !ref($_) && index($_, '#') >= 0 } @$statements;
+
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::StatementSplit::Core');
+ my $body = '';
+ my $separator = $prefix;
+ foreach my $statement (@$statements) {
+  my ($code, $comment) = ($statement, '');
+  if (!ref($statement) && index($statement, '#') >= 0) {
+   ($code, $comment) = LinkedSpec::ActionIR::StatementSplit::Core::_split_trailing_perl_comment($statement);
+  }
+  $body .= "$separator$code";
+  if (length($comment)) {
+   $body .= ';' if length($code) && $code !~ /[;{]\z/o;
+   $body .= $comment;
+   # A generated closing brace must also start outside the comment.
+   $body .= "\n" unless $comment =~ /\n/o;
+   $separator = '';
+  } else {
+   $separator = '; ';
+  }
+ }
+ return $body
+}
+
 sub _lower_flow_branch_action_list {
  my ($action_exprs, $ctx, $deps, $branch_ctx) = @_;
  $branch_ctx //= _new_flow_branch_rewrite_ctx($ctx);
@@ -1155,7 +1183,7 @@ sub _lower_inline_if_branch_expr {
    : (@$effective_args > 1 ? @$effective_args[1 .. $#$effective_args] : ());
   my $actions = _lower_flow_branch_action_list(\@branch_action_exprs, $ctx, $deps);
   return undef unless ref($actions) eq 'ARRAY';
-  my $body = @$actions ? ' '.join('; ', @$actions) : '';
+  my $body = _join_flow_statements($actions, ' ');
   return "} elsif ($cond_expr) {$body";
  }
 
@@ -1167,7 +1195,7 @@ sub _lower_inline_if_branch_expr {
   my @branch_action_exprs = defined($attached_block) ? ($attached_block) : @$effective_args;
   my $actions = _lower_flow_branch_action_list(\@branch_action_exprs, $ctx, $deps);
   return undef unless ref($actions) eq 'ARRAY';
-  my $body = @$actions ? ' '.join('; ', @$actions) : '';
+  my $body = _join_flow_statements($actions, ' ');
   return "} else {$body";
  }
 
@@ -1216,7 +1244,7 @@ sub _lower_inline_switch_branch_expr {
 
   my $actions = _lower_flow_branch_action_list(\@branch_action_exprs, $ctx, $deps);
   return undef unless ref($actions) eq 'ARRAY';
-  my $body = @$actions ? '; '.join('; ', @$actions) : '';
+  my $body = _join_flow_statements($actions, '; ');
   return "if (!\$$hit_var && $match_expr) { \$$hit_var = 1$body }";
  }
 
@@ -1230,7 +1258,7 @@ sub _lower_inline_switch_branch_expr {
   my @branch_action_exprs = defined($attached_block) ? ($attached_block) : @$effective_args;
   my $actions = _lower_flow_branch_action_list(\@branch_action_exprs, $ctx, $deps);
   return undef unless ref($actions) eq 'ARRAY';
-  my $body = @$actions ? '; '.join('; ', @$actions) : '';
+  my $body = _join_flow_statements($actions, '; ');
   return "if (!\$$hit_var) { \$$hit_var = 1$body }";
  }
 
@@ -1335,7 +1363,7 @@ sub _lower_while_flow_statement {
 
  $ctx->{while_counter} = ($ctx->{while_counter} || 0) + 1;
  my $guard_var = '__ls_while_guard_'.$ctx->{while_counter};
- my $body = @$actions ? '; '.join('; ', @$actions) : '';
+ my $body = _join_flow_statements($actions, '; ');
  return $finish->(
   'do { my $'.$guard_var.' = 0; for (; '.$cond_expr.'; ) { die "LinkedSpec while iteration safety limit exceeded after 10000 iterations" if ++$'.$guard_var.' > 10000'.$body.' } }',
   'attached_while',
@@ -1435,7 +1463,7 @@ sub _lower_switch_flow_statement {
  if (defined $attached_block) {
   my $actions = _lower_attached_switch_body($attached_block, $ctx, $switch_state, $deps);
   return $finish->(undef, 'attached_actions_failed', {}) unless ref($actions) eq 'ARRAY';
-  my $body = @$actions ? '; '.join('; ', @$actions) : '';
+  my $body = _join_flow_statements($actions, '; ');
   return $finish->("do { my \$$switch_var = $switch_expr; my \$$hit_var = 0$body }", 'attached_switch', {
    switch_var => $switch_var,
    hit_var => $hit_var,
@@ -1456,7 +1484,7 @@ sub _lower_switch_flow_statement {
   my $actions = _lower_early_default_switch_body($group_body, $ctx, $switch_state, $deps);
   if (ref($actions) eq 'ARRAY') {
    $group->{lowered} = 1;
-   my $body = @$actions ? '; '.join('; ', @$actions) : '';
+   my $body = _join_flow_statements($actions, '; ');
    return $finish->("do { my \$$switch_var = $switch_expr; my \$$hit_var = 0$body }",
     'early_default_marker_switch', {action_count => scalar(@$actions)});
   }
@@ -1536,7 +1564,7 @@ sub _lower_case_flow_statement {
  if (defined $attached_block) {
   my $actions = _lower_flow_branch_action_list([$attached_block], $ctx, $deps);
   return $finish->(undef, 'attached_actions_failed', {}) unless ref($actions) eq 'ARRAY';
-  my $body = @$actions ? '; '.join('; ', @$actions) : '';
+  my $body = _join_flow_statements($actions, '; ');
   $switch_state->{open_case} = 0;
   return $finish->($prefix."if (!\$$hit_var && $match_expr) { \$$hit_var = 1$body }", 'attached_case', {
    mode => $case_value->{mode},
@@ -1609,7 +1637,7 @@ sub _lower_default_flow_statement {
  if (defined $attached_block) {
   my $actions = _lower_flow_branch_action_list([$attached_block], $ctx, $deps);
   return $finish->(undef, 'attached_actions_failed', {}) unless ref($actions) eq 'ARRAY';
-  my $body = @$actions ? '; '.join('; ', @$actions) : '';
+  my $body = _join_flow_statements($actions, '; ');
   $switch_state->{open_case} = 0;
   return $finish->($prefix."if (!\$$hit_var) { \$$hit_var = 1$body }", 'attached_default', {
    action_count => scalar(@$actions),
@@ -1971,7 +1999,7 @@ sub _lower_early_default_switch_body {
    # fallback waits, so rule returns and all normal statement helpers stay exact.
    my $branch=_new_flow_branch_rewrite_ctx($work);
    push @{$branch->{switch_stack}}, {%$switch_state, open_case=>0, default_seen=>0};
-   my $source=$entry->{head}.' { '.join('; ', @{$entry->{actions}}).' }';
+   my $source=$entry->{head}.' { '._join_flow_statements($entry->{actions}, '').' }';
    my $lowerer=$entry->{kind} eq 'case' ? \&_lower_case_flow_statement : \&_lower_default_flow_statement;
    my $lowered=_bind_emission_dependency($lowerer)->($source, $branch, $deps);
    return undef unless defined($lowered) && length($lowered);

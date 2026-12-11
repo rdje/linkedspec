@@ -49,7 +49,7 @@ docs/knowledge/perl-codeblock-boolean-literal-kind-drift.md	TYPE-REFERENCE-BOOK.
 docs/knowledge/perl-codeblock-composition-dispatch-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f2280f1bfff1e02364b99aa9098df6a72d29ef1f686fe8d0dce36e2bb77db3f3
 docs/knowledge/perl-codeblock-push-composition.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	56ae8e36bd252c345eebaea1b6668b6afc5767af03c3c30a1e031a3a84634035
 docs/knowledge/perl-collecting-parent-runtime-error-loss.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	73d431af07c553a3af44662333ed55f7ffda8e4e4ccc0207907db7ce5d5dc6c7
-docs/knowledge/perl-comment-newline-lowering-drift.md	SESSION-STARTUP-READING.34.1.2	5836a44c1a9ef5be25611ee0c20ae17eecbdadd13c096c8d2dbc0fec69cfe650
+docs/knowledge/perl-comment-newline-lowering-drift.md	SESSION-STARTUP-READING.34.1.6	410b19ad6ecc8b49ebd3554b91599c856b736d1d20115224453e053d401e4a77
 docs/knowledge/perl-compiler-pipeline-stage-and-mode-boundaries.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	668df8eedad08352d1ccf451013ce1046051805408ad6f7afb934eac5fe72f34
 docs/knowledge/perl-compiler-source-membership.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3ff20c983bc7b8a7532c37d3a54d0c4225ca7ce8504aa5cb1fd2e68cd6e9232e
 docs/knowledge/perl-conditional-recognition-attempt.md	DART-STARTUP-READING.2.4.4.5	86b5dfe3406ad54db9d58a2d708e9b93b4ff7d3a5eade20b7d5bc33d0fb151a1

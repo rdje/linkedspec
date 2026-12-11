@@ -1150,12 +1150,18 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.34.1.6`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `9f9fff97c1fcfb90f04fc92f9c43b4961966899f`.
   Dependencies: .34.1.2.
   Goal: Preserve Perl line comments inside attached control bodies.
   Evidence: `if(1) { name="ok"; # note<EOL>return(name) }` produces no value. `ControlFlow` joins branch actions with same-line separators and moves the return and brace into the comment. The uncommented twin returns `"ok"`.
   Acceptance: Verify direct and emitted bodies with LF/CRLF, nested controls, authored separators and comment-free twins.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Native, emitted and directly affected if/while and switch consumers plus the book.
+  Canonical trigger: .34.1 public signoff.
+  Claim verification: none: Exact contract assertions.
+  Verification: Baseline native failures and flattened output. Four focused suites pass, including emitted LF/CRLF. Exact book CLI and render pass.
+  Commit: `SESSION-STARTUP-READING.34.1.6: preserve comments in Perl attached control bodies`.
 
 - ID: `SESSION-STARTUP-READING.34.1.7`
   Status: `pending`
@@ -1610,13 +1616,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact fixed-fixture outcomes and resource counts.
   Verification: RED5, public modeled 3 to 24 callbacks, 184 focused groups PASS. Native address reuse unobserved.
   Commit: `SESSION-STARTUP-READING.44.1: preserve live recursive staged marker identities`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Modeled retired marker reuse suppresses a new job after three callbacks.
-  - [x] **ROOT CAUSE (WHY + WHERE)** Perl StagedASTEnrichment keeps retired addresses as processed and retains old lineage.
-  - [x] **FIX** Keep weak processed refs and only the just-settled depth's lineage.
-  - [x] **ADDRESSED (verified)** Model completes all 24 jobs. Both staged Perl `prove` suites PASS.
-  - [x] **NO REGRESSION** Same-marker, retained, lineage, diagnostics and carrier controls PASS.
-  - [x] **LOCKSTEP** Staged book, Knowledge and roadmaps.
+  Exact checklist: `87c6c4619:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .44.1.
 - ID: `SESSION-STARTUP-READING.44.2`
   Status: `pending`
   Goal: Census peer staged identity owners and close composed carrier verification.
