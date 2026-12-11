@@ -725,12 +725,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Maximum enters E with the tail; exhaustion enters EX. Preserve values under the minimum.
   Verification: RED EX at maximum. Four focused groups pass. Julia, Rust CLI and PUC Lua still select EX.
   Commit: `SESSION-STARTUP-READING.27.2.10.4.2: finalize Dart regex choice at its maximum`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native parser and generated plan distinguish EX/E.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter runs EX after bound completion.
-  - [x] **FIX** — Select E and install its tail at maximum.
-  - [x] **NO REGRESSION** — Exhaustion, minimum and slot checks pass.
-  - [x] **LOCKSTEP** — Book, Knowledge and three owned peer repairs.
+  Exact checklist: `7b155043a:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.4.2.
 - ID: `SESSION-STARTUP-READING.27.2.10.4.3`
   Status: `done`
   Goal: Restore Julia repeated regex-choice maximum E and tail.
@@ -742,12 +737,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Route maximum and zero bound to E. Exhaustion reaches EX.
   Verification: Nine RED then 112 focused assertions pass.
   Commit: `SESSION-STARTUP-READING.27.2.10.4.3: finalize Julia regex choice at its maximum`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native and plan select EX/LX at maximum.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter runs miss hooks at the bound.
-  - [x] **FIX** — Enter E with its tail at maximum.
-  - [x] **NO REGRESSION** — Exhaustion, minimum and slot checks pass.
-  - [x] **LOCKSTEP** — Book and Knowledge.
+  Exact checklist: `d87bc450d:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.4.3.
 - ID: `SESSION-STARTUP-READING.27.2.10.4.4`
   Status: `done`
   Goal: Restore Rust repeated regex-choice maximum E and tail.
@@ -759,13 +749,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Run E at positive and zero maxima with the correct tail. Keep EX on satisfied exhaustion. Verify both execution carriers.
   Verification: Warm CLI and Cargo RED enter EX at maximum two. The zero-cap CLI consumes an `x` before EX. GREEN eight paired cases, fourteen neighboring tests, five emitted and five rebuilt CLI cases. The exact book source agrees with Perl.
   Commit: `SESSION-STARTUP-READING.27.2.10.4.4: finalize Rust regex choices at maximum`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Rust primary command enters EX at the cap and consumes at zero.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Both regex loops skip the choice entry guard and always run EX.
-  - [x] **FIX** — Check choice bounds before matching and install the E tail at maximum.
-  - [x] **ADDRESSED (verified)** — Native, generated-plan, fresh emitted and rebuilt CLI pass.
-  - [x] **NO REGRESSION** — Exhaustion, minimum failures and blind controls pass.
-  - [x] **LOCKSTEP** — Both book chapters and Knowledge teach the verified boundary.
+  Exact checklist: `f54a73bcf:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.4.4.
 - ID: `SESSION-STARTUP-READING.27.2.10.4.5`
   Status: `done`
   Goal: Restore Lua repeated regex-choice maximum E and tail.
@@ -854,13 +838,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Match the Perl rule boundary on zero and positive maxima and preserve ordinary failed minima and satisfied exhaustion.
   Verification: Two RED maximum cases then 56 Dart groups and six separately loaded emitted cases pass. The stale OR `lx_override` fixture reproduces on committed a3c3a8d6b and now checks explicit E at maximum and LX below minimum.
   Commit: `SESSION-STARTUP-READING.27.2.10.7.1: finalize Dart ordered regex at maximum`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native parser and generated plan enter EX at the ordered maximum.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — The regex interpreter's maximum guard excluded ordered groups.
-  - [x] **FIX** — Run E when regex groups reach their bound.
-  - [x] **ADDRESSED (verified)** — Native, restored, generated plan and emitted execution pass.
-  - [x] **NO REGRESSION** — Exhaustion, minimum failures, choice and blind controls pass.
-  - [x] **LOCKSTEP** — Exact book source and Knowledge describe the terminal phase.
+  Exact checklist: `df88ef856:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.7.1.
 - ID: `SESSION-STARTUP-READING.27.2.10.7.2`
   Status: `done`
   Goal: Run E at the completed repeated regex AND bound in Julia.
@@ -929,13 +907,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact contract assertions.
   Verification: Six value assertions RED. All 113 finalization groups and the exact book CLI pass. Book renders.
   Commit: `SESSION-STARTUP-READING.27.3.1: preserve Perl empty-edge child values for E`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — CLI returns null for `E { return(cat("parent-", retv)) }` on bb.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — LinkedSpec::Get reaches cursor 2 on both slot 1 matches. dump_parser_source shows the unassigned call in the entry-only bridge.
-  - [x] **FIX** — EmitContext binds the child value for single choice with E.
-  - [x] **ADDRESSED (verified)** — Native and loaded emitted parsers return parent-exit.
-  - [x] **NO REGRESSION** — Initializer, repeated reuse, miss, cursor and slot checks pass.
-  - [x] **LOCKSTEP** — ADR0144, Knowledge and the exact rendered book example agree.
+  Exact checklist: `bdab53e2a:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.3.1.
 - ID: `SESSION-STARTUP-READING.27.3.2`
   Status: `done`
   Activation commit: `bdab53e2ae579d1b154060800099455dfead83b9`.
@@ -948,13 +920,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact contract assertions.
   Verification: Six cases pass on every primary CLI, including both Lua ABIs. The mdBook renders.
   Commit: `SESSION-STARTUP-READING.27.3.2: verify empty action results across primary commands`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — .27.3.1 records the prior Perl parent E mismatch.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — LinkedSpec::Get and dump_parser_source show the discarded child value at the fixed bridge.
-  - [x] **FIX** — Retain one source and six exact process assertions.
-  - [x] **ADDRESSED (verified)** — tools/run_cli_conformance.pl passes on all six variants.
-  - [x] **NO REGRESSION** — Fallthrough, explicit return, E and repetition match.
-  - [x] **LOCKSTEP** — Book, runner guide and ADR agree.
+  Exact checklist: `62a43e133:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.3.2.
   Deferred intake (P3): TYPE-REFERENCE-BOOK Current Frontier points to .52.5 as pending. The startup node is done at b36b1e9ae. TYPE-REFERENCE-BOOK.8 owns correction after product work.
 - ID: `SESSION-STARTUP-READING.28`
   Status: `pending`
@@ -1143,7 +1109,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Children: `.34.1`, `.34.2`
 
 - ID: `SESSION-STARTUP-READING.34.1`
-  Status: `pending`
+  Status: `active`
   Goal: Preserve structural validation and generated separator placement around inline comments.
   Acceptance: Reproduce LF/CRLF assignment-comment-return failure through public Get, ActionIR diagnostics,
     and emitted source; compare no-comment, explicit-semicolon, comment-only, quoted-hash, and nested cases.
@@ -1154,6 +1120,41 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Added acceptance from .86.4.8.2: Inline comment text # pattern/) after an explicit semicolon must not change rule-fragment depth; both direct numeric matches and receiver-call twins lower to1 but public validation rejects. Preserve standalone-comment controls and original diagnostic locations.
   Verification: `pending` — generated $name = "ok" # note; followed by return fails handler compilation for LF/CRLF.
     Public Get returns a wrapper but invocation records an error and no result; see `.3.2.33` evidence.
+  Commit: `pending`
+  Children: `.34.1.1` validation, `.34.1.2` generated separators, `.34.1.3` bare edges.
+
+- ID: `SESSION-STARTUP-READING.34.1.1`
+  Status: `done`
+  Activation commit: `62a43e133952274a410f4343748786ba8b7d841b`.
+  Goal: Keep inline comment text out of Perl rule structure and dependency scans.
+  Acceptance: Preserve quoted and regex payloads, real delimiters, and original diagnostics. Verify native and emitted action and lifecycle examples.
+  Verification tier: `focused`
+  Focused checks: Current fragment diagnostic, public and emitted tests, adjacent syntax and book.
+  Canonical trigger: .34.1 public signoff.
+  Claim verification: none: Exact contract assertions.
+  Evidence: Commented `)` reduces depth 1 to 0; `# -> Missing` adds a phantom edge. Quoted and comment-free controls preserve depth.
+  Verification: Four validation REDs, eight GREEN, 33 focused native/emitted and validator groups pass. Book renders. Baseline slash miss reaches E.
+  Commit: `SESSION-STARTUP-READING.34.1.1: preserve Perl validation around inline comments`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — validate_dsl_syntax rejects inline closer twins on LF and CRLF.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Validation counts commented closers and phantom targets.
+  - [x] **FIX** — End the structural scan at comments and protect raw quote spans.
+  - [x] **ADDRESSED (verified)** — LinkedSpec::Get and emitted parser tests pass.
+  - [x] **NO REGRESSION** — Quoted hashes, real error location, and the known Default E contract pass.
+  - [x] **LOCKSTEP** — Updated book renders and Knowledge records the exact limits.
+
+- ID: `SESSION-STARTUP-READING.34.1.2`
+  Status: `pending`
+  Dependencies: .34.1.1.
+  Goal: Place generated LF and CRLF statement separators before trailing inline comments.
+  Commit: `pending`
+
+- ID: `SESSION-STARTUP-READING.34.1.3`
+  Status: `pending`
+  Priority: Next product repair after .34.1.1.
+  Goal: Preserve a bare edge before a trailing comment in the parser grammar.
+  Evidence: `Child # -> Missing` admitted by a trial validator returns 0 at cursor 0 with no dependency. `Child` and explicit `-> Child` dispatch normally. Bootstrap plain-edge lookahead requires a line ending.
+  Acceptance: Preserve source positions, selectors and comment text across supported grammars. Verify normal and emitted parsers before widening validation.
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.34.2`

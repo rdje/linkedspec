@@ -117,6 +117,35 @@ bash tools/project_data_run.sh env PERL5LIB= perl -Iperl docs/checkpoints/SESSIO
 ```
 
 Inspect `first_line_scan`, `final_line_scan`, `direct`, `public` and `last_error`.
-All direct actions return1; exactly the two inline public cases reject at
-`validate_dsl_syntax`. Keep their future repair with `.34.1`, including whole-spec
-validation, generated separators, comment-only controls and source locations.
+At the recorded intake revision, all direct actions returned 1 and the two
+inline public cases rejected at `validate_dsl_syntax`.
+
+## Physical-line validation repair
+
+`.34.1.1` replays the inline action and lifecycle examples on LF and CRLF.
+The prior validators consumed the commented `)` as a closer. The edge scan
+also returned a second dependency for `# -> Missing`. Both validators now
+end the physical-line scan at the unquoted comment marker, preserving raw
+Perl `$#`, regex and quoted payloads, and real delimiters. The validation
+view masks hash characters in recognized raw quote forms without changing
+source offsets. The view protects adjacent `q#...#` delimiters
+through complete multiline quotes and keeps `#` after a sigiled variable as
+a comment marker.
+The exact focused suite is `prove -Iperl t/multiline_helper_pattern_validation.t`.
+Generated separator placement is owned by `.34.1.2`, and CR-only comments
+by `.34.2`.
+
+The adjacent same-line slash test still expected null on a Default rule miss
+even though that case authors `E { return("/") }`. The committed parser and
+independently emitted source both returned `"/"` after `.27.2.3` restored
+Default finalization. The fixture now checks `"/"` for that case on LF and
+CRLF. Cases without `E` continue to expect null on a miss.
+
+The probe `Child # -> Missing` exposed a distinct bootstrap gap when the
+validator temporarily admitted that form. The descriptor had no edge and
+the parser returned zero at cursor zero. Both `Child` and
+`-> Child # -> Missing` dispatch normally in the same fixture.
+`BootstrapSpec::Core::_build_bare_edge_plain_rule` requires the physical
+line ending at its lookahead. `.34.1.3` owns the next repair. Validation
+retains the early rejection until the bootstrap and grammar preserve
+the child.

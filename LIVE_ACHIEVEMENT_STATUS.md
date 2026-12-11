@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.27.3.2 passes the shared empty action fixture on all six primary CLI variants.
+SESSION-STARTUP-READING.34.1.1 preserves Perl structural validation around inline comments.
 
 ## Next Action
 
-SESSION-STARTUP-READING.34.1 owns inline-comment validation and generated separators. .27.3, .55.3 and .56.3 retain broader verification. .80.2.1 awaits RGX.
+SESSION-STARTUP-READING.34.1.3 owns bare-edge parsing before .34.1.2 separator placement. .27.3, .55.3 and .56.3 retain broader verification. .80.2.1 awaits RGX.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.34.1.1 — Perl validation ignores commented delimiters and targets while preserving raw quote boundaries.
 - SESSION-STARTUP-READING.27.3.2 — One CLI fixture covers three empty edge forms and the explicit return, E and repetition controls.
 - SESSION-STARTUP-READING.27.3.1 — Perl parent E reads the empty edge's child result from its invocation.
 - SESSION-STARTUP-READING.55.3.4 — The decimal fixture agrees on the tested native, restored and emitted parser paths.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.34.1 owns inline-comment validation and generated separa
 - SESSION-STARTUP-READING.55.2.5 — Julia emits plain decimal numeric fragments through `cat`.
 - SESSION-STARTUP-READING.55.2.4 — Dart emits plain decimal numeric fragments through `cat`.
 - SESSION-STARTUP-READING.55.2.3 — Lua 5.4 and LuaJIT emit plain decimal numeric fragments through `cat`.
-- SESSION-STARTUP-READING.55.2.2 — Perl `cat` emits plain decimal numeric fragments and preserves quoted strings.
 
 ## History
 

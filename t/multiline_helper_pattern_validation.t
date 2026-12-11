@@ -386,6 +386,89 @@ SPEC
  is_deeply($execute ? $execute->(\$generated_input) : undef, $expected, 'the generated parser agrees');
 };
 
+subtest 'trailing comments do not declare rule structure' => sub {
+ my $fragment = ' /x/ -> Done # -> Missing';
+ my $scan = LinkedSpec::Validation::_scan_rule_edges_in_fragment($fragment, 0);
+ is_deeply([map { $_->{label} } @{$scan->{edges}}], ['Done'],
+  'only the authored action is a dependency');
+ my $array_index = LinkedSpec::Validation::_scan_rule_edges_in_fragment(q{I { return($#items) }}, 0);
+ is($array_index->{depth}, 0, 'a raw Perl array index keeps its real closing delimiter');
+ for my $quote ('q#literal#', 'qr#literal#', "q#first\nsecond#",
+                'q|literal # text|', 'q{literal # text}', 'q/literal # text/',
+                'q<literal # text>', '`echo #literal`') {
+  my $source = "Top:: I { return($quote) }\n";
+  ok(LinkedSpec::Validation::validate_dsl_syntax(\$source, {}),
+   "validation preserves the raw quote $quote");
+ }
+ for my $binding ('@q', '%q') {
+  my $source = "Top:: I {\n value = $binding# note # more )\n return(value)\n}\n";
+  ok(LinkedSpec::Validation::validate_dsl_syntax(\$source, {}),
+   "a comment after $binding is outside the variable");
+ }
+
+ my @cases = (
+  ['action', source_for("hit = matches(\"7\", /(14,2)); # pattern/)\nreturn(hit)"), 1],
+  ['action receiver', source_for("hit = matches(\"7\", /(14,2).floor()); # pattern/)\nreturn(hit)"), 1],
+  ['lifecycle', <<'SPEC', 'literal # )'],
+Top:: I {
+ value = "literal # )"; # ignored )
+ return(value)
+}
+Next: /x/
+SPEC
+  ['explicit edge', <<'SPEC', 'parent-exit'],
+Top::|
+ -> Child # -> Missing
+ E { return(cat("parent-", retv)) }
+Child:OR
+ /x/
+ E { return("exit") }
+SPEC
+  ['regex payload', source_for(q{return(matches("#)", /[#)]{2}/))}), 1],
+ );
+ my $sequence = 0;
+ for my $case (@cases) {
+  my ($name, $source, $expected) = @$case;
+  for my $newline ("\n", "\r\n") {
+   my $spec = $source;
+   $spec =~ s/\n/$newline/g;
+   my $line_end = $newline eq "\n" ? 'LF' : 'CRLF';
+   my $description = "$name $line_end";
+   my %context;
+   my $parser = LinkedSpec::Get(\$spec, runtime_ctx_ref => \%context);
+   my $input = $name eq 'explicit edge' ? 'xx' : 'x';
+   my $generated_input = $input;
+   is($parser ? $parser->(\$input) : undef, $expected, "$description runs");
+   is($context{last_error}, undef, "$description has no syntax error");
+
+   my $emitted = eval { LinkedSpec::emit_generated_source(\$spec, source_identity => 'inline-comment.spec') };
+   my $package = 'InlineCommentGenerated' . ++$sequence;
+   my $loaded = defined($emitted) ? eval "package $package; $emitted; 1" : undef;
+   ok($loaded, "$description emits and loads") or diag($@);
+   my $execute = $loaded && $package->can('Execute');
+   is($execute ? $execute->(\$generated_input) : undef, $expected, "$description emitted result");
+  }
+ }
+
+ my $malformed = <<'SPEC';
+Top:: I {
+ return("ok"); # a commented )
+}
+ /x/ )
+SPEC
+ my %failure;
+ ok(!LinkedSpec::Validation::validate_dsl_syntax(\$malformed, {on_failure => sub { %failure = @_ }}),
+  'an actual unmatched delimiter still rejects');
+ is($failure{summary}, "Unexpected closing delimiter ')' in rule paragraph",
+  'the diagnostic names the delimiter outside the comment');
+ like($failure{detail}, qr/DSL Error at line 4:/,
+  'the diagnostic points to the line with the real delimiter');
+
+ my $bare = "Top::|\n Child # -> Missing\nChild: /x/\n";
+ ok(!LinkedSpec::Validation::validate_dsl_syntax(\$bare, {}),
+  'validation rejects a commented bare edge until the bootstrap can preserve it');
+};
+
 subtest 'final slash calls before physical-line-ending block closers' => sub {
  my @cases = (
   ['compact', 'I {out=/(14,2)}'],
@@ -532,7 +615,7 @@ subtest 'final slash calls before following same-line members' => sub {
   ['nested closers', 'I { if(1) { out=/(14,2) } } -> Done { return(add(out,1)) }', 8],
   ['value block', 'I { out={ /(14,2) } } -> Done { return(add(out,1)) }', 8],
   ['following initialization', 'I { out=/(14,2) } I { out=add(out,1) } -> Done { return(add(out,1)) }', 9],
-  ['quoted slash in following member', 'I { out=/(14,2) } E { return("/") } -> Done { return(add(out,1)) }', 8],
+  ['quoted slash in following member', 'I { out=/(14,2) } E { return("/") } -> Done { return(add(out,1)) }', 8, undef, '/'],
   ['following anonymous member', 'I { out=/(14,2) } /unused/ -> Done { return(add(out,1)) }', 8],
   ['header members', 'I { out=/(14,2) } -> Done { return(add(out,1)) }', 8, 1],
   ['named control', 'I { out=div(14,2) } -> Done { return(add(out,1)) }', 8],
@@ -541,7 +624,7 @@ subtest 'final slash calls before following same-line members' => sub {
  my $number = 0;
  for my $separator ("\n", "\r\n") {
   for my $case (@cases) {
-   my ($name, $body, $expected, $header) = @$case;
+   my ($name, $body, $expected, $header, $expected_on_miss) = @$case;
    my $source = join($separator, $header ? ("Top:: $body") : ('Top::', " $body"), 'Done:', ' /x/', '');
    my $original = $source;
    my %context;
@@ -551,7 +634,7 @@ subtest 'final slash calls before following same-line members' => sub {
    is($parser ? $parser->(\$input) : undef, $expected, "$name reaches the explicit action return");
    is($context{last_error}, undef, "$name has no deferred runtime error");
    $input = 'y';
-   is($parser ? $parser->(\$input) : undef, undef, "$name unmatched edge does not leak I's value");
+   is($parser ? $parser->(\$input) : undef, $expected_on_miss, "$name unmatched edge has the expected result");
    is($source, $original, "$name preserves authored source");
    my $emitted = eval { LinkedSpec::emit_generated_source(\$source) };
    my $emit_error = $@;
@@ -564,7 +647,7 @@ subtest 'final slash calls before following same-line members' => sub {
    $input = 'x';
    is($execute ? $execute->(\$input) : undef, $expected, "$name generated action result is exact");
    $input = 'y';
-   is($execute ? $execute->(\$input) : undef, undef, "$name generated unmatched result is exact");
+   is($execute ? $execute->(\$input) : undef, $expected_on_miss, "$name generated unmatched result is exact");
   }
  }
 };

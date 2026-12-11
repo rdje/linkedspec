@@ -222,13 +222,22 @@ changes, and marker-control statements as well as helper calls. These sequences
 lower like their equivalents separated by semicolons on one line. Newlines inside parentheses, brackets, blocks, quoted strings, regex payloads,
 and comments use the scanner state appropriate to that construct.
 
-Perl still has comment limitations (`SESSION-STARTUP-READING.34`). An inline
-comment can hide a generated separator; an explicit semicolon before it avoids
-that LF/CRLF lowering failure. However, closing-delimiter text inside an inline
-comment, such as `# pattern/)`, can still affect structural validation even with
-that semicolon. Put such comments on their own line. CR-only comments can absorb
-the following statement; use LF or CRLF for comment-bearing source until that
-repair lands.
+Perl's structural validation ignores delimiters and rule edges written in a
+line comment. It preserves `#` in quoted and regex payloads. In Perl,
+place a comment about a bare edge on its own line before the edge.
+
+```spec
+Top:: I {
+ value = "literal # )"; # ignored )
+ return(value)
+}
+Next: /x/
+```
+
+The rule returns `"literal # )"`. Keep the explicit semicolon before a
+trailing comment in LF or CRLF source while generated separator placement is
+being repaired. Use LF or CRLF for comment-bearing source because CR-only
+comments can absorb the following statement.
 
 The lowering pipeline retains the canonical contract ID while deciding whether a newline
 boundary needs host syntax. This matters for marker-style `switch`: its Perl representation is

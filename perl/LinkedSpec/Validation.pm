@@ -562,13 +562,31 @@ sub _inter_match_gap_execution_shape {
  return 'default_scan_loop'
 }
 
-# Structural validation is line-oriented, but helper patterns and their quoted
-# subjects can cross a line. Hide complete multiline literals within expression
-# scopes in a length-preserving view. Compilation and diagnostics keep original
-# source; assignment-position slash calls keep their physical-line decision.
+# A hash in code can be the raw Perl array-index sigil or an adjacent quote
+# delimiter. Other unquoted hashes end the physical line.
+sub _noncomment_hash_end {
+ my ($source, $offset, $depth) = @_;
+ return $offset + 1 if $offset && substr($source, $offset - 1, 1) eq '$';
+ return $depth ? _validation_host_quote_end($source, $offset) : undef;
+}
+
+sub _validation_host_quote_end {
+ my ($source, $offset) = @_;
+ return LinkedSpec::OwnerDispatch::call_preserving_err(sub {
+  LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::MethodExpr');
+  my $end = LinkedSpec::ActionIR::MethodExpr::_host_quote_end($source, $offset, 1);
+  return defined($end) && $end <= length($source) ? $end : undef;
+ })
+}
+
+# Structural validation is line-oriented. Hide complete multiline literals and
+# raw hash quotes within expressions in a length-preserving view. Compilation
+# and diagnostics keep original source. Assignment-position slash calls keep
+# their physical-line decision.
 sub _helper_pattern_validation_view {
  my ($source) = @_;
  my $view = $source;
+ my $contains_hash = index($source, '#') >= 0;
  my @scopes;
  my $length = length($source);
  my $line_start = 0;
@@ -581,7 +599,7 @@ sub _helper_pattern_validation_view {
    $line_end = $length if $line_end < 0;
   }
   my $char = substr($source, $i, 1);
-  if ($char eq q{'} || $char eq q{"}) {
+  if ($char eq q{'} || $char eq q{"} || (@scopes && $char eq q{`})) {
    my $quote = $char;
    my $start = $i;
    while (++$i < $length) {
@@ -593,16 +611,39 @@ sub _helper_pattern_validation_view {
    # must remain visible to the existing structural/compiler diagnostics.
    if (@scopes && $i < $length) {
     my $token = substr($source, $start, $i - $start + 1);
-    if ($token =~ /\n/) {
+    if ($quote eq q{`}) {
+     $token =~ s/#/ /g;
+     substr($view, $start, $i - $start + 1, $token);
+    } elsif ($token =~ /\n/) {
      $token =~ s/[^\r\n]/ /g;
      substr($view, $start, $i - $start + 1, $token);
     }
    }
    next;
   }
-  if ($char eq '#' && substr($source, $line_start, $i - $line_start) =~ /^\s*$/) {
-   $i = $line_end - 1;
+  if ($char eq '#') {
+   my $end = _noncomment_hash_end($source, $i, scalar(@scopes));
+   if (!defined $end) {
+    $i = $line_end - 1;
+    next;
+   }
+   next if $end == $i + 1;
+   my $token = substr($source, $i, $end - $i);
+   $token =~ s/[^\r\n]/ /g;
+   substr($view, $i, $end - $i, $token);
+   $i = $end - 1;
    next;
+  }
+  if ($contains_hash && @scopes && $char =~ m{[/|\{<]}o) {
+   my $end = _validation_host_quote_end($source, $i);
+   if (defined $end) {
+    my $token = substr($source, $i, $end - $i);
+    if ($token =~ s/#/ /g) {
+     substr($view, $i, $end - $i, $token);
+     $i = $end - 1;
+     next;
+    }
+   }
   }
   if ($char eq '/') {
    my $previous = $i - 1;
@@ -1275,6 +1316,12 @@ sub _lifecycle_block_close_offset {
 
  while ($cursor < $length) {
   my $char = substr($fragment, $cursor, 1);
+  if ($char eq '#') {
+   my $end = _noncomment_hash_end($fragment, $cursor, $depth);
+   last unless defined $end;
+   $cursor = $end;
+   next;
+  }
 
   if ($char eq q{'}) {
    ++$cursor;
@@ -1488,9 +1535,12 @@ sub _scan_rule_edges_in_fragment {
  while ($i < $len) {
   my $ch = substr($fragment, $i, 1);
 
-  # A rule-level comment cannot declare slots. Keep the existing structural
-  # scan independent; disabling this optional observer lasts only this line.
-  $slot_tokens = undef if $depth == 0 && $ch eq '#';
+  if ($ch eq '#') {
+   my $end = _noncomment_hash_end($fragment, $i, $depth);
+   last unless defined $end;
+   $i = $end;
+   next;
+  }
   if ($depth == 0 && $slot_tokens
       && ($ch eq '/' || $i == 0 || substr($fragment, $i - 1, 1) =~ /[\s}\)\]\/]/o)) {
    my $slot = _rule_regex_slot_at($fragment, $i);

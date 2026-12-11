@@ -259,15 +259,24 @@ sub _pattern_stays_in_operand {
 # delimiters remain with ordinary call parsing; the host forms protected here
 # have an unambiguous non-call delimiter (q|...|, qr/.../, s{...}{...}, etc.).
 sub _host_quote_end {
- my ($text, $start) = @_;
+ my ($text, $start, $allow_hash_delimiter) = @_;
  my $open = substr($text, $start, 1);
  # Square brackets belong to DSL indexed reads, including q[index], m[index]
  # and qr[index]. Treating those names as host quote operators hides calls in
  # the index expression from the helper-context scan.
- return undef unless $open =~ m{[/|\{<]}o;
- my $prefix = substr($text, 0, $start);
- return undef unless $prefix =~ /(?:\A|[^\w\$:\.])(?<op>q[qwxr]?|m|s|tr|y)\s*\z/o;
- my $segments = $+{op} =~ /\A(?:s|tr|y)\z/o ? 2 : 1;
+ return undef unless $open =~ m{[/|\{<]}o || ($allow_hash_delimiter && $open eq '#');
+ # A hash delimiter must touch the operator. With a space it starts a comment.
+ my $operator_end = $start;
+ if ($open ne '#') {
+  --$operator_end while $operator_end > 0 && substr($text, $operator_end - 1, 1) =~ /\s/o;
+ }
+ # The longest operator is two characters. Include its preceding character.
+ my $prefix_start = $operator_end > 3 ? $operator_end - 3 : 0;
+ my $prefix = substr($text, $prefix_start, $operator_end - $prefix_start);
+ return undef unless $prefix =~ /(?:\A|[^\w\$:\.])(?<op>q[qwxr]?|m|s|tr|y)\z/o;
+ my $operator = $+{op};
+ return undef if $allow_hash_delimiter && $-[1] > 0 && substr($prefix, $-[1] - 1, 1) =~ /[\@%]/o;
+ my $segments = $operator =~ /\A(?:s|tr|y)\z/o ? 2 : 1;
  my %paired = ('{' => '}', '<' => '>');
  my $close = $paired{$open} // $open;
  my $pos = $start;

@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-11 — preserve Perl comment and quote boundaries in validation
+
+The physical-line scans stop at a comment marker outside literals. The
+validation view protects hash characters in raw quotes and preserves byte
+content for compilation and diagnostics. The focused slash fixture now
+expects its explicit Default finalizer on a miss, as the committed parser
+already did. `.34.1.2` owns generated separator placement.
+The bare-edge probe found a separate bootstrap lookahead issue.
+`.34.1.3` retains the repair ahead of separator work.
+
 ## 2026-12-10 — share an empty single-choice CLI example
 
 The fixture uses one child with a named slot and an explicit end result.
