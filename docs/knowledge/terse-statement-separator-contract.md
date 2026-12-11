@@ -70,6 +70,10 @@ absorb a following return even with an explicit semicolon or standalone comment.
 for all three newline spellings. [[perl-comment-newline-lowering-drift]] records the exact toolbox probes,
 source mechanisms, and repair ownership `.34.1`/`.34.2`; the authored separator contract is unchanged.
 
+On December 11, `.34.1.2` repaired LF/CRLF for Perl scalar assignment comments.
+`.34.1.6` and `.34.1.7` retain the attached-body and helper-statement execution
+gaps. `.34.2` still owns CR-only comments.
+
 ## Links
 
 - Tree: [[SPEC-FORMAT-TERSE]] leaf `.1.5.4`.

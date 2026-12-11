@@ -631,13 +631,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Scan local regexes when a Default rule is invoked. Preserve selector-only caller compatibility.
   Verification: Two RED groups on the committed runtime. An unguarded draft reassigned `bab` slots to Part, and the native wrapper initially dropped the entry flag. GREEN 481 focused groups and three separate book cases. The primary command returns null.
   Commit: `SESSION-STARTUP-READING.27.2.9: run bare Perl Default regex scans`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get returns 0 at cursor 0 on `xx` with no selected slots.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — The Default local handler requires E. Plain action lowering synthesizes a target call.
-  - [x] **FIX** — Select the local matcher and preserve entry-only calls across native and emitted handlers.
-  - [x] **ADDRESSED (verified)** — Native, loaded, fresh emitted and primary routes pass.
-  - [x] **NO REGRESSION** — Plain and bare selectors retain caller slots and the target I preamble. Explicit child calls scan locally.
-  - [x] **LOCKSTEP** — Exact book, Knowledge and the committed fixture agree.
+  Exact checklist: `356d24376:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.9.
 - ID: `SESSION-STARTUP-READING.27.2.10`
   Status: `active`
   Goal: Restore regex-adjacent E in Perl OR and repeated modes.
@@ -775,13 +769,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Compare both E placements, local and action groups, retained captures and recognition at the minimum.
   Verification: 13 of 96 RED groups, followed by 5 fresh-only failures on missing emitted slot rows. All 141 focused groups pass. Exact replay agrees with both Dart and Julia in 34 cases each. Four book outcomes pass, including the rendered example. Ordered EX at maximum differs in a separate control owned by .10.7.
   Commit: `SESSION-STARTUP-READING.27.2.10.5: finalize repeated Perl AND rules`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — LinkedSpec::Get returns after adjacent E, skips prefix E and loses recognition on a trailing miss.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR routes adjacent E to a slot; the emitter loses the completed group's outcome. Compiler omits local dependency_slot_map rows in generated source.
-  - [x] **FIX** — Select ordered slots, finalize at rule scope, and retain actual group acceptance.
-  - [x] **ADDRESSED (verified)** — Native and independently emitted parsers pass `prove -j1 -Iperl` checks.
-  - [x] **NO REGRESSION** — Falsey values, trace, emitted v2 and duplicate slots pass.
-  - [x] **LOCKSTEP** — Book example, knowledge facts and follow-on phase owners agree.
+  Exact checklist: `2d078c220:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.5.
 - ID: `SESSION-STARTUP-READING.27.2.10.6`
   Status: `done`
   Goal: Restore repeated Perl AND slot-start and slot-end hooks.
@@ -793,13 +781,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Run rule-level LS before each group attempt and LE after each slot whose action falls through. Preserve whole-rule hook returns, iteration-local edge returns, and recognition ownership.
   Verification: 7 of 102 RED groups, then 122 focused groups pass. Nine phase/cursor/slot cases agree with Dart and Julia. Exact book, null LE and edge-local return pass in native and emitted Perl. Engineering segment 4910 matches the 209 committed source lines byte for byte. JULIA-STARTUP-READING.2.16.10 owns LX.
   Commit: `SESSION-STARTUP-READING.27.2.10.6: restore repeated Perl AND phase hooks`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — LinkedSpec::Get omits both hooks and ignores their explicit returns.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — `_build_rep_and_acode_variant` drops LS and LE before native and generated-source execution.
-  - [x] **FIX** — Emit LS before group entry and LE after each completed slot. Distinguish their rule returns from group-local action returns in the runtime and recognition graph.
-  - [x] **ADDRESSED (verified)** — Native and independently emitted parsers pass `prove -j1 -Iperl` checks.
-  - [x] **NO REGRESSION** — Trace, falsey group results, zero bounds, next and recognition pass.
-  - [x] **LOCKSTEP** — Book, Knowledge and the adjacent IT follow-on task are tracked.
+  Exact checklist: `b38a4f7d7:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.6.
 - ID: `SESSION-STARTUP-READING.27.2.10.7`
   Status: `active`
   Goal: Reconcile repeated AND maximum completion across runtimes.
@@ -1102,7 +1084,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     Public Get returns a wrapper but invocation records an error and no result; see `.3.2.33` evidence.
   Commit: `pending`
   Children: `.34.1.1` validation, `.34.1.2` generated separators, `.34.1.3` Perl bare edges,
-    `.34.1.4` peer comment tokenization, `.34.1.5` peer named bare selectors.
+    `.34.1.4` peer comment tokenization, `.34.1.5` peer named bare selectors,
+    `.34.1.6` attached control bodies, `.34.1.7` Perl helper comments.
 
 - ID: `SESSION-STARTUP-READING.34.1.1`
   Status: `done`
@@ -1125,10 +1108,17 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Updated book renders and Knowledge records the exact limits.
 
 - ID: `SESSION-STARTUP-READING.34.1.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `f4eb111965d5f16909813e4c070d61f25c79ca82`.
   Dependencies: .34.1.1.
   Goal: Place generated LF and CRLF statement separators before trailing inline comments.
-  Commit: `pending`
+  Acceptance: Preserve comment text, literal hashes, tracked scalar assignments and source locations in live and emitted parsers.
+  Verification tier: `focused`
+  Focused checks: Native, emitted and lowering tests, statement source frames and rewrite source locations.
+  Canonical trigger: .34.1 public signoff.
+  Claim verification: none: Exact contract assertions.
+  Verification: Native and emitted RED. GREEN in three focused suites, the exact book CLI example and mdBook.
+  Commit: `SESSION-STARTUP-READING.34.1.2: preserve Perl scalar assignment separators before comments`.
 
 - ID: `SESSION-STARTUP-READING.34.1.3`
   Status: `done`
@@ -1157,6 +1147,22 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Preserve named bare selectors in Dart and Julia.
   Evidence: `Child[needed]` with or without a comment fails. `-> Child[needed]` works. Both bare prefix parsers decode only numeric indices.
   Acceptance: Preserve the parsed and resolved selector, ordinary errors, and AND ownership through native and emitted paths.
+  Commit: `pending`
+
+- ID: `SESSION-STARTUP-READING.34.1.6`
+  Status: `pending`
+  Dependencies: .34.1.2.
+  Goal: Preserve Perl line comments inside attached control bodies.
+  Evidence: `if(1) { name="ok"; # note<EOL>return(name) }` produces no value. `ControlFlow` joins branch actions with same-line separators and moves the return and brace into the comment. The uncommented twin returns `"ok"`.
+  Acceptance: Verify direct and emitted bodies with LF/CRLF, nested controls, authored separators and comment-free twins.
+  Commit: `pending`
+
+- ID: `SESSION-STARTUP-READING.34.1.7`
+  Status: `pending`
+  Dependencies: .34.1.2.
+  Goal: Place separators after Perl helper calls followed by comments.
+  Evidence: `set(name, "ok") # note<EOL>return(name)` yields raw fallback plus unmatched `set_value`. It lowers without a separator, and handler compilation fails. An authored semicolon succeeds.
+  Acceptance: Preserve helper ownership and source coordinates. Keep portability classification owned by SPEC-LANGUAGE-SELF-CONTAINMENT .1.3.3.0.7.3.
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.34.2`

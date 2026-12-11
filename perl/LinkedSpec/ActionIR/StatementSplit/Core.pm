@@ -460,10 +460,43 @@ sub _consume_nesting_or_terminator {
 
 sub split_action_ir_statements {
  my ($code, $trim_action_ir_value) = @_;
+ my ($statements) = _scan_action_ir_statements($code, $trim_action_ir_value);
+ return $statements
+}
+
+# Inspect an assignment or emitted statement using the splitter's quote and
+# pattern modes, with host hash tokens distinguished from comments.
+sub _split_trailing_perl_comment {
+ my ($source) = @_;
+ local $_source_statement_recorder;
+ my $view = $source;
+ $view =~ s/\s+\z//;
+ my (undef, $start) = _scan_action_ir_statements($view, sub {
+  my ($statement) = @_;
+  $statement =~ s/\A\s+|\s+\z//g;
+  return $statement
+ }, 1);
+ return ($source, '') unless defined($start) && substr($view, $start) !~ /[\r\n]/;
+ my $code = substr($view, 0, $start);
+ $code =~ s/[ \t]+\z//;
+ return ($code, substr($source, length($code)))
+}
+
+sub _perl_hash_token_end {
+ my ($source, $offset) = @_;
+ return $offset + 1 if $offset && substr($source, $offset - 1, 1) eq '$';
+ _require_method_expr_pkg();
+ my $end = LinkedSpec::ActionIR::MethodExpr::_host_quote_end($source, $offset, 1);
+ return defined($end) && $end <= length($source) ? $end : undef
+}
+
+sub _scan_action_ir_statements {
+ my ($code, $trim_action_ir_value, $recognize_host_hash_tokens) = @_;
  _require_statement_split_mode_pkg();
  my $state = _build_initial_state($code // '');
  my @statements;
  my @chars = split //, ($code // '');
+ my $comment_start;
 
  for (my $idx = 0; $idx < @chars; ++$idx) {
   my $char = $chars[$idx];
@@ -498,7 +531,18 @@ sub split_action_ir_statements {
   }
   if (LinkedSpec::ActionIR::StatementSplit::Mode::maybe_enter_double_quote($state, $char)) { next; }
   if (LinkedSpec::ActionIR::StatementSplit::Mode::maybe_enter_backtick_quote($state, $char)) { next; }
-  if (LinkedSpec::ActionIR::StatementSplit::Mode::maybe_enter_line_comment($state, $char)) { next; }
+  if ($recognize_host_hash_tokens && $char eq '#') {
+   my $end = _perl_hash_token_end($code, $idx);
+   if (defined $end) {
+    $state->{statement} .= substr($code, $idx, $end - $idx);
+    $idx = $end - 1;
+    next;
+   }
+  }
+  if (LinkedSpec::ActionIR::StatementSplit::Mode::maybe_enter_line_comment($state, $char)) {
+   $comment_start = $idx;
+   next;
+  }
   # Protect helper patterns and incomplete raw assignment payloads. Complete
   # first-line DSL expressions retain their existing slash/newline precedence.
   my $helper_pattern = 0;
@@ -536,7 +580,7 @@ sub split_action_ir_statements {
    source_frames => $state->{source_frames} // [],
   });
  }
- return \@statements
+ return (\@statements, $state->{in_line_comment} ? $comment_start : undef)
 }
 
 1;

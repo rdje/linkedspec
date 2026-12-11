@@ -9723,6 +9723,11 @@ sub _lower_scalar_assignment_operator_statement {
 
  my $trimmed = $trim_action_ir_value->($expr);
  return undef unless defined($trimmed) && length($trimmed);
+ my $comment = '';
+ if (index($trimmed, '#') >= 0) {
+  LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::StatementSplit::Core');
+  ($trimmed, $comment) = LinkedSpec::ActionIR::StatementSplit::Core::_split_trailing_perl_comment($trimmed);
+ }
  my $ast_lowered = _lower_ast_assignment_operator_statement(
   _parse_method_value_ast_expr($trimmed, $deps),
   $deps,
@@ -9736,7 +9741,7 @@ sub _lower_scalar_assignment_operator_statement {
    taken => 1,
    context => {},
   );
-  return $ast_lowered;
+  return $ast_lowered . $comment;
  }
  return undef unless $trimmed =~ /^([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=|>)\s*(.+)$/s;
 
@@ -9753,7 +9758,7 @@ sub _lower_scalar_assignment_operator_statement {
   taken => 1,
   context => { target => $target_symbol },
  );
- return _tracked_scalar_assignment_expr($target_symbol, $source_expr, $deps, 0)
+ return _tracked_scalar_assignment_expr($target_symbol, $source_expr, $deps, 0) . $comment
 }
 
 #------------------------------------------------------------------------------

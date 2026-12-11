@@ -12,6 +12,14 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-11 — preserve Perl scalar assignment separators before comments
+
+`SESSION-STARTUP-READING.34.1.2` places generated LF and CRLF separators
+before trailing scalar assignment comments. The comment follows any
+generated binding presence code. Quoted and regex hashes, raw host quote
+delimiters, and `$#` retain their meaning. Native and emitted checks and
+the exact mdBook example pass.
+
 ## 2026-12-11 — preserve Perl bare edges before line comments
 
 `SESSION-STARTUP-READING.34.1.3` retains plain, block, and fluent bare

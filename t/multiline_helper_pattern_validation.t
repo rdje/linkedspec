@@ -469,6 +469,52 @@ SPEC
   'validation accepts a bare edge before a comment without recording its decoy target');
 };
 
+subtest 'generated newline separators precede trailing line comments' => sub {
+ my @cases = (
+  ['ordinary', ['name="ok"'], ['$name = "ok";'], 'ok'],
+  ['quoted hash', ['name="ok#literal"'], ['$name = "ok#literal";'], 'ok#literal'],
+  ['inline', ['name="ok#literal" # note; )'], ['$name = "ok#literal"; # note; )'], 'ok#literal'],
+  ['explicit', ['name="ok"; # note; )'], ['$name = "ok"; # note; )'], 'ok'],
+  ['standalone', ['name="ok"', '# note; )'], ['$name = "ok";', '# note; )'], 'ok'],
+  ['raw array index', ['my @raw=(1,2);', 'name=$#raw # note'], ['my @raw=(1,2);', '$name = $#raw; # note'], 1],
+  ['host hash quote', ['my $raw=q#ok#;', 'name=$raw # note'], ['my $raw=q#ok#;', '$name = $raw; # note'], 'ok'],
+  ['inline host hash quote', ['name=q#ok# # note'], ['$name = q#ok#; # note'], 'ok'],
+  ['helper pattern', ['name=matches("#)", /[#)]{2}/) # note'], undef, 1],
+ );
+ my $serial = 0;
+ for my $newline ("\n", "\r\n") {
+  for my $case (@cases) {
+   my ($kind, $authored, $lowered, $expected) = @$case;
+   my $action = join($newline, @$authored, 'return(name)');
+   my $label = "$kind " . ($newline eq "\n" ? 'LF' : 'CRLF');
+   if ($lowered) {
+    is(LinkedSpec::call_spec_handler_subst('Top', $action), join($newline, @$lowered, 'return $name'),
+     "$label retains the comment and puts the separator in executable code");
+   }
+
+   my $source = "Top::\n /x/ -> Top {\n$action\n }\n";
+   my %context;
+   my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
+   my $input = 'x';
+   is($parser ? $parser->(\$input) : undef, $expected, "$label runs");
+   is($context{last_error}, undef, "$label has no deferred compilation error");
+
+   next unless $kind eq 'inline' || $kind eq 'raw array index' || $kind eq 'helper pattern';
+   my $emitted = eval { LinkedSpec::emit_generated_source(\$source, source_identity => 'comment-separator.spec') };
+   my $package = 'CommentSeparatorGenerated' . ++$serial;
+   my $loaded = defined($emitted) ? eval "package $package; $emitted; 1" : undef;
+   ok($loaded, "$label emits and loads") or diag($@);
+   my $execute = $loaded && $package->can('Execute');
+   $input = 'x';
+   is($execute ? $execute->(\$input) : undef, $expected, "$label emitted result");
+  }
+  my $regex = 'name=qr/a#b/ # note' . $newline . 'return(1)';
+  is(LinkedSpec::call_spec_handler_subst('Top', $regex),
+   '$name = qr/a#b/; # note' . $newline . 'return 1',
+   'a hash inside a host regex does not start the trailing comment');
+ }
+};
+
 subtest 'final slash calls before physical-line-ending block closers' => sub {
  my @cases = (
   ['compact', 'I {out=/(14,2)}'],

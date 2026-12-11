@@ -1,14 +1,14 @@
 # MEMORY
 
-- activation_commit: `045702ed5b9fedb3384c260ace92b21d94b2450b` — clean activation for bare-edge comment parsing.
-- latest_completed_leaf: `SESSION-STARTUP-READING.34.1.3`, subject `SESSION-STARTUP-READING.34.1.3: preserve Perl bare edges before line comments`.
-- active_work_unit: `SESSION-STARTUP-READING.34.1.2` owns Perl separator placement.
+- activation_commit: `f4eb111965d5f16909813e4c070d61f25c79ca82` — clean activation for Perl comment separator placement.
+- latest_completed_leaf: `SESSION-STARTUP-READING.34.1.2`, subject `SESSION-STARTUP-READING.34.1.2: preserve Perl scalar assignment separators before comments`.
+- active_work_unit: `SESSION-STARTUP-READING.34.1.6` owns comments in attached Perl control bodies.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce LF/CRLF assignment-comment-return through Perl Get and emitted source. Place the generated separator before the comment. Then address .34.1.4/.34.1.5 peer gaps recorded in docs/knowledge/perl-comment-newline-lowering-drift.md.
+- next_action: Use the attached-if comment repro in docs/knowledge/perl-comment-newline-lowering-drift.md and preserve branch line endings through ControlFlow. Next address .34.1.7 helper separators. .34.1.4/.34.1.5 retain peer gaps.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
-- host_coordination: LinkedSpec OUT 01:48 UTC after fixture commit 62a43e133 (msg_01a262c9ec227c50b568cf38db0d15b8). SpecForge OUT 03:20 UTC (msg_01a2631d87e67f51a848043c0c08301c). RGX has the next reserved slot. Archogen and PGEN are offline.
+- host_coordination: LinkedSpec OUT after f4eb11196 (msg_01a26363a3f47900b1334b41f61ad1e0). SpecForge queued a post-RGX window (msg_01a263526aea75f1a2c451b47d2ccb83). RGX has the next reservation. Archogen and PGEN are offline.
 - dependency_reuse: PGEN published f04f5b807. RGX public main at 14:39 UTC remained 5f12a381. RGX replied that its candidate check and publication remain pending (`msg_01a2608bf7c877f1b54cda6c4264e88e`, acknowledged 15:33 UTC). .80.2.1 owns downstream replay; see `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

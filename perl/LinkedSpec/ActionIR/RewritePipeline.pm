@@ -261,14 +261,21 @@ sub _insert_pending_newline_terminator {
  my ($rewritten_ref, $previous_lowered, $pieces) = @_;
  return unless ref($previous_lowered) eq 'HASH';
  return unless $previous_lowered->{implicit_newline_separator};
+ my ($code, $comment) = ($previous_lowered->{lowered_stmt}, '');
+ if (index($code, '#') >= 0) {
+  LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::StatementSplit::Core');
+  ($code, $comment) = LinkedSpec::ActionIR::StatementSplit::Core::_split_trailing_perl_comment($code);
+ }
  return unless _lowered_statement_needs_terminator(
-  $previous_lowered->{lowered_stmt},
+  $code,
   $previous_lowered->{contract_id},
  );
- my $insert_pos = $previous_lowered->{rewritten_end};
- return unless defined($insert_pos) && $insert_pos >= 0 && $insert_pos <= length($$rewritten_ref);
+ my $end = $previous_lowered->{rewritten_end};
+ return unless defined($end) && $end <= length($$rewritten_ref);
+ my $insert_pos = $end - length($comment);
+ return if $insert_pos < 0;
  _replace_rewritten_source($rewritten_ref, $pieces, $insert_pos, 0, ';');
- $previous_lowered->{rewritten_end} = $insert_pos + 1;
+ $previous_lowered->{rewritten_end} = $end + 1;
  return
 }
 

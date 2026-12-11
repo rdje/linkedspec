@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-11 — keep Perl assignment comments outside generated code
+
+Perl's scalar lowerer keeps the original trailing comment outside the
+generated binding wrapper. The rewrite pipeline finds the separator
+position using the same splitter modes. Public statement arrays and
+original-source event spans retain their shape. The focused suites cover
+exact lowering, native and emitted values, unchanged statement frames and
+source locations. Attached control bodies and unmatched helper calls have
+separate owners .34.1.6 and .34.1.7.
+
 ## 2026-12-11 — keep the bare member and its comment separate
 
 The Perl bare-member lookahead recognizes a comment boundary without

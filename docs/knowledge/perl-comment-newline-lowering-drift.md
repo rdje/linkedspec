@@ -31,7 +31,7 @@ vary. Each case has a fresh runtime context.
 | `name="ok"; # note<EOL>return(name)` | `"ok"`, no error | `"ok"`, no error | no result, no error |
 | `name="ok"<EOL># note<EOL>return(name)` | `"ok"`, no error | `"ok"`, no error | no result, no error |
 
-## Mechanisms and ownership
+## Mechanisms at the September intake
 
 For inline LF and CRLF, Core returns the assignment/comment and return as separate statements. RewritePipeline
 records `rewritten_end` after the complete lowered assignment, including its trailing comment. Its pending
@@ -57,7 +57,7 @@ in [[perl-newline-statement-separator-coverage-gap]].
 
 ## Reverify
 
-The first command repeats the three inline failures and exposes their generated source. The second covers
+The first command compares the three inline cases and exposes their generated source. The second covers
 the nine controls. Its descriptive `wrapper_returned` key names the same CODE-reference check that the original
 control output called `compiled`; neither label establishes handler compilation.
 
@@ -142,6 +142,28 @@ even though that case authors `E { return("/") }`. The committed parser and
 independently emitted source both returned `"/"` after `.27.2.3` restored
 Default finalization. The fixture now checks `"/"` for that case on LF and
 CRLF. Cases without `E` continue to expect null on a miss.
+
+## Perl scalar assignment separators on 2026-12-11
+
+`.34.1.2` uses the statement splitter's quote and pattern modes to separate a
+terminal line comment from assignment input and generated Perl. It keeps
+literal hashes, host quote delimiters and the array index sigil. The scalar
+assignment lowerer appends the original comment outside the generated binding
+presence code. The rewrite pipeline inserts the separator before the comment
+without changing the original-source event or its span. Live and independently
+emitted LF and CRLF cases are covered by
+`t/multiline_helper_pattern_validation.t`.
+
+Two later layers still need repair. `ControlFlow` joins statements in an
+attached body with same-line separators, so the authored comment in
+`if(1) { name="ok"; # note<EOL>return(name) }` absorbs the return and closing
+brace. The uncommented twin returns `"ok"`. `.34.1.6` owns that execution
+failure. `set(name, "ok") # note<EOL>return(name)` yields both an enclosing
+raw statement and an unmatched `set_value` event. The latter is rewritten
+without a separator. `.34.1.7` owns that execution failure. An explicit
+semicolon before the comment works for this `set` example.
+
+CR-only comment handling remains `.34.2` work.
 
 ## Comments after complete bare members
 
