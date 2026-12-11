@@ -1372,6 +1372,26 @@ On `bb`, `retv` contains `"exit"`, so `Top` returns `"parent-exit"` at cursor
 `2`. If you use an older emitted Perl parser, regenerate it to carry the
 child result through this path.
 
+Try the same child under different parent rules from the repository root.
+
+```bash
+perl -Iperl bin/linkedspec --spec-file examples/single-choice-empty-actions.spec \
+  --top-rule ParentEnd --input bb
+```
+
+| Top rule | Input | JSON result |
+|---|---|---|
+| `IndexedEmpty` | `bb` | `null` |
+| `NamedEmpty` | `bb` | `null` |
+| `UnindexedEmpty` | `aa` | `null` |
+| `ExplicitParent` | `bb` | `"exit"` |
+| `ParentEnd` | `bb` | `"parent-exit"` |
+| `RepeatedEmpty` | `bb` | `[]` |
+
+The shared manifest `tests/lifecycle/empty-single-choice.json` uses that spec
+for all six runtime variants and checks the exact JSON line, stderr and exit
+status.
+
 When the parent needs to inspect or reshape the child result, use the explicit helper form instead:
 
 ```text

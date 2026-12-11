@@ -872,13 +872,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Preserve ordered group and near-boundary matching on native and generated carriers.
   Verification: Nine RED ordered assertions. GREEN 1,301 focused assertions and 12 independently loaded emitted checks. Committed Julia's stale `lx_override` returns null at the choice maximum and now checks explicit E.
   Commit: `SESSION-STARTUP-READING.27.2.10.7.2: finalize Julia ordered regex at maximum`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native parser and generated plan enter EX at the ordered maximum.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter.jl excludes ordered groups from the maximum guard.
-  - [x] **FIX** — Run E once repeated regex groups reach their bound.
-  - [x] **ADDRESSED (verified)** — Native, restored, generated plan and emitted execution pass.
-  - [x] **NO REGRESSION** — Exhaustion, minimum failures, choice and blind checks pass.
-  - [x] **LOCKSTEP** — Exact book source and knowledge record terminal behavior.
+  Exact checklist: `c4ce3a60b:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.7.2.
 - ID: `SESSION-STARTUP-READING.27.2.10.7.3`
   Status: `done`
   Goal: Run E at the completed repeated regex AND bound on both Lua ABIs.
@@ -921,7 +915,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Close lifecycle carriers and public claims.
   Dependencies: Ordered Rust `.27.2.10.7.4` plus `JULIA-STARTUP-READING.2.16.10` and `JULIA-STARTUP-READING.2.16.11`.
   Acceptance: Verify native, loaded, generated and traced routes. Align lifecycle, trace and helper teaching. Preserve dated evidence.
-  Verification: `pending`
+  Verification: .27.3.2 verifies the shared CLI results. Full carrier proof remains pending.
   Commit: `pending`
   Children: `.27.3.1` Perl end result and `.27.3.2` shared focused replay.
 - ID: `SESSION-STARTUP-READING.27.3.1`
@@ -943,10 +937,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Initializer, repeated reuse, miss, cursor and slot checks pass.
   - [x] **LOCKSTEP** — ADR0144, Knowledge and the exact rendered book example agree.
 - ID: `SESSION-STARTUP-READING.27.3.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `bdab53e2ae579d1b154060800099455dfead83b9`.
   Dependencies: .27.3.1.
   Goal: Retain and replay the shared CLI fixture for empty edge results and lifecycle controls.
-  Commit: `pending`
+  Acceptance: Publish one example for indexed, named and unindexed null results and explicit return, E and repetition controls. Check exact CLI bytes across six runtimes.
+  Verification tier: `focused`
+  Focused checks: Supplemental CLI manifest on six primary runners, mdBook render.
+  Canonical trigger: .27.3.
+  Claim verification: none: Exact contract assertions.
+  Verification: Six cases pass on every primary CLI, including both Lua ABIs. The mdBook renders.
+  Commit: `SESSION-STARTUP-READING.27.3.2: verify empty action results across primary commands`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — .27.3.1 records the prior Perl parent E mismatch.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — LinkedSpec::Get and dump_parser_source show the discarded child value at the fixed bridge.
+  - [x] **FIX** — Retain one source and six exact process assertions.
+  - [x] **ADDRESSED (verified)** — tools/run_cli_conformance.pl passes on all six variants.
+  - [x] **NO REGRESSION** — Fallthrough, explicit return, E and repetition match.
+  - [x] **LOCKSTEP** — Book, runner guide and ADR agree.
+  Deferred intake (P3): TYPE-REFERENCE-BOOK Current Frontier points to .52.5 as pending. The startup node is done at b36b1e9ae. TYPE-REFERENCE-BOOK.8 owns correction after product work.
 - ID: `SESSION-STARTUP-READING.28`
   Status: `pending`
   Goal: Correct demonstrated public teaching drift and cover the real claims in the relevant checkers.

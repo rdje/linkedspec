@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "suite": "empty-single-choice",
+  "cases": [
+    {
+      "id": "empty_indexed_action",
+      "family": "lifecycle",
+      "args": [
+        "--spec-file",
+        "{{REPO_ROOT}}/examples/single-choice-empty-actions.spec",
+        "--top-rule",
+        "IndexedEmpty",
+        "--input",
+        "bb"
+      ],
+      "files": [],
+      "expect": {
+        "exit": 0,
+        "stdout": {"text": "null\n"},
+        "stderr": {"text": ""},
+        "files": []
+      }
+    },
+    {
+      "id": "empty_unindexed_action",
+      "family": "lifecycle",
+      "args": [
+        "--spec-file",
+        "{{REPO_ROOT}}/examples/single-choice-empty-actions.spec",
+        "--top-rule",
+        "UnindexedEmpty",
+        "--input",
+        "aa"
+      ],
+      "files": [],
+      "expect": {
+        "exit": 0,
+        "stdout": {"text": "null\n"},
+        "stderr": {"text": ""},
+        "files": []
+      }
+    },
+    {
+      "id": "empty_named_action",
+      "family": "lifecycle",
+      "args": [
+        "--spec-file",
+        "{{REPO_ROOT}}/examples/single-choice-empty-actions.spec",
+        "--top-rule",
+        "NamedEmpty",
+        "--input",
+        "bb"
+      ],
+      "files": [],
+      "expect": {
+        "exit": 0,
+        "stdout": {"text": "null\n"},
+        "stderr": {"text": ""},
+        "files": []
+      }
+    },
+    {
+      "id": "explicit_parent_return",
+      "family": "lifecycle",
+      "args": [
+        "--spec-file",
+        "{{REPO_ROOT}}/examples/single-choice-empty-actions.spec",
+        "--top-rule",
+        "ExplicitParent",
+        "--input",
+        "bb"
+      ],
+      "files": [],
+      "expect": {
+        "exit": 0,
+        "stdout": {"text": "\"exit\"\n"},
+        "stderr": {"text": ""},
+        "files": []
+      }
+    },
+    {
+      "id": "parent_e_reads_child_value",
+      "family": "lifecycle",
+      "args": [
+        "--spec-file",
+        "{{REPO_ROOT}}/examples/single-choice-empty-actions.spec",
+        "--top-rule",
+        "ParentEnd",
+        "--input",
+        "bb"
+      ],
+      "files": [],
+      "expect": {
+        "exit": 0,
+        "stdout": {"text": "\"parent-exit\"\n"},
+        "stderr": {"text": ""},
+        "files": []
+      }
+    },
+    {
+      "id": "empty_repeated_action",
+      "family": "lifecycle",
+      "args": [
+        "--spec-file",
+        "{{REPO_ROOT}}/examples/single-choice-empty-actions.spec",
+        "--top-rule",
+        "RepeatedEmpty",
+        "--input",
+        "bb"
+      ],
+      "files": [],
+      "expect": {
+        "exit": 0,
+        "stdout": {"text": "[]\n"},
+        "stderr": {"text": ""},
+        "files": []
+      }
+    }
+  ]
+}

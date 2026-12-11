@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-10 — share an empty single-choice CLI example
+
+The fixture uses one child with a named slot and an explicit end result.
+Each CLI case selects a parent through `--top-rule` and checks raw output and
+process status. Full native, loaded, generated and traced lifecycle proof
+remains with SESSION-STARTUP-READING.27.3.
+
 ## 2026-12-10 — bind an empty single-choice child result for Perl finalization
 
 The generated entry-only arm consumed the child and discarded its value.

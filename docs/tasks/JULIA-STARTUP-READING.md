@@ -3110,7 +3110,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SESSION-STARTUP-READING.27.3.2` | `pending` | Replay the agreed empty-edge results across the primary commands. |
+| 1 | `SESSION-STARTUP-READING.27.3` | `pending` | The shared CLI replay passes. Verify lifecycle carriers. |
 
 ## Decisions
 

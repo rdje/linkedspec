@@ -189,6 +189,6 @@ changed* lives in git (layer D), not here.
 
 - [0143 — Hard staged diagnostic byte caps](0143-hard-staged-diagnostic-byte-caps.md) — accepted repair target; logical accounting, complete fallback recheck and bounded terminal error; native/executable adoption pending.
 
-- [0144 — Empty single-choice action dispatch returns null](0144-single-choice-empty-action-null-result.md) — accepted result rule; focused Perl and Lua checks pass, shared verification pending.
+- [0144 — Empty single-choice action dispatch returns null](0144-single-choice-empty-action-null-result.md) — accepted result rule. Six primary CLI variants pass. Carrier verification remains pending.
 
 - [0145 — Plain-decimal `cat` numeric fragments](0145-plain-decimal-cat-numeric-fragments.md) — accepted text rule. Perl, Dart, Julia and both Lua ABIs pass focused checks. Shared verification remains pending.

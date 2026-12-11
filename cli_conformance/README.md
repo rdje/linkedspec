@@ -41,6 +41,18 @@ bash tools/project_data_run.sh env PERL5LIB= perl tools/run_cli_conformance.pl \
   -- bash '{{REPO_ROOT}}/tools/run_lua_project_data.sh' luajit '{{REPO_ROOT}}/lua/bin/linkedspec-lua'
 ```
 
+The [empty action fixture](../tests/lifecycle/empty-single-choice.json) uses
+one [spec](../examples/single-choice-empty-actions.spec) with six entry rules.
+It covers empty indexed, named and unindexed actions and checks explicit
+return, parent `E` and repeated action collection. To select the parent
+finalizer on the Perl primary command, run this from the repository root.
+
+```bash
+bash tools/project_data_run.sh env PERL5LIB= perl tools/run_cli_conformance.pl \
+  --manifest tests/lifecycle/empty-single-choice.json --case parent_e_reads_child_value \
+  --display-command 'perl bin/linkedspec' -- perl '-I{{REPO_ROOT}}/perl' '{{REPO_ROOT}}/bin/linkedspec'
+```
+
 The recurring root-selection gate runs a 5x2x6 selected root-rule matrix through
 `bash tools/check_root_rule_selection_five_backend.sh`: first authored marker, markerless first rule, explicit
 override, unknown explicit selection, default request trace, and escaped explicit request-trace failure.

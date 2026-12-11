@@ -20,6 +20,7 @@ answers:
   - "when does Rust emit the entry result relative to staged AST enrichment"
   - "is Rust semantic introspection admitted after runtime observations"
   - "does a Perl repeated edge with no body collect the child result"
+  - "how do I replay empty single-choice action results across the primary commands"
 date: 2026-09-08
 status: current exact runtime observation/query surface; subsequently composed into admitted Rust surface
 tags: [rust, semantic-introspection, runtime, observation, immutability, generated-source, trace, diagnostics]
@@ -196,6 +197,15 @@ showed a child call with no assignment before E read `$retv`. The
 entry-only bridge now assigns to the parent's per-invocation binding when
 the single-choice rule has E. An authored top-level initializer can supply
 that binding. Reverify with `prove -Iperl t/default_finalization.t`.
+
+Startup `.27.3.2` retains `examples/single-choice-empty-actions.spec` and
+`tests/lifecycle/empty-single-choice.json`. The latter selects each parent
+through `--top-rule` and guards the exact CLI result for the three forms of
+empty single choice, explicit return, parent E and repeated collection.
+Run the manifest via `tools/run_cli_conformance.pl` using the command in
+`cli_conformance/README.md`. All six primary commands pass in the default
+environment. This fixture asserts the process result. Lifecycle carrier
+observations remain under `.27.3`.
 
 `.2.16.11.3.2` carries Perl's entry-only action ordinals into the repeated
 choice handler. A selected empty edge calls its child, counts toward the bound
