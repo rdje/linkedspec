@@ -19,7 +19,7 @@ docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE
 docs/linkedspec-book/src/development/regression-fixtures.md	SESSION-STARTUP-READING.26.4	a274b537b1576e6c501442c1d8b62b341ffd906f3acedb6ef9c82818cab829dd
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	SESSION-STARTUP-READING.27.3.2	40b98033769c4fed153f8cf74934e79fd90b67d4962af6e6e0549f4111f6ba19
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
-docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	SESSION-STARTUP-READING.34.1.1	0025e094a4d7c25090f471a0535eea3f3eb028d9626026a3ec207de6013d3aee
+docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	SESSION-STARTUP-READING.34.1.3	696db3908dd2dec4ee2fe709a25076e3fb3c726ac10dd5a684dda6e0ec49ceef
 docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	JULIA-STARTUP-READING.2.16.11.3.1	6c52e3da3f1f58a419cce966c5c8b32ad48353806a220f29954d6c1636686c19
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	SUPPORTING-SOURCE-READING.2.12.4	1806d719f88a862781082dc0ebb9c20e58f1492cee56bc3be2dcd31d60e001d4
@@ -52,7 +52,7 @@ docs/linkedspec-book/src/specs-and-corpora/shipped-specs-and-corpora.md	TYPE-REF
 docs/linkedspec-book/src/specs-and-corpora/tablegrep-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfbe3a28ec0e9edb53d0ccd2af5a36c4bfb5521a258e7a7d1afd22b135edc982
 docs/linkedspec-book/src/user-model/blind-calls-and-parser-orchestration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0ce7d3a854393ba7c06549b7d31ae2ea490fc1e73bc21030aa71bbfee2b8e223
 docs/linkedspec-book/src/user-model/regex-in-spec.md	JULIA-STARTUP-READING.2.21.4	7150d94d93e433ba05d2b1eec8efda26ba835760918076470385c5b95788d250
-docs/linkedspec-book/src/user-model/rule-modes-and-parse-modes.md	JULIA-STARTUP-READING.2.16.11.3.2	02cf8391d7937cd5d4dc0f04e66757d1b2f57caea3a12178db9783fae3857864
+docs/linkedspec-book/src/user-model/rule-modes-and-parse-modes.md	SESSION-STARTUP-READING.34.1.3	7c3d37e72d89ef1ed4b0839a6683602b28897ac5e211ed34e62a7cb2ea033620
 docs/linkedspec-book/src/user-model/runtime-context-and-tracing.md	SESSION-STARTUP-READING.24	09b9c15be984153c8968e6ae51be00b3993e6c3e04e5505428b21c26418f7830
 docs/linkedspec-book/src/user-model/spec-files-and-rule-paragraphs.md	JULIA-STARTUP-READING.2.16.9.1	26de03f0ae6b69980899fb26a08a0cfa0222d7220dfb650e23e2bd24f7072eb0
 docs/linkedspec-book/src/user-model/worked-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	564008087999530f5087c497f7ea035b29368dd7ea337589335a9bd3cf8e6eea

@@ -12,6 +12,15 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-11 — preserve Perl bare edges before line comments
+
+`SESSION-STARTUP-READING.34.1.3` retains plain, block, and fluent bare
+members before a trailing comment in the Perl bootstrap and the comparison
+grammar. Validation preserves selectors and original source locations.
+An unquoted `#` ends a potential regex-slot name. The focused cursor,
+validation, self-hosted lifecycle, and gap suites pass. The Unicode
+rule-label contract and mdBook build pass.
+
 ## 2026-12-11 — preserve Perl validation around inline comments
 
 `SESSION-STARTUP-READING.34.1.1` ignores commented delimiters and apparent

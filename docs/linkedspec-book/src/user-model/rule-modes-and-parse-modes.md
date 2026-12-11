@@ -733,7 +733,7 @@ the second slot of `Child`.
 
 ```spec
 Top::
- Child[1] { return(match_text()) }
+ Child[1] { return(match_text()) } # Select the second slot.
 Child:
  /a/
  second=/b/
@@ -741,6 +741,15 @@ Child:
 
 Input `b` returns `"b"` and input `a` returns `null`.
 `Child[second].return(match_text())` produces the same results.
+Use `-> Child[second]` in Dart or Julia when selecting a named child slot.
+Those two parsers currently require the explicit arrow for a named selector.
+
+On LF and CRLF, Perl also preserves a plain bare member before `#`, such as
+`Child # try the child here`. Start the member on a new line or immediately
+after the header. The comment may follow the target, brackets, block, or
+fluent chain. Rust, Dart, Julia, and Lua currently reject
+`Child#=/example/` because it resembles an invalid regex-slot declaration.
+Use a separate comment line for that spelling.
 
 A fluent conditional accepts a block after `.if(...)`.
 

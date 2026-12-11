@@ -137,3 +137,13 @@ reference results with
 `ORACLE_TIMEOUT=120 bash tools/project_data_run.sh perl tools/gen_oracle_corpus.pl --self-hosted`.
 The generated corpus goes to `.linkedspec-data/oracle-corpus/self-hosted`.
 The unrelated grammar and archival corpus follow-up remains separately owned.
+
+## Physical-line comments after bare members on 2026-12-11
+
+`SESSION-STARTUP-READING.34.1.3` extends the complete-line lookahead to a
+comment boundary for plain, block and fluent bare members. The same
+boundary on the anchored lifecycle block keeps its priority over bare
+blocks. The comment remains a separate token, including when its text
+resembles a named regex declaration. The focused AST subtest in
+`t/rule_local_cursor_perl_execution.t` covers both legal starts and a
+bare edge following a regex on the same line, which remains invalid.

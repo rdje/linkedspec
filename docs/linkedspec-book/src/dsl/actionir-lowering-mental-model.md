@@ -223,8 +223,9 @@ lower like their equivalents separated by semicolons on one line. Newlines insid
 and comments use the scanner state appropriate to that construct.
 
 Perl's structural validation ignores delimiters and rule edges written in a
-line comment. It preserves `#` in quoted and regex payloads. In Perl,
-place a comment about a bare edge on its own line before the edge.
+line comment. It preserves `#` in quoted and regex payloads. A complete bare
+edge can end immediately before a line comment, including after a selector,
+block, or fluent continuation.
 
 ```spec
 Top:: I {

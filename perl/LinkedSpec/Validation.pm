@@ -730,7 +730,7 @@ sub _validate_inter_match_gap_authored_metadata {
   # Preserve the established diagnostics for whole-line invalid names, even
   # when a name contains a structural delimiter that cannot start a member.
   if ($depth == 0
-      && $fragment =~ /^\s*(?<NAME>[^\s=]+)\s*=\s*\/(?<PATTERN>(?:\\.|[^\/\\])*?)(?<!\\)\/\s*$/o) {
+      && $fragment =~ /^\s*(?<NAME>[^\s=#]+)\s*=\s*\/(?<PATTERN>(?:\\.|[^\/\\])*?)(?<!\\)\/\s*$/o) {
    push @slot_tokens, { name => $+{NAME}, pattern => $+{PATTERN} };
    $standalone_named = 1;
   }
@@ -1279,6 +1279,7 @@ sub _looks_like_supported_rule_paragraph_member_line {
  return 0 unless defined $line;
  # Attached indexed bare edges may begin a body line or the header's first member.
  return 1 if $at_member_start && $line =~ /^\s*\w+\s*\[\s*[^\]\s]+\s*\]\s*[.{]/o;
+ return 1 if $at_member_start && $line =~ /^\s*\w+(?:\s*\[\s*[^\]\s]+\s*\])?[ \t]*#/o;
  while (1) {
   return 1 if $line =~ /^\s*$/o;
   return 1 if $line =~ /^\s*#/o;
@@ -1512,7 +1513,7 @@ sub _validate_rule_header_rhs_start {
 sub _rule_regex_slot_at {
  my ($fragment, $offset) = @_;
  pos($fragment) = $offset;
- return undef unless $fragment =~ /\G(?:(?<NAME>[^ \t=\r\n{}()\[\]\/"']+)[ \t]*=[ \t]*)?\/(?<PATTERN>(?:\\.|[^\/\\])*?)(?<!\\)\//gc;
+ return undef unless $fragment =~ /\G(?:(?<NAME>[^ \t=#\r\n{}()\[\]\/"']+)[ \t]*=[ \t]*)?\/(?<PATTERN>(?:\\.|[^\/\\])*?)(?<!\\)\//gc;
  return { name => $+{NAME}, pattern => $+{PATTERN}, end => pos($fragment) };
 }
 

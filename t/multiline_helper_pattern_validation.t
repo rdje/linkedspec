@@ -465,8 +465,8 @@ SPEC
   'the diagnostic points to the line with the real delimiter');
 
  my $bare = "Top::|\n Child # -> Missing\nChild: /x/\n";
- ok(!LinkedSpec::Validation::validate_dsl_syntax(\$bare, {}),
-  'validation rejects a commented bare edge until the bootstrap can preserve it');
+ ok(LinkedSpec::Validation::validate_dsl_syntax(\$bare, {}),
+  'validation accepts a bare edge before a comment without recording its decoy target');
 };
 
 subtest 'final slash calls before physical-line-ending block closers' => sub {

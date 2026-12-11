@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-11 — keep the bare member and its comment separate
+
+The Perl bare-member lookahead recognizes a comment boundary without
+consuming it. The comparison grammar also recognizes this boundary for
+anchored lifecycle blocks, preserving their priority. The supported-member
+validation check admits a commented plain edge only at a physical start
+or as the first member after a header. Two separate follow-ups own
+regex-shaped comments in the peer front ends and named bare selectors in
+Dart and Julia. Canonical verification remains at the parent boundary.
+
 ## 2026-12-11 — preserve Perl comment and quote boundaries in validation
 
 The physical-line scans stop at a comment marker outside literals. The

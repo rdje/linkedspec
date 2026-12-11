@@ -655,12 +655,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Preserve choice order and route E after the actual slot or miss phases.
   Verification: Eight REDs, then 73 passing groups and six matching peer fixtures.
   Commit: `SESSION-STARTUP-READING.27.2.10.1: finalize Perl single-choice regex rules`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get executes adjacent E as an action.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR and OR emission omit rule exit.
-  - [x] **FIX** — Select a real slot and finalize at rule scope.
-  - [x] **NO REGRESSION** — Native, fresh, LX, action returns and recognition.
-  - [x] **LOCKSTEP** — Book and Knowledge.
+  Exact checklist: `e8c9a3c79:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.1.
 - ID: `SESSION-STARTUP-READING.27.2.10.2`
   Status: `done`
   Goal: Preserve legacy OR LX fallback values and correct match evidence.
@@ -672,12 +667,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: `y` keeps value 2 at cursor 0, emits no slot and fails recognition.
   Verification: Two RED groups, 75 focused groups pass, book example verified.
   Commit: `SESSION-STARTUP-READING.27.2.10.2: preserve legacy OR fallback and report actual matches`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get and emitted source select a slot on `y`.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — OR match extraction runs after a miss.
-  - [x] **FIX** — Record selection only if the matcher returned one.
-  - [x] **NO REGRESSION** — Native, fresh, effects and branch traces.
-  - [x] **LOCKSTEP** — Book and Knowledge.
+  Exact checklist: `3d9f0af53:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.2.
 - ID: `SESSION-STARTUP-READING.27.2.10.3`
   Status: `done`
   Goal: Restore rule-level E in Perl repeated local and action choices.
@@ -761,12 +751,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Maximum enters E and exposes the tail. Exhaustion reaches EX.
   Verification: RED on both ABIs; each passes 425 assertions and the exact book example.
   Commit: `SESSION-STARTUP-READING.27.2.10.4.5: finalize Lua regex choice at its maximum`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native hosts select EX on `xx-tail`.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter uses exhaustion at the cap.
-  - [x] **FIX** — Select E and install its tail.
-  - [x] **NO REGRESSION** — Native, plan and emitted routes pass on both ABIs.
-  - [x] **LOCKSTEP** — Book, Knowledge and admitted fixtures tracked.
+  Exact checklist: `10ac62050:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.4.5.
 - ID: `SESSION-STARTUP-READING.27.2.10.4.6`
   Status: `done`
   Goal: Align the Dart and Julia admitted target-lifecycle fixtures with ADR 0045.
@@ -778,12 +763,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Keep the recorded item phases and return the final tail in E.
   Verification: Old fixtures return empty. Dart admission and 135 Julia assertions pass.
   Commit: `SESSION-STARTUP-READING.27.2.10.4.6: align admitted choice lifecycle fixtures`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native parser returns an empty event log.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Fixtures return from LX at the maximum.
-  - [x] **FIX** — Return the tail log in E and guard against LX.
-  - [x] **NO REGRESSION** — Native and independently emitted role tests pass.
-  - [x] **LOCKSTEP** — Book and Knowledge.
+  Exact checklist: `abf5d76f7:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.4.6.
 - ID: `SESSION-STARTUP-READING.27.2.10.5`
   Status: `done`
   Goal: Restore rule-level E in Perl repeated AND.
@@ -1121,7 +1101,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: `pending` — generated $name = "ok" # note; followed by return fails handler compilation for LF/CRLF.
     Public Get returns a wrapper but invocation records an error and no result; see `.3.2.33` evidence.
   Commit: `pending`
-  Children: `.34.1.1` validation, `.34.1.2` generated separators, `.34.1.3` bare edges.
+  Children: `.34.1.1` validation, `.34.1.2` generated separators, `.34.1.3` Perl bare edges,
+    `.34.1.4` peer comment tokenization, `.34.1.5` peer named bare selectors.
 
 - ID: `SESSION-STARTUP-READING.34.1.1`
   Status: `done`
@@ -1150,11 +1131,32 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.34.1.3`
+  Status: `done`
+  Activation commit: `045702ed5b9fedb3384c260ace92b21d94b2450b`.
+  Goal: Preserve Perl bare members before a trailing comment.
+  Evidence: `Child # -> Missing` admitted by a trial validator drops the dependency. Block and fluent tails also require a newline.
+  Acceptance: Preserve target, selectors, line, and lifecycle precedence on LF/CRLF in the bootstrap and self-hosted grammar.
+  Verification tier: `focused`
+  Focused checks: Native, emitted and comparison grammar plus direct validation, slot and lifecycle consumers.
+  Canonical trigger: .34.1 public signoff.
+  Claim verification: none: Exact contract assertions.
+  Verification: RED on native, emitted and comparison routes. GREEN in the four focused suites, Unicode contract and book.
+  Commit: `SESSION-STARTUP-READING.34.1.3: preserve Perl bare edges before line comments`.
+
+- ID: `SESSION-STARTUP-READING.34.1.4`
   Status: `pending`
-  Priority: Next product repair after .34.1.1.
-  Goal: Preserve a bare edge before a trailing comment in the parser grammar.
-  Evidence: `Child # -> Missing` admitted by a trial validator returns 0 at cursor 0 with no dependency. `Child` and explicit `-> Child` dispatch normally. Bootstrap plain-edge lookahead requires a line ending.
-  Acceptance: Preserve source positions, selectors and comment text across supported grammars. Verify normal and emitted parsers before widening validation.
+  Dependencies: .34.1.2 and .34.1.3.
+  Goal: Preserve the comment marker in the Rust, Dart, Julia and Lua regex-slot lexers.
+  Evidence: `Child#=/z/` in an OR body fails CLI compilation on Rust, Dart, Julia, Lua 5.4 and LuaJIT. A space before `#=/z/` helps only Rust. A separate comment line works on all.
+  Acceptance: Classify `#` outside a pattern as a comment and retain existing genuine slot diagnostics.
+  Commit: `pending`
+
+- ID: `SESSION-STARTUP-READING.34.1.5`
+  Status: `pending`
+  Dependencies: .34.1.4.
+  Goal: Preserve named bare selectors in Dart and Julia.
+  Evidence: `Child[needed]` with or without a comment fails. `-> Child[needed]` works. Both bare prefix parsers decode only numeric indices.
+  Acceptance: Preserve the parsed and resolved selector, ordinary errors, and AND ownership through native and emitted paths.
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.34.2`

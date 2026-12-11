@@ -470,6 +470,53 @@ subtest 'header-rest bare members preserve the body edge and source line' => sub
  }
 };
 
+subtest 'trailing comments preserve complete-line bare members' => sub {
+ my @cases = (
+  ['plain header', "Top::|\tChild # -> Missing", 1, undef, 'parent-exit'],
+  ['named body', "Top::|\n Child[needed]#=/z/ ) -> Missing", 2, 'needed', 'parent-exit'],
+  ['numeric header', "Top::| Child[1]#=/z/", 1, 1, 'parent-exit'],
+  ['block header', 'Top::| Child[1] { return("block #") } # -> Missing', 1, 1, 'block #'],
+  ['fluent body', "Top::|\n" . ' Child[needed].return("fluent #")# -> Missing', 2, 'needed', 'fluent #'],
+  ['unindexed tight body', "Top::|\n Child#=/z/", 2, undef, 'parent-exit'],
+ );
+ my $generated = 0;
+ for my $newline ("\n", "\r\n") {
+  for my $case (@cases) {
+   my ($name, $start, $line, $selector, $expected) = @$case;
+   my $source = "$start\n E { return(cat(\"parent-\", retv)) }\nChild:OR\n /b/\n needed=/x/\n E { return(\"exit\") }\n";
+   $source =~ s/\n/$newline/g;
+   my $label = "$name " . ($newline eq "\n" ? 'LF' : 'CRLF');
+
+   my $input = defined($selector) ? 'xx' : 'bb';
+   my (undef, $result, $context) = run_live($source, $input);
+   is($result, $expected, "$label dispatches the child");
+   is($context->{last_error}, undef, "$label has no syntax error");
+
+   my ($parsed, $paragraphs) = LinkedSpec::BootstrapSpec::run_bootstrap_parse(\$source);
+   my $entry = $parsed && $paragraphs->[0][1];
+   my $target = $entry && $entry->[0] eq 'BARE_EDGE' && $entry->[1]{targets}[0];
+   is_deeply($target && [@{$target}{qw(label line authored_selector)}], ['Child', $line, $selector],
+    "$label retains the target, authored line and selector");
+
+   next unless $name eq 'plain header' || $name eq 'block header' || $name eq 'fluent body';
+   my $emitted = eval { LinkedSpec::emit_generated_source(\$source, source_identity => 'bare-edge-comment.spec') };
+   my $package = 'BareCommentGenerated' . ++$generated;
+   my $loaded = defined($emitted) ? eval "package $package; $emitted; 1" : undef;
+   ok($loaded, "$label emits and loads") or diag($@);
+   my $execute = $loaded && $package->can('Execute');
+   is($execute ? $execute->(\$input) : undef, $expected, "$label emitted result");
+  }
+ }
+
+ my $after_regex = "Top:: /x/ Child # -> Missing\nChild: /x/\n";
+ ok(!defined(LinkedSpec::Get(\$after_regex)), 'a comment does not admit a bare edge after a header regex');
+
+ my $and = $parent_child_case{and_to_or_blind}{source};
+ $and =~ s/=> Child/Child # -> Missing/;
+ my (undef, $and_result) = run_live($and, 'prefix x');
+ is_deeply($and_result, ['hit'], 'a commented bare member retains AND blind ownership');
+};
+
 subtest 'self-hosted grammar retains header-rest bare edges' => sub {
  open my $grammar_file, '<:encoding(UTF-8)', "$Bin/../specs/spec.spec" or die $!;
  my $grammar = do { local $/; <$grammar_file> };
@@ -492,15 +539,21 @@ subtest 'self-hosted grammar retains header-rest bare edges' => sub {
   my ($member, $fields) = @$case;
   my $expected = {type => 'bare_edge', source_form => 'bare', %$fields};
   for my $separator ("\t", "\r\n\t") {
-   my $source = "Top::$separator$member$tail";
-   my $paragraphs = $parser->(\$source);
-   is_deeply($paragraphs->[0][1], $expected, "$member retains the same authored fields for " .
-    ($separator eq "\t" ? 'header' : 'body'));
+   for my $suffix ('', '#=/z/ -> Missing') {
+    my $source = "Top::$separator$member$suffix$tail";
+    my $paragraphs = $parser->(\$source);
+    my $placement = $separator eq "\t" ? 'header' : 'body';
+    my $comment = length($suffix) ? ' with a trailing comment' : '';
+    is_deeply([@{$paragraphs->[0]}[1 .. $#{$paragraphs->[0]}]], [$expected],
+     "$member retains only the authored fields for $placement$comment");
+   }
   }
-  my $source_after_regex = "Top:: /x/ $member$tail";
-  my $paragraphs_after_regex = $parser->(\$source_after_regex);
-  is_deeply([map { $_->{type} } @{$paragraphs_after_regex->[0]}], ['rule', 'regex'],
-   "$member after a regex cannot start a bare edge");
+  for my $suffix ('', ' # -> Missing') {
+   my $source_after_regex = "Top:: /x/ $member$suffix$tail";
+   my $paragraphs_after_regex = $parser->(\$source_after_regex);
+   is_deeply([map { $_->{type} } @{$paragraphs_after_regex->[0]}], ['rule', 'regex'],
+    "$member after a regex cannot start a bare edge$suffix");
+  }
  }
 
  my $source_on_later_line = "Top:: /x/\r\n Child[1] { return(match_text()) }$tail";
@@ -510,6 +563,10 @@ subtest 'self-hosted grammar retains header-rest bare edges' => sub {
  my $lifecycle = "Top:: I { return(\"entry\") }$tail";
  my $lifecycle_paragraphs = $parser->(\$lifecycle);
  is($lifecycle_paragraphs->[0][1]{type}, 'lifecycle', 'lifecycle placement keeps its grammar owner');
+ my $commented_lifecycle = "Top::\r\n I { return(\"entry\") } # -> Missing$tail";
+ my $commented_paragraphs = $parser->(\$commented_lifecycle);
+ is_deeply([map { $_->{type} } @{$commented_paragraphs->[0]}], ['rule', 'lifecycle'],
+  'an indented commented lifecycle block keeps priority over bare edges');
 };
 
 done_testing;

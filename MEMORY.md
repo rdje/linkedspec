@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `62a43e133952274a410f4343748786ba8b7d841b` — clean activation for Perl comment validation.
-- latest_completed_leaf: `SESSION-STARTUP-READING.34.1.1`, subject `SESSION-STARTUP-READING.34.1.1: preserve Perl validation around inline comments`.
-- active_work_unit: `SESSION-STARTUP-READING.34.1.3` owns trailing comments on bare-rule edges.
+- activation_commit: `045702ed5b9fedb3384c260ace92b21d94b2450b` — clean activation for bare-edge comment parsing.
+- latest_completed_leaf: `SESSION-STARTUP-READING.34.1.3`, subject `SESSION-STARTUP-READING.34.1.3: preserve Perl bare edges before line comments`.
+- active_work_unit: `SESSION-STARTUP-READING.34.1.2` owns Perl separator placement.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Compare commented bare edges through the primary commands and the Perl bootstrap and self-hosted grammar. Preserve the validator's early rejection until the parser retains the target. Then return to .34.1.2 for generated separators.
+- next_action: Reproduce LF/CRLF assignment-comment-return through Perl Get and emitted source. Place the generated separator before the comment. Then address .34.1.4/.34.1.5 peer gaps recorded in docs/knowledge/perl-comment-newline-lowering-drift.md.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

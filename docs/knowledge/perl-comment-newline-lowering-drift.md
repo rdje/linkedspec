@@ -8,6 +8,8 @@ answers:
   - "where is a generated newline semicolon placed relative to a comment"
   - "which task owns Perl comment and newline statement loss"
   - "why does a closing delimiter inside an inline comment affect Perl validation"
+  - "which backends reject a tight comment that resembles a named regex"
+  - "which backends require an arrow for named child selectors"
 date: 2026-09-24
 status: confirmed-open
 tags: [perl, actionir, statement-split, comments, newline, lowering, SESSION-STARTUP-READING]
@@ -141,11 +143,36 @@ independently emitted source both returned `"/"` after `.27.2.3` restored
 Default finalization. The fixture now checks `"/"` for that case on LF and
 CRLF. Cases without `E` continue to expect null on a miss.
 
-The probe `Child # -> Missing` exposed a distinct bootstrap gap when the
-validator temporarily admitted that form. The descriptor had no edge and
-the parser returned zero at cursor zero. Both `Child` and
-`-> Child # -> Missing` dispatch normally in the same fixture.
-`BootstrapSpec::Core::_build_bare_edge_plain_rule` requires the physical
-line ending at its lookahead. `.34.1.3` owns the next repair. Validation
-retains the early rejection until the bootstrap and grammar preserve
-the child.
+## Comments after complete bare members
+
+`.34.1.3` repaired the bootstrap and comparison grammar together. The
+bootstrap's plain, block, and fluent forms now accept either the newline
+boundary or the start of a comment at the end of the member. Validation
+admits plain commented members at a body-line start or as the first member
+after the header. The grammar leaves the comment to its own token. Slot
+name scans cannot claim `Child#=/z/` as a declaration. Indented lifecycle
+blocks keep priority in the comparison grammar.
+
+Use the two LF and CRLF subtests in `t/rule_local_cursor_perl_execution.t`
+to check native and emitted values, bootstrap target/line/selector fields,
+and the self-hosted AST. The peer diagnostic uses `Top::|`, a body member
+of `Child#=/z/`, `E { return(cat("parent-", retv)) }`, and the child below.
+Run each primary command against input `bb` to select slot zero.
+
+```spec
+Child:OR
+ /b/
+ needed=/x/
+ E { return("exit") }
+```
+
+Changing the parent member from `Child # -> Missing` to `Child#=/z/`
+exposes a separate failure in Rust, Dart, Julia, Lua 5.4 and LuaJIT.
+The named regex scanners consider `Child#` a candidate slot name.
+`.34.1.4` owns preserving the comment boundary in those front ends.
+
+For the named-selector probe, use `Child[needed]` with the same child and
+input `xx`. Dart and Julia reject the bare member with or without a comment.
+Both accept `-> Child[needed]` and return `"parent-exit"`. Their bare
+prefix parsers decode only a numeric index. `.34.1.5` owns retaining the
+named selector through both front ends and their existing validators.

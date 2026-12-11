@@ -130,6 +130,7 @@ sub _looks_like_slash_symbol_call_at {
 my $METHOD_ARGUMENTS_RE = qr/(?<PAREN>\((?:[^\(\)\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&PAREN))*\))/;
 my $METHOD_CALL_RE = qr/\G\s*\.\s*(?<method>\w+)(?<args>\s*$METHOD_ARGUMENTS_RE)?/;
 my $METHOD_BLOCK_RE = qr/(?<BRACE>\{(?:[^{}\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&BRACE))*\})/;
+my $BARE_MEMBER_END_RE = qr/(?=#|\r?(?:\n|\z))/;
 
 # Mask only the regex operands already recognized by ActionIR. The view keeps
 # character offsets and newlines; all retained arguments come from the source.
@@ -200,7 +201,7 @@ sub _capture_method_call_chain {
  if ($line_only) {
   my $tail = substr($source, $end);
   die "Unsupported bare fluent edge suffix at line $line\n"
-   unless $tail =~ /\A([ \t]*)(?=\r?(?:\n|\z))/o;
+   unless $tail =~ /\A([ \t]*)$BARE_MEMBER_END_RE/o;
   $end += length($1);
  }
  $info->{match_hash}{CHAIN} = substr($source, $chain_start, $chain_end - $chain_start);
@@ -728,7 +729,7 @@ sub _build_named_re_pattern_rule {
  return {
   id => 'NAMED_RE_PATTERN',
   tags => { start_token => 1 },
-  re => [qr/(?<NAME>[^ \t=\r\n{}()\[\]\/"']+)[ \t]*=[ \t]*\/(?<PATTERN>(?:\\.|[^\/\\])*?)(?<!\\)\//o],
+  re => [qr/(?<NAME>[^ \t=#\r\n{}()\[\]\/"']+)[ \t]*=[ \t]*\/(?<PATTERN>(?:\\.|[^\/\\])*?)(?<!\\)\//o],
   handler => sub {
    my ($info, undef, $string) = @_;
    return ['RE_SLOT', {
@@ -1167,7 +1168,7 @@ sub _build_bare_edge_block_rule {
    return undef unless defined $end;
    my $tail = substr($$string, $end);
    die "Unsupported bare rule block remainder at line $line\n"
-    unless $tail =~ /\A([ \t]*)(?=\r?(?:\n|\z))/o;
+    unless $tail =~ /\A([ \t]*)$BARE_MEMBER_END_RE/o;
    my $spaces = length($1);
    $info->{match_hash}{BLOCK} = substr($$string, $open_end - 1, $end - $open_end + 1);
    $info->{match} = substr($$string, $start, $end + $spaces - $start);
@@ -1226,7 +1227,7 @@ sub _build_bare_edge_fluent_rule {
 }
 
 sub _build_bare_edge_plain_rule {
- my $member_re = qr/[ \t]*(?<TARGET>\w+)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?[ \t]*(?=\r?$)/mo;
+ my $member_re = qr/[ \t]*(?<TARGET>\w+)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?[ \t]*$BARE_MEMBER_END_RE/o;
  return {
   id => 'BARE_EDGE_PLAIN',
   tags => { start_token => 1 },
