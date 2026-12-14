@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Julia action comment boundaries
+
+Julia now preserves the next statement across commented lines and
+rejects unclosed edges before execution. Literal hashes and indentation
+inside multiline quotes survive. The focused Julia suites, emitted
+execution, primary examples and book pass under .34.3.3.
+
 ## 2026-12-14 — Dart action comments and closing braces
 
 Dart preserves execution around line comments and rejects unfinished

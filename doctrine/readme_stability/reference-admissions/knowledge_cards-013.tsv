@@ -91,7 +91,7 @@ docs/knowledge/terse-scalar-slot-shorthand.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	07
 docs/knowledge/terse-scalar-source-slot-bare-reads.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	452d5387b37f63af402ea8bbd0bb4c979fde29eb62940a576828723afd807e51
 docs/knowledge/terse-shape-literal-value-expressions.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ff5c94ca1cbb7af0f7f4fb6e202a4996f2bdad3a1ebe6f9eb5d82b0449991816
 docs/knowledge/terse-source-migration-runtime-boundaries.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7b6ec9bb09f6087bff1fa470a880fd9b401f95e82be4847ee91146fb043d5639
-docs/knowledge/terse-statement-separator-contract.md	SESSION-STARTUP-READING.34.3.2	145468b945264f684deed500d1a923bde38fdf977e103b6eb544743ae1243781
+docs/knowledge/terse-statement-separator-contract.md	SESSION-STARTUP-READING.34.3.3	e1959f0b86123e12fcfb98b3bf90b78577436c00d9f039f223cf1777ca0670b9
 docs/knowledge/terse-string-comparison-bridge-contract.md	DART-STARTUP-READING.2.13.2	8a4747f4696f7bc3cceb652aa17b57aa3d8d871abbc39c33a1f15c435a42b5de
 docs/knowledge/terse-string-method-surface-verified.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9e82aa7a7b3dc2b6a58ff9db6bc4d5b0ceee722f493b13e448ddf00612a71ce3
 docs/knowledge/terse-string-receiver-value-chains.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0af31151577230cad923986076e7c040efff42d0ab5e4b5c218f5f179694db25

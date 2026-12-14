@@ -460,6 +460,9 @@ function _brace_depth_delta(text::AbstractString)
                 position = following
                 continue
             end
+        elseif character == '#'
+            position = _after_action_line_comment(chars, position)
+            continue
         elseif character == '{'
             depth += 1
         elseif character == '}'

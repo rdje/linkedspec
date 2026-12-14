@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Preserve lexical state across Julia action lines
+
+An open quote must survive LF. A line comment must stop at LF or CR.
+Check grouped slash continuations so a division with a trailing comment
+cannot claim the opening slash of a later /x/ operand. Keep the final
+break before rebuilding an attached branch. See
+docs/knowledge/perl-comment-newline-lowering-drift.md.
+
 ## 2026-12-14 — Dart needs the wrapper to check its close
 
 Lifecycle validation retains the original outer block. Edges keep the

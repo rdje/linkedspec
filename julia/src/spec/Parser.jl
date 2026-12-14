@@ -74,6 +74,7 @@ struct _ScanResult
     text::String
     depth::Int
     regex_end::Union{Nothing,Tuple{Int,Int}}
+    quote_char::Union{Nothing,Char}
 end
 
 const _REGEX_PATTERN = r"^/([^/\\]*(?:\\.[^/\\]*)*)/"
@@ -870,7 +871,7 @@ function _parse_single_element(
         end
 
         if startswith(rest, "{")
-            block = _consume_block_from_rest(lines, cursor, rest)
+            block = _consume_block_from_rest(lines, cursor, rest; retain_wrapper = true)
             if block === nothing
                 return nothing
             end
@@ -949,7 +950,7 @@ function _parse_single_element(
 
     if startswith(trimmed, "{")
         saved_index = cursor.index
-        block = _consume_block_from_rest(lines, cursor, trimmed)
+        block = _consume_block_from_rest(lines, cursor, trimmed; retain_wrapper = true)
         if block === nothing
             return nothing
         end
@@ -961,16 +962,16 @@ function _parse_single_element(
     end
 
     # Recognized body members own their source before an invalid slot name can
-    # claim them. Actual invalid declarations retain their typed diagnostic.
-    if named_regex_match !== nothing
-        return _parsed_named_regex_element(named_regex_match, trimmed, lines, line_number, source_locations)
-    end
-
+    # claim them. A bare child's block can itself contain a regex assignment.
     if allow_bare_edge
         bare = _parse_bare_edge(trimmed, lines, cursor, line_number)
         if bare !== nothing
             return bare
         end
+    end
+
+    if named_regex_match !== nothing
+        return _parsed_named_regex_element(named_regex_match, trimmed, lines, line_number, source_locations)
     end
 
     return nothing
@@ -1036,18 +1037,20 @@ function _malformed_compact_element(text::AbstractString, line_number::Int)
     return _ParsedElement(BodyElement(RawBodyElementKind(text), text, line_number), "", false)
 end
 
-function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractString)
+function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractString; retain_wrapper::Bool = false)
     start_brace = findfirst(==('{'), rest)
     if start_brace === nothing
         return nothing
     end
 
+    opening_line = cursor.index
     remainder = _after_index(rest, start_brace)
     depth = 1
     content = ""
     first_scan = _scan_line_for_braces(remainder, depth, lines, cursor.index, nothing)
     depth = first_scan.depth
     regex_end = first_scan.regex_end
+    quote_char = first_scan.quote_char
     source = "{" * first_scan.text
 
     if depth == 0
@@ -1056,16 +1059,17 @@ function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractStri
     end
 
     if !isempty(strip(first_scan.text))
-        content = _block_code_line(first_scan.text, false, regex_end, cursor.index)
+        content = _block_code_line(first_scan.text, false, first_scan, cursor.index)
     end
 
     cursor.index += 1
     while cursor.index <= length(lines) && depth > 0
         line = String(lines[cursor.index])
-        starts_in_regex = regex_end !== nothing && regex_end[1] >= cursor.index
-        scanned = _scan_line_for_braces(line, depth, lines, cursor.index, regex_end)
+        starts_in_literal = quote_char !== nothing || (regex_end !== nothing && regex_end[1] >= cursor.index)
+        scanned = _scan_line_for_braces(line, depth, lines, cursor.index, regex_end, quote_char)
         depth = scanned.depth
         regex_end = scanned.regex_end
+        quote_char = scanned.quote_char
         source *= "\n" * scanned.text
 
         if depth == 0
@@ -1074,7 +1078,7 @@ function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractStri
                 if !isempty(content)
                     content *= "\n"
                 end
-                content *= _block_code_line(without_close, starts_in_regex, regex_end, cursor.index)
+                content *= _block_code_line(without_close, starts_in_literal, scanned, cursor.index)
             end
             cursor.index += 1
             return _ConsumedBlock(strip(content), strip(_drop_prefix(line, scanned.text)), source)
@@ -1083,17 +1087,32 @@ function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractStri
         if !isempty(content)
             content *= "\n"
         end
-        content *= _block_code_line(line, starts_in_regex, regex_end, cursor.index)
+        content *= _block_code_line(line, starts_in_literal, scanned, cursor.index)
         cursor.index += 1
     end
 
+    # Only lifecycle elements retain their original wrapper for validation.
+    retain_wrapper || throw(SpecParseException(opening_line, "unterminated action block"))
     return _ConsumedBlock(strip(content), "", source)
 end
 
-function _block_code_line(text::String, starts_in_regex::Bool, regex_end, line_index::Int)
-    ends_in_regex = regex_end !== nothing && regex_end[1] > line_index
-    content = starts_in_regex ? text : lstrip(text)
-    return ends_in_regex ? content : rstrip(content)
+function _block_code_line(text::String, starts_in_literal::Bool, scanned::_ScanResult, line_index::Int)
+    ends_in_literal = scanned.quote_char !== nothing ||
+        (scanned.regex_end !== nothing && scanned.regex_end[1] > line_index)
+    content = starts_in_literal ? text : lstrip(text)
+    return ends_in_literal ? content : rstrip(content)
+end
+
+function _attached_body_code(block::_ConsumedBlock)
+    # Rebuilding a branch after trimming must not put its generated brace
+    # inside the final comment. Keep literal hashes unchanged.
+    code = block.code
+    occursin('#', code) || return code
+    state = _ActionScanState()
+    for (position, ch) in enumerate(code)
+        _action_consume_scan_char!(state, code, position - 1, ch)
+    end
+    return state.in_comment ? code * "\n" : code
 end
 
 function _parse_attached_fluent_when_chain(lines, cursor::_LineCursor, rest::AbstractString)
@@ -1127,7 +1146,7 @@ function _parse_attached_fluent_when_chain(lines, cursor::_LineCursor, rest::Abs
         cursor.index = start_index
         return nothing
     end
-    code = "when($(strip(only(condition.calls).args))) { $(strip(when_body.code)) }"
+    code = "when($(strip(only(condition.calls).args))) { $(_attached_body_code(when_body)) }"
     remaining = when_body.remainder
     remaining_origin_index = _block_remainder_origin(when_start_index, cursor.index, remaining)
 
@@ -1149,7 +1168,7 @@ function _parse_attached_fluent_when_chain(lines, cursor::_LineCursor, rest::Abs
         if otherwise_body === nothing
             break
         end
-        code *= " otherwise { $(strip(otherwise_body.code)) }"
+        code *= " otherwise { $(_attached_body_code(otherwise_body)) }"
         remaining = otherwise_body.remainder
         cursor.index = block_cursor.index > current_floor_index ? block_cursor.index : current_floor_index
         remaining_origin_index = isempty(strip(remaining)) ? cursor.index : _block_remainder_origin(block_origin_index, block_cursor.index, remaining)
@@ -1231,10 +1250,10 @@ function _fluent_calls_to_statement_code(calls::Vector{FluentCall})
     return join(["$(strip(call.method))($(strip(call.args)))" for call in calls], "; ")
 end
 
-function _scan_line_for_braces(text::AbstractString, initial_depth::Int, lines, line_index::Int, regex_end)
+function _scan_line_for_braces(text::AbstractString, initial_depth::Int, lines, line_index::Int, regex_end, quote_char = nothing)
     depth = initial_depth
-    quote_char = nothing
     escaped = false
+    in_comment = false
     chars = occursin('/', text) ? collect(text) : Char[]
 
     for (position, index) in enumerate(eachindex(text))
@@ -1242,6 +1261,11 @@ function _scan_line_for_braces(text::AbstractString, initial_depth::Int, lines, 
             continue
         end
         char = text[index]
+        if in_comment
+            # The outer reader splits on LF. A lone CR is still in this line.
+            in_comment = char != '\r'
+            continue
+        end
         if quote_char !== nothing
             if escaped
                 escaped = false
@@ -1261,17 +1285,26 @@ function _scan_line_for_braces(text::AbstractString, initial_depth::Int, lines, 
             quote_char = char
         elseif char == '/' && _action_regex_operand_context(chars, position - 1)
             regex_end = _block_regex_end(chars, position, lines, line_index)
+        elseif char == '#'
+            in_comment = true
         elseif char == '{'
             depth += 1
         elseif char == '}'
             depth -= 1
             if depth == 0
-                return _ScanResult(String(text[firstindex(text):index]), depth, regex_end)
+                return _ScanResult(String(text[firstindex(text):index]), depth, regex_end, nothing)
             end
         end
     end
 
-    return _ScanResult(String(text), depth, regex_end)
+    return _ScanResult(String(text), depth, regex_end, quote_char)
+end
+
+function _after_action_line_comment(chars::Vector{Char}, position::Int)
+    while position <= length(chars) && chars[position] ∉ ('\r', '\n')
+        position += 1
+    end
+    return position
 end
 
 function _block_regex_end(chars::Vector{Char}, position::Int, lines, line_index::Int)
@@ -1332,8 +1365,20 @@ function _action_regex_covers(chars::Vector{Char}, position::Int, following::Int
     after_group = close + 1
     after_group == delimiter && return true
     suffix = _skip_char_whitespace(chars, after_group)
-    any(==('\n'), @view chars[after_group:(suffix - 1)]) && return false
+    any(ch -> ch in ('\r', '\n'), @view chars[after_group:(suffix - 1)]) && return false
     suffix == delimiter && return true
+    if chars[suffix] == '#' && _after_action_line_comment(chars, suffix) < delimiter
+        # A division call with a trailing comment can borrow the opening
+        # slash of a later /x/ operand. A real multiline /(x)#y ... / still
+        # owns its hash when the closing slash and flags end the expression.
+        next = following
+        while next <= length(chars) && chars[next] in (' ', '\t')
+            next += 1
+        end
+        if next <= length(chars) && chars[next] ∉ ('\r', '\n', ',', ';', ')', ']', '}', '.', '#')
+            return false
+        end
+    end
     literal_close = chars[suffix] in ('}', ']') && suffix + 1 == delimiter
     return literal_close || chars[suffix] ∉ (',', ';', ')', ']', '}')
 end

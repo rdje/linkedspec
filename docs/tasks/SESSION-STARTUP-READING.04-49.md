@@ -597,12 +597,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact assertions.
   Verification: Three REDs, then 86 passing groups.
   Commit: `SESSION-STARTUP-READING.27.2.7: normalize Perl Default entry-only fallthrough`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get leaks the I value.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Preamble falls through.
-  - [x] **FIX** — Return null after I.
-  - [x] **NO REGRESSION** — Native, fresh and callers.
-  - [x] **LOCKSTEP** — Book and Knowledge.
+  Exact checklist: `97f5808f3:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.7.
 - ID: `SESSION-STARTUP-READING.27.2.8`
   Status: `done`
   Goal: Restore rule-level E after regex declarations in non-repeating Perl AND.
@@ -614,12 +609,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Preserve structural slot order and adjacent I.
   Verification: Ten REDs, then 63 passing groups. Five peer fixtures agree. Shared I state remains .14.2.
   Commit: `SESSION-STARTUP-READING.27.2.8: finalize non-repeating Perl AND at rule scope`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get puts adjacent E in a slot.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — RuleIR routes E as per-regex I.
-  - [x] **FIX** — Select structural matching and finalize at rule scope.
-  - [x] **NO REGRESSION** — Native, fresh, LX, I and recognition.
-  - [x] **LOCKSTEP** — Book and Knowledge.
+  Exact checklist: `97f5808f3:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.8.
 - ID: `SESSION-STARTUP-READING.27.2.9`
   Status: `done`
   Goal: Restore local matcher execution for Default rules without E.
@@ -692,12 +682,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Preserve authored EX returns and genuine results. Zero bound tries no slots; EX fallthrough adds no phantom iterations.
   Verification: Seven RED groups; 88 focused groups pass. Four peer fixtures agree.
   Commit: `SESSION-STARTUP-READING.27.2.10.4.1: stop exhausted Perl repeated choices`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get and emitted source select bogus iterations.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — REP_ACODE can continue past a miss.
-  - [x] **FIX** — Respect exhaustion, zero progress and bounds.
-  - [x] **NO REGRESSION** — Native, fresh, recognition and traces pass.
-  - [x] **LOCKSTEP** — Book and Knowledge.
+  Exact checklist: `97f5808f3:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .27.2.10.4.1.
 - ID: `SESSION-STARTUP-READING.27.2.10.4.2`
   Status: `done`
   Goal: Restore Dart repeated regex-choice maximum E per ADR 0045.
@@ -1214,8 +1199,27 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.34.3.2: preserve Dart action comments and reject unclosed edges`.
 
 - ID: `SESSION-STARTUP-READING.34.3.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `97f5808f370ee380316f896615d8e6f838bb8be8`.
   Goal: Repair Julia action comments.
+  Fixed: Unclosed edges ran. Bare regex assignments became slots. Quotes lost state across LF. Division borrowed a later slash. Replay in parent card.
+  Verification tier: `focused`
+  Focused checks: Julia, CLI and book.
+  Canonical trigger: .34 signoff.
+  Claim verification: none: Exact assertions.
+  Verification: RED then GREEN. Compaction removed the checklist heading. Restored evidence here.
+  Commit: `SESSION-STARTUP-READING.34.3.3: preserve Julia action comments and literal boundaries`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — julia/bin/linkedspec_julia.jl failed on # note.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — ActionParser kept comments. Parser counted commented braces.
+  - [x] **FIX** — Track comments, quotes and real closes.
+  - [x] **ADDRESSED (verified)** — CLI and julia/test/outer_regex_brace_collection_test.jl PASS.
+  - [x] **NO REGRESSION** — Grouped regex and emitted checks pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and roadmap.
+
+- ID: `SESSION-STARTUP-READING.34.3.4`
+  Status: `pending`
+  Goal: Repair action comments on both Lua variants.
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.34.4`
@@ -1712,12 +1716,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Preserve scalar positions and compiler propagation while bounding malformed UTF-8 diagnostic excerpts.
   Verification: Core and native checks pass. Full RED/GREEN and timeout limits: `5c2dcdfc7:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.46 - preserve UTF-8 diagnostic boundaries`
-  - [x] **REPRODUCE / ISSUE** — Native CLI and CodeBlock reproduce a split-scalar panic.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — `unexpected_character_error` slices at an unaligned byte.
-  - [x] **FIX** — Bound the excerpt at the preceding scalar boundary.
-  - [x] **ADDRESSED (verified)** — Ordinary compile rejection replaces the panic.
-  - [x] **NO REGRESSION** — Core, runtime, native controls and valid spans pass.
-  - [x] **LOCKSTEP** — Exact checklist and proof limits: `3d3342b73:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Exact checklist: `97f5808f3:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .46.
 - ID: `SESSION-STARTUP-READING.47`
   Status: `done`
   Goal: Align empty mutation arguments and preserve authored source through the Rust parser/compiler pipeline.

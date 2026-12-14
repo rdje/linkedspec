@@ -76,7 +76,8 @@ the separator before comments on complete helper calls. `.34.2` preserves
 following statements after a CR comment in live and emitted Perl.
 `.34.3.1` skips comments at Rust statement boundaries while retaining
 literal hashes. `.34.3.2` preserves block text and separates Dart statements
-around comments. Julia and Lua remain under `.34.3`.
+around comments. `.34.3.3` covers Julia comments, including quoted hashes
+on continuation lines. Lua remains under `.34.3`.
 
 ## Links
 

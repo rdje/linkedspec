@@ -1,12 +1,13 @@
 ---
 id: perl-comment-newline-lowering-drift
-title: "Perl, Rust and Dart action comments end at LF, CRLF and CR. Peer gaps remain."
+title: "Perl, Rust, Dart and Julia action comments end at LF, CRLF and CR. Lua gaps remain."
 answers:
   - "why does a newline assignment with an inline comment fail in Perl"
   - "how does Rust skip action comments without losing regex hashes or source spans"
   - "why did Dart accept an unterminated action edge or a commented closing brace"
   - "does Dart keep inline comments in action statement spans"
   - "why did Dart parse a bare child's regex assignment as an invalid slot"
+  - "does Julia distinguish line comments from multiline quoted hashes and division"
   - "does universal newline support include CR line comments"
   - "why does Get return a wrapper when a generated handler has a syntax error"
   - "where is a generated newline semicolon placed relative to a comment"
@@ -15,7 +16,7 @@ answers:
   - "which backends reject a tight comment that resembles a named regex"
   - "which backends require an arrow for named child selectors"
   - "how do Dart and Julia preserve named bare selectors and reject malformed unchecked edges"
-date: 2026-12-14
+date: 2026-12-15
 status: confirmed-open
 tags: [perl, actionir, statement-split, comments, newline, lowering, SESSION-STARTUP-READING]
 evidence: ".86.4.8.2 adds six exact public/lowered/fragment-depth cases: inline pattern/) comments reduce depth to0 and cause a later unexpected brace; no-comment and standalone-comment twins retain1. Existing .34.1 owns validation as well as separator repair. SESSION-STARTUP-READING.3.2.33: twelve distinct public Get/Core/substitution combinations; the three inline-comment cases repeated with dump_parser_source inspection. Source owners: StatementSplit/Mode.pm 21–29, StatementSplit/Core.pm, RewritePipeline.pm 189–203 and 519–527."
@@ -131,6 +132,24 @@ Run the managed Dart `test -j 1 test/regex_brace_blocks_test.dart` from
 `dart` for direct, native, reconstructed, plan, emitted and negative cases.
 The CLI pair above returns `"ok"` for all three breaks and compilation
 fails for the unclosed edge with and without a commented closing brace.
+
+### Julia action boundaries
+
+At `97f5808f3` the Julia CLI failed at invocation for `# note` and at
+compilation for `# ignored }`. An unclosed edge without the comment
+executed `return(7)`. As in Dart, the edge had lost its outer wrapper
+before lifecycle validation, and an invalid slot name could capture
+`Child { rx`. The braced reader also forgot an open quote on the next
+line. A literal `# }b"` there could end the block.
+
+`.34.3.3` preserves quote state and indentation, ends comments at CR
+or LF and keeps nested statement spans in character units. Actual
+closing braces are required before dropping or rebuilding wrappers.
+Division with a trailing comment could borrow a later opening slash
+from `/x/`. The grouped pattern check now examines what follows the
+possible closing slash. See [[julia-outer-regex-brace-collection]].
+Run its managed outer collection and grouped action tests. The Julia
+command pair now returns `"ok"` on all three newline forms.
 
 ## Reverify
 

@@ -8,7 +8,7 @@ answers:
   - why does a grouped regex with a class parenthesis become Julia raw action code
   - how does Julia distinguish grouped regex from division in action delimiters
   - which Julia routes preserve regex braces, values and structural diagnostics
-date: 2026-11-26
+date: 2026-12-15
 status: Julia parser, validation, action and supported-route checks verified. Shared backend admission remains .54.3-owned.
 tags: [julia, spec-parser, action, regex, lifecycle]
 reverify:
@@ -34,12 +34,23 @@ An unfinished regex keeps the former malformed body diagnostic, including
 when the next rule has an independent regex. Missing explicit or shorthand
 structural closes still produce the typed unmatched-open error.
 
-The frozen test reports 76 failures and 68 healthy assertions against the
+The December 15 statement-comment repair, SESSION-STARTUP-READING.34.3.3,
+extends this collector across multiline quoted strings. A brace in a line
+comment has no effect on outer or validation depth. The reader rejects
+an unfinished edge or attached branch before losing the wrapper. The
+grouped slash scan rejects a later `/x/` as the close of `/(14,2) # note`
+when the second slash would remain after flags. A literal `/(x)#y`
+continued with `  z/` on the next line remains a regex. See
+[[perl-comment-newline-lowering-drift]] for the controls.
+
+The original frozen test reports 76 failures and 68 healthy assertions against the
 pinned preimage, then 144 passing assertions on the repair. The directly
 affected Action AST parser, spec parser, spec validation, lifecycle regex
 validation and standalone lifecycle suites contribute 74, 186, 23, 91 and
 103 passing assertions. To replay only the old collection and validation
-decisions without replacing source:
+decisions without replacing source, use the historical checkout at
+`3da1e2aab`. The snippet predates the new scan result and wrapper
+arguments, and the current test file includes additional cases.
 
 ```bash
 JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 \

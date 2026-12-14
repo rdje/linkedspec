@@ -101,29 +101,31 @@ mutable struct _ActionScanState
     quote_char::Union{Nothing,Char}
     escaped::Bool
     in_regex::Bool
+    in_comment::Bool
     paren_depth::Int
     bracket_depth::Int
     brace_depth::Int
 end
 
-_ActionScanState() = _ActionScanState(nothing, false, false, 0, 0, 0)
-_action_is_top_level(state::_ActionScanState) = state.paren_depth == 0 && state.bracket_depth == 0 && state.brace_depth == 0
+_ActionScanState() = _ActionScanState(nothing, false, false, false, 0, 0, 0)
+_action_is_top_level(state::_ActionScanState) =
+    state.quote_char === nothing && !state.in_regex && !state.in_comment &&
+    state.paren_depth == 0 && state.bracket_depth == 0 && state.brace_depth == 0
 
 function parse_action_block(source::AbstractString)
-    text = String(source)
-    pieces = _action_split_top_level_statements(text, 0)
-    return ActionBlock(
-        source = text,
-        source_span = ActionSourceSpan(0, _action_len(text)),
-        statements = [
-            parse_action_statement(piece.text, piece.start) for piece in pieces
-        ],
-    )
+    return _action_parse_block(source, 0)
 end
 
 function parse_action_statement(source::AbstractString, base_start::Int = 0)
     text = String(source)
-    trimmed = _action_trim_with_offsets(text, base_start)
+    if occursin('#', text)
+        pieces = _action_split_top_level_statements(text, base_start)
+        length(pieces) == 1 && return _parse_action_statement(only(pieces))
+    end
+    return _parse_action_statement(_action_trim_with_offsets(text, base_start))
+end
+
+function _parse_action_statement(trimmed::_ActionTextSpan)
     expr = if trimmed.text == "next"
         ActionCallExpr(
             source = trimmed.text,
@@ -451,8 +453,7 @@ function _action_parse_value_access(text::String, start::Int)
     chars = collect(text)
     for index in 0:(length(chars) - 1)
         ch = chars[index + 1]
-        if index > 0 && state.quote_char === nothing && !state.in_regex &&
-            _action_is_top_level(state) && ch == '['
+        if index > 0 && _action_is_top_level(state) && ch == '['
             prefix = _action_trim_with_offsets(_action_slice(text, 0, index), start)
             # Grouped postfix reconciliation retains its existing owner.
             if !startswith(prefix.text, "(")
@@ -1832,9 +1833,7 @@ function _action_parse_block(source::AbstractString, base_start::Int)
     return ActionBlock(
         source = text,
         source_span = ActionSourceSpan(base_start, base_start + _action_len(text)),
-        statements = [
-            parse_action_statement(piece.text, piece.start) for piece in pieces
-        ],
+        statements = [_parse_action_statement(piece) for piece in pieces],
     )
 end
 
@@ -1846,6 +1845,15 @@ function _action_split_top_level_statements(text::String, base_start::Int)
     index = 0
     while index < length(chars)
         ch = chars[index + 1]
+        if ch == '#' && _action_is_top_level(state)
+            # Keep nested comments in the enclosing source. Only their own
+            # block excludes them from its executable statement spans.
+            piece = _action_trim_with_offsets(_action_slice(text, segment_start, index), base_start + segment_start)
+            isempty(piece.text) || push!(pieces, piece)
+            index = _after_action_line_comment(chars, index + 1) - 1
+            segment_start = index
+            continue
+        end
         if _action_consume_scan_char!(state, text, index, ch)
             index += 1
             continue
@@ -2013,7 +2021,7 @@ function _action_find_unclosed_nested_write_assignment_equals(text::String)
     state = _ActionScanState()
     for index in open:(length(chars) - 1)
         ch = chars[index + 1]
-        if _action_consume_quoted_or_regex!(state, text, index, ch)
+        if _action_consume_literal_or_comment!(state, ch)
             continue
         end
         if ch == '"' || ch == '\''
@@ -2052,7 +2060,7 @@ function _action_find_top_level_open_brace(text::String, start::Int)
     chars = collect(text)
     for index in start:(length(chars) - 1)
         ch = chars[index + 1]
-        if state.quote_char === nothing && !state.in_regex && _action_is_top_level(state) && ch == '{'
+        if _action_is_top_level(state) && ch == '{'
             return index
         end
         if _action_consume_scan_char!(state, text, index, ch)
@@ -2089,7 +2097,7 @@ function _action_find_top_level_open_paren(text::String)
     chars = collect(text)
     for index in 0:(length(chars) - 1)
         ch = chars[index + 1]
-        if state.quote_char === nothing && !state.in_regex && _action_is_top_level(state) && ch == '('
+        if _action_is_top_level(state) && ch == '('
             return index
         end
         if _action_consume_scan_char!(state, text, index, ch)
@@ -2175,7 +2183,7 @@ function _action_find_matching_delimiter(text::String, open_index::Int, open::Ch
     chars = collect(text)
     for index in open_index:(length(chars) - 1)
         ch = chars[index + 1]
-        if _action_consume_quoted_or_regex!(state, text, index, ch)
+        if _action_consume_literal_or_comment!(state, ch)
             continue
         end
         if ch == '"' || ch == '\''
@@ -2199,7 +2207,7 @@ function _action_find_matching_delimiter(text::String, open_index::Int, open::Ch
 end
 
 function _action_consume_scan_char!(state::_ActionScanState, text::String, index::Int, ch::Char)
-    if _action_consume_quoted_or_regex!(state, text, index, ch)
+    if _action_consume_literal_or_comment!(state, ch)
         return true
     end
     if ch == '"' || ch == '\''
@@ -2232,7 +2240,11 @@ function _action_consume_scan_char!(state::_ActionScanState, text::String, index
     return false
 end
 
-function _action_consume_quoted_or_regex!(state::_ActionScanState, text::String, index::Int, ch::Char)
+function _action_consume_literal_or_comment!(state::_ActionScanState, ch::Char)
+    if state.in_comment
+        state.in_comment = ch != '\n' && ch != '\r'
+        return state.in_comment
+    end
     if state.quote_char !== nothing
         if state.escaped
             state.escaped = false
@@ -2259,6 +2271,10 @@ function _action_consume_quoted_or_regex!(state::_ActionScanState, text::String,
         if ch == '/'
             state.in_regex = false
         end
+        return true
+    end
+    if ch == '#'
+        state.in_comment = true
         return true
     end
     return false
