@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-14 — Slot candidate boundaries
+
+A search for `=` in a bare member reached the comment and produced a
+candidate slot name containing `#`. Restrict only the candidate name in
+Rust, Dart, Julia and Lua. This leaves pattern bodies and the existing
+invalid-name path alone. The shared CLI fixture uses `x#b` inside the
+input to keep the hash away from public-entry trivia handling. Warm Julia
+with `using LinkedSpecJulia` before comparing stderr after source edits.
+See `docs/knowledge/perl-comment-newline-lowering-drift.md`.
+
 ## 2026-12-14 — verify a Rust replacement after allocation changes
 
 The old Rust target stayed in quarantine when the replacement’s allocated

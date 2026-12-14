@@ -54,6 +54,29 @@ slot 2 declared by `Document`, even when the enclosing rule is `Top`; a regex li
 the edge does not trigger its block. Compact same-rule examples below place declarations and edges in
 one paragraph, but their edges still resolve by explicit rule name and zero-based slot index.
 
+## Comments after a bare child
+
+After a complete bare child, `#` starts a line comment even when it touches
+the name. The text after it can look like a slot declaration.
+
+```text
+Top::|
+ Child#=/z/
+ E { return(cat("parent-", retv)) }
+Child:OR
+ /b/
+ needed=/x/
+ E { return("exit") }
+```
+
+On input `bb`, the parent selects the child's first pattern, `/b/`, and
+returns `"parent-exit"`. Adding a space before `#` or putting the comment on
+the next line gives the same result.
+
+Inside a pattern the hash stays literal. Replace the parent member with
+`-> Child[needed]` and the child's named declaration with `needed = /x#b/`.
+Input `x#bx#b` now gives `"parent-exit"` through the named slot.
+
 ## Explicit action match selection
 
 Lua uses the target's matcher even when the edge shares a line with a matcher

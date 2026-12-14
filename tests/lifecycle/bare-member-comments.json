@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "suite": "bare-member-comments",
+  "cases": [
+    {
+      "id": "tight_comment",
+      "family": "bare-edge",
+      "args": [
+        "--inline-spec", "Top::|\n Child#=/z/\n E { return(cat(\"parent-\", retv)) }\nChild:OR\n /b/\n needed=/x/\n E { return(\"exit\") }\n",
+        "--input", "bb"
+      ],
+      "files": [],
+      "expect": {
+        "exit": 0,
+        "stdout": {"text": "\"parent-exit\"\n"},
+        "stderr": {"text": ""},
+        "files": []
+      }
+    },
+    {
+      "id": "spaced_comment_crlf",
+      "family": "bare-edge",
+      "args": [
+        "--inline-spec", "Top::|\r\n Child #=/z/\r\n E { return(cat(\"parent-\", retv)) }\r\nChild:OR\r\n /b/\r\n needed=/x/\r\n E { return(\"exit\") }\r\n",
+        "--input", "bb"
+      ],
+      "files": [],
+      "expect": {
+        "exit": 0,
+        "stdout": {"text": "\"parent-exit\"\n"},
+        "stderr": {"text": ""},
+        "files": []
+      }
+    },
+    {
+      "id": "standalone_comment",
+      "family": "bare-edge",
+      "args": [
+        "--inline-spec", "Top::|\n Child\n #=/z/\n E { return(cat(\"parent-\", retv)) }\nChild:OR\n /b/\n needed=/x/\n E { return(\"exit\") }\n",
+        "--input", "bb"
+      ],
+      "files": [],
+      "expect": {
+        "exit": 0,
+        "stdout": {"text": "\"parent-exit\"\n"},
+        "stderr": {"text": ""},
+        "files": []
+      }
+    },
+    {
+      "id": "hash_in_named_pattern",
+      "family": "bare-edge",
+      "args": [
+        "--inline-spec", "Top::|\n -> Child[needed]\n E { return(cat(\"parent-\", retv)) }\nChild:OR\n /b/\n needed = /x#b/\n E { return(\"exit\") }\n",
+        "--input", "x#bx#b"
+      ],
+      "files": [],
+      "expect": {
+        "exit": 0,
+        "stdout": {"text": "\"parent-exit\"\n"},
+        "stderr": {"text": ""},
+        "files": []
+      }
+    },
+    {
+      "id": "invalid_slot_name",
+      "family": "bare-edge",
+      "args": [
+        "--inline-spec", "Top::|\n Child\nChild:OR\n -bad=/x/\n",
+        "--input", "xx"
+      ],
+      "files": [],
+      "expect": {
+        "exit": 1,
+        "stdout": {"text": ""},
+        "stderr": {"text": "linkedspec: parser compilation failed\n"},
+        "files": []
+      }
+    }
+  ]
+}

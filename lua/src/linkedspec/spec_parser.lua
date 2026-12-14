@@ -643,7 +643,7 @@ local function parse_regex_element(text, line_number, source_line)
     local equals_position = text:find("=", 1, true)
     if not equals_position then return nil end
     slot_id = trim(text:sub(1, equals_position - 1))
-    if slot_id == "" then return nil end
+    if slot_id == "" or slot_id:find("#", 1, true) then return nil end
     regex_position = skip_horizontal_spaces(text, equals_position + 1)
     if text:sub(regex_position, regex_position) ~= "/" then return nil end
   end

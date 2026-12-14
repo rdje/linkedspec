@@ -12,6 +12,15 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-14 — Comments after bare children
+
+Rust, Dart, Julia and Lua leave `Child#=/z/` to bare-edge parsing. The new
+`tests/lifecycle/bare-member-comments.json` cases pass on Perl and all
+affected primary commands, including Lua 5.4.8 and LuaJIT. They cover
+tight LF, spaced CRLF, standalone comments, a hash in a genuine pattern
+and invalid slot rejection. The mdBook example renders. Public signoff
+remains with SESSION-STARTUP-READING.34.1.
+
 ## 2026-12-14 — reclaim idle local build and review outputs
 
 `REPO-HYGIENE.37` replaced the Rust target after a locked offline build,

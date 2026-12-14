@@ -209,10 +209,18 @@ Child:OR
  E { return("exit") }
 ```
 
-Changing the parent member from `Child # -> Missing` to `Child#=/z/`
-exposes a separate failure in Rust, Dart, Julia, Lua 5.4 and LuaJIT.
-The named regex scanners consider `Child#` a candidate slot name.
-`.34.1.4` owns preserving the comment boundary in those front ends.
+Before `.34.1.4`, Rust, Dart, Julia, Lua 5.4 and LuaJIT all rejected
+`Child#=/z/`. Spacing before the hash helped only Rust. The declaration
+scanners reached the equals sign inside the comment and claimed the member
+before bare-edge recognition. Exclude a hash only in the candidate name.
+Keep pattern scanning and ordinary invalid-name validation intact.
+
+Run `tools/run_cli_conformance.pl` as in `cli_conformance/README.md` with
+`--manifest tests/lifecycle/bare-member-comments.json` on each primary
+command. The standalone comment supplies the expected result for tight LF
+and spaced CRLF. The named pattern uses `x#b` because a hash at the start
+of the input line would exercise leading trivia. See
+[[rust-leading-input-trivia-boundary]].
 
 For the named-selector probe, use `Child[needed]` with the same child and
 input `xx`. Dart and Julia reject the bare member with or without a comment.

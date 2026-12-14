@@ -256,7 +256,7 @@ final class _BoundedMode {
 
 final _regexPattern = RegExp(r'^/([^/\\]*(?:\\.[^/\\]*)*)/');
 final _namedRegexPattern = RegExp(
-  r'^([^/=]+?)[ \t]*=[ \t]*/([^/\\]*(?:\\.[^/\\]*)*)/',
+  r'^([^/=#]+?)[ \t]*=[ \t]*/([^/\\]*(?:\\.[^/\\]*)*)/',
 );
 final _lifecyclePattern = RegExp(r'^(I|LS|LE|LX|E|EX|IT)\b');
 final _splitPattern = RegExp(

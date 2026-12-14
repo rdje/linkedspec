@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `cdb5c9299114ed671c6f60743913eb8fc8582fbd` — clean activation for REPO-HYGIENE.37.
-- latest_completed_leaf: `REPO-HYGIENE.37`, subject `REPO-HYGIENE.37: reclaim idle Rust and review outputs`.
-- active_work_unit: `SESSION-STARTUP-READING.34.1.4` owns comments after complete bare members in the native regex-slot lexers.
+- activation_commit: `4efebae571b10cd8ab1ae5b754764bebffeaac1a` — clean activation for SESSION-STARTUP-READING.34.1.4.
+- latest_completed_leaf: `SESSION-STARTUP-READING.34.1.4`, subject `SESSION-STARTUP-READING.34.1.4: keep bare child comments out of regex slot names`.
+- active_work_unit: `SESSION-STARTUP-READING.34.1.5` owns named bare child selectors in Dart and Julia.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Split .34.1.4 by runtime and compare Child#=/z/ against a separate comment and a genuine slot. Start with Rust, then Dart, Julia and Lua. .34.1.5 follows.
+- next_action: Compare Child[needed] with -> Child[needed] on input xx. Preserve selector provenance, validation and AND ownership through native and emitted Dart and Julia. See docs/knowledge/perl-comment-newline-lowering-drift.md.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

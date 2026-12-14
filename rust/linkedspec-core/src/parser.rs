@@ -899,7 +899,8 @@ fn parse_named_regex_declaration(input: &str) -> Option<(String, String, usize)>
     }
     let equals = input.find('=')?;
     let name = input[..equals].trim_end_matches([' ', '\t']);
-    if name.is_empty() || name.chars().any(char::is_whitespace) {
+    // In `Child#=/z/` the equals sign belongs to a trailing comment.
+    if name.is_empty() || name.contains('#') || name.chars().any(char::is_whitespace) {
         return None;
     }
     let regex_start = skip_horizontal_space(input, equals + 1);

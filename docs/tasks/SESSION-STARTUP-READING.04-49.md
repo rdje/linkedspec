@@ -1077,8 +1077,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     quoted, nested and comment-free twins. Preserve lexical ownership and locations. Keep commented
     # pattern/) out of structural depth for matches and receiver calls (.86.4.8.2). Verify each runtime
     before parity claims, justify the oracle correction separately, update book and Knowledge, and run public signoff.
-  Verification: Perl focused checks below. Native work and public signoff remain open.
-  Evidence: Original .34.1 requirements and completed child details at d2e925a4f in this part.
+  Verification: Perl and native focused checks below. Selectors and public signoff remain open.
+  Evidence: Original scope at d2e925a4f. Full child records through .7 at 4efebae57 in this part.
     See docs/knowledge/perl-comment-newline-lowering-drift.md for the controls.
   Commit: `pending`
   Children: `.34.1.1` validation, `.34.1.2` generated separators, `.34.1.3` Perl bare edges,
@@ -1127,12 +1127,18 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.34.1.3: preserve Perl bare edges before line comments`.
 
 - ID: `SESSION-STARTUP-READING.34.1.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `4efebae571b10cd8ab1ae5b754764bebffeaac1a`.
   Dependencies: .34.1.2 and .34.1.3.
   Goal: Preserve the comment marker in the Rust, Dart, Julia and Lua regex-slot lexers.
   Evidence: `Child#=/z/` in an OR body fails CLI compilation on Rust, Dart, Julia, Lua 5.4 and LuaJIT. A space before `#=/z/` helps only Rust. A separate comment line works on all.
-  Acceptance: Classify `#` outside a pattern as a comment and retain existing genuine slot diagnostics.
-  Commit: `pending`
+  Acceptance: Preserve bare edges, real slots and invalid-name errors.
+  Verification tier: `focused`
+  Focused checks: tests/lifecycle/bare-member-comments.json across primary commands and mdBook.
+  Canonical trigger: .34.1 public signoff.
+  Claim verification: none: Exact language assertions.
+  Verification: RED on tight comments in all four parsers. GREEN through tools/run_cli_conformance.pl --manifest on Perl, Rust, Dart, warm Julia, PUC 5.4.8 and LuaJIT. Format and book pass.
+  Commit: `SESSION-STARTUP-READING.34.1.4: keep bare child comments out of regex slot names`.
 
 - ID: `SESSION-STARTUP-READING.34.1.5`
   Status: `pending`
@@ -1159,14 +1165,13 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Activation commit: `d2e925a4fc0a7634110914442dd616d4b3d1abf9`.
   Dependencies: .34.1.2.
   Goal: Place separators after Perl helper calls followed by comments.
-  Evidence: `set(name, "ok") # note<EOL>return(name)` yields raw fallback plus unmatched `set_value`. It lowers without a separator, and handler compilation fails. An authored semicolon succeeds.
-    Repeated identical commented calls are skipped as ambiguous. A second call spelled in the comment can also suppress the executable occurrence. Use exact source ranges for both.
-  Acceptance: Preserve helper ownership and source coordinates. Keep portability classification owned by SPEC-LANGUAGE-SELF-CONTAINMENT .1.3.3.0.7.3.
+  Evidence: LF/CRLF after commented calls lost separators. Use exact executable spans.
+  Acceptance: Preserve helper coordinates. Portability stays with SPEC-LANGUAGE-SELF-CONTAINMENT .1.3.3.0.7.3.
   Verification tier: `focused`
   Focused checks: prove -Iperl t/multiline_helper_pattern_validation.t t/trace_actionir_pipeline.t t/canonical_event_occurrence_order.t, CLI twins and book.
   Canonical trigger: .34.1 public signoff.
   Claim verification: none: Exact language and source assertions.
-  Verification: RED on implicit LF and CRLF, including live and emitted calls. Focused suites, both book CLI examples and render pass. Phase0 syntax passes. Broad execution deferred to .34.1.
+  Verification: RED then GREEN live and emitted. CLI examples, render and Phase0 syntax pass.
   Commit: `SESSION-STARTUP-READING.34.1.7: preserve Perl helper separators before comments`.
 
 - ID: `SESSION-STARTUP-READING.34.2`

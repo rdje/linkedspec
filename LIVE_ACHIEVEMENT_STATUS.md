@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.37 retired idle local outputs and verified the rebuilt Rust target offline.
+SESSION-STARTUP-READING.34.1.4 keeps the comment in Child#=/z/ out of slot names. The focused CLI cases pass on all six commands. Public signoff remains with .34.1.
 
 ## Next Action
 
-SESSION-STARTUP-READING.34.1.4 owns comments after complete bare members in the native regex-slot lexers.
+SESSION-STARTUP-READING.34.1.5 owns named bare child selectors in Dart and Julia.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.34.1.4 — Tight and spaced comments after bare children preserve dispatch.
 - REPO-HYGIENE.37 — Rust and mixed output cleanup passed its liveness, allocation and CLI checks.
 - SESSION-STARTUP-READING.34.1.7 — Perl executes commented helpers with LF and CRLF.
 - SESSION-STARTUP-READING.34.1.6 — Perl ends comments before the next attached-branch statement or generated brace.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.34.1.4 owns comments after complete bare members in the 
 - SESSION-STARTUP-READING.55.3.1 — Perl compiles and formats full decimal literals at the binary64 ends.
 - SESSION-STARTUP-READING.56.3.3 — Lua 5.4 and LuaJIT reject audited reference helper names in function declarations.
 - SESSION-STARTUP-READING.56.3.2 — Julia reserves the reference helper names in parsed and restored user function declarations.
-- SESSION-STARTUP-READING.56.3.1 — Dart rejects the reference's compatibility and lowering spellings in user function declarations.
 
 ## History
 

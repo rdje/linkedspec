@@ -77,7 +77,7 @@ struct _ScanResult
 end
 
 const _REGEX_PATTERN = r"^/([^/\\]*(?:\\.[^/\\]*)*)/"
-const _NAMED_REGEX_PATTERN = r"^([^/=]+?)[ \t]*=[ \t]*/([^/\\]*(?:\\.[^/\\]*)*)/"
+const _NAMED_REGEX_PATTERN = r"^([^/=#]+?)[ \t]*=[ \t]*/([^/\\]*(?:\\.[^/\\]*)*)/"
 const _LIFECYCLE_PATTERN = r"^(I|LS|LE|LX|E|EX|IT)\b"
 const _SPLIT_PATTERN = r"^@[ \t]*(capture_slice|capture_from_here|move_pos|mark[ \t]*\([ \t]*\w+[ \t]*\))"
 const _CAPTURE_GAPS_PATTERN = r"^@capture_gaps\b"
