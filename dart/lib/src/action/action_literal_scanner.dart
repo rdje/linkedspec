@@ -2,7 +2,7 @@
 // Offsets are UTF-16 code units, matching String.substring and the source collector.
 
 final _completeActionRegexLiteralPrefix = RegExp(
-  r'/(?:\\.|[^/])*/[A-Za-z]*(?=\s*(?:$|[)\]},;.]))',
+  r'/(?:\\.|[^/])*/[A-Za-z]*(?=\s*(?:$|[)\]},;.#]))',
   dotAll: true,
 );
 
@@ -23,7 +23,16 @@ bool looksLikeActionRegexStart(String text, int index) {
   return true;
 }
 
-/// Yields block brace offsets, excluding quoted and slash-delimited operands.
+/// Exclusive end of a line comment. Keep the break for statement splitting.
+int actionLineCommentEnd(String text, int start) {
+  var end = start;
+  while (end < text.length && text[end] != '\n' && text[end] != '\r') {
+    end += 1;
+  }
+  return end;
+}
+
+/// Yields block brace offsets, excluding comments and literal operands.
 /// Scan the complete source so literal state and slash context survive newlines.
 Iterable<int> actionBraceOffsets(
   String text, {
@@ -43,6 +52,8 @@ Iterable<int> actionBraceOffsets(
         onAmbiguousRegex?.call(index);
       }
       index = actionLiteralEnd(text, index) - 1;
+    } else if (ch == '#') {
+      index = actionLineCommentEnd(text, index) - 1;
     } else if (ch == '{' || ch == '}') {
       yield index;
     }

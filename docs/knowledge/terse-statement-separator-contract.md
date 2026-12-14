@@ -75,7 +75,8 @@ On December 11, `.34.1.2` repaired LF/CRLF for Perl scalar assignment comments.
 the separator before comments on complete helper calls. `.34.2` preserves
 following statements after a CR comment in live and emitted Perl.
 `.34.3.1` skips comments at Rust statement boundaries while retaining
-literal hashes. Dart, Julia and Lua remain under `.34.3`.
+literal hashes. `.34.3.2` preserves block text and separates Dart statements
+around comments. Julia and Lua remain under `.34.3`.
 
 ## Links
 

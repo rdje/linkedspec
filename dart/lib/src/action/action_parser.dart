@@ -8,10 +8,13 @@ ActionBlock parseActionBlock(String source) {
 }
 
 ActionStatement parseActionStatement(String source) {
-  return _parseWithSlashChoices(
-    source,
-    (parser) => parser.parseStatement(),
-  ).node;
+  return _parseWithSlashChoices(source, (parser) {
+    if (source.contains('#')) {
+      final statements = parser.parseBlock().statements;
+      if (statements.length == 1) return statements.single;
+    }
+    return parser.parseStatement();
+  }).node;
 }
 
 ActionExpr parseActionExpression(String source) {
@@ -913,11 +916,7 @@ final class _ActionParser {
     final state = _ScanState(_scope(start));
     for (var index = 0; index < text.length; index += 1) {
       final ch = text[index];
-      if (index > 0 &&
-          state.quote == null &&
-          !state.inRegex &&
-          state.isTopLevel &&
-          ch == '[') {
+      if (index > 0 && state.isTopLevel && ch == '[') {
         final prefix = _trimWithOffsets(text.substring(0, index), start);
         // Keep grouped-postfix reconciliation with its existing owner.
         if (!prefix.text.startsWith('(')) {
@@ -2220,7 +2219,7 @@ int? _findMatchingDelimiter(
   final state = _ScanState(scope);
   for (var index = openIndex; index < text.length; index += 1) {
     final ch = text[index];
-    if (_consumeQuotedOrRegex(state, text, index, ch)) {
+    if (_consumeLiteralOrComment(state, text, index, ch)) {
       continue;
     }
     if (ch == '"' || ch == "'") {
@@ -2251,21 +2250,31 @@ List<_TextSpan> _splitTopLevelStatements(
   final pieces = <_TextSpan>[];
   final state = _ScanState(scope);
   var segmentStart = 0;
+  void finish(int end) {
+    final piece = _trimWithOffsets(
+      text.substring(segmentStart, end),
+      baseStart + segmentStart,
+    );
+    if (piece.text.isNotEmpty) pieces.add(piece);
+  }
+
   for (var index = 0; index < text.length; index += 1) {
     final ch = text[index];
+    if (ch == '#' && state.isTopLevel) {
+      // Nested comments stay in the parent's source. Only the parser of
+      // their own block should exclude them from statement source spans.
+      finish(index);
+      segmentStart = actionLineCommentEnd(text, index);
+      index = segmentStart - 1;
+      continue;
+    }
     if (_consumeScanChar(state, text, index, ch)) {
       continue;
     }
     if (ch == '}' && state.isTopLevel) {
       final next = _nextNonWhitespaceIndex(text, index + 1);
       if (next != null && _startsAttachedBranchContinuation(text, next)) {
-        final piece = _trimWithOffsets(
-          text.substring(segmentStart, index + 1),
-          baseStart + segmentStart,
-        );
-        if (piece.text.isNotEmpty) {
-          pieces.add(piece);
-        }
+        finish(index + 1);
         segmentStart = next;
         index = next - 1;
         continue;
@@ -2276,22 +2285,10 @@ List<_TextSpan> _splitTopLevelStatements(
     if (!separator) {
       continue;
     }
-    final piece = _trimWithOffsets(
-      text.substring(segmentStart, index),
-      baseStart + segmentStart,
-    );
-    if (piece.text.isNotEmpty) {
-      pieces.add(piece);
-    }
+    finish(index);
     segmentStart = index + 1;
   }
-  final finalPiece = _trimWithOffsets(
-    text.substring(segmentStart),
-    baseStart + segmentStart,
-  );
-  if (finalPiece.text.isNotEmpty) {
-    pieces.add(finalPiece);
-  }
+  finish(text.length);
   return pieces;
 }
 
@@ -2457,7 +2454,7 @@ int? _findUnclosedNestedWriteAssignmentEquals(
   final state = _ScanState(scope);
   for (var index = open + 1; index < text.length; index += 1) {
     final ch = text[index];
-    if (_consumeQuotedOrRegex(state, text, index, ch)) {
+    if (_consumeLiteralOrComment(state, text, index, ch)) {
       continue;
     }
     if (ch == '"' || ch == "'") {
@@ -2503,10 +2500,7 @@ int? _findTopLevelOpenBrace(String text, int start, {_ActionScanScope? scope}) {
   final state = _ScanState(scope);
   for (var index = start; index < text.length; index += 1) {
     final ch = text[index];
-    if (state.quote == null &&
-        !state.inRegex &&
-        state.isTopLevel &&
-        ch == '{') {
+    if (state.isTopLevel && ch == '{') {
       return index;
     }
     if (_consumeScanChar(state, text, index, ch)) {
@@ -2549,10 +2543,7 @@ int? _findTopLevelOpenParen(String text, {_ActionScanScope? scope}) {
   final state = _ScanState(scope);
   for (var index = 0; index < text.length; index += 1) {
     final ch = text[index];
-    if (state.quote == null &&
-        !state.inRegex &&
-        state.isTopLevel &&
-        ch == '(') {
+    if (state.isTopLevel && ch == '(') {
       return index;
     }
     if (_consumeScanChar(state, text, index, ch)) {
@@ -2738,16 +2729,22 @@ final class _ScanState {
   String? quote;
   bool escaped = false;
   bool inRegex = false;
+  bool inComment = false;
   int parenDepth = 0;
   int bracketDepth = 0;
   int braceDepth = 0;
 
   bool get isTopLevel =>
-      parenDepth == 0 && bracketDepth == 0 && braceDepth == 0;
+      quote == null &&
+      !inRegex &&
+      !inComment &&
+      parenDepth == 0 &&
+      bracketDepth == 0 &&
+      braceDepth == 0;
 }
 
 bool _consumeScanChar(_ScanState state, String text, int index, String ch) {
-  if (_consumeQuotedOrRegex(state, text, index, ch)) {
+  if (_consumeLiteralOrComment(state, text, index, ch)) {
     return true;
   }
   if (ch == '"' || ch == "'") {
@@ -2781,12 +2778,16 @@ bool _consumeScanChar(_ScanState state, String text, int index, String ch) {
   return false;
 }
 
-bool _consumeQuotedOrRegex(
+bool _consumeLiteralOrComment(
   _ScanState state,
   String text,
   int index,
   String ch,
 ) {
+  if (state.inComment) {
+    state.inComment = ch != '\n' && ch != '\r';
+    return state.inComment;
+  }
   if (state.quote != null) {
     if (state.escaped) {
       state.escaped = false;
@@ -2813,6 +2814,10 @@ bool _consumeQuotedOrRegex(
     if (ch == '/') {
       state.inRegex = false;
     }
+    return true;
+  }
+  if (ch == '#') {
+    state.inComment = true;
     return true;
   }
   return false;

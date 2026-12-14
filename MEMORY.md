@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `4302006536d9c21a48767490b80fea9a760f2645` — clean activation for SESSION-STARTUP-READING.34.3.1.
-- latest_completed_leaf: `SESSION-STARTUP-READING.34.3.1`, subject `SESSION-STARTUP-READING.34.3.1: preserve Rust statements around action comments`.
-- active_work_unit: `SESSION-STARTUP-READING.34.3.2` owns Dart action comments and source boundaries.
+- activation_commit: `daa99ed5789ad7d7b095e2a096ff5fe74af00ee7` — clean activation for SESSION-STARTUP-READING.34.3.2.
+- latest_completed_leaf: `SESSION-STARTUP-READING.34.3.2`, subject `SESSION-STARTUP-READING.34.3.2: preserve Dart action comments and reject unclosed edges`.
+- active_work_unit: `SESSION-STARTUP-READING.34.3.3` owns Julia action comment boundaries.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce the Dart primary command pair in docs/knowledge/perl-comment-newline-lowering-drift.md. Trace the action split and outer block scan. Preserve literals and offsets. Julia and Lua follow under .34.3, then .34.4 owns Perl delimiter matching.
+- next_action: Run the Julia comment CLI pair from docs/knowledge/perl-comment-newline-lowering-drift.md. Check brace capture and statement splitting with literal and source controls. Lua follows under .34.3, then .34.4 owns Perl delimiter matching.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

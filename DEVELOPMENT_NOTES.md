@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-14 — Dart needs the wrapper to check its close
+
+Lifecycle validation retains the original outer block. Edges keep the
+target, and attached forms rebuild the wrapper. Reject missing closes
+before either transformation. Keep the final comment break when
+rebuilding an attached branch, and verify ambiguous slash candidates
+against the same lexical choice. The invalid slot fallback now follows
+bare blocks. See docs/knowledge/perl-comment-newline-lowering-drift.md.
+
 ## 2026-12-14 — Rust action parsing keeps the authored source
 
 Share the comment boundary with the brace scanner. Skip comment text at

@@ -45,6 +45,103 @@ void assertConsumers(SpecFile spec, Object? expected) {
 }
 
 void main() {
+  test('action comments separate complete statements with original spans', () {
+    const first = 'name="é#🦀"';
+    const last = 'return(name)';
+    for (final newline in ['\n', '\r', '\r\n']) {
+      for (final separator in ['', ' ', '; ']) {
+        final prefix = '# start$newline$first$separator# } ; ) 🦀$newline';
+        final source = '$prefix$last # eof';
+        final block = parseActionBlock(source);
+        expect(block.source, source);
+        expect(block.statements.map((s) => s.source), [first, last]);
+        expect(block.statements.first.expr, isA<ActionAssignScalarExpr>());
+        expect(block.statements.last.expr, isA<ActionCallExpr>());
+        expect(block.statements.first.sourceSpan.start, source.indexOf(first));
+        expect(block.statements.last.sourceSpan.toJson(), {
+          'start': prefix.length,
+          'end': prefix.length + last.length,
+        });
+      }
+    }
+    expect(parseActionBlock('# only').statements, isEmpty);
+    final single = parseActionStatement('  $last # trailing');
+    expect(single.source, last);
+    expect(single.sourceSpan.start, 2);
+    expect(single.expr, isA<ActionCallExpr>());
+    expect(parseActionStatement('a()\nb() # tail').expr, isA<ActionRawExpr>());
+  });
+
+  test('action comments keep braces out of edge capture and validation', () {
+    for (final newline in ['\n', '\r', '\r\n']) {
+      const code = 'name="ok" # ignored }\nreturn(name)';
+      final spec = parseSpec(
+        'Top::\n /x/ -> Top {\n$code\n }\n'.replaceAll('\n', newline),
+      );
+      final edge =
+          spec.rules.single.body.last.kind as ActionEdgeBodyElementKind;
+      expect(edge.code, code);
+      assertConsumers(spec, 'ok');
+      assertConsumers(programmatic(code.replaceFirst('\n', newline)), 'ok');
+    }
+  });
+
+  test('action comments protect nested branches and literal payloads', () {
+    for (final (code, value) in <(String, Object)>[
+      ('if(true) { # } ) ; " /\n name="ok" # {\n return(name)\n}', 'ok'),
+      ('if(false) { return(0) } # }\nelse { return(7) }', 7),
+      (
+        'switch(1) { # }\ncase(1) { return(7) } # {\ndefault { return(0) } }',
+        7,
+      ),
+      ('# " {\nname="a#b" # text\nreturn(name)', 'a#b'),
+      ('name=/(14,2) # text\nreturn(name)', 7),
+      ('rx=/(x)#y/ # }\nreturn(matches("x#y", /(x)#y/))', true),
+    ]) {
+      final spec = parseSpec('Top:: I {\n$code\n}\n /x/');
+      assertConsumers(spec, value);
+    }
+    final malformed = parseSpec('Top:: I {\n return(1) # }\n');
+    expect(
+      () => compileSpec(malformed),
+      throwsA(isA<SpecValidationException>()),
+    );
+  });
+
+  test('action comments cannot provide a missing edge close', () {
+    final closed = parseSpec('Top::|\n Child { rx=/(x)/ # }\n }\nChild: /x/');
+    final kind = closed.rules.first.body.first.kind;
+    expect(
+      kind,
+      isA<BareEdgeBodyElementKind>(),
+      reason: kind.toJson().toString(),
+    );
+    expect((kind as BareEdgeBodyElementKind).code, 'rx=/(x)/ # }');
+    final invalid = parseSpec('Top::|\n bad name=/x/');
+    final declaration = invalid.rules.single.body.single.kind;
+    expect((declaration as RegexBodyElementKind).slotId, 'bad name');
+    expect(() => compileSpec(invalid), throwsA(isA<SpecValidationException>()));
+    for (final marker in ['-> Top', '=> Top', 'Top', 'I.when(true)']) {
+      for (final body in ['return(7)', 'return(7) # }', 'rx=/(x)/ # }']) {
+        expect(
+          () => parseSpec('Top::\n $marker { $body\n'),
+          throwsA(isA<SpecParseException>().having((e) => e.line, 'line', 2)),
+          reason: '$marker { $body',
+        );
+      }
+    }
+  });
+
+  test('action comments end before synthesized branch closers', () {
+    for (final condition in [true, false]) {
+      final spec = parseSpec(
+        'Top:: I.when($condition) { return(1) # yes\n'
+        ' }.otherwise { return(2) # no\n }\n /x/',
+      );
+      assertConsumers(spec, condition ? 1 : 2);
+    }
+  });
+
   test('source block retains regex braces and exact source ownership', () {
     const code = r'return(matches("}", /(})/))';
     const block = 'I { $code }';
@@ -232,6 +329,11 @@ void main() {
         );
         final profiles = <(String, String, Object?)>[
           (
+            'comments',
+            'Top::\n /x/ -> Top {\n  name="ok" # ignored }\n  return(name)\n }\n',
+            'ok',
+          ),
+          (
             'compound',
             r'Top:: I { return([/(8,2), matches("}", /}/)]) }',
             [4, true],
@@ -270,6 +372,7 @@ return([count, matches(text, /}
 import 'dart:convert';
 import 'generated.dart' as generated;
 import 'division.dart' as division;
+import 'comments.dart' as comments;
 import 'compound.dart' as compound;
 import 'compact.dart' as compact;
 import 'condition.dart' as condition;
@@ -278,6 +381,7 @@ void main() {
   print(jsonEncode([
     generated.execute('x'), generated.execute('x'),
     division.execute('x'), division.execute('x'),
+    comments.execute('x'), comments.execute('x'),
     compound.execute('x'), compound.execute('x'),
     compact.execute('x'), compact.execute('x'),
     condition.execute('x'), condition.execute('x'),

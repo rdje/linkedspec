@@ -1202,8 +1202,20 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.34.3.1: preserve Rust statements around action comments`.
 
 - ID: `SESSION-STARTUP-READING.34.3.2`
+  Status: `done`
+  Activation commit: `daa99ed5789ad7d7b095e2a096ff5fe74af00ee7`.
+  Goal: Repair Dart action comments.
+  Fixed: Unclosed -> Top { return(7) ran. Child { rx=/(x)/ became an invalid slot. Replay in parent card.
+  Verification tier: `focused`
+  Focused checks: Dart, CLI and book.
+  Canonical trigger: .34 signoff.
+  Claim verification: none: Exact assertions.
+  Verification: RED then GREEN. CLI, carriers, spans, malformed blocks, analysis and book pass.
+  Commit: `SESSION-STARTUP-READING.34.3.2: preserve Dart action comments and reject unclosed edges`.
+
+- ID: `SESSION-STARTUP-READING.34.3.3`
   Status: `pending`
-  Goal: Repair Dart action comments under .34.3.
+  Goal: Repair Julia action comments.
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.34.4`
@@ -1665,13 +1677,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: Native, component, CLI and quoted-LF checks pass. Exact RED/GREEN and counts: `fc8569532:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.45.1 - reject malformed Rust rule code`
 
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Native accepts malformed blocks.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Five callers drop absent parse results.
-  - [x] **FIX** — Return attributed errors.
-  - [x] **ADDRESSED (verified)** — Core and native controls pass.
-  - [x] **NO REGRESSION** — Component and CLI pass.
-  - [x] **LOCKSTEP** — Book and Knowledge agree.
+  Exact checklist: `daa99ed57:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .45.1.
 
 - ID: `SESSION-STARTUP-READING.45.2`
   Status: `done`

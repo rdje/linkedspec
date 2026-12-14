@@ -270,9 +270,9 @@ explicit semicolon or relies on the line break. Generated Perl uses LF
 at that comment boundary. Literal carriage returns inside strings and
 regex patterns keep their original value.
 
-Rust also accepts comments between statements and after a complete
+Rust and Dart also accept comments between statements and after a complete
 statement. For example, on input `x` the following rule returns `"ok"`
-in Perl and Rust. The first closing brace is inside the comment.
+in Perl, Rust and Dart. The first closing brace is inside the comment.
 
 ```spec
 Top::
@@ -282,14 +282,36 @@ Top::
  }
 ```
 
-In Rust the break after the comment can be LF, CRLF or CR. You can also
+In Rust and Dart the break after the comment can be LF, CRLF or CR. You can also
 write `name="ok"; # note`. A hash inside `"a#b"` or `/(x)#y/` stays
 part of the literal. Keep the expression complete before the comment.
 For example, Rust rejects `name = # missing value` followed by a return.
 
+In Dart, deleting the last brace of the example makes the edge invalid.
+The primary command reports a compilation failure. An action edge, blind
+edge, bare child or attached branch needs its own closing brace outside
+the comment. This also applies when the last statement is a return.
+
+For example, Dart returns `1` from this initializer. Change `true` to
+`false` to get `2`. Each comment ends before the branch closes.
+
+```spec
+Top:: I.when(true) { return(1) # yes
+ }.otherwise { return(2) # no
+ }
+ /x/
+```
+
+Dart's `parseActionBlock` retains the text you pass in. For example,
+`return(name) # result` gives one statement whose source is
+`return(name)`. The original block still includes `# result`.
+When parsing a whole spec, Dart first normalizes physical line breaks
+and trims indentation outside literals. Read statement positions against
+that block text.
+
 For code shared across all runtimes, keep comments out of action bodies
 for now. With `name="ok" # note`, LF and CR currently cause compilation
-errors in Lua and invocation errors in Dart and Julia. The comment-free
+errors in Lua and invocation errors in Julia. The comment-free
 assignment and return work with CR on all six primary commands. The
 portability diagnostic can still classify a commented statement as raw Perl.
 

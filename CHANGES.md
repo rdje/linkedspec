@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-14 — Dart action comments and closing braces
+
+Dart preserves execution around line comments and rejects unfinished
+edges before discarding their wrappers. A regex assignment inside a
+bare child stays in that block. Focused Dart, analysis, CLI, generated
+source and book checks pass under .34.3.2.
+
 ## 2026-12-14 — Rust action comments
 
 Rust preserves statements around line comments across LF, CRLF and CR.

@@ -704,7 +704,7 @@ _ParsedElement? _parseSingleElement(
     }
 
     if (rest.startsWith('{')) {
-      final block = _consumeBlockFromRest(lines, cursor, rest);
+      final block = _consumeBlockFromRest(lines, cursor, rest, _BlockUse.edge);
       if (block == null) {
         return null;
       }
@@ -750,7 +750,7 @@ _ParsedElement? _parseSingleElement(
     String remainder;
 
     if (rest.startsWith('{')) {
-      final block = _consumeBlockFromRest(lines, cursor, rest);
+      final block = _consumeBlockFromRest(lines, cursor, rest, _BlockUse.edge);
       if (block == null) {
         return null;
       }
@@ -809,7 +809,12 @@ _ParsedElement? _parseSingleElement(
     }
 
     if (rest.startsWith('{')) {
-      final block = _consumeBlockFromRest(lines, cursor, rest);
+      final block = _consumeBlockFromRest(
+        lines,
+        cursor,
+        rest,
+        _BlockUse.lifecycle,
+      );
       if (block == null) {
         return null;
       }
@@ -915,7 +920,12 @@ _ParsedElement? _parseSingleElement(
 
   if (trimmed.startsWith('{')) {
     final savedIndex = cursor.index;
-    final block = _consumeBlockFromRest(lines, cursor, trimmed);
+    final block = _consumeBlockFromRest(
+      lines,
+      cursor,
+      trimmed,
+      _BlockUse.lifecycle,
+    );
     if (block == null) {
       return null;
     }
@@ -931,16 +941,17 @@ _ParsedElement? _parseSingleElement(
   }
 
   // Recognized body members own their complete source before an invalid slot
-  // name can claim them. Preserve the typed diagnostic for actual declarations.
-  if (namedRegexMatch != null) {
-    return _parseNamedRegexElement(trimmed, namedRegexMatch, lineNumber);
-  }
-
+  // name can claim them. A bare child's block may itself assign a regex.
   if (allowBareEdge) {
     final bare = _parseBareEdge(trimmed, lines, cursor, lineNumber);
     if (bare != null) {
       return bare;
     }
+  }
+
+  // Preserve the typed diagnostic for actual invalid declarations.
+  if (namedRegexMatch != null) {
+    return _parseNamedRegexElement(trimmed, namedRegexMatch, lineNumber);
   }
 
   return null;
@@ -991,7 +1002,7 @@ _ParsedElement? _parseBareEdge(
   }
 
   if (rest.startsWith('{')) {
-    final block = _consumeBlockFromRest(lines, cursor, rest);
+    final block = _consumeBlockFromRest(lines, cursor, rest, _BlockUse.edge);
     if (block == null) {
       return null;
     }
@@ -1254,10 +1265,13 @@ bool _isAsciiDigits(String value) {
   return true;
 }
 
+enum _BlockUse { lifecycle, edge, attached }
+
 _ConsumedBlock? _consumeBlockFromRest(
   List<String> lines,
   _LineCursor cursor,
   String rest,
+  _BlockUse use,
 ) {
   final startBrace = rest.indexOf('{');
   if (startBrace < 0) {
@@ -1298,6 +1312,14 @@ _ConsumedBlock? _consumeBlockFromRest(
       candidate = text.indexOf('}', candidate + 1);
     }
   }
+  // Only lifecycle elements retain their outer source for validation.
+  // Reject missing closes before discarding or synthesizing the wrapper.
+  if (end == null && use != _BlockUse.lifecycle) {
+    throw SpecParseException(
+      line: cursor.index + 1,
+      message: 'unterminated action block',
+    );
+  }
   final source = text.substring(0, end);
   final content = source.substring(1, end == null ? source.length : end - 1);
   final lineCount = '\n'.allMatches(source).length;
@@ -1308,7 +1330,7 @@ _ConsumedBlock? _consumeBlockFromRest(
     cursor.index += lineCount + 1;
   }
   return _ConsumedBlock(
-    code: _normalizeBlockCode(content),
+    code: _normalizeBlockCode(content, use),
     remainder: end == null
         ? ''
         : text.substring(end, lineEnd < 0 ? null : lineEnd).trim(),
@@ -1377,7 +1399,7 @@ bool _hasRecognizedBlockContinuation(
 
 final _parenthesizedActionSlash = RegExp(r'/\s*\(');
 
-String _normalizeBlockCode(String content) {
+String _normalizeBlockCode(String content, _BlockUse use) {
   var divisionStarts = const <int>{};
   if (_parenthesizedActionSlash.hasMatch(content)) {
     try {
@@ -1392,10 +1414,12 @@ String _normalizeBlockCode(String content) {
   final output = StringBuffer();
   final pendingSpace = StringBuffer();
   var atLineStart = true;
+  var endsInComment = false;
   var index = 0;
   while (index < content.length) {
     final ch = content[index];
-    if (ch == '"' ||
+    if (ch == '#' ||
+        ch == '"' ||
         ch == "'" ||
         (ch == '/' &&
             !divisionStarts.contains(index) &&
@@ -1404,7 +1428,11 @@ String _normalizeBlockCode(String content) {
         output.write(pendingSpace);
       }
       pendingSpace.clear();
-      final end = actionLiteralEnd(content, index);
+      // Quotes and slashes in a comment cannot capture the following line.
+      final end = ch == '#'
+          ? actionLineCommentEnd(content, index)
+          : actionLiteralEnd(content, index);
+      endsInComment = ch == '#';
       output.write(content.substring(index, end));
       atLineStart = false;
       index = end;
@@ -1418,6 +1446,7 @@ String _normalizeBlockCode(String content) {
           pendingSpace.write(ch);
         }
       } else {
+        endsInComment = false;
         output.write(pendingSpace);
         pendingSpace.clear();
         output.write(ch);
@@ -1426,16 +1455,27 @@ String _normalizeBlockCode(String content) {
       index += 1;
     }
   }
-  return output.toString().trim();
+  final code = output.toString().trim();
+  // The attached form reconstructs its closing brace after normalization.
+  return use == _BlockUse.attached && endsInComment ? '$code\n' : code;
 }
 
 bool _isCompleteActionBody(String content) {
   try {
-    final block = parseActionBlock(content);
+    final analysis = analyzeActionBlockLexically(content);
+    // A speculative close after a slash choice may itself be in a comment.
+    // Check it with the same slash interpretation as the bounded parse.
+    if (content.contains('#') &&
+        !actionBraceOffsets(
+          '$content}',
+          divisionStarts: analysis.divisionStarts,
+        ).contains(content.length)) {
+      return false;
+    }
     // Contract errors (unknown helpers, arity, etc.) belong to compilation.
     // Only incomplete/unsupported syntax distinguishes lexical boundaries here.
     return !resolveActionBlockContracts(
-      block,
+      analysis.block,
     ).diagnostics.any((diagnostic) => diagnostic.code == 'raw_perl');
   } on ActionParseException {
     return false;
@@ -1479,11 +1519,16 @@ _AttachedCode? _parseAttachedFluentWhenChain(
   }
 
   final whenStartIndex = cursor.index;
-  final whenBody = _consumeBlockFromRest(lines, cursor, remaining);
+  final whenBody = _consumeBlockFromRest(
+    lines,
+    cursor,
+    remaining,
+    _BlockUse.attached,
+  );
   if (whenBody == null) {
     return null;
   }
-  var code = 'when(${condition.content.trim()}) { ${whenBody.code.trim()} }';
+  var code = 'when(${condition.content.trim()}) { ${whenBody.code} }';
   remaining = whenBody.remainder;
   var remainingOriginIndex = _blockRemainderOrigin(
     whenStartIndex,
@@ -1509,11 +1554,12 @@ _AttachedCode? _parseAttachedFluentWhenChain(
       lines,
       blockCursor,
       remainderAfterOtherwise,
+      _BlockUse.attached,
     );
     if (otherwiseBody == null) {
       break;
     }
-    code += ' otherwise { ${otherwiseBody.code.trim()} }';
+    code += ' otherwise { ${otherwiseBody.code} }';
     remaining = otherwiseBody.remainder;
     cursor.index = blockCursor.index > currentFloorIndex
         ? blockCursor.index

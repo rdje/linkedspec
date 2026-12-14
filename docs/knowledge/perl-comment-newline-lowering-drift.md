@@ -1,9 +1,12 @@
 ---
 id: perl-comment-newline-lowering-drift
-title: "Perl and Rust action comments end at LF, CRLF and CR. Peer gaps remain."
+title: "Perl, Rust and Dart action comments end at LF, CRLF and CR. Peer gaps remain."
 answers:
   - "why does a newline assignment with an inline comment fail in Perl"
   - "how does Rust skip action comments without losing regex hashes or source spans"
+  - "why did Dart accept an unterminated action edge or a commented closing brace"
+  - "does Dart keep inline comments in action statement spans"
+  - "why did Dart parse a bare child's regex assignment as an invalid slot"
   - "does universal newline support include CR line comments"
   - "why does Get return a wrapper when a generated handler has a syntax error"
   - "where is a generated newline semicolon placed relative to a comment"
@@ -78,7 +81,7 @@ under the managed wrapper for live, emitted, source-frame and payload checks.
 Julia invocation failure. Replacing CR with LF gives the same peer errors.
 Removing ` # note` while keeping CR restores `"ok"` on every peer.
 Rust's statement separator scan stopped before the hash. The action
-splitters in Dart, Julia and Lua retain the comment in the assignment.
+splitters in Dart, Julia and Lua initially retained the comment in the assignment.
 Keep the spec-level bare edge boundary distinct from action statements.
 
 `.34.4` owns a separate validation defect. Call
@@ -105,6 +108,29 @@ for `/x/i`. The later `d42199d00` preserved modes in the existing string.
 The test now checks `(?i)x` for `/x/i` and `(?x)x` for `/x/ogx`.
 See [[action-regex-operands-and-runtime-kinds]] and Runtime
 `string_predicate_result_receivers::regex_literal_flags_follow_the_existing_helper_contract`.
+
+### Dart action boundaries
+
+At `daa99ed57`, the Dart action splitter retained trailing comments.
+The outer reader counted a commented brace as a real close. Independently,
+`Top::\n /x/ -> Top {\nreturn(7)\n` with input `x` returned `7` despite
+the missing close. Edge elements discard the outer wrapper and lifecycle
+balance validation cannot recover it. In `Child { rx=/(x)/ # }` the
+invalid slot fallback also claimed `Child { rx` before the bare reader.
+
+`.34.3.2` skips comments in the outer and nested scans and excludes them
+from individual statement spans. Only the original block owns the whole
+text. Direct statement positions retain UTF-16 offsets, and whole-spec
+blocks retain their existing normalization. Check a speculative closing
+brace with the bounded slash choices, reject unclosed edges and attached
+branches before removing the wrapper, and keep a newline before a rebuilt
+closer after a comment. A bare member gets first refusal before the invalid
+slot fallback. Valid named declarations still take priority.
+
+Run the managed Dart `test -j 1 test/regex_brace_blocks_test.dart` from
+`dart` for direct, native, reconstructed, plan, emitted and negative cases.
+The CLI pair above returns `"ok"` for all three breaks and compilation
+fails for the unclosed edge with and without a commented closing brace.
 
 ## Reverify
 
