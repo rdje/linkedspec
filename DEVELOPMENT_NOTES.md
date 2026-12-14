@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-14 — Rust action parsing keeps the authored source
+
+Share the comment boundary with the brace scanner. Skip comment text at
+statement and branch boundaries, including before a speculative slash
+call retry. Leave expressions and lexically protected hashes intact.
+A spaced nested write has the same span before a comment or semicolon.
+The old regex separator assertion expected /x/i to lose its mode. Check
+the exact payload and the existing helper result contract together.
+See docs/knowledge/perl-comment-newline-lowering-drift.md.
+
 ## 2026-12-14 — Preserve the authored break and end the host comment
 
 The splitter previously left CR inside a line comment. Ending the comment

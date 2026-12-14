@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-14 — Rust action comments
+
+Rust preserves statements around line comments across LF, CRLF and CR.
+Focused command, source, compiled plan and parser checks pass. The regex
+boundary test now checks the modes introduced in d42199d00. The book
+shows a commented action shared by Perl and Rust. See .34.3.1.
+
 ## 2026-12-14 — Perl action comments at standalone CR
 
 Perl now runs the statement after a CR-terminated comment in native and

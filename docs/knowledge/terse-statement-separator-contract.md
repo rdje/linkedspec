@@ -74,7 +74,8 @@ On December 11, `.34.1.2` repaired LF/CRLF for Perl scalar assignment comments.
 `.34.1.6` preserves comments inside attached bodies and `.34.1.7` supplies
 the separator before comments on complete helper calls. `.34.2` preserves
 following statements after a CR comment in live and emitted Perl.
-`.34.3` owns inline action comments on the native peers.
+`.34.3.1` skips comments at Rust statement boundaries while retaining
+literal hashes. Dart, Julia and Lua remain under `.34.3`.
 
 ## Links
 

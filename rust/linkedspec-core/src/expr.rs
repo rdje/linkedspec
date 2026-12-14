@@ -1332,7 +1332,9 @@ impl<'a> Parser<'a> {
         }
     }
 
-    fn skip_statement_separator_whitespace(&mut self) -> bool {
+    /// Only between statements. Expression parsers own literal hashes and
+    /// must still reject an incomplete expression before a comment.
+    fn skip_statement_trivia(&mut self) -> bool {
         let mut has_line_break = false;
         while self.pos < self.src.len() {
             let ch = self.src.as_bytes()[self.pos];
@@ -1341,6 +1343,8 @@ impl<'a> Parser<'a> {
             } else if ch == b'\n' || ch == b'\r' {
                 has_line_break = true;
                 self.pos += 1;
+            } else if ch == b'#' {
+                self.pos = crate::rule_block::line_comment_end(self.src.as_bytes(), self.pos);
             } else {
                 break;
             }
@@ -1403,10 +1407,10 @@ impl<'a> Parser<'a> {
     /// Parse one statement (attached controls may expand to several AST nodes),
     /// preserving the established whitespace and separator rules on every retry.
     fn parse_statement_step(&mut self) -> Result<Vec<Stmt>, String> {
-        self.skip_whitespace();
+        self.skip_statement_trivia();
         while self.peek() == Some(';') {
             self.advance(1);
-            self.skip_whitespace();
+            self.skip_statement_trivia();
         }
         if self.pos == self.src.len() {
             return Ok(Vec::new());
@@ -1427,10 +1431,9 @@ impl<'a> Parser<'a> {
                 expr: self.parse_statement_expr()?,
             }]
         };
-        let has_line_break = self.skip_statement_separator_whitespace();
+        let has_line_break = self.skip_statement_trivia();
         if self.peek() == Some(';') {
             self.advance(1);
-            self.skip_whitespace();
         } else if self.pos < self.src.len() && !has_line_break {
             return Err(format!(
                 "expected ';' or newline between statements at byte {}",
@@ -1475,7 +1478,7 @@ impl<'a> Parser<'a> {
         }
         if !matches!(
             self.src.as_bytes().get(boundary),
-            None | Some(b';' | b'\n' | b'\r')
+            None | Some(b';' | b'\n' | b'\r' | b'#')
         ) {
             self.pos = start;
             return None;
@@ -1513,7 +1516,7 @@ impl<'a> Parser<'a> {
 
         loop {
             let before_separator = self.pos;
-            self.skip_whitespace();
+            self.skip_statement_trivia();
 
             if let Some((elseif_expr, elseif_body)) =
                 self.try_parse_attached_conditional_branch("elseif", "elseif")?
@@ -1613,7 +1616,7 @@ impl<'a> Parser<'a> {
 
     fn parse_attached_switch_body(&mut self) -> Result<Vec<Stmt>, String> {
         let mut statements = Vec::new();
-        self.skip_whitespace();
+        self.skip_statement_trivia();
 
         while self.pos < self.src.len() {
             if let Some((case_expr, case_body)) = self.try_parse_attached_case_branch()? {
@@ -1628,7 +1631,7 @@ impl<'a> Parser<'a> {
                     self.pos
                 ));
             }
-            self.skip_whitespace();
+            self.skip_statement_trivia();
         }
 
         if statements.is_empty() {
@@ -2063,7 +2066,7 @@ impl<'a> Parser<'a> {
                         unclosed_assignment.get_or_insert(pos);
                     }
                 }
-                b',' | b';' | b'\n' | b'\r'
+                b',' | b';' | b'\n' | b'\r' | b'#'
                     if paren_depth == 0 && brace_depth == 0 && square_depth == 0 =>
                 {
                     break;
@@ -2480,7 +2483,7 @@ impl<'a> Parser<'a> {
                         return Some((dot, method_start, method_end, bang_start, bang_end));
                     }
                 }
-                b',' | b';' | b'\n' | b'\r'
+                b',' | b';' | b'\n' | b'\r' | b'#'
                     if paren_depth == 0 && bracket_depth == 0 && brace_depth == 0 =>
                 {
                     break;
@@ -2854,12 +2857,14 @@ impl<'a> Parser<'a> {
         if next.is_none() || matches!(next, Some(b',' | b';' | b'.' | b')' | b']')) {
             return Some(token);
         }
-        if has_line_break {
+        // A hash can also be part of a valid /(group)#pattern/ literal.
+        // Give that interpretation the same priority as a multiline regex.
+        if has_line_break || next == Some(&b'#') {
             if token != "/" {
                 return Some(token);
             }
             // Keep the established closing-brace exclusion for regex patterns.
-            // A newline-only slash boundary is speculative until the remainder
+            // A newline or comment boundary is speculative until the remainder
             // of this block has parsed successfully.
             if next != Some(&b'}') {
                 let choice = ParseChoice::SlashCall(self.pos);
@@ -3200,6 +3205,10 @@ impl<'a> Parser<'a> {
         let mut brace_depth = 0usize;
         while pos < bytes.len() {
             match bytes[pos] {
+                b'#' => {
+                    pos = crate::rule_block::line_comment_end(bytes, pos);
+                    continue;
+                }
                 b'"' | b'\'' => match Self::skip_delimited_literal(src, pos, bytes[pos]) {
                     Ok(next) => {
                         pos = next;
@@ -3578,7 +3587,7 @@ impl<'a> Parser<'a> {
 
     fn bare_fluent_method_is_terminal(&self) -> bool {
         self.peek()
-            .is_none_or(|ch| matches!(ch, ',' | ';' | ')' | ']' | '}' | ':' | '\n' | '\r'))
+            .is_none_or(|ch| matches!(ch, ',' | ';' | ')' | ']' | '}' | ':' | '\n' | '\r' | '#'))
     }
 
     fn parse_optional_fluent_trailing_block_arg(

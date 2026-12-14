@@ -12,10 +12,10 @@ const PARSERS: [fn(&str) -> Result<CodeBlock, String>; 2] =
 fn regex_assignments_leave_following_statement_separators() {
     for parse in PARSERS {
         for pattern in ["x", r"a\/b", "é🦀", "(?i)x"] {
-            // Preserve existing adjacent-suffix compatibility, without assigning
-            // new flag semantics to the pattern-only RegexLiteral carrier.
-            for flags in ["", "i", "ogx"] {
-                for separator in ["\n", "\r\n", "\r", " \t\n  ", ";", " \t; \n"] {
+            // The pattern carrier keeps inline modes. Compatibility flags
+            // g and o do not contribute a mode.
+            for (flags, prefix) in [("", ""), ("i", "(?i)"), ("ogx", "(?x)")] {
+                for separator in ["\n", "\r\n", "\r", " \t\n  ", ";", " \t; \n", "# note\n"] {
                     let source = format!("rx = /{pattern}/{flags}{separator}out = 7");
                     let block =
                         parse(&source).unwrap_or_else(|error| panic!("{source:?}: {error}"));
@@ -27,7 +27,7 @@ fn regex_assignments_leave_following_statement_separators() {
                     assert_eq!(
                         value.as_ref(),
                         &Expr::RegexLiteral {
-                            pattern: pattern.to_owned(),
+                            pattern: format!("{prefix}{pattern}"),
                         },
                     );
                     let Expr::AssignScalar { name, value } = &block.statements[1].expr else {

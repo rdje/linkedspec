@@ -60,6 +60,14 @@ fn assert_carriers(action: &str, result: &str) -> CompiledSpec {
 }
 
 #[test]
+fn comments_after_regex_assignments_reach_all_carriers() {
+    for newline in ["\n", "\r\n", "\r"] {
+        let action = format!("rx = /(x)#y/ # }} ; out = 0{newline}out = 7");
+        assert_carriers(&action, "out");
+    }
+}
+
+#[test]
 fn regex_statements_survive_source_and_compiled_carriers() {
     for pattern in ["x", r"a\/b", "é🦀", "(?i)x"] {
         for flags in ["", "i"] {

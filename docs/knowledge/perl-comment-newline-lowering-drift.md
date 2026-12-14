@@ -1,8 +1,9 @@
 ---
 id: perl-comment-newline-lowering-drift
-title: "Perl action comments end at LF, CRLF and CR. Native peer gaps remain."
+title: "Perl and Rust action comments end at LF, CRLF and CR. Peer gaps remain."
 answers:
   - "why does a newline assignment with an inline comment fail in Perl"
+  - "how does Rust skip action comments without losing regex hashes or source spans"
   - "does universal newline support include CR line comments"
   - "why does Get return a wrapper when a generated handler has a syntax error"
   - "where is a generated newline semicolon placed relative to a comment"
@@ -73,10 +74,10 @@ under the managed wrapper for live, emitted, source-frame and payload checks.
 `.34.3` owns the peer difference. Run the primary commands with
 `--inline-spec` containing `Top::\n /x/ -> Top {\nname="ok" # note\rreturn(name)\n }\n`
 (decode escapes to physical characters) and `--input x`. Perl returns
-`"ok"`. Rust and both Lua commands report compilation failure, Dart and
+`"ok"`. At intake Rust and both Lua commands reported compilation failure, Dart and
 Julia invocation failure. Replacing CR with LF gives the same peer errors.
 Removing ` # note` while keeping CR restores `"ok"` on every peer.
-Rust's statement separator scan stops before the hash. The action
+Rust's statement separator scan stopped before the hash. The action
 splitters in Dart, Julia and Lua retain the comment in the assignment.
 Keep the spec-level bare edge boundary distinct from action statements.
 
@@ -87,6 +88,23 @@ following brace on line three, it flags that line as unsupported paragraph
 content. The fragment scanner tracks only depth. The same issue occurs
 after a lone CR comment. The CR regression closes the block first, then
 adds an unmatched parenthesis to test visibility independently.
+
+### Rust statement comments
+
+`.34.3.1` makes the Rust command above return `"ok"` for LF, CRLF and CR.
+The outer brace scanner already skipped comments. The action parser now
+uses the same line end at statement and branch boundaries. Lookahead
+must stop before apparent writes and mutations in a comment. A slash
+call before a hash remains speculative so `/(x)#y/` keeps its pattern.
+Nested writes keep the same horizontal padding as a semicolon control.
+Run the managed Cargo tests `--test action_comments` in Core and
+`--test regex_statement_boundaries` in Core and Runtime.
+
+The Core separator test at `4f79298f9` expected an unflagged payload
+for `/x/i`. The later `d42199d00` preserved modes in the existing string.
+The test now checks `(?i)x` for `/x/i` and `(?x)x` for `/x/ogx`.
+See [[action-regex-operands-and-runtime-kinds]] and Runtime
+`string_predicate_result_receivers::regex_literal_flags_follow_the_existing_helper_contract`.
 
 ## Reverify
 

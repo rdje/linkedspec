@@ -50,7 +50,8 @@ The December 11 repair under `.34.1.2` keeps trailing scalar assignment comments
 after the generated Perl separator on LF and CRLF. Follow the comment-lowering
 card above for the attached-body and helper repairs. On December 14, `.34.2`
 verified live and emitted Perl with standalone CR comment boundaries.
-Peer action comments remain under `.34.3`.
+Rust statement comments pass focused checks under `.34.3.1`.
+Dart, Julia and Lua remain under `.34.3`.
 
 ## Links
 

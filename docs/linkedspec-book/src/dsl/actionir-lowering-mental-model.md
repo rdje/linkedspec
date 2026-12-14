@@ -270,12 +270,28 @@ explicit semicolon or relies on the line break. Generated Perl uses LF
 at that comment boundary. Literal carriage returns inside strings and
 regex patterns keep their original value.
 
-For code shared across runtimes, keep comments out of action bodies for
-now. With the assignment above, both LF and CR after the comment currently
-cause compilation errors in Rust and Lua and invocation errors in Dart and
-Julia. The comment-free assignment and return work with CR on all six
-primary commands. The portability diagnostic can still classify a
-commented statement as raw Perl.
+Rust also accepts comments between statements and after a complete
+statement. For example, on input `x` the following rule returns `"ok"`
+in Perl and Rust. The first closing brace is inside the comment.
+
+```spec
+Top::
+ /x/ -> Top {
+  name="ok" # ignored }
+  return(name)
+ }
+```
+
+In Rust the break after the comment can be LF, CRLF or CR. You can also
+write `name="ok"; # note`. A hash inside `"a#b"` or `/(x)#y/` stays
+part of the literal. Keep the expression complete before the comment.
+For example, Rust rejects `name = # missing value` followed by a return.
+
+For code shared across all runtimes, keep comments out of action bodies
+for now. With `name="ok" # note`, LF and CR currently cause compilation
+errors in Lua and invocation errors in Dart and Julia. The comment-free
+assignment and return work with CR on all six primary commands. The
+portability diagnostic can still classify a commented statement as raw Perl.
 
 The lowering pipeline retains the canonical contract ID while deciding whether a newline
 boundary needs host syntax. This matters for marker-style `switch`: its Perl representation is

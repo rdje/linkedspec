@@ -1183,9 +1183,27 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.34.2: terminate Perl action comments at standalone CR`.
 
 - ID: `SESSION-STARTUP-READING.34.3`
-  Status: `pending`
-  Goal: P1. Repair action comments. name="ok" # note before LF or CR breaks Rust/Lua compilation and Dart/Julia invocation. Comment-free returns ok.
+  Status: `active`
+  Goal: P1. Repair action comments. At intake name="ok" # note before LF or CR broke Rust/Lua compilation and Dart/Julia invocation. Comment-free returns ok.
   Acceptance: Preserve boundaries, literals and offsets. Check each primary command.
+  Children: .1 Rust, .2 Dart, .3 Julia, .4 Lua. Signoff at .34.
+  Commit: `pending`
+
+- ID: `SESSION-STARTUP-READING.34.3.1`
+  Status: `done`
+  Activation commit: `4302006536d9c21a48767490b80fea9a760f2645`.
+  Goal: Ignore Rust line comments at statement boundaries.
+  Resolved: Core regex_statement_boundaries expected x for /x/i after d42199d00. Fixed. Helper modes pass.
+  Verification tier: `focused`
+  Focused checks: Cargo, CLI and book.
+  Canonical trigger: .34 signoff.
+  Claim verification: none: Exact assertions.
+  Verification: CLI and Cargo RED then GREEN. Native, restored, generated plan, literal, offset and book checks pass.
+  Commit: `SESSION-STARTUP-READING.34.3.1: preserve Rust statements around action comments`.
+
+- ID: `SESSION-STARTUP-READING.34.3.2`
+  Status: `pending`
+  Goal: Repair Dart action comments under .34.3.
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.34.4`
@@ -1598,13 +1616,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact edge and action call source assertions.
   Verification: RED22, then 63 adjacent edge assertions and 25 groups PASS. Book example exact.
   Commit: `SESSION-STARTUP-READING.43.4: retain edge sources beside lifecycle members`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** Public edges and nested calls acquire preceding lifecycle sources.
-  - [x] **ROOT CAUSE (WHY + WHERE)** SemanticStaticProjection treats lifecycle lines as edge candidates.
-  - [x] **FIX** Mask only parsed lifecycle ranges for edge matching and keep original source offsets.
-  - [x] **ADDRESSED (verified)** Perl static, query and calls `prove` suites PASS.
-  - [x] **NO REGRESSION** Indexed, bare, blind, braced and same-line controls PASS.
-  - [x] **LOCKSTEP** Lifecycle book, Knowledge and roadmaps.
+  Exact checklist: `430200653:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .43.4.
 
 - ID: `SESSION-STARTUP-READING.44`
   Status: `active`

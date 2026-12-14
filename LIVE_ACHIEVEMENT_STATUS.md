@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.34.2 fixes Perl CR comment termination in live and emitted handlers. Peer commands still fail the LF and CR inline comment example. .34.3 owns those failures, .34.4 owns mismatched Perl closers.
+SESSION-STARTUP-READING.34.3.1 fixes Rust action comments with LF, CRLF and CR. The book example returns "ok" on Perl and Rust. Peer repairs and public signoff remain open.
 
 ## Next Action
 
-SESSION-STARTUP-READING.34.3 owns action line comments in Rust, Dart, Julia and Lua.
+SESSION-STARTUP-READING.34.3.2 owns Dart action comments and source boundaries.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.34.3.1 — Rust skips comments between complete statements.
 - SESSION-STARTUP-READING.34.2 — Perl preserves returns after standalone CR comments.
 - SESSION-STARTUP-READING.34.1.5 — Dart and Julia retain named bare selectors through emission and semantic lookup.
 - SESSION-STARTUP-READING.34.1.4 — Tight and spaced comments after bare children preserve dispatch.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.34.3 owns action line comments in Rust, Dart, Julia and 
 - SESSION-STARTUP-READING.56.3.4 — Rust execution and emission reject compiled helper-name collisions.
 - SESSION-STARTUP-READING.55.3.2 — Perl typed lowering releases temporary callbacks on success and failure.
 - SESSION-STARTUP-READING.55.3.3 — Shared CLI example checks exact decimal strings on six runtime variants.
-- SESSION-STARTUP-READING.55.3.1 — Perl compiles and formats full decimal literals at the binary64 ends.
 
 ## History
 

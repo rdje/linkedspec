@@ -1,5 +1,14 @@
 //! Private lexical boundaries shared by rule-block capture and balance checks.
 
+/// Leave the line break for the caller's statement separator logic.
+pub(crate) fn line_comment_end(bytes: &[u8], start: usize) -> usize {
+    let mut pos = start;
+    while pos < bytes.len() && !matches!(bytes[pos], b'\r' | b'\n') {
+        pos += 1;
+    }
+    pos
+}
+
 pub(crate) fn skip_delimited_literal_bytes(
     bytes: &[u8],
     start: usize,
@@ -72,11 +81,7 @@ impl<'a> BraceScanner<'a> {
                     continue;
                 }
                 b'#' => {
-                    while self.state.pos < bytes.len()
-                        && !matches!(bytes[self.state.pos], b'\r' | b'\n')
-                    {
-                        self.state.pos += 1;
-                    }
+                    self.state.pos = line_comment_end(bytes, pos);
                     continue;
                 }
                 b'/' if self.state.operand
