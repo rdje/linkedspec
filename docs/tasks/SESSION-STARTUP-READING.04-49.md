@@ -1077,7 +1077,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     quoted, nested and comment-free twins. Preserve lexical ownership and locations. Keep commented
     # pattern/) out of structural depth for matches and receiver calls (.86.4.8.2). Verify each runtime
     before parity claims, justify the oracle correction separately, update book and Knowledge, and run public signoff.
-  Verification: Perl and native focused checks below. Selectors and public signoff remain open.
+  Verification: Focused checks below. Public signoff remains open.
   Evidence: Original scope at d2e925a4f. Full child records through .7 at 4efebae57 in this part.
     See docs/knowledge/perl-comment-newline-lowering-drift.md for the controls.
   Commit: `pending`
@@ -1095,13 +1095,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact contract assertions.
   Verification: Four validation REDs, eight GREEN, 33 focused native/emitted and validator groups pass. Book renders. Baseline slash miss reaches E.
   Commit: `SESSION-STARTUP-READING.34.1.1: preserve Perl validation around inline comments`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — validate_dsl_syntax rejects inline closer twins on LF and CRLF.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Validation counts commented closers and phantom targets.
-  - [x] **FIX** — End the structural scan at comments and protect raw quote spans.
-  - [x] **ADDRESSED (verified)** — LinkedSpec::Get and emitted parser tests pass.
-  - [x] **NO REGRESSION** — Quoted hashes, real error location, and the known Default E contract pass.
-  - [x] **LOCKSTEP** — Updated book renders and Knowledge records the exact limits.
+  Exact checklist: `04ec30c60:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .34.1.1.
 
 - ID: `SESSION-STARTUP-READING.34.1.2`
   Status: `done`
@@ -1141,12 +1135,18 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.34.1.4: keep bare child comments out of regex slot names`.
 
 - ID: `SESSION-STARTUP-READING.34.1.5`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `04ec30c60f8df16bb9680348879e6e8cd575facd`.
   Dependencies: .34.1.4.
-  Goal: Preserve named bare selectors in Dart and Julia.
-  Evidence: `Child[needed]` with or without a comment fails. `-> Child[needed]` works. Both bare prefix parsers decode only numeric indices.
-  Acceptance: Preserve the parsed and resolved selector, ordinary errors, and AND ownership through native and emitted paths.
-  Commit: `pending`
+  Goal: Preserve Dart and Julia bare selectors.
+  Evidence: Child[needed] becomes raw. Unchecked -> Child[!] compiles at slot zero. Guard shared resolution and AND ownership.
+  Verification tier: `focused`
+  Focused checks: Named identity, source, CLI, emission and book.
+  Canonical trigger: .34.1 public signoff.
+  Claim verification: none: Exact contract assertions.
+  Acceptance: Preserve selector identity, diagnostics and AND ownership through native and emitted paths.
+  Verification: RED then GREEN on named_selector_identity_validation_test, cursor, semantic and emitted cases. CLI xx/bb and book pass. Replay in parent card.
+  Commit: `SESSION-STARTUP-READING.34.1.5: preserve Dart and Julia bare slot selectors`.
 
 - ID: `SESSION-STARTUP-READING.34.1.6`
   Status: `done`

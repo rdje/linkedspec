@@ -1151,14 +1151,21 @@ _ParsedElement? _parseBareEdge(
     }
   }
 
-  final parsedIndex = _parseIndexAt(input, offset, allowSpace: true);
-  final index = parsedIndex?.index;
-  final end = parsedIndex?.end ?? offset;
+  final selector = _parseActionSelectorAt(
+    input,
+    _skipHorizontalSpace(input, offset),
+  );
   return (
     targets: [
-      for (final label in labels) BareEdgeTarget(label: label, index: index),
+      for (final label in labels)
+        BareEdgeTarget(
+          label: label,
+          index: selector.kind == 'numeric' ? selector.index : null,
+          selectorKind: selector.kind,
+          authoredSelector: selector.authored,
+        ),
     ],
-    end: end,
+    end: selector.kind == 'unindexed' ? offset : selector.end,
   );
 }
 

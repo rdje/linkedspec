@@ -434,6 +434,55 @@ bool _stringListsEqual(List<String> left, List<String> right) {
   return true;
 }
 
+// A blind call cannot consume a selector, even without source validation.
+void checkBareCallSelectors(Rule rule, List<BareEdgeTarget> targets) {
+  final indexed = targets.where(
+    (target) => target.index != null || target.selectorKind != 'unindexed',
+  );
+  if (indexed.isNotEmpty) {
+    final target = indexed.first;
+    throw _portableDiagnostic(
+      code: 'bare_edge_index_requires_action',
+      stage: 'normalize_edges',
+      message:
+          "indexed bare edge in AND rule '${rule.header.label}' "
+          'requires explicit action ownership',
+      fields: {
+        'rule_label': rule.header.label,
+        'target': target.label,
+        'regex_index': target.index,
+      },
+    );
+  }
+}
+
+void checkActionSelectorKind(
+  EdgeTarget target,
+  Rule owner,
+  String sourceId,
+  int line,
+) {
+  if (target.selectorKind == 'named' ||
+      target.selectorKind == 'numeric' ||
+      target.selectorKind == 'unindexed') {
+    return;
+  }
+  throw _portableDiagnostic(
+    code: 'regex_slot_selector_invalid',
+    stage: 'parse_selector',
+    message:
+        "rule '${owner.header.label}' has malformed regex selector "
+        "for '${target.label}'",
+    fields: {
+      'rule_label': owner.header.label,
+      'source_id': sourceId,
+      'line': line,
+      'target_rule': target.label,
+      'authored_selector': target.authoredSelector,
+    },
+  );
+}
+
 void _checkEdgeStructure(SpecFile spec) {
   final declaredLabels = {for (final rule in spec.rules) rule.header.label};
 
@@ -458,22 +507,7 @@ void _checkEdgeStructure(SpecFile spec) {
           }
 
           if (rule.header.mode.isAnd) {
-            final indexed = targets.where((target) => target.index != null);
-            if (indexed.isNotEmpty) {
-              final target = indexed.first;
-              throw _portableDiagnostic(
-                code: 'bare_edge_index_requires_action',
-                stage: 'normalize_edges',
-                message:
-                    "indexed bare edge in AND rule '${rule.header.label}' "
-                    'requires explicit action ownership',
-                fields: {
-                  'rule_label': rule.header.label,
-                  'target': target.label,
-                  'regex_index': target.index,
-                },
-              );
-            }
+            checkBareCallSelectors(rule, targets);
             if (targets.length > 1) {
               throw _portableDiagnostic(
                 code: 'bare_edge_group_requires_action',
@@ -757,6 +791,17 @@ void _checkEdgeTargets(SpecFile spec) {
           _checkTarget(rule, rulesByLabel, target, 0);
         case BareEdgeBodyElementKind(:final targets):
           for (final target in targets) {
+            if (target.selectorKind != 'unindexed' &&
+                target.selectorKind != 'numeric') {
+              _checkActionTarget(
+                spec,
+                rule,
+                element,
+                rulesByLabel,
+                target.asActionTarget(),
+              );
+              continue;
+            }
             _checkTarget(
               rule,
               rulesByLabel,
@@ -791,26 +836,8 @@ void _checkActionTarget(
     return;
   }
 
+  checkActionSelectorKind(target, owner, spec.sourceId, element.line);
   switch (target.selectorKind) {
-    case 'invalid':
-    case final selectorKind
-        when selectorKind != 'named' &&
-            selectorKind != 'numeric' &&
-            selectorKind != 'unindexed':
-      throw _gapDiagnostic(
-        code: 'regex_slot_selector_invalid',
-        stage: 'parse_selector',
-        message:
-            "rule '${owner.header.label}' has malformed regex selector "
-            "for '${target.label}'",
-        spec: spec,
-        rule: owner,
-        line: element.line,
-        fields: {
-          'target_rule': target.label,
-          'authored_selector': target.authoredSelector,
-        },
-      );
     case 'named':
       resolveNamedRegexSlot(
         targetRule: targetRule,

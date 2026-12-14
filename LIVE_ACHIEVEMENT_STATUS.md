@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.34.1.4 keeps the comment in Child#=/z/ out of slot names. The focused CLI cases pass on all six commands. Public signoff remains with .34.1.
+SESSION-STARTUP-READING.34.1.5 preserves named bare child selectors in Dart and Julia. Malformed selectors and indexed bare AND calls reject even with general source validation disabled. Public signoff remains with .34.1.
 
 ## Next Action
 
-SESSION-STARTUP-READING.34.1.5 owns named bare child selectors in Dart and Julia.
+SESSION-STARTUP-READING.34.2 owns standalone CR line-comment termination and Perl host emission.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.34.1.5 — Dart and Julia retain named bare selectors through emission and semantic lookup.
 - SESSION-STARTUP-READING.34.1.4 — Tight and spaced comments after bare children preserve dispatch.
 - REPO-HYGIENE.37 — Rust and mixed output cleanup passed its liveness, allocation and CLI checks.
 - SESSION-STARTUP-READING.34.1.7 — Perl executes commented helpers with LF and CRLF.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.34.1.5 owns named bare child selectors in Dart and Julia
 - SESSION-STARTUP-READING.55.3.3 — Shared CLI example checks exact decimal strings on six runtime variants.
 - SESSION-STARTUP-READING.55.3.1 — Perl compiles and formats full decimal literals at the binary64 ends.
 - SESSION-STARTUP-READING.56.3.3 — Lua 5.4 and LuaJIT reject audited reference helper names in function declarations.
-- SESSION-STARTUP-READING.56.3.2 — Julia reserves the reference helper names in parsed and restored user function declarations.
 
 ## History
 

@@ -12,6 +12,14 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-14 — Bare selectors in Dart and Julia
+
+`Child[needed]` can select a named pattern under OR with or without a trailing
+comment. Both compilers reject malformed selectors and indexed bare AND calls
+even when general validation is disabled. Focused native, reconstructed,
+semantic, emitted and CLI checks pass. The mdBook example renders.
+SESSION-STARTUP-READING.34.1 retains broader verification.
+
 ## 2026-12-14 — Comments after bare children
 
 Rust, Dart, Julia and Lua leave `Child#=/z/` to bare-edge parsing. The new

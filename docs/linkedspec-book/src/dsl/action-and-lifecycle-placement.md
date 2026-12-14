@@ -73,6 +73,19 @@ On input `bb`, the parent selects the child's first pattern, `/b/`, and
 returns `"parent-exit"`. Adding a space before `#` or putting the comment on
 the next line gives the same result.
 
+In Dart and Julia, try replacing just the parent member with
+`Child[needed]#=/z/`. The OR parent now selects `needed=/x/`. Input `xx`
+returns `"parent-exit"` and `bb` returns `null`. Moving `needed=/x/` above
+`/b/` keeps the name bound to the same pattern. A numeric selector like
+`Child[1]` follows the position and would select `/b/` after that move.
+
+An AND parent treats a bare child as a blind call. Write `-> Child[needed]`
+to select a slot explicitly, keeping the other edges in that parent under
+action ownership. In Dart and Julia, `Child[missing]` under OR reports
+`regex_slot_unknown_name` and `Child[!]` reports `regex_slot_selector_invalid`.
+Disabling general source validation still rejects malformed selectors and
+indexed bare calls under AND.
+
 Inside a pattern the hash stays literal. Replace the parent member with
 `-> Child[needed]` and the child's named declaration with `needed = /x#b/`.
 Input `x#bx#b` now gives `"parent-exit"` through the named slot.

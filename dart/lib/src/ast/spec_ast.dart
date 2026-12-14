@@ -798,20 +798,46 @@ final class EdgeTarget {
 }
 
 final class BareEdgeTarget {
-  const BareEdgeTarget({required this.label, this.index});
+  const BareEdgeTarget({
+    required this.label,
+    this.index,
+    String? selectorKind,
+    Object? authoredSelector,
+  }) : selectorKind = selectorKind ?? (index == null ? 'unindexed' : 'numeric'),
+       authoredSelector = selectorKind == null ? index : authoredSelector;
 
   final String label;
   final int? index;
+  final String selectorKind;
+  final Object? authoredSelector;
+
+  EdgeTarget asActionTarget() => EdgeTarget(
+    label: label,
+    index: index ?? 0,
+    selectorKind: selectorKind,
+    authoredSelector: authoredSelector,
+  );
 
   factory BareEdgeTarget.fromJson(JsonObject json) {
     return BareEdgeTarget(
       label: _stringField(json, 'label'),
       index: _optionalIntField(json, 'index'),
+      selectorKind: _optionalStringField(json, 'selector_kind'),
+      authoredSelector: json['authored_selector'],
     );
   }
 
   JsonObject toJson() {
-    return {'label': label, if (index != null) 'index': index};
+    // Keep the original wire shape for unindexed and positional targets.
+    final inferred = index == null ? 'unindexed' : 'numeric';
+    return {
+      'label': label,
+      if (index != null) 'index': index,
+      if (selectorKind != inferred || authoredSelector != index) ...{
+        'selector_kind': selectorKind,
+        'authored_selector': authoredSelector,
+      },
+    };
   }
 }
 

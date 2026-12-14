@@ -1376,6 +1376,14 @@ Future<ProcessResult> _expectDartProcessSuccess(
 final _emittedValueCases =
     <({String name, String source, String input, Object? expected})>[
       (
+        name: 'bare_named_slot',
+        source:
+            'Top::|\n Child[needed]#=/z/\n E { return(cat("parent-", retv)) }\n'
+            'Child:OR\n /b/\n needed=/x/\n E { return("exit") }\n',
+        input: 'xx',
+        expected: 'parent-exit',
+      ),
+      (
         name: 'unicode_entry_falsey',
         source: '''
 Top::

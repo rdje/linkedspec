@@ -20,6 +20,84 @@ const _unicodeDigits =
     'Child::\n /a/\n ١=/b/\n';
 
 void main() {
+  group('bare selectors', () {
+    for (final (source, index) in [
+      (
+        'Top::|\n Child[head] { return(match_text()) }#=/z/\nChild:OR\n /a/\n head=/b/\n',
+        1,
+      ),
+      (
+        'Top::|\n Child [head] { return(match_text()) }\nChild:OR\n head=/b/\n /a/\n',
+        0,
+      ),
+    ]) {
+      test('preserve named slot $index through reconstruction', () {
+        final parsed = parseSpec(source);
+        final kind =
+            parsed.rules.first.body.first.kind as BareEdgeBodyElementKind;
+        expect(kind.targets.single.toJson(), {
+          'label': 'Child',
+          'selector_kind': 'named',
+          'authored_selector': 'head',
+        });
+        for (final spec in [parsed, _roundTrip(parsed)]) {
+          for (final validate in [true, false]) {
+            _expectCompiled(
+              compileSpec(spec, validateSource: validate),
+              const EdgeTarget(
+                label: 'Child',
+                selectorKind: 'named',
+                authoredSelector: 'head',
+              ),
+              index,
+              'head',
+              'b',
+            );
+          }
+        }
+      });
+    }
+
+    test('malformed explicit selector cannot default to zero', () {
+      final spec = parseSpec('Top::|\n -> Child[!]\nChild:OR\n /a/\n');
+      expect(
+        () => compileSpec(spec, validateSource: false),
+        throwsA(
+          isA<SpecValidationException>().having(
+            (error) => error.diagnostic?.code,
+            'invalid selector',
+            'regex_slot_selector_invalid',
+          ),
+        ),
+      );
+    });
+
+    test('retain invalid selectors and AND ownership errors', () {
+      for (final (mode, selector, code) in [
+        ('|', '[missing]', 'regex_slot_unknown_name'),
+        ('|', '[!]', 'regex_slot_selector_invalid'),
+        ('AND', '[head]', 'bare_edge_index_requires_action'),
+        ('AND', '[!]', 'bare_edge_index_requires_action'),
+      ]) {
+        final spec = parseSpec(
+          'Top::$mode\n Child$selector\nChild:OR\n /a/\n head=/b/\n',
+        );
+        for (final validate in [true, false]) {
+          expect(
+            () => compileSpec(spec, validateSource: validate),
+            throwsA(
+              isA<SpecValidationException>().having(
+                (error) => error.diagnostic?.code,
+                'code for $mode $selector',
+                code,
+              ),
+            ),
+          );
+        }
+      }
+    });
+  });
+
   final rejected = <({String name, String source, Object? authored})>[
     (name: 'null anonymous first', source: _first, authored: null),
     (name: 'null anonymous second', source: _second, authored: null),

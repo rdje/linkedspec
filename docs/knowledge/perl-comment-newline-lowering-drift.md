@@ -10,6 +10,7 @@ answers:
   - "why does a closing delimiter inside an inline comment affect Perl validation"
   - "which backends reject a tight comment that resembles a named regex"
   - "which backends require an arrow for named child selectors"
+  - "how do Dart and Julia preserve named bare selectors and reject malformed unchecked edges"
 date: 2026-09-24
 status: confirmed-open
 tags: [perl, actionir, statement-split, comments, newline, lowering, SESSION-STARTUP-READING]
@@ -222,8 +223,19 @@ and spaced CRLF. The named pattern uses `x#b` because a hash at the start
 of the input line would exercise leading trivia. See
 [[rust-leading-input-trivia-boundary]].
 
-For the named-selector probe, use `Child[needed]` with the same child and
-input `xx`. Dart and Julia reject the bare member with or without a comment.
-Both accept `-> Child[needed]` and return `"parent-exit"`. Their bare
-prefix parsers decode only a numeric index. `.34.1.5` owns retaining the
-named selector through both front ends and their existing validators.
+Before `.34.1.5`, Dart and Julia read only numeric bare indices and treated
+`Child[needed]` as raw syntax. Use `Child[needed]#=/z/` with the same child.
+The primary commands now return `"parent-exit"` on `xx` and null on `bb`.
+Bare targets carry the selector kind and spelling through JSON, named
+resolution and semantic projection. The numeric and plain wire forms stay
+unchanged. A bare AND call rejects selectors before blind lowering.
+
+Skipping general validation also used to let `-> Child[!]` reach index
+zero. The shared action resolver checks selector kind before resolving
+either spelling. Recheck with the Dart and Julia
+`named_selector_identity_validation_test` files, Dart's `bare named`
+semantic source case and the independently executed emitted source stage
+of `dart/test/inter_match_gap_capture_contract_test.dart`. The Julia
+identity test includes fresh emitted execution. See
+[[dart-null-named-selector-validation-gap]] and
+[[julia-null-selector-and-identifier-validation-gaps]].

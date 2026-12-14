@@ -992,13 +992,7 @@ function _semantic_static_scan_member(
         elseif kind isa BareEdgeBodyElementKind
             ownership = is_and(mode) ? "blind" : "action"
             for target in kind.targets
-                authored = EdgeTarget(
-                    label = target.label,
-                    index = something(target.index, 0),
-                    selector_kind = target.index === nothing ? "unindexed" : "numeric",
-                    authored_selector = target.index,
-                )
-                push!(edges, _SemanticStaticScannedEdge(ownership, authored, action_source))
+                push!(edges, _SemanticStaticScannedEdge(ownership, EdgeTarget(target), action_source))
             end
         elseif kind isa CodeBlockBodyElementKind
             lifecycle = String(kind.lifecycle)

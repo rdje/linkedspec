@@ -1596,6 +1596,7 @@ function _compile_rule(
                 function_registry = function_registry,
             )
             if is_and(rule.header.mode)
+                _check_bare_call_selectors(rule, kind.targets)
                 target = only(kind.targets)
                 ref = DependencyRef(label = target.label, index = 0)
                 push!(dependency_refs, ref)
@@ -1611,9 +1612,13 @@ function _compile_rule(
                     ),
                 )
             else
-                for target in kind.targets
-                    child_regex_index = something(target.index, 0)
-                    ref = DependencyRef(label = target.label, index = child_regex_index)
+                for bare in kind.targets
+                    target = EdgeTarget(bare)
+                    resolved = _resolve_authored_target(
+                        target, source_rules_by_label;
+                        owner = rule, source_id, line = element.line,
+                    )
+                    ref = DependencyRef(label = target.label, index = resolved.index)
                     push!(dependency_refs, ref)
                     push!(
                         action_edges,
@@ -1622,16 +1627,13 @@ function _compile_rule(
                             source = element.source,
                             targets = [ref],
                             regex_index = 0,
-                        child_regex_index = child_regex_index,
-                        has_parent_regex = false,
-                        selector_kind = target.index === nothing ? "unindexed" : "numeric",
-                        authored_selector = target.index,
-                        target_slot_id = _slot_id_at(
-                            get(source_rules_by_label, target.label, nothing),
-                            child_regex_index,
-                        ),
-                        source_id = source_id,
-                        code = kind.code,
+                            child_regex_index = resolved.index,
+                            has_parent_regex = false,
+                            selector_kind = target.selector_kind,
+                            authored_selector = target.authored_selector,
+                            target_slot_id = resolved.slot_id,
+                            source_id = source_id,
+                            code = kind.code,
                             fluent_chain = kind.fluent_chain,
                             action_payload = payload,
                         ),
@@ -1696,6 +1698,7 @@ function _resolve_authored_target(
     source_id::String,
     line::Int,
 )
+    _check_action_selector_kind(target, owner, source_id, line)
     target_rule = get(source_rules_by_label, target.label, nothing)
     if target.selector_kind == "named"
         if target_rule !== nothing

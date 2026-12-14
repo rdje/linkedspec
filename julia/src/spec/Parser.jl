@@ -348,12 +348,17 @@ function _parse_bare_edge_prefix(input::AbstractString)
         end
     end
 
-    parsed_index = _parse_index_at(text, offset; allow_space = true)
-    index = parsed_index === nothing ? nothing : parsed_index.index
-    end_offset = parsed_index === nothing ? offset : parsed_index.end_offset
+    selector = _parse_action_selector_at(text, _skip_horizontal_space(text, offset))
     return (;
-        targets = [BareEdgeTarget(label = label, index = index) for label in labels],
-        end_offset,
+        targets = [
+            BareEdgeTarget(
+                label = label,
+                index = selector.kind == "numeric" ? selector.index : nothing,
+                selector_kind = selector.kind,
+                authored_selector = selector.authored,
+            ) for label in labels
+        ],
+        end_offset = selector.kind == "unindexed" ? offset : selector.end_offset,
     )
 end
 

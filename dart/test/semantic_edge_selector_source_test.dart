@@ -28,6 +28,15 @@ void main() {
   const reordered = 'Child:OR\n second=/y/\n /x/\n';
   for (final (label, source, input, target, slot, excerpt, selected) in [
     (
+      'bare named',
+      'Top::|\n Child[second] { return(7) }\n$child',
+      'y',
+      'Child',
+      1,
+      'second=/y/',
+      ['regex:rule:Child:1'],
+    ),
+    (
       'named',
       'Top::|\n -> Child[second] { return(7) }\n$child',
       'y',

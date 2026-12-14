@@ -298,9 +298,24 @@ end
 struct BareEdgeTarget
     label::String
     index::Union{Nothing,Int}
+    selector_kind::String
+    authored_selector::Union{Nothing,Int,String}
 end
 
-BareEdgeTarget(; label, index = nothing) = BareEdgeTarget(String(label), index)
+BareEdgeTarget(label, index) = BareEdgeTarget(; label, index)
+
+function BareEdgeTarget(; label, index = nothing, selector_kind = nothing, authored_selector = nothing)
+    target = EdgeTarget(;
+        label,
+        selector_kind = something(selector_kind, index === nothing ? "unindexed" : "numeric"),
+        authored_selector = selector_kind === nothing ? index : authored_selector,
+    )
+    return BareEdgeTarget(target.label, index, target.selector_kind, target.authored_selector)
+end
+
+EdgeTarget(target::BareEdgeTarget) = EdgeTarget(
+    target.label, something(target.index, 0), target.selector_kind, target.authored_selector,
+)
 
 """A rule reference whose ownership is inherited from its parent rule family."""
 struct BareEdgeBodyElementKind <: AbstractBodyElementKind
@@ -551,6 +566,12 @@ to_json(target::EdgeTarget) = Dict(
 function to_json(target::BareEdgeTarget)
     result = Dict{String,Any}("label" => target.label)
     _put_if_present!(result, "index", target.index)
+    # Keep the original wire shape for unindexed and positional targets.
+    inferred = target.index === nothing ? "unindexed" : "numeric"
+    if target.selector_kind != inferred || target.authored_selector != target.index
+        result["selector_kind"] = target.selector_kind
+        result["authored_selector"] = target.authored_selector
+    end
     return result
 end
 to_json(call::FluentCall) = Dict("method" => call.method, "args" => call.args)
@@ -725,14 +746,20 @@ function from_json(::Type{AbstractBodyElementKind}, json)
     throw(SpecAstException("unsupported body element kind $kind"))
 end
 
-function from_json(::Type{EdgeTarget}, json)
-    object = _ast_object(json, "edge target")
+function _ast_authored_selector(object)
     authored_selector = get(object, "authored_selector", nothing)
     if authored_selector isa Bool ||
             (authored_selector !== nothing &&
              !(authored_selector isa Integer || authored_selector isa AbstractString))
         throw(SpecAstException("authored_selector must be an integer, string, or null"))
     end
+    return authored_selector === nothing ? nothing :
+        (authored_selector isa Integer ? _ast_bounded_int(authored_selector, "authored_selector") :
+         String(authored_selector))
+end
+
+function from_json(::Type{EdgeTarget}, json)
+    object = _ast_object(json, "edge target")
     return EdgeTarget(
         label = _ast_string(object, "label"),
         index = _ast_int(object, "index"),
@@ -740,9 +767,7 @@ function from_json(::Type{EdgeTarget}, json)
             _ast_optional_string(object, "selector_kind"),
             "unindexed",
         ),
-        authored_selector = authored_selector === nothing ? nothing :
-            (authored_selector isa Integer ? _ast_bounded_int(authored_selector, "authored_selector") :
-             String(authored_selector)),
+        authored_selector = _ast_authored_selector(object),
     )
 end
 
@@ -751,6 +776,8 @@ function from_json(::Type{BareEdgeTarget}, json)
     return BareEdgeTarget(
         label = _ast_string(object, "label"),
         index = _ast_optional_int(object, "index"),
+        selector_kind = _ast_optional_string(object, "selector_kind"),
+        authored_selector = _ast_authored_selector(object),
     )
 end
 

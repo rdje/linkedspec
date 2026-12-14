@@ -1424,6 +1424,7 @@ CompiledRule _compileRule(
           functionRegistry: functionRegistry,
         );
         if (rule.header.mode.isAnd) {
+          checkBareCallSelectors(rule, targets);
           final target = targets.single;
           final ref = DependencyRef(label: target.label, index: 0);
           dependencyRefs.add(ref);
@@ -1438,11 +1439,18 @@ CompiledRule _compileRule(
             ),
           );
         } else {
-          for (final target in targets) {
-            final childRegexIndex = target.index ?? 0;
+          for (final bare in targets) {
+            final target = bare.asActionTarget();
+            final resolved = _resolveAuthoredTarget(
+              target,
+              sourceRulesByLabel,
+              owner: rule,
+              sourceId: sourceId,
+              line: element.line,
+            );
             final ref = DependencyRef(
               label: target.label,
-              index: childRegexIndex,
+              index: resolved.index,
             );
             dependencyRefs.add(ref);
             actionEdges.add(
@@ -1451,14 +1459,11 @@ CompiledRule _compileRule(
                 source: element.source,
                 targets: List.unmodifiable([ref]),
                 regexIndex: 0,
-                childRegexIndex: childRegexIndex,
+                childRegexIndex: resolved.index,
                 hasParentRegex: false,
-                selectorKind: target.index == null ? 'unindexed' : 'numeric',
-                authoredSelector: target.index,
-                targetSlotId: _slotIdAt(
-                  sourceRulesByLabel[target.label],
-                  childRegexIndex,
-                ),
+                selectorKind: target.selectorKind,
+                authoredSelector: target.authoredSelector,
+                targetSlotId: resolved.slotId,
                 sourceId: sourceId,
                 code: code,
                 fluentChain: List.unmodifiable(fluentChain),
@@ -1528,6 +1533,7 @@ CompiledRule _compileRule(
   required String sourceId,
   required int line,
 }) {
+  checkActionSelectorKind(target, owner, sourceId, line);
   final targetRule = sourceRulesByLabel[target.label];
   if (target.selectorKind == 'named') {
     if (targetRule != null) {

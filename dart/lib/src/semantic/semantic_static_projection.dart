@@ -1242,13 +1242,12 @@ _SemanticScannedMember _scanSemanticMember(
         edges.add(_SemanticScannedEdge(ownership: 'blind', target: target));
       case BareEdgeBodyElementKind(:final targets):
         for (final target in targets) {
-          final index = mode.isAnd ? null : target.index;
           edges.add(
             _SemanticScannedEdge(
               ownership: mode.isAnd ? 'blind' : 'action',
               target: target.label,
-              selectorKind: index == null ? 'unindexed' : 'numeric',
-              authoredSelector: index,
+              selectorKind: mode.isAnd ? 'unindexed' : target.selectorKind,
+              authoredSelector: mode.isAnd ? null : target.authoredSelector,
             ),
           );
         }

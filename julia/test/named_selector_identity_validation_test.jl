@@ -76,6 +76,68 @@ function expect_compiled(compiled, authored, index, slot, matched)
     end
 end
 
+@testset "Bare named selectors preserve child ownership" begin
+    for (member, slots, index) in (
+        ("Child[head]", "/a/\n head=/b/", 1),
+        ("Child [head]", "head=/b/\n /a/", 0),
+    )
+        @testset "named slot $index" begin
+            source = "Top::|\n $member { return(match_text()) }#=/z/\nChild:OR\n $slots\n"
+            parsed = parse_spec(source)
+            @test parsed.rules[1].body[1].kind isa BareEdgeBodyElementKind
+            @test target_json(raw_json(parsed)) == Dict(
+                "label" => "Child", "selector_kind" => "named", "authored_selector" => "head",
+            )
+            expected = EdgeTarget(label = "Child", selector_kind = "named", authored_selector = "head")
+            for spec in (parsed, round_trip(parsed)), validate_source in (true, false)
+                expect_compiled(compile_spec(spec; validate_source), expected, index, "head", "b")
+            end
+            base = semantic_index(
+                source; logical_name = "bare.spec", source_detail_ceiling = SemanticSourceTextDetail,
+            )
+            events = RuntimeSemanticObservationEvent[]
+            runtime_parse(
+                LinkedSpecRuntimeEngine(compile_spec(parsed)), "b";
+                semantic_observation_sink = event -> push!(events, event),
+            )
+            response = to_json(semantic_query(
+                with_execution_observation(base, events),
+                SemanticQuery(
+                    operation = SemanticQueryGetOperation,
+                    subjects = ("event:execution:0:0",),
+                    source = SemanticQuerySource(detail = SemanticSourceTextDetail),
+                ),
+            ))
+            @test only(response["records"])["source"]["excerpt"] == "head=/b/"
+        end
+    end
+
+    malformed = parse_spec("Top::|\n -> Child[!]\nChild:OR\n /a/\n")
+    failure = diagnostic(() -> compile_spec(malformed; validate_source = false))
+    @test get(get(failure, "diagnostic", Dict()), "code", nothing) == "regex_slot_selector_invalid"
+
+    for (mode, selector, code) in (
+        ("|", "[missing]", "regex_slot_unknown_name"),
+        ("|", "[!]", "regex_slot_selector_invalid"),
+        ("AND", "[head]", "bare_edge_index_requires_action"),
+        ("AND", "[!]", "bare_edge_index_requires_action"),
+    )
+        spec = parse_spec("Top::$mode\n Child$selector\nChild:OR\n /a/\n head=/b/\n")
+        for validate_source in (true, false)
+            result = diagnostic(() -> compile_spec(spec; validate_source))
+            @test get(get(result, "diagnostic", Dict()), "code", nothing) == code
+        end
+    end
+
+    source = "Top::|\n Child[needed]#=/z/\n E { return(cat(\"parent-\", retv)) }\n" *
+        "Child:OR\n /b/\n needed=/x/\n E { return(\"exit\") }\n"
+    compiled = compile_spec(parse_spec(source))
+    host = Module(gensym(:BareSelector))
+    Base.include_string(host, emit_julia_source_v2(compiled, "bare.spec"))
+    parser = Base.invokelatest(getfield, host, :LinkedSpecGeneratedParser)
+    @test Base.invokelatest(Base.invokelatest(getfield, parser, :execute), "xx") == "parent-exit"
+end
+
 @testset "Named regex slots follow same-line body members" begin
     for (label, child, name, index, excerpt) in (
         ("action", "Child:OR /a/ /x/ -> Other[0] { return(5) } second = /β/", "second", 2, "second = /β/"),

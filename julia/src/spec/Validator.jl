@@ -640,6 +640,44 @@ function _grouped_action_exception(rule::Rule, targets)
     )
 end
 
+# A blind call cannot consume a selector, even without source validation.
+function _check_bare_call_selectors(rule::Rule, targets::Vector{BareEdgeTarget})
+    indexed = findfirst(
+        target -> target.index !== nothing || target.selector_kind != "unindexed",
+        targets,
+    )
+    if indexed !== nothing
+        target = targets[indexed]
+        throw(_portable_validation_exception(
+            code = "bare_edge_index_requires_action",
+            stage = "normalize_edges",
+            message = "indexed bare edge in AND rule '$(rule.header.label)' requires explicit action ownership",
+            fields = Dict{String,Any}(
+                "rule_label" => rule.header.label,
+                "target" => target.label,
+                "regex_index" => target.index,
+            ),
+        ))
+    end
+    return nothing
+end
+
+function _check_action_selector_kind(target::EdgeTarget, owner::Rule, source_id::String, line::Int)
+    target.selector_kind in ("named", "numeric", "unindexed") && return nothing
+    throw(_portable_validation_exception(
+        code = "regex_slot_selector_invalid",
+        stage = "parse_selector",
+        message = "rule '$(owner.header.label)' has malformed regex selector for '$(target.label)'",
+        fields = Dict{String,Any}(
+            "rule_label" => owner.header.label,
+            "source_id" => source_id,
+            "line" => line,
+            "target_rule" => target.label,
+            "authored_selector" => target.authored_selector,
+        ),
+    ))
+end
+
 function _check_edge_structure(spec::SpecFile)
     declared_labels = Set(rule.header.label for rule in spec.rules)
 
@@ -662,20 +700,7 @@ function _check_edge_structure(spec::SpecFile)
                 end
 
                 if is_and(rule.header.mode)
-                    indexed = findfirst(target -> target.index !== nothing, kind.targets)
-                    if indexed !== nothing
-                        target = kind.targets[indexed]
-                        throw(_portable_validation_exception(
-                            code = "bare_edge_index_requires_action",
-                            stage = "normalize_edges",
-                            message = "indexed bare edge in AND rule '$(rule.header.label)' requires explicit action ownership",
-                            fields = Dict{String,Any}(
-                                "rule_label" => rule.header.label,
-                                "target" => target.label,
-                                "regex_index" => target.index,
-                            ),
-                        ))
-                    end
+                    _check_bare_call_selectors(rule, kind.targets)
                     if length(kind.targets) > 1
                         throw(_portable_validation_exception(
                             code = "bare_edge_group_requires_action",
@@ -757,6 +782,10 @@ function _check_edge_targets(spec::SpecFile)
                 _check_target(rule, rules_by_label, kind.target, 0)
             elseif kind isa BareEdgeBodyElementKind
                 for target in kind.targets
+                    if !(target.selector_kind in ("unindexed", "numeric"))
+                        _check_action_target(spec, rule, element, rules_by_label, EdgeTarget(target))
+                        continue
+                    end
                     _check_target(
                         rule,
                         rules_by_label,
@@ -789,21 +818,8 @@ function _check_action_target(
         )
     end
 
-    if target.selector_kind == "invalid" ||
-            !(target.selector_kind in ("named", "numeric", "unindexed"))
-        throw(_gap_validation_exception(
-            code = "regex_slot_selector_invalid",
-            stage = "parse_selector",
-            message = "rule '$(owner.header.label)' has malformed regex selector for '$(target.label)'",
-            spec = spec,
-            rule = owner,
-            line = element.line,
-            fields = Dict{String,Any}(
-                "target_rule" => target.label,
-                "authored_selector" => target.authored_selector,
-            ),
-        ))
-    elseif target.selector_kind == "named"
+    _check_action_selector_kind(target, owner, spec.source_id, element.line)
+    if target.selector_kind == "named"
         _resolve_named_regex_slot(
             target_rule, target.authored_selector;
             source_id = spec.source_id, owner, line = element.line,

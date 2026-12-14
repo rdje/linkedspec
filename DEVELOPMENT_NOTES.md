@@ -10,6 +10,18 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-14 — Preserve bare selector provenance
+
+Both bare parsers previously consumed only positional indices. Share the
+explicit selector reader, keep legacy plain and numeric JSON and pass the
+authored name to validation, compilation and semantic lookup. When general
+source checks are disabled, the action resolver still checks selector kind
+and the blind branch checks ownership. This prevents a malformed explicit
+or bare selector from falling back to slot zero. See
+`docs/knowledge/perl-comment-newline-lowering-drift.md` for the focused
+replay. A Dart CLI run produced the known wrapper setpgid warning tracked
+by startup .7. The same command passed cleanly on repeat.
+
 ## 2026-12-14 — Slot candidate boundaries
 
 A search for `=` in a bare member reached the comment and produced a
