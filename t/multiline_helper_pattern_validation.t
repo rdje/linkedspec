@@ -4,6 +4,7 @@ use Test::More;
 use FindBin;
 use lib "$FindBin::Bin/../perl";
 use LinkedSpec ();
+use LinkedSpec::RuleIR::EmitContext ();
 use LinkedSpec::Validation ();
 
 sub source_for {
@@ -512,6 +513,58 @@ subtest 'generated newline separators precede trailing line comments' => sub {
   is(LinkedSpec::call_spec_handler_subst('Top', $regex),
    '$name = qr/a#b/; # note' . $newline . 'return 1',
    'a hash inside a host regex does not start the trailing comment');
+ }
+};
+
+subtest 'commented helper statements keep their executable source and separator' => sub {
+ my $serial = 0;
+ my $call = 'set(name, "ok")';
+ for my $newline ("\n", "\r\n") {
+  my $label = $newline eq "\n" ? 'LF' : 'CRLF';
+  my $action = $call . " # note${newline}return(name)";
+  my ($lowered, $diag) = LinkedSpec::RuleIR::EmitContext::_rewrite_action_code_with_diagnostics('Top', $action);
+  my $explicit = $call . "; # note${newline}return(name)";
+  is($lowered, LinkedSpec::call_spec_handler_subst('Top', $explicit), "$label matches authored separator");
+  is_deeply([map { [$_->{contract_id}, $_->{raw}] } @{$diag->{canonical_action_ir_events}}],
+   [[undef, "$call # note"], ['return_general', 'return(name)'], ['set_value', $call]],
+   "$label diagnostic statement and helper retain separate source text");
+  for my $case (
+   ['repeated', ["$call # first", "$call # second; )"], ['$name = "ok"; # first', '$name = "ok"; # second; )']],
+   ['decoy', ["$call # $call"], ['$name = "ok"; # ' . $call]],
+   ['quoted twin', [qq{other='\x{3bb}$call'}, "$call # note"],
+    [qq{\$other = '\x{3bb}$call';}, '$name = "ok"; # note']],
+   ['tight', ['set(name, "#")# ignored;'], ['$name = "#";# ignored;']],
+   ['standalone', ["$call # first", '# next'], ['$name = "ok"; # first', '# next']],
+  ) {
+   my ($kind, $source, $expected) = @$case;
+   is(LinkedSpec::call_spec_handler_subst('Top', join($newline, @$source, 'return(name)')),
+    join($newline, @$expected, 'return $name'), "$label $kind bounds");
+  }
+  for my $helper ('push(items, "ok")', 'set(name, cat("o","k"))', 'set(name, matches("#", /#/))') {
+   my $suffix = " # note; )${newline}return(name)";
+   is(LinkedSpec::call_spec_handler_subst('Top', $helper . $suffix),
+    LinkedSpec::call_spec_handler_subst('Top', $helper . ';' . $suffix), "$label $helper matches explicit twin");
+  }
+  my $ambiguous = "$call $call # note${newline}return(name)";
+  is(LinkedSpec::call_spec_handler_subst('Top', $ambiguous), "$call $call # note" . $newline . 'return $name',
+   "$label same-line adjacency still requires a separator");
+  for my $opening ('Top:: I {', "Top::\n /x/ -> Top {") {
+   for my $body ($action, $explicit) {
+    my $spec = "$opening\n$body\n }\n";
+    my %context;
+    my $parser = LinkedSpec::Get(\$spec, runtime_ctx_ref => \%context);
+    my $input = 'x';
+    is($parser ? $parser->(\$input) : undef, 'ok', "$label $opening executes $body");
+    is($context{last_error}, undef, "$label no deferred compilation error");
+    my $emitted = eval { LinkedSpec::emit_generated_source(\$spec, source_identity => 'helper-comment.spec') };
+    my $package = 'HelperCommentGenerated' . ++$serial;
+    my $loaded = defined($emitted) ? eval "package $package; $emitted; 1" : undef;
+    ok($loaded, "$label loads generated parser") or diag($@);
+    my $execute = $loaded && $package->can('Execute');
+    $input = 'x';
+    is($execute ? $execute->(\$input) : undef, 'ok', "$label emitted result");
+   }
+  }
  }
 };
 

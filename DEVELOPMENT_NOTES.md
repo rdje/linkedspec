@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-14 — separate the helper span from the statement boundary
+
+The raw statement includes the trailing comment. Its helper scanner event
+covers only the call. RewritePipeline uses a unique original occurrence to
+lower the helper in statement order and starts the next separator search
+after the comment. This preserves literal twins and leaves diagnostic
+ownership unchanged. See `docs/knowledge/perl-comment-newline-lowering-drift.md`.
+
 ## 2026-12-11 — preserve the next line when Perl emits a branch
 
 The ControlFlow statement joiner places `; ` between ordinary statements.

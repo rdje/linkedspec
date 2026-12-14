@@ -240,10 +240,30 @@ Next: /x/
 The rule returns `"literal # )"`. On LF and CRLF, the comment inside the
 attached body ends before the following `return`. Perl inserts the assignment
 separator before the comment and keeps generated branch-closing braces
-outside the comment. At the outer action or lifecycle level, a helper
-statement such as `set(value, "ok")` still needs an explicit semicolon
-before its trailing comment. CR-only comments can absorb the following
-statement.
+outside the comment.
+
+The same rule applies to a complete helper call in a Perl action or
+lifecycle block. For example, both forms below return `"ok"` on input `x`.
+
+```spec
+Top:: I {
+ set(name, "ok") # note
+ return(name)
+}
+```
+
+```spec
+Top:: I {
+ set(name, "ok"); # note
+ return(name)
+}
+```
+
+In the first form Perl supplies the separator immediately after the call.
+A semicolon inside the comment has no effect. Two calls on the same line
+still need a separator between them. Use LF or CRLF for commented lines.
+CR-only comments can absorb the following statement. The portability
+diagnostic can still classify a commented statement as raw Perl.
 
 The lowering pipeline retains the canonical contract ID while deciding whether a newline
 boundary needs host syntax. This matters for marker-style `switch`: its Perl representation is

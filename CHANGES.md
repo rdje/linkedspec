@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-14 — preserve Perl helper separators before comments
+
+`SESSION-STARTUP-READING.34.1.7` lets a complete helper call end at a
+line comment in Perl actions and lifecycle blocks. The implicit separator
+now matches an authored semicolon on LF and CRLF. Live and emitted
+regressions, tracing, event order and both book CLI examples pass.
+
 ## 2026-12-11 — preserve comments in Perl attached control bodies
 
 `SESSION-STARTUP-READING.34.1.6` preserves line comments when Perl joins

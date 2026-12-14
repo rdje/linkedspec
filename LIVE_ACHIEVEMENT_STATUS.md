@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.34.1.6 preserves comments in Perl attached control bodies.
+SESSION-STARTUP-READING.34.1.7 places the generated Perl separator before a helper’s trailing comment.
 
 ## Next Action
 
-SESSION-STARTUP-READING.34.1.7 owns helper separators at the outer action or lifecycle level. .34.1.4 and .34.1.5 retain peer gaps. .80.2.1 awaits RGX.
+SESSION-STARTUP-READING.34.1.4 owns comments after complete bare members in the native regex-slot lexers.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.34.1.7 — Perl executes commented helpers with LF and CRLF.
 - SESSION-STARTUP-READING.34.1.6 — Perl ends comments before the next attached-branch statement or generated brace.
 - SESSION-STARTUP-READING.34.1.2 — Perl places the generated scalar assignment separator before the trailing comment.
 - SESSION-STARTUP-READING.34.1.3 — Perl and the comparison grammar preserve complete bare members before trailing comments.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.34.1.7 owns helper separators at the outer action or lif
 - SESSION-STARTUP-READING.56.3.2 — Julia reserves the reference helper names in parsed and restored user function declarations.
 - SESSION-STARTUP-READING.56.3.1 — Dart rejects the reference's compatibility and lowering spellings in user function declarations.
 - SESSION-STARTUP-READING.56.2 — Rust rejects reserved helper names in function declarations before body compilation.
-- REPO-HYGIENE.36 — Removed 17 superseded mdBook renders after ownership, liveness and residue checks.
 
 ## History
 

@@ -71,8 +71,9 @@ for all three newline spellings. [[perl-comment-newline-lowering-drift]] records
 source mechanisms, and repair ownership `.34.1`/`.34.2`; the authored separator contract is unchanged.
 
 On December 11, `.34.1.2` repaired LF/CRLF for Perl scalar assignment comments.
-`.34.1.6` and `.34.1.7` retain the attached-body and helper-statement execution
-gaps. `.34.2` still owns CR-only comments.
+`.34.1.6` preserves comments inside attached bodies and `.34.1.7` supplies
+the separator before comments on complete helper calls. `.34.2` still owns
+CR-only comments.
 
 ## Links
 

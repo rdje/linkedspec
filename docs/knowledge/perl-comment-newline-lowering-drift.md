@@ -154,11 +154,22 @@ without changing the original-source event or its span. Live and independently
 emitted LF and CRLF cases are covered by
 `t/multiline_helper_pattern_validation.t`.
 
-At the outer action or lifecycle level,
+## Helper statements on 2026-12-14
+
 `set(name, "ok") # note<EOL>return(name)` yields both an enclosing raw
-statement and an unmatched `set_value` event. The latter is rewritten
-without a separator. `.34.1.7` owns that execution failure. An explicit
-semicolon before the comment works for this `set` example.
+statement and an unmatched `set_value` event. Before `.34.1.7`, the helper
+was rewritten after the return, too late to request a separator. Equal
+calls could also trip the ambiguous raw statement guard.
+
+`RewritePipeline` now lowers a uniquely identified helper in the statement's
+position when its original span exactly covers the executable prefix.
+Replacement ends at the call. The separator search starts after the comment,
+so a semicolon in the comment cannot suppress insertion. Diagnostic events
+retain their original text and order. The commented helper subtest in
+`t/multiline_helper_pattern_validation.t` compares implicit and authored
+separators for actions and lifecycle blocks on LF and CRLF, including live
+and emitted execution. Source-comment classification remains with
+SPEC-LANGUAGE-SELF-CONTAINMENT .1.3.3.0.7.3.
 
 CR-only comment handling remains `.34.2` work.
 

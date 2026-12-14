@@ -48,7 +48,7 @@ source mechanisms, and repair ownership `.34.1`/`.34.2`; the authored separator 
 
 The December 11 repair under `.34.1.2` keeps trailing scalar assignment comments
 after the generated Perl separator on LF and CRLF. Follow the comment-lowering
-card above for the separate attached-body, helper and CR-only gaps.
+card above for the attached-body and helper repairs and the remaining CR-only gap.
 
 ## Links
 

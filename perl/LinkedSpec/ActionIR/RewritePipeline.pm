@@ -474,8 +474,12 @@ sub _lower_action_code_from_canonical_ir {
  my $source_search_pos = 0;
  my $previous_lowered;
  my $canonical_events = $canonical_ir_diag->{canonical_action_ir_events} || [];
+ my ($commented, $consumed) = _commented_helper_statements($code, $canonical_events);
  my @consumed_switch_ranges;
- foreach my $event (@$canonical_events) {
+ foreach my $statement (@$canonical_events) {
+  next if $consumed->{$statement};
+  my $binding = $commented->{$statement};
+  my $event = $binding ? $binding->{helper} : $statement;
   my $source_stmt = $event->{raw};
   next unless defined($source_stmt) && length($source_stmt);
   my $actual_origin = LinkedSpec::ActionIR::SourceOrigins::_origin_for($event);
@@ -485,7 +489,7 @@ sub _lower_action_code_from_canonical_ir {
     && $actual_origin->{source_span}{end} <= $_->[1]
   } @consumed_switch_ranges;
 
-  my $is_unmatched_helper_scan_event = (($event->{source} // '') eq 'unmatched_helper_scan_event') ? 1 : 0;
+  my $is_unmatched_helper_scan_event = !$binding && ($event->{source} // '') eq 'unmatched_helper_scan_event';
   # Primary events retain actual original authority. Residual helpers still
   # use their existing continuation path until producer-bound mapping is ready.
   my $origin = $is_unmatched_helper_scan_event ? undef : $actual_origin;
@@ -638,7 +642,7 @@ sub _lower_action_code_from_canonical_ir {
     lowered_stmt => $lowered_stmt,
     contract_id => $contract_id,
     rewritten_end => $pos + length($lowered_stmt),
-    source_end => ($source_pos >= 0) ? $source_pos + $source_len : undef,
+    source_end => $binding ? $binding->{statement_end} : ($source_pos >= 0 ? $source_pos + $source_len : undef),
     implicit_newline_separator => 0,
    };
   }
@@ -869,6 +873,45 @@ sub _with_pipeline_emission_scopes {
  return LinkedSpec::ActionIR::SourceEmissions::_with_emission_producers([], sub {
   return LinkedSpec::ActionIR::SourceEmissions::_with_source_inputs($work)
  })
+}
+
+# The splitter retains trailing comments, while helper scans end at the call.
+# Bind only a complete executable prefix at its actual occurrence. Keep the
+# original diagnostic events intact. Replacement ends at the helper, but the
+# separator search starts after the comment so a commented ';' cannot veto it.
+sub _commented_helper_statements {
+ my ($code, $events) = @_;
+ my (%bindings, %consumed);
+ return (\%bindings, \%consumed) unless defined($code) && index($code, '#') >= 0;
+ my @residuals;
+ foreach my $event (@$events) {
+  next unless ($event->{source} // '') eq 'unmatched_helper_scan_event';
+  my $origin = LinkedSpec::ActionIR::SourceOrigins::_origin_for($event);
+  next unless $origin && $origin->{source} eq $code;
+  push @residuals, [$event, $origin->{source_span}];
+ }
+ return (\%bindings, \%consumed) unless @residuals;
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::StatementSplit::Core');
+ foreach my $statement (@$events) {
+  next unless ($statement->{source} // '') eq 'fallback_non_helper_statement';
+  my $origin = LinkedSpec::ActionIR::SourceOrigins::_origin_for($statement);
+  next unless $origin && $origin->{source} eq $code && index($origin->{raw}, '#') >= 0;
+  my ($prefix, $comment) = LinkedSpec::ActionIR::StatementSplit::Core::_split_trailing_perl_comment($origin->{raw});
+  next unless length($prefix) && length($comment);
+  my ($start, $end) = @{$origin->{source_span}}{qw(start end)};
+  my $call_end = $start + length($prefix);
+  my @matches = grep { $_->[1]{start} == $start && $_->[1]{end} == $call_end
+    && _unmatched_event_is_statement_level($_->[0]) } @residuals;
+  next unless @matches == 1;
+  my $helper = $matches[0][0];
+  $bindings{$statement} = {helper => $helper, statement_end => $end};
+  $consumed{$helper} = 1;
+  foreach my $candidate (@residuals) {
+   my ($event, $span) = @$candidate;
+   $consumed{$event} = 1 if $span->{start} >= $call_end && $span->{end} <= $end;
+  }
+ }
+ return (\%bindings, \%consumed)
 }
 
 sub _capture_canonical_apply {

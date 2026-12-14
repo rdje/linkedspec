@@ -1073,15 +1073,13 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.34.1`
   Status: `active`
   Goal: Preserve structural validation and generated separator placement around inline comments.
-  Acceptance: Reproduce LF/CRLF assignment-comment-return failure through public Get, ActionIR diagnostics,
-    and emitted source; compare no-comment, explicit-semicolon, comment-only, quoted-hash, and nested cases.
-    Preserve lexical ownership and source locations when choosing the generated separator position; an inserted
-    semicolon must not become comment text. Cover live and generated routes, update separator teaching and
-    Knowledge with exact behavior, and run focused direct-dependent proof before required public signoff.
-    Measure other backends before claiming cross-runtime impact; keep the oracle correction independently justified.
-  Added acceptance from .86.4.8.2: Inline comment text # pattern/) after an explicit semicolon must not change rule-fragment depth; both direct numeric matches and receiver-call twins lower to1 but public validation rejects. Preserve standalone-comment controls and original diagnostic locations.
-  Verification: `pending` — generated $name = "ok" # note; followed by return fails handler compilation for LF/CRLF.
-    Public Get returns a wrapper but invocation records an error and no result; see `.3.2.33` evidence.
+  Acceptance: Verify LF/CRLF through Get, ActionIR and emitted execution against explicit, standalone,
+    quoted, nested and comment-free twins. Preserve lexical ownership and locations. Keep commented
+    # pattern/) out of structural depth for matches and receiver calls (.86.4.8.2). Verify each runtime
+    before parity claims, justify the oracle correction separately, update book and Knowledge, and run public signoff.
+  Verification: Perl focused checks below. Native work and public signoff remain open.
+  Evidence: Original .34.1 requirements and completed child details at d2e925a4f in this part.
+    See docs/knowledge/perl-comment-newline-lowering-drift.md for the controls.
   Commit: `pending`
   Children: `.34.1.1` validation, `.34.1.2` generated separators, `.34.1.3` Perl bare edges,
     `.34.1.4` peer comment tokenization, `.34.1.5` peer named bare selectors,
@@ -1091,12 +1089,10 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `done`
   Activation commit: `62a43e133952274a410f4343748786ba8b7d841b`.
   Goal: Keep inline comment text out of Perl rule structure and dependency scans.
-  Acceptance: Preserve quoted and regex payloads, real delimiters, and original diagnostics. Verify native and emitted action and lifecycle examples.
   Verification tier: `focused`
   Focused checks: Current fragment diagnostic, public and emitted tests, adjacent syntax and book.
   Canonical trigger: .34.1 public signoff.
   Claim verification: none: Exact contract assertions.
-  Evidence: Commented `)` reduces depth 1 to 0; `# -> Missing` adds a phantom edge. Quoted and comment-free controls preserve depth.
   Verification: Four validation REDs, eight GREEN, 33 focused native/emitted and validator groups pass. Book renders. Baseline slash miss reaches E.
   Commit: `SESSION-STARTUP-READING.34.1.1: preserve Perl validation around inline comments`.
   Acceptance Checklist:
@@ -1112,7 +1108,6 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Activation commit: `f4eb111965d5f16909813e4c070d61f25c79ca82`.
   Dependencies: .34.1.1.
   Goal: Place generated LF and CRLF statement separators before trailing inline comments.
-  Acceptance: Preserve comment text, literal hashes, tracked scalar assignments and source locations in live and emitted parsers.
   Verification tier: `focused`
   Focused checks: Native, emitted and lowering tests, statement source frames and rewrite source locations.
   Canonical trigger: .34.1 public signoff.
@@ -1124,8 +1119,6 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `done`
   Activation commit: `045702ed5b9fedb3384c260ace92b21d94b2450b`.
   Goal: Preserve Perl bare members before a trailing comment.
-  Evidence: `Child # -> Missing` admitted by a trial validator drops the dependency. Block and fluent tails also require a newline.
-  Acceptance: Preserve target, selectors, line, and lifecycle precedence on LF/CRLF in the bootstrap and self-hosted grammar.
   Verification tier: `focused`
   Focused checks: Native, emitted and comparison grammar plus direct validation, slot and lifecycle consumers.
   Canonical trigger: .34.1 public signoff.
@@ -1154,8 +1147,6 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Activation commit: `9f9fff97c1fcfb90f04fc92f9c43b4961966899f`.
   Dependencies: .34.1.2.
   Goal: Preserve Perl line comments inside attached control bodies.
-  Evidence: `if(1) { name="ok"; # note<EOL>return(name) }` produces no value. `ControlFlow` joins branch actions with same-line separators and moves the return and brace into the comment. The uncommented twin returns `"ok"`.
-  Acceptance: Verify direct and emitted bodies with LF/CRLF, nested controls, authored separators and comment-free twins.
   Verification tier: `focused`
   Focused checks: Native, emitted and directly affected if/while and switch consumers plus the book.
   Canonical trigger: .34.1 public signoff.
@@ -1164,12 +1155,19 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.34.1.6: preserve comments in Perl attached control bodies`.
 
 - ID: `SESSION-STARTUP-READING.34.1.7`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `d2e925a4fc0a7634110914442dd616d4b3d1abf9`.
   Dependencies: .34.1.2.
   Goal: Place separators after Perl helper calls followed by comments.
   Evidence: `set(name, "ok") # note<EOL>return(name)` yields raw fallback plus unmatched `set_value`. It lowers without a separator, and handler compilation fails. An authored semicolon succeeds.
+    Repeated identical commented calls are skipped as ambiguous. A second call spelled in the comment can also suppress the executable occurrence. Use exact source ranges for both.
   Acceptance: Preserve helper ownership and source coordinates. Keep portability classification owned by SPEC-LANGUAGE-SELF-CONTAINMENT .1.3.3.0.7.3.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: prove -Iperl t/multiline_helper_pattern_validation.t t/trace_actionir_pipeline.t t/canonical_event_occurrence_order.t, CLI twins and book.
+  Canonical trigger: .34.1 public signoff.
+  Claim verification: none: Exact language and source assertions.
+  Verification: RED on implicit LF and CRLF, including live and emitted calls. Focused suites, both book CLI examples and render pass. Phase0 syntax passes. Broad execution deferred to .34.1.
+  Commit: `SESSION-STARTUP-READING.34.1.7: preserve Perl helper separators before comments`.
 
 - ID: `SESSION-STARTUP-READING.34.2`
   Status: `pending`
