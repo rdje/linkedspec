@@ -624,6 +624,18 @@ sub _helper_pattern_validation_view {
   if ($char eq '#') {
    my $end = _noncomment_hash_end($source, $i, scalar(@scopes));
    if (!defined $end) {
+    # Both validation passes scan LF-delimited fragments. A comment inside
+    # an action may end earlier, leaving real delimiters in this fragment.
+    # Mask only its text and keep the original offsets for diagnostics.
+    if (@scopes) {
+     pos($source) = $i;
+     if ($source =~ /\G#[^\r\n]*\r(?!\n)/gc) {
+      my $cr = pos($source) - 1;
+      substr($view, $i, $cr - $i, ' ' x ($cr - $i));
+      $i = $cr;
+      next;
+     }
+    }
     $i = $line_end - 1;
     next;
    }

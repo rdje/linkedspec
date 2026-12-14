@@ -12,6 +12,14 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-14 — Perl action comments at standalone CR
+
+Perl now runs the statement after a CR-terminated comment in native and
+emitted handlers. The splitter keeps source offsets, and only comment
+terminators need LF in generated Perl. CR, frame and multiline focused
+suites pass. The mdBook records the peer CLI failures under
+SESSION-STARTUP-READING.34.3. Full signoff remains with .34.
+
 ## 2026-12-14 — Bare selectors in Dart and Julia
 
 `Child[needed]` can select a named pattern under OR with or without a trailing

@@ -1068,7 +1068,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Preserve executable statements across line comments and every supported newline spelling.
   Dependencies: `.3`/`.4`/`.5`.
-  Children: `.34.1`, `.34.2`
+  Children: `.34.1`–`.34.4`. Replay and causes in docs/knowledge/perl-comment-newline-lowering-drift.md.
 
 - ID: `SESSION-STARTUP-READING.34.1`
   Status: `active`
@@ -1078,8 +1078,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     # pattern/) out of structural depth for matches and receiver calls (.86.4.8.2). Verify each runtime
     before parity claims, justify the oracle correction separately, update book and Knowledge, and run public signoff.
   Verification: Focused checks below. Public signoff remains open.
-  Evidence: Original scope at d2e925a4f. Full child records through .7 at 4efebae57 in this part.
-    See docs/knowledge/perl-comment-newline-lowering-drift.md for the controls.
+  Evidence: Original scope at d2e925a4f. Child details through .7 at 9f8851427 in this part.
   Commit: `pending`
   Children: `.34.1.1` validation, `.34.1.2` generated separators, `.34.1.3` Perl bare edges,
     `.34.1.4` peer comment tokenization, `.34.1.5` peer named bare selectors,
@@ -1093,7 +1092,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Current fragment diagnostic, public and emitted tests, adjacent syntax and book.
   Canonical trigger: .34.1 public signoff.
   Claim verification: none: Exact contract assertions.
-  Verification: Four validation REDs, eight GREEN, 33 focused native/emitted and validator groups pass. Book renders. Baseline slash miss reaches E.
+  Verification: Validation RED then GREEN. Live, emitted and book pass.
   Commit: `SESSION-STARTUP-READING.34.1.1: preserve Perl validation around inline comments`.
   Exact checklist: `04ec30c60:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .34.1.1.
 
@@ -1106,7 +1105,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Native, emitted and lowering tests, statement source frames and rewrite source locations.
   Canonical trigger: .34.1 public signoff.
   Claim verification: none: Exact contract assertions.
-  Verification: Native and emitted RED. GREEN in three focused suites, the exact book CLI example and mdBook.
+  Verification: RED then GREEN in three suites, CLI and book.
   Commit: `SESSION-STARTUP-READING.34.1.2: preserve Perl scalar assignment separators before comments`.
 
 - ID: `SESSION-STARTUP-READING.34.1.3`
@@ -1117,7 +1116,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Native, emitted and comparison grammar plus direct validation, slot and lifecycle consumers.
   Canonical trigger: .34.1 public signoff.
   Claim verification: none: Exact contract assertions.
-  Verification: RED on native, emitted and comparison routes. GREEN in the four focused suites, Unicode contract and book.
+  Verification: RED then GREEN on live, emitted, comparison, Unicode and book.
   Commit: `SESSION-STARTUP-READING.34.1.3: preserve Perl bare edges before line comments`.
 
 - ID: `SESSION-STARTUP-READING.34.1.4`
@@ -1125,13 +1124,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Activation commit: `4efebae571b10cd8ab1ae5b754764bebffeaac1a`.
   Dependencies: .34.1.2 and .34.1.3.
   Goal: Preserve the comment marker in the Rust, Dart, Julia and Lua regex-slot lexers.
-  Evidence: `Child#=/z/` in an OR body fails CLI compilation on Rust, Dart, Julia, Lua 5.4 and LuaJIT. A space before `#=/z/` helps only Rust. A separate comment line works on all.
   Acceptance: Preserve bare edges, real slots and invalid-name errors.
   Verification tier: `focused`
   Focused checks: tests/lifecycle/bare-member-comments.json across primary commands and mdBook.
   Canonical trigger: .34.1 public signoff.
   Claim verification: none: Exact language assertions.
-  Verification: RED on tight comments in all four parsers. GREEN through tools/run_cli_conformance.pl --manifest on Perl, Rust, Dart, warm Julia, PUC 5.4.8 and LuaJIT. Format and book pass.
+  Verification: Tight RED. All six primary commands, format and book pass.
   Commit: `SESSION-STARTUP-READING.34.1.4: keep bare child comments out of regex slot names`.
 
 - ID: `SESSION-STARTUP-READING.34.1.5`
@@ -1139,13 +1137,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Activation commit: `04ec30c60f8df16bb9680348879e6e8cd575facd`.
   Dependencies: .34.1.4.
   Goal: Preserve Dart and Julia bare selectors.
-  Evidence: Child[needed] becomes raw. Unchecked -> Child[!] compiles at slot zero. Guard shared resolution and AND ownership.
   Verification tier: `focused`
   Focused checks: Named identity, source, CLI, emission and book.
   Canonical trigger: .34.1 public signoff.
   Claim verification: none: Exact contract assertions.
   Acceptance: Preserve selector identity, diagnostics and AND ownership through native and emitted paths.
-  Verification: RED then GREEN on named_selector_identity_validation_test, cursor, semantic and emitted cases. CLI xx/bb and book pass. Replay in parent card.
+  Verification: Raw bare, unchecked slot zero RED. Named, semantic, emission, CLI and book pass.
   Commit: `SESSION-STARTUP-READING.34.1.5: preserve Dart and Julia bare slot selectors`.
 
 - ID: `SESSION-STARTUP-READING.34.1.6`
@@ -1157,7 +1154,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Native, emitted and directly affected if/while and switch consumers plus the book.
   Canonical trigger: .34.1 public signoff.
   Claim verification: none: Exact contract assertions.
-  Verification: Baseline native failures and flattened output. Four focused suites pass, including emitted LF/CRLF. Exact book CLI and render pass.
+  Verification: RED then GREEN in four suites, CLI and book.
   Commit: `SESSION-STARTUP-READING.34.1.6: preserve comments in Perl attached control bodies`.
 
 - ID: `SESSION-STARTUP-READING.34.1.7`
@@ -1165,26 +1162,35 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Activation commit: `d2e925a4fc0a7634110914442dd616d4b3d1abf9`.
   Dependencies: .34.1.2.
   Goal: Place separators after Perl helper calls followed by comments.
-  Evidence: LF/CRLF after commented calls lost separators. Use exact executable spans.
   Acceptance: Preserve helper coordinates. Portability stays with SPEC-LANGUAGE-SELF-CONTAINMENT .1.3.3.0.7.3.
   Verification tier: `focused`
   Focused checks: prove -Iperl t/multiline_helper_pattern_validation.t t/trace_actionir_pipeline.t t/canonical_event_occurrence_order.t, CLI twins and book.
   Canonical trigger: .34.1 public signoff.
   Claim verification: none: Exact language and source assertions.
-  Verification: RED then GREEN live and emitted. CLI examples, render and Phase0 syntax pass.
+  Verification: RED then GREEN live and emitted. Book and Phase0 syntax pass.
   Commit: `SESSION-STARTUP-READING.34.1.7: preserve Perl helper separators before comments`.
 
 - ID: `SESSION-STARTUP-READING.34.2`
+  Status: `done`
+  Activation commit: `9f88514278872196677027a96f9a6b86a8a7a631`.
+  Goal: End Perl action comments at lone CR.
+  Acceptance: Preserve source frames, payloads, nesting and EOF. See original criteria at 9f8851427.
+  Verification tier: `focused`
+  Focused checks: prove -Iperl t/actionir_cr_comments.t t/actionir_statement_source_frames.t t/multiline_helper_pattern_validation.t and CLI twins.
+  Canonical trigger: .34 signoff.
+  Claim verification: none: Exact contract assertions.
+  Verification: RED on swallowed return, broken nested closer and split hash quote. GREEN on source frames, live, emitted, CLI and book. Peer differences below.
+  Commit: `SESSION-STARTUP-READING.34.2: terminate Perl action comments at standalone CR`.
+
+- ID: `SESSION-STARTUP-READING.34.3`
   Status: `pending`
-  Goal: Terminate CR-only line comments without losing the following authored statement.
-  Acceptance: Reproduce the CR-only splitter and public Get loss, with LF/CRLF and explicit-separator controls.
-    Correct comment state and generated-host newline handling together; changing only the splitter must not
-    leave Perl treating the following statement as comment text. Preserve decoded source locations, quoted/
-    regex payloads, EOF comments, and nested/comment-only forms. Add live/generated and direct splitter
-    regressions, reconcile all universal-newline claims, render the book, and verify relevant runtime parity.
-    Coordinate with `.34.1` without combining independently reviewable repairs.
-  Verification: `pending` — Mode clears line-comment state only on LF; CR keeps return in the same statement
-    and generated host comment. Public invocation returns no result with no context error.
+  Goal: P1. Repair action comments. name="ok" # note before LF or CR breaks Rust/Lua compilation and Dart/Julia invocation. Comment-free returns ok.
+  Acceptance: Preserve boundaries, literals and offsets. Check each primary command.
+  Commit: `pending`
+
+- ID: `SESSION-STARTUP-READING.34.4`
+  Status: `pending`
+  Goal: P2. Match Perl delimiter types. validate_dsl_syntax accepts return(1)) closing a brace. Preserve multiline locations.
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.35`

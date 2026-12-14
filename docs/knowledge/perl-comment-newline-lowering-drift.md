@@ -1,6 +1,6 @@
 ---
 id: perl-comment-newline-lowering-drift
-title: "Perl inline comments affect validation and separators; CR comments absorb following statements"
+title: "Perl action comments end at LF, CRLF and CR. Native peer gaps remain."
 answers:
   - "why does a newline assignment with an inline comment fail in Perl"
   - "does universal newline support include CR line comments"
@@ -11,7 +11,7 @@ answers:
   - "which backends reject a tight comment that resembles a named regex"
   - "which backends require an arrow for named child selectors"
   - "how do Dart and Julia preserve named bare selectors and reject malformed unchecked edges"
-date: 2026-09-24
+date: 2026-12-14
 status: confirmed-open
 tags: [perl, actionir, statement-split, comments, newline, lowering, SESSION-STARTUP-READING]
 evidence: ".86.4.8.2 adds six exact public/lowered/fragment-depth cases: inline pattern/) comments reduce depth to0 and cause a later unexpected brace; no-comment and standalone-comment twins retain1. Existing .34.1 owns validation as well as separator repair. SESSION-STARTUP-READING.3.2.33: twelve distinct public Get/Core/substitution combinations; the three inline-comment cases repeated with dump_parser_source inspection. Source owners: StatementSplit/Mode.pm 21–29, StatementSplit/Core.pm, RewritePipeline.pm 189–203 and 519–527."
@@ -55,6 +55,38 @@ host newline handling. Both follow required reading and policy review. No runtim
 reading checkpoint. Other runtimes and generated-parser execution routes were not measured here. These are
 distinct from [[perl-quoted-primitive-rewrite-event-drift]] and the earlier repaired non-comment assignment seam
 in [[perl-newline-statement-separator-coverage-gap]].
+
+## CR comments on December 14
+
+`.34.2` reproduced silent return loss for standalone comments and explicit
+semicolons. At `9f8851427` the implicit assignment instead failed handler
+compilation. The probes below now yield `"ok"` in the Perl reference.
+`StatementSplit::Mode` keeps CRLF together and ends a comment on lone CR.
+The host pass uses the splitter to replace only those comment boundaries
+with LF after lowering. The validation view masks comment text before CR
+inside actions so a later nested closing brace is still visible. The
+original source and decoded offsets stay intact.
+
+Run `prove -Iperl t/actionir_cr_comments.t t/actionir_statement_source_frames.t t/multiline_helper_pattern_validation.t`
+under the managed wrapper for live, emitted, source-frame and payload checks.
+
+`.34.3` owns the peer difference. Run the primary commands with
+`--inline-spec` containing `Top::\n /x/ -> Top {\nname="ok" # note\rreturn(name)\n }\n`
+(decode escapes to physical characters) and `--input x`. Perl returns
+`"ok"`. Rust and both Lua commands report compilation failure, Dart and
+Julia invocation failure. Replacing CR with LF gives the same peer errors.
+Removing ` # note` while keeping CR restores `"ok"` on every peer.
+Rust's statement separator scan stops before the hash. The action
+splitters in Dart, Julia and Lua retain the comment in the assignment.
+Keep the spec-level bare edge boundary distinct from action statements.
+
+`.34.4` owns a separate validation defect. Call
+`LinkedSpec::Validation::validate_dsl_syntax` on `Top:: I {\n return(1))\n`
+with decoded LF. It accepts a parenthesis in place of a brace. With a
+following brace on line three, it flags that line as unsupported paragraph
+content. The fragment scanner tracks only depth. The same issue occurs
+after a lone CR comment. The CR regression closes the block first, then
+adds an unmatched parenthesis to test visibility independently.
 
 ## Reverify
 
@@ -135,8 +167,7 @@ source offsets. The view protects adjacent `q#...#` delimiters
 through complete multiline quotes and keeps `#` after a sigiled variable as
 a comment marker.
 The exact focused suite is `prove -Iperl t/multiline_helper_pattern_validation.t`.
-Generated separator placement is owned by `.34.1.2`, and CR-only comments
-by `.34.2`.
+See `.34.1.2` for generated separators and `.34.2` for lone CR.
 
 The adjacent same-line slash test still expected null on a Default rule miss
 even though that case authors `E { return("/") }`. The committed parser and
@@ -172,7 +203,7 @@ separators for actions and lifecycle blocks on LF and CRLF, including live
 and emitted execution. Source-comment classification remains with
 SPEC-LANGUAGE-SELF-CONTAINMENT .1.3.3.0.7.3.
 
-CR-only comment handling remains `.34.2` work.
+The `.34.2` section above covers standalone CR.
 
 ## Comments in attached Perl control bodies
 

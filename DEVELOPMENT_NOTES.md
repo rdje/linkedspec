@@ -10,6 +10,20 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-14 — Preserve the authored break and end the host comment
+
+The splitter previously left CR inside a line comment. Ending the comment
+in the DSL alone still lets generated Perl swallow the next statement.
+Use the lexical modes again after lowering to replace only a terminating
+standalone CR. Mask the comment in the validation view so a real closer
+later in the same LF-delimited fragment remains visible. Preserve raw
+hash quotes and the original source for diagnostics.
+
+The same comment breaks all five peer commands on LF and CR. Independently,
+Perl validation accepts a parenthesis in place of a brace because the
+fragment scanner counts depth. See the exact controls in
+`docs/knowledge/perl-comment-newline-lowering-drift.md` and .34.3/.34.4.
+
 ## 2026-12-14 — Preserve bare selector provenance
 
 Both bare parsers previously consumed only positional indices. Share the

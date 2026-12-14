@@ -475,23 +475,23 @@ sub _split_trailing_perl_comment {
   my ($statement) = @_;
   $statement =~ s/\A\s+|\s+\z//g;
   return $statement
- }, 1);
+ });
  return ($source, '') unless defined($start) && substr($view, $start) !~ /[\r\n]/;
  my $code = substr($view, 0, $start);
  $code =~ s/[ \t]+\z//;
  return ($code, substr($source, length($code)))
 }
 
-sub _perl_hash_token_end {
+sub _perl_token_end {
  my ($source, $offset) = @_;
- return $offset + 1 if $offset && substr($source, $offset - 1, 1) eq '$';
+ return $offset + 1 if $offset && substr($source, $offset - 1, 2) eq '$#';
  _require_method_expr_pkg();
  my $end = LinkedSpec::ActionIR::MethodExpr::_host_quote_end($source, $offset, 1);
  return defined($end) && $end <= length($source) ? $end : undef
 }
 
 sub _scan_action_ir_statements {
- my ($code, $trim_action_ir_value, $recognize_host_hash_tokens) = @_;
+ my ($code, $trim_action_ir_value, $comment_breaks) = @_;
  _require_statement_split_mode_pkg();
  my $state = _build_initial_state($code // '');
  my @statements;
@@ -501,7 +501,8 @@ sub _scan_action_ir_statements {
  for (my $idx = 0; $idx < @chars; ++$idx) {
   my $char = $chars[$idx];
   $state->{next_position} = $idx + 1;
-  if (LinkedSpec::ActionIR::StatementSplit::Mode::consume_line_comment($state, $char)) {
+  if (LinkedSpec::ActionIR::StatementSplit::Mode::consume_line_comment($state, $char, $chars[$idx + 1])) {
+   push @$comment_breaks, $idx if $comment_breaks && $char eq "\r" && !$state->{in_line_comment};
    _consume_top_level_line_break($state, $char, \@statements, $trim_action_ir_value)
     unless $state->{in_line_comment};
    next;
@@ -531,8 +532,10 @@ sub _scan_action_ir_statements {
   }
   if (LinkedSpec::ActionIR::StatementSplit::Mode::maybe_enter_double_quote($state, $char)) { next; }
   if (LinkedSpec::ActionIR::StatementSplit::Mode::maybe_enter_backtick_quote($state, $char)) { next; }
-  if ($recognize_host_hash_tokens && $char eq '#') {
-   my $end = _perl_hash_token_end($code, $idx);
+  # A raw hash quote can itself contain a CR. In the host emission pass
+  # also skip complete braced quotes so their hashes stay literal.
+  if ($char eq '#' || ($comment_breaks && $char eq '{')) {
+   my $end = _perl_token_end($code, $idx);
    if (defined $end) {
     $state->{statement} .= substr($code, $idx, $end - $idx);
     $idx = $end - 1;
@@ -581,6 +584,17 @@ sub _scan_action_ir_statements {
   });
  }
  return (\@statements, $state->{in_line_comment} ? $comment_start : undef)
+}
+
+# Perl ends a line comment only at LF. Rewrite just the lone CRs that ended
+# comments in lowered code. Never alter the original text or its source frames.
+sub _perl_comment_newlines {
+ my ($code) = @_;
+ local $_source_statement_recorder;
+ my @breaks;
+ _scan_action_ir_statements($code, sub { return undef }, \@breaks);
+ substr($code, $_, 1, "\n") for @breaks;
+ return $code
 }
 
 1;

@@ -90,6 +90,26 @@ subtest 'arguments and callback errors retain existing behavior' => sub {
     is($calls,1,'throwing callback called once');
 };
 
+subtest 'comment terminators preserve decoded source frames' => sub {
+    my $first = 'name="λ" # ignored; )';
+    my $last = 'return(name)';
+    for my $eol ("\r", "\n", "\r\n") {
+        my $action = $first . $eol . $last;
+        my $result = framed($split, $action);
+        is_deeply($result->{statements}, [$first, $last], 'a comment ends at a physical break');
+        is_deeply($result->{source_frames}, [
+            {source=>$action,raw=>$first,source_span=>{start=>0,end=>length($first)}},
+            {source=>$action,raw=>$last,source_span=>{start=>length($first.$eol),end=>length($action)}},
+        ], 'original text and character offsets survive');
+    }
+    for my $payload ("\"a#\rb\"", "/a#\rb/", "q#a\rb#", "q{a#\rb}") {
+        my $call = "set(name, $payload)";
+        my $result = framed($split, "$call # note\r$last");
+        is_deeply($result->{statements}, ["$call # note", $last], 'payload CR stays literal');
+    }
+    is_deeply(framed($split, "$last # eof")->{statements}, ["$last # eof"], 'EOF ends the comment');
+};
+
 subtest 'empty canonical inputs remain empty' => sub {
     for my $input (undef,''," \t\r\n;;") {
         my $result=framed($split,$input);

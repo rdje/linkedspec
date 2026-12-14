@@ -861,13 +861,20 @@ sub _rewrite_action_code_with_diagnostics {
     unresolved_helper_count => $result_diag->{unresolved_helper_count} || 0,
    },
   );
-  return ($rewritten, $result_diag)
+  return (_perl_comment_newlines($rewritten), $result_diag)
  }) })
 }
 
 # These helpers follow the original implementation so native callback errors
 # retain their existing source lines. The apply call's lexical block fetches
 # once and releases an opaque selected callable before the next pipeline phase.
+sub _perl_comment_newlines {
+ my ($code) = @_;
+ return $code unless defined($code) && !ref($code) && index($code, '#') >= 0 && $code =~ /\r(?!\n)/;
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::StatementSplit::Core');
+ return LinkedSpec::ActionIR::StatementSplit::Core::_perl_comment_newlines($code)
+}
+
 sub _with_pipeline_emission_scopes {
  my ($work) = @_;
  return LinkedSpec::ActionIR::SourceEmissions::_with_emission_producers([], sub {

@@ -1,6 +1,6 @@
 ---
 id: perl-newline-statement-separator-coverage-gap
-title: "Historical Perl newline assignment gap resolved; comment coverage remains incomplete"
+title: "Perl newline assignments and line comment boundaries"
 answers:
   - "do all newline separated ActionIR statements currently lower in Perl"
   - "why do newline separated capture helper assignments fail in Perl"
@@ -48,7 +48,9 @@ source mechanisms, and repair ownership `.34.1`/`.34.2`; the authored separator 
 
 The December 11 repair under `.34.1.2` keeps trailing scalar assignment comments
 after the generated Perl separator on LF and CRLF. Follow the comment-lowering
-card above for the attached-body and helper repairs and the remaining CR-only gap.
+card above for the attached-body and helper repairs. On December 14, `.34.2`
+verified live and emitted Perl with standalone CR comment boundaries.
+Peer action comments remain under `.34.3`.
 
 ## Links
 

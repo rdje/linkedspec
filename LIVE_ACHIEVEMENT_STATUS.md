@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.34.1.5 preserves named bare child selectors in Dart and Julia. Malformed selectors and indexed bare AND calls reject even with general source validation disabled. Public signoff remains with .34.1.
+SESSION-STARTUP-READING.34.2 fixes Perl CR comment termination in live and emitted handlers. Peer commands still fail the LF and CR inline comment example. .34.3 owns those failures, .34.4 owns mismatched Perl closers.
 
 ## Next Action
 
-SESSION-STARTUP-READING.34.2 owns standalone CR line-comment termination and Perl host emission.
+SESSION-STARTUP-READING.34.3 owns action line comments in Rust, Dart, Julia and Lua.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.34.2 — Perl preserves returns after standalone CR comments.
 - SESSION-STARTUP-READING.34.1.5 — Dart and Julia retain named bare selectors through emission and semantic lookup.
 - SESSION-STARTUP-READING.34.1.4 — Tight and spaced comments after bare children preserve dispatch.
 - REPO-HYGIENE.37 — Rust and mixed output cleanup passed its liveness, allocation and CLI checks.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.34.2 owns standalone CR line-comment termination and Per
 - SESSION-STARTUP-READING.55.3.2 — Perl typed lowering releases temporary callbacks on success and failure.
 - SESSION-STARTUP-READING.55.3.3 — Shared CLI example checks exact decimal strings on six runtime variants.
 - SESSION-STARTUP-READING.55.3.1 — Perl compiles and formats full decimal literals at the binary64 ends.
-- SESSION-STARTUP-READING.56.3.3 — Lua 5.4 and LuaJIT reject audited reference helper names in function declarations.
 
 ## History
 

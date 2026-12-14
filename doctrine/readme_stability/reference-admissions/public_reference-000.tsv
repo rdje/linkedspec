@@ -19,7 +19,7 @@ docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE
 docs/linkedspec-book/src/development/regression-fixtures.md	SESSION-STARTUP-READING.26.4	a274b537b1576e6c501442c1d8b62b341ffd906f3acedb6ef9c82818cab829dd
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	SESSION-STARTUP-READING.34.1.5	e99f8a7e745bf780bb5d89dceb3e640582c475b98c9ddf9b83315b9e5b5d464c
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
-docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	SESSION-STARTUP-READING.34.1.7	c968618c777a63cea39e5620ced2c96a0785be01bd1d968b67ac8d0ec597e114
+docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	SESSION-STARTUP-READING.34.2	f8937d8276b01cd40070591d8f9b3908b99fdcee132c0867a286e4e2040d6326
 docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	JULIA-STARTUP-READING.2.16.11.3.1	6c52e3da3f1f58a419cce966c5c8b32ad48353806a220f29954d6c1636686c19
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	SUPPORTING-SOURCE-READING.2.12.4	1806d719f88a862781082dc0ebb9c20e58f1492cee56bc3be2dcd31d60e001d4

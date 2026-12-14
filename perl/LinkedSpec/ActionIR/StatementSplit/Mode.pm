@@ -19,10 +19,11 @@ sub _trim_context_suffix {
 }
 
 sub consume_line_comment {
- my ($state, $char) = @_;
+ my ($state, $char, $next) = @_;
  return 0 unless $state->{in_line_comment};
  $state->{statement} .= $char;
- if ($char eq "\n") {
+ # Keep CRLF together. A standalone CR ends the comment on its own.
+ if ($char eq "\n" || ($char eq "\r" && ($next // '') ne "\n")) {
   $state->{in_line_comment} = 0;
  }
  return 1

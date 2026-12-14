@@ -237,8 +237,8 @@ Top:: I {
 Next: /x/
 ```
 
-The rule returns `"literal # )"`. On LF and CRLF, the comment inside the
-attached body ends before the following `return`. Perl inserts the assignment
+The rule returns `"literal # )"`. On LF, CRLF and a standalone CR, the
+comment inside the attached body ends before the following `return`. Perl inserts the assignment
 separator before the comment and keeps generated branch-closing braces
 outside the comment.
 
@@ -261,9 +261,21 @@ Top:: I {
 
 In the first form Perl supplies the separator immediately after the call.
 A semicolon inside the comment has no effect. Two calls on the same line
-still need a separator between them. Use LF or CRLF for commented lines.
-CR-only comments can absorb the following statement. The portability
-diagnostic can still classify a commented statement as raw Perl.
+still need a separator between them.
+
+In the Perl reference, a lone carriage return inside the action ends the
+comment. For example, put a single CR between `name="ok" # note` and
+`return(name)`. The result is `"ok"` whether the assignment ends with an
+explicit semicolon or relies on the line break. Generated Perl uses LF
+at that comment boundary. Literal carriage returns inside strings and
+regex patterns keep their original value.
+
+For code shared across runtimes, keep comments out of action bodies for
+now. With the assignment above, both LF and CR after the comment currently
+cause compilation errors in Rust and Lua and invocation errors in Dart and
+Julia. The comment-free assignment and return work with CR on all six
+primary commands. The portability diagnostic can still classify a
+commented statement as raw Perl.
 
 The lowering pipeline retains the canonical contract ID while deciding whether a newline
 boundary needs host syntax. This matters for marker-style `switch`: its Perl representation is
