@@ -6,7 +6,7 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.34.1.7 places the generated Perl separator before a helper’s trailing comment.
+REPO-HYGIENE.37 retired idle local outputs and verified the rebuilt Rust target offline.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ SESSION-STARTUP-READING.34.1.4 owns comments after complete bare members in the 
 
 ## Recent Completions
 
+- REPO-HYGIENE.37 — Rust and mixed output cleanup passed its liveness, allocation and CLI checks.
 - SESSION-STARTUP-READING.34.1.7 — Perl executes commented helpers with LF and CRLF.
 - SESSION-STARTUP-READING.34.1.6 — Perl ends comments before the next attached-branch statement or generated brace.
 - SESSION-STARTUP-READING.34.1.2 — Perl places the generated scalar assignment separator before the trailing comment.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.34.1.4 owns comments after complete bare members in the 
 - SESSION-STARTUP-READING.56.3.3 — Lua 5.4 and LuaJIT reject audited reference helper names in function declarations.
 - SESSION-STARTUP-READING.56.3.2 — Julia reserves the reference helper names in parsed and restored user function declarations.
 - SESSION-STARTUP-READING.56.3.1 — Dart rejects the reference's compatibility and lowering spellings in user function declarations.
-- SESSION-STARTUP-READING.56.2 — Rust rejects reserved helper names in function declarations before body compilation.
 
 ## History
 

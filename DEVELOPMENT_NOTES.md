@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-14 — verify a Rust replacement after allocation changes
+
+The old Rust target stayed in quarantine when the replacement’s allocated
+block count changed. The original aggregate could not distinguish individual
+files. The recheck preserved that observation, reran the six tests and CLI
+examples and compared SHA-256 payloads before and after disposal. The current
+Rust and archived executables still work. Nested Git checkouts, package stores,
+active or uncertain scratch and historical reader inputs remain protected.
+See `docs/checkpoints/REPO-HYGIENE.37/` for the one-shot guards.
+
 ## 2026-12-14 — separate the helper span from the statement boundary
 
 The raw statement includes the trailing comment. Its helper scanner event

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.37",
+  "claims": [
+    {
+      "name": "december-fourteen-local-disposition",
+      "statement": "The selected files accounted for a net reduction of 30,708,559,872 allocated bytes after replacing the Rust target and retiring 10,626 other files.",
+      "scope": "LinkedSpec at cdb5c9299. Unique file blocks in rust/target and the reviewed ignored output set only. Directory metadata, new inspection logs and changes to free space on the shared volume are outside the measurement.",
+      "rederive": {
+        "status": "checked",
+        "command": "At the activation boundary use bash tools/run_python_project_data.sh with docs/checkpoints/REPO-HYGIENE.37/rust_cleanup.py in control, prepare, build, recheck and dispose order. Inspect each result before proceeding. Run the sibling outputs.py with --check-held-file before --apply-plan and the reviewed digest. Both are dated one-shot recipes. Check the current target with gdu -x -B1 -s rust/target.",
+        "granularity": "Per-inode Rust census, independent GNU du and per-path stat of single-link files in the mixed directory. Compare every selected path for absence and verify the replacement and retained CLI hashes.",
+        "result": "Rust went from 23,541,825,536 to 1,991,520,256 bytes with no outside links. Plan d5affde6b7ae158e2f91538f1ea5596dadd4df1235d59801fd2cd7c79e1b3f8d matched the independent stat total of 9,158,254,592 bytes. It selected 1,663 compiler files, 1,492 logs, one receipt-verified estimate and 7,470 files in 83 obsolete renders. All selected files and the old target are absent. Five executables kept their hashes and ran successfully."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Counting Cargo filenames gives unique allocation, or a busy or changed target can pass the idle cleanup guard.",
+        "oracle": "Use a two-name hard link, held files, symlink and repository-marker controls, independent stat and du, and compare the replacement before and after disposal.",
+        "red_control": "Cargo counted two names for one control inode. Held targets and a held compiler file were refused, as were the link and nested repository controls. The first disposition refused a replacement allocation change from 2,007,171,072 to 1,991,520,256 bytes. The old target remained intact. A fresh six-test rerun and CLI probes passed between stable payload hashes and stat checks before disposal. The initial aggregate cannot identify every historical per-file difference."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "The guards, selection rules, source inputs and regeneration commands remain. Removed payloads, original allocation, historical per-file metadata and live process state cannot be replayed. Keep historical fixture inputs pending reader reconstruction."
+      }
+    }
+  ]
+}

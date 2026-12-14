@@ -6,7 +6,7 @@
 - Status: `active` / .24.1/.24.2 complete; remaining checker/residue work scheduled
 - Roadmap lane: `Overall roadmap — repository maintenance`
 - Created: `2026-06-16`
-- Last updated: `2026-12-10`
+- Last updated: `2026-12-14`
 - Owner: repo-local workflow
 
 ## Goal
@@ -32,7 +32,19 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.36`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.37`.
+
+- ID: `REPO-HYGIENE.37`
+  Status: `done`
+  Activation commit: `cdb5c9299114ed671c6f60743913eb8fc8582fbd`.
+  Goal: Reclaim idle Rust and mixed local output without losing sources or crossing repositories.
+  Acceptance: Check ownership, liveness, independent allocation, offline rebuild, CLI and residue.
+  Verification tier: `focused`
+  Focused checks: Cargo, CLI, guards, book.
+  Canonical trigger: Final clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.37.json`
+  Verification: Offline tests and CLI pass. Allocation drift blocked first disposal. Recheck, stable hashes, idle guards, residue and book pass. Preserve nested repositories and .26 readers.
+  Commit: `REPO-HYGIENE.37: reclaim idle Rust and review outputs`.
 
 - ID: `REPO-HYGIENE.36`
   Status: `done`

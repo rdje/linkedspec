@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-14 — reclaim idle local build and review outputs
+
+`REPO-HYGIENE.37` replaced the Rust target after a locked offline build,
+then removed obsolete compiler files, logs, renders and one outgoing estimate.
+The CLI examples, archived consumer checks, removal census and book pass.
+See `docs/claims/REPO-HYGIENE.37.json` for accounting and replay limits.
+
 ## 2026-12-14 — preserve Perl helper separators before comments
 
 `SESSION-STARTUP-READING.34.1.7` lets a complete helper call end at a

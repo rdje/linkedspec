@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `d2e925a4fc0a7634110914442dd616d4b3d1abf9` — clean activation for SESSION-STARTUP-READING.34.1.7.
-- latest_completed_leaf: `SESSION-STARTUP-READING.34.1.7`, subject `SESSION-STARTUP-READING.34.1.7: preserve Perl helper separators before comments`.
+- activation_commit: `cdb5c9299114ed671c6f60743913eb8fc8582fbd` — clean activation for REPO-HYGIENE.37.
+- latest_completed_leaf: `REPO-HYGIENE.37`, subject `REPO-HYGIENE.37: reclaim idle Rust and review outputs`.
 - active_work_unit: `SESSION-STARTUP-READING.34.1.4` owns comments after complete bare members in the native regex-slot lexers.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Split .34.1.4 by runtime and compare Child#=/z/ against a separate comment and a genuine slot. Start with Rust, then Dart, Julia and Lua. .34.1.5 follows.
@@ -25,7 +25,7 @@
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: The task evidence collection is near its byte limit. Use the canonical card for detail and the indexed reader for exact archived narratives. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4909 matches `668695729:DEVELOPMENT_NOTES.md` lines 236–457 and the indexed reader byte for byte. Earlier rollovers remain in Git.
-- cleanup: REPO-HYGIENE.36 records the December 10 cleanup in `docs/ARTIFACT_CLEANUP.md`. .26 retains historical reader replay.
+- cleanup: REPO-HYGIENE.37 records December 14 disposal in `docs/ARTIFACT_CLEANUP.md`. Preserve nested repositories, archived consumers and historical .26 inputs.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

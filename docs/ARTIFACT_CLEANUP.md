@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-12-10T10:24:22Z
-- Summary: REPO-HYGIENE.36 removed 17 superseded mdBook renders, totaling 462,663,680 allocated file bytes. See `docs/claims/REPO-HYGIENE.36.json`.
+- Date: 2026-12-14T19:37:40Z
+- Summary: REPO-HYGIENE.37 reduced allocated files by 30,708,559,872 bytes by rebuilding the Rust target offline and removing idle logs, compiler intermediates, old book renders and one outgoing estimate. See `docs/claims/REPO-HYGIENE.37.json`.
