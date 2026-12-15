@@ -20,7 +20,7 @@ fn regex_assignments_leave_following_statement_separators() {
                     let block =
                         parse(&source).unwrap_or_else(|error| panic!("{source:?}: {error}"));
                     assert_eq!(block.statements.len(), 2, "{source:?}");
-                    let Expr::AssignScalar { name, value } = &block.statements[0].expr else {
+                    let Expr::AssignScalar { name, value, .. } = &block.statements[0].expr else {
                         panic!("expected regex assignment in {source:?}");
                     };
                     assert_eq!(name, "rx");
@@ -30,7 +30,7 @@ fn regex_assignments_leave_following_statement_separators() {
                             pattern: format!("{prefix}{pattern}"),
                         },
                     );
-                    let Expr::AssignScalar { name, value } = &block.statements[1].expr else {
+                    let Expr::AssignScalar { name, value, .. } = &block.statements[1].expr else {
                         panic!("expected the following assignment in {source:?}");
                     };
                     assert_eq!(name, "out");

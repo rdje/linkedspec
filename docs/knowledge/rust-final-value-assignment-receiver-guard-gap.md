@@ -9,10 +9,10 @@ answers:
   - "why does the Rust receiver guard point at a comment or a skipped assignment"
   - "why did a Rust receiver write in a called codeblock have a zero span"
 date: 2026-12-15
-status: .58.1 focused dispatch repair. .58.4 owns site selection, .58.2 and .58.3 broader proof.
+status: .58.1 focused dispatch repair. .58.4 owns assignment sites, .58.5 call sites, .58.2 and .58.3 broader proof.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.19 compares six exact fixtures through the verified Rust primary CLI and Perl Get at clean activation acbadc0fce4abdc03585c0fd26c9a1f7545958e2. Rust accepts final scalar/nested writes to the active tree receiver; Perl rejects both with receiver_mutation_reentrant. Nonfinal and explicit-return controls reject on both, while unrelated final assignment agrees. Complete engine reading locates the final-assignment bypass around eval_expr's guard."
-reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed same_spelling_function_parameter_is_a_distinct_binding_identity"
+reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed receiver_write_spans_follow_the_executed_assignment same_spelling_function_parameter_is_a_distinct_binding_identity"
 ---
 
 # Final value-block writes
@@ -36,12 +36,12 @@ uses the immediate callback's sites.
 
 ## Repeated target diagnostics
 
-SESSION-STARTUP-READING.58.4 owns an independent source-location defect.
-Use `execute_action` and `diagnostic` in the Rust map_leaves_mutation_contract
-test with `tree = [1]; tree.map_leaves!() { PREFIXtree = 2 }`.
+SESSION-STARTUP-READING.58.4 owns the scalar and append location repair.
+Use the Rust `receiver_write_spans_follow_the_executed_assignment` test
+with `tree = [1]; tree.map_leaves!() { PREFIXtree = 2 }`.
 Substitute each prefix below, decoding LF. The write is rejected but
-`receiver_mutation_write_sites` keeps the first matching spelling per
-attempt, even in comments, regexes and inactive branches.
+before the repair `receiver_mutation_write_sites` kept the first matching
+spelling per attempt, even in comments, regexes and inactive branches.
 
 | Prefix | Reported start | Executed start |
 | --- | ---: | ---: |
@@ -49,8 +49,27 @@ attempt, even in comments, regexes and inactive branches.
 | `if(false) { tree = 1 }; ` | 45 | 57 |
 | `flag = matches("tree =", /tree =/); ` | 59 | 69 |
 
-Use the executed target in the original action's Unicode coordinates.
-Keep the binding guard independent of source lookup.
+The Rust ActionIR parser now records the target range on each authored
+`AssignScalar` and `AssignArrayAppend` expression. The runtime guard uses
+the executed expression's range in the enclosing action's Unicode
+coordinates after resolving the active binding. Old compiled data with
+missing target spans still uses the previous lookup.
+
+At activation `9f385ef63`, the comment fixture failed at `[35,39)` instead
+of `[50,54)`. After the repair the focused command above passes eight
+private guard tests and four public tests. It checks native and restored
+locations for comments, regexes, skipped branches and return operands,
+including Unicode before the target, plus rejection before operand effects,
+shadowing, rollback and retry. The core regex and symbol statement-boundary
+tests and mdBook rendering pass. See `.58.2` for legacy and generated-route
+verification, and `.58.3` for canonical closeout.
+
+The legacy lookup also affects `set(tree, 2)` after a skipped
+`if(false) { set(tree, 1) }` and `tree.push_back(2)` after a skipped
+`if(false) { tree.push_back(1) }` in the same `[1]` callback. The native
+probe reports starts of 45 for both. The executed starts are 61 and 66.
+SESSION-STARTUP-READING.58.5 owns these call-site repairs with the same
+guard order, binding identity and operation-specific span widths.
 
 # September reproduction
 

@@ -491,6 +491,7 @@ Child:: I { span = hash("source_id", "input", "start", 0, "end", 1, "provenance"
             Stmt {
                 expr: Expr::AssignScalar {
                     name: "tx".to_owned(),
+                    target_span: None,
                     value: Box::new(Expr::RecognitionCheckpoint),
                 },
             },

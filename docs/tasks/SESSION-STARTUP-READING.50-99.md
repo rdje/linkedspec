@@ -619,7 +619,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Enforce the active receiver-write guard on final value-block assignments in Rust.
   Dependencies: prerequisite .3/.4/.5; coordinate existing mutation and write-vivification authority.
-  Children: `.58.1`, `.58.4`, `.58.2`, `.58.3`
+  Children: `.58.1`, `.58.4`, `.58.5`, `.58.2`, `.58.3`
   Acceptance: Final and nonfinal placement must not alter same-receiver rejection or pre-evaluation ordering.
     Preserve unrelated bindings, scoped callback values, detached results and post-commit continuation.
 - ID: `SESSION-STARTUP-READING.58.1`
@@ -632,23 +632,26 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact assertions.
   Verification: RED then GREEN. See rust-final-value-assignment-receiver-guard-gap.md.
   Commit: `SESSION-STARTUP-READING.58.1: guard final Rust callback assignments`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — linkedspec-rust accepted final tree = {} and tree["x"] = value. P1 called cb = {|x| tree = x } reported 0 instead of 28 after dispatch repair.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — engine.rs:10385 eval_block_final_expr bypassed eval_expr. runtime.rs:2049 only knew callback sites.
-  - [x] **FIX** — Reuse guarded evaluation, preserve checkpoint rejection and locate deeper codeblock writes in their bodies.
-  - [x] **ADDRESSED (verified)** — cargo test receiver_mutation_final and final_writes_follow_ PASS including offset 28, effect order, rollback and retry.
-  - [x] **NO REGRESSION** — Nonfinal, return, append, legacy hash, nested and local binding controls pass.
-  - [x] **LOCKSTEP** — CLI twins, book, Knowledge and roadmap. Repeated sites and broader proof below.
+  Exact checklist: `9f385ef63:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .58.1.
 
 - ID: `SESSION-STARTUP-READING.58.4`
+  Status: `done`
+  Goal: Locate the executed Rust guarded assignment or append in Unicode coordinates.
+  Verification tier: `focused`
+  Focused checks: Guard, statement boundaries, JSON restore, book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact assertions.
+  Verification: RED/GREEN and ownership in rust-final-value-assignment-receiver-guard-gap.md.
+  Commit: `SESSION-STARTUP-READING.58.4: locate guarded Rust assignments`.
+- ID: `SESSION-STARTUP-READING.58.5`
   Status: `pending`
-  Goal: P2. Correct Rust reentrant write spans. In tree = [1]; tree.map_leaves!() { if(false) { tree = 1 }; tree = 2 } the guarded assignment points at 45, not 57. Comments and regex text also steal the span.
-  Acceptance: Preserve rejection and identify the executed site with Unicode locations. See rust-final-value-assignment-receiver-guard-gap.md.
+  Goal: P2. Locate executed Rust mutating calls, including repeated `set` and `push_back`.
+  Acceptance: Exact Unicode spans and existing guard semantics. See .58.4 card for repro.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2`
   Status: `pending`
   Goal: Close final-write guard coverage across supported carriers and related callback routes.
-  Dependencies: .58.1 and .58.4.
+  Dependencies: .58.1, .58.4 and .58.5.
   Acceptance: Run the repaired cases through native/serde/generated-plan/emitted/independently compiled Rust;
     verify source spans and expression-effect ordering rather than accepting generic CLI failure as proof.
     Inspect remaining backends with equivalent bounded controls; own and repair additional measured gaps.

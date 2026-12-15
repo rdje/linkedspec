@@ -324,10 +324,22 @@ pub enum Expr {
     RecognitionRollback { token: String },
     /// A scalar assignment operator: `name = value`
     #[serde(rename = "assign_scalar")]
-    AssignScalar { name: String, value: Box<Expr> },
+    AssignScalar {
+        name: String,
+        value: Box<Expr>,
+        /// Half-open Unicode-scalar span of the authored target.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        target_span: Option<ExpressionSpan>,
+    },
     /// An array append operator: `items += value`
     #[serde(rename = "assign_array_append")]
-    AssignArrayAppend { name: String, value: Box<Expr> },
+    AssignArrayAppend {
+        name: String,
+        value: Box<Expr>,
+        /// Half-open Unicode-scalar span of the authored target.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        target_span: Option<ExpressionSpan>,
+    },
     /// A hash-index assignment operator: `meta["key"] = value`
     #[serde(rename = "assign_hash_index")]
     AssignHashIndex {
@@ -704,8 +716,8 @@ impl std::fmt::Display for Expr {
             }
             Expr::RecognitionCommit { token } => write!(f, "recognition_commit({token})"),
             Expr::RecognitionRollback { token } => write!(f, "recognition_rollback({token})"),
-            Expr::AssignScalar { name, value } => write!(f, "{name} = {value}"),
-            Expr::AssignArrayAppend { name, value } => write!(f, "{name} += {value}"),
+            Expr::AssignScalar { name, value, .. } => write!(f, "{name} = {value}"),
+            Expr::AssignArrayAppend { name, value, .. } => write!(f, "{name} += {value}"),
             Expr::AssignHashIndex { name, key, value } => write!(f, "{name}[{key}] = {value}"),
             Expr::AssignNestedAccess { source, .. } => f.write_str(source),
             Expr::ReceiverMutationChain { source, .. } => f.write_str(source),
@@ -2579,7 +2591,12 @@ impl<'a> Parser<'a> {
             return Ok(None);
         }
         let value = self.parse_expr()?;
+        let target_start = self.character_offset(start);
         Ok(Some(Expr::AssignArrayAppend {
+            target_span: Some(ExpressionSpan {
+                start: target_start,
+                end: target_start + name.chars().count(),
+            }),
             name,
             value: Box::new(value),
         }))
@@ -2688,7 +2705,12 @@ impl<'a> Parser<'a> {
                 options,
             }));
         }
+        let target_start = self.character_offset(start);
         Ok(Some(Expr::AssignScalar {
+            target_span: Some(ExpressionSpan {
+                start: target_start,
+                end: target_start + name.chars().count(),
+            }),
             name,
             value: Box::new(value),
         }))
@@ -4426,7 +4448,7 @@ mod tests {
         let block = CodeBlock::parse(code).unwrap();
         assert_eq!(block.statements.len(), 2);
         match &block.statements[0].expr {
-            Expr::AssignScalar { name, value } => {
+            Expr::AssignScalar { name, value, .. } => {
                 assert_eq!(name, "name");
                 match value.as_ref() {
                     Expr::Call { name, args } => {
@@ -4446,7 +4468,7 @@ mod tests {
         let block = CodeBlock::parse(code).unwrap();
         assert_eq!(block.statements.len(), 2);
         match &block.statements[0].expr {
-            Expr::AssignArrayAppend { name, value } => {
+            Expr::AssignArrayAppend { name, value, .. } => {
                 assert_eq!(name, "items");
                 match value.as_ref() {
                     Expr::Call { name, args } => {
@@ -4508,7 +4530,7 @@ mod tests {
         let block = CodeBlock::parse(code).unwrap();
         assert_eq!(block.statements.len(), 2);
         match &block.statements[0].expr {
-            Expr::AssignArrayAppend { name, value } => {
+            Expr::AssignArrayAppend { name, value, .. } => {
                 assert_eq!(name, "items");
                 assert!(matches!(value.as_ref(), Expr::Variable { name } if name == "value"));
             }
@@ -4655,7 +4677,7 @@ mod tests {
         let block = CodeBlock::parse(code).unwrap();
         assert_eq!(block.statements.len(), 2);
         match &block.statements[0].expr {
-            Expr::AssignArrayAppend { name, value } => {
+            Expr::AssignArrayAppend { name, value, .. } => {
                 assert_eq!(name, "items");
                 assert!(matches!(value.as_ref(), Expr::ArrayLiteral { items } if items.len() == 1));
             }
@@ -4687,7 +4709,7 @@ mod tests {
         let block = CodeBlock::parse(code).unwrap();
         assert_eq!(block.statements.len(), 4);
         match &block.statements[0].expr {
-            Expr::AssignScalar { name, value } => {
+            Expr::AssignScalar { name, value, .. } => {
                 assert_eq!(name, "name");
                 assert!(
                     matches!(value.as_ref(), Expr::HashLiteral { entries } if entries.len() == 1)
@@ -4739,7 +4761,7 @@ mod tests {
         let block = CodeBlock::parse(code).unwrap();
         assert_eq!(block.statements.len(), 2);
         match &block.statements[0].expr {
-            Expr::AssignScalar { name, value } => {
+            Expr::AssignScalar { name, value, .. } => {
                 assert_eq!(name, "name");
                 assert!(matches!(value.as_ref(), Expr::ArrayLiteral { items } if items.len() == 1));
             }
@@ -4993,7 +5015,7 @@ mod tests {
         let code = "flag = true";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::AssignScalar { name, value } => {
+            Expr::AssignScalar { name, value, .. } => {
                 assert_eq!(name, "flag");
                 match value.as_ref() {
                     Expr::BooleanLiteral { value } => assert!(*value),
@@ -5189,7 +5211,7 @@ mod tests {
         let block = CodeBlock::parse(r#"result = document["items"][0] = "value""#).unwrap();
         assert!(matches!(
             &block.statements[0].expr,
-            Expr::AssignScalar { name, value }
+            Expr::AssignScalar { name, value, .. }
                 if name == "result"
                     && matches!(value.as_ref(), Expr::AssignNestedAccess { base, segments, .. }
                         if base == "document" && segments.len() == 2)
@@ -5898,7 +5920,7 @@ return(copy(results));"#;
                             }
                         }
                         match args[4].value() {
-                            Expr::AssignArrayAppend { name, value } => {
+                            Expr::AssignArrayAppend { name, value, .. } => {
                                 assert_eq!(name, "items");
                                 assert!(
                                     matches!(value.as_ref(), Expr::Variable { name } if name == "value")

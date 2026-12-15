@@ -81,7 +81,7 @@ fn authored_form_lowers_once_to_a_dedicated_non_eager_node_and_rejects_static_dr
         .preamble
         .as_ref()
         .expect("Top I block");
-    let Expr::AssignScalar { name, value } = &block.statements[0].expr else {
+    let Expr::AssignScalar { name, value, .. } = &block.statements[0].expr else {
         panic!("recursive observation must remain one scalar assignment");
     };
     assert_eq!(name, "value");

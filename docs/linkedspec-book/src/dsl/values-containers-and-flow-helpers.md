@@ -1192,10 +1192,18 @@ from the callback with `return({})`. On input `xhello` the example
 then returns `[{"a":{}},{"a":{}}]`. Assigning the object to a separate
 binding with `other = {}` as the final expression gives the same result.
 
-The Rust CLI reports an invocation failure. The runtime diagnostic
-names the binding and attempted operation. Its location can point to
-an earlier occurrence of the target in a comment, pattern or skipped
-branch. The active binding remains protected in those cases.
+The Rust CLI reports an invocation failure. The runtime diagnostic names
+the binding and attempted operation. For scalar assignment and append,
+the diagnostic points to the target of the executed write. For example,
+with this action it highlights the final `tree`, at `[57, 61)` in the
+action text. These half-open offsets count Unicode scalar values.
+
+```text
+tree = [1]; tree.map_leaves!() { if(false) { tree = 1 }; tree = 2 }
+```
+
+For mutating helper and array-end method calls, an earlier skipped call
+can still supply the reported source location.
 
 The bang call returns a detached copy of the committed root. Consequently, mutating `updated` after this call does not mutate `tree` again:
 

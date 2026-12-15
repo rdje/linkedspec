@@ -5219,7 +5219,7 @@ impl Engine {
         rule_label: &str,
     ) -> Result<bool, String> {
         use linkedspec_core::expr::Expr;
-        let Expr::AssignScalar { name, value } = expr else {
+        let Expr::AssignScalar { name, value, .. } = expr else {
             return Ok(false);
         };
         if matches!(value.as_ref(), Expr::RecognitionCheckpoint) {
@@ -5240,7 +5240,7 @@ impl Engine {
         rule_label: &str,
     ) -> Result<bool, String> {
         use linkedspec_core::expr::Expr;
-        let Expr::AssignArrayAppend { name, value } = expr else {
+        let Expr::AssignArrayAppend { name, value, .. } = expr else {
             return Ok(false);
         };
         let _ = self.eval_array_append_expression(name, value, ctx, rule_label)?;
@@ -6001,8 +6001,12 @@ impl Engine {
 
     fn receiver_write_attempt(expr: &Expr) -> Option<(&str, String, Option<ExpressionSpan>)> {
         match expr {
-            Expr::AssignScalar { name, .. } => Some((name, "assign".to_string(), None)),
-            Expr::AssignArrayAppend { name, .. } => Some((name, "append".to_string(), None)),
+            Expr::AssignScalar {
+                name, target_span, ..
+            } => Some((name, "assign".to_string(), *target_span)),
+            Expr::AssignArrayAppend {
+                name, target_span, ..
+            } => Some((name, "append".to_string(), *target_span)),
             Expr::AssignHashIndex { name, .. } => Some((name, "nested_write".to_string(), None)),
             Expr::AssignNestedAccess {
                 source_span, base, ..
@@ -6054,6 +6058,9 @@ impl Engine {
             return Ok(());
         };
         let Some((binding, site_span)) = ctx.active_receiver_write(target, &attempt, |call| {
+            if explicit_span.is_some() {
+                return None;
+            }
             let literal = call.literal();
             Self::receiver_mutation_write_sites(
                 target,
@@ -6407,7 +6414,7 @@ impl Engine {
                 ctx.recognition_rollback(rule_label, token)?;
                 Ok(RuntimeValue::Undef)
             }
-            Expr::AssignScalar { name, value } => {
+            Expr::AssignScalar { name, value, .. } => {
                 if matches!(value.as_ref(), Expr::RecognitionCheckpoint) {
                     ctx.recognition_checkpoint(rule_label, name)?;
                     ctx.set_scalar(name, RuntimeValue::Undef);
@@ -6417,7 +6424,7 @@ impl Engine {
                 ctx.set_scalar(name, evaluated.clone());
                 Ok(evaluated)
             }
-            Expr::AssignArrayAppend { name, value } => {
+            Expr::AssignArrayAppend { name, value, .. } => {
                 self.eval_array_append_expression(name, value, ctx, rule_label)
             }
             Expr::AssignHashIndex { name, key, value } => {
@@ -13442,6 +13449,7 @@ mod tests {
             name: "items".into(),
             index: Box::new(Expr::AssignScalar {
                 name: "items".into(),
+                target_span: None,
                 value: Box::new(Expr::ArrayLiteral {
                     items: vec![Expr::StringLiteral {
                         value: "new".into(),

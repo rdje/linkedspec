@@ -38,7 +38,7 @@ fn compile_source(source: &str) -> CompiledSpec {
 fn assignment_value(source: &str) -> Expr {
     let block = CodeBlock::parse(&format!("value = {source}"))
         .unwrap_or_else(|error| panic!("parse expression {source:?}: {error}"));
-    let Expr::AssignScalar { name, value } = block.statements[0].expr.clone() else {
+    let Expr::AssignScalar { name, value, .. } = block.statements[0].expr.clone() else {
         panic!("expected scalar assignment for {source:?}");
     };
     assert_eq!(name, "value");

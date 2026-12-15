@@ -731,6 +731,7 @@ Child::AND
         let Expr::AssignScalar {
             name: checkpoint_name,
             value: checkpoint_value,
+            ..
         } = &block.statements[0].expr
         else {
             panic!("checkpoint must remain a dedicated scalar assignment");
@@ -744,6 +745,7 @@ Child::AND
         let Expr::AssignScalar {
             name: attempt_name,
             value: attempt_value,
+            ..
         } = &block.statements[1].expr
         else {
             panic!("attempt must remain a dedicated scalar assignment");

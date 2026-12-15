@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Preserve authored Rust assignment targets
+
+The parser records `target_span` on scalar assignment and append nodes.
+The runtime uses this range after resolving the active binding. A copied
+compiled AST retains it, and older serialized nodes without the field still
+load. The residual helper and method lookup defect is owned by .58.5.
+See docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
+
 ## 2026-12-15 — Share the guarded assignment path
 
 Use eval_expr for value-block results, retaining the rejection of

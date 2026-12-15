@@ -296,7 +296,7 @@ impl CallBuilder<'_, '_> {
         local_order: &mut usize,
         variables: &mut BTreeMap<String, Value>,
     ) -> Result<(), SemanticIndexError> {
-        if let Expr::AssignScalar { name, value } = expression {
+        if let Expr::AssignScalar { name, value, .. } = expression {
             let shape = infer_expr_shape(value, variables, self.function_shapes);
             variables.insert(name.clone(), shape.clone());
             let binding_order = self
@@ -1028,7 +1028,7 @@ fn function_return_shape(
         {
             return infer_expr_shape(argument.value(), &variables, function_shapes);
         }
-        if let Expr::AssignScalar { name, value } = &statement.expr {
+        if let Expr::AssignScalar { name, value, .. } = &statement.expr {
             variables.insert(
                 name.clone(),
                 infer_expr_shape(value, &variables, function_shapes),

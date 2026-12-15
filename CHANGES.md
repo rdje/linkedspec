@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Locate guarded Rust assignments
+
+Rust reports the target of an executed scalar assignment or append in
+a `map_leaves!` callback, including when a skipped branch, comment or
+regex contains the same spelling. Current compiled JSON carries the
+same location in Unicode scalar offsets.
+
 ## 2026-12-15 — Guard final Rust callback assignments
 
 Rust rejects a write to the active map_leaves! receiver even as

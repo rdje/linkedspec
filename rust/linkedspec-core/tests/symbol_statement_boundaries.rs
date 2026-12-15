@@ -37,7 +37,8 @@ fn non_slash_calls_preserve_newlines_and_callee_identity() {
                 match parse(&source) {
                     Ok(block) => {
                         assert_eq!(block.statements.len(), 2, "{source:?}");
-                        let Expr::AssignScalar { name, value } = &block.statements[0].expr else {
+                        let Expr::AssignScalar { name, value, .. } = &block.statements[0].expr
+                        else {
                             panic!("expected out assignment: {source:?}");
                         };
                         assert_eq!(name, "out");
@@ -46,13 +47,11 @@ fn non_slash_calls_preserve_newlines_and_callee_identity() {
                             continue;
                         }
                         assert_symbol(value, symbol);
-                        assert_eq!(
-                            block.statements[1].expr,
-                            Expr::AssignScalar {
-                                name: "note".to_owned(),
-                                value: Box::new(Expr::NumberLiteral { value: 1.0 }),
-                            },
-                        );
+                        assert!(matches!(
+                            &block.statements[1].expr,
+                            Expr::AssignScalar { name, value, .. }
+                                if name == "note" && matches!(value.as_ref(), Expr::NumberLiteral { value: 1.0 })
+                        ));
                     }
                     Err(error) => failures.push(format!("{source:?}: {error}")),
                 }
