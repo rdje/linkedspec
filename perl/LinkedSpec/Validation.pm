@@ -579,14 +579,25 @@ sub _validation_host_quote_end {
  })
 }
 
+# Raw Perl quotes retain their historical depth checks. Their brackets
+# are payload, so do not impose DSL delimiter types on them. Use source
+# offsets because an operator and its payload can span several fragments.
+sub _record_host_openers {
+ my ($openers, $start, $token) = @_;
+ return unless $openers;
+ while ($token =~ /[({\[]/g) {
+  $openers->{$start + $-[0]} = 1;
+ }
+}
+
 # Structural validation is line-oriented. Hide complete multiline literals and
 # raw hash quotes within expressions in a length-preserving view. Compilation
 # and diagnostics keep original source. Assignment-position slash calls keep
 # their physical-line decision.
 sub _helper_pattern_validation_view {
- my ($source) = @_;
+ my ($source, $host_openers) = @_;
  my $view = $source;
- my $contains_hash = index($source, '#') >= 0;
+ my $in_signature = 0;
  my @scopes;
  my $length = length($source);
  my $line_start = 0;
@@ -612,6 +623,7 @@ sub _helper_pattern_validation_view {
    if (@scopes && $i < $length) {
     my $token = substr($source, $start, $i - $start + 1);
     if ($quote eq q{`}) {
+     _record_host_openers($host_openers, $start, $token);
      $token =~ s/#/ /g;
      substr($view, $start, $i - $start + 1, $token);
     } elsif ($token =~ /\n/) {
@@ -646,15 +658,21 @@ sub _helper_pattern_validation_view {
    $i = $end - 1;
    next;
   }
-  if ($contains_hash && @scopes && $char =~ m{[/|\{<]}o) {
+  # A signature ending in q or y cannot start a host quote at its pipe.
+  if (@scopes && $char eq '|') {
+   if ($in_signature) { $in_signature = 0; next }
+   if ($i && substr($source, $i - 1, 1) eq '{') { $in_signature = 1; next }
+  }
+  if (@scopes && $char =~ m{[/|\{<]}o) {
    my $end = _validation_host_quote_end($source, $i);
    if (defined $end) {
     my $token = substr($source, $i, $end - $i);
+    _record_host_openers($host_openers, $i, $token);
     if ($token =~ s/#/ /g) {
      substr($view, $i, $end - $i, $token);
-     $i = $end - 1;
-     next;
     }
+    $i = $end - 1;
+    next;
    }
   }
   if ($char eq '/') {
@@ -1004,7 +1022,8 @@ sub _dsl_syntax_trial {
 sub _validate_dsl_syntax_body {
  my ($spec_content, $option) = @_;
 
- my $validation_view = _helper_pattern_validation_view($$spec_content);
+ my $delimiters = { expected => [], host_openers => {} };
+ my $validation_view = _helper_pattern_validation_view($$spec_content, $delimiters->{host_openers});
  return 0 unless _validate_inter_match_gap_authored_metadata($spec_content, $option, $validation_view);
 
  my @lines = split(/\n/, $validation_view);
@@ -1069,7 +1088,9 @@ sub _validate_dsl_syntax_body {
     return 0;
    }
 
-   my $edge_scan = _scan_rule_edges_in_fragment($rule_label->{rhs});
+   # The RHS is the suffix after the rule label, mode and leading space.
+   $delimiters->{offset} = $line_positions[$line_index] + length($line) - length($rule_label->{rhs});
+   my $edge_scan = _scan_rule_edges_in_fragment($rule_label->{rhs}, 0, undef, $delimiters);
    if ($edge_scan->{error}) {
     my $position = $line_positions[$line_index];
     return _report_edge_target_syntax_error($spec_content, $position, $edge_scan->{error}, $option, $rule_name);
@@ -1156,7 +1177,8 @@ sub _validate_dsl_syntax_body {
     return 0;
    }
 
-   my $edge_scan = _scan_rule_edges_in_fragment($line, $start_depth);
+   $delimiters->{offset} = $line_positions[$line_index];
+   my $edge_scan = _scan_rule_edges_in_fragment($line, $start_depth, undef, $delimiters);
    if ($edge_scan->{error}) {
     my $position = $line_positions[$line_index];
     return _report_edge_target_syntax_error($spec_content, $position, $edge_scan->{error}, $option, $current_rule->{label});
@@ -1533,11 +1555,12 @@ sub _rule_regex_slot_at {
 # Function: _scan_rule_edges_in_fragment
 # Purpose : Scan one rule fragment for action/blind-call edges while tracking
 #           cross-line block depth and reporting malformed target/balance state.
-# Args    : ($fragment, $start_depth, optional slot-token arrayref)
+# Args    : ($fragment, $start_depth, optional slot-token arrayref,
+#            optional delimiter state shared by one full syntax trial)
 # Returns : hashref with `edges`, `depth`, and optional `error`
 #------------------------------------------------------------------------------
 sub _scan_rule_edges_in_fragment {
- my ($fragment, $start_depth, $slot_tokens) = @_;
+ my ($fragment, $start_depth, $slot_tokens, $delimiters) = @_;
  my @edges;
  return { edges => \@edges } unless defined $fragment;
 
@@ -1601,6 +1624,11 @@ sub _scan_rule_edges_in_fragment {
   }
 
   if ($ch eq '{' || $ch eq '(' || $ch eq '[') {
+   if ($delimiters) {
+    my $closer = $ch eq '{' ? '}' : $ch eq '(' ? ')' : ']';
+    my $raw = $delimiters->{host_openers}{$delimiters->{offset} + $i};
+    push @{$delimiters->{expected}}, $raw ? undef : $closer;
+   }
    ++$depth;
    ++$i;
    next;
@@ -1608,6 +1636,14 @@ sub _scan_rule_edges_in_fragment {
 
   if ($ch eq '}' || $ch eq ')' || $ch eq ']') {
    if ($depth > 0) {
+    if ($delimiters) {
+     my $closer = pop @{$delimiters->{expected}};
+     if (defined($closer) && $ch ne $closer) {
+      return { error => {
+       kind => 'structure', reason => 'mismatched_closer', closer => $ch, expected => $closer,
+      } };
+     }
+    }
     --$depth;
     ++$i;
     next;
@@ -1937,6 +1973,18 @@ sub _report_edge_target_syntax_error {
  my ($spec_content, $position, $error, $option, $rule_label) = @_;
  my $kind = $error->{kind} || 'action';
  my $reason = $error->{reason} || '';
+
+ if ($reason eq 'mismatched_closer') {
+  my ($found, $expected) = @{$error}{qw(closer expected)};
+  return _report_dsl_validation_failure(
+   $spec_content,
+   $position,
+   "Mismatched closing delimiter '$found' in rule paragraph, expected '$expected'",
+   "Close the innermost open construct with '$expected' before closing an outer construct",
+   $option,
+   rule_label => $rule_label,
+  );
+ }
 
  if ($reason eq 'unexpected_closer') {
   my $closer = $error->{closer} || '?';

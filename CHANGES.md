@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Perl action delimiter errors
+
+A closing parenthesis can no longer end a brace block. Perl reports
+the found and expected characters on the first mismatched line.
+Focused validator, Get, CR comment, helper and book checks pass.
+Public signoff remains with .34.
+
 ## 2026-12-15 — Lua statement and comment boundaries
 
 Both Lua variants preserve statements across comments and require

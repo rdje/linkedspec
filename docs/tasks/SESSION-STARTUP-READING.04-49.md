@@ -1209,14 +1209,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact assertions.
   Verification: RED then GREEN. Compaction removed the checklist heading. Restored evidence here.
   Commit: `SESSION-STARTUP-READING.34.3.3: preserve Julia action comments and literal boundaries`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — julia/bin/linkedspec_julia.jl failed on # note.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — ActionParser kept comments. Parser counted commented braces.
-  - [x] **FIX** — Track comments, quotes and real closes.
-  - [x] **ADDRESSED (verified)** — CLI and julia/test/outer_regex_brace_collection_test.jl PASS.
-  - [x] **NO REGRESSION** — Grouped regex and emitted checks pass.
-  - [x] **LOCKSTEP** — Book, Knowledge and roadmap.
-
+  Exact checklist: `5fd53ce31:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .34.3.3.
 - ID: `SESSION-STARTUP-READING.34.3.4`
   Status: `done`
   Activation commit: `6db7bd9a7817657968c6345c576ee5a18cbcfa91`.
@@ -1227,18 +1220,24 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact assertions.
   Verification: RED then GREEN on both variants.
   Commit: `SESSION-STARTUP-READING.34.3.4: preserve Lua action statements around comments`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — lua/bin/linkedspec-lua failed on # note.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Outer scan counted braces. Splitter retained comments.
-  - [x] **FIX** — Skip comments and protect rebuilt closes.
-  - [x] **ADDRESSED (verified)** — CLI and lua/test/outer_regex_brace_collection_test.lua PASS.
-  - [x] **NO REGRESSION** — Multiline, division, quotes, EOF and emission pass.
-  - [x] **LOCKSTEP** — Book, Knowledge and roadmap.
-
+  Exact checklist: `5fd53ce31:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .34.3.4.
 - ID: `SESSION-STARTUP-READING.34.4`
-  Status: `pending`
-  Goal: P2. Match Perl delimiter types. validate_dsl_syntax accepts return(1)) closing a brace. Preserve multiline locations.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `5fd53ce31f26380b42169948073eb5e522a9d3c9`.
+  Goal: Match Perl delimiter types and preserve locations.
+  Verification tier: `focused`
+  Focused checks: Perl validation, Get, helpers and book.
+  Canonical trigger: .34 signoff.
+  Claim verification: none: Exact assertions.
+  Verification: RED then GREEN.
+  Commit: `SESSION-STARTUP-READING.34.4: reject mismatched Perl action delimiters`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get reached bootstrap with return(1)) closing a brace.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Validation.pm counted only depth.
+  - [x] **FIX** — Track expected closers across lines.
+  - [x] **ADDRESSED (verified)** — prove -Iperl t/action_delimiter_validation.t PASS.
+  - [x] **NO REGRESSION** — Helper, quote and CR controls pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and roadmap.
 
 - ID: `SESSION-STARTUP-READING.35`
   Status: `done` / repaired through TYPE-REFERENCE-BOOK.1.2.22

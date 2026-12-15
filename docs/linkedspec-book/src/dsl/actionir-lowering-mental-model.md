@@ -242,7 +242,31 @@ comment inside the attached body ends before the following `return`. Perl insert
 separator before the comment and keeps generated branch-closing braces
 outside the comment.
 
-The same rule applies to a complete helper call in a Perl action or
+Perl checks each closing delimiter against the innermost open construct,
+even when the two are on different lines. This example fails on line 2.
+
+```text
+Top:: I {
+ return(1))
+```
+
+The first `)` closes the call. The second meets the open `{`, so the
+validator reports `Mismatched closing delimiter ')' in rule paragraph, expected '}'`.
+Adding a brace on line 3 still leaves the extra parenthesis on line 2.
+Replace it with a brace, or put the brace on its own line as shown here.
+
+```spec
+Top:: I {
+ return(1) # ) inside a comment
+}
+ /x/
+```
+
+On input `x` this rule returns `1`. A crossed pair such as `return([1)]`
+also fails. Close the list with `]` before the call's `)`. Delimiters in
+a string are data, so `return("([)]")` returns the four literal characters.
+
+Perl also preserves a complete helper call before a comment in an action or
 lifecycle block. For example, both forms below return `"ok"` on input `x`.
 
 ```spec

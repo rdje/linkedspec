@@ -1,0 +1,213 @@
+## 2026-12-10 — share plain-decimal conversion between Perl `cat` routes
+
+ADR0145 records the director's plain-decimal choice. Emitted actions and
+deferred calls use one typed converter. A power-of-two fixture distinguishes
+the nearest decimal from an adjacent candidate at the shortest precision.
+Exact integer, signed zero, quoted text and binary64 extremes pass. Lua,
+Dart and Julia rollout and composed verification have separate owners.
+
+## 2026-12-10 — keep Lua child context separate from the single-choice result
+
+The match attempt records whether the selected action had a body.
+The selected empty `Pipe` action completes with null when no parent `E` runs.
+Both ABIs check native and emitted values, cursor and slot evidence, child
+misses, explicit return and an `E` that reads `retv`.
+
+## 2026-12-10 — keep the parent result after single-choice child entry
+
+The director selected null for an empty single-choice action when the
+parent has no explicit return or `E`. ADR0144 records the decision. Perl
+uses the existing entry-only ordinals so the child expression cannot
+become the parent result during normal fallthrough. Native and emitted
+fixtures distinguish cursor and slot evidence from the returned value.
+Julia startup .2.16.11.3.4 owns the Lua repair.
+
+## 2026-12-10 — validate Perl helper reservations before execution
+
+The Perl registry delegates to the existing ActionIR name owners for
+ordinary calls, diagnostic output and contextual helper contracts. Fixed,
+final-codeblock and variadic declarations reject across runtime,
+descriptor and emitted-source entry points. The existing diagnostic event
+and contextual result are checked alongside helper-named parameters.
+
+## 2026-12-10 — identify reserved user-function names
+
+The fixed public declarations distinguish Perl reference reservations from
+cached Rust validation. The Perl registry rejects the listed names with
+exact collision detail. Controls preserve custom names, helper-named
+parameters, and numeric alias rejection. Perl accepts `with` and
+`print_each` declarations whose calls select built-ins. Startup .56.2 owns
+the Rust repair, .56.4 the Perl repair, and .56.3 the shared closeout.
+
+## 2026-12-10 — verify finite-number text at two magnitudes
+
+Six public CLIs complete the same fixture. Perl renders the large positive
+and negative control in scientific notation. A small fraction also differs
+among Rust, Dart, Julia and both Lua ABIs. Rust uses the cached CLI.
+The Perl scalar fixture passes 13 checks and the chapter renders the exact
+comparison. Startup .55.2.2 awaits the director's notation choice.
+
+## 2026-12-10 — bound Perl staged marker identity to object lifetime
+
+Weak processed-marker references expire when their objects retire. The
+scheduler carries only the just-settled depth's lineage into discovery.
+The recorded public address-reuse model completes all 24 callbacks and
+releases every unretained output marker. Five fixture assertions fail on
+the old scheduler. All 184 focused groups pass after the change, with
+same-live-marker, retained and diagnostic controls. .44.2 retains composed proof.
+
+## 2026-12-10 — separate lifecycle spans from Perl edge matching
+
+Edge matching gets a source view with parsed lifecycle ranges blanked
+in place. Rule, regex and lifecycle source views keep their existing
+coordinates. The edge and nested call excerpts come from original text.
+Twenty-two assertions fail before the change. All 63 adjacent edge
+assertions and all 25 static, query and call groups pass afterward.
+The book example returns the edge excerpt and its `cat` call source.
+
+## 2026-12-10 — use parsed positions for all Perl lifecycle members
+
+The bootstrap's lifecycle tag selects braced, fluent, and marker-only
+members for the existing optional source capture. The parser supplies
+the full consumed span through attached branches. The projector preserves
+markers, source order, and expected shapes. Twenty-one assertions fail
+before the change. All 170 lifecycle assertions and 25 focused groups
+pass afterward. The book example returns `I` and `I.return(7)` in order.
+
+## 2026-12-10 — take lifecycle provenance from Perl bootstrap tokens
+
+The bootstrap parser already separates explicit and bare lifecycle
+blocks and retains each exact source. Its optional range output follows
+the existing regex-token path through compilation to the semantic index.
+Eight exact source assertions fail before the change. All 105 lifecycle
+assertions and all 25 focused groups across three files pass afterward.
+The rendered example returns both documented record excerpts.
+
+## 2026-12-10 — scan explicit lifecycle header tails as rule members
+
+The Perl static projector sends explicit lifecycle tails into the existing
+member scanner and retains the original rule header span. Seven inline
+markers and the multiline UTF-8 case give eight RED before the change.
+All 40 new assertions pass, and the static and query suites pass 18
+groups. The book renders the explicit forms. Startup .43.2 owns the
+bare-block difference found in the five peer checks.
+
+## 2026-12-10 — verify the public and direct Perl input examples
+
+The four input controls retain their original results. The worked example
+returns `8 0` for public and direct invocation. The bootstrap check's
+predicate compares compiled rule and self-hosted paragraph counts. A
+two-rule specimen gives two on each path. The rendered book matches these
+boundaries, and .42 retains the compiler mode proof.
+
+## 2026-12-10 — validate the result shape for the active Perl compile mode
+
+Runtime and ParserFactory now check mode-only stops before descriptor
+shape. The factory checks the existing structured error before tracing
+a mode-only `undef` as success. The two public option matrices and
+isolated controls give 16 RED then 74 PASS. Selected direct-dependent
+groups bring the total to 205 assertions. The rendered book and its
+source-capture example pass.
+
+## 2026-12-10 — include the two timing utility suites in Phase 0
+
+The focused selector rejects the absent utility group in the previous
+tree. The new group invokes the existing suites through the Phase 0
+subprocess helper. All four selected assertions, both standalone suites,
+Phase 0 syntax and the rendered book pass. Startup .26.5 owns full CI.
+
+## 2026-12-09 — reserve output names before installing staged files
+
+A fixture subprocess simulates `EOPNOTSUPP` for hard links. The former
+installer fails four assertions. Exclusive creation now resolves absent
+filename aliases. Installation uses the reserved file's permission bits
+and removes only new paths with the matching recorded identity on error.
+`prove -Iperl t/ptchange.t` passes 74 assertions, including exact output
+bytes under the simulated error. The updated book renders.
+
+## 2026-12-09 — derive the ptchange default from the script checkout
+
+The executable selects Perl through `PATH`. The existing checked scratch
+directory also holds the default constraint file. An isolated script copy
+and a separate caller directory reproduce the interpreter error and
+caller-file overwrite. `prove -Iperl t/ptchange.t` passes 70 assertions
+after six RED, and the updated book renders.
+
+## 2026-12-09 — stage ptchange output files before installation
+
+`ptchange` validates destinations and checks raw writes and closes in
+repository-local scratch. Existing files are compared by device and
+inode. Exclusive creation detects aliases for previously absent names,
+including case variants. With no clock references, only the constraint
+output is used. `prove -Iperl t/ptchange.t` passes 62 assertions after
+22 RED. The rendered book describes valid paths and replacement behavior.
+
+## 2026-12-09 — preserve literal ptchange input paths
+
+`ptchange` replaces its shell read with a raw regular-file open and
+checked read and close. The fixture retains both transformed constraint
+text and its clock script across four input filename forms. Missing,
+directory and empty inputs fail before writing either output.
+`prove -Iperl t/ptchange.t` passes 25 assertions after 11 RED.
+
+## 2026-12-09 — use array cardinality for gdcheck DEFAULT
+
+`length(@EVAL)` counted digits in the scalar count. Numeric comparison
+now requires one parsed pattern. Separate Perl processes verify the
+existing exit status and diagnostic for zero, two and ten patterns, and
+check valid DEFAULT and named sections. Four assertions fail on the
+original code. `prove -Iperl t/gdcheck.t` passes all 66 assertions.
+
+## 2026-12-09 — retain every unmatched row occurrence in gdcheck
+
+Pair each key's rows in occurrence order. The surplus reference indices
+receive removal masks, and surplus incoming indices are sorted before
+copying those rows to the reference. Numeric comparisons continue to
+require unique key pairs. Six assertions fail on the original code.
+`prove -Iperl t/gdcheck.t` passes 56 assertions, including the signed
+tolerance controls and exact masks in both directions.
+
+## 2026-12-09 — compare against the magnitude of the reference value
+
+The legacy numeric checker used a signed reference to compute the
+percentage margin. Using its magnitude gives an inclusive interval
+for either sign and keeps existing outside-range and exact masks.
+`prove -Iperl t/gdcheck.t` passes 44 assertions after six RED. This covers
+decimal and zero references, boundary pairs, both comparison modes, and
+the existing invalid-column diagnostic. The one-line edit preserves
+the original bytes elsewhere in `perl/gdcheck.pl`.
+
+## 2026-12-09 — localize exception state in the Perl trace callback
+
+The direct branch helper catches lazy details in a localized `$@` scope.
+Eight assertions failed before the repair, including two nested-caller
+identity checks. The direct/OwnerDispatch matrix now preserves all 20
+incoming values while retaining callback counts, branch results and error
+text. The rendered tracing chapter describes the same behavior.
+The branch helper, generated non-repetition and CLI test files pass 16 groups.
+
+## 2026-12-09 — use structured compiler failure evidence in Perl
+
+The static projector now matches the compiler's `rule_label` or policy
+`rule` to an authored rule. The dependency explanation requires the
+specific missing-bare-target diagnostic and its rule and target. The
+indexed ownership error retains its `Child[second]` span. An empty input
+keeps its diagnostic without an invented rule or warning.
+Four failure classes expose 13 RED assertions before the repair.
+The static and public query files pass 17 groups afterward. The neutral
+20 query digests, 22 entry responses and 128 mutations remain exact.
+The book example passes 17 Get, generated emission and MCP assertions.
+At source detail `none` the diagnostic still names `Child`. The text
+request returns the compiler's exact summary.
+
+## 2026-12-09 — correct the documented source of generated provenance
+
+The Dart paragraph entered at `72398d697`. Its projector and the current
+staging test use `spec:0`. For `Top` and `Child` in `graph.spec`, compare
+outgoing `generated_as` from the selected rule and from `spec:0`.
+The latter yields one handler plan, whose family is available through
+`list` with `record_kinds` set to `["generated_artifact"]`. Register each
+index and replay both requests through Perl MCP `tools/call` at source
+detail `none`. The decoded and stdio responses match the native replies.
+One book assertion failed before the edit. All 29 assertions, the exact Dart
+staging test and the HTML render pass afterward.

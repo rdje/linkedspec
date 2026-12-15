@@ -14,6 +14,7 @@ answers:
   - "where is a generated newline semicolon placed relative to a comment"
   - "which task owns Perl comment and newline statement loss"
   - "why does a closing delimiter inside an inline comment affect Perl validation"
+  - "how does Perl report mismatched closing delimiters across action lines"
   - "which backends reject a tight comment that resembles a named regex"
   - "which backends require an arrow for named child selectors"
   - "how do Dart and Julia preserve named bare selectors and reject malformed unchecked edges"
@@ -86,13 +87,27 @@ Rust's statement separator scan stopped before the hash. The action
 splitters in Dart, Julia and Lua initially retained the comment in the assignment.
 Keep the spec-level bare edge boundary distinct from action statements.
 
-`.34.4` owns a separate validation defect. Call
+### Perl delimiter matching
+
+Before `.34.4`, calling
 `LinkedSpec::Validation::validate_dsl_syntax` on `Top:: I {\n return(1))\n`
-with decoded LF. It accepts a parenthesis in place of a brace. With a
-following brace on line three, it flags that line as unsupported paragraph
-content. The fragment scanner tracks only depth. The same issue occurs
-after a lone CR comment. The CR regression closes the block first, then
-adds an unmatched parenthesis to test visibility independently.
+with decoded LF accepted a parenthesis in place of a brace. Public
+`Get` reached `bootstrap_parse` and failed there without the offending
+line. With a following brace on line three, validation blamed that line.
+The fragment scanner tracked only depth, including after a lone CR comment.
+
+The syntax trial now carries expected closers from the header through
+continuation lines. The first wrong closer reports both characters on
+the original line at `validate_dsl_syntax`. Metadata and regex discovery
+retain their depth-only scans. Raw Perl quotes retain existing balance
+checks. The validation view records their opener offsets so characters
+inside `q<([)]>` impose no DSL delimiter types. Recognize callable
+signature pipes before host quotes, including a final parameter named
+`q`. See [[perl-source-membership-callable-signature-precedence]].
+
+Recheck with `bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/action_delimiter_validation.t t/actionir_cr_comments.t t/multiline_helper_pattern_validation.t`.
+The CR control closes the block first, then adds a stray parenthesis.
+It retains the existing unexpected-closer diagnostic.
 
 ### Rust statement comments
 

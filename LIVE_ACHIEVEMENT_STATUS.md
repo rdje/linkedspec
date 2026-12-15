@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.34.3.4 fixes PUC Lua and LuaJIT action comments. The shared example passes focused checks on all six primary commands. Perl delimiter matching and public signoff remain open.
+SESSION-STARTUP-READING.34.4 identifies mismatched Perl action closers on the original line. Focused validation passes. Public signoff for comment handling remains with .34.
 
 ## Next Action
 
-SESSION-STARTUP-READING.34.4 owns mismatched Perl action delimiters.
+SESSION-STARTUP-READING.69 owns Rust variable lookahead across newlines.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.34.4 — Perl rejects a wrong closer before bootstrap.
 - SESSION-STARTUP-READING.34.3.4 — Lua keeps commented braces out of action structure.
 - SESSION-STARTUP-READING.34.3.3 — Julia separates action comments from literal hashes.
 - SESSION-STARTUP-READING.34.3.2 — Dart respects commented action boundaries.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.34.4 owns mismatched Perl action delimiters.
 - SESSION-STARTUP-READING.34.1.1 — Perl validation ignores commented delimiters and targets while preserving raw quote boundaries.
 - SESSION-STARTUP-READING.27.3.2 — One CLI fixture covers three empty edge forms and the explicit return, E and repetition controls.
 - SESSION-STARTUP-READING.27.3.1 — Perl parent E reads the empty edge's child result from its invocation.
-- SESSION-STARTUP-READING.55.3.4 — The decimal fixture agrees on the tested native, restored and emitted parser paths.
 
 ## History
 

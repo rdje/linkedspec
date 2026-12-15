@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `6db7bd9a7817657968c6345c576ee5a18cbcfa91` — clean activation for SESSION-STARTUP-READING.34.3.4.
-- latest_completed_leaf: `SESSION-STARTUP-READING.34.3.4`, subject `SESSION-STARTUP-READING.34.3.4: preserve Lua action statements around comments`.
-- active_work_unit: `SESSION-STARTUP-READING.34.4` owns mismatched Perl action delimiters.
+- activation_commit: `5fd53ce31f26380b42169948073eb5e522a9d3c9` — clean activation for SESSION-STARTUP-READING.34.4.
+- latest_completed_leaf: `SESSION-STARTUP-READING.34.4`, subject `SESSION-STARTUP-READING.34.4: reject mismatched Perl action delimiters`.
+- active_work_unit: `SESSION-STARTUP-READING.69` owns Rust variable lookahead across newlines.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce the Perl validate_dsl_syntax closer mismatch in docs/knowledge/perl-comment-newline-lowering-drift.md. Repair delimiter matching and preserve multiline diagnostics. .34 owns deferred public signoff.
+- next_action: Recheck the non-token assignment from docs/knowledge/rust-bare-variable-newline-consumption.md. Preserve plain-variable separators and call, index and fluent suffixes across carriers. .34 retains public signoff.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
@@ -24,7 +24,7 @@
 - discussion_intake_2026_12_08: Graphical `.spec` review and authoring is a long-term direction after current roadmap work. See `docs/knowledge/parser-authoring-dbinp-intake.md` for a source-linked review view and later diff-previewed edits.
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: The task evidence collection is near its byte limit. Use the canonical card for detail and the indexed reader for exact archived narratives. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
-- history_intake: Engineering-notes rollover 4909 matches `668695729:DEVELOPMENT_NOTES.md` lines 236–457 and the indexed reader byte for byte. Earlier rollovers remain in Git.
+- history_intake: Engineering-notes rollover 4907 matches `5fd53ce31:DEVELOPMENT_NOTES.md` lines 245–457 and the indexed reader byte for byte. Earlier rollovers remain in Git.
 - cleanup: REPO-HYGIENE.37 records December 14 disposal in `docs/ARTIFACT_CLEANUP.md`. Preserve nested repositories, archived consumers and historical .26 inputs.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
