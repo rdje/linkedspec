@@ -819,6 +819,52 @@ return(array(tree, result))
         end
     end
 
+    @testset "receiver spans belong to the invoked codeblock definition" begin
+        literal = "{|| tree = []; return(2) }"
+        effect = "return(tree.map_leaves!() { return(cb()) })"
+        same_rule = "tree = [1]; cb = $literal; decoy = $literal; $effect"
+        definition = "pad = \"🪲\"; return($literal)"
+        contextual = "tree = [\"🪲\"]; cb = stash(0"
+        stash = "\nfn stash(value, callback: codeblock) {return(callback)}\n"
+        for (source, source_id, start) in (
+            (_map_leaves_mutation_source(same_rule), "action:Top", 21),
+            (_map_leaves_mutation_source(
+                "tree = [1]; cb = copy(call(Make)); decoy = $literal; $effect",
+            ) * "\nMake:: I {$definition}\n", "action:Make", 22),
+            (_map_leaves_mutation_source(
+                "tree = [1]; cb = copy(make()); decoy = $literal; $effect",
+            ) * "\nfn make() {$definition}\n", "function:make", 22),
+            (_map_leaves_mutation_source(
+                "$(contextual)) { tree = []; return(2) }; $effect",
+            ) * stash, "action:Top", length(contextual * ") { ")),
+            (_map_leaves_mutation_source(
+                "$contextual, { tree = []; return(2) }); $effect",
+            ) * stash, "action:Top", length(contextual * ", { ")),
+        )
+            @testset "$source_id" begin
+                spec = parse_spec_with_staged_user_function_definitions(source)
+                restored = from_json(SpecFile, JSON3.read(JSON3.write(to_json(spec))))
+                for specfile in (spec, restored)
+                    engine = LinkedSpecRuntimeEngine(compile_spec(specfile))
+                    failure = try
+                        runtime_parse(engine, "xhello")
+                        nothing
+                    catch error
+                        error
+                    end
+                    @test failure isa RuntimeInterpreterException
+                    diagnostic = to_json(failure.diagnostic)
+                    @test diagnostic["code"] == "receiver_mutation_reentrant"
+                    span = diagnostic["source_span"]
+                    @test get(span, "source_id", nothing) == source_id
+                    @test (span["start"], span["end"]) == (start, start + 4)
+                    @test span["unit"] == "unicode_scalar"
+                    @test span["provenance"] == "authored"
+                end
+            end
+        end
+    end
+
     @testset "receiver offsets retain the action line endings and indentation" begin
         for separator in ("\r\n", "  \n\n  ")
             prefix = "tree = [\"🪲\"];$separator" *

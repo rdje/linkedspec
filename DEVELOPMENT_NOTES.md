@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Keep Julia codeblock origins across runtime copies
+
+Julia carries the compiled body and defining source ID with the runtime body
+record. The eight-field JSON form remains stable. The focused contract exposed
+six wrong origin and span results with repeated literal text. See the shared
+receiver guard knowledge card for the native and restored checks.
+
 ## 2026-12-15 — Keep Dart codeblock origins across runtime copies
 
 Dart keeps the defining ID and typed body with each codeblock value.

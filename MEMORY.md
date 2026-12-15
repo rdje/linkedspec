@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `b9eda7d108a9ff211c40371aa6ebd313041843bd` — clean activation for SESSION-STARTUP-READING.58.2.8.1.
-- latest_completed_leaf: `SESSION-STARTUP-READING.58.2.8.1`, subject `SESSION-STARTUP-READING.58.2.8.1: retain Dart receiver source origins`.
-- active_work_unit: `SESSION-STARTUP-READING.58.2.8.1` passed focused Dart codeblock origin checks.
+- activation_commit: `d575a21e96189ecdf73a8bbfd9d1b6a7d7d3d170` — clean activation for SESSION-STARTUP-READING.58.2.8.2.
+- latest_completed_leaf: `SESSION-STARTUP-READING.58.2.8.2`, subject `SESSION-STARTUP-READING.58.2.8.2: retain Julia receiver source origins`.
+- active_work_unit: `SESSION-STARTUP-READING.58.2.8.2` passed focused Julia codeblock origin checks.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Start SESSION-STARTUP-READING.58.2.8.2 to fix Julia receiver origins and identical-codeblock span aliasing. .58.2.8.3-.5 own Lua, Rust and the emitted wrapper. See docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
+- next_action: Start SESSION-STARTUP-READING.58.2.8.3 to preserve defining Lua receiver origins on PUC Lua and LuaJIT. .58.2.8.4-.5 own Rust and the emitted wrapper. See docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

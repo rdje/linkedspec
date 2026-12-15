@@ -1189,8 +1189,8 @@ With the optional rule label, the attempted assignment highlights
 tree = [1]; return(Top, tree.map_leaves!() { tree = 2 });
 ```
 
-In Dart's in-process parser, a receiver diagnostic names the action or function that defined
-the codeblock. On this action, the span is `[21, 25)` in `action:Top`,
+In the Dart and Julia in-process parsers, a receiver diagnostic names the action
+or function that defined the codeblock. On this action, the span is `[21, 25)` in `action:Top`,
 at `tree` inside `cb`. The later identical literal has its own location.
 
 ```text

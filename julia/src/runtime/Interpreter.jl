@@ -450,7 +450,7 @@ mutable struct _RuntimeExecutionContext
     active_user_functions::Vector{String}
     user_function_body_cache::Dict{Int,ActionBlock}
     active_codeblocks::Vector{_RuntimeCodeblockInvocation}
-    codeblock_body_cache::Dict{String,ActionBlock}
+    authored_action_ids::Vector{Union{Nothing,String}}
     lifecycle_events::Vector{RuntimeLifecycleEvent}
     top_rule::String
     trace::Union{Nothing,LinkedSpecTraceEmitter}
@@ -504,7 +504,7 @@ function _RuntimeExecutionContext(
         String[],
         Dict{Int,ActionBlock}(),
         _RuntimeCodeblockInvocation[],
-        Dict{String,ActionBlock}(),
+        Union{Nothing,String}[],
         RuntimeLifecycleEvent[],
         String(top_rule),
         trace,
@@ -517,6 +517,9 @@ function _RuntimeExecutionContext(
             nothing : String(generated_source_identity),
     )
 end
+
+_runtime_authored_action_id(context::_RuntimeExecutionContext) =
+    isempty(context.authored_action_ids) ? nothing : last(context.authored_action_ids)
 
 function _ensure_runtime_binding_identity!(context::_RuntimeExecutionContext, name::String)
     identity = get(context.binding_identities, name, nothing)
@@ -1577,14 +1580,50 @@ struct _RuntimeRegexValue
     flags::String
 end
 
+struct _RuntimeCodeblockOrigin
+    body::ActionBlock
+    source_id::Union{Nothing,String}
+end
+
+# The compiled body is read-only. Copies detach the record and share its definition.
+Base.deepcopy_internal(origin::_RuntimeCodeblockOrigin, ::IdDict) = origin
+
+# The body record carries provenance through ordinary harray and array copies.
+struct _RuntimeCodeblockBody <: AbstractDict{String,Any}
+    record::Dict{String,Any}
+    origin::_RuntimeCodeblockOrigin
+end
+
+Base.length(body::_RuntimeCodeblockBody) = length(body.record)
+Base.iterate(body::_RuntimeCodeblockBody, state...) = iterate(body.record, state...)
+Base.getindex(body::_RuntimeCodeblockBody, key) = getindex(body.record, key)
+Base.get(body::_RuntimeCodeblockBody, key, default) = get(body.record, key, default)
+Base.haskey(body::_RuntimeCodeblockBody, key) = haskey(body.record, key)
+Base.show(io::IO, body::_RuntimeCodeblockBody) = show(io, body.record)
+
+function Base.setindex!(body::_RuntimeCodeblockBody, value, key)
+    body.record[key] = value
+    return body
+end
+
+function Base.delete!(body::_RuntimeCodeblockBody, key)
+    delete!(body.record, key)
+    return body
+end
+
+function Base.empty!(body::_RuntimeCodeblockBody)
+    empty!(body.record)
+    return body
+end
+
 struct _RuntimeCodeblockValue
     positional_params::Vector{String}
     rest_param::Union{Nothing,String}
     min_arity::Int
     max_arity::Union{Nothing,Int}
-    source_text::String
     body_source::String
     record::Dict{String,Any}
+    origin::Union{Nothing,_RuntimeCodeblockOrigin}
 end
 
 struct _RuntimeRuleResult
@@ -2050,6 +2089,7 @@ function _execute_runtime_rule!(
 
     terminal_result = nothing
     terminal_failed = false
+    push!(context.authored_action_ids, "action:$label")
     try
         init_return = _execute_runtime_lifecycle!(engine, rule, "I", context)
         if init_return !== nothing
@@ -2107,6 +2147,7 @@ function _execute_runtime_rule!(
         end
         rethrow()
     finally
+        pop!(context.authored_action_ids)
         if generated_family !== nothing && context.generated_source_identity !== nothing
             _emit_runtime_trace_event!(
                 context,
@@ -4255,8 +4296,12 @@ function _evaluate_runtime_action_expr!(
             current_edge,
         )
     elseif expr isa ActionCodeblockLiteralExpr || expr isa ActionCodeblockArgumentExpr
-        context.codeblock_body_cache[expr.source] = expr.body_ast
-        return _runtime_copy(to_json(expr))
+        record = _runtime_copy(to_json(expr))
+        record["body_ast"] = _RuntimeCodeblockBody(
+            record["body_ast"],
+            _RuntimeCodeblockOrigin(expr.body_ast, _runtime_authored_action_id(context)),
+        )
+        return record
     elseif expr isa ActionCodeblockLiteralErrorExpr
         throw(RuntimeInterpreterException(
             "invalid callable-codeblock literal in rule $rule_label: $(expr.code)",
@@ -5158,15 +5203,15 @@ function _execute_runtime_codeblock_value!(
         ))
     end
 
-    body = get!(context.codeblock_body_cache, codeblock.source_text) do
-        parse_action_block(codeblock.body_source)
-    end
+    origin = codeblock.origin
+    body = origin === nothing ? parse_action_block(codeblock.body_source) : origin.body
     bindings = _RuntimeScopedBinding[]
     push!(context.active_codeblocks, _RuntimeCodeblockInvocation(
         binding_name === nothing ? name : binding_name,
         binding_name,
         codeblock.record,
     ))
+    push!(context.authored_action_ids, origin === nothing ? nothing : origin.source_id)
     try
         for (index, parameter) in enumerate(codeblock.positional_params)
             push!(bindings, _enter_runtime_scoped_scalar!(
@@ -5209,6 +5254,7 @@ function _execute_runtime_codeblock_value!(
         for binding in Iterators.reverse(bindings)
             _exit_runtime_scoped_binding!(context, binding)
         end
+        pop!(context.authored_action_ids)
         pop!(context.active_codeblocks)
     end
 end
@@ -5276,6 +5322,7 @@ function _execute_runtime_user_function!(
     context.hashes = Dict{String,Dict{String,Any}}()
     context.binding_identities = Dict{String,Int}()
     push!(context.active_user_functions, definition.name)
+    push!(context.authored_action_ids, "function:$(definition.name)")
 
     try
         for (name, value) in zip(definition.params, values)
@@ -5313,6 +5360,7 @@ function _execute_runtime_user_function!(
         context.arrays = saved_arrays
         context.hashes = saved_hashes
         context.binding_identities = saved_binding_identities
+        pop!(context.authored_action_ids)
         pop!(context.active_user_functions)
     end
 end
@@ -6085,7 +6133,7 @@ function _evaluate_runtime_receiver_mutation_chain!(
                 operation = "map_leaves_mutation",
                 binding = receiver.name,
                 method = "map_leaves",
-                source_span = _runtime_receiver_mutation_source_span(receiver.source_span),
+                source_span = _runtime_receiver_mutation_source_span(context, receiver.source_span),
                 rule_label = rule_label,
             ),
         ))
@@ -6111,7 +6159,7 @@ function _evaluate_runtime_receiver_mutation_chain!(
                 method = "map_leaves",
                 expected_kinds = ["harray", "array"],
                 actual_kind = actual_kind,
-                source_span = _runtime_receiver_mutation_source_span(receiver.source_span),
+                source_span = _runtime_receiver_mutation_source_span(context, receiver.source_span),
                 rule_label = rule_label,
             ),
         ))
@@ -9782,9 +9830,9 @@ function _decode_runtime_codeblock(value)
         rest_param === nothing ? nothing : String(rest_param),
         min_arity,
         max_arity,
-        String(value["source_text"]),
         String(value["body_source"]),
         _runtime_copy(value),
+        body_ast isa _RuntimeCodeblockBody ? body_ast.origin : nothing,
     )
 end
 
@@ -10393,8 +10441,14 @@ function _runtime_nested_write_source_span(span::ActionSourceSpan)
     )
 end
 
-_runtime_receiver_mutation_source_span(span::ActionSourceSpan) =
-    _runtime_nested_write_source_span(span)
+function _runtime_receiver_mutation_source_span(context, span::ActionSourceSpan)
+    source_span = _runtime_nested_write_source_span(span)
+    source_id = _runtime_authored_action_id(context)
+    if source_id !== nothing
+        source_span["source_id"] = source_id
+    end
+    return source_span
+end
 
 function _runtime_binding_target_span(source_span::ActionSourceSpan, name::String)
     return ActionSourceSpan(source_span.start, source_span.start + length(collect(name)))
@@ -10442,7 +10496,7 @@ function _throw_runtime_receiver_mutation_reentrant(
             binding = binding,
             method = "map_leaves",
             attempt = attempt,
-            source_span = _runtime_receiver_mutation_source_span(source_span),
+            source_span = _runtime_receiver_mutation_source_span(context, source_span),
             rule_label = rule_label,
         ),
     ))

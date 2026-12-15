@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Locate guarded Julia writes in their codeblock definition
+
+Julia receiver diagnostics name the defining action or function and highlight
+the attempted write there. Copies of identical-looking codeblocks keep their
+own definitions after a call or spec restoration.
+
 ## 2026-12-15 — Locate guarded Dart writes in their codeblock definition
 
 Dart's runtime reports the defining action or function and the authored

@@ -12,6 +12,7 @@ answers:
   - "why does attaching a trailing comment change the scalar assignment lowerer result"
   - "where do Dart and Julia locate guarded array-end writes"
   - "why do Dart and Julia receiver spans drift after CRLF"
+  - "how does Julia retain the defining receiver span of identical codeblocks"
 date: 2026-12-15
 status: .58.2.1 verifies generated Rust. .58.2.2/.58.2.4/.58.2.5 repair Perl offsets. .58.2.3/.58.2.7/.58.2.9/.58.2.10 repair Dart and Julia braced body offsets. .58.2.8 and .58.3 remain open.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
@@ -181,9 +182,21 @@ non-BMP text. Attached and parenthesized argument bodies keep their
 containing offset instead of restarting at zero. The public record
 retains its eight fields.
 
-The Julia native probe reports `[57,61)` for the identical-literal case
-and no source identity for blocks from `Make` or `make()`. .58.2.8.2 owns
-both repairs. Repository-local PUC Lua 5.4.8 and LuaJIT report the actual
+Julia's focused probe exposed six failures. The same-rule first literal
+reported `[57,61)`, and the copied `Make` and `make()` blocks reported
+`[47,51)` and `[43,47)`. All three omitted `source_id`. .58.2.8.2 removes
+the source-text body cache. Julia's runtime body record carries the compiled
+body and the lexical definition's ID through ordinary copies, with the same
+JSON fields. Native and restored execution report `action:Top` at `[21,25)`,
+`action:Make` at `[22,26)`, and `function:make` at `[22,26)`. The ordinary
+receiver tests also cover both contextual final-argument spellings.
+Run the focused receiver and callable controls from the repository root:
+
+```bash
+bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT = pwd(); include("julia/test/map_leaves_mutation_contract_test.jl"); include("julia/test/callable_codeblock_literal_contract_test.jl"); include("julia/test/variadic_user_function_contract_test.jl")'
+```
+
+Repository-local PUC Lua 5.4.8 and LuaJIT report the actual
 `[21,25)` for the first literal and `[22,26)` for the cross-rule and
 function examples. Both omit the source identity. .58.2.8.3 owns that
 projection, and .58.2.8.4 owns the Rust typed diagnostic.
