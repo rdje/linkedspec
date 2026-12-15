@@ -9,7 +9,7 @@ answers:
   - "why does the Rust receiver guard point at a comment or a skipped assignment"
   - "why did a Rust receiver write in a called codeblock have a zero span"
 date: 2026-12-15
-status: .58.1, .58.4 and .58.5 focused guard and location repairs. .58.2 and .58.3 own broader proof.
+status: .58.2.1 verifies generated Rust after focused .58.1, .58.4 and .58.5 repairs. Peer repairs and .58.3 remain open.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.19 compares six exact fixtures through the verified Rust primary CLI and Perl Get at clean activation acbadc0fce4abdc03585c0fd26c9a1f7545958e2. Rust accepts final scalar/nested writes to the active tree receiver; Perl rejects both with receiver_mutation_reentrant. Nonfinal and explicit-return controls reject on both, while unrelated final assignment agrees. Complete engine reading locates the final-assignment bypass around eval_expr's guard."
 reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed receiver_write_spans_follow_ same_spelling_function_parameter_is_a_distinct_binding_identity"
@@ -78,7 +78,49 @@ spans use the legacy lookup. The focused call regression checks the skipped
 `set`, symbol alias, Unicode `push_back` and grouped receiver examples
 through native execution and compiled JSON restore. The skipped helper
 was RED at `[45,57)` and is now `[61,73)`. Focused guard, parser-consumer
-and mdBook checks passed. Generated-route proof remains with .58.2.
+and mdBook checks passed. Generated-route proof follows below.
+
+## Generated Rust and native peer probes
+
+The test added after `687828f29`, `guarded_write_diagnostics_survive_generated_execution`,
+passes from a reconstructed source AST through the v2 plan and a fresh
+crate containing five independently emitted modules. The test checks the
+outer generated stage and code and the inner guard's attempt, binding and
+exact span. The nested write rejects before `exit_now(9)` runs as a selector.
+Run the producer from the repository root:
+
+```bash
+CARGO_BUILD_JOBS=1 bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --test map_leaves_mutation_contract guarded_write_diagnostics_survive_generated_execution -- --exact
+```
+
+The native peer check used `Top::` with `-> Done { ACTION }`, `Done:` with
+`/[a-z]+/`, and input `xhello`. Generate `ACTION` as
+`tree = [1]; updated = tree.map_leaves!() { BODY }; return([tree, updated])`.
+Final `tree = 2`, `tree += 2` and `tree[0] = 2` all reject on Perl Get,
+Dart, Julia, repository-local PUC Lua 5.4.8 and LuaJIT. Final `other = 2`
+returns `[[2],[2]]` on each. Repeated scalar, helper and method specimens
+use `if(false) { WRITE1 }; WRITE2` with `tree =`, `set(tree, n)` or
+`tree.push_back(n)` and values 1 and 2. Add `; return(value)` to the two
+call specimens. Dart, Julia and both Lua ABIs reject the executed call.
+The method diagnostic highlights `tree.push_back(2)` in Dart,
+`push_back(2)` in Julia and `tree` in both Lua ABIs. .58.2.3 owns the
+comparison of those widths against the neutral contract.
+
+Perl Get loses the action origin in the same direct final-assignment
+specimen. `LinkedSpec::ActionIR::AST::parse_action_block` reports the
+`tree = 2` node at `[43,51)`. `LinkedSpec::call_spec_handler_subst` emits
+`assert_receiver_writable` at `[21,25)` but labels the payload `action:Top`,
+and public Get returns that span. Removing `updated = ` reduces the true
+offset by 10 while the diagnostic stays at `[21,25)`. The preceding
+`tree = [1]; ` accounts for the remaining 12. .58.2.2 owns the lowering
+repair. The broader AST prerequisite .15 does not account for this case,
+since the complete block AST already reports the correct coordinate.
+
+Inserting `cb = {|| tree = []; return(2) };` after `tree = [1];` and using
+`return(cb())` as `BODY` reproduces the Perl .19 guard bypass through Get.
+Perl returns `[[2],[2]]` with no error. Dart, Julia, PUC Lua and LuaJIT
+reject the outer assignment with `receiver_mutation_reentrant`. The next
+product repair is the existing .19 owner for that bypass.
 
 # September reproduction
 

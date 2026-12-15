@@ -270,7 +270,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     binding writes through resolved receiver identity checks; preserve parameter shadowing, pure function scope,
     atomic traversal/rebind, exception unwinding, detached results, and post-commit continuation.
     Audit all CodeblockRuntime write paths and supported carriers; run direct-dependent mutation/callable proof.
-  Verification: `pending` — `.31` records guarded direct assignment versus unguarded dynamic callback writes.
+  Verification: `.31` RED reconfirmed at `687828f29`; `.58.2.1` owns the current probe evidence.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.20`
   Status: `pending`

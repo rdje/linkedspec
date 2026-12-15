@@ -263,6 +263,14 @@ generated modules from their original `.spec` source with the corrected compiler
 Valid compiled JSON still reconstructs and executes normally; generated modules
 retain their direct-value and compatibility entry points.
 
+A receiver guard failure from an emitted Rust parser uses stage
+`execute_generated` and code `generated_execution_failed`. Its `detail`
+holds the underlying `receiver_mutation_reentrant` JSON record, including
+`binding`, `attempt` and the Unicode-scalar `source_span`. For example,
+`tree = [1]; tree.map_leaves!() { if(false) { set(tree, 1) }; set(tree, 2) }`
+reports `helper:set` at `[61, 73)` in the action. The same guard runs before
+the write evaluates its arguments or bracket selectors.
+
 The empty argument list in `tree.map_leaves!() { add(value, 1) }` may contain
 spaces, tabs or newlines: `tree.map_leaves!( ) { add(value, 1) }` has the same
 meaning. The typed mutation node preserves its supplied call text and Unicode

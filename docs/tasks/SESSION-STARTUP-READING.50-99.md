@@ -654,15 +654,31 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: RED/GREEN in rust-final-value-assignment-receiver-guard-gap.md.
   Commit: `SESSION-STARTUP-READING.58.5: locate guarded Rust mutation calls`.
 - ID: `SESSION-STARTUP-READING.58.2`
+  Status: `active`
+  Goal: Verify final writes and exact diagnostics through Rust carriers and peer callback routes.
+  Dependencies: .58.1, .58.4, .58.5 and .19.
+  Children: `.58.2.1`, `.58.2.2`, `.58.2.3`
+  Acceptance: Source spans, guard timing and typed failures across carriers. Own peer gaps.
+  Frontier: .19, then .58.2.2.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.58.2.1`
+  Status: `done`
+  Goal: Verify Rust guard diagnostics through generated execution.
+  Verification tier: `focused`
+  Focused checks: V2 plan, fresh emitted compilation, peer probes, book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact assertions.
+  Verification: See rust-final-value-assignment-receiver-guard-gap.md.
+  Commit: `SESSION-STARTUP-READING.58.2.1: verify generated Rust guard diagnostics`.
+- ID: `SESSION-STARTUP-READING.58.2.2`
   Status: `pending`
-  Goal: Close final-write guard coverage across supported carriers and related callback routes.
-  Dependencies: .58.1, .58.4 and .58.5.
-  Acceptance: Run the repaired cases through native/serde/generated-plan/emitted/independently compiled Rust;
-    verify source spans and expression-effect ordering rather than accepting generic CLI failure as proof.
-    Inspect remaining backends with equivalent bounded controls; own and repair additional measured gaps.
-    Preserve declared neutral authority and strengthen recurrence without weakening its rejection contract.
-  Verification: `pending` — the six-case September probe establishes Rust direct/primary and Perl public scope
-    only; other backends and generated carriers require fresh proof at repair time.
+  Goal: P2. Retain the action offset through Perl receiver guard lowering.
+  Acceptance: Typed spans match the whole action. See .58.2.1 card.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.58.2.3`
+  Status: `pending`
+  Goal: Reconcile Dart and Julia array-end guard span widths with the neutral contract.
+  Acceptance: Verify executed binding location. See .58.2.1 card.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.3`
   Status: `pending`

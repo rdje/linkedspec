@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Verify generated Rust receiver failures
+
+The generated plan and independently compiled modules preserve the typed
+receiver guard error, executed source span and selector rejection order.
+Peer probes confirmed the existing Perl codeblock guard gap.
+
 ## 2026-12-15 — Locate guarded Rust mutation calls
 
 In `map_leaves!` callbacks, mutating helper and array-end method failures

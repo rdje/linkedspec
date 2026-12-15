@@ -25,7 +25,7 @@ docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	SUPPORTING-SOURCE-READING.2.12.4	1806d719f88a862781082dc0ebb9c20e58f1492cee56bc3be2dcd31d60e001d4
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	JULIA-STARTUP-READING.2.11.1	cb6a361c21da94faf255efbff5398f442c9d055b54349d330fbdf273ee46ec64
 docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	SESSION-STARTUP-READING.60.1	006ce4ced18d6af3f39d7aaecae30f5ecedd982efa905a880be97e8120b8937d
-docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	SESSION-STARTUP-READING.58.5	e5d4678be683202baed701078b57511d870f32b76513cf65dea2ea652c9c08b5
+docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	SESSION-STARTUP-READING.58.2.1	5d7eaa4b5a42fd7a6dd40151effba6c28e2d2c7059a055370911e6618d6f02ed
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6
 docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	575cf2ce303ca06292dd7a734ccf9f5f709f45ecd1b974c0d7663915bfc2b1ee
@@ -37,7 +37,7 @@ docs/linkedspec-book/src/public-api/integration-dart.md	DART-STARTUP-READING.2.2
 docs/linkedspec-book/src/public-api/integration-julia.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b6c42ff4d60e18bd17beca4a27546276f15098d18a3370de5418f59f6d2559d0
 docs/linkedspec-book/src/public-api/integration-lua.md	LUA-STARTUP-READING.2.7.3	6b3818cfd6630aa0534b71b09c83991532b0e9ca55cbd71441ad982656b2c9ca
 docs/linkedspec-book/src/public-api/integration-perl.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b84f9af084b3750d719ed71f1edd2bafabea41349bff43ea1508e2eaead9af74
-docs/linkedspec-book/src/public-api/integration-rust.md	SESSION-STARTUP-READING.80.1.1	b3dfe0359db29f3a107b97676d3cecc5581607dda64b78e5217076580c866718
+docs/linkedspec-book/src/public-api/integration-rust.md	SESSION-STARTUP-READING.58.2.1	9b678aade5f28065f186c1966f2be4732a967df171350c689790fe27b0745890
 docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b707048024addf7702807fcc36d20c9d074ce1e25802c188c534a01e3e11fe2f
 docs/linkedspec-book/src/public-api/native-spec-loading.md	LUA-STARTUP-READING.2.1.15	eddbf32de00f16c72f0332d8f01a0b5118760b5beadd34502c1e83cfc48a8124
 docs/linkedspec-book/src/public-api/plugin-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fe00a325064037455df8ffcdc611d5838df9001c5783a350c7900b1ab62ccff9

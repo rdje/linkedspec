@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.58.5 reports executed Rust mutating helpers and array-end calls. .58.2 and .58.3 retain broader checks.
+SESSION-STARTUP-READING.58.2.1 verifies exact Rust guard details in generated modules. Peer probes reproduce the Perl callback bypass.
 
 ## Next Action
 
-SESSION-STARTUP-READING.58.2 owns the broader Rust carrier and callback verification.
+SESSION-STARTUP-READING.19 owns the confirmed Perl callback mutation bypass. .58.2.2 owns Perl action offsets.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.58.2.1 — Generated Rust guard retains typed locations and operand order.
 - SESSION-STARTUP-READING.58.5 — Rust guard locates executed helper and array-end calls.
 - SESSION-STARTUP-READING.58.4 — Rust guard reports the executed scalar assignment or append.
 - SESSION-STARTUP-READING.58.1 — Rust checks final writes before selector and RHS effects.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.58.2 owns the broader Rust carrier and callback verifica
 - SESSION-STARTUP-READING.34.1.4 — Tight and spaced comments after bare children preserve dispatch.
 - REPO-HYGIENE.37 — Rust and mixed output cleanup passed its liveness, allocation and CLI checks.
 - SESSION-STARTUP-READING.34.1.7 — Perl executes commented helpers with LF and CRLF.
-- SESSION-STARTUP-READING.34.1.6 — Perl ends comments before the next attached-branch statement or generated brace.
 
 ## History
 

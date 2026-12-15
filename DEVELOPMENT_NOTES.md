@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Check generated Rust guard detail before closeout
+
+The emitted-source test helper compiles five guarded examples in one
+fresh crate. The plan checks independently authored spans first. The
+fresh modules must return the same typed payload. A Perl Get probe again
+accepts a write through a separately invoked codeblock under .19.
+See docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
+
 ## 2026-12-15 — Carry Rust mutation call locations through evaluation
 
 The parser and guard share the binding-write classification. Mutating

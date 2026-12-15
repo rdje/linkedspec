@@ -7,8 +7,8 @@ use linkedspec_core::types::CompiledSpec;
 use linkedspec_core::validation::validate;
 use linkedspec_runtime::engine::{Engine, ExecutionOptions};
 use linkedspec_runtime::source_emitter::{
-    GENERATED_SOURCE_CONTRACT, GeneratedPlanRow, emit_rust_source_v2, execute_generated_parser_v2,
-    validate_generated_parser_plan_v2,
+    GENERATED_SOURCE_CONTRACT, GeneratedPlanRow, GeneratedSourceCode, GeneratedSourceStage,
+    emit_rust_source_v2, execute_generated_parser_v2, validate_generated_parser_plan_v2,
 };
 use linkedspec_runtime::spec_parser::parse_spec_with_user_functions;
 use serde_json::{Value, json};
@@ -717,6 +717,94 @@ fn receiver_write_spans_follow_the_executed_mutating_call() {
 }
 
 #[test]
+fn guarded_write_diagnostics_survive_generated_execution() {
+    let mut modules = String::new();
+    let mut assertions = String::new();
+    for (index, (prefix, write, highlighted, attempt)) in [
+        ("if(false) { tree = 1 }; ", "tree = 2", "tree", "assign"),
+        (
+            "label = '🦀'; # tree += ignored\n",
+            "tree += 2",
+            "tree",
+            "append",
+        ),
+        (
+            "if(false) { set(tree, 1) }; ",
+            "set(tree, 2)",
+            "set(tree, 2)",
+            "helper:set",
+        ),
+        (
+            "if(false) { tree.push_back(1) }; ",
+            "tree.push_back(2)",
+            "tree",
+            "push_back",
+        ),
+        ("", "tree[exit_now(9)] = 2", "tree", "nested_write"),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let before_write = format!("tree = [1]; tree.map_leaves!() {{ {prefix}");
+        let source = spec_for_action(&format!("{before_write}{write} }}"));
+        let parsed = parse_spec_with_user_functions(&source).expect("parse guard fixture");
+        let restored: SpecFile = serde_json::from_slice(&serde_json::to_vec(&parsed).unwrap())
+            .expect("restore authored guard fixture");
+        validate(&restored).unwrap();
+        let compiled = compile(&restored).expect("compile restored authored guard fixture");
+        let compiled_json = serde_json::to_string(&compiled).unwrap();
+        let start = before_write.chars().count();
+        let expected_span = json!({
+            "start": start, "end": start + highlighted.chars().count(),
+            "unit": "unicode_scalar", "provenance": "authored"
+        });
+        let error = execute_generated_parser_v2(
+            &compiled_json,
+            TOP_DONE_PLAN,
+            "xhello",
+            "guarded-write.spec",
+            GENERATED_SOURCE_CONTRACT,
+        )
+        .expect_err("guarded generated write");
+        assert_eq!(error.stage, GeneratedSourceStage::ExecuteGenerated);
+        assert_eq!(error.code, GeneratedSourceCode::GeneratedExecutionFailed);
+        let payload = diagnostic(error.detail.as_deref().expect("generated guard detail"));
+        assert_eq!(payload["code"], "receiver_mutation_reentrant", "{write}");
+        assert_eq!(payload["attempt"], attempt, "{write}");
+        assert_eq!(payload["binding"], "tree", "{write}");
+        assert_eq!(payload["source_span"], expected_span, "{write}");
+
+        let module = emit_rust_source_v2(&compiled, "guarded-write.spec").unwrap();
+        modules.push_str(&format!("mod case_{index} {{\n{module}\n}}\n"));
+        assertions.push_str(&format!(
+            r#"
+            let error = super::case_{index}::execute("xhello").unwrap_err();
+            assert_eq!(error.stage, GeneratedSourceStage::ExecuteGenerated);
+            assert_eq!(error.code, GeneratedSourceCode::GeneratedExecutionFailed);
+            let actual: serde_json::Value = serde_json::from_str(error.detail.as_deref().unwrap()).unwrap();
+            let expected: serde_json::Value = serde_json::from_str({expected:?}).unwrap();
+            assert_eq!(actual, expected);
+"#,
+            expected = serde_json::to_string(&payload).unwrap(),
+        ));
+    }
+    let source = format!(
+        r#"{modules}
+#[cfg(test)]
+mod emitted_guard_tests {{
+    use linkedspec_runtime::source_emitter::{{GeneratedSourceCode, GeneratedSourceStage}};
+
+    #[test]
+    fn receiver_failures_survive_independent_compilation() {{
+        {assertions}
+    }}
+}}
+"#
+    );
+    run_independently_compiled_emitted_source(&source);
+}
+
+#[test]
 fn spec_compiled_serialized_and_generated_routes_share_the_typed_carrier() {
     let action = r#"tree = { "b" : "B", "a" : "A" }; return(tree.map_leaves!() { return(cat(value, "!")) }.count_keys())"#;
     let source = spec_for_action(action);
@@ -1143,6 +1231,10 @@ mod emitted_map_leaves_mutation_tests {{
 }}
 "#
     );
+    run_independently_compiled_emitted_source(&module);
+}
+
+fn run_independently_compiled_emitted_source(module: &str) {
     let project = GeneratedTestProject::new();
     fs::write(
         project.root.join("Cargo.toml"),
