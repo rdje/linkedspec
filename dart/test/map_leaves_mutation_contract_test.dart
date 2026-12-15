@@ -710,6 +710,48 @@ return(array(initial, tree, mapped))
     });
   }
 
+  for (final (attachment, condition, terminator) in const [
+    ('I', 'when(true) { ', ''),
+    (
+      '/x/ -> Done',
+      'when(false) { return(0) }. otherwise { ',
+      '\nDone: /[a-z]+/',
+    ),
+  ]) {
+    test('$attachment retains authored conditional receiver offsets', () {
+      final prefix =
+          '$condition'
+          'tree = ["🪲"];\r\n  tree.map_leaves!() { '
+          'if(false) { tree.push_back(2) }; ';
+      final source =
+          'Top::\n $attachment.${prefix}tree.push_back(2); '
+          'return(value) } }$terminator\n';
+      final start = prefix.runes.length;
+      final engine = _engineForSource(source);
+      expect(
+        () => engine.parse('xhello'),
+        throwsA(
+          isA<RuntimeInterpreterException>()
+              .having(
+                (error) => error.diagnostic?.code,
+                'code',
+                'receiver_mutation_reentrant',
+              )
+              .having(
+                (error) => error.diagnostic?.sourceSpan?['start'],
+                'start',
+                start,
+              )
+              .having(
+                (error) => error.diagnostic?.sourceSpan?['end'],
+                'end',
+                start + 4,
+              ),
+        ),
+      );
+    });
+  }
+
   test('propagates callback failures without wrapping the diagnostic', () {
     const message = 'injected callback failure';
     const injected = RuntimeInterpreterException(

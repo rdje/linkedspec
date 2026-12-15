@@ -1,7 +1,7 @@
 docs/knowledge/fluent-edge-block-ownership.md	SUPPORTING-SOURCE-READING.2.12.4	d665c81ea2d6069cc9f0f2d65d98cb69cda4327b2aa7f4cccece552dc95d6513
 docs/knowledge/julia-compact-argument-source.md	JULIA-STARTUP-READING.2.20.2	bfb8036a426e38402ef60a5ac4184d26c551e2584581e8fa5818d9b47ff7961b
 docs/knowledge/julia-lifecycle-regex-brace-validation.md	JULIA-STARTUP-READING.2.21.2	fd082297451d4fc5963d6dc55b246edb88f9b8487033c5882ee4e8cfd1c2e1fe
-docs/knowledge/julia-outer-regex-brace-collection.md	SESSION-STARTUP-READING.58.2.9	612126cec73888ec7599b56663f53e4bb01b36fdd0ab2899cffaf3bf6a221c58
+docs/knowledge/julia-outer-regex-brace-collection.md	SESSION-STARTUP-READING.58.2.10	20069156f33dc27a8051381e174a2d08c0508ba249f3c21b258005c79f4d40fd
 docs/knowledge/julia-typed-ast-integer-bounds.md	JULIA-STARTUP-READING.2.28	40cdbcad452470b64400b89ad526d612e0e04d51f385937c89ec83afca462cc1
 docs/knowledge/lua-declared-runtime-package-failures.md	LUA-STARTUP-READING.2.2.2	63296825aa3b6dd4b4383d8ab7eedf373c4f2ef1b22f9a4ab2250b7765cab00d
 docs/knowledge/perl-actionir-method-lowering-callback-lifetime.md	SESSION-STARTUP-READING.55.3.2	cb5b43719e304d96ff14be878f947c2886fefd47c33928d89d63f5d05984a4b6

@@ -1042,7 +1042,6 @@ function _consume_block_from_rest(
     cursor::_LineCursor,
     rest::AbstractString;
     retain_wrapper::Bool = false,
-    normalize_code::Bool = false,
 )
     start_brace = findfirst(==('{'), rest)
     if start_brace === nothing
@@ -1052,7 +1051,6 @@ function _consume_block_from_rest(
     opening_line = cursor.index
     remainder = _after_index(rest, start_brace)
     depth = 1
-    content = ""
     first_scan = _scan_line_for_braces(remainder, depth, lines, cursor.index, nothing)
     depth = first_scan.depth
     regex_end = first_scan.regex_end
@@ -1068,14 +1066,9 @@ function _consume_block_from_rest(
     # Recover its suffix so the raw body keeps CRLF and trailing spaces.
     opening_text = lines[opening_line]
     source *= _drop_prefix(opening_text, rstrip(opening_text))
-    if normalize_code && !isempty(strip(first_scan.text))
-        content = _block_code_line(first_scan.text, false, first_scan, cursor.index)
-    end
-
     cursor.index += 1
     while cursor.index <= length(lines) && depth > 0
         line = String(lines[cursor.index])
-        starts_in_literal = quote_char !== nothing || (regex_end !== nothing && regex_end[1] >= cursor.index)
         scanned = _scan_line_for_braces(line, depth, lines, cursor.index, regex_end, quote_char)
         depth = scanned.depth
         regex_end = scanned.regex_end
@@ -1083,52 +1076,17 @@ function _consume_block_from_rest(
         source *= "\n" * scanned.text
 
         if depth == 0
-            if normalize_code
-                without_close = _drop_last_char(scanned.text)
-                if !isempty(strip(without_close))
-                    if !isempty(content)
-                        content *= "\n"
-                    end
-                    content *= _block_code_line(without_close, starts_in_literal, scanned, cursor.index)
-                end
-            else
-                content = _drop_last_char(_after_index(source, firstindex(source)))
-            end
+            content = _drop_last_char(_after_index(source, firstindex(source)))
             cursor.index += 1
             return _ConsumedBlock(strip(content), strip(_drop_prefix(line, scanned.text)), source)
         end
 
-        if normalize_code
-            if !isempty(content)
-                content *= "\n"
-            end
-            content *= _block_code_line(line, starts_in_literal, scanned, cursor.index)
-        end
         cursor.index += 1
     end
 
     # Only lifecycle elements retain their original wrapper for validation.
     retain_wrapper || throw(SpecParseException(opening_line, "unterminated action block"))
     return _ConsumedBlock(strip(_after_index(source, firstindex(source))), "", source)
-end
-
-function _block_code_line(text::String, starts_in_literal::Bool, scanned::_ScanResult, line_index::Int)
-    ends_in_literal = scanned.quote_char !== nothing ||
-        (scanned.regex_end !== nothing && scanned.regex_end[1] > line_index)
-    content = starts_in_literal ? text : lstrip(text)
-    return ends_in_literal ? content : rstrip(content)
-end
-
-function _attached_body_code(block::_ConsumedBlock)
-    # Rebuilding a branch after trimming must not put its generated brace
-    # inside the final comment. Keep literal hashes unchanged.
-    code = block.code
-    occursin('#', code) || return code
-    state = _ActionScanState()
-    for (position, ch) in enumerate(code)
-        _action_consume_scan_char!(state, code, position - 1, ch)
-    end
-    return state.in_comment ? code * "\n" : code
 end
 
 function _parse_attached_fluent_when_chain(lines, cursor::_LineCursor, rest::AbstractString)
@@ -1157,14 +1115,13 @@ function _parse_attached_fluent_when_chain(lines, cursor::_LineCursor, rest::Abs
         cursor.index = condition_cursor.index - 1
     end
     when_start_index = cursor.index
-    when_body = _consume_block_from_rest(lines, cursor, remaining; normalize_code = true)
+    when_body = _consume_block_from_rest(lines, cursor, remaining)
     if when_body === nothing
         cursor.index = start_index
         return nothing
     end
-    code = "when($(strip(only(condition.calls).args))) { $(_attached_body_code(when_body)) }"
     remaining = when_body.remainder
-    remaining_origin_index = _block_remainder_origin(when_start_index, cursor.index, remaining)
+    closing_line = _block_closing_line(when_start_index, cursor.index)
 
     while true
         after_otherwise = _strip_optional_dot_keyword(remaining, "otherwise")
@@ -1177,28 +1134,30 @@ function _parse_attached_fluent_when_chain(lines, cursor::_LineCursor, rest::Abs
             break
         end
 
-        block_origin_index = remaining_origin_index
+        block_origin_index = closing_line
         current_floor_index = cursor.index
         block_cursor = _LineCursor(block_origin_index)
-        otherwise_body = _consume_block_from_rest(lines, block_cursor, remainder_after_otherwise; normalize_code = true)
+        otherwise_body = _consume_block_from_rest(lines, block_cursor, remainder_after_otherwise)
         if otherwise_body === nothing
             break
         end
-        code *= " otherwise { $(_attached_body_code(otherwise_body)) }"
         remaining = otherwise_body.remainder
         cursor.index = block_cursor.index > current_floor_index ? block_cursor.index : current_floor_index
-        remaining_origin_index = isempty(strip(remaining)) ? cursor.index : _block_remainder_origin(block_origin_index, block_cursor.index, remaining)
+        closing_line = _block_closing_line(block_origin_index, block_cursor.index)
     end
 
+    start = ncodeunits(rstrip(lines[start_index])) - ncodeunits(after_when) - ncodeunits("when") + 1
+    stop = ncodeunits(rstrip(lines[closing_line])) - ncodeunits(strip(remaining)) + 1
+    code_lines = String.(lines[start_index:closing_line])
+    code_lines[end] = _substring_before(last(code_lines), stop)
+    code_lines[1] = _substring_from(first(code_lines), start)
+    code = rstrip(join(code_lines, "\n"))
     cursor.index = max(cursor.index, condition_cursor.index)
     return _AttachedCode(code, lstrip(remaining))
 end
 
-function _block_remainder_origin(start_index::Int, end_index::Int, remainder::AbstractString)
-    if !isempty(strip(remainder)) && end_index > start_index
-        return end_index - 1
-    end
-    return end_index
+function _block_closing_line(start_index::Int, end_index::Int)
+    return end_index > start_index ? end_index - 1 : start_index
 end
 
 function _strip_required_dot_keyword(text::AbstractString, keyword::AbstractString)

@@ -441,9 +441,11 @@ I.when(is_defined(input_kind)) {
 }
 ```
 
-These fluent block chains normalize to the same attached statement controls as the structured
-block spelling. Use whichever form keeps the rule easier to scan; prefer the structured spelling
-when a branch body is long or teaches several statements.
+These fluent block chains use the same statement controls as the structured
+block spelling. Dart and Julia retain the conditional text from `when`
+through the last branch, so diagnostic offsets count the original line
+breaks, spaces and fallback punctuation. Use whichever form keeps the rule
+easier to scan. The structured spelling gives long branch bodies more room.
 
 ### If family: inline composite
 

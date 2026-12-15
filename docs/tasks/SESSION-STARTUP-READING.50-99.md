@@ -634,7 +634,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Dependencies: .58.1, .58.4, .58.5, .19.1 and .19.2.
   Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`, `.58.2.7`, `.58.2.8`, `.58.2.9`, `.58.2.10`
   Acceptance: Source spans, guard timing and typed failures across carriers. Own peer gaps.
-  Frontier: .58.2.10.
+  Frontier: .58.2.8.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2.1`
   Status: `done`
@@ -720,10 +720,15 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: RED2 each. Dart48, Julia858 and book pass. See .58.2.1 card.
   Commit: `SESSION-STARTUP-READING.58.2.9: preserve plain lifecycle source offsets`.
 - ID: `SESSION-STARTUP-READING.58.2.10`
-  Status: `pending`
+  Status: `done`
   Goal: Preserve source coordinates in Dart and Julia attached conditionals.
   Dependencies: .58.2.9.
-  Acceptance: Track authored characters through when/otherwise before .58.3. Both peers return [81,85) for LF and CRLF. See .58.2.1 card.
+  Verification tier: `focused`
+  Focused checks: Native/restored spans, lexical/generated routes, book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact spans.
+  Verification: RED2 each. Dart72, Julia1102 and book pass. See .58.2.1 card.
+  Commit: `SESSION-STARTUP-READING.58.2.10: preserve attached conditional source offsets`.
 - ID: `SESSION-STARTUP-READING.58.3`
   Status: `pending`
   Goal: Close public guard examples and recurring proof after final-write repairs.

@@ -1265,8 +1265,10 @@ Saving the same edge with CRLF moves the span to `[69, 73)` because the
 line break takes two scalar values. Spaces and blank lines inside the
 body count too. Try the same body in `I { ... }` or in a standalone
 initializer block. The span still points to those four letters in
-the body. In `I.when(...) { ... }`, Dart and Julia currently report
-offsets in the rebuilt conditional code.
+the body. Put it in `I.when(true) { ... }` and the offset starts at
+`when`, including the condition and opening brace. The CRLF example
+then highlights `[82, 86)`. For a write in `.otherwise { ... }`,
+the offset still counts from `when`.
 
 Rust records these locations when compiling the action. Older compiled
 actions still load. Recompile from the `.spec` source to refresh their

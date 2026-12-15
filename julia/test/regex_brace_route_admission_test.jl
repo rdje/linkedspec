@@ -66,7 +66,7 @@ end
         for spec in source_carriers(crlf)
             element = first(top_rule(spec).body)
             @test element.kind isa CodeBlockBodyElementKind && element.kind.code == multiline
-            @test element.source == "I {\n  $multiline\r\n }"
+            @test element.source == "I {\r\n  $multiline\r\n }"
             @test spec.rules[2].header.line == 6
         end
     end

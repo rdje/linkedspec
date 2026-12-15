@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Compile attached conditionals from authored source
+
+Dart and Julia slice the original conditional and lower dotted fallbacks
+as braced statement controls. Dart's inline header passes the authored
+suffix into that reader. Changed guard probes, literal boundaries and
+generated routes retain their typed behavior. See
+docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
+
 ## 2026-12-15 — Compile plain lifecycle bodies at authored coordinates
 
 Plain braced lifecycle declarations share the source-preserving body path

@@ -30,9 +30,9 @@ contents, and leaves newline-separated action operands visible.
 The collector retains exact block source, remaining same-line elements and
 the following rule's line. With .58.2.7 and .58.2.9, braced edges and plain
 lifecycle bodies preserve the text between the first and last non-whitespace
-characters. Attached conditional branches still trim indentation outside
-literals when building the executable statement. Whitespace across a
-physical line break inside a regex is preserved.
+characters. .58.2.10 compiles attached conditionals from the authored
+`when` through the final branch. Whitespace across a physical line break
+inside a regex is preserved.
 An unfinished regex keeps the former malformed body diagnostic, including
 when the next rule has an independent regex. Missing explicit or shorthand
 structural closes still produce the typed unmatched-open error.

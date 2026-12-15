@@ -237,6 +237,13 @@ final class _ActionParser {
       return valueAccess;
     }
 
+    // The dot on an attached fallback belongs to the control head.
+    if (text.startsWith('.')) {
+      final control = _parseControlFlow(text, start);
+      if (control is ActionControlElseExpr && control.body != null) {
+        return control;
+      }
+    }
     final chain = _parseFluentChain(text, start);
     if (chain != null) {
       return chain;
@@ -2302,6 +2309,14 @@ int? _nextNonWhitespaceIndex(String text, int start) {
 }
 
 bool _startsAttachedBranchContinuation(String text, int index) {
+  if (text.startsWith('.', index)) {
+    final keyword = _nextNonWhitespaceIndex(text, index + 1);
+    if (keyword == null || !text.startsWith('otherwise', keyword)) {
+      return false;
+    }
+    final open = _nextNonWhitespaceIndex(text, keyword + 'otherwise'.length);
+    return open != null && text[open] == '{';
+  }
   for (final keyword in const [
     'elseif',
     'elif',
@@ -2558,7 +2573,9 @@ _ControlHead? _normalizeControlHead(String head) {
   if (trimmed.isEmpty) {
     return null;
   }
-  if (trimmed == 'otherwise') {
+  if (trimmed == 'otherwise' ||
+      (trimmed.startsWith('.') &&
+          trimmed.substring(1).trimLeft() == 'otherwise')) {
     return const _ControlHead(head: 'else()', keyword: 'otherwise');
   }
   if (const {

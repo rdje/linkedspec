@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Preserve authored offsets through Dart and Julia conditionals
+
+Attached `when` and `otherwise` branches retain their source text.
+Receiver-write diagnostics point to the executed binding across CRLF,
+indentation and dotted fallback syntax.
+
 ## 2026-12-15 — Preserve authored whitespace in Dart and Julia lifecycle blocks
 
 Plain braced lifecycle blocks and standalone initializers count physical

@@ -173,6 +173,13 @@ function _action_parse_expr(text::String, start::Int)
         return value_access
     end
 
+    # The dot on an attached fallback belongs to the control head.
+    if startswith(text, ".")
+        control = _action_parse_control_flow(text, start)
+        if control isa ActionControlElseExpr && control.body !== nothing
+            return control
+        end
+    end
     chain = _action_parse_fluent_chain(text, start)
     if chain !== nothing
         return chain
@@ -1898,6 +1905,14 @@ function _action_next_non_whitespace_index(text::String, start::Int)
 end
 
 function _action_starts_attached_branch_continuation(text::String, index::Int)
+    if _action_startswith_at(text, ".", index)
+        keyword_index = _action_next_non_whitespace_index(text, index + 1)
+        if keyword_index === nothing || !_action_startswith_at(text, "otherwise", keyword_index)
+            return false
+        end
+        open = _action_next_non_whitespace_index(text, keyword_index + _action_len("otherwise"))
+        return open !== nothing && _action_startswith_at(text, "{", open)
+    end
     for keyword in ("elseif", "elif", "else", "otherwise", "case", "default")
         if !_action_startswith_at(text, keyword, index)
             continue
@@ -2112,7 +2127,7 @@ function _action_normalize_control_head(head::String)
     if isempty(trimmed)
         return nothing
     end
-    if trimmed == "otherwise"
+    if trimmed == "otherwise" || (startswith(trimmed, ".") && lstrip(_drop_prefix(trimmed, ".")) == "otherwise")
         return _ActionControlHead("else()", "otherwise")
     end
     if trimmed in ("else", "endif", "default", "endcase", "endswitch")

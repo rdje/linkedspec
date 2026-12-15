@@ -77,7 +77,7 @@ docs/knowledge/dart-semantic-runtime-observation-authority-map.md	JULIA-STARTUP-
 docs/knowledge/dart-shipped-corpus-smoke-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c73f046ef51cb1f5ed7a130275f85ea9f060b4772a4182dd3fb2a57dc5ef64f7
 docs/knowledge/dart-slice-end-overflow.md	DART-STARTUP-READING.2.14.1	d15b2ea57bef6bef277aa950cc0d30bfafb69009a2b5589ceedfdb4551e6615e
 docs/knowledge/dart-sparse-and-dependency-group-progress-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	61ca6702c7320b5d42ee064cf11ff83e5f48e7c254d6feb7f25296594d780750
-docs/knowledge/dart-spec-lexical-boundary-defects.md	SESSION-STARTUP-READING.58.2.9	b1ab8b6381830b2d3659b1377c344398b9b8651940321e0851fec6c148fcfe3a
+docs/knowledge/dart-spec-lexical-boundary-defects.md	SESSION-STARTUP-READING.58.2.10	bef1469899beab6b8c3a25881a1b31cc0adea6499480b9783bef1636fec3f90b
 docs/knowledge/dart-specific-cli.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9823d18b524abc298363c4e5a0e096cc2313a0f0ae130f73eaedb0b61cb0694a
 docs/knowledge/dart-staged-ast-enrichment-carriers-admission.md	DART-STARTUP-READING.2.20.1	85bea958215a72c328cd2189e33213061dc3ab58efc1af5d976fddbf89543b54
 docs/knowledge/dart-staged-ast-enrichment-current-depth-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	60e0084cae3d6bb8b7abfcfbb5ea86eb3b351395bc09a3e518bc98581cc5878a

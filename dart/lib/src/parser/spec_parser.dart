@@ -307,7 +307,7 @@ _ParsedHeader? _parseRuleHeader(List<String> lines, int index) {
   final RuleMode mode;
   final String rest;
   if (parsedMode == null) {
-    rest = restRaw.isEmpty ? modeRaw : '$modeRaw $restRaw';
+    rest = trimmed.substring(modeStart);
     mode = RuleMode.defaultMode;
   } else {
     rest = restRaw;
@@ -667,7 +667,7 @@ bool _isLifecycleDiagnosticHeader(
 
 _ParsedElement? _parseSingleElement(
   String trimmed,
-  List<String> lines,
+  _SourceLines lines,
   _LineCursor cursor,
   int lineNumber, {
   required bool allowBareEdge,
@@ -715,7 +715,7 @@ _ParsedElement? _parseSingleElement(
     }
 
     if (rest.startsWith('{')) {
-      final block = _consumeBlockFromRest(lines, cursor, rest, _BlockUse.edge);
+      final block = _consumeBlockFromRest(lines, cursor, rest);
       if (block == null) {
         return null;
       }
@@ -761,7 +761,7 @@ _ParsedElement? _parseSingleElement(
     String remainder;
 
     if (rest.startsWith('{')) {
-      final block = _consumeBlockFromRest(lines, cursor, rest, _BlockUse.edge);
+      final block = _consumeBlockFromRest(lines, cursor, rest);
       if (block == null) {
         return null;
       }
@@ -824,7 +824,7 @@ _ParsedElement? _parseSingleElement(
         lines,
         cursor,
         rest,
-        _BlockUse.lifecycle,
+        retainUnterminated: true,
       );
       if (block == null) {
         return null;
@@ -935,7 +935,7 @@ _ParsedElement? _parseSingleElement(
       lines,
       cursor,
       trimmed,
-      _BlockUse.lifecycle,
+      retainUnterminated: true,
     );
     if (block == null) {
       return null;
@@ -986,7 +986,7 @@ _ParsedElement _parseNamedRegexElement(
 
 _ParsedElement? _parseBareEdge(
   String trimmed,
-  List<String> lines,
+  _SourceLines lines,
   _LineCursor cursor,
   int lineNumber,
 ) {
@@ -1013,7 +1013,7 @@ _ParsedElement? _parseBareEdge(
   }
 
   if (rest.startsWith('{')) {
-    final block = _consumeBlockFromRest(lines, cursor, rest, _BlockUse.edge);
+    final block = _consumeBlockFromRest(lines, cursor, rest);
     if (block == null) {
       return null;
     }
@@ -1276,14 +1276,12 @@ bool _isAsciiDigits(String value) {
   return true;
 }
 
-enum _BlockUse { lifecycle, edge, attached }
-
 _ConsumedBlock? _consumeBlockFromRest(
-  List<String> lines,
+  _SourceLines lines,
   _LineCursor cursor,
-  String rest,
-  _BlockUse use,
-) {
+  String rest, {
+  bool retainUnterminated = false,
+}) {
   final startBrace = rest.indexOf('{');
   if (startBrace < 0) {
     return null;
@@ -1326,7 +1324,7 @@ _ConsumedBlock? _consumeBlockFromRest(
   }
   // Only lifecycle elements retain their outer source for validation.
   // Reject missing closes before discarding or synthesizing the wrapper.
-  if (end == null && use != _BlockUse.lifecycle) {
+  if (end == null && !retainUnterminated) {
     throw SpecParseException(
       line: cursor.index + 1,
       message: 'unterminated action block',
@@ -1335,10 +1333,7 @@ _ConsumedBlock? _consumeBlockFromRest(
   var source = text.substring(0, end);
   final lineCount = '\n'.allMatches(source).length;
   final lineEnd = end == null ? -1 : text.indexOf('\n', end);
-  if (end != null &&
-      use != _BlockUse.attached &&
-      lineCount > 0 &&
-      lines is _SourceLines) {
+  if (end != null && lineCount > 0) {
     // The scan joined lines for lookahead. Compile the physical body so typed
     // action offsets still count its original line endings and whitespace.
     final start =
@@ -1355,16 +1350,13 @@ _ConsumedBlock? _consumeBlockFromRest(
     1,
     end == null ? source.length : source.length - 1,
   );
-  final code = end == null || use == _BlockUse.attached
-      ? _normalizeBlockCode(content, use)
-      : content.trim();
   if (end == null) {
     cursor.index = lines.length;
   } else if (lineCount > 0) {
     cursor.index += lineCount + 1;
   }
   return _ConsumedBlock(
-    code: code,
+    code: content.trim(),
     remainder: end == null
         ? ''
         : text.substring(end, lineEnd < 0 ? null : lineEnd).trim(),
@@ -1373,12 +1365,12 @@ _ConsumedBlock? _consumeBlockFromRest(
 }
 
 bool _hasRecognizedBlockContinuation(
-  List<String> lines,
+  _SourceLines lines,
   int startLine,
   String text,
   int end,
 ) {
-  if (lines is! _SourceLines || lines.continuationProbeDepth != 0) {
+  if (lines.continuationProbeDepth != 0) {
     return true;
   }
   final closingLine =
@@ -1431,69 +1423,6 @@ bool _hasRecognizedBlockContinuation(
   return false;
 }
 
-final _parenthesizedActionSlash = RegExp(r'/\s*\(');
-
-String _normalizeBlockCode(String content, _BlockUse use) {
-  var divisionStarts = const <int>{};
-  if (_parenthesizedActionSlash.hasMatch(content)) {
-    try {
-      final analysis = analyzeActionBlockLexically(content);
-      if (analysis.isComplete) divisionStarts = analysis.divisionStarts;
-    } on ActionParseException {
-      // Keep malformed code unchanged for its existing compiler diagnostic.
-    } on FormatException {
-      // Normalization does not own contract validation.
-    }
-  }
-  final output = StringBuffer();
-  final pendingSpace = StringBuffer();
-  var atLineStart = true;
-  var endsInComment = false;
-  var index = 0;
-  while (index < content.length) {
-    final ch = content[index];
-    if (ch == '#' ||
-        ch == '"' ||
-        ch == "'" ||
-        (ch == '/' &&
-            !divisionStarts.contains(index) &&
-            looksLikeActionRegexStart(content, index))) {
-      if (!atLineStart) {
-        output.write(pendingSpace);
-      }
-      pendingSpace.clear();
-      // Quotes and slashes in a comment cannot capture the following line.
-      final end = ch == '#'
-          ? actionLineCommentEnd(content, index)
-          : actionLiteralEnd(content, index);
-      endsInComment = ch == '#';
-      output.write(content.substring(index, end));
-      atLineStart = false;
-      index = end;
-    } else {
-      if (ch == '\n') {
-        pendingSpace.clear();
-        output.write(ch);
-        atLineStart = true;
-      } else if (ch.trim().isEmpty) {
-        if (!atLineStart) {
-          pendingSpace.write(ch);
-        }
-      } else {
-        endsInComment = false;
-        output.write(pendingSpace);
-        pendingSpace.clear();
-        output.write(ch);
-        atLineStart = false;
-      }
-      index += 1;
-    }
-  }
-  final code = output.toString().trim();
-  // The attached form reconstructs its closing brace after normalization.
-  return use == _BlockUse.attached && endsInComment ? '$code\n' : code;
-}
-
 bool _isCompleteActionBody(String content) {
   try {
     final analysis = analyzeActionBlockLexically(content);
@@ -1519,7 +1448,7 @@ bool _isCompleteActionBody(String content) {
 }
 
 _AttachedCode? _parseAttachedFluentWhenChain(
-  List<String> lines,
+  _SourceLines lines,
   _LineCursor parentCursor,
   String rest,
 ) {
@@ -1553,22 +1482,12 @@ _AttachedCode? _parseAttachedFluentWhenChain(
   }
 
   final whenStartIndex = cursor.index;
-  final whenBody = _consumeBlockFromRest(
-    lines,
-    cursor,
-    remaining,
-    _BlockUse.attached,
-  );
+  final whenBody = _consumeBlockFromRest(lines, cursor, remaining);
   if (whenBody == null) {
     return null;
   }
-  var code = 'when(${condition.content.trim()}) { ${whenBody.code} }';
   remaining = whenBody.remainder;
-  var remainingOriginIndex = _blockRemainderOrigin(
-    whenStartIndex,
-    cursor.index,
-    remaining,
-  );
+  var closingLine = _blockClosingLine(whenStartIndex, cursor.index);
 
   while (true) {
     final afterOtherwise = _stripOptionalDotKeyword(remaining, 'otherwise');
@@ -1581,28 +1500,30 @@ _AttachedCode? _parseAttachedFluentWhenChain(
       break;
     }
 
-    final blockOriginIndex = remainingOriginIndex;
+    final blockOriginIndex = closingLine;
     final currentFloorIndex = cursor.index;
     final blockCursor = _LineCursor(blockOriginIndex);
     final otherwiseBody = _consumeBlockFromRest(
       lines,
       blockCursor,
       remainderAfterOtherwise,
-      _BlockUse.attached,
     );
     if (otherwiseBody == null) {
       break;
     }
-    code += ' otherwise { ${otherwiseBody.code} }';
     remaining = otherwiseBody.remainder;
     cursor.index = blockCursor.index > currentFloorIndex
         ? blockCursor.index
         : currentFloorIndex;
-    remainingOriginIndex = remaining.trim().isEmpty
-        ? cursor.index
-        : _blockRemainderOrigin(blockOriginIndex, blockCursor.index, remaining);
+    closingLine = _blockClosingLine(blockOriginIndex, blockCursor.index);
   }
 
+  final start =
+      lines[startIndex].trimRight().length - afterWhen.length - 'when'.length;
+  final stop = lines[closingLine].trimRight().length - remaining.trim().length;
+  final code = lines
+      .authoredSlice(startIndex, start, closingLine, stop)
+      .trimRight();
   if (conditionEndIndex > startIndex && cursor.index == conditionEndIndex) {
     cursor.index += 1;
   }
@@ -1610,11 +1531,8 @@ _AttachedCode? _parseAttachedFluentWhenChain(
   return _AttachedCode(code: code, remainder: remaining.trimLeft());
 }
 
-int _blockRemainderOrigin(int startIndex, int endIndex, String remainder) {
-  if (remainder.trim().isNotEmpty && endIndex > startIndex) {
-    return endIndex - 1;
-  }
-  return endIndex;
+int _blockClosingLine(int startIndex, int endIndex) {
+  return endIndex > startIndex ? endIndex - 1 : startIndex;
 }
 
 String? _stripRequiredDotKeyword(String text, String keyword) {

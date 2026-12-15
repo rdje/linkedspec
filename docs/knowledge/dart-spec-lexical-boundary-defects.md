@@ -49,7 +49,8 @@ literals while preserving literal bytes. The compact and braced forms both retur
 interpretation is unchanged: these newline controls use physical newlines.
 With .58.2.7 and .58.2.9, braced edges and plain lifecycle bodies keep
 authored line breaks and interior indentation when compiling ActionIR.
-Attached conditional branches still normalize their executable text. Detached
+.58.2.10 preserves attached conditional source and accepts dotted
+`otherwise` directly in typed lowering. Detached
 body fluents have AST-only coverage here: the compiler
 `FluentChainBodyElementKind` switch arm is inert. The ordinary detached `.return("ok")`
 reference/Dart controls produce no `"ok"` result. This does not admit them as lifecycle

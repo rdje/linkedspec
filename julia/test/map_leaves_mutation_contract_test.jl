@@ -845,6 +845,30 @@ return(array(tree, result))
         end
     end
 
+    @testset "attached conditional receiver offsets retain authored whitespace" begin
+        for (attachment, condition, terminator) in (
+            ("I", "when(true) { ", ""),
+            ("/x/ -> Done", "when(false) { return(0) }. otherwise { ", "\nDone: /[a-z]+/"),
+        )
+            prefix = condition * "tree = [\"🪲\"];\r\n  tree.map_leaves!() { " *
+                     "if(false) { tree.push_back(2) }; "
+            source = "Top::\n $attachment.$(prefix)tree.push_back(2); " *
+                     "return(value) } }$terminator\n"
+            engine = _map_leaves_mutation_source_engine(source)
+            failure = try
+                runtime_parse(engine, "xhello")
+                nothing
+            catch error
+                error
+            end
+            @test failure isa RuntimeInterpreterException
+            @test failure.diagnostic.code == "receiver_mutation_reentrant"
+            span = failure.diagnostic.source_span
+            start = length(prefix)
+            @test (span["start"], span["end"]) == (start, start + 4)
+        end
+    end
+
     @testset "propagates callback failure unchanged" begin
         injected = RuntimeInterpreterException(
             "injected callback failure";
