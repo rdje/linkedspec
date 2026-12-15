@@ -148,8 +148,9 @@ The adjacent required-capture suite fails cases 751, 755 and 806 with
 the `e010928b8` MethodLowering preimage and with the .58.2.2 candidate.
 `_lower_scalar_assignment_operator_statement` concatenates even an empty
 trailing comment, converting an opaque reference to text and fallback
-`undef` to an empty string. .58.2.6 is next to preserve these callback
-results and retain comment text on successful string lowering.
+`undef` to an empty string. .58.2.6 fixes both branches and retains
+comment text on successful source strings. See
+[[perl-method-assignment-required-capture]] for the focused replay.
 
 Inserting `cb = {|| tree = []; return(2) };` after `tree = [1];` and using
 `return(cb())` as `BODY` reproduces the Perl .19 guard bypass through Get.

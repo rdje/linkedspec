@@ -265,6 +265,10 @@ comment inside the attached body ends before the following `return`. Perl insert
 separator before the comment and keeps generated branch-closing braces
 outside the comment.
 
+The same rule applies to a top-level assignment such as `value = "ok" # note`.
+A `return(value)` on the next line returns `"ok"` in both the live Perl
+parser and standalone emitted Perl.
+
 Perl checks each closing delimiter against the innermost open construct,
 even when the two are on different lines. This example fails on line 2.
 

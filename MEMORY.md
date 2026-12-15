@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `e010928b8ebda8d8ba8d5d62a5e6507130694c53` — clean activation for SESSION-STARTUP-READING.58.2.2.
-- latest_completed_leaf: `SESSION-STARTUP-READING.58.2.2`, subject `SESSION-STARTUP-READING.58.2.2: preserve Perl receiver callback spans`.
-- active_work_unit: `SESSION-STARTUP-READING.58.2.2` passed focused assigned and standalone receiver-span checks.
+- activation_commit: `c34eb0a9f6d7f8967c0b9f631b60ee91d2d2ae87` — clean activation for SESSION-STARTUP-READING.58.2.6.
+- latest_completed_leaf: `SESSION-STARTUP-READING.58.2.6`, subject `SESSION-STARTUP-READING.58.2.6: preserve Perl assignment lowering results`.
+- active_work_unit: `SESSION-STARTUP-READING.58.2.6` passed focused assignment and comment checks.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Fix SESSION-STARTUP-READING.58.2.6 before .58.2.4 and .58.2.5. Preserve scalar assignment callback results. See docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
+- next_action: Start SESSION-STARTUP-READING.58.2.4 and retain authored Perl receiver spans through return and set arguments. See docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

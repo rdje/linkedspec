@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Append assignment comments to source strings
+
+Scalar assignment lowering reattaches a nonempty trailing comment only
+to defined, non-reference source. The AST shortcut preserves callback
+identity and the fallback preserves `undef`. The required-capture suite
+and the native/emitted standalone-CR comment tests pass.
+
 ## 2026-12-15 — Keep original Perl receiver callback coordinates
 
 The selected canonical event supplies the statement origin. MethodLowering

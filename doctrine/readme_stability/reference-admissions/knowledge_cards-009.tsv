@@ -19,7 +19,7 @@ docs/knowledge/perl-mark-name-argument-readiness-gap.md	TYPE-REFERENCE-BOOK.1.2.
 docs/knowledge/perl-match-alias-writability.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	26c7e28e0703b2f94171c586bec100964d062f764db3534ffe5a4c119d9f89c8
 docs/knowledge/perl-mcp-decoded-server.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	34eb9ec7909362b322f35e62321587b47d88b7dc0d66055d2e7d408b8d6e8c64
 docs/knowledge/perl-mcp-validation-error-order-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	37ceeb15a07c3b153191283824d32ef0a1cb7ebb742137b9aeadfd917bdc3cbb
-docs/knowledge/perl-method-assignment-required-capture.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f74809dd4d9e93e90f9c8a43bba9d39351e02683e448b3dad3241ba420edc454
+docs/knowledge/perl-method-assignment-required-capture.md	SESSION-STARTUP-READING.58.2.6	621eb16bab1b21e00c4b6d797b1abff9c354ab74a430d1d0e68f851fae9c545a
 docs/knowledge/perl-method-ast-array-end-capture.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1c5488668f03d7165a669fb38e79aef6ca8977a0cf10f9d232cbb46e8f871b4a
 docs/knowledge/perl-method-ast-assignment-capture.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2ad022242ec3a87770d85411a11fda8b6ad115a5a370982762af2c6a8003b211
 docs/knowledge/perl-method-ast-call-capture.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7e2d38cef65e808e7b25172498568f56e4936f6a3f6f2274bb26d295dd78686a

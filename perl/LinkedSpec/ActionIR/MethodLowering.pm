@@ -9752,6 +9752,7 @@ sub _lower_scalar_assignment_operator_statement {
    taken => 1,
    context => {},
   );
+  return $ast_lowered unless length($comment) && !ref($ast_lowered);
   return $ast_lowered . $comment;
  }
  return undef unless $trimmed =~ /^([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=|>)\s*(.+)$/s;
@@ -9769,7 +9770,9 @@ sub _lower_scalar_assignment_operator_statement {
   taken => 1,
   context => { target => $target_symbol },
  );
- return _tracked_scalar_assignment_expr($target_symbol, $source_expr, $deps, 0) . $comment
+ my $lowered = _tracked_scalar_assignment_expr($target_symbol, $source_expr, $deps, 0);
+ return $lowered unless length($comment) && defined($lowered) && !ref($lowered);
+ return $lowered . $comment
 }
 
 #------------------------------------------------------------------------------

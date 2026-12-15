@@ -26,6 +26,22 @@ evidence_optional_kind_2026_10_11: "First231-input loaded156/cold6 native observ
 reverify: "Historical at 1e6096435 with original live claim: bash tools/run_python_project_data.sh docs/checkpoints/type-deferred-indexed-writes/publish4.py."
 ---
 
+## Scalar assignment comment reattachment
+
+SESSION-STARTUP-READING.58.2.6 preserves the actual assignment result
+when no comment is present, and appends a comment only to defined
+source text. At `c34eb0a9f`, the AST shortcut converted an opaque result
+to text and the fallback converted `undef` to an empty string. The
+unchanged required-capture suite failed 751, 755 and 806. The following
+command passes the required capture, cold capture and native/emitted
+CR-comment suites together.
+
+```sh
+bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/actionir_method_assignment_required_capture.t t/actionir_method_assignment_required_capture_cold.t t/actionir_cr_comments.t
+```
+
+## Original callback boundary
+
 Only the required resolver returns in `_lower_assign_statement`,
 `_lower_scalar_assignment_operator_statement` and
 `_lower_array_append_operator_statement` change to

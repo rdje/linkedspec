@@ -652,7 +652,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Dependencies: .58.1, .58.4, .58.5, .19.1 and .19.2.
   Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`
   Acceptance: Source spans, guard timing and typed failures across carriers. Own peer gaps.
-  Frontier: .58.2.6, .58.2.4, .58.2.5, then .58.2.3.
+  Frontier: .58.2.4, .58.2.5, then .58.2.3.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2.1`
   Status: `done`
@@ -689,10 +689,15 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Verify deferred assignment and both push forms. See .58.2.1 card.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2.6`
-  Status: `pending`
-  Goal: Preserve scalar assignment callback results when reattaching Perl comments.
-  Acceptance: Restore reference identity and undef. Run the required-capture suite next.
-  Commit: `pending`
+  Status: `done`
+  Goal: Keep Perl assignment callback results.
+  Acceptance: Retain references, undef and comments.
+  Verification tier: `focused`
+  Focused checks: Capture and CR comments.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact assertions.
+  Verification: See .58.2.1 card.
+  Commit: `SESSION-STARTUP-READING.58.2.6: preserve Perl assignment lowering results`.
 - ID: `SESSION-STARTUP-READING.58.3`
   Status: `pending`
   Goal: Close public guard examples and recurring proof after final-write repairs.
