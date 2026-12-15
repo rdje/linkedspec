@@ -178,12 +178,17 @@ subtest 'deferred push guards its destination before operands or child dispatch'
 
 subtest 'compiled receiver guards keep offsets in the containing action' => sub {
  my @cases = (
-  ['assigned', 'tree = [1]; updated = tree.map_leaves!() { tree = 2 }; return(updated)'],
+  ['assigned', 'tree = [1]; updated = tree.map_leaves!() { tree = 2 }; return(updated)', 1],
   ['standalone', qq{tag = "é😀";\r\ntree = [1]; tree.map_leaves!() { if(false) { tree = 2 }; tree = 2 }; return(tree)}],
   ['nested in an assigned array', 'tree = [1]; updated = [tree.map_leaves!() { tree = 2 }]; return(updated)'],
+  ['return argument', 'tree = [1]; return(tree.map_leaves!() { tree = 2 })', 1],
+  ['labeled return', 'tree = [1]; return(Top, "tree = 2", [tree.map_leaves!() { tree = 2 }])'],
+  ['set argument', qq{tag = "é😀";\r\ntree = [1]; set(updated, tree.map_leaves!() { if(false) { tree = 2 }; tree = 2 }); return(updated)}, 1],
+  ['scoped set', 'tree = [1]; set(Top, updated, [tree.map_leaves!() { tree = 2 }]); return(updated)'],
  );
+ my $emitted_count = 0;
  for my $case (@cases) {
-  my ($label, $action) = @$case;
+  my ($label, $action, $check_emitted) = @$case;
   my $start = rindex($action, 'tree = 2');
   my $expected = {
    source_id => 'action:Top', start => $start, end => $start + length('tree'),
@@ -215,18 +220,20 @@ subtest 'compiled receiver guards keep offsets in the containing action' => sub 
    is_deeply($detail->{source_span}, $public_span, "$label public error reports the executed target");
   }
 
-  next unless $label eq 'assigned';
+  next unless $check_emitted;
   my $module = LinkedSpec::emit_generated_source(\$source, source_identity => 'receiver-action-span.spec');
-  my $loaded = eval "package LinkedSpec::ReceiverActionSpanGenerated; $module; 1";
-  ok($loaded, 'standalone source loads');
+  my $package = 'LinkedSpec::ReceiverActionSpanGenerated' . ++$emitted_count;
+  my $loaded = eval "package $package; $module; 1";
+  ok($loaded, "$label standalone source loads");
   diag($@) unless $loaded;
   next unless $loaded;
-  my $ran = eval { LinkedSpec::ReceiverActionSpanGenerated::Execute(\$input); 1 };
+  my $execute = $package->can('Execute');
+  my $ran = eval { $execute->(\$input); 1 };
   my $error = $@;
-  ok(!$ran, 'standalone execution rejects the write');
+  ok(!$ran, "$label standalone execution rejects the write");
   my $emitted_detail = ref($error) eq 'HASH' ? $error->{detail} : undef;
-  if (ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($emitted_detail), 'standalone error retains its type')) {
-   is_deeply($emitted_detail->{source_span}, $public_span, 'standalone error reports the executed target');
+  if (ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($emitted_detail), "$label standalone error retains its type")) {
+   is_deeply($emitted_detail->{source_span}, $public_span, "$label standalone error reports the executed target");
   }
  }
 };

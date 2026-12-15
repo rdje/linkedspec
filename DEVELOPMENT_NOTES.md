@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Carry typed call arguments into Perl lowering
+
+Return and set lower the original argument nodes from the selected
+statement's source offset. Set's positional assignment callback keeps
+its input contract. The legacy labeled-return scanner admits empty
+nested parentheses before handing the typed call to lowering. See
+docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
+
 ## 2026-12-15 — Append assignment comments to source strings
 
 Scalar assignment lowering reattaches a nonempty trailing comment only

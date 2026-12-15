@@ -261,7 +261,7 @@ sub _lower_assign_method_statement {
  my $lower_assign_statement = $require_dep->('lower_assign_statement');
 
  LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::MethodLowering');
- my $ast_node = LinkedSpec::ActionIR::MethodLowering::_parse_method_value_ast_expr($expr, $deps);
+ my $ast_node = LinkedSpec::ActionIR::MethodLowering::_parse_method_statement_ast_expr($expr, $expr, $deps);
  if (ref($ast_node) eq 'HASH' && ($ast_node->{kind} // '') eq 'call') {
 	  my $method = LinkedSpec::ActionIR::MethodLowering::_actionir_ast_statement_method($ast_node->{name}, $ast_node->{source});
 	  if (defined($method) && $method eq 'set') {
@@ -276,9 +276,12 @@ sub _lower_assign_method_statement {
    push @args, $arg_expr;
   }
   if ($all_args_supported) {
+    my $value_source = $args[-1];
     my $effective_args = $normalize_method_args_with_optional_scope->(\@args, 2, 2);
     if ($effective_args) {
-     my $ast_lowered = $lower_assign_statement->($effective_args->[0], $effective_args->[1]);
+     my $ast_lowered = LinkedSpec::ActionIR::MethodLowering::_lower_set_arguments(
+      $lower_assign_statement, $effective_args, $value_source, $ast_node->{args}[-1],
+     );
      return $finish->($ast_lowered, 'ast_set_lowered', { arg_count => scalar(@$effective_args) })
       if defined($ast_lowered) && length($ast_lowered);
     }

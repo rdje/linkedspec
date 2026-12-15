@@ -585,7 +585,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Managed Perl Get and typed bootstrap output, preimage bootstrap swap, descriptor and standalone lifecycle consumers, actual book and Lua control.
   Canonical trigger: None. Existing header-first grammar, primary dispatcher only. Diagnostic grammar .57.6.2 remains separate.
   Claim verification: none: Deterministic authored values and physical line controls.
-  Verification: Clean bootstrap preimage fails 19 checks. The current execution suite passes 87 tests with 45 new subtest checks; descriptor and lifecycle pass 38. Both Lua hosts and Perl return the four exact book results. The direct authored grammar still drops the three header variants.
+  Verification: `bb9d1cb3f:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .57.6.1.
   Commit: `SESSION-STARTUP-READING.57.6.1: preserve Perl bare edges after rule headers`
 
   TOOLBOX Acceptance Checklist:
@@ -652,7 +652,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Dependencies: .58.1, .58.4, .58.5, .19.1 and .19.2.
   Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`
   Acceptance: Source spans, guard timing and typed failures across carriers. Own peer gaps.
-  Frontier: .58.2.4, .58.2.5, then .58.2.3.
+  Frontier: .58.2.5, then .58.2.3.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2.1`
   Status: `done`
@@ -679,10 +679,15 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Verify executed binding location. See .58.2.1 card.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2.4`
-  Status: `pending`
-  Goal: Preserve Perl receiver guard offsets through return and set arguments.
-  Acceptance: Retain the selected argument's authored span. See .58.2.1 card.
-  Commit: `pending`
+  Status: `done`
+  Goal: Preserve Perl receiver spans through return and set.
+  Acceptance: Typed spans and compact labeled return.
+  Verification tier: `focused`
+  Focused checks: Native, emitted, capture, trace, book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact spans.
+  Verification: See .58.2.1 card.
+  Commit: `SESSION-STARTUP-READING.58.2.4: keep Perl receiver spans through arguments`.
 - ID: `SESSION-STARTUP-READING.58.2.5`
   Status: `pending`
   Goal: Preserve authored source and typed spans for deferred Perl receiver writes.

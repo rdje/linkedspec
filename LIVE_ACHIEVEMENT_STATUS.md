@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.58.2.6 preserves scalar assignment callback results and emitted comment text.
+SESSION-STARTUP-READING.58.2.4 preserves Perl receiver guard locations through return and set arguments.
 
 ## Next Action
 
-SESSION-STARTUP-READING.58.2.4 owns authored Perl receiver locations inside return and set arguments.
+SESSION-STARTUP-READING.58.2.5 owns authored Perl receiver locations for deferred writes.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.58.2.4 — Perl return and set arguments preserve authored receiver locations.
 - SESSION-STARTUP-READING.58.2.6 — Perl scalar assignment preserves opaque and undefined lowering results.
 - SESSION-STARTUP-READING.58.2.2 — Perl preserves authored receiver guard locations for standalone and assigned expressions.
 - SESSION-STARTUP-READING.19.2 — Both deferred Perl push forms guard their actual destination early.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.58.2.4 owns authored Perl receiver locations inside retu
 - SESSION-STARTUP-READING.34.3.3 — Julia separates action comments from literal hashes.
 - SESSION-STARTUP-READING.34.3.2 — Dart respects commented action boundaries.
 - SESSION-STARTUP-READING.34.3.1 — Rust skips comments between complete statements.
-- SESSION-STARTUP-READING.34.2 — Perl preserves returns after standalone CR comments.
 
 ## History
 

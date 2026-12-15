@@ -253,7 +253,7 @@ while ($view =~ /\b(?<expr>return\s*(?<PAREN>\((?:[^\(\)\"\']++|\"(?:\\.|[^\"])*
 sub _scan_contract_return {
  my ($code) = @_;
  my @events;
-while ($code =~ /\breturn\s*\(\s*(?<label>\w+)\s*,(?<arg>\s*(?:[^\(\)]++|(?<par>\((?:[^\(\)]++|(?&par))+\)))+)\s*\)/g) {
+while ($code =~ /\breturn\s*\(\s*(?<label>\w+)\s*,(?<arg>\s*(?:[^\(\)]++|(?<par>\((?:[^\(\)]++|(?&par))*\)))+)\s*\)/g) {
  my ($start, $end) = ($-[0], $+[0]);
  push @events, LinkedSpec::ActionIR::ScannerCore::_record_scanned_source_event(
   {raw => $&, args => {label => $+{label}, arg => _trim_action_ir_value($+{arg})}},

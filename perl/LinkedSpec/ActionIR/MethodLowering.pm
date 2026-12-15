@@ -19,6 +19,8 @@ use LinkedSpec::UnicodeXIDContinue ();
 
 use constant ACTIONIR_TRACE_OWNER => 'method_lowering';
 
+our $_set_value_input;
+
 sub _trace_method_decision {
  my (%args) = @_;
  return LinkedSpec::ActionIR::Trace::decision(
@@ -3489,7 +3491,7 @@ sub _lower_ast_call_statement {
  my ($expr_or_node, $expected_method, $deps) = @_;
  my $node = ref($expr_or_node) eq 'HASH'
   ? $expr_or_node
-  : _parse_method_value_ast_expr($expr_or_node, $deps);
+  : _parse_method_statement_ast_expr($expr_or_node, $expr_or_node, $deps);
  return undef unless ref($node) eq 'HASH' && ($node->{kind} // '') eq 'call';
 
  my $method = _actionir_ast_statement_method($node->{name}, $node->{source});
@@ -3517,6 +3519,7 @@ sub _lower_ast_call_statement {
  my $trim_action_ir_value = $require_dep->('trim_action_ir_value');
 
  if ($method eq 'return') {
+  my $nodes = $node->{args} || [];
   _trace_method_decision(
    phase => 'lower_ast_call_statement',
    label => 'call',
@@ -3529,9 +3532,9 @@ sub _lower_ast_call_statement {
    return _actionir_ast_unsupported_helper_expr($method)
     unless defined($label) && $label =~ /^\w+$/o;
    my @payloads;
-   foreach my $payload_arg (@{$args}[1 .. $#$args]) {
-    my $payload = _lower_return_payload_expr($payload_arg, $deps);
-    $payload = $trim_action_ir_value->($payload_arg) unless defined($payload) && length($payload);
+   foreach my $index (1 .. $#$args) {
+    my $payload = _lower_return_payload_expr($args->[$index], $deps, $nodes->[$index]);
+    $payload = $trim_action_ir_value->($args->[$index]) unless defined($payload) && length($payload);
     return _actionir_ast_unsupported_helper_expr($method)
      unless defined($payload) && length($payload);
     push @payloads, $payload;
@@ -3540,7 +3543,7 @@ sub _lower_ast_call_statement {
   }
 
   return _actionir_ast_unsupported_helper_expr($method) unless @$args == 1;
-  my $payload = _lower_return_payload_expr($args->[0], $deps);
+  my $payload = _lower_return_payload_expr($args->[0], $deps, $nodes->[0]);
   return _actionir_ast_unsupported_helper_expr($method) unless defined($payload) && length($payload);
   return "return $payload"
  }
@@ -3566,12 +3569,16 @@ sub _lower_ast_call_statement {
    taken => 1,
    context => {},
   );
+  my $value_source = $args->[-1];
   my $effective_args = $normalize_method_args_with_optional_scope->($args, 2, 2);
   return _actionir_ast_unsupported_helper_expr($method) unless $effective_args;
   my $lower_assign_statement = (ref($deps) eq 'HASH' && ref($deps->{lower_assign_statement}) eq 'CODE')
    ? $deps->{lower_assign_statement}
    : sub { return _lower_assign_statement($_[0], $_[1], $deps) };
-  my $lowered = _bind_emission_dependency(ref($lower_assign_statement) eq 'CODE' ? $lower_assign_statement : sub { return $lower_assign_statement->(@_) })->($effective_args->[0], $effective_args->[1]);
+  my $nodes = $node->{args} || [];
+  my $lowered = _lower_set_arguments(
+   _bind_emission_dependency($lower_assign_statement), $effective_args, $value_source, $nodes->[-1],
+  );
   return _actionir_ast_unsupported_helper_expr($method)
    unless defined($lowered) && length($lowered);
   my $target = $trim_action_ir_value->($effective_args->[0]);
@@ -9502,7 +9509,7 @@ sub _lower_mutation_slot_value_expr {
 # Returns : Perl payload expression string or undef
 #------------------------------------------------------------------------------
 sub _lower_return_payload_expr {
- my ($expr, $deps) = @_;
+ my ($expr, $deps, $value_ast) = @_;
  return undef unless defined $expr;
  my $require_dep = sub {
   my ($name) = @_;
@@ -9516,9 +9523,9 @@ sub _lower_return_payload_expr {
  my $trimmed = $trim_action_ir_value->($expr);
  return undef unless defined($trimmed) && length($trimmed);
 
- my $ast_node = _parse_method_value_ast_expr($trimmed, $deps);
+ my $ast_node = $value_ast // _parse_method_value_ast_expr($trimmed, $deps);
  my $ast_kind = ref($ast_node) eq 'HASH' ? ($ast_node->{kind} // '') : '';
- my $direct = _lower_method_value_expr($trimmed, $deps);
+ my $direct = _lower_method_value_expr($trimmed, $deps, $value_ast);
  if (defined($direct) && length($direct) && $ast_kind ne '' && $ast_kind ne 'raw_perl' && $ast_kind ne 'variable') {
   _trace_method_decision(
    phase => 'lower_return_payload_expr',
@@ -9623,6 +9630,13 @@ sub _lower_return_general_statement {
  return "return $payload"
 }
 
+sub _lower_set_arguments {
+ my ($lower, $args, $value_source, $value_ast) = @_;
+ # Carry the parsed operand without changing the assignment callback's arguments.
+ local $_set_value_input = {source => $value_source, ast => $value_ast};
+ return $lower->($args->[0], $args->[1])
+}
+
 #------------------------------------------------------------------------------
 # Function: _lower_assign_statement
 # Purpose : Lower assignment-helper target/source pairs for `set(target, source)`.
@@ -9631,6 +9645,11 @@ sub _lower_return_general_statement {
 #------------------------------------------------------------------------------
 sub _lower_assign_statement {
  my ($target, $source, $deps) = @_;
+ my $set_value = $_set_value_input;
+ local $_set_value_input;
+ my @value_ast = $set_value && ref($set_value->{ast}) eq 'HASH'
+  && defined($set_value->{source}) && defined($source) && $set_value->{source} eq $source
+  ? ($set_value->{ast}) : ();
  my $scope = _trace_method_enter(
   'lower_assign_statement',
   'assignment',
@@ -9660,7 +9679,7 @@ sub _lower_assign_statement {
   return $finish->($diagnostic, 'retired_colon_scalar_slot_target', { target => $1 });
  }
  if (defined($target_trimmed) && $target_trimmed =~ /^[A-Za-z_][A-Za-z0-9_]*$/o) {
-  my $source_expr = _lower_value_binding_source_expr($source, $deps);
+  my $source_expr = _lower_value_binding_source_expr($source, $deps, @value_ast);
   return $finish->(undef, 'bare_value_target_failed', { target => $target_trimmed }) unless defined($source_expr) && length($source_expr);
   return $finish->(
    _tracked_scalar_assignment_expr($target_trimmed, $source_expr, $deps, 0),
@@ -9675,7 +9694,7 @@ sub _lower_assign_statement {
    ? $deps->{bare_symbol_kind}
    : sub { return undef };
   if ((_bind_emission_dependency(ref($bare_symbol_kind) eq 'CODE' ? $bare_symbol_kind : sub { return $bare_symbol_kind->(@_) })->($target_name) // '') eq 'scalar') {
-   my $source_expr = _lower_value_binding_source_expr($source, $deps);
+   my $source_expr = _lower_value_binding_source_expr($source, $deps, @value_ast);
    return $finish->(undef, 'scalar_held_wrapper_target_failed', { target => $target_name })
     unless defined($source_expr) && length($source_expr);
    return $finish->(

@@ -11,7 +11,7 @@ answers:
   - "why does a Perl map_leaves guard report a callback offset instead of an action offset"
   - "why does attaching a trailing comment change the scalar assignment lowerer result"
 date: 2026-12-15
-status: .58.2.1 verifies generated Rust. .58.2.2 repairs Perl standalone and assigned callback offsets. Remaining peer repairs and .58.3 stay open.
+status: .58.2.1 verifies generated Rust. .58.2.2 and .58.2.4 repair Perl receiver callback offsets. Deferred writes, peer repairs and .58.3 stay open.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.19 compares six exact fixtures through the verified Rust primary CLI and Perl Get at clean activation acbadc0fce4abdc03585c0fd26c9a1f7545958e2. Rust accepts final scalar/nested writes to the active tree receiver; Perl rejects both with receiver_mutation_reentrant. Nonfinal and explicit-return controls reject on both, while unrelated final assignment agrees. Complete engine reading locates the final-assignment bypass around eval_expr's guard."
 reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed receiver_write_spans_follow_ same_spelling_function_parameter_is_a_distinct_binding_identity"
@@ -135,12 +135,24 @@ the assignment. Run `bash tools/project_data_run.sh env PERL5LIB= prove
 -Iperl t/map_leaves_mutation_perl_contract.t`. The three forms expose
 seven wrong-span assertions on the preimage.
 
-Return and `set` arguments still lose their argument offsets in separate
-lowering paths. With `tree = [1]; ` before either
+At `bb9d1cb3f`, return and `set` arguments lose their offsets in
+separate lowering paths. With `tree = [1]; ` before either
 `return(tree.map_leaves!() { tree = 2 })` or
-`set(updated, tree.map_leaves!() { tree = 2 })`, Get reports the same
-start 21 for distinct authored starts 40 and 46. .58.2.4 owns those
-handoffs. .58.2.5 owns deferred write locations, including a public
+`set(updated, tree.map_leaves!() { tree = 2 })`, Get reports start 21.
+.58.2.4 parses the selected call at the event origin and retains each
+typed argument through lowering. The `set` handoff keeps the positional
+callback arguments and reuses the parsed value when normalization
+retains its source. Exact Get and standalone emitted checks cover both,
+including Unicode, CRLF and an identical skipped write.
+
+The labeled `return` scanner required nonempty content in nested
+parentheses. `return(Top, tree.map_leaves!() { tree = 2 })` fell into
+RAW_PERL and failed handler compilation. `map_leaves!( )` already queued
+and lowered. The scanner now admits an empty nested pair. The same
+lowerer preserves its typed payload location and scoped `set` argument
+locations. The adjacent return capture and trace checks also pass.
+
+.58.2.5 owns deferred write locations, including a public
 `push(Child, tree)` diagnostic from `CodeblockRuntime::_eval_call` that
 currently lacks the typed source fields.
 

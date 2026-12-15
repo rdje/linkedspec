@@ -89,7 +89,8 @@ sub _origin_for {
 sub _lowering_fragment_start {
  my ($source, $fragment) = @_;
  my $origin = _origin_for($_lowering_event);
- return undef unless $origin && $origin->{raw} eq $source;
+ return undef unless $origin && defined($source) && defined($fragment) && $origin->{raw} eq $source;
+ return $origin->{source_span}{start} if $source eq $fragment;
  # Statement lowerers can trim leading space and a trailing comment.
  # Accept the resulting prefix at its known position in the selected event.
  my ($leading) = $source =~ /\A(\s*)/;
