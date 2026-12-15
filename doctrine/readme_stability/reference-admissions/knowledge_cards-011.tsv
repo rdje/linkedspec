@@ -11,7 +11,7 @@ docs/knowledge/rust-aggregate-selector-compile-rejection.md	TYPE-REFERENCE-BOOK.
 docs/knowledge/rust-anonymous-capture-slice-family.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4aa55f8c7b698c7df694290d66b92d8aeabbbeaaf63500c004bbb3184fd3a496
 docs/knowledge/rust-arithmetic-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	55972cb0ffa572610f74f2b43c9b50f61fe5b8905b8b70e23a5c258b8050c6a1
 docs/knowledge/rust-array-pipeline-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.79.6.2	706f45d63aab5cb31f14048a7731d843e1775e2de71484127e14c8bc66b9cc78
-docs/knowledge/rust-array-slice-boundary-panics.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	70b8fabb8813bc998107ee42927ae75f33b6e0f5684fea12b2e9d321e758c59e
+docs/knowledge/rust-array-slice-boundary-panics.md	SESSION-STARTUP-READING.60.1	7d3da2157a80ed978acc61e468c1e253af8738658096762e333e173878a008d3
 docs/knowledge/rust-array-transform-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.78.2	ecdc63bac037b582f7772db7efda649b001e173f49f3325805ebcbba438821e3
 docs/knowledge/rust-array-tree-traversal-receiver-blocks.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d41a1ad187dcc25e90bf46dfd9cf3db45b6243aaa05dab0c214472edc7d9c9bf
 docs/knowledge/rust-bare-variable-newline-consumption.md	SESSION-STARTUP-READING.69	d03f762b4f77ebd1b5912408e9d1427fffe40ca33b13d5c50984808196ed2183

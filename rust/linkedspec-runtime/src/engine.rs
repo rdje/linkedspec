@@ -12566,12 +12566,16 @@ impl Engine {
                 if let RuntimeValue::Array(items) = self.array_consuming_arg(raw_args, args, 0, ctx)
                 {
                     let start = args.get(1).and_then(|a| a.as_number()).unwrap_or(0.0) as usize;
-                    let n = args
+                    let count = args
                         .get(2)
                         .and_then(|a| a.as_number())
-                        .unwrap_or(items.len() as f64) as usize;
-                    let end = (start + n).min(items.len());
-                    Ok(RuntimeValue::Array(items[start..end].to_vec()))
+                        .map(|n| n as usize)
+                        .unwrap_or(items.len());
+                    // Bound both operations by the available elements without
+                    // forming start + count, which can overflow even for tiny arrays.
+                    Ok(RuntimeValue::Array(
+                        items.into_iter().skip(start).take(count).collect(),
+                    ))
                 } else {
                     Ok(RuntimeValue::Array(vec![]))
                 }

@@ -1,19 +1,37 @@
 ---
 id: rust-array-slice-boundary-panics
-title: "Rust array slice panics beyond the array or when start plus count overflows"
+title: "Rust array slice bounds both start and count by available elements"
 answers:
   - "does Rust slice return an empty array for an out of range start"
   - "why does slice panic at engine.rs 9776"
   - "can a large array slice count overflow in Rust"
   - "which task owns Rust array slice bounds repair"
-date: 2026-09-07
-status: confirmed primary-runtime defects; SESSION-STARTUP-READING.60.1-.60.3 pending
+date: 2026-12-15
+status: SESSION-STARTUP-READING.60.1 fixed with focused Rust checks. Carrier and backend verification remains with .60.2 and .60.3.
 tags: [rust, array, slice, bounds, panic, runtime, parity]
 evidence: "SESSION-STARTUP-READING.3.3.21 at 19e943a4b7cbe68a5f538ff3f0ef17c54fc549f3 reads engine.rs 9279-10777, reproduces four small range panics and one Rust-only addition-overflow panic, and compares six bounded cases with Perl Get. Lowered/generated Perl text shows the existing bounds guards. Independent assertions check exact values, exit 101 and panic locations."
-reverify: "rg -n 'let end = .start . n.|items\\[start\\.\\.end\\]|__ls_slice_len >' rust/linkedspec-runtime/src/engine.rs perl/LinkedSpec/ActionIR/MethodLowering.pm"
+reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --test integration_test array_slice_bounds_preserve_the_input -- --exact"
 ---
 
-# Reproduction and cause
+# Rust bounds repair
+
+The primary CLI at `e7b309071` still reproduced the panics below at
+`engine.rs` lines 12573–12574. The repair consumes the already captured
+array with `skip(start).take(count)`. No end index is computed. Omission
+uses the source length directly. The same calls now return the existing
+ordinary results and `[]` for every original panic case. A separate
+`slice([1,2,3],1,18446744073709551616)` returns `[2,3]`, ruling out
+a fallback that discards a nonempty tail.
+
+Use the scaffold below or the array example in
+`docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md`
+with the current Rust CLI. The integration test checks the helper and
+receiver against the same source array and reads it back unchanged.
+Existing Rust numeric conversion clips negatives to zero and truncates
+positive fractions. Shared count policy stays under FUTURE-PARITY-BACKLOG.5.
+Carrier and backend verification remains with .60.2 and .60.3.
+
+# September reproduction and cause
 
 The public catalog `slice(arr, start, n?)` promises an empty array when start
 exceeds length. Each case uses input `xhello` and this exact scaffold:
@@ -42,8 +60,8 @@ range for slice of length 1` (the empty-array control instead reports index 1,
 length 0). The large-count control names `engine.rs:9775:31` and
 `attempt to add with overflow`. These are host panics, not structured DSL errors.
 
-The current helper casts start/count to usize, computes
-`let end = (start + n).min(items.len())`, then indexes `items[start..end]`.
+The September helper cast start/count to usize, computed
+`let end = (start + n).min(items.len())`, then indexed `items[start..end]`.
 Clipping end does not constrain start, and addition occurs before clipping.
 The exactly representable 2^64 count saturates the usize conversion, then start
 1 overflows that addition in the tested debug executable. This result does not
@@ -56,14 +74,9 @@ return without build/call errors or warnings, and retain null last_error.
 All seven descriptors are ready with zero unresolved helpers. The large-count
 Perl fixture was lowered/captured, not executed.
 
-`SESSION-STARTUP-READING.60.1` owns normalization/range repair; `.60.2` owns
-permanent helper/receiver, carrier and remaining-backend proof; `.60.3` owns book
-examples and canonical closure after startup prerequisites. Coordinate integer
-conversion ownership `.55`. No repair or generated-runtime result is claimed.
+# Historical evidence
 
-# Retained evidence
-
-All specs, Perl collectors, lowerings, descriptors, generated source and logs are
+All specs, Perl collectors, lowerings, descriptors, generated source and logs were
 under `.linkedspec-data/scratch/startup80-helper-boundaries/`. Shared artifact
 evidence also includes the scalar controls in
 [[rust-scalar-helper-null-and-empty-drift]]: 72 files / 360,400 bytes before the
@@ -71,7 +84,7 @@ manifest. The manifest is 14,678 bytes with SHA-256
 `7d6398278ab0555a9de0dc3f4395f4c450051a88290895739247465710c73989`.
 
 Primary command: `rust/target/debug/linkedspec-rust --inline-spec <exact spec>
---input xhello` under `tools/project_data_run.sh`. The existing executable is
+--input xhello` under `tools/project_data_run.sh`. The September executable was
 34,992,496 bytes, SHA-256
 `ad45555750489b78f7835457a09ecfa174d56b7ebf6242a4db5850570797c81a`.
 No compilation was launched. Perl uses `Get` with `runtime_ctx_ref` and a
@@ -83,4 +96,4 @@ mutable input reference; generated text was inspected, not independently loaded.
 | perl-results.jsonl | 920 | fea770188b8862fd17f511a8cce00fc308c3d004ff44b3bb92fa90531b20850f |
 
 Reconstruct fixtures from the scaffold/table if scratch is later retired. The
-reverify field retrieves mechanisms only; it does not rerun native controls.
+reverify command runs the current Rust integration test.

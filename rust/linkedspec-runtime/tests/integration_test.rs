@@ -3329,6 +3329,41 @@ fn terse_2_3_4_1_array_consumers_accept_bare_array_arg() {
     );
 }
 
+#[test]
+fn array_slice_bounds_preserve_the_input() {
+    use serde_json::json;
+
+    for (arguments, expected) in [
+        ("0, 0", json!([])),
+        ("1", json!([2, 3])),
+        ("1, 1", json!([2])),
+        ("3, 1", json!([])),
+        ("4", json!([])),
+        ("4, 1", json!([])),
+        ("1, 18446744073709551616", json!([2, 3])),
+        ("3, 18446744073709551616", json!([])),
+        ("18446744073709551616, 0", json!([])),
+        // Preserve the Rust runtime's existing numeric conversions.
+        ("-1, 2", json!([1, 2])),
+        ("1, -2", json!([])),
+        ("1.9, 1.9", json!([2])),
+    ] {
+        let grammar = format!(
+            "Top::\n /x/ -> Done {{ items = [1,2,3]; a = slice(items,{arguments}); \
+             b = items.slice({arguments}); return([a,b,items]) }}\nDone:\n /[a-z]+/\n"
+        );
+        assert_eq!(
+            build_and_run(&grammar, "xhello"),
+            json!([[expected, expected, [1, 2, 3]]]),
+            "{arguments}"
+        );
+    }
+
+    let empty =
+        "Top::\n I { return([slice([],1,0), [].slice(1)]) }\n /x/ -> Done\nDone:\n /[a-z]+/\n";
+    assert_eq!(build_and_run(empty, "xhello"), json!([[[], []]]));
+}
+
 // ── SPEC-FORMAT-TERSE.2.3.5.1 — array receiver-dot value chains:
 
 #[test]

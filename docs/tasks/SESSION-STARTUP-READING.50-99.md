@@ -718,15 +718,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Children: `.60.1`, `.60.2`, `.60.3`
   Acceptance: Out-of-range starts return empty arrays; large counts cannot overflow host arithmetic.
 - ID: `SESSION-STARTUP-READING.60.1`
-  Status: `pending`
-  Goal: Repair array slice start/count normalization and safe range construction.
-  Acceptance: Reproduce valid, exact-end, beyond-end, empty-array, omitted-count and receiver-form controls.
-    Normalize or bound start/count before addition/indexing, preserve nonmutation and ordinary values, and
-    cover zero/negative/fractional and host-boundary inputs according to the existing public contract.
-  Verification: `pending` repair — .3.3.21 finds four small out-of-range forms panic at engine.rs:9776:49;
-    valid and exact-end controls agree with Perl, which returns [] for every out-of-range control.
-    Rust-only count 18446744073709551616 at start 1 panics in start+n at 9775:31.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `e7b3090711e97802ac82bbb51100801b50b932ab`.
+  Goal: Bound Rust array slice start and count without changing ordinary conversions.
+  Verification tier: `focused`
+  Focused checks: Native integration tests, CLI, formatting and book.
+  Canonical trigger: .60.3 or push.
+  Claim verification: none: Exact assertions.
+  Verification: RED then GREEN. CLI cases in rust-array-slice-boundary-panics.md.
+  Commit: `SESSION-STARTUP-READING.60.1: bound Rust array slices by available elements`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — linkedspec-rust exited 101 for slice([],1,0) and slice([1,2,3],1,18446744073709551616).
+  - [x] **ROOT CAUSE (WHY + WHERE)** — engine.rs:12573–12574 added before clipping and indexed past the end.
+  - [x] **FIX** — Skip and take from the captured input.
+  - [x] **ADDRESSED (verified)** — cargo test array_slice_bounds_preserve_the_input PASS. CLI returns [] and [2,3].
+  - [x] **NO REGRESSION** — Helper, receiver, original array, numeric and omitted count checks pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and roadmap. Broader proof remains below.
+
 - ID: `SESSION-STARTUP-READING.60.2`
   Status: `pending`
   Goal: Prove slice safety through supported Rust carriers and equivalent backend boundaries.

@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.69 fixes Rust newline handling after plain and indexed reads. Focused source, native and generated v2 checks pass. Token-use enforcement remains with .68.
+SESSION-STARTUP-READING.60.1 fixes Rust array slice panics for oversized starts and counts. Focused native and CLI checks pass. .60.2 and .60.3 own broader checks.
 
 ## Next Action
 
-SESSION-STARTUP-READING.60.1 owns Rust array slice bounds.
+SESSION-STARTUP-READING.58.1 owns the Rust final assignment receiver guard.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.60.1 — Rust slice clips both the start and requested count.
 - SESSION-STARTUP-READING.69 — Rust keeps line breaks after plain and indexed reads.
 - SESSION-STARTUP-READING.34.4 — Perl rejects a wrong closer before bootstrap.
 - SESSION-STARTUP-READING.34.3.4 — Lua keeps commented braces out of action structure.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.60.1 owns Rust array slice bounds.
 - SESSION-STARTUP-READING.34.1.2 — Perl places the generated scalar assignment separator before the trailing comment.
 - SESSION-STARTUP-READING.34.1.3 — Perl and the comparison grammar preserve complete bare members before trailing comments.
 - SESSION-STARTUP-READING.34.1.1 — Perl validation ignores commented delimiters and targets while preserving raw quote boundaries.
-- SESSION-STARTUP-READING.27.3.2 — One CLI fixture covers three empty edge forms and the explicit return, E and repetition controls.
 
 ## History
 

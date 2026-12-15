@@ -1351,6 +1351,28 @@ Array helpers return either scalar information about an array or a new array val
 | `sorted(array_expr)` | array value | return a lexical sorted copy. |
 | `reversed(array_expr)` | array value | return a reversed copy. |
 
+In Rust, `slice` returns an empty array when the start is at or beyond
+the end. Omitting the count keeps every remaining item. A count larger
+than the remaining length has the same effect, even when adding it to
+the start would overflow a machine integer.
+
+```spec
+Top::
+ /x/ -> Done {
+  items = [1,2,3]
+  tail = slice(items,1)
+  wide = items.slice(1,18446744073709551616)
+  return([tail,wide,items.slice(3),slice(items,4,1),slice([],1,0),items])
+ }
+Done:
+ /[a-z]+/
+```
+
+On input `xhello` the Rust CLI returns
+`[[2,3],[2,3],[],[],[],[1,2,3]]`. The last array shows that both
+forms leave `items` unchanged. Use nonnegative integer positions and
+counts in shared specs.
+
 In Perl, a numeric or string scalar supplies no array elements to these
 free helpers. In this example, count and membership return zero, selections
 and an unsuccessful index lookup return null, and join returns empty text.
