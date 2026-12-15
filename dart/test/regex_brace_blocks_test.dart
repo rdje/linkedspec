@@ -80,9 +80,10 @@ void main() {
       );
       final edge =
           spec.rules.single.body.last.kind as ActionEdgeBodyElementKind;
-      expect(edge.code, code);
+      final authoredCode = code.replaceFirst('\n', newline);
+      expect(edge.code, authoredCode);
       assertConsumers(spec, 'ok');
-      assertConsumers(programmatic(code.replaceFirst('\n', newline)), 'ok');
+      assertConsumers(programmatic(authoredCode), 'ok');
     }
   });
 
@@ -200,7 +201,7 @@ void main() {
   }
 
   test('all braced edge collectors preserve complete nested code', () {
-    const code = r'if(true) { return(matches("}", /(})/)) }';
+    const code = 'if(true) {\r\n  return(matches("}", /(})/))\r\n}';
     for (final edge in ['-> Child', '=> Child', 'Child']) {
       final source = 'Top::\n /x/\n $edge { $code }\n\nChild:\n /x/';
       final spec = parseSpec(source);

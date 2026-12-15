@@ -668,6 +668,23 @@ return(array(initial, tree, mapped))
     }
   });
 
+  for (final (label, separator) in const [
+    ('CRLF', '\r\n'),
+    ('spaces and a blank line', '  \n\n  '),
+  ]) {
+    test('receiver offsets retain $label', () {
+      final prefix =
+          'tree = ["🪲"];$separator'
+          'tree.map_leaves!() { if(false) { tree.push_back(2) }; ';
+      final failure = _runtimeFailure(
+        '${prefix}tree.push_back(2); return(value) }',
+      );
+      final span = failure.diagnostic!.sourceSpan!;
+      final start = prefix.runes.length;
+      expect((span['start'], span['end']), (start, start + 4));
+    });
+  }
+
   test('propagates callback failures without wrapping the diagnostic', () {
     const message = 'injected callback failure';
     const injected = RuntimeInterpreterException(

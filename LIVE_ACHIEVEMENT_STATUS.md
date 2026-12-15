@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.58.2.3 locates guarded Dart and Julia array-end writes at the executed binding.
+SESSION-STARTUP-READING.58.2.7 preserves physical whitespace in Dart and Julia braced edges.
 
 ## Next Action
 
-SESSION-STARTUP-READING.58.2.7 repairs authored CRLF offsets in Dart and Julia.
+SESSION-STARTUP-READING.58.2.9 repairs authored lifecycle offsets in Dart and Julia.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.58.2.7 — Dart and Julia retain braced edge offsets across CRLF and indentation.
 - SESSION-STARTUP-READING.58.2.3 — Dart and Julia array-end guards use the executed receiver identifier.
 - SESSION-STARTUP-READING.58.2.5 — Perl deferred receiver diagnostics retain the defining action or function and typed span.
 - SESSION-STARTUP-READING.58.2.4 — Perl return and set arguments preserve authored receiver locations.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.58.2.7 repairs authored CRLF offsets in Dart and Julia.
 - SESSION-STARTUP-READING.69 — Rust keeps line breaks after plain and indexed reads.
 - SESSION-STARTUP-READING.34.4 — Perl rejects a wrong closer before bootstrap.
 - SESSION-STARTUP-READING.34.3.4 — Lua keeps commented braces out of action structure.
-- SESSION-STARTUP-READING.34.3.3 — Julia separates action comments from literal hashes.
 
 ## History
 

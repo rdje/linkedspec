@@ -632,9 +632,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Verify final writes and exact diagnostics through Rust carriers and peer callback routes.
   Dependencies: .58.1, .58.4, .58.5, .19.1 and .19.2.
-  Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`, `.58.2.7`, `.58.2.8`
+  Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`, `.58.2.7`, `.58.2.8`, `.58.2.9`
   Acceptance: Source spans, guard timing and typed failures across carriers. Own peer gaps.
-  Frontier: .58.2.7.
+  Frontier: .58.2.9.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2.1`
   Status: `done`
@@ -695,15 +695,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: See .58.2.1 card.
   Commit: `SESSION-STARTUP-READING.58.2.6: preserve Perl assignment lowering results`.
 - ID: `SESSION-STARTUP-READING.58.2.7`
-  Status: `pending`
-  Goal: Preserve authored CRLF coordinates in Dart and Julia receiver diagnostics.
+  Status: `done`
+  Goal: Preserve authored CRLF coordinates in Dart and Julia braced edges.
   Dependencies: .58.2.3.
-  Acceptance: Book push twin reports [69,73) on CRLF. Fix both frontend origin paths before .58.3. See .58.2.1 card.
+  Verification tier: `focused`
+  Focused checks: Native CRLF/whitespace, braced edge carriers, book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact spans.
+  Verification: RED2 each. Dart46, Julia761 and book pass. See .58.2.1 card.
+  Commit: `SESSION-STARTUP-READING.58.2.7: preserve braced edge source offsets`.
 - ID: `SESSION-STARTUP-READING.58.2.8`
   Status: `pending`
   Goal: Reconcile Dart, Julia and Lua receiver diagnostic source identities.
   Dependencies: .58.2.3.
   Acceptance: Locate the defining action or function in failure spans before .58.3. See .58.2.1 card.
+- ID: `SESSION-STARTUP-READING.58.2.9`
+  Status: `pending`
+  Goal: Preserve Dart and Julia lifecycle diagnostic offsets.
+  Dependencies: .58.2.7.
+  Acceptance: Move the CRLF edge body to I; report [69,73) before .58.3. See .58.2.1 card.
 - ID: `SESSION-STARTUP-READING.58.3`
   Status: `pending`
   Goal: Close public guard examples and recurring proof after final-write repairs.
@@ -784,13 +794,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact assertions.
   Verification: RED then GREEN. CLI cases in rust-array-slice-boundary-panics.md.
   Commit: `SESSION-STARTUP-READING.60.1: bound Rust array slices by available elements`.
-  Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — linkedspec-rust exited 101 for slice([],1,0) and slice([1,2,3],1,18446744073709551616).
-  - [x] **ROOT CAUSE (WHY + WHERE)** — engine.rs:12573–12574 added before clipping and indexed past the end.
-  - [x] **FIX** — Skip and take from the captured input.
-  - [x] **ADDRESSED (verified)** — cargo test array_slice_bounds_preserve_the_input PASS. CLI returns [] and [2,3].
-  - [x] **NO REGRESSION** — Helper, receiver, original array, numeric and omitted count checks pass.
-  - [x] **LOCKSTEP** — Book, Knowledge and roadmap. Broader proof remains below.
+  Exact checklist: `1833513ae:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.1.
 
 - ID: `SESSION-STARTUP-READING.60.2`
   Status: `pending`

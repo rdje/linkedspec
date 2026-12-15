@@ -42,10 +42,7 @@ SpecFile parseSpecWithRegexColumns(
     LinkedSpecTraceLevel.high,
   );
   try {
-    final lines = _SourceLines(
-      const LineSplitter().convert(source),
-      regexColumns,
-    );
+    final lines = _SourceLines(source, regexColumns);
     final rules = <Rule>[];
     var index = _skipBlanksAndComments(lines, 0);
 
@@ -111,11 +108,25 @@ SpecFile parseSpecWithRegexColumns(
 }
 
 final class _SourceLines extends ListBase<String> {
-  _SourceLines(this._lines, this._regexColumns);
+  _SourceLines(this._source, this._regexColumns)
+    : _lines = const LineSplitter().convert(_source);
 
+  final String _source;
   final List<String> _lines;
   final RegexSourceColumns? _regexColumns;
+  late final _lineStarts = [
+    0,
+    for (final separator in RegExp(r'\r\n?|\n').allMatches(_source))
+      separator.end,
+  ];
   int continuationProbeDepth = 0;
+
+  String authoredSlice(int firstLine, int start, int lastLine, int end) {
+    return _source.substring(
+      _lineStarts[firstLine] + start,
+      _lineStarts[lastLine] + end,
+    );
+  }
 
   void recordRegexColumns(
     _ParsedElement parsed,
@@ -1278,6 +1289,7 @@ _ConsumedBlock? _consumeBlockFromRest(
     return null;
   }
 
+  final openingLine = cursor.index;
   // Use complete text for slash lookahead and multiline quote/regex state.
   final text = [
     rest.substring(startBrace),
@@ -1324,13 +1336,28 @@ _ConsumedBlock? _consumeBlockFromRest(
   final content = source.substring(1, end == null ? source.length : end - 1);
   final lineCount = '\n'.allMatches(source).length;
   final lineEnd = end == null ? -1 : text.indexOf('\n', end);
+  final String code;
+  if (use != _BlockUse.edge) {
+    code = _normalizeBlockCode(content, use);
+  } else if (lineCount > 0 && lines is _SourceLines) {
+    // The scan joined lines for lookahead. Compile the physical body so typed
+    // action offsets still count its original line endings and whitespace.
+    final start =
+        lines[openingLine].trimRight().length - rest.length + startBrace + 1;
+    final stop = source.length - source.lastIndexOf('\n') - 2;
+    code = lines
+        .authoredSlice(openingLine, start, openingLine + lineCount, stop)
+        .trim();
+  } else {
+    code = content.trim();
+  }
   if (end == null) {
     cursor.index = lines.length;
   } else if (lineCount > 0) {
     cursor.index += lineCount + 1;
   }
   return _ConsumedBlock(
-    code: _normalizeBlockCode(content, use),
+    code: code,
     remainder: end == null
         ? ''
         : text.substring(end, lineEnd < 0 ? null : lineEnd).trim(),

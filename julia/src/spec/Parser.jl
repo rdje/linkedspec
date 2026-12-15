@@ -799,7 +799,7 @@ function _parse_single_element(
                 return nothing
             end
             return _ParsedElement(
-                BodyElement(ActionEdgeBodyElementKind(targets = targets, code = block.code), full_match, line_number),
+                BodyElement(ActionEdgeBodyElementKind(targets = targets, code = _authored_edge_body(block)), full_match, line_number),
                 block.remainder,
                 cursor.index > saved_index,
             )
@@ -827,7 +827,7 @@ function _parse_single_element(
             if block === nothing
                 return nothing
             end
-            code = block.code
+            code = _authored_edge_body(block)
             fluent_chain = FluentCall[]
             remainder = block.remainder
         else
@@ -1003,7 +1003,7 @@ function _parse_bare_edge(trimmed::AbstractString, lines, cursor::_LineCursor, l
         end
         return _ParsedElement(
             BodyElement(
-                BareEdgeBodyElementKind(targets = targets, code = block.code),
+                BareEdgeBodyElementKind(targets = targets, code = _authored_edge_body(block)),
                 full_match,
                 line_number,
             ),
@@ -1058,6 +1058,10 @@ function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractStri
         return _ConsumedBlock(block_content, strip(_drop_prefix(remainder, first_scan.text)), source)
     end
 
+    # The caller trimmed the opening physical line before block collection.
+    # Recover its suffix so the raw body keeps CRLF and trailing spaces.
+    opening_text = lines[opening_line]
+    source *= _drop_prefix(opening_text, rstrip(opening_text))
     if !isempty(strip(first_scan.text))
         content = _block_code_line(first_scan.text, false, first_scan, cursor.index)
     end
@@ -1094,6 +1098,11 @@ function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractStri
     # Only lifecycle elements retain their original wrapper for validation.
     retain_wrapper || throw(SpecParseException(opening_line, "unterminated action block"))
     return _ConsumedBlock(strip(content), "", source)
+end
+
+function _authored_edge_body(block::_ConsumedBlock)
+    source = block.source
+    return String(strip(_drop_last_char(_after_index(source, firstindex(source)))))
 end
 
 function _block_code_line(text::String, starts_in_literal::Bool, scanned::_ScanResult, line_index::Int)

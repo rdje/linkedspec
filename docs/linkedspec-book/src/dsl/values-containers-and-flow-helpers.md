@@ -1251,15 +1251,20 @@ tree = [1]; tree.map_leaves!() { if(false) { set(tree, 1) }; set(tree, 2); retur
 ```
 
 For `push_back`, `push_front`, `pop_back` and `pop_front`, the
-receiver is the write target. Dart and Julia also highlight that binding.
-In this action with an LF line break, `push_back` reports `[68, 72)`.
-Those four characters are the `tree` after the skipped branch. The
-emoji earlier in the action counts as one character in the offset.
+receiver is the write target. Put this body in a braced action edge
+to try it in Dart or Julia. With an LF line break, the diagnostic
+highlights `[68, 72)`, the four letters in `tree` after the skipped
+branch. The emoji earlier in the action counts as one scalar value.
 
 ```text
 tree = ["🪲"];
 tree.map_leaves!() { if(false) { tree.push_back(2) }; tree.push_back(2); return(value) }
 ```
+
+Saving the same edge with CRLF moves the span to `[69, 73)` because the
+line break takes two scalar values. Spaces and blank lines inside the
+edge body count too. In Dart and Julia lifecycle blocks can still
+report offsets in text whose whitespace has been normalized.
 
 Rust records these locations when compiling the action. Older compiled
 actions still load. Recompile from the `.spec` source to refresh their

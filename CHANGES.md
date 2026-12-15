@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Preserve authored whitespace inside Dart and Julia edges
+
+Braced edge code respects physical line endings, indentation and blank
+lines. Receiver-mutation diagnostics count those characters when locating
+an executed write.
+
 ## 2026-12-15 — Locate guarded Dart and Julia array-end writes
 
 The diagnostic points to the receiver of the executed push or pop.

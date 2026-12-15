@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Compile braced edge interiors from authored text
+
+Dart maps brace boundaries back to physical source lines. Julia uses the
+collected wrapper and restores the opening line's suffix. Both fix offsets
+after CRLF and indentation. The corresponding lifecycle probe still
+links to normalized code, with repair owned by .58.2.9. See
+docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
+
 ## 2026-12-15 — Use the typed receiver span for guarded array writes
 
 Dart and Julia pass the variable node's span to the guard for all four

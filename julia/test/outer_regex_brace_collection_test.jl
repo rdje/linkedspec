@@ -82,6 +82,16 @@ run_value(spec) = outcome(() -> runtime_execute(LinkedSpecRuntimeEngine(compile_
 end
 
 @testset "Outer braced action collection" begin
+    @testset "braced edges retain physical code" begin
+        code = "if(true) {\r\n  return(matches(\"}\", /(})/))\r\n}"
+        for edge in ("-> Child", "=> Child", "Child")
+            spec = parse_spec("Top::\n /x/\n $edge { $code }\nChild: /x/\n")
+            @test last(top_rule(spec).body).kind.code == code
+            result = runtime_execute(LinkedSpecRuntimeEngine(compile_spec(spec)), "x").value
+            @test result == (edge == "=> Child" ? Any[true] : true)
+        end
+    end
+
     @testset "closed regex and ordinary tokens" begin
         cases = (
             (raw"""return(matches("{", /{/))""", true),
