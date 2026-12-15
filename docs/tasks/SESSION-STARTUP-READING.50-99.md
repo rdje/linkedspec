@@ -644,10 +644,15 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: RED/GREEN and ownership in rust-final-value-assignment-receiver-guard-gap.md.
   Commit: `SESSION-STARTUP-READING.58.4: locate guarded Rust assignments`.
 - ID: `SESSION-STARTUP-READING.58.5`
-  Status: `pending`
+  Status: `done`
   Goal: P2. Locate executed Rust mutating calls, including repeated `set` and `push_back`.
   Acceptance: Exact Unicode spans and existing guard semantics. See .58.4 card for repro.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Call spans, guards, parser consumers and book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact assertions.
+  Verification: RED/GREEN in rust-final-value-assignment-receiver-guard-gap.md.
+  Commit: `SESSION-STARTUP-READING.58.5: locate guarded Rust mutation calls`.
 - ID: `SESSION-STARTUP-READING.58.2`
   Status: `pending`
   Goal: Close final-write guard coverage across supported carriers and related callback routes.

@@ -1193,17 +1193,25 @@ then returns `[{"a":{}},{"a":{}}]`. Assigning the object to a separate
 binding with `other = {}` as the final expression gives the same result.
 
 The Rust CLI reports an invocation failure. The runtime diagnostic names
-the binding and attempted operation. For scalar assignment and append,
-the diagnostic points to the target of the executed write. For example,
-with this action it highlights the final `tree`, at `[57, 61)` in the
-action text. These half-open offsets count Unicode scalar values.
+the binding and attempted operation. Assignment, append and array-end
+methods point to the target binding of the executed write. For example,
+this action highlights the final `tree`, at `[57, 61)` in the action
+text. These half-open offsets count Unicode scalar values.
 
 ```text
 tree = [1]; tree.map_leaves!() { if(false) { tree = 1 }; tree = 2 }
 ```
 
-For mutating helper and array-end method calls, an earlier skipped call
-can still supply the reported source location.
+Mutating helpers report the executed call through its closing parenthesis.
+Here `helper:set` points to `set(tree, 2)` at `[61, 73)`.
+
+```text
+tree = [1]; tree.map_leaves!() { if(false) { set(tree, 1) }; set(tree, 2); return(value) }
+```
+
+Rust records these locations when compiling the action. Older compiled
+actions still load. Recompile from the `.spec` source to refresh their
+locations.
 
 The bang call returns a detached copy of the committed root. Consequently, mutating `updated` after this call does not mutate `tree` again:
 

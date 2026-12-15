@@ -687,7 +687,7 @@ fn typed_definition_and_contextual_ast_are_metadata_owned() {
     );
 
     let block = compiled.rules[0].ecode.as_ref().unwrap();
-    let Expr::Call { name, args } = &block.statements[0].expr else {
+    let Expr::Call { name, args, .. } = &block.statements[0].expr else {
         panic!("expected return call");
     };
     assert_eq!(name, "return");

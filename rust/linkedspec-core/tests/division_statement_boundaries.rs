@@ -14,7 +14,7 @@ fn assignment_value(block: &CodeBlock, index: usize) -> &Expr {
 
 fn assert_division(expr: &Expr) {
     assert!(
-        matches!(expr, Expr::Call { name, args } if name == "/" && args.len() == 2),
+        matches!(expr, Expr::Call { name, args, .. } if name == "/" && args.len() == 2),
         "{expr:?}"
     );
 }

@@ -275,7 +275,7 @@ fn normalize_expr(
     user_contracts: &BTreeMap<String, FinalCodeblockContract>,
 ) -> Result<(), String> {
     match expr {
-        Expr::Call { name, args } => {
+        Expr::Call { name, args, .. } => {
             normalize_call_arguments(CallableSurface::Helper, name, args, user_contracts)
         }
         Expr::AssignScalar { value, .. } | Expr::AssignArrayAppend { value, .. } => {
@@ -329,7 +329,7 @@ fn normalize_expr(
         }
         Expr::FluentChain { receiver, calls } => {
             normalize_expr(receiver, user_contracts)?;
-            for FluentCall { method, args } in calls {
+            for FluentCall { method, args, .. } in calls {
                 normalize_call_arguments(CallableSurface::Receiver, method, args, user_contracts)?;
             }
             Ok(())

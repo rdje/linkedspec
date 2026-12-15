@@ -503,7 +503,7 @@ fn validate_recursive_observation_contract(spec: &CompiledSpec) -> Result<()> {
                     Expr::RecognizeOnce { rule: callee, .. } => {
                         current.attempts.push(format!("rule:{callee}"));
                     }
-                    Expr::Call { name, args } if name == "call" => {
+                    Expr::Call { name, args, .. } if name == "call" => {
                         if let [Arg::Positional(Expr::Variable { name: callee })] = args.as_slice()
                         {
                             current.calls.push(format!("rule:{callee}"));

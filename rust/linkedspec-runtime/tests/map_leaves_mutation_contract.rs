@@ -668,6 +668,55 @@ fn receiver_write_spans_follow_the_executed_assignment() {
 }
 
 #[test]
+fn receiver_write_spans_follow_the_executed_mutating_call() {
+    for (before, call, attempt, width) in [
+        (
+            "if(false) { set(tree, 1) }; ",
+            "set(tree, 2)",
+            "helper:set",
+            12,
+        ),
+        ("if(false) { =(tree, 1) }; ", "=(tree, 2)", "helper:set", 10),
+        (
+            "label = '🦀'; if(false) { tree.push_back(1) }; ",
+            "tree.push_back(2)",
+            "push_back",
+            4,
+        ),
+        (
+            "if(false) { tree.push_back(1) }; ",
+            "(tree).push_back(2)",
+            "push_back",
+            4,
+        ),
+    ] {
+        let prefix = format!("tree = [1]; tree.map_leaves!() {{ {before}");
+        let action = format!("{prefix}{call}; return(value) }}");
+        let compiled = compile_source(&spec_for_action(&action));
+        let serialized = serde_json::to_vec(&compiled).unwrap();
+        let restored = serde_json::from_slice(&serialized).unwrap();
+        let start = prefix.chars().count() + usize::from(call.starts_with('('));
+        for (carrier, spec) in [("native", compiled), ("restored", restored)] {
+            let error = Engine::new(spec)
+                .execute_value("xhello", &ExecutionOptions::new())
+                .expect_err("guarded mutating call");
+            let payload = diagnostic(&error);
+            assert_eq!(
+                payload["code"], "receiver_mutation_reentrant",
+                "{carrier}: {action}"
+            );
+            assert_eq!(payload["attempt"], attempt, "{carrier}: {action}");
+            assert_eq!(payload["binding"], "tree", "{carrier}: {action}");
+            assert_eq!(
+                payload["source_span"],
+                json!({"start": start, "end": start + width, "unit": "unicode_scalar", "provenance": "authored"}),
+                "{carrier}: {action}"
+            );
+        }
+    }
+}
+
+#[test]
 fn spec_compiled_serialized_and_generated_routes_share_the_typed_carrier() {
     let action = r#"tree = { "b" : "B", "a" : "A" }; return(tree.map_leaves!() { return(cat(value, "!")) }.count_keys())"#;
     let source = spec_for_action(action);

@@ -68,7 +68,7 @@ fn standalone_aliases_share_the_parenthesized_typed_ast() {
         let bare_ast = parse_statement(bare);
         assert_eq!(bare_ast, parse_statement(parenthesized), "{}", case["id"]);
         assert!(
-            matches!(&bare_ast, Expr::Call { name, args } if name == bare && args.is_empty()),
+            matches!(&bare_ast, Expr::Call { name, args, .. } if name == bare && args.is_empty()),
             "{}: {bare_ast:?}",
             case["id"]
         );

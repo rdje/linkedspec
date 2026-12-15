@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.58.4 reports the executed Rust scalar assignment or append. .58.2 and .58.3 retain broader checks.
+SESSION-STARTUP-READING.58.5 reports executed Rust mutating helpers and array-end calls. .58.2 and .58.3 retain broader checks.
 
 ## Next Action
 
-SESSION-STARTUP-READING.58.5 owns Rust guard locations for repeated mutating helper and array-end method calls.
+SESSION-STARTUP-READING.58.2 owns the broader Rust carrier and callback verification.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.58.5 — Rust guard locates executed helper and array-end calls.
 - SESSION-STARTUP-READING.58.4 — Rust guard reports the executed scalar assignment or append.
 - SESSION-STARTUP-READING.58.1 — Rust checks final writes before selector and RHS effects.
 - SESSION-STARTUP-READING.60.1 — Rust slice clips both the start and requested count.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.58.5 owns Rust guard locations for repeated mutating hel
 - REPO-HYGIENE.37 — Rust and mixed output cleanup passed its liveness, allocation and CLI checks.
 - SESSION-STARTUP-READING.34.1.7 — Perl executes commented helpers with LF and CRLF.
 - SESSION-STARTUP-READING.34.1.6 — Perl ends comments before the next attached-branch statement or generated brace.
-- SESSION-STARTUP-READING.34.1.2 — Perl places the generated scalar assignment separator before the trailing comment.
 
 ## History
 

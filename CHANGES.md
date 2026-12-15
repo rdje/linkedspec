@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Locate guarded Rust mutation calls
+
+In `map_leaves!` callbacks, mutating helper and array-end method failures
+point at the executed call site even when an earlier branch contains
+another write. Helpers highlight the call and methods highlight the target.
+
 ## 2026-12-15 — Locate guarded Rust assignments
 
 Rust reports the target of an executed scalar assignment or append in

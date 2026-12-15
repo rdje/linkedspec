@@ -57,7 +57,7 @@ use linkedspec_core::entry_rule::{
 use linkedspec_core::expr::{
     AccessSegment, Arg, CodeBlock, Expr, ExpressionSpan, FluentCall, ReceiverMutationActionBlock,
     ReceiverMutationBindingReference, ReceiverMutationCall, ReceiverMutationContinuationCall,
-    WritePathSegment,
+    WritePathSegment, binding_write_helper, is_binding_array_end_mutation,
 };
 use linkedspec_core::trace::{TraceConfig, TraceEmitter, TraceLevel};
 use linkedspec_core::types::{
@@ -3293,6 +3293,7 @@ impl Engine {
                     &Expr::Call {
                         name: method.clone(),
                         args,
+                        call_span: None,
                     },
                     ctx,
                     label,
@@ -4354,7 +4355,7 @@ impl Engine {
 
     fn expr_calls_rule(expr: &Expr, rule_label: &str) -> bool {
         match expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 (name == "call" && Self::call_names_rule(args, rule_label))
                     || args.iter().any(|arg| Self::arg_calls_rule(arg, rule_label))
             }
@@ -4566,6 +4567,7 @@ impl Engine {
             let call_expr = linkedspec_core::expr::Expr::Call {
                 name: method.clone(),
                 args: call_args.clone(),
+                call_span: None,
             };
             let parent_active = Self::statement_controls_active(&if_stack, &switch_stack);
             if self.handle_statement_if_control(
@@ -4632,7 +4634,7 @@ impl Engine {
             return Ok(Vec::new());
         };
         match &stmt.expr {
-            Expr::Call { name, args } if name == method => Ok(args.clone()),
+            Expr::Call { name, args, .. } if name == method => Ok(args.clone()),
             _ => Err(format!(
                 "failed to parse action-edge fluent call '.{method}' from {code}"
             )),
@@ -4736,7 +4738,7 @@ impl Engine {
                 if let linkedspec_core::expr::Expr::AssignScalar { name, .. } = &statement.expr {
                     ctx.record_rule_local_binding(name);
                 }
-                if let linkedspec_core::expr::Expr::Call { name, args } = &statement.expr
+                if let linkedspec_core::expr::Expr::Call { name, args, .. } = &statement.expr
                     && name == "set"
                     && let Some(linkedspec_core::expr::Arg::Positional(
                         linkedspec_core::expr::Expr::Variable { name },
@@ -4891,7 +4893,7 @@ impl Engine {
     ) -> Result<bool, String> {
         use linkedspec_core::expr::{Arg, Expr};
 
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return Ok(false);
         };
         let arity = match name.as_str() {
@@ -4907,6 +4909,7 @@ impl Engine {
             Some(Arg::Positional(Expr::Call {
                 name: wrapper,
                 args: wrapper_args,
+                ..
             })) if wrapper == "array" => {
                 let [Arg::Positional(Expr::Variable { name })] = wrapper_args.as_slice() else {
                     return Ok(false);
@@ -5027,7 +5030,7 @@ impl Engine {
     ) -> Result<bool, String> {
         use linkedspec_core::expr::Expr;
 
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return Ok(false);
         };
 
@@ -5119,7 +5122,7 @@ impl Engine {
     ) -> Result<bool, String> {
         use linkedspec_core::expr::Expr;
 
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return Ok(false);
         };
 
@@ -5765,7 +5768,7 @@ impl Engine {
         rule_label: &str,
     ) -> Result<bool, String> {
         use linkedspec_core::expr::{Arg, Expr};
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return Ok(false);
         };
         if name != "set_key" {
@@ -5818,7 +5821,7 @@ impl Engine {
     ) -> Result<Option<RuntimeValue>, String> {
         use linkedspec_core::expr::{Arg, Expr};
 
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return Ok(None);
         };
         if name != "push" || args.is_empty() || args.len() > 3 {
@@ -6028,26 +6031,19 @@ impl Engine {
                     return None;
                 };
                 let call = calls.first()?;
-                Self::is_statement_only_array_end_mutation_method(&call.method)
-                    .then(|| (name.as_str(), call.method.clone(), None))
+                is_binding_array_end_mutation(&call.method)
+                    .then(|| (name.as_str(), call.method.clone(), call.receiver_span))
             }
-            Expr::Call { name, args } => {
-                let target = match args.first()?.value() {
-                    Expr::Variable { name } => name.as_str(),
-                    _ => return None,
+            Expr::Call {
+                name,
+                args,
+                call_span,
+            } => {
+                let Expr::Variable { name: target } = args.first()?.value() else {
+                    return None;
                 };
-                let attempt = match name.as_str() {
-                    "set" | "=" if args.len() >= 2 => "helper:set".to_string(),
-                    "set_key" if args.len() >= 3 => "helper:set_key".to_string(),
-                    "push" if args.len() >= 2 => "helper:push".to_string(),
-                    "split" if args.len() == 3 => "helper:split".to_string(),
-                    "split_each" | "trim_each" | "filter_nonempty" | "filter_match"
-                    | "lowercase_each" | "uppercase_each" | "uniq" => {
-                        format!("helper:{name}")
-                    }
-                    _ => return None,
-                };
-                Some((target, attempt, None))
+                let helper = binding_write_helper(name, args)?;
+                Some((target, format!("helper:{helper}"), *call_span))
             }
             _ => None,
         }
@@ -6165,10 +6161,7 @@ impl Engine {
                     let attempt = if method == "map_leaves" && bytes.get(method_end) == Some(&b'!')
                     {
                         Some("map_leaves!")
-                    } else if matches!(
-                        method,
-                        "push_back" | "push_front" | "pop_back" | "pop_front"
-                    ) {
+                    } else if is_binding_array_end_mutation(method) {
                         Some(method)
                     } else {
                         None
@@ -6247,7 +6240,7 @@ impl Engine {
         use linkedspec_core::expr::Expr;
         self.assert_receiver_write_expr(expr, ctx)?;
         match expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 if ctx.in_user_function() && Self::is_parser_state_helper(name) {
                     return Err(format!(
                         "parser-state helper '{name}' is not supported in user functions"
@@ -6521,7 +6514,7 @@ impl Engine {
                     return Ok(RuntimeValue::Undef);
                 }
                 if let Some(first) = calls.first()
-                    && Self::is_statement_only_array_end_mutation_method(&first.method)
+                    && is_binding_array_end_mutation(&first.method)
                 {
                     let Some(current) =
                         self.eval_array_end_mutation_call(receiver, first, ctx, rule_label)?
@@ -6539,7 +6532,7 @@ impl Engine {
                 if calls
                     .iter()
                     .skip(1)
-                    .any(|call| Self::is_statement_only_array_end_mutation_method(&call.method))
+                    .any(|call| is_binding_array_end_mutation(&call.method))
                 {
                     return Ok(RuntimeValue::Undef);
                 }
@@ -6941,13 +6934,6 @@ impl Engine {
         }
         ctx.exit_codeblock();
         result.map_err(|error| format!("codeblock '{name}': {error}"))
-    }
-
-    fn is_statement_only_array_end_mutation_method(method: &str) -> bool {
-        matches!(
-            method,
-            "push_back" | "push_front" | "pop_back" | "pop_front"
-        )
     }
 
     fn is_array_receiver_value_chain_method(method: &str) -> bool {
@@ -7727,6 +7713,7 @@ impl Engine {
             .map(|call| FluentCall {
                 method: call.method.clone(),
                 args: call.args.clone(),
+                receiver_span: None,
             })
             .collect::<Vec<_>>();
         let mut current = rebuilt.clone();
@@ -8233,7 +8220,7 @@ impl Engine {
         ctx: &mut RuntimeContext,
         rule_label: &str,
     ) -> Result<RuntimeValue, String> {
-        if Self::is_statement_only_array_end_mutation_method(&call.method)
+        if is_binding_array_end_mutation(&call.method)
             || (!Self::is_array_receiver_value_chain_method(&call.method)
                 && call.method != "length")
         {
@@ -8469,7 +8456,7 @@ impl Engine {
     // Only ordinary parser-reader result signatures enable guards. Malformed
     // free calls retain their own producer and legacy continuation policies.
     fn is_input_cursor_value_source(expr: &Expr) -> bool {
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return false;
         };
         if name == "input_slice" {
@@ -8499,7 +8486,7 @@ impl Engine {
     fn is_free_default_result_source(expr: &Expr) -> bool {
         use linkedspec_core::expr::Arg;
 
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return false;
         };
         matches!(name.as_str(), "coalesce" | "coalesce_nonempty")
@@ -8536,7 +8523,7 @@ impl Engine {
     fn is_free_string_result_source(expr: &Expr) -> bool {
         use linkedspec_core::expr::Arg;
 
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return false;
         };
         let valid_arity = match name.as_str() {
@@ -8670,7 +8657,7 @@ impl Engine {
                 )
             })
         };
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             let valid_arity = match name.as_str() {
                 "num_abs" | "num_floor" | "num_ceil" | "num_round" => args.len() == 1,
                 "num_sub" | "num_div" | "num_mod" | "num_eq" | "num_ne" | "num_gt" | "num_ge"
@@ -8736,7 +8723,7 @@ impl Engine {
                 )
             })
         };
-        let Expr::Call { name, args } = receiver else {
+        let Expr::Call { name, args, .. } = receiver else {
             return false;
         };
         let valid_arity = match name.as_str() {
@@ -8789,7 +8776,7 @@ impl Engine {
                 )
             })
         };
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             let valid_arity = matches!(
                 name.as_str(),
                 "str_eq" | "str_ne" | "str_gt" | "str_ge" | "str_lt" | "str_le"
@@ -8850,7 +8837,7 @@ impl Engine {
                 )
             })
         };
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             let valid_arity =
                 matches!(name.as_str(), "is_defined" | "is_undefined") && args.len() == 1;
             if valid_arity && ordinary_args(args) {
@@ -8904,7 +8891,7 @@ impl Engine {
                 )
             })
         };
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             let valid_arity =
                 matches!(name.as_str(), "is_empty" | "is_nonempty") && args.len() == 1;
             if valid_arity && ordinary_args(args) {
@@ -8958,7 +8945,7 @@ impl Engine {
                 )
             })
         };
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             if name == "has_key" && args.len() == 2 && ordinary_args(args) {
                 return true;
             }
@@ -9012,7 +8999,7 @@ impl Engine {
                     && matches!(arg, Arg::Positional(Expr::RegexLiteral { .. })))
             })
         };
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             let valid_arity = matches!(
                 name.as_str(),
                 "starts_with" | "ends_with" | "contains_substr" | "matches"
@@ -9045,7 +9032,7 @@ impl Engine {
         {
             return false;
         }
-        if let Expr::Call { name, args } = receiver
+        if let Expr::Call { name, args, .. } = receiver
             && name == "count"
             && args.len() == 1
             && matches!(
@@ -9094,7 +9081,7 @@ impl Engine {
         {
             return false;
         }
-        if let Expr::Call { name, args } = receiver
+        if let Expr::Call { name, args, .. } = receiver
             && name == "length"
             && args.len() == 1
             && matches!(
@@ -9143,7 +9130,7 @@ impl Engine {
         {
             return false;
         }
-        if let Expr::Call { name, args } = receiver
+        if let Expr::Call { name, args, .. } = receiver
             && name == "count_keys"
             && args.len() == 1
             && matches!(
@@ -9264,7 +9251,7 @@ impl Engine {
         }
         // Function evaluation retains signature checks and source effects. Only
         // a following canonical pipeline establishes this function result guard.
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             if self.spec.find_function(name).is_none()
                 && Self::is_ordinary_array_pipeline_result_call(name, args, false)
             {
@@ -9331,7 +9318,7 @@ impl Engine {
         }
         // Function evaluation retains signature checks and source effects. Only
         // a following canonical transform establishes this function result guard.
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             if self.spec.find_function(name).is_none()
                 && Self::is_ordinary_array_transform_result_call(name, args, false)
             {
@@ -9391,7 +9378,7 @@ impl Engine {
         }) {
             return false;
         }
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             if self.spec.find_function(name).is_some() {
                 return false;
             }
@@ -9431,7 +9418,7 @@ impl Engine {
             return false;
         }
         // Registered-function receiver compatibility remains on its existing route.
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             if self.spec.find_function(name).is_some() {
                 return false;
             }
@@ -9513,7 +9500,7 @@ impl Engine {
                 )
             })
         };
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             if name == "contains" && args.len() == 2 && ordinary_args(args) {
                 return true;
             }
@@ -9565,7 +9552,7 @@ impl Engine {
                 )
             })
         };
-        if let Expr::Call { name, args } = receiver {
+        if let Expr::Call { name, args, .. } = receiver {
             if name == "index_of" && args.len() == 2 && ordinary_args(args) {
                 return true;
             }
@@ -9580,7 +9567,7 @@ impl Engine {
     fn is_constructor_result_source(expr: &Expr) -> bool {
         use linkedspec_core::expr::Arg;
 
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return false;
         };
         matches!(name.as_str(), "array" | "hash")
@@ -9629,7 +9616,7 @@ impl Engine {
     fn is_explicit_set_result_source(expr: &Expr) -> bool {
         use linkedspec_core::expr::Arg;
 
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return false;
         };
         let [
@@ -9669,7 +9656,7 @@ impl Engine {
     fn is_explicit_push_result_source(&self, expr: &Expr) -> bool {
         use linkedspec_core::expr::Arg;
 
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return false;
         };
         let [
@@ -9710,7 +9697,7 @@ impl Engine {
             return false;
         };
         match receiver.as_ref() {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 if self.spec.find_function(name).is_some() {
                     return true;
                 }
@@ -9891,7 +9878,7 @@ impl Engine {
                     rule_label,
                 );
             }
-            if Self::is_statement_only_array_end_mutation_method(&call.method)
+            if is_binding_array_end_mutation(&call.method)
                 || (!Self::is_array_receiver_value_chain_method(&call.method)
                     && call.method != "length")
             {
@@ -10044,7 +10031,7 @@ impl Engine {
                     }
                 }
                 ReceiverFamily::Array => {
-                    if Self::is_statement_only_array_end_mutation_method(&call.method)
+                    if is_binding_array_end_mutation(&call.method)
                         || (!Self::is_array_receiver_value_chain_method(&call.method)
                             && call.method != "length")
                     {
@@ -10202,7 +10189,7 @@ impl Engine {
                     }
                 }
                 ReceiverFamily::Array => {
-                    if Self::is_statement_only_array_end_mutation_method(&call.method)
+                    if is_binding_array_end_mutation(&call.method)
                         || (!Self::is_array_receiver_value_chain_method(&call.method)
                             && call.method != "length")
                     {
@@ -10413,10 +10400,12 @@ impl Engine {
     ) -> Option<Option<&linkedspec_core::expr::Expr>> {
         use linkedspec_core::expr::Expr;
         match expr {
-            Expr::Call { name, args } if name == "return" => {
+            Expr::Call { name, args, .. } if name == "return" => {
                 Some(args.first().map(|arg| arg.value()))
             }
-            Expr::Call { name, args } if name == "return_undef" && args.is_empty() => Some(None),
+            Expr::Call { name, args, .. } if name == "return_undef" && args.is_empty() => {
+                Some(None)
+            }
             _ => None,
         }
     }
@@ -10428,7 +10417,7 @@ impl Engine {
         &linkedspec_core::expr::CodeBlock,
     )> {
         use linkedspec_core::expr::Expr;
-        let Expr::Call { name, args } = expr else {
+        let Expr::Call { name, args, .. } = expr else {
             return None;
         };
         if name != "while" || args.len() != 2 {
@@ -12890,6 +12879,7 @@ impl Engine {
                         linkedspec_core::expr::Expr::Call {
                             name: branch_name,
                             args: branch_args,
+                            ..
                         },
                     ) = &raw_args[i]
                     {
@@ -12944,6 +12934,7 @@ impl Engine {
                         linkedspec_core::expr::Expr::Call {
                             name: branch_name,
                             args: branch_args,
+                            ..
                         },
                     ) = &raw_args[i]
                     {

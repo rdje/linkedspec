@@ -282,7 +282,13 @@ pub struct StagedParseJobOptions {
 pub enum Expr {
     /// A helper function call: `push(results, retv)`
     #[serde(rename = "call")]
-    Call { name: String, args: Vec<Arg> },
+    Call {
+        name: String,
+        args: Vec<Arg>,
+        /// Half-open Unicode-scalar range through the closing parenthesis of a binding write.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        call_span: Option<ExpressionSpan>,
+    },
     /// Execute one host-authorized child parser over a direct span binding.
     #[serde(rename = "progressive_dispatch_span")]
     ProgressiveDispatchSpan {
@@ -429,6 +435,33 @@ pub enum Expr {
 pub struct FluentCall {
     pub method: String,
     pub args: Vec<Arg>,
+    /// Half-open Unicode-scalar span of the bare binding used by an array-end write.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub receiver_span: Option<ExpressionSpan>,
+}
+
+/// Canonical helper name when the call can mutate its first, binding-valued argument.
+pub fn binding_write_helper<'a>(name: &'a str, args: &[Arg]) -> Option<&'a str> {
+    if !matches!(args.first()?.value(), Expr::Variable { .. }) {
+        return None;
+    }
+    match name {
+        "set" | "=" if args.len() >= 2 => Some("set"),
+        "set_key" if args.len() >= 3 => Some(name),
+        "push" if args.len() >= 2 => Some(name),
+        "split" if args.len() == 3 => Some(name),
+        "split_each" | "trim_each" | "filter_nonempty" | "filter_match" | "lowercase_each"
+        | "uppercase_each" | "uniq" => Some(name),
+        _ => None,
+    }
+}
+
+/// The array-end methods that can write their receiver binding.
+pub fn is_binding_array_end_mutation(method: &str) -> bool {
+    matches!(
+        method,
+        "push_back" | "push_front" | "pop_back" | "pop_front"
+    )
 }
 
 /// An argument to a function call.
@@ -502,7 +535,7 @@ impl Expr {
         };
 
         match self {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 if matches!(name.as_str(), "array" | "hash")
                     && let [Arg::Positional(Expr::Variable { name: identifier })] = args.as_slice()
                 {
@@ -679,7 +712,7 @@ fn expression_prints_as_trailing_block(expr: &Expr) -> bool {
 impl std::fmt::Display for Expr {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 write!(f, "{name}(")?;
                 for (i, arg) in args.iter().enumerate() {
                     if i > 0 {
@@ -1020,7 +1053,7 @@ fn literal_string(expression: &Expr) -> Option<&str> {
 }
 
 fn parse_staged_parse_job_options(expression: &Expr) -> Result<StagedParseJobOptions, String> {
-    let Expr::Call { name, args } = expression else {
+    let Expr::Call { name, args, .. } = expression else {
         return Err(staged_parse_job_error("staged_parse_job_options_required"));
     };
     if name != "hash" || args.is_empty() || args.len() % 2 != 0 {
@@ -1112,7 +1145,7 @@ fn parse_staged_parse_job_options(expression: &Expr) -> Result<StagedParseJobOpt
 
     let mut required_capabilities = Vec::new();
     if let Some(expression) = values.get("required_capabilities") {
-        let Expr::Call { name, args } = expression else {
+        let Expr::Call { name, args, .. } = expression else {
             return Err(staged_parse_job_error("staged_parse_job_options_required"));
         };
         if name != "array" {
@@ -1145,7 +1178,7 @@ fn parse_staged_parse_job_options(expression: &Expr) -> Result<StagedParseJobOpt
 fn parse_staged_direct_text_plan(
     expression: &Expr,
 ) -> Result<Option<StagedParseJobDirectTextPlan>, String> {
-    let Expr::Call { name, args } = expression else {
+    let Expr::Call { name, args, .. } = expression else {
         return Ok(None);
     };
     if matches!(name.as_str(), "entry_text" | "match_text") {
@@ -1181,7 +1214,7 @@ fn parse_staged_parse_job_text_plan(expression: &Expr) -> Result<StagedParseJobT
             index: direct.index,
         });
     }
-    let Expr::Call { name, args } = expression else {
+    let Expr::Call { name, args, .. } = expression else {
         return Err(staged_parse_job_error("staged_source_provenance_invalid"));
     };
     if name != "cat" || args.is_empty() {
@@ -1499,6 +1532,7 @@ impl<'a> Parser<'a> {
         Some(Expr::Call {
             name,
             args: Vec::new(),
+            call_span: None,
         })
     }
 
@@ -1559,7 +1593,7 @@ impl<'a> Parser<'a> {
         }
 
         let expr = self.parse_attached_control_call()?;
-        let Expr::Call { name, args } = &expr else {
+        let Expr::Call { name, args, .. } = &expr else {
             self.pos = start;
             return Ok(None);
         };
@@ -1588,7 +1622,7 @@ impl<'a> Parser<'a> {
         }
 
         let expr = self.parse_attached_control_call()?;
-        let Expr::Call { name, mut args } = expr else {
+        let Expr::Call { name, mut args, .. } = expr else {
             self.pos = start;
             return Ok(None);
         };
@@ -1606,7 +1640,11 @@ impl<'a> Parser<'a> {
         let body = self.parse_attached_branch_block("while")?;
         args.push(Arg::Positional(Expr::BlockValue { block: body }));
         Ok(Some(Stmt {
-            expr: Expr::Call { name, args },
+            expr: Expr::Call {
+                name,
+                args,
+                call_span: None,
+            },
         }))
     }
 
@@ -1659,7 +1697,7 @@ impl<'a> Parser<'a> {
         }
 
         let expr = self.parse_attached_control_call()?;
-        let Expr::Call { name, args } = &expr else {
+        let Expr::Call { name, args, .. } = &expr else {
             self.pos = start;
             return Ok(None);
         };
@@ -1689,7 +1727,7 @@ impl<'a> Parser<'a> {
         if self.peek() == Some('(') {
             self.pos = start;
             let expr = self.parse_attached_control_call()?;
-            let Expr::Call { name, args } = &expr else {
+            let Expr::Call { name, args, .. } = &expr else {
                 self.pos = start;
                 return Ok(None);
             };
@@ -1719,7 +1757,7 @@ impl<'a> Parser<'a> {
         }
 
         let mut expr = self.parse_attached_control_call()?;
-        let Expr::Call { name, args } = &mut expr else {
+        let Expr::Call { name, args, .. } = &mut expr else {
             self.pos = start;
             return Ok(None);
         };
@@ -1793,7 +1831,11 @@ impl<'a> Parser<'a> {
             ));
         }
         self.advance(1);
-        Ok(Expr::Call { name, args })
+        Ok(Expr::Call {
+            name,
+            args,
+            call_span: None,
+        })
     }
 
     fn parse_contextual_codeblock_candidate(
@@ -1901,6 +1943,7 @@ impl<'a> Parser<'a> {
             expr: Expr::Call {
                 name: name.to_string(),
                 args: Vec::new(),
+                call_span: None,
             },
         }
     }
@@ -2635,7 +2678,9 @@ impl<'a> Parser<'a> {
             return Ok(None);
         }
         let value = self.parse_expr()?;
-        if let Expr::Call { name: helper, args } = &value
+        if let Expr::Call {
+            name: helper, args, ..
+        } = &value
             && helper == "dispatch_span"
         {
             let parser_id = match args.first() {
@@ -2684,7 +2729,9 @@ impl<'a> Parser<'a> {
                 span,
             }));
         }
-        if let Expr::Call { name: helper, args } = &value
+        if let Expr::Call {
+            name: helper, args, ..
+        } = &value
             && helper == "parse_job"
         {
             if args.len() != 2 {
@@ -2964,6 +3011,7 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_symbol_call(&mut self) -> Result<Expr, String> {
+        let start = self.pos;
         let name = self
             .symbol_call_token_at_current()
             .ok_or_else(|| format!("expected symbol call at position {}", self.pos))?
@@ -2987,7 +3035,8 @@ impl<'a> Parser<'a> {
         }
         self.advance(1);
 
-        let expr = self.parse_postfix_value_access(Expr::Call { name, args })?;
+        let expr = self.authored_call(name, args, start, self.pos);
+        let expr = self.parse_postfix_value_access(expr)?;
         self.parse_fluent_chain(expr)
     }
 
@@ -3322,6 +3371,7 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_var_or_call(&mut self) -> Result<Expr, String> {
+        let start = self.pos;
         let name = self.parse_name();
         self.skip_whitespace_before_suffix("([.");
 
@@ -3341,7 +3391,9 @@ impl<'a> Parser<'a> {
             if let Some(expr) = Self::recognition_intrinsic_expr(&name, &args)? {
                 return Ok(expr);
             }
-            let expr = self.parse_optional_trailing_block_arg(name, args)?;
+            let end = self.pos;
+            let args = self.parse_optional_trailing_block_arg(&name, args)?;
+            let expr = self.authored_call(name, args, start, end);
             let expr = self.parse_postfix_value_access(expr)?;
             // Parse any fluent chain continuations: .method(args)
             self.parse_fluent_chain(expr)
@@ -3403,6 +3455,7 @@ impl<'a> Parser<'a> {
                 let Arg::Positional(Expr::Call {
                     name: call_name,
                     args: call_args,
+                    ..
                 }) = operand_arg
                 else {
                     return Err(
@@ -3447,6 +3500,7 @@ impl<'a> Parser<'a> {
                 let Arg::Positional(Expr::Call {
                     name: call_name,
                     args: call_args,
+                    ..
                 }) = operand_arg
                 else {
                     return invalid();
@@ -3505,18 +3559,18 @@ impl<'a> Parser<'a> {
 
     fn parse_optional_trailing_block_arg(
         &mut self,
-        name: String,
+        name: &str,
         mut args: Vec<Arg>,
-    ) -> Result<Expr, String> {
+    ) -> Result<Vec<Arg>, String> {
         if self.mode == BlockParseMode::Established && name != "with" {
-            return Ok(Expr::Call { name, args });
+            return Ok(args);
         }
 
         let before_whitespace = self.pos;
         self.skip_whitespace();
         if self.peek() != Some('{') {
             self.pos = before_whitespace;
-            return Ok(Expr::Call { name, args });
+            return Ok(args);
         }
 
         if self.mode == BlockParseMode::Established {
@@ -3524,10 +3578,22 @@ impl<'a> Parser<'a> {
             args.push(Arg::Positional(Expr::BlockValue { block }));
         } else {
             let candidate =
-                self.parse_contextual_codeblock_candidate(ContextualBlockSyntax::Attached, &name)?;
+                self.parse_contextual_codeblock_candidate(ContextualBlockSyntax::Attached, name)?;
             args.push(Arg::Positional(candidate));
         }
-        Ok(Expr::Call { name, args })
+        Ok(args)
+    }
+
+    fn authored_call(&self, name: String, args: Vec<Arg>, start: usize, end: usize) -> Expr {
+        let call_span = binding_write_helper(&name, &args).map(|_| ExpressionSpan {
+            start: self.character_offset(start),
+            end: self.character_offset(end),
+        });
+        Expr::Call {
+            name,
+            args,
+            call_span,
+        }
     }
 
     fn parse_access_segments(&mut self, name: &str) -> Result<Vec<AccessSegment>, String> {
@@ -3570,17 +3636,24 @@ impl<'a> Parser<'a> {
         if self.peek() != Some('.') {
             return Ok(receiver);
         }
+        let receiver_end = self.pos;
         let mut calls: Vec<FluentCall> = Vec::new();
         while self.peek() == Some('.') {
             self.advance(1); // consume '.'
             self.skip_inline_whitespace();
             let method = self.parse_name();
             self.skip_inline_whitespace();
+            let receiver_span = if calls.is_empty() && is_binding_array_end_mutation(&method) {
+                self.fluent_binding_span(&receiver, receiver_end)
+            } else {
+                None
+            };
             if self.peek() != Some('(') {
                 if !method.is_empty() && self.bare_fluent_method_is_terminal() {
                     calls.push(FluentCall {
                         method,
                         args: Vec::new(),
+                        receiver_span,
                     });
                     break;
                 }
@@ -3603,7 +3676,11 @@ impl<'a> Parser<'a> {
             }
             self.advance(1); // consume ')'
             let args = self.parse_optional_fluent_trailing_block_arg(&method, args)?;
-            calls.push(FluentCall { method, args });
+            calls.push(FluentCall {
+                method,
+                args,
+                receiver_span,
+            });
             self.skip_inline_whitespace();
         }
         let expr = Expr::FluentChain {
@@ -3615,6 +3692,20 @@ impl<'a> Parser<'a> {
             return self.parse_fluent_chain(expr);
         }
         Ok(expr)
+    }
+
+    fn fluent_binding_span(&self, receiver: &Expr, end: usize) -> Option<ExpressionSpan> {
+        let Expr::Variable { name } = receiver else {
+            return None;
+        };
+        // A grouped bare variable lowers to the same binding as a direct read.
+        let spelling = self.src[..end].trim_end_matches([')', ' ', '\t', '\r', '\n']);
+        let prefix = spelling.strip_suffix(name)?;
+        let start = self.character_offset(prefix.len());
+        Some(ExpressionSpan {
+            start,
+            end: start + name.chars().count(),
+        })
     }
 
     fn bare_fluent_method_is_terminal(&self) -> bool {
@@ -3892,7 +3983,7 @@ mod tests {
         let block = CodeBlock::parse(code).unwrap();
         assert_eq!(block.statements.len(), 1);
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "set");
                 assert_eq!(args.len(), 2);
             }
@@ -3905,7 +3996,7 @@ mod tests {
         let code = "next()";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "next");
                 assert!(args.is_empty());
             }
@@ -3916,7 +4007,7 @@ mod tests {
     #[test]
     fn parse_colon_keyword_argument_as_typed_call_data() {
         let block = CodeBlock::parse(r#"cb(value: "x")"#).unwrap();
-        let Expr::Call { name, args } = &block.statements[0].expr else {
+        let Expr::Call { name, args, .. } = &block.statements[0].expr else {
             panic!("expected keyword-bearing call");
         };
         assert_eq!(name, "cb");
@@ -3948,7 +4039,7 @@ mod tests {
             [AccessSegment::Key { value }] if value == "items"
         ));
         assert!(
-            matches!(calls.as_slice(), [FluentCall { method, args }] if method == "length" && args.is_empty())
+            matches!(calls.as_slice(), [FluentCall { method, args, .. }] if method == "length" && args.is_empty())
         );
     }
 
@@ -3982,7 +4073,7 @@ mod tests {
         let code = r#"push(results, retv)"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "push");
                 assert_eq!(args.len(), 2);
             }
@@ -3996,11 +4087,11 @@ mod tests {
         let block = CodeBlock::parse(code).unwrap();
         assert_eq!(block.statements.len(), 2);
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "set");
                 assert_eq!(args.len(), 2);
                 match args[1].value() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "cat");
                         assert_eq!(args.len(), 2);
                     }
@@ -4010,7 +4101,7 @@ mod tests {
             _ => panic!("expected set call"),
         }
         match &block.statements[1].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
                     Expr::Variable { name } => assert_eq!(name, "name"),
@@ -4079,7 +4170,7 @@ mod tests {
             vec!["if", "return", "else", "return", "endif"]
         );
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "if");
                 assert_eq!(args.len(), 1);
                 assert!(matches!(
@@ -4129,7 +4220,7 @@ mod tests {
             ]
         );
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "switch");
                 assert_eq!(args.len(), 1);
                 assert!(matches!(args[0].value(), Expr::Variable { name } if name == "kind"));
@@ -4137,7 +4228,7 @@ mod tests {
             other => panic!("expected switch call, got {other:?}"),
         }
         match &block.statements[1].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "case");
                 assert_eq!(args.len(), 1);
                 assert!(matches!(
@@ -4148,14 +4239,14 @@ mod tests {
             other => panic!("expected case call, got {other:?}"),
         }
         match &block.statements[5].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "default");
                 assert!(args.is_empty());
             }
             other => panic!("expected default call, got {other:?}"),
         }
         match &block.statements[7].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "endswitch");
                 assert!(args.is_empty());
             }
@@ -4180,10 +4271,10 @@ mod tests {
         assert_eq!(statement_call_names(&block), vec!["return"]);
 
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "switch");
                         assert_eq!(args.len(), 3);
                     }
@@ -4229,11 +4320,11 @@ mod tests {
 
         assert_eq!(statement_call_names(&block), vec!["set", "while", "return"]);
         match &block.statements[1].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "while");
                 assert_eq!(args.len(), 2);
                 match args[0].value() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "num_lt");
                         assert_eq!(args.len(), 2);
                     }
@@ -4269,11 +4360,11 @@ mod tests {
         let block = CodeBlock::parse(r#"return(with("x") { return(cat(value, "!")) })"#).unwrap();
 
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 assert_eq!(args.len(), 1);
                 match args[0].value() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "with");
                         assert_eq!(args.len(), 2);
                         assert!(
@@ -4304,6 +4395,7 @@ mod tests {
         let Expr::Call {
             name: with_name,
             args: with_args,
+            ..
         } = args[0].value()
         else {
             panic!("expected with call");
@@ -4312,7 +4404,7 @@ mod tests {
         let Expr::BlockValue { block } = with_args[1].value() else {
             panic!("expected trailing block argument");
         };
-        let Expr::Call { name, args } = &block.statements[0].expr else {
+        let Expr::Call { name, args, .. } = &block.statements[0].expr else {
             panic!("expected return call inside with block");
         };
         assert_eq!(name, "return");
@@ -4324,7 +4416,7 @@ mod tests {
         let block =
             CodeBlock::parse(r#"return("x".with() { return(cat(value, "!")) }.trim())"#).unwrap();
 
-        let Expr::Call { name, args } = &block.statements[0].expr else {
+        let Expr::Call { name, args, .. } = &block.statements[0].expr else {
             panic!("expected return call");
         };
         assert_eq!(name, "return");
@@ -4355,7 +4447,7 @@ mod tests {
             r#"return(meta.map_leaves() { return(cat(key, "=", value)) }.count_keys())"#,
         )
         .unwrap();
-        let Expr::Call { name, args } = &block.statements[0].expr else {
+        let Expr::Call { name, args, .. } = &block.statements[0].expr else {
             panic!("expected return call");
         };
         assert_eq!(name, "return");
@@ -4451,7 +4543,7 @@ mod tests {
             Expr::AssignScalar { name, value, .. } => {
                 assert_eq!(name, "name");
                 match value.as_ref() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "cat");
                         assert_eq!(args.len(), 2);
                     }
@@ -4471,7 +4563,7 @@ mod tests {
             Expr::AssignArrayAppend { name, value, .. } => {
                 assert_eq!(name, "items");
                 match value.as_ref() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "cat");
                         assert_eq!(args.len(), 2);
                     }
@@ -4497,7 +4589,7 @@ mod tests {
                 assert_eq!(base, "meta");
                 assert_eq!(segments.len(), 1);
                 match segments[0].expression.as_ref() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "cat");
                         assert_eq!(args.len(), 2);
                     }
@@ -4559,7 +4651,7 @@ mod tests {
         let code = r#"return([value, cat("a", "b"), true, []])"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
                     Expr::ArrayLiteral { items } => {
@@ -4592,7 +4684,7 @@ mod tests {
         let code = r#"return({ key : value, "fixed" : [value] })"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
                     Expr::HashLiteral { entries } => {
@@ -4622,7 +4714,7 @@ mod tests {
         let code = r#"return({ key : value, "fixed" : [value], "outer" : { "nested" : value } })"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
                     Expr::HashLiteral { entries } => {
@@ -4736,7 +4828,7 @@ mod tests {
             other => panic!("expected unified nested assignment, got {:?}", other),
         }
         match &block.statements[2].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "set");
                 assert!(
                     matches!(args[1].value(), Expr::HashLiteral { entries } if entries.len() == 1)
@@ -4745,10 +4837,10 @@ mod tests {
             other => panic!("expected set call, got {:?}", other),
         }
         match &block.statements[3].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 assert!(
-                    matches!(args[0].value(), Expr::Call { name, args } if name == "=" && matches!(args[1].value(), Expr::HashLiteral { entries } if entries.len() == 1))
+                    matches!(args[0].value(), Expr::Call { name, args, .. } if name == "=" && matches!(args[1].value(), Expr::HashLiteral { entries } if entries.len() == 1))
                 );
             }
             other => panic!("expected return call, got {:?}", other),
@@ -4768,7 +4860,7 @@ mod tests {
             other => panic!("expected scalar assignment, got {:?}", other),
         }
         match &block.statements[1].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "set");
                 assert_eq!(args.len(), 2);
                 assert!(matches!(args[0].value(), Expr::Variable { name } if name == "out"));
@@ -4801,7 +4893,7 @@ mod tests {
         let code = r#"return({ set(x, "a"); x })"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
                     Expr::BlockValue { block } => {
@@ -4825,10 +4917,10 @@ mod tests {
         let code = r#"return(array({ set(key, "stage"); set(value, "ok"); { key : value } }))"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "array");
                         match args[0].value() {
                             Expr::BlockValue { block } => {
@@ -4855,19 +4947,19 @@ mod tests {
         assert_eq!(block.statements.len(), 1);
         // Verify the nesting depth is correct
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 assert_eq!(args.len(), 1);
                 match args[0].value() {
-                    Expr::Call { name, args: a2 } => {
+                    Expr::Call { name, args: a2, .. } => {
                         assert_eq!(name, "array");
                         assert_eq!(a2.len(), 2);
                         match a2[1].value() {
-                            Expr::Call { name, args: a3 } => {
+                            Expr::Call { name, args: a3, .. } => {
                                 assert_eq!(name, "copy");
                                 assert_eq!(a3.len(), 1);
                                 match a3[0].value() {
-                                    Expr::Call { name, args: a4 } => {
+                                    Expr::Call { name, args: a4, .. } => {
                                         assert_eq!(name, "sorted");
                                         assert_eq!(a4.len(), 1);
                                         match a4[0].value() {
@@ -4904,7 +4996,7 @@ mod tests {
         let code = "return(undef)";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 assert_eq!(args.len(), 1);
                 match args[0].value() {
@@ -4922,7 +5014,7 @@ mod tests {
         let code = "return(undefine)";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name: _, args } => {
+            Expr::Call { name: _, args, .. } => {
                 assert_eq!(args.len(), 1);
                 match args[0].value() {
                     Expr::Variable { name } => assert_eq!(name, "undefine"),
@@ -4938,7 +5030,7 @@ mod tests {
         let code = "return(42)";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
                     Expr::NumberLiteral { value } => assert_eq!(*value, 42.0),
@@ -4954,7 +5046,7 @@ mod tests {
         let code = "return(-1)";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name: _, args } => match args[0].value() {
+            Expr::Call { name: _, args, .. } => match args[0].value() {
                 Expr::NumberLiteral { value } => assert_eq!(*value, -1.0),
                 _ => panic!("expected NumberLiteral"),
             },
@@ -4967,7 +5059,7 @@ mod tests {
         let code = "return(3.14)";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name: _, args } => match args[0].value() {
+            Expr::Call { name: _, args, .. } => match args[0].value() {
                 Expr::NumberLiteral { value } => assert!((*value - 3.14).abs() < 0.001),
                 _ => panic!("expected NumberLiteral"),
             },
@@ -4980,7 +5072,7 @@ mod tests {
         let code = r#"return("?results:")"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
                     Expr::StringLiteral { value } => assert_eq!(value, "?results:"),
@@ -4999,7 +5091,7 @@ mod tests {
         ] {
             let block = CodeBlock::parse(code).unwrap();
             match &block.statements[0].expr {
-                Expr::Call { name: _, args } => match args[0].value() {
+                Expr::Call { name: _, args, .. } => match args[0].value() {
                     Expr::StringLiteral { value } => assert_eq!(value, expected),
                     _ => panic!("expected StringLiteral"),
                 },
@@ -5031,7 +5123,7 @@ mod tests {
         let code = "return(false)";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name: _, args } => match args[0].value() {
+            Expr::Call { name: _, args, .. } => match args[0].value() {
                 Expr::BooleanLiteral { value } => assert!(!*value),
                 _ => panic!("expected BooleanLiteral false"),
             },
@@ -5045,7 +5137,7 @@ mod tests {
         let code = "return(trueword)";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name: _, args } => match args[0].value() {
+            Expr::Call { name: _, args, .. } => match args[0].value() {
                 Expr::Variable { name } => assert_eq!(name, "trueword"),
                 _ => panic!("expected Variable for 'trueword'"),
             },
@@ -5070,7 +5162,7 @@ mod tests {
         let code = "return($CAPTURE)";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name: _, args } => match args[0].value() {
+            Expr::Call { name: _, args, .. } => match args[0].value() {
                 Expr::Variable { name } => assert_eq!(name, "CAPTURE"),
                 _ => panic!("expected Variable"),
             },
@@ -5083,7 +5175,7 @@ mod tests {
         let code = "return(results[0])";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name: _, args } => match args[0].value() {
+            Expr::Call { name: _, args, .. } => match args[0].value() {
                 Expr::IndexedVar { name, index } => {
                     assert_eq!(name, "results");
                     match index.as_ref() {
@@ -5102,7 +5194,7 @@ mod tests {
         let code = r#"return(foo["a"][9]["b"][z])"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name: _, args } => match args[0].value() {
+            Expr::Call { name: _, args, .. } => match args[0].value() {
                 Expr::NestedAccess { base, segments } => {
                     assert_eq!(base, "foo");
                     assert_eq!(segments.len(), 4);
@@ -5125,7 +5217,7 @@ mod tests {
     fn parse_direct_nested_access_accepts_bare_segments() {
         let block = CodeBlock::parse(r#"return(foo["a"][z])"#).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name: _, args } => match args[0].value() {
+            Expr::Call { name: _, args, .. } => match args[0].value() {
                 Expr::NestedAccess { base, segments } => {
                     assert_eq!(base, "foo");
                     assert_eq!(segments.len(), 2);
@@ -5789,7 +5881,7 @@ return(copy(results));"#;
         let code = "return(/[A-Za-z_]+/)";
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
                     Expr::RegexLiteral { pattern } => assert_eq!(pattern, "[A-Za-z_]+"),
@@ -5805,10 +5897,10 @@ return(copy(results));"#;
         let code = r#"return(array(+(2,3,4), -(10,3), *(2,3,4), /(9,2), %(17,5), +(2, *(3,4))))"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "array");
                         let names: Vec<&str> = args
                             .iter()
@@ -5839,10 +5931,10 @@ return(copy(results));"#;
         let code = r#"return(array(==(2,2), !=(2,3), >(10,2), >=(2,2), <(2,10), <=(2,2)))"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "array");
                         let names: Vec<&str> = args
                             .iter()
@@ -5864,10 +5956,10 @@ return(copy(results));"#;
     fn parse_single_equals_symbol_callee_as_assignment_operator_call() {
         let block = CodeBlock::parse("return(=(target, value))").unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "=");
                         assert_eq!(args.len(), 2);
                     }
@@ -5883,17 +5975,17 @@ return(copy(results));"#;
         let code = r#"return(array(name = "ok", set(out, other = name), =(again, out), =(items, [name]), items += value, meta[key] = value))"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "array");
                         match args[0].value() {
                             Expr::AssignScalar { name, .. } => assert_eq!(name, "name"),
                             other => panic!("expected scalar assignment arg, got {other:?}"),
                         }
                         match args[1].value() {
-                            Expr::Call { name, args } => {
+                            Expr::Call { name, args, .. } => {
                                 assert_eq!(name, "set");
                                 match args[1].value() {
                                     Expr::AssignScalar { name, .. } => assert_eq!(name, "other"),
@@ -5909,7 +6001,7 @@ return(copy(results));"#;
                             other => panic!("expected assignment operator call, got {other:?}"),
                         }
                         match args[3].value() {
-                            Expr::Call { name, args } => {
+                            Expr::Call { name, args, .. } => {
                                 assert_eq!(name, "=");
                                 assert!(
                                     matches!(args[1].value(), Expr::ArrayLiteral { items } if items.len() == 1)
@@ -5959,10 +6051,10 @@ return(copy(results));"#;
         let code = r#"return(array((items += value).count(), (meta[key] = value).count_keys()))"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
-                    Expr::Call { name, args } => {
+                    Expr::Call { name, args, .. } => {
                         assert_eq!(name, "array");
                         match args[0].value() {
                             Expr::FluentChain { receiver, calls } => {
@@ -5997,7 +6089,7 @@ return(copy(results));"#;
         let code = r#"return(/(\d+)/)"#;
         let block = CodeBlock::parse(code).unwrap();
         match &block.statements[0].expr {
-            Expr::Call { name, args } => {
+            Expr::Call { name, args, .. } => {
                 assert_eq!(name, "return");
                 match args[0].value() {
                     Expr::RegexLiteral { pattern } => assert_eq!(pattern, r"(\d+)"),

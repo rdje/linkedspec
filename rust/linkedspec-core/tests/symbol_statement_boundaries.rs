@@ -19,7 +19,7 @@ const SYMBOLS: [(&str, &str); 11] = [
 ];
 
 fn assert_symbol(expr: &Expr, symbol: &str) {
-    let Expr::Call { name, args } = expr else {
+    let Expr::Call { name, args, .. } = expr else {
         panic!("expected symbol call, got {expr:?}");
     };
     assert_eq!(name, symbol, "the authored callee must survive");

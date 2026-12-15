@@ -1292,7 +1292,7 @@ fn block_return_shape(block: Option<&CodeBlock>) -> Value {
 
 fn return_shape(expression: &Expr) -> Option<Value> {
     match expression {
-        Expr::Call { name, args } if name == "return" => {
+        Expr::Call { name, args, .. } if name == "return" => {
             args.first().map(|arg| expression_shape(arg.value()))
         }
         Expr::BlockValue { block } => block
@@ -1322,7 +1322,7 @@ fn expression_shape(expression: &Expr) -> Value {
         }
         Expr::HashLiteral { .. } => value_shape("object"),
         Expr::CodeblockLiteral(literal) => codeblock_shape(&literal.signature),
-        Expr::Call { name, args } if name == "return" => args
+        Expr::Call { name, args, .. } if name == "return" => args
             .first()
             .map(Arg::value)
             .map(expression_shape)

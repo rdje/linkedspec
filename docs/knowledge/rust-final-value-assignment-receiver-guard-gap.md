@@ -9,10 +9,10 @@ answers:
   - "why does the Rust receiver guard point at a comment or a skipped assignment"
   - "why did a Rust receiver write in a called codeblock have a zero span"
 date: 2026-12-15
-status: .58.1 focused dispatch repair. .58.4 owns assignment sites, .58.5 call sites, .58.2 and .58.3 broader proof.
+status: .58.1, .58.4 and .58.5 focused guard and location repairs. .58.2 and .58.3 own broader proof.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.19 compares six exact fixtures through the verified Rust primary CLI and Perl Get at clean activation acbadc0fce4abdc03585c0fd26c9a1f7545958e2. Rust accepts final scalar/nested writes to the active tree receiver; Perl rejects both with receiver_mutation_reentrant. Nonfinal and explicit-return controls reject on both, while unrelated final assignment agrees. Complete engine reading locates the final-assignment bypass around eval_expr's guard."
-reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed receiver_write_spans_follow_the_executed_assignment same_spelling_function_parameter_is_a_distinct_binding_identity"
+reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed receiver_write_spans_follow_ same_spelling_function_parameter_is_a_distinct_binding_identity"
 ---
 
 # Final value-block writes
@@ -64,12 +64,21 @@ shadowing, rollback and retry. The core regex and symbol statement-boundary
 tests and mdBook rendering pass. See `.58.2` for legacy and generated-route
 verification, and `.58.3` for canonical closeout.
 
-The legacy lookup also affects `set(tree, 2)` after a skipped
+At `da42be2e9`, the legacy lookup also affected `set(tree, 2)` after a skipped
 `if(false) { set(tree, 1) }` and `tree.push_back(2)` after a skipped
 `if(false) { tree.push_back(1) }` in the same `[1]` callback. The native
-probe reports starts of 45 for both. The executed starts are 61 and 66.
-SESSION-STARTUP-READING.58.5 owns these call-site repairs with the same
-guard order, binding identity and operation-specific span widths.
+probe reported starts of 45 for both. The executed starts are 61 and 66.
+
+SESSION-STARTUP-READING.58.5 records the whole parenthesized helper call
+on `Expr::Call` when the helper targets a binding. The first array-end
+method records the receiver's identifier span on `FluentCall`, including
+a bare identifier inside grouping parentheses. The parser and guard share
+the mutation classification. Reconstructed nodes without the optional
+spans use the legacy lookup. The focused call regression checks the skipped
+`set`, symbol alias, Unicode `push_back` and grouped receiver examples
+through native execution and compiled JSON restore. The skipped helper
+was RED at `[45,57)` and is now `[61,73)`. Focused guard, parser-consumer
+and mdBook checks passed. Generated-route proof remains with .58.2.
 
 # September reproduction
 

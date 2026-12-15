@@ -29,6 +29,7 @@ fn returned(expr: Expr) -> CodeBlock {
         statements: vec![Stmt {
             expr: Expr::Call {
                 name: "return".into(),
+                call_span: None,
                 args: vec![Arg::Positional(expr)],
             },
         }],
@@ -48,6 +49,7 @@ fn adjacent_and_spaced_colons_preserve_exact_key_expressions() {
             "cat(key,\"🦀\")",
             Expr::Call {
                 name: "cat".into(),
+                call_span: None,
                 args: vec![
                     Arg::Positional(variable("key")),
                     Arg::Positional(text("🦀")),
@@ -98,6 +100,7 @@ fn namespace_names_and_keyword_arguments_keep_distinct_ast_roles() {
                 statements: vec![Stmt {
                     expr: Expr::Call {
                         name: "pkg::read".into(),
+                        call_span: None,
                         args: vec![
                             Arg::Keyword {
                                 name: "value".into(),

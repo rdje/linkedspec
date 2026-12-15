@@ -198,7 +198,7 @@ pub(super) fn extend(input: BuildInput<'_>) -> Result<(), SemanticIndexError> {
                     .map(|name| (name.clone(), value_shape("unknown")))
                     .collect::<BTreeMap<_, _>>();
                 for statement in &function.body.statements {
-                    if let Expr::Call { name, args } = &statement.expr
+                    if let Expr::Call { name, args, .. } = &statement.expr
                         && name == "return"
                     {
                         for argument in args {
@@ -373,7 +373,7 @@ impl CallBuilder<'_, '_> {
         if let Expr::AssignScalar { value, .. } = expression {
             return self.emit_expr_calls(value, owner_id, surface, cursor, local_order, variables);
         }
-        let Expr::Call { name, args } = expression else {
+        let Expr::Call { name, args, .. } = expression else {
             return Ok(None);
         };
 
@@ -1022,7 +1022,7 @@ fn function_return_shape(
         .map(|name| (name.clone(), value_shape("unknown")))
         .collect::<BTreeMap<_, _>>();
     for statement in &function.body.statements {
-        if let Expr::Call { name, args } = &statement.expr
+        if let Expr::Call { name, args, .. } = &statement.expr
             && name == "return"
             && let Some(argument) = args.first()
         {
@@ -1056,7 +1056,7 @@ fn infer_expr_shape(
             .cloned()
             .unwrap_or_else(|| value_shape("unknown")),
         Expr::AssignScalar { value, .. } => infer_expr_shape(value, variables, function_shapes),
-        Expr::Call { name, args } => {
+        Expr::Call { name, args, .. } => {
             if let Some(shape) = function_shapes.get(name) {
                 return shape.clone();
             }
