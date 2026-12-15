@@ -605,16 +605,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Authored grammar through Perl, direct Lua and Dart; four regenerated comparison cases on every installed backend; Unicode source link freshness, staged artifact mutations, Dart analysis/format and book render.
   Canonical trigger: Deferred parent closeout. Direct producer routing and staged source-link coverage use the existing artifact rule.
   Claim verification: none: Deterministic authored outputs, fixture bytes and indexed source-link contracts.
-  Verification: Preimage Perl omits three header variants, and the cursor syntax initially fails all four cases on Dart. Current Perl execution passes 88 including 24 diagnostic assertions, readiness 1.0000 and no blockers. Both Lua hosts pass 12 direct cases; Dart passes 13 tests and selected analysis/format. Four recipe outputs agree with tracked inputs and expected bytes and execute on Perl, Rust, Julia, Dart and both Lua hosts. Unicode gate and 31 staged artifact checks pass.
+  Verification and checklist: `e010928b8:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .57.6.2.
   Commit: `SESSION-STARTUP-READING.57.6.2: retain bare edges in the self-hosted grammar`
 
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — The direct authored parser drops the header-rest edge.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Its bare rules require a physical line start. Dart's existing structural matcher initially falls through on the new cursor spelling.
-  - [x] **FIX** — Use dual anchors, typed match fields and the paragraph's first-member guard, and extend Dart's bounded grammar matcher.
-  - [x] **ADDRESSED (verified)** — Direct parser cases retain identical header and body records and reject inline bare ownership after earlier members.
-  - [x] **NO REGRESSION** — Lifecycle/physical lines, named/grouped fields, Unicode checks and the four commonly consumed fixtures pass. Corpus links retain a single canonical source.
-  - [x] **LOCKSTEP** — The book documents both parser routes, Dart's bounded matchers and ignored regeneration.
 - ID: `SESSION-STARTUP-READING.58`
   Status: `pending`
   Goal: Enforce the active receiver-write guard on final value-block assignments in Rust.
@@ -657,9 +650,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Verify final writes and exact diagnostics through Rust carriers and peer callback routes.
   Dependencies: .58.1, .58.4, .58.5, .19.1 and .19.2.
-  Children: `.58.2.1`, `.58.2.2`, `.58.2.3`
+  Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`
   Acceptance: Source spans, guard timing and typed failures across carriers. Own peer gaps.
-  Frontier: .58.2.2.
+  Frontier: .58.2.6, .58.2.4, .58.2.5, then .58.2.3.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2.1`
   Status: `done`
@@ -671,14 +664,34 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: See rust-final-value-assignment-receiver-guard-gap.md.
   Commit: `SESSION-STARTUP-READING.58.2.1: verify generated Rust guard diagnostics`.
 - ID: `SESSION-STARTUP-READING.58.2.2`
-  Status: `pending`
-  Goal: P2. Retain the action offset through Perl receiver guard lowering.
-  Acceptance: Typed spans match the whole action. See .58.2.1 card.
-  Commit: `pending`
+  Status: `done`
+  Goal: Preserve Perl receiver guard offsets for standalone and assigned values.
+  Acceptance: Direct and nested values point into the whole action on Get and emitted execution.
+  Verification tier: `focused`
+  Focused checks: Native, emitted, adjacent lowering and book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact spans.
+  Verification: RED/GREEN in .58.2.1 card.
+  Commit: `SESSION-STARTUP-READING.58.2.2: preserve Perl receiver callback spans`.
 - ID: `SESSION-STARTUP-READING.58.2.3`
   Status: `pending`
   Goal: Reconcile Dart and Julia array-end guard span widths with the neutral contract.
   Acceptance: Verify executed binding location. See .58.2.1 card.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.58.2.4`
+  Status: `pending`
+  Goal: Preserve Perl receiver guard offsets through return and set arguments.
+  Acceptance: Retain the selected argument's authored span. See .58.2.1 card.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.58.2.5`
+  Status: `pending`
+  Goal: Preserve authored source and typed spans for deferred Perl receiver writes.
+  Acceptance: Verify deferred assignment and both push forms. See .58.2.1 card.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.58.2.6`
+  Status: `pending`
+  Goal: Preserve scalar assignment callback results when reattaching Perl comments.
+  Acceptance: Restore reference identity and undef. Run the required-capture suite next.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.3`
   Status: `pending`

@@ -300,7 +300,7 @@ sub _infer_assignment_source_container_kind {
 }
 
 sub _lower_value_binding_source_expr {
- my ($expr, $deps) = @_;
+ my ($expr, $deps, $value_ast) = @_;
  my $require_dep = sub {
   my ($name) = @_;
   my $cb = (ref($deps) eq 'HASH') ? $deps->{$name} : undef;
@@ -320,7 +320,7 @@ sub _lower_value_binding_source_expr {
  my $bare_scalar_read = _lower_source_slot_bare_scalar_read_expr($trimmed, $deps);
  return $bare_scalar_read if defined($bare_scalar_read) && length($bare_scalar_read);
 
- my $value_expr = _lower_method_value_expr($trimmed, $deps);
+ my $value_expr = _lower_method_value_expr($trimmed, $deps, $value_ast);
  if (defined($value_expr) && length($value_expr) && $value_expr ne $trimmed) {
   my $container_kind = _infer_assignment_source_container_kind($trimmed, $deps);
   return '['.$value_expr.']'
@@ -1370,9 +1370,20 @@ sub _lower_block_value_expr {
 }
 
 sub _parse_method_value_ast_expr {
- my ($expr, $deps) = @_;
+ my ($expr, $deps, $base_start) = @_;
  LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::AST');
- return LinkedSpec::ActionIR::AST::parse_action_expr($expr, { deps => $deps || {} })
+ my $options = { deps => $deps || {} };
+ $options->{base_start} = $base_start if defined $base_start;
+ return LinkedSpec::ActionIR::AST::parse_action_expr($expr, $options)
+}
+
+sub _parse_method_statement_ast_expr {
+ my ($source, $fragment, $deps) = @_;
+ if (defined &LinkedSpec::ActionIR::SourceOrigins::_lowering_fragment_start) {
+  my $base_start = LinkedSpec::ActionIR::SourceOrigins::_lowering_fragment_start($source, $fragment);
+  return _parse_method_value_ast_expr($fragment, $deps, $base_start) if defined $base_start;
+ }
+ return _parse_method_value_ast_expr($fragment, $deps)
 }
 
 sub _method_value_is_numeric_literal {
@@ -3443,7 +3454,7 @@ sub _lower_dropped_value_statement {
  return undef unless defined($trimmed) && length($trimmed);
  my $mark_statement = _lower_named_mark_write_statement($trimmed, $deps);
  return $mark_statement if defined($mark_statement);
- my $ast_node = _parse_method_value_ast_expr($trimmed, $deps);
+ my $ast_node = _parse_method_statement_ast_expr($expr, $trimmed, $deps);
  return undef unless ref($ast_node) eq 'HASH' && ($ast_node->{kind} // '') ne 'raw_perl';
 
  my @operands = ($ast_node);
@@ -3465,7 +3476,7 @@ sub _lower_dropped_value_statement {
    if defined($unknown) && length($unknown);
  }
 
- my $lowered = _lower_method_value_expr($trimmed, $deps);
+ my $lowered = _lower_method_value_expr($trimmed, $deps, $ast_node);
  return undef unless defined($lowered) && length($lowered);
  return undef if $lowered eq $trimmed;
  $lowered = '+'.$lowered if $lowered =~ /^\s*\{/s;
@@ -3836,7 +3847,7 @@ sub _lower_ast_assignment_operator_statement {
   return undef unless defined($target) && $target =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o;
   my $source = $ast_value_source->($node->{value});
   return undef unless defined($source) && length($source);
-  my $source_expr = _lower_value_binding_source_expr($source, $deps);
+  my $source_expr = _lower_value_binding_source_expr($source, $deps, $node->{value});
   return undef unless defined($source_expr) && length($source_expr);
   my $inner = _tracked_scalar_assignment_expr($target, $source_expr, $deps, 0);
   return $guarded->($target, 'assign', $inner)
@@ -9729,7 +9740,7 @@ sub _lower_scalar_assignment_operator_statement {
   ($trimmed, $comment) = LinkedSpec::ActionIR::StatementSplit::Core::_split_trailing_perl_comment($trimmed);
  }
  my $ast_lowered = _lower_ast_assignment_operator_statement(
-  _parse_method_value_ast_expr($trimmed, $deps),
+  _parse_method_statement_ast_expr($expr, $trimmed, $deps),
   $deps,
   'assign_scalar',
  );

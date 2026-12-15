@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Keep original Perl receiver callback coordinates
+
+The selected canonical event supplies the statement origin. MethodLowering
+passes that offset to the parser and retains the typed assigned or
+discarded value for emission. Public and independently emitted execution
+agree on the guarded assignment span. See
+docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md for
+focused proof and the separately owned argument and deferred paths.
+
 ## 2026-12-15 — Resolve deferred push destinations before evaluation
 
 CodeblockRuntime checks the resolved destination slot before either push

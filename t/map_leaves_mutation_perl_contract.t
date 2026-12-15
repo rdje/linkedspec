@@ -176,6 +176,61 @@ subtest 'deferred push guards its destination before operands or child dispatch'
  is_deeply($appended, [4, 2], 'ordinary push still reads the destination after the item rebinds it');
 };
 
+subtest 'compiled receiver guards keep offsets in the containing action' => sub {
+ my @cases = (
+  ['assigned', 'tree = [1]; updated = tree.map_leaves!() { tree = 2 }; return(updated)'],
+  ['standalone', qq{tag = "é😀";\r\ntree = [1]; tree.map_leaves!() { if(false) { tree = 2 }; tree = 2 }; return(tree)}],
+  ['nested in an assigned array', 'tree = [1]; updated = [tree.map_leaves!() { tree = 2 }]; return(updated)'],
+ );
+ for my $case (@cases) {
+  my ($label, $action) = @$case;
+  my $start = rindex($action, 'tree = 2');
+  my $expected = {
+   source_id => 'action:Top', start => $start, end => $start + length('tree'),
+   unit => 'unicode_scalar', provenance => 'authored',
+  };
+  my $lowered = LinkedSpec::call_spec_handler_subst('Top', $action);
+  my $handler = eval "sub { my (\$tree, \$updated, \$tag); my %__ls_binding_presence; $lowered }";
+  ok(ref($handler) eq 'CODE', "$label action lowers");
+  if (ref($handler) eq 'CODE') {
+   eval { $handler->() };
+   my $error = $@;
+   if (ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($error), "$label lowered action rejects the write")) {
+    is_deeply($error->{source_span}, $expected, "$label lowered action reports the executed target");
+   }
+  }
+
+  my $authored_action = " $action ";
+  my $source = "Top::\n -> Done {$authored_action}\nDone:\n /[a-z]+/\n";
+  my $public_start = rindex($authored_action, 'tree = 2');
+  my $public_span = { %$expected, start => $public_start, end => $public_start + length('tree') };
+  my %context;
+  my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
+  ok(ref($parser) eq 'CODE', "$label public source compiles");
+  next unless ref($parser) eq 'CODE';
+  my $input = 'xhello';
+  is($parser->(\$input), undef, "$label public invocation rejects the write");
+  my $detail = $context{last_error}{detail};
+  if (ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($detail), "$label public error retains its type")) {
+   is_deeply($detail->{source_span}, $public_span, "$label public error reports the executed target");
+  }
+
+  next unless $label eq 'assigned';
+  my $module = LinkedSpec::emit_generated_source(\$source, source_identity => 'receiver-action-span.spec');
+  my $loaded = eval "package LinkedSpec::ReceiverActionSpanGenerated; $module; 1";
+  ok($loaded, 'standalone source loads');
+  diag($@) unless $loaded;
+  next unless $loaded;
+  my $ran = eval { LinkedSpec::ReceiverActionSpanGenerated::Execute(\$input); 1 };
+  my $error = $@;
+  ok(!$ran, 'standalone execution rejects the write');
+  my $emitted_detail = ref($error) eq 'HASH' ? $error->{detail} : undef;
+  if (ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($emitted_detail), 'standalone error retains its type')) {
+   is_deeply($emitted_detail->{source_span}, $public_span, 'standalone error reports the executed target');
+  }
+ }
+};
+
 subtest 'dedicated receiver-mutation AST and exclusions agree with the neutral contract' => sub {
  for my $case (@{$contract->{valid_syntax_cases}}) {
   my $ast = LinkedSpec::ActionIR::AST::parse_action_expr($case->{source});

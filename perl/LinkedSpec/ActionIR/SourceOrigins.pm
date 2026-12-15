@@ -7,7 +7,7 @@ use Scalar::Util ();
 
 # This dynamic scope is private to one rewrite invocation. Entries retain the
 # actual event references, preventing address reuse while copies are assembled.
-our $_invocation;
+our ($_invocation, $_lowering_event);
 
 # Identity only: private producers bind to this actual dynamic invocation, not
 # to another invocation with equal source text. No event or callback field changes.
@@ -84,6 +84,18 @@ sub _origin_for {
   source => $_invocation->{source}, raw => $entry->{raw},
   source_span => {start => $entry->{start}, end => $entry->{end}},
  }
+}
+
+sub _lowering_fragment_start {
+ my ($source, $fragment) = @_;
+ my $origin = _origin_for($_lowering_event);
+ return undef unless $origin && $origin->{raw} eq $source;
+ # Statement lowerers can trim leading space and a trailing comment.
+ # Accept the resulting prefix at its known position in the selected event.
+ my ($leading) = $source =~ /\A(\s*)/;
+ my $offset = length($leading);
+ return undef unless substr($source, $offset, length($fragment)) eq $fragment;
+ return $origin->{source_span}{start} + $offset
 }
 
 sub _copy_source_origin {

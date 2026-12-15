@@ -8,8 +8,10 @@ answers:
   - "why does adding return value change Rust map_leaves receiver-write rejection"
   - "why does the Rust receiver guard point at a comment or a skipped assignment"
   - "why did a Rust receiver write in a called codeblock have a zero span"
+  - "why does a Perl map_leaves guard report a callback offset instead of an action offset"
+  - "why does attaching a trailing comment change the scalar assignment lowerer result"
 date: 2026-12-15
-status: .58.2.1 verifies generated Rust after focused .58.1, .58.4 and .58.5 repairs. Peer repairs and .58.3 remain open.
+status: .58.2.1 verifies generated Rust. .58.2.2 repairs Perl standalone and assigned callback offsets. Remaining peer repairs and .58.3 stay open.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.19 compares six exact fixtures through the verified Rust primary CLI and Perl Get at clean activation acbadc0fce4abdc03585c0fd26c9a1f7545958e2. Rust accepts final scalar/nested writes to the active tree receiver; Perl rejects both with receiver_mutation_reentrant. Nonfinal and explicit-return controls reject on both, while unrelated final assignment agrees. Complete engine reading locates the final-assignment bypass around eval_expr's guard."
 reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed receiver_write_spans_follow_ same_spelling_function_parameter_is_a_distinct_binding_identity"
@@ -115,6 +117,39 @@ offset by 10 while the diagnostic stays at `[21,25)`. The preceding
 `tree = [1]; ` accounts for the remaining 12. .58.2.2 owns the lowering
 repair. The broader AST prerequisite .15 does not account for this case,
 since the complete block AST already reports the correct coordinate.
+
+In .58.2.2, the selected canonical event already carries the assignment
+at `[12,53)`. MethodLowering used zero when parsing that statement, then
+used zero again when parsing the extracted RHS. RewritePipeline now
+scopes the original event for the actual lowering call. The statement
+parser accepts its validated prefix and uses that offset. Value lowering
+takes the existing typed RHS or dropped expression and retains child
+spans. Half-open coordinates include all authored characters inside the
+action braces, including the space after the opening brace.
+
+`t/map_leaves_mutation_perl_contract.t` compares exact spans through
+`call_spec_handler_subst` and Get for an assignment, a receiver expression
+inside an assigned array, and a standalone expression with Unicode, CRLF
+and identical skipped write text. Independently emitted Perl agrees on
+the assignment. Run `bash tools/project_data_run.sh env PERL5LIB= prove
+-Iperl t/map_leaves_mutation_perl_contract.t`. The three forms expose
+seven wrong-span assertions on the preimage.
+
+Return and `set` arguments still lose their argument offsets in separate
+lowering paths. With `tree = [1]; ` before either
+`return(tree.map_leaves!() { tree = 2 })` or
+`set(updated, tree.map_leaves!() { tree = 2 })`, Get reports the same
+start 21 for distinct authored starts 40 and 46. .58.2.4 owns those
+handoffs. .58.2.5 owns deferred write locations, including a public
+`push(Child, tree)` diagnostic from `CodeblockRuntime::_eval_call` that
+currently lacks the typed source fields.
+
+The adjacent required-capture suite fails cases 751, 755 and 806 with
+the `e010928b8` MethodLowering preimage and with the .58.2.2 candidate.
+`_lower_scalar_assignment_operator_statement` concatenates even an empty
+trailing comment, converting an opaque reference to text and fallback
+`undef` to an empty string. .58.2.6 is next to preserve these callback
+results and retain comment text on successful string lowering.
 
 Inserting `cb = {|| tree = []; return(2) };` after `tree = [1];` and using
 `return(cb())` as `BODY` reproduces the Perl .19 guard bypass through Get.

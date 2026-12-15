@@ -1163,6 +1163,16 @@ Perl's deferred `push` also checks its destination before evaluating an
 item or invoking a child rule. In `push(Child, items)`, the destination
 is `items`.
 
+For Perl's standalone and assigned `map_leaves!` expressions, a receiver
+write diagnostic points to the attempted write in the containing action.
+The offsets count Unicode scalar values from the start of the action body.
+In this one-line body, the attempted assignment highlights `tree` at
+`[43, 47)`.
+
+```text
+tree = [1]; updated = tree.map_leaves!() { tree = 2 };
+```
+
 Traversal follows the receiver's original root kind and shape. For an array root, this records the callback paths `0`, `1/0`, and `2`; the nested harray at index `2` is one opaque cross-kind leaf:
 
 ```text

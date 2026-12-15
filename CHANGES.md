@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Locate guarded Perl writes in their action
+
+Perl's standalone and assigned `map_leaves!` callbacks now report the
+executed receiver write at its authored action offset. The location
+retains Unicode scalar coordinates through native and standalone emission.
+
 ## 2026-12-15 — Guard deferred Perl push destinations
 
 A Perl codeblock now rejects `push` to an active `map_leaves!`

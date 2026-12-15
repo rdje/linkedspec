@@ -586,6 +586,7 @@ sub _lower_action_code_from_canonical_ir {
   }
 
   local $lower_ctx->{event} = $event;
+  local $LinkedSpec::ActionIR::SourceOrigins::_lowering_event = $origin ? $event : undef;
   my $switch_group = $origin && $contract_id eq 'switch_flow'
    ? _original_early_default_switch_range($code, $canonical_events, $event) : undef;
   if ($switch_group) {
