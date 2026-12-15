@@ -1250,6 +1250,17 @@ Here `helper:set` points to `set(tree, 2)` at `[61, 73)`.
 tree = [1]; tree.map_leaves!() { if(false) { set(tree, 1) }; set(tree, 2); return(value) }
 ```
 
+For `push_back`, `push_front`, `pop_back` and `pop_front`, the
+receiver is the write target. Dart and Julia also highlight that binding.
+In this action with an LF line break, `push_back` reports `[68, 72)`.
+Those four characters are the `tree` after the skipped branch. The
+emoji earlier in the action counts as one character in the offset.
+
+```text
+tree = ["🪲"];
+tree.map_leaves!() { if(false) { tree.push_back(2) }; tree.push_back(2); return(value) }
+```
+
 Rust records these locations when compiling the action. Older compiled
 actions still load. Recompile from the `.spec` source to refresh their
 locations.

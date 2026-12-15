@@ -7769,7 +7769,7 @@ function _execute_runtime_array_end_mutation!(
             context,
             target,
             helper_name,
-            call.source_span,
+            receiver.source_span,
             rule_label,
         )
         value = _runtime_copy(_evaluate_runtime_action_expr!(
@@ -7796,7 +7796,7 @@ function _execute_runtime_array_end_mutation!(
         context,
         target,
         helper_name,
-        call.source_span,
+        receiver.source_span,
         rule_label,
     )
     return _mutate_runtime_array_storage!(context, target) do items

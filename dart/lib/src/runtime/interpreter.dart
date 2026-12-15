@@ -8085,15 +8085,10 @@ final class LinkedSpecRuntimeEngine {
     String ruleLabel,
     _CurrentActionEdge? currentEdge,
   ) {
-    final bareTarget = _variableName(receiver);
-    if (bareTarget == null) {
+    if (receiver is! ActionVariableExpr) {
       return null;
     }
-    final target = bareTarget;
-    final mutationSpan = ActionSourceSpan(
-      start: receiver.sourceSpan.start,
-      end: call.sourceSpan.end,
-    );
+    final target = receiver.name;
     switch (call.method) {
       case 'push_back':
       case 'push_front':
@@ -8104,7 +8099,7 @@ final class LinkedSpecRuntimeEngine {
           context,
           target,
           call.method,
-          mutationSpan,
+          receiver.sourceSpan,
         );
         final value = _copyValue(
           _evaluateExpression(
@@ -8130,7 +8125,7 @@ final class LinkedSpecRuntimeEngine {
           context,
           target,
           call.method,
-          mutationSpan,
+          receiver.sourceSpan,
         );
         final array = _bareArrayForMutation(context, target);
         if (array.isNotEmpty) {

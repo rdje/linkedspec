@@ -789,6 +789,30 @@ return(array(tree, result))
         @test pure_substr_statement.value == "a1"
     end
 
+    @testset "array-end re-entry points to the executed receiver identifier" begin
+        for (method, arguments) in (
+            ("push_back", "2"),
+            ("push_front", "2"),
+            ("pop_back", ""),
+            ("pop_front", ""),
+        )
+            @testset "$method" begin
+                write_source = "tree.$method($arguments)"
+                prefix = "tree = [\"🪲\"];\ntree.map_leaves!() { " *
+                         "if(false) { $write_source }; "
+                action = "$prefix$write_source; return(value) }"
+                diagnostic = to_json(_map_leaves_mutation_failure(action).diagnostic)
+                start = length(prefix)
+                @test diagnostic["code"] == "receiver_mutation_reentrant"
+                @test diagnostic["attempt"] == method
+                span = diagnostic["source_span"]
+                @test (span["start"], span["end"]) == (start, start + 4)
+                @test span["unit"] == "unicode_scalar"
+                @test span["provenance"] == "authored"
+            end
+        end
+    end
+
     @testset "propagates callback failure unchanged" begin
         injected = RuntimeInterpreterException(
             "injected callback failure";

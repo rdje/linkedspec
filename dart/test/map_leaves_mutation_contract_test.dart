@@ -646,6 +646,28 @@ return(array(initial, tree, mapped))
     expect(setKeyEvents, isEmpty);
   });
 
+  test('array-end re-entry points to the executed receiver identifier', () {
+    for (final (method, arguments) in const [
+      ('push_back', '2'),
+      ('push_front', '2'),
+      ('pop_back', ''),
+      ('pop_front', ''),
+    ]) {
+      final write = 'tree.$method($arguments)';
+      final prefix =
+          'tree = ["🪲"];\ntree.map_leaves!() { if(false) { $write }; ';
+      final action = '$prefix$write; return(value) }';
+      final diagnostic = _runtimeFailure(action).diagnostic!.toJson();
+      final start = prefix.runes.length;
+      expect(diagnostic['code'], 'receiver_mutation_reentrant', reason: method);
+      expect(diagnostic['attempt'], method);
+      final span = diagnostic['source_span']! as Map;
+      expect((span['start'], span['end']), (start, start + 4), reason: method);
+      expect(span['unit'], 'unicode_scalar');
+      expect(span['provenance'], 'authored');
+    }
+  });
+
   test('propagates callback failures without wrapping the diagnostic', () {
     const message = 'injected callback failure';
     const injected = RuntimeInterpreterException(

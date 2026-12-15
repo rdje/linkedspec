@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Use the typed receiver span for guarded array writes
+
+Dart and Julia pass the variable node's span to the guard for all four
+array-end methods. Repeated calls after a non-BMP character distinguish
+the executed binding from an identical skipped call. .58.2.7 owns the
+separate CRLF offset drift and .58.2.8 owns missing source identities.
+See docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
+
 ## 2026-12-15 — Carry codeblock definition source through invocation
 
 The emitted codeblock attaches its defining action or function ID to

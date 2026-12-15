@@ -147,13 +147,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Blocking compatibility: Validation's spaced-variable regex error required a narrow operand exclusion.
   Outcome: Shared/bare-edge lexical capture retains payload/metadata. Canonical boundary card/tests retain details; attached-tail9 separate.
   Commit: `SESSION-STARTUP-READING.54.1: preserve Perl rule-block regex braces`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
-  - [x] **FIX** — PASS; Verification/card.
-  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
-  - [x] **NO REGRESSION** — PASS; Verification/card.
-  - [x] **LOCKSTEP** — PASS; Verification/card.
+  Exact checklist: `7973d48fa:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .54.1.
 
 - ID: `SESSION-STARTUP-READING.54.2`
   Status: `active`
@@ -179,13 +173,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: Core7 RED;7/5/emitted1/compat27 PASS; card retains limits. Full51.1/54.3 deferred.
   Outcome: Ordinary capture fixed;54.2.2 next.
   Commit: `SESSION-STARTUP-READING.54.2.1: preserve Rust rule-block regex operands`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
-  - [x] **FIX** — PASS; Verification/card.
-  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
-  - [x] **NO REGRESSION** — PASS; Verification/card.
-  - [x] **LOCKSTEP** — PASS; Verification/card.
+  Exact checklist: `7973d48fa:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .54.2.1.
 - ID: `SESSION-STARTUP-READING.54.2.2`
   Status: `done`
   Activation: `9c46b5a3cee83c78cf10f5868a5401f9ca94334c`.
@@ -200,13 +188,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Repair shared collection/validation without changing genuine multiline grouped-regex precedence or numeric-call semantics; authored RED/GREEN and CLI/native/restored/generated recurrence before parent completion.
   Verification: Core4/prefix1/projection1 RED; core14/runtime10/direct27/unit5/emitted1 PASS. Full51.1/54.3 deferred.
   Commit: `SESSION-STARTUP-READING.54.2.2: resolve compound slash block boundaries`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
-  - [x] **FIX** — PASS; Verification/card.
-  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
-  - [x] **NO REGRESSION** — PASS; Verification/card.
-  - [x] **LOCKSTEP** — PASS; Verification/card.
+  Exact checklist: `7973d48fa:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .54.2.2.
 - ID: `SESSION-STARTUP-READING.54.3`
   Status: `pending`
   Goal: Close regex-brace public teaching and recurring parity after the concrete scanner repairs.
@@ -650,9 +632,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Verify final writes and exact diagnostics through Rust carriers and peer callback routes.
   Dependencies: .58.1, .58.4, .58.5, .19.1 and .19.2.
-  Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`
+  Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`, `.58.2.7`, `.58.2.8`
   Acceptance: Source spans, guard timing and typed failures across carriers. Own peer gaps.
-  Frontier: .58.2.3.
+  Frontier: .58.2.7.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2.1`
   Status: `done`
@@ -674,10 +656,14 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: RED/GREEN in .58.2.1 card.
   Commit: `SESSION-STARTUP-READING.58.2.2: preserve Perl receiver callback spans`.
 - ID: `SESSION-STARTUP-READING.58.2.3`
-  Status: `pending`
+  Status: `done`
   Goal: Reconcile Dart and Julia array-end guard span widths with the neutral contract.
-  Acceptance: Verify executed binding location. See .58.2.1 card.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Repeated Unicode writes, native contract suites and book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact spans.
+  Verification: RED/GREEN in .58.2.1 card. Dart 12 and Julia 520 pass.
+  Commit: `SESSION-STARTUP-READING.58.2.3: locate guarded array-end receivers`.
 - ID: `SESSION-STARTUP-READING.58.2.4`
   Status: `done`
   Goal: Preserve Perl receiver spans through return and set.
@@ -708,6 +694,16 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact assertions.
   Verification: See .58.2.1 card.
   Commit: `SESSION-STARTUP-READING.58.2.6: preserve Perl assignment lowering results`.
+- ID: `SESSION-STARTUP-READING.58.2.7`
+  Status: `pending`
+  Goal: Preserve authored CRLF coordinates in Dart and Julia receiver diagnostics.
+  Dependencies: .58.2.3.
+  Acceptance: Book push twin reports [69,73) on CRLF. Fix both frontend origin paths before .58.3. See .58.2.1 card.
+- ID: `SESSION-STARTUP-READING.58.2.8`
+  Status: `pending`
+  Goal: Reconcile Dart, Julia and Lua receiver diagnostic source identities.
+  Dependencies: .58.2.3.
+  Acceptance: Locate the defining action or function in failure spans before .58.3. See .58.2.1 card.
 - ID: `SESSION-STARTUP-READING.58.3`
   Status: `pending`
   Goal: Close public guard examples and recurring proof after final-write repairs.

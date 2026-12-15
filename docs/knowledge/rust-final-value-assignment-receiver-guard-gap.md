@@ -10,8 +10,10 @@ answers:
   - "why did a Rust receiver write in a called codeblock have a zero span"
   - "why does a Perl map_leaves guard report a callback offset instead of an action offset"
   - "why does attaching a trailing comment change the scalar assignment lowerer result"
+  - "where do Dart and Julia locate guarded array-end writes"
+  - "why do Dart and Julia receiver spans drift after CRLF"
 date: 2026-12-15
-status: .58.2.1 verifies generated Rust. .58.2.2/.58.2.4/.58.2.5 repair Perl receiver offsets. Dart and Julia comparison and .58.3 stay open.
+status: .58.2.1 verifies generated Rust. .58.2.2/.58.2.4/.58.2.5 repair Perl offsets. .58.2.3 repairs Dart and Julia widths. .58.2.7/.58.2.8 and .58.3 remain open.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.19 compares six exact fixtures through the verified Rust primary CLI and Perl Get at clean activation acbadc0fce4abdc03585c0fd26c9a1f7545958e2. Rust accepts final scalar/nested writes to the active tree receiver; Perl rejects both with receiver_mutation_reentrant. Nonfinal and explicit-return controls reject on both, while unrelated final assignment agrees. Complete engine reading locates the final-assignment bypass around eval_expr's guard."
 reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed receiver_write_spans_follow_ same_spelling_function_parameter_is_a_distinct_binding_identity"
@@ -105,8 +107,39 @@ use `if(false) { WRITE1 }; WRITE2` with `tree =`, `set(tree, n)` or
 `tree.push_back(n)` and values 1 and 2. Add `; return(value)` to the two
 call specimens. Dart, Julia and both Lua ABIs reject the executed call.
 The method diagnostic highlights `tree.push_back(2)` in Dart,
-`push_back(2)` in Julia and `tree` in both Lua ABIs. .58.2.3 owns the
-comparison of those widths against the neutral contract.
+`push_back(2)` in Julia and `tree` in both Lua ABIs at this checkpoint.
+
+### Dart and Julia array-end targets
+
+In .58.2.3 the guard uses the source span of the variable node for all
+four array-end methods. The ordinary and receiver-reentry tests still
+check that the guard runs before the first operand effect. For the
+book's `push_back` example with LF, Dart reported `[68,85)` and now
+reports `[68,72)`. Julia's initial test with CRLF reported `[73,85)`;
+the corrected width alone reports `[68,72)` there. With LF both
+backends agree on `[68,72)` and highlight the executed `tree`. Run
+the focused tests with these repository-root commands:
+
+```bash
+(cd dart && bash ../tools/run_dart_project_data.sh test --reporter expanded test/map_leaves_mutation_contract_test.dart)
+bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT = pwd(); include("julia/test/map_leaves_mutation_contract_test.jl")'
+```
+
+.58.2.7 owns the CRLF drift. With the same action and only the line
+break changed, the authored receiver is `[69,73)`. Dart's `LineSplitter`
+removes the original separator before block collection. Julia splits on
+LF, then the rule-body collector trims CR through `_block_code_line`
+and joins the block's executable text with LF. In each case the runtime
+guard receives coordinates in the reconstructed action. Preserve the
+authored coordinate through normal compilation and carriers before
+claiming CRLF source fidelity.
+
+.58.2.8 owns diagnostic source identities. The Dart and Julia failures
+above have `start`, `end`, `unit` and `provenance` without the neutral
+fixture's `source_id`. Lua's `typed_source.receiver_mutation.reject_write`
+builds the same four-field record. Reproduce both Lua ABIs through the
+public API and carry the defining action/function identity where the
+contract requires it, including callbacks invoked by another rule.
 
 Perl Get loses the action origin in the same direct final-assignment
 specimen. `LinkedSpec::ActionIR::AST::parse_action_block` reports the

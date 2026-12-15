@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Locate guarded Dart and Julia array-end writes
+
+The diagnostic points to the receiver of the executed push or pop.
+The attempted method remains available in the diagnostic.
+
 ## 2026-12-15 — Locate guarded Perl writes in deferred codeblocks
 
 Perl reports the authored definition span for deferred assignments and
