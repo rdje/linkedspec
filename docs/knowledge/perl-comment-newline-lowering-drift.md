@@ -1,6 +1,6 @@
 ---
 id: perl-comment-newline-lowering-drift
-title: "Perl, Rust, Dart and Julia action comments end at LF, CRLF and CR. Lua gaps remain."
+title: "Action comment boundaries across LF, CRLF and CR on the six primary commands"
 answers:
   - "why does a newline assignment with an inline comment fail in Perl"
   - "how does Rust skip action comments without losing regex hashes or source spans"
@@ -8,6 +8,7 @@ answers:
   - "does Dart keep inline comments in action statement spans"
   - "why did Dart parse a bare child's regex assignment as an invalid slot"
   - "does Julia distinguish line comments from multiline quoted hashes and division"
+  - "how do PUC Lua and LuaJIT preserve action comments and reject commented closes"
   - "does universal newline support include CR line comments"
   - "why does Get return a wrapper when a generated handler has a syntax error"
   - "where is a generated newline semicolon placed relative to a comment"
@@ -150,6 +151,18 @@ from `/x/`. The grouped pattern check now examines what follows the
 possible closing slash. See [[julia-outer-regex-brace-collection]].
 Run its managed outer collection and grouped action tests. The Julia
 command pair now returns `"ok"` on all three newline forms.
+
+### Lua action boundaries
+
+At `6db7bd9a7` both Lua commands failed compilation on every commented
+assignment above. The string reader received source after a closing
+quote. A commented closing brace exposed `return(name)` as a rule
+member. In `.34.3.4`, statement splitting keeps the original character
+spans, nested scans ignore commented delimiters and the collector and
+validator ignore braces in comments. Rebuilt attached branches retain
+a line break when a comment ends the body. See [[lua-actionir-ast-parser]].
+The Lua pair now returns `"ok"` on all three breaks. The primary commands
+were checked per backend. Public signoff is separate.
 
 ## Reverify
 

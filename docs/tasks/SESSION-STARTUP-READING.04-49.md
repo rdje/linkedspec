@@ -1171,7 +1171,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: P1. Repair action comments. At intake name="ok" # note before LF or CR broke Rust/Lua compilation and Dart/Julia invocation. Comment-free returns ok.
   Acceptance: Preserve boundaries, literals and offsets. Check each primary command.
-  Children: .1 Rust, .2 Dart, .3 Julia, .4 Lua. Signoff at .34.
+  Children: .1 Rust, .2 Dart, .3 Julia, .4 Lua. Focused checks pass. Signoff at .34.
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.34.3.1`
@@ -1218,9 +1218,22 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Book, Knowledge and roadmap.
 
 - ID: `SESSION-STARTUP-READING.34.3.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `6db7bd9a7817657968c6345c576ee5a18cbcfa91`.
   Goal: Repair action comments on both Lua variants.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Both Lua CLIs, parser, runtime and book.
+  Canonical trigger: .34 signoff.
+  Claim verification: none: Exact assertions.
+  Verification: RED then GREEN on both variants.
+  Commit: `SESSION-STARTUP-READING.34.3.4: preserve Lua action statements around comments`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — lua/bin/linkedspec-lua failed on # note.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Outer scan counted braces. Splitter retained comments.
+  - [x] **FIX** — Skip comments and protect rebuilt closes.
+  - [x] **ADDRESSED (verified)** — CLI and lua/test/outer_regex_brace_collection_test.lua PASS.
+  - [x] **NO REGRESSION** — Multiline, division, quotes, EOF and emission pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and roadmap.
 
 - ID: `SESSION-STARTUP-READING.34.4`
   Status: `pending`
@@ -1732,12 +1745,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Accept empty arguments with exact action source and spans. Preserve rejection for nonempty and forged inputs.
   Verification: Values and source spans agree across carriers. Rust component and negative tests pass. Exact RED/GREEN and counts: `e748022e3:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.47.1 - accept empty mutation argument whitespace`
-  - [x] **REPRODUCE / ISSUE** — Native CLI rejects whitespace-only arguments.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — The compiler compares the argument span to literal `()`.
-  - [x] **FIX** — Require a trim-empty interior and retain the original span.
-  - [x] **ADDRESSED (verified)** — Values/spans agree across carriers; negative controls reject.
-  - [x] **NO REGRESSION** — Authority and focused Rust checks pass; .58/.59 separate.
-  - [x] **LOCKSTEP** — Book, Knowledge and live roadmap aligned. Full text: `e8c9a3c79:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Exact checklist: `6db7bd9a7:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .47.1.
 
 - ID: `SESSION-STARTUP-READING.47.2`
   Status: `done`
@@ -1749,12 +1757,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Preserve exact accepted block interiors, scalar positions and compact-header strings. Full acceptance: `2c57256bd:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Verification: Rust source, carriers and component pass. Full proof: `0a47b6c0d:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
   Commit: `SESSION-STARTUP-READING.47.2 - retain Rust action source through outer parsing`
-  - [x] **REPRODUCE / ISSUE** — Four exact-source groups fail; eight native controls pass.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — CR, literal spacing and remainder cursor lost.
-  - [x] **FIX** — Preserve physical lines and track same-line remainder origins.
-  - [x] **ADDRESSED (verified)** — Mixed line endings, Unicode, headers and carriers pass.
-  - [x] **NO REGRESSION** — Rust component/native gates and shared authority pass.
-  - [x] **LOCKSTEP** — Integration, Knowledge and tasks. Full checklist: `e8c9a3c79:docs/tasks/SESSION-STARTUP-READING.04-49.md`.
+  Exact checklist: `6db7bd9a7:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .47.2.
 - ID: `SESSION-STARTUP-READING.47.3`
   Status: `done`
   Goal: Close the verified mutation-argument/source-fidelity repair and resume .49.

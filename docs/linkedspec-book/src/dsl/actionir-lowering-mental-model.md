@@ -270,9 +270,9 @@ explicit semicolon or relies on the line break. Generated Perl uses LF
 at that comment boundary. Literal carriage returns inside strings and
 regex patterns keep their original value.
 
-Rust, Dart and Julia also accept comments between statements and after a complete
-statement. For example, on input `x` the following rule returns `"ok"`
-in Perl, Rust, Dart and Julia. The first closing brace is inside the comment.
+You can put a comment between statements or after a complete statement.
+On input `x` the following rule returns `"ok"` in Perl, Rust, Dart, Julia,
+Lua 5.4 and LuaJIT. The first closing brace is inside the comment.
 
 ```spec
 Top::
@@ -287,12 +287,12 @@ write `name="ok"; # note`. A hash inside `"a#b"` or `/(x)#y/` stays
 part of the literal. Keep the expression complete before the comment.
 For example, Rust rejects `name = # missing value` followed by a return.
 
-In Dart and Julia, deleting the last brace of the example makes the edge invalid.
+In Dart, Julia, Lua 5.4 and LuaJIT, deleting the last brace of the example makes the edge invalid.
 The primary command reports a compilation failure. An action edge, blind
 edge, bare child or attached branch needs its own closing brace outside
 the comment. This also applies when the last statement is a return.
 
-For example, Dart and Julia return `1` from this initializer. Change `true` to
+For example, Dart, Julia and both Lua variants return `1` from this initializer. Change `true` to
 `false` to get `2`. Each comment ends before the branch closes.
 
 ```spec
@@ -324,11 +324,13 @@ return(name)
  /x/
 ```
 
-For code shared across all runtimes, keep comments out of action bodies
-for now. With `name="ok" # note`, LF and CR currently cause compilation
-errors in Lua and LuaJIT. The comment-free
-assignment and return work with CR on all six primary commands. The
-portability diagnostic can still classify a commented statement as raw Perl.
+Both Lua variants also preserve the multiline string above. Lua's
+`parse_action_block` retains the full block and measures statement
+positions in Unicode characters. In `return(name) # result` the
+statement ends just after the closing parenthesis.
+
+The Perl portability diagnostic can still classify a commented
+statement as raw Perl even when the example runs on all six commands.
 
 The lowering pipeline retains the canonical contract ID while deciding whether a newline
 boundary needs host syntax. This matters for marker-style `switch`: its Perl representation is

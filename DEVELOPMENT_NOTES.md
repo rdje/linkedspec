@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Preserve Lua statement positions and the final comment break
+
+The outer reader and validation must ignore commented braces before
+the statement parser can see the right block. Retain the block text
+for character spans, split outside quotes and patterns, and restore a
+break before rebuilding a commented branch close. Reproduction and
+controls are in docs/knowledge/perl-comment-newline-lowering-drift.md.
+
 ## 2026-12-15 — Preserve lexical state across Julia action lines
 
 An open quote must survive LF. A line comment must stop at LF or CR.

@@ -51,7 +51,8 @@ after the generated Perl separator on LF and CRLF. Follow the comment-lowering
 card above for the attached-body and helper repairs. On December 14, `.34.2`
 verified live and emitted Perl with standalone CR comment boundaries.
 Rust statement comments pass focused checks under `.34.3.1`.
-Dart follows in `.34.3.2` and Julia in `.34.3.3`. Lua remains under `.34.3`.
+Dart follows in `.34.3.2`, Julia in `.34.3.3` and both Lua variants in
+`.34.3.4`. Public signoff remains with `.34`.
 
 ## Links
 

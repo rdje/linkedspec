@@ -460,6 +460,13 @@ local function scan_braces(text, depth, lines, index, previous)
         return { text = text, depth = depth, regex_end = { line = end_line, position = following } }
       end
       position = following or (position + 1)
+    elseif byte == 0x23 then
+      -- Lines split at LF can still contain an authored CR separator.
+      local ending = text:find("[\r\n]", position + 1)
+      if not ending or not text:find("%S", ending) then
+        return { text = text, depth = depth, ends_in_comment = true }
+      end
+      position = ending + 1
     elseif byte == 0x7B then
       depth = depth + 1
       position = position + 1
@@ -480,6 +487,7 @@ local function read_block(lines, open_line, after_open, scan_regex_operands)
   local content, source = {}, {}
   local depth = 1
   local scanned
+  local ends_in_comment = false
   -- A same-line remainder can still be present after a multiline block has
   -- advanced the caller's cursor past the last physical line.
   local last_line = math.max(open_line, #lines)
@@ -499,6 +507,7 @@ local function read_block(lines, open_line, after_open, scan_regex_operands)
     local code = depth == 0 and scanned.text:sub(1, -2) or scanned.text
     if not starts_in_literal then code = ltrim(code) end
     if not ends_in_literal then code = code:gsub("%s+$", "") end
+    if code ~= "" then ends_in_comment = scanned.ends_in_comment end
     if code ~= "" or (#content > 0 and depth > 0) then
       content[#content + 1] = code
     end
@@ -507,6 +516,7 @@ local function read_block(lines, open_line, after_open, scan_regex_operands)
       local next_index = index > open_line and index + 1 or index
       return {
         code = trim(table.concat(content, "\n")),
+        ends_in_comment = ends_in_comment,
         remainder = trim(text:sub(#scanned.text + 1)),
         source = "{" .. table.concat(source, "\n"),
       }, next_index, true
@@ -601,7 +611,12 @@ local function parse_attached_when(lines, member_cursor, rest)
   if not when_body then
     return nil
   end
-  local code = "when(" .. trim(condition.content) .. ") { " .. trim(when_body.code) .. " }"
+  -- The normalized body has lost its trailing whitespace. Restore a line
+  -- break before the synthesized close when the final line is a comment.
+  local function wrap(body)
+    return "{ " .. body.code .. (body.ends_in_comment and "\n}" or " }")
+  end
+  local code = "when(" .. trim(condition.content) .. ") " .. wrap(when_body)
   remaining = when_body.remainder
   local origin = block_remainder_origin(when_start, cursor.index, remaining)
 
@@ -620,7 +635,7 @@ local function parse_attached_when(lines, member_cursor, rest)
     if not otherwise_body then
       break
     end
-    code = code .. " otherwise { " .. trim(otherwise_body.code) .. " }"
+    code = code .. " otherwise " .. wrap(otherwise_body)
     remaining = otherwise_body.remainder
     cursor.index = math.max(floor_index, block_cursor.index)
     if trim(remaining) == "" then

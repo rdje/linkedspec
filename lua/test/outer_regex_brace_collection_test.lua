@@ -19,6 +19,79 @@ local function run(spec, input)
   return ls.runtime_parse(ls.runtime_engine(ls.compile_spec(spec)), input).value
 end
 
+for _, newline in ipairs({ "\n", "\r", "\r\n" }) do
+  local label = newline == "\n" and "LF" or newline == "\r" and "CR" or "CRLF"
+  check("regex after comment " .. label, function()
+    local block = ls.parse_action_block("# note" .. newline .. "/(x)#y/ # note")
+    assert(#block.statements == 1 and block.statements[1].source == "/(x)#y/")
+    assert(block.statements[1].expr.kind == "regex")
+  end)
+
+  check("comment statement spans " .. label, function()
+    for _, gap in ipairs({ "", " ", "; " }) do
+      local first = 'name="é#🦀"'
+      local prefix = "# intro" .. newline .. first .. gap .. "# } ; 🦀" .. newline
+      local source = prefix .. "return(name) # eof"
+      local block = ls.parse_action_block(source)
+      assert(block.source == source and #block.statements == 2)
+      local assignment, result = block.statements[1], block.statements[2]
+      assert(assignment.source == first and result.source == "return(name)")
+      assert(result.expr.name == "return")
+      -- One é and two supplementary characters account for seven extra bytes.
+      assert(result.source_span.start == #prefix - 7)
+      assert(result.source_span["end"] == #prefix - 7 + #"return(name)")
+    end
+  end)
+
+  check("commented edge through carriers " .. label, function()
+    local source = 'Top::\n /x/ -> Top {\n  name="ok" # ignored }' .. newline .. '  return(name)\n }\n'
+    local spec = parse(source)
+    local document = ls.json.decode(ls.json.encode(ls.spec_ast.to_json(spec)))
+    local restored = ls.spec_ast.from_json("SpecFile", document)
+    assert(run(spec, "x") == "ok" and run(restored, "x") == "ok")
+    local compiled = ls.compile_spec(restored)
+    local plan = ls.build_generated_rule_plan(compiled)
+    assert(ls.execute_generated_parser_v2(compiled, plan, "x", "comment.spec") == "ok")
+    local loader = loadstring or load
+    local generated = assert(loader(ls.emit_lua_source_v2(compiled, "comment.spec")))()
+    assert(generated.execute("x") == "ok")
+  end)
+end
+
+check("standalone comment and statement", function()
+  assert(#ls.parse_action_block("# only").statements == 0)
+  local statement = ls.parse_action_statement("  return(name) # result")
+  assert(statement.source == "return(name)" and statement.source_span.start == 2)
+end)
+
+for _, case in ipairs({
+  { "nested", 'if(true) { # } ) ; " /\n name="ok" # {\n return(name)\n}', "ok" },
+  { "literal", 'name="a\n  # }b" # }\nreturn(name)', "a\n  # }b" },
+  { "division", "name=/(14,2) # note\nrx=/x/\nreturn(name)", 7 },
+  { "regex", 'rx=/(x)#y/ # }\nreturn(matches("x#y", /(x)#y/))', true },
+}) do
+  check("comments " .. case[1], function()
+    assert(run(parse("Top:: I {\n" .. case[2] .. "\n}\n /x/"), "x") == case[3])
+  end)
+end
+
+check("attached comments keep their line break", function()
+  for _, condition in ipairs({ true, false }) do
+    local source = "Top:: I.when(" .. tostring(condition) ..
+      ") { return(1) # yes\n }.otherwise { return(2) # no\n }\n /x/"
+    assert(run(parse(source), "x") == (condition and 1 or 2))
+  end
+end)
+
+check("commented brace cannot close the action", function()
+  local ok, failure = pcall(parse, "Top::\n /x/ -> Top { return(7) # }\n")
+  assert(not ok and ls.is_spec_parse_error(failure))
+  assert(failure.line == 2 and failure.message == "unclosed action edge block")
+  local spec = parse("Top::\n I { return(7) # }\n")
+  local valid, message = pcall(ls.compile_spec, spec)
+  assert(not valid and tostring(message):find("unbalanced braces", 1, true))
+end)
+
 local close_brace = [=[return(matches("}", /}/))]=]
 for _, fixture in ipairs({
   { "closing brace", close_brace },

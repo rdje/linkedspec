@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Lua statement and comment boundaries
+
+Both Lua variants preserve statements across comments and require
+a real closing brace. The shared example now passes focused checks
+on all six commands. Emitted Lua, reconstructed source, newline and
+literal controls and the book pass. Public signoff stays with .34.
+
 ## 2026-12-15 — Julia action comment boundaries
 
 Julia now preserves the next statement across commented lines and

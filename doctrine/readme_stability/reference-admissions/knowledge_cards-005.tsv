@@ -37,7 +37,7 @@ docs/knowledge/lossless-child-readiness-authority-plan.md	TYPE-REFERENCE-BOOK.1.
 docs/knowledge/lossless-child-readiness-reconciliation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6d3158c1523187dde099d50c35636201c03e8c0d2994f73c233301f902a5bb6c
 docs/knowledge/lossless-gap-cross-tree-handoff.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	69557d77dd070e81d62f19a7e035b2447146973c52d62df3bab6e0c91a82c266
 docs/knowledge/lua-action-edge-child-call-reuse.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	197f72f9a544b0005115d4696ab6eaca2f5d53d6f285df58847a3614f0a1d259
-docs/knowledge/lua-actionir-ast-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c0aa3fe802fd0cb71b140b1c6cc62715d21f68b063e9a02884d2f05075f082bb
+docs/knowledge/lua-actionir-ast-parser.md	SESSION-STARTUP-READING.34.3.4	fcbdac85af6a9c72dc765db08bfd2736e9c7b64fe986cc8e036888fd42ff96e1
 docs/knowledge/lua-actionir-contract-resolver.md	LUA-STARTUP-READING.2.1.14	8c719a12f52227ddd0c85e747a528c1f4696cb15fef3b4eea88a371ad6821f98
 docs/knowledge/lua-active-edge-body-candidate-ownership.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a11e133e77da550edc2e5f0462263646578c660f1183aa5faaf49c6a8eb80476
 docs/knowledge/lua-advanced-corpus-residual-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	49875387eeb7c620f44a57613d6b1360feec914e5afa586d72c36b01af061655

@@ -564,6 +564,8 @@ local function unmatched_braces(text)
       quote = byte
     elseif byte == 0x2F then
       next_position = spec_parser.closed_action_regex_end(text, position) or next_position
+    elseif byte == 0x23 then
+      next_position = text:find("[\r\n]", position + 1) or (#text + 1)
     elseif byte == 0x7B then
       depth = depth + 1
     elseif byte == 0x7D then

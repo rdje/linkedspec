@@ -12,7 +12,8 @@ answers:
   - may a Lua receiver method omit empty parentheses
   - is bare next a statement or value in Lua ActionIR
   - are Lua ActionIR spans Unicode characters or bytes
-date: 2026-07-13
+  - how does Lua split statements around a hash comment
+date: 2026-12-15
 status: current
 tags: [lua, actionir, parser, AST, Unicode, semicolon, codeblock]
 evidence: "LUA-BACKEND-PARITY.3.1 adds lua/src/linkedspec/action_ast.lua and action_parser.lua; .3.2 adds contracts and restores the equals symbol alias; FUTURE-PARITY-BACKLOG.16.6 adds the exact punctuation-light statement/terminal-receiver boundary and passes 109/109 on PUC Lua and LuaJIT."
@@ -33,6 +34,14 @@ Physical LF, CRLF, and CR newlines separate statements. A semicolon separates mu
 statements on one physical line; no trailing semicolon is required after its
 last statement. Single and double quotes are universal DSL delimiters, so
 `substr(value, '"|\s', "", go)` is parsed without Lua-literal leakage.
+
+SESSION-STARTUP-READING.34.3.4 keeps hashes inside quotes and regexes.
+At a statement boundary, `#` starts a comment up to CR, LF or EOF.
+The block keeps the original text. Statement spans exclude trailing
+comments. A new line permits a regex operand even after a comment.
+Run `lua/test/outer_regex_brace_collection_test.lua` through the managed
+Lua wrapper on both variants for direct, native, reconstructed, generated
+plan and emitted checks. See [[perl-comment-newline-lowering-drift]].
 
 Trailing codeblocks are parsed independently of callable name. Helper,
 user-function-shaped, and receiver-method forms append a final positional

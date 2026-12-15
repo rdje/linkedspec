@@ -93,6 +93,7 @@ end
 local function action_operand_context(text, position)
   local previous = position - 1
   while previous >= 1 and text:sub(previous, previous):match("%s") do
+    if text:byte(previous) == 10 or text:byte(previous) == 13 then return true end
     previous = previous - 1
   end
   return previous < 1 or text:sub(previous, previous):match("[%(,%=:!%[%{%?;]") ~= nil
@@ -122,7 +123,7 @@ end
 
 local function action_expression_boundary(text, position)
   position = skip_space(text, position)
-  return position > #text or text:sub(position, position):match("[,%)%]%}%.;]") ~= nil
+  return position > #text or text:sub(position, position):match("[,%)%]%}%.;#]") ~= nil
 end
 
 local function starts_later_regex(text, opening)
@@ -200,7 +201,8 @@ local function scan_state()
 end
 
 local function top_level(state)
-  return state.quote == nil and not state.regex and state.paren == 0 and state.bracket == 0 and state.brace == 0
+  return not state.quote and not state.regex and not state.comment and
+    state.paren == 0 and state.bracket == 0 and state.brace == 0
 end
 
 local BRANCH_KEYWORDS = {
@@ -262,7 +264,10 @@ end
 
 local function consume_scan(state, text, position)
   local character = text:sub(position, position)
-  if state.quote then
+  if state.comment then
+    state.comment = character ~= "\n" and character ~= "\r"
+    return
+  elseif state.quote then
     if state.escaped then
       state.escaped = false
     elseif character == "\\" then
@@ -282,7 +287,9 @@ local function consume_scan(state, text, position)
     end
     return
   end
-  if character == '"' or character == "'" then
+  if character == "#" then
+    state.comment = true
+  elseif character == '"' or character == "'" then
     state.quote = character
     state.quote_start = position
   elseif character == "/" and looks_regex_start(text, position) then
@@ -317,6 +324,11 @@ local function split_top_level(text, absolute_start, separators)
       )
       if piece ~= "" then
         pieces[#pieces + 1] = { text = piece, start = start_position, ["end"] = end_position }
+      end
+      -- Only statement splitting treats a comment as a boundary. Keep
+      -- nested source intact until its own block is parsed.
+      if character == "#" then
+        position = text:find("[\r\n]", position + 1) or #text
       end
       segment_start = position + 1
     else
@@ -354,7 +366,7 @@ local function find_matching(text, open_position, open_character, close_characte
   local depth = 0
   for position = open_position, #text do
     local character = text:sub(position, position)
-    if state.quote or state.regex then
+    if state.quote or state.regex or state.comment or character == "#" then
       consume_scan(state, text, position)
     elseif character == '"' or character == "'" or
         (character == "/" and looks_regex_start(text, position)) then
@@ -1665,9 +1677,9 @@ local function parser(root_source)
     return action_ast.statement(text, span(start_byte, end_byte), expression, true)
   end
 
+  local separators = { [";"] = true, ["\n"] = true, ["\r"] = true, ["#"] = true, branch = true }
   parse_block = function(source, absolute_start)
     local statements = {}
-    local separators = { [";"] = true, ["\n"] = true, ["\r"] = true, branch = true }
     for _, piece in ipairs(split_top_level(source, absolute_start, separators)) do
       statements[#statements + 1] = parse_statement(piece.text, piece.start, piece["end"])
     end
@@ -1681,6 +1693,13 @@ local function parser(root_source)
       return expression
     end,
     parse_statement = function(source)
+      if source:find("#", 1, true) then
+        local pieces = split_top_level(source, 1, separators)
+        if #pieces == 1 then
+          local piece = pieces[1]
+          return parse_statement(piece.text, piece.start, piece["end"])
+        end
+      end
       local text, start_byte, end_byte = trim_offsets(source, 1)
       return parse_statement(text, start_byte, end_byte)
     end,
