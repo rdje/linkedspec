@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Carry codeblock definition source through invocation
+
+The emitted codeblock attaches its defining action or function ID to
+the existing origin table. Copying retains provenance, and deferred
+push uses the typed call span for both destination checks. Function
+lowering retains the typed payload's original body coordinates.
+See docs/knowledge/perl-dynamic-codeblock-receiver-guard-gap.md.
+
 ## 2026-12-15 — Carry typed call arguments into Perl lowering
 
 Return and set lower the original argument nodes from the selected

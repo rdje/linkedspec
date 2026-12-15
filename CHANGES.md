@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Locate guarded Perl writes in deferred codeblocks
+
+Perl reports the authored definition span for deferred assignments and
+both deferred push forms. A copied or returned codeblock keeps the source
+of its definition when it runs in another rule or outside its function.
+
 ## 2026-12-15 — Locate guarded Perl writes inside call arguments
 
 Perl keeps the authored location of a guarded receiver write inside

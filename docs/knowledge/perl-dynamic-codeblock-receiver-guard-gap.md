@@ -6,7 +6,7 @@ answers:
   - "why does direct receiver assignment fail while a dynamic callback succeeds"
   - "which task owns the CodeblockRuntime receiver-write guard"
 date: 2026-09-06
-status: .19.1 and .19.2 repair deferred scalar and push guards. Canonical verification remains with .58.3.
+status: .19.1 and .19.2 repair deferred scalar and push guards. .58.2.5 preserves their definition spans. Canonical verification remains with .58.3.
 tags: ["startup-reading","perl","codeblock","mutation"]
 evidence: "SESSION-STARTUP-READING.31 preserves the recorded Toolbox/source controls at reading baseline baeb984e36a94a15951cd23d4c52def5064cdaca. The owning task is SESSION-STARTUP-READING.19. No implementation repair or whole-project signoff is claimed."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/map_leaves_mutation_perl_contract.t t/callable_codeblock_literal_contract.t"
@@ -77,3 +77,29 @@ check zero effects on both failing routes, allow a child whose spelling
 matches a guarded binding when the actual destination is another slot, and
 retain the post-item snapshot. Deferred nested writes already check their
 binding before evaluating selectors and the RHS.
+
+At `5dbe07ddb`, both deferred push guards passed an untyped AST span to
+BindingRuntime. A codeblock defined in `Make` that was called and copied
+by `Top` correctly reported the target offset in `Make` but gave source
+ID `action:Top`. A function returning a literal also lost its body prefix
+when lowering reparsed the returned operand.
+
+.58.2.5 keeps the typed argument or return value at its original offset.
+The emitted record attaches the defining action or function ID through the
+existing callback origin table, and the same table preserves that ID through
+copies. Literals constructed during deferred execution take the definition
+ID of their enclosing record. The public eight-field record carries
+the AST and source text. Both push checks use the full call as an authored
+Unicode-scalar span. Scalar assignment selects the target.
+
+The map-leaves contract exercises a same-action assignment, ordinary push,
+child push, a copied codeblock from `Make` and a codeblock returned by a
+function. Eight exact location checks fail on the preimage. Native and
+standalone emitted errors now agree for all five. Function offsets are
+relative to the authored body and use `function:<name>`. Reverify with
+`bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/map_leaves_mutation_perl_contract.t`.
+
+The callable transport test compares every record field to an AST parsed
+at the literal's position in the authored action or function body.
+Its previous zero-offset expectations described an isolated parse of the
+literal text. The new expectations exercise the original containment.

@@ -1497,6 +1497,16 @@ sub _actionir_ast_plain_data_expr {
  return 'do { require JSON::PP; JSON::PP->new->utf8(1)->decode(pack("H*", "'.$hex.'")) }'
 }
 
+sub _actionir_codeblock_record_expr {
+ my ($record, $deps) = @_;
+ my $stack = ref($deps) eq 'HASH' ? $deps->{__user_function_call_stack} : undef;
+ my $source_id = ref($stack) eq 'ARRAY' && @$stack
+  ? 'function:'.$stack->[-1] : _actionir_ast_rule_source_id($deps);
+ return 'do { require LinkedSpec::CodeblockRuntime; '
+  .'LinkedSpec::CodeblockRuntime::with_action_source('
+  ._actionir_ast_plain_data_expr($record).', '._actionir_ast_quote_string_source($source_id, '"').') }'
+}
+
 # A later compatibility rewrite still selects the original boundary-call spelling.
 # Keep that spelling only when every recognized atom agrees with the typed args;
 # this is lexical serialization, not source-coordinate or occurrence authority.
@@ -4815,7 +4825,7 @@ my $lower_numeric_array_reducer_source_expr = sub {
   }
   my $source = $lower_user_function_node_source_expr->($node);
   return undef unless defined($source) && length($source);
-  my $value_expr = _lower_method_value_expr($source, $body_deps);
+  my $value_expr = _lower_method_value_expr($source, $body_deps, $node);
   $value_expr = $source unless defined($value_expr) && length($value_expr);
   return undef unless defined($value_expr) && length($value_expr);
   $value_expr = '+'.$value_expr if $value_expr =~ /^\s*\{/s;
@@ -4873,13 +4883,13 @@ my $lower_numeric_array_reducer_source_expr = sub {
    my $arg_expr;
    if (ref($arg) eq 'HASH' && ($arg->{kind} // '') eq 'codeblock_argument') {
     my $record = _contextual_codeblock_runtime_record($arg);
-    $arg_expr = _actionir_ast_plain_data_expr($record) if ref($record) eq 'HASH';
+    $arg_expr = _actionir_codeblock_record_expr($record, $deps) if ref($record) eq 'HASH';
    } elsif (ref($arg) eq 'HASH'
     && ($arg->{kind} // '') eq 'variable'
     && _user_function_scalar_value_name($deps, $arg->{name})) {
     $arg_expr = _lower_source_slot_bare_scalar_read_expr($arg->{name}, $deps);
    }
-   $arg_expr = _lower_method_value_expr($arg_source, $deps)
+   $arg_expr = _lower_method_value_expr($arg_source, $deps, $arg)
     unless defined($arg_expr) && length($arg_expr);
    $arg_expr = $arg_source unless defined($arg_expr) && length($arg_expr);
    return _actionir_ast_unsupported_helper_expr($name)
@@ -5672,7 +5682,7 @@ my $lower_numeric_array_reducer_source_expr = sub {
   if ($block_kind eq 'codeblock_literal') {
    my $record = $block_node;
    return _actionir_ast_unsupported_helper_expr('with') unless ref($record) eq 'HASH';
-   $record_expr = _actionir_ast_plain_data_expr($record);
+   $record_expr = _actionir_codeblock_record_expr($record, $deps);
   } else {
    my $candidate_expr = $lower_ast_value_node->($block_node, { bare_scalar_read => 1 });
    $candidate_expr = $ast_expr_source_node->($block_node)
@@ -5740,7 +5750,7 @@ my $lower_numeric_array_reducer_source_expr = sub {
 	   && defined($node->{name}) && length($node->{name});
   return _actionir_ast_retired_hash_literal_fat_arrow_expr()
    if $kind eq 'hash_literal_fat_arrow_removed';
-  return _actionir_ast_plain_data_expr($node)
+  return _actionir_codeblock_record_expr($node, $deps)
    if $kind eq 'codeblock_literal';
   return _actionir_ast_unsupported_helper_expr($node->{code})
    if $kind eq 'codeblock_literal_error';

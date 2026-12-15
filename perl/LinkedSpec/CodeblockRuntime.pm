@@ -35,6 +35,12 @@ sub _inherit_codeblock_origin {
  $codeblock_origins{$key} = _codeblock_origin($source);
 }
 
+sub with_action_source {
+ my ($record, $source_id) = @_;
+ _codeblock_origin($record)->{source_id} = $source_id;
+ return $record
+}
+
 sub _copy_codeblock_origins {
  my ($source, $copy, $seen) = @_;
  return unless ref($source) && ref($copy);
@@ -210,16 +216,20 @@ sub _write_operand_is_typed {
   && !ref($node->{kind}) && length($node->{kind}) ? 1 : 0
 }
 
-sub _write_span {
+sub _authored_write_span {
  my ($span, $ctx) = @_;
- _error('invalid_codeblock_body', detail => 'invalid nested write span')
-  unless ref($span) eq 'HASH'
+ return undef unless ref($span) eq 'HASH'
    && defined($span->{start}) && !ref($span->{start}) && $span->{start} =~ /\A\d+\z/
    && defined($span->{end}) && !ref($span->{end}) && $span->{end} =~ /\A\d+\z/
    && $span->{end} >= $span->{start};
- return { source_id => $ctx->{invocation}{action_source_id} // 'action:<action>',
+ return { source_id => $ctx->{source_id},
   start => $span->{start}, end => $span->{end},
   unit => 'unicode_scalar', provenance => 'authored' }
+}
+
+sub _write_span {
+ return _authored_write_span(@_)
+  // _error('invalid_codeblock_body', detail => 'invalid nested write span')
 }
 
 sub _eval_nested_write {
@@ -329,7 +339,7 @@ sub _eval_registered_function {
  }
  my @values = map {
   ref($_) eq 'HASH' && ($_->{kind} // '') eq 'codeblock_argument'
-   ? _copy_value(LinkedSpec::CallableContract::runtime_record_from_argument($_))
+   ? with_action_source(_copy_value(LinkedSpec::CallableContract::runtime_record_from_argument($_)), $ctx->{source_id})
    : _eval_expr($_, $ctx)
  } @arguments;
  require_codeblock_value($values[-1]) if ref($contract) eq 'HASH';
@@ -491,8 +501,9 @@ sub _eval_call {
   # In the child form the second operand is the destination. Guard the
   # existing slot before either operand or the child handler can run.
   my $guarded_binding = defined($target_name) ? $ctx->{bindings}{$target_name} : undef;
+  my $write_span = _authored_write_span($node->{source_span}, $ctx);
   LinkedSpec::BindingRuntime::assert_receiver_writable(
-   $guarded_binding, $target_name, 'push', $node->{source_span},
+   $guarded_binding, $target_name, 'push', $write_span,
   ) if _is_scalar_binding_ref($guarded_binding);
 
   # The item may rebind the destination. Take the snapshot after evaluation.
@@ -502,7 +513,7 @@ sub _eval_call {
    if ref($handler) eq 'CODE';
   my $binding = _binding_ref($ctx, $target_name);
   LinkedSpec::BindingRuntime::assert_receiver_writable(
-   $binding, $target_name, 'push', $node->{source_span},
+   $binding, $target_name, 'push', $write_span,
   );
   $$binding = LinkedSpec::BindingRuntime::push_value($$binding, $target_name, $value);
   return $$binding
@@ -756,7 +767,7 @@ sub _eval_expr {
  return undef if $kind eq 'undef';
  return $node->{value} ? JSON::PP::true : JSON::PP::false if $kind eq 'boolean';
  return _read_binding($ctx, $node->{name}) if $kind eq 'variable';
- return dclone($node) if $kind eq 'codeblock_literal';
+ return with_action_source(dclone($node), $ctx->{source_id}) if $kind eq 'codeblock_literal';
  _error($node->{code} // 'invalid_codeblock_literal')
   if $kind eq 'codeblock_literal_error';
 
@@ -1073,6 +1084,7 @@ sub invoke {
   active_codeblocks => \@active,
   invocation => $invocation,
   presence => $presence,
+  source_id => $record_origin->{source_id} // $invocation->{action_source_id} // 'action:<action>',
  };
  my ($result, $failure);
  my $ok = eval {

@@ -271,24 +271,31 @@ subtest 'operator-named signature parameters preserve native and generated calls
 subtest 'user-function arguments and results preserve codeblock records' => sub {
     my $argument_source = '{|x| return(x) }';
     my $result_source = '{|| return("ok") }';
-    my $spec = join "\n",
-        'fn identity(value) { return(value) }',
-        'fn make() { return(' . $result_source . ') }',
-        'Top::',
-        ' /x/ -> Done {',
-        '   from_arg = identity(' . $argument_source . ');',
+    my $function_body = " return($result_source) ";
+    my $action = join "\n",
+        '',
+        "   from_arg = identity($argument_source);",
         '   from_result = make();',
         '   return({ "from_arg" : from_arg, "from_result" : from_result })',
-        ' }',
+        ' ';
+    my $spec = join "\n",
+        'fn identity(value) { return(value) }',
+        "fn make() {$function_body}",
+        'Top::',
+        " /x/ -> Done {$action}",
         '',
         'Done::',
         ' /x/',
         '';
+    my $argument_record = LinkedSpec::ActionIR::AST::parse_action_expr(
+        $argument_source, { base_start => index($action, $argument_source) });
+    my $result_record = LinkedSpec::ActionIR::AST::parse_action_expr(
+        $result_source, { base_start => index($function_body, $result_source) });
     my $result = run_spec($spec, 'xx');
-    is_deeply($result->{from_arg}, parse_expr($argument_source),
-        'a codeblock passed through a user-function parameter remains exact typed data');
-    is_deeply($result->{from_result}, parse_expr($result_source),
-        'a codeblock constructed and returned by a user function remains exact typed data');
+    is_deeply($result->{from_arg}, $argument_record,
+        'a codeblock passed through a function retains its authored action coordinates');
+    is_deeply($result->{from_result}, $result_record,
+        'a codeblock returned by a function retains its authored body coordinates');
 };
 
 subtest 'neutral fixture executes with dynamic caller context' => sub {

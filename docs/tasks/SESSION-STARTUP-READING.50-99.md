@@ -558,7 +558,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Normal Get, explicit twins and descriptor provenance, preimage module checks, rule-local descriptor, standalone lifecycle and extracted mdBook.
   Canonical trigger: None. Existing syntax and diagnostics; startup .57.4 retains broad proof.
   Claim verification: none: Deterministic acceptance, match values and diagnostic fields.
-  Verification: Replacing the current Validation and RuleIR modules independently with their clean preimages yields 20 and 6 failures in the focused group. With both repairs, 86 execution and 38 descriptor/lifecycle checks pass, plus the complete 37-assertion new subtest and four exact book results on Perl and both Lua hosts.
+  Verification: `5dbe07ddb:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .57.5.
   Commit: `SESSION-STARTUP-READING.57.5: admit Perl indexed bare action bodies`
 
   TOOLBOX Acceptance Checklist:
@@ -652,7 +652,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Dependencies: .58.1, .58.4, .58.5, .19.1 and .19.2.
   Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`
   Acceptance: Source spans, guard timing and typed failures across carriers. Own peer gaps.
-  Frontier: .58.2.5, then .58.2.3.
+  Frontier: .58.2.3.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2.1`
   Status: `done`
@@ -689,10 +689,15 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: See .58.2.1 card.
   Commit: `SESSION-STARTUP-READING.58.2.4: keep Perl receiver spans through arguments`.
 - ID: `SESSION-STARTUP-READING.58.2.5`
-  Status: `pending`
-  Goal: Preserve authored source and typed spans for deferred Perl receiver writes.
-  Acceptance: Verify deferred assignment and both push forms. See .58.2.1 card.
-  Commit: `pending`
+  Status: `done`
+  Goal: Preserve deferred Perl receiver write spans.
+  Acceptance: Definition identity, assignment and both push forms.
+  Verification tier: `focused`
+  Focused checks: Native, emitted, callable, book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact spans.
+  Verification: See .19.1 card.
+  Commit: `SESSION-STARTUP-READING.58.2.5: locate deferred Perl receiver writes`.
 - ID: `SESSION-STARTUP-READING.58.2.6`
   Status: `done`
   Goal: Keep Perl assignment callback results.

@@ -1163,6 +1163,13 @@ Perl's deferred `push` also checks its destination before evaluating an
 item or invoking a child rule. In `push(Child, items)`, the destination
 is `items`.
 
+The diagnostic points back to the codeblock definition. In the example
+above, it highlights `tree` inside `write_outer`. A `push` diagnostic
+highlights the whole call so you can see both operands. A codeblock
+defined in another rule points to that rule's action. A codeblock defined
+in a function uses `function:<name>` and counts from the start of that
+function's body.
+
 Perl's receiver write diagnostic points to the attempted write in the
 containing action. This applies when the traversal stands alone, appears
 on the right of `=`, or is passed to `return` or `set`. The offsets count

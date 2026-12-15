@@ -97,36 +97,58 @@ subtest 'deferred assignment guards the resolved receiver before the RHS' => sub
  is_deeply($tree, [2], 'the healthy traversal publishes the replacement');
 };
 
-subtest 'a public Perl callback cannot invoke a codeblock to assign its receiver' => sub {
- my $source = <<'SPEC';
-Top::
- -> Done { tree = [1]; cb = {|| tree = []; return(2) }; updated = tree.map_leaves!() { return(cb()) }; return([tree, updated]) }
-Done:
- /[a-z]+/
-SPEC
- my %runtime_context;
- my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%runtime_context);
- ok(ref($parser) eq 'CODE', 'public codeblock fixture compiles');
- return unless ref($parser) eq 'CODE';
- my $input = 'xhello';
- is($parser->(\$input), undef, 'the public invocation rejects the write');
- my $detail = $runtime_context{last_error}{detail};
- ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($detail), 'public runtime context retains the receiver error');
+subtest 'deferred writes report the authored codeblock definition' => sub {
+ my $other_body = ' return({|| tree = []; return(2) }) ';
+ my $function_body = qq{ tag = "é";\r\nreturn({|| tree = []; return(2) }) };
+ my @cases = (
+  ['assignment', 'cb = {|| tree = []; return(2) }', 'tree', 'assign'],
+  ['ordinary push', 'cb = {|| push(tree, never_call_operand()); return(2) }',
+   'push(tree, never_call_operand())', 'push'],
+  ['child push', 'cb = {|| push(Child, tree); return(2) }', 'push(Child, tree)', 'push',
+   "Child:\n /[a-z]+/ { return(2) }\n"],
+  ['codeblock returned by another rule', 'cb = copy(call(Make))', 'tree', 'assign',
+   "Make:: I {$other_body}\n", 'action:Make', $other_body],
+  ['codeblock returned by a function', 'cb = make_block()', 'tree', 'assign',
+   "fn make_block() {$function_body}\n", 'function:make_block', $function_body],
+ );
+ my $sequence = 0;
+ for my $case (@cases) {
+  my ($label, $initializer, $write, $attempt, $extra, $source_id, $definition) = @$case;
+  my $action = " tree = [1]; $initializer; updated = tree.map_leaves!() { return(cb()) }; return(updated) ";
+  my $source = "Top::\n -> Done {$action}\nDone:\n /[a-z]+/\n" . ($extra // '');
+  my $start = defined($definition) ? index($definition, $write) : index($action, $write, index($action, '{||'));
+  my $expected = {
+   source_id => $source_id // 'action:Top', start => $start, end => $start + length($write),
+   unit => 'unicode_scalar', provenance => 'authored',
+  };
+  my %context;
+  my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
+  ok(ref($parser) eq 'CODE', "$label public source compiles");
+  next unless ref($parser) eq 'CODE';
+  my $input = 'xhello';
+  is($parser->(\$input), undef, "$label public invocation rejects the write");
+  my $detail = $context{last_error}{detail};
+  if (ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($detail), "$label public error retains its type")) {
+   is($detail->{attempt}, $attempt, "$label reports the original write attempt");
+   is_deeply($detail->{source_span}, $expected, "$label public error reports the definition span");
+  }
 
- my $module = LinkedSpec::emit_generated_source(\$source, source_identity => 'deferred-receiver-write.spec');
- my $loaded = eval "package LinkedSpec::DeferredReceiverGuardGenerated; $module; 1";
- ok($loaded, 'standalone source loads');
- diag($@) unless $loaded;
- return unless $loaded;
- my $ran = eval { LinkedSpec::DeferredReceiverGuardGenerated::Execute(\$input); 1 };
- my $error = $@;
- ok(!$ran, 'standalone execution rejects the outer assignment');
- my $emitted_detail = ref($error) eq 'HASH' ? $error->{detail} : undef;
- ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($emitted_detail), 'standalone error retains the typed cause');
- if (LinkedSpec::BindingRuntime::is_receiver_mutation_error($detail)
-     && LinkedSpec::BindingRuntime::is_receiver_mutation_error($emitted_detail)) {
-  is_deeply(receiver_error_projection($emitted_detail), receiver_error_projection($detail),
-   'native and standalone guard diagnostics agree');
+  my $module = LinkedSpec::emit_generated_source(\$source, source_identity => 'deferred-receiver-write.spec');
+  my $package = 'LinkedSpec::DeferredReceiverGuardGenerated' . ++$sequence;
+  my $loaded = eval "package $package; $module; 1";
+  ok($loaded, "$label standalone source loads");
+  diag($@) unless $loaded;
+  next unless $loaded;
+  my $execute = $package->can('Execute');
+  my $ran = eval { $execute->(\$input); 1 };
+  my $error = $@;
+  ok(!$ran, "$label standalone execution rejects the write");
+  my $emitted_detail = ref($error) eq 'HASH' ? $error->{detail} : undef;
+  if (ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($emitted_detail), "$label standalone error retains its type")) {
+   is_deeply($emitted_detail->{source_span}, $expected, "$label standalone error reports the definition span");
+   is_deeply(receiver_error_projection($emitted_detail), receiver_error_projection($detail),
+    "$label native and standalone diagnostics agree");
+  }
  }
 };
 
