@@ -122,13 +122,13 @@ end
 
     @testset "multiline, nesting and remaining source" begin
         cases = (
-            (raw"""if(true) { return(matches("}", /}/)) }""", false),
-            ("division = /(8, 2)\n" * raw"""return(matches("}", /}/))""", false),
-            ("return(matches(\"é}\",\n/[}]/))", false),
-            ("return(matches(\" \", /[é\n}]/))", true),
-            ("return(matches(\"}\", /}\nAlias: |}/))", true),
+            raw"""if(true) { return(matches("}", /}/)) }""",
+            "division = /(8, 2)\n" * raw"""return(matches("}", /}/))""",
+            "return(matches(\"é}\",\n/[}]/))",
+            "return(matches(\" \", /[é\n}]/))",
+            "return(matches(\"}\", /}\nAlias: |}/))",
         )
-        for (code, inside_literal) in cases
+        for code in cases
             authored_code = replace(code, '\n' => "\n   ")
             source = "I {\n   " * authored_code * "\n }"
             spec = parse_spec("Top::\n " * source * "\nNext: /x/\n")
@@ -136,8 +136,7 @@ end
             @test length(elements) == 1
             element = first(elements)
             @test element.kind isa CodeBlockBodyElementKind && element.kind.lifecycle == "I"
-            @test element.kind isa CodeBlockBodyElementKind &&
-                element.kind.code == (inside_literal ? authored_code : code)
+            @test element.kind.code == authored_code
             @test element.source == source
             @test element.line == 2
             @test run_value(spec) == true

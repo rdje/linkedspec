@@ -13,7 +13,7 @@ answers:
   - "where do Dart and Julia locate guarded array-end writes"
   - "why do Dart and Julia receiver spans drift after CRLF"
 date: 2026-12-15
-status: .58.2.1 verifies generated Rust. .58.2.2/.58.2.4/.58.2.5 repair Perl offsets. .58.2.3/.58.2.7 repair Dart and Julia braced edges. .58.2.8/.58.2.9 and .58.3 remain open.
+status: .58.2.1 verifies generated Rust. .58.2.2/.58.2.4/.58.2.5 repair Perl offsets. .58.2.3/.58.2.7/.58.2.9 repair Dart and Julia braced bodies. .58.2.8/.58.2.10 and .58.3 remain open.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.19 compares six exact fixtures through the verified Rust primary CLI and Perl Get at clean activation acbadc0fce4abdc03585c0fd26c9a1f7545958e2. Rust accepts final scalar/nested writes to the active tree receiver; Perl rejects both with receiver_mutation_reentrant. Nonfinal and explicit-return controls reject on both, while unrelated final assignment agrees. Complete engine reading locates the final-assignment bypass around eval_expr's guard."
 reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed receiver_write_spans_follow_ same_spelling_function_parameter_is_a_distinct_binding_identity"
@@ -136,14 +136,23 @@ collection. The full interior is retained between the first and last
 non-whitespace characters. Both probes pass with these changes, and
 the lexical tests exercise all three edge forms with nested CRLF code.
 
-.58.2.9 owns the separate lifecycle path. Put the same CRLF book body in
+In .58.2.9 both frontends use the physical braced body for plain
+lifecycle compilation. Put the same CRLF book body in
 `Top::` followed by `I { ACTION }` and `/x/`. Both public wrapper probes
-using `parseSpec`/`parse_spec`, compile and runtime parse on `x` report
-`[68,72)` with `source_span.provenance = authored`. The authored
-receiver is `[69,73)`. The parsed lifecycle code shows LF before runtime
-execution. Dart `_normalizeBlockCode` and Julia `_block_code_line` still
-feed a normalized body to the compiler on this path. Preserve lifecycle
-coordinates and measure conditional lifecycle blocks before .58.3.
+using `parseSpec`/`parse_spec`, compile and runtime parse on `x` reported
+`[68,72)` with `source_span.provenance = authored` before the repair.
+After JSON restoration both report `[69,73)` with CRLF and `[68,72)`
+with LF. Explicit and shorthand initializer tests with two CRLF line
+breaks, spaces and an identical skipped write now report `[75,79)`;
+both had reported `[69,73)`.
+
+.58.2.10 owns conditional coordinates. Replace `I` with `I.when(true)`
+in the book body's wrapper. Both public runtime diagnostics report
+`[81,85)` for LF and CRLF, although the write moves by one scalar
+within the authored branch. The frontend assembles `when(true) { ... }`
+using normalized branch contents. It parses and executes that derived
+code. Preserve conditional source coordinates, including `otherwise`,
+before treating those diagnostics as authored.
 
 .58.2.8 owns diagnostic source identities. The Dart and Julia failures
 above have `start`, `end`, `unit` and `provenance` without the neutral

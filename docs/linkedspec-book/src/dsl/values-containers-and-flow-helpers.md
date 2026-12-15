@@ -1263,8 +1263,10 @@ tree.map_leaves!() { if(false) { tree.push_back(2) }; tree.push_back(2); return(
 
 Saving the same edge with CRLF moves the span to `[69, 73)` because the
 line break takes two scalar values. Spaces and blank lines inside the
-edge body count too. In Dart and Julia lifecycle blocks can still
-report offsets in text whose whitespace has been normalized.
+body count too. Try the same body in `I { ... }` or in a standalone
+initializer block. The span still points to those four letters in
+the body. In `I.when(...) { ... }`, Dart and Julia currently report
+offsets in the rebuilt conditional code.
 
 Rust records these locations when compiling the action. Older compiled
 actions still load. Recompile from the `.spec` source to refresh their

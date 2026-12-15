@@ -46,7 +46,10 @@ The braced control exposed meaningful whitespace loss from per-line code trimmin
 The shared literal end reader now lets block normalization trim indentation outside
 literals while preserving literal bytes. The compact and braced forms both return
 `"a\n  ("`; multiline regex whitespace has independent mode controls. String escape
-interpretation is unchanged: these newline controls use physical newlines. Detached
+interpretation is unchanged: these newline controls use physical newlines.
+With .58.2.7 and .58.2.9, braced edges and plain lifecycle bodies keep
+authored line breaks and interior indentation when compiling ActionIR.
+Attached conditional branches still normalize their executable text. Detached
 body fluents have AST-only coverage here: the compiler
 `FluentChainBodyElementKind` switch arm is inert. The ordinary detached `.return("ok")`
 reference/Dart controls produce no `"ok"` result. This does not admit them as lifecycle

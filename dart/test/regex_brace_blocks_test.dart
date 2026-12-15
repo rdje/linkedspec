@@ -190,10 +190,16 @@ void main() {
           final source = 'Top::\n $block\n /x/'.replaceAll('\n', newline);
           final spec = parseSpec(source, sourceId: 'unicode-$index.spec');
           final element = spec.rules.single.body.first;
-          expect((element.kind as CodeBlockBodyElementKind).code, code);
-          expect(element.source, block);
+          expect(
+            (element.kind as CodeBlockBodyElementKind).code,
+            code.replaceAll('\n', newline),
+          );
+          expect(element.source, block.replaceAll('\n', newline));
           expect(element.line, 2);
-          assertConsumers(spec, expected);
+          final authoredValue = expected is String
+              ? expected.replaceAll('\n', newline)
+              : expected;
+          assertConsumers(spec, authoredValue);
         }
       }
       assertConsumers(programmatic(code), expected);

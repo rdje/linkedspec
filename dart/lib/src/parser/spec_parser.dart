@@ -1332,25 +1332,32 @@ _ConsumedBlock? _consumeBlockFromRest(
       message: 'unterminated action block',
     );
   }
-  final source = text.substring(0, end);
-  final content = source.substring(1, end == null ? source.length : end - 1);
+  var source = text.substring(0, end);
   final lineCount = '\n'.allMatches(source).length;
   final lineEnd = end == null ? -1 : text.indexOf('\n', end);
-  final String code;
-  if (use != _BlockUse.edge) {
-    code = _normalizeBlockCode(content, use);
-  } else if (lineCount > 0 && lines is _SourceLines) {
+  if (end != null &&
+      use != _BlockUse.attached &&
+      lineCount > 0 &&
+      lines is _SourceLines) {
     // The scan joined lines for lookahead. Compile the physical body so typed
     // action offsets still count its original line endings and whitespace.
     final start =
-        lines[openingLine].trimRight().length - rest.length + startBrace + 1;
-    final stop = source.length - source.lastIndexOf('\n') - 2;
-    code = lines
-        .authoredSlice(openingLine, start, openingLine + lineCount, stop)
-        .trim();
-  } else {
-    code = content.trim();
+        lines[openingLine].trimRight().length - rest.length + startBrace;
+    final stop = source.length - source.lastIndexOf('\n') - 1;
+    source = lines.authoredSlice(
+      openingLine,
+      start,
+      openingLine + lineCount,
+      stop,
+    );
   }
+  final content = source.substring(
+    1,
+    end == null ? source.length : source.length - 1,
+  );
+  final code = end == null || use == _BlockUse.attached
+      ? _normalizeBlockCode(content, use)
+      : content.trim();
   if (end == null) {
     cursor.index = lines.length;
   } else if (lineCount > 0) {

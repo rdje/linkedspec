@@ -632,9 +632,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Verify final writes and exact diagnostics through Rust carriers and peer callback routes.
   Dependencies: .58.1, .58.4, .58.5, .19.1 and .19.2.
-  Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`, `.58.2.7`, `.58.2.8`, `.58.2.9`
+  Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`, `.58.2.7`, `.58.2.8`, `.58.2.9`, `.58.2.10`
   Acceptance: Source spans, guard timing and typed failures across carriers. Own peer gaps.
-  Frontier: .58.2.9.
+  Frontier: .58.2.10.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2.1`
   Status: `done`
@@ -710,10 +710,20 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Dependencies: .58.2.3.
   Acceptance: Locate the defining action or function in failure spans before .58.3. See .58.2.1 card.
 - ID: `SESSION-STARTUP-READING.58.2.9`
-  Status: `pending`
-  Goal: Preserve Dart and Julia lifecycle diagnostic offsets.
+  Status: `done`
+  Goal: Preserve Dart and Julia plain lifecycle diagnostic offsets.
   Dependencies: .58.2.7.
-  Acceptance: Move the CRLF edge body to I; report [69,73) before .58.3. See .58.2.1 card.
+  Verification tier: `focused`
+  Focused checks: Native/restored lifecycle, direct delimiter suites, book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact spans.
+  Verification: RED2 each. Dart48, Julia858 and book pass. See .58.2.1 card.
+  Commit: `SESSION-STARTUP-READING.58.2.9: preserve plain lifecycle source offsets`.
+- ID: `SESSION-STARTUP-READING.58.2.10`
+  Status: `pending`
+  Goal: Preserve source coordinates in Dart and Julia attached conditionals.
+  Dependencies: .58.2.9.
+  Acceptance: Track authored characters through when/otherwise before .58.3. Both peers return [81,85) for LF and CRLF. See .58.2.1 card.
 - ID: `SESSION-STARTUP-READING.58.3`
   Status: `pending`
   Goal: Close public guard examples and recurring proof after final-write repairs.
@@ -835,13 +845,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     and receiver forms; preserve empty-string/zero/false distinctions, Unicode mapping and array cardinality.
     Guard null before text coercion without broad changes to unrelated dynamic conversion semantics.
   Verification: PASS October26 authored scalar_null_propagation vector on native/restored/generated-plan execution and direct selected_value_receivers regression; locked/offline Cargo compilation and rustfmt pass. Historical September7 comparison remains dated evidence, not a new replay. Broader admission remains .61.3; adjacent predicates/empty-old repair is .61.2.
-  Acceptance Checklist:
-  - [x] REPRODUCE / ISSUE: Public Rust fixture returns zero/empty strings for six undefined-source transformations; repaired trim is already null. Defined empty/zero/false/Unicode/array controls agree with authored expectations. Actual cargo test RED is retained in project-local scalar61.1-red.log.
-  - [x] ROOT CAUSE (WHY + WHERE): Engine::call_helper scalar-transform match arms call RuntimeValue::to_str before checking source null; the conversion erases undefined identity. The current helper catalog promises null propagation.
-  - [x] FIX: Add a shared guarded match arm for seven source-null transformations before text coercion. Keep non-null conversion, array length, Unicode mappings, helper arity and already-evaluated argument effects unchanged.
-  - [x] ADDRESSED (verified): New native/restored/generated-plan fixture returns null for literal-undef helpers and absent-value receivers. Null replacement still evaluates source/needle/replacement once in SNR order. Locked/offline cargo test PASS.
-  - [x] NO REGRESSION: Empty text, numeric zero/false text, Unicode casing/replacement/length, array cardinality and direct selected_value_receivers regression PASS; no broad suite or source-fault campaign.
-  - [x] LOCKSTEP: Public examples, canonical fact/map, selected-value contract, indexed task frontier and live handoff updated; book and fast continuity/history/diff guards pass before landing.
+  Exact checklist: `05ff6543f:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .61.1.
   Commit: `SESSION-STARTUP-READING.61.1 - preserve Rust scalar source nulls`; trim prerequisite remains TYPE-REFERENCE-BOOK.1.2.23.3.1.2.
 - ID: `SESSION-STARTUP-READING.61.2`
   Status: `done`

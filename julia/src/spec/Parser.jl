@@ -799,7 +799,7 @@ function _parse_single_element(
                 return nothing
             end
             return _ParsedElement(
-                BodyElement(ActionEdgeBodyElementKind(targets = targets, code = _authored_edge_body(block)), full_match, line_number),
+                BodyElement(ActionEdgeBodyElementKind(targets = targets, code = block.code), full_match, line_number),
                 block.remainder,
                 cursor.index > saved_index,
             )
@@ -827,7 +827,7 @@ function _parse_single_element(
             if block === nothing
                 return nothing
             end
-            code = _authored_edge_body(block)
+            code = block.code
             fluent_chain = FluentCall[]
             remainder = block.remainder
         else
@@ -1003,7 +1003,7 @@ function _parse_bare_edge(trimmed::AbstractString, lines, cursor::_LineCursor, l
         end
         return _ParsedElement(
             BodyElement(
-                BareEdgeBodyElementKind(targets = targets, code = _authored_edge_body(block)),
+                BareEdgeBodyElementKind(targets = targets, code = block.code),
                 full_match,
                 line_number,
             ),
@@ -1037,7 +1037,13 @@ function _malformed_compact_element(text::AbstractString, line_number::Int)
     return _ParsedElement(BodyElement(RawBodyElementKind(text), text, line_number), "", false)
 end
 
-function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractString; retain_wrapper::Bool = false)
+function _consume_block_from_rest(
+    lines,
+    cursor::_LineCursor,
+    rest::AbstractString;
+    retain_wrapper::Bool = false,
+    normalize_code::Bool = false,
+)
     start_brace = findfirst(==('{'), rest)
     if start_brace === nothing
         return nothing
@@ -1062,7 +1068,7 @@ function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractStri
     # Recover its suffix so the raw body keeps CRLF and trailing spaces.
     opening_text = lines[opening_line]
     source *= _drop_prefix(opening_text, rstrip(opening_text))
-    if !isempty(strip(first_scan.text))
+    if normalize_code && !isempty(strip(first_scan.text))
         content = _block_code_line(first_scan.text, false, first_scan, cursor.index)
     end
 
@@ -1077,32 +1083,33 @@ function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractStri
         source *= "\n" * scanned.text
 
         if depth == 0
-            without_close = endswith(scanned.text, "}") ? _drop_last_char(scanned.text) : scanned.text
-            if !isempty(strip(without_close))
-                if !isempty(content)
-                    content *= "\n"
+            if normalize_code
+                without_close = _drop_last_char(scanned.text)
+                if !isempty(strip(without_close))
+                    if !isempty(content)
+                        content *= "\n"
+                    end
+                    content *= _block_code_line(without_close, starts_in_literal, scanned, cursor.index)
                 end
-                content *= _block_code_line(without_close, starts_in_literal, scanned, cursor.index)
+            else
+                content = _drop_last_char(_after_index(source, firstindex(source)))
             end
             cursor.index += 1
             return _ConsumedBlock(strip(content), strip(_drop_prefix(line, scanned.text)), source)
         end
 
-        if !isempty(content)
-            content *= "\n"
+        if normalize_code
+            if !isempty(content)
+                content *= "\n"
+            end
+            content *= _block_code_line(line, starts_in_literal, scanned, cursor.index)
         end
-        content *= _block_code_line(line, starts_in_literal, scanned, cursor.index)
         cursor.index += 1
     end
 
     # Only lifecycle elements retain their original wrapper for validation.
     retain_wrapper || throw(SpecParseException(opening_line, "unterminated action block"))
-    return _ConsumedBlock(strip(content), "", source)
-end
-
-function _authored_edge_body(block::_ConsumedBlock)
-    source = block.source
-    return String(strip(_drop_last_char(_after_index(source, firstindex(source)))))
+    return _ConsumedBlock(strip(_after_index(source, firstindex(source))), "", source)
 end
 
 function _block_code_line(text::String, starts_in_literal::Bool, scanned::_ScanResult, line_index::Int)
@@ -1150,7 +1157,7 @@ function _parse_attached_fluent_when_chain(lines, cursor::_LineCursor, rest::Abs
         cursor.index = condition_cursor.index - 1
     end
     when_start_index = cursor.index
-    when_body = _consume_block_from_rest(lines, cursor, remaining)
+    when_body = _consume_block_from_rest(lines, cursor, remaining; normalize_code = true)
     if when_body === nothing
         cursor.index = start_index
         return nothing
@@ -1173,7 +1180,7 @@ function _parse_attached_fluent_when_chain(lines, cursor::_LineCursor, rest::Abs
         block_origin_index = remaining_origin_index
         current_floor_index = cursor.index
         block_cursor = _LineCursor(block_origin_index)
-        otherwise_body = _consume_block_from_rest(lines, block_cursor, remainder_after_otherwise)
+        otherwise_body = _consume_block_from_rest(lines, block_cursor, remainder_after_otherwise; normalize_code = true)
         if otherwise_body === nothing
             break
         end

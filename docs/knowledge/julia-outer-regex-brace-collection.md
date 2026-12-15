@@ -28,10 +28,11 @@ using the group continuation, handles class parentheses as literal group
 contents, and leaves newline-separated action operands visible.
 
 The collector retains exact block source, remaining same-line elements and
-the following rule's line. With .58.2.7, braced edges preserve their authored
-body between the first and last non-whitespace characters. Lifecycle code
-still trims indentation outside literals. Whitespace across a physical line
-break inside a regex is preserved.
+the following rule's line. With .58.2.7 and .58.2.9, braced edges and plain
+lifecycle bodies preserve the text between the first and last non-whitespace
+characters. Attached conditional branches still trim indentation outside
+literals when building the executable statement. Whitespace across a
+physical line break inside a regex is preserved.
 An unfinished regex keeps the former malformed body diagnostic, including
 when the next rule has an independent regex. Missing explicit or shorthand
 structural closes still produce the typed unmatched-open error.

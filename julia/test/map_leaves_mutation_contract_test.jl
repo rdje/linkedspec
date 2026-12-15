@@ -47,10 +47,16 @@ end
 function _map_leaves_mutation_failure(
     action::AbstractString;
     diagnostic_output_sink = nothing,
+    initializer = nothing,
 )
+    engine = if initializer === nothing
+        _map_leaves_mutation_engine(action)
+    else
+        _map_leaves_mutation_source_engine("Top::\n $initializer{ $action }\n /x/\n")
+    end
     failure = try
         runtime_parse(
-            _map_leaves_mutation_engine(action),
+            engine,
             "xhello";
             diagnostic_output_sink,
         )
@@ -818,6 +824,21 @@ return(array(tree, result))
             prefix = "tree = [\"🪲\"];$separator" *
                      "tree.map_leaves!() { if(false) { tree.push_back(2) }; "
             failure = _map_leaves_mutation_failure("$(prefix)tree.push_back(2); return(value) }")
+            span = failure.diagnostic.source_span
+            start = length(prefix)
+            @test (span["start"], span["end"]) == (start, start + 4)
+        end
+    end
+
+    @testset "initializer receiver offsets retain authored whitespace" begin
+        for initializer in ("I ", "")
+            prefix = "tree = [\"🪲\"];  \r\n\r\n  tree.map_leaves!() { " *
+                     "if(false) { tree.push_back(2) }; "
+            failure = _map_leaves_mutation_failure(
+                "$(prefix)tree.push_back(2); return(value) }";
+                initializer,
+            )
+            @test failure.diagnostic.code == "receiver_mutation_reentrant"
             span = failure.diagnostic.source_span
             start = length(prefix)
             @test (span["start"], span["end"]) == (start, start + 4)

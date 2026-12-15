@@ -38,9 +38,15 @@ LinkedSpecRuntimeEngine _engineForSource(String source) {
   );
 }
 
-RuntimeInterpreterException _runtimeFailure(String action) {
+RuntimeInterpreterException _runtimeFailure(
+  String action, {
+  String? initializer,
+}) {
+  final engine = initializer == null
+      ? _engineForAction(action)
+      : _engineForSource('Top::\n $initializer{ $action }\n /x/\n');
   try {
-    _engineForAction(action).parse('xhello');
+    engine.parse('xhello');
     fail('action unexpectedly succeeded: $action');
   } on RuntimeInterpreterException catch (error) {
     return error;
@@ -679,6 +685,25 @@ return(array(initial, tree, mapped))
       final failure = _runtimeFailure(
         '${prefix}tree.push_back(2); return(value) }',
       );
+      final span = failure.diagnostic!.sourceSpan!;
+      final start = prefix.runes.length;
+      expect((span['start'], span['end']), (start, start + 4));
+    });
+  }
+
+  for (final (label, initializer) in const [
+    ('explicit', 'I '),
+    ('shorthand', ''),
+  ]) {
+    test('$label initializer receiver offsets retain authored whitespace', () {
+      const prefix =
+          'tree = ["🪲"];  \r\n\r\n  tree.map_leaves!() { '
+          'if(false) { tree.push_back(2) }; ';
+      final failure = _runtimeFailure(
+        '${prefix}tree.push_back(2); return(value) }',
+        initializer: initializer,
+      );
+      expect(failure.diagnostic!.code, 'receiver_mutation_reentrant');
       final span = failure.diagnostic!.sourceSpan!;
       final start = prefix.runes.length;
       expect((span['start'], span['end']), (start, start + 4));

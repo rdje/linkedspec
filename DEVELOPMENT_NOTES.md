@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Compile plain lifecycle bodies at authored coordinates
+
+Plain braced lifecycle declarations share the source-preserving body path
+with braced edges. Both explicit and shorthand initializers report spans
+after CRLF and interior spaces. The attached conditional recurrence has a
+separate repair owner in .58.2.10. See
+docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
+
 ## 2026-12-15 — Compile braced edge interiors from authored text
 
 Dart maps brace boundaries back to physical source lines. Julia uses the

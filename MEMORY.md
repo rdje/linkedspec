@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `1833513ae6307857e86f5efe9af5f60e0f38689c` — clean activation for SESSION-STARTUP-READING.58.2.7.
-- latest_completed_leaf: `SESSION-STARTUP-READING.58.2.7`, subject `SESSION-STARTUP-READING.58.2.7: preserve braced edge source offsets`.
-- active_work_unit: `SESSION-STARTUP-READING.58.2.7` passed focused Dart and Julia braced-edge source checks.
+- activation_commit: `05ff6543f33922d61e2613f48d7d941a30663115` — clean activation for SESSION-STARTUP-READING.58.2.9.
+- latest_completed_leaf: `SESSION-STARTUP-READING.58.2.9`, subject `SESSION-STARTUP-READING.58.2.9: preserve plain lifecycle source offsets`.
+- active_work_unit: `SESSION-STARTUP-READING.58.2.9` passed focused Dart and Julia plain lifecycle source checks.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Start SESSION-STARTUP-READING.58.2.9 and retain authored lifecycle coordinates in Dart and Julia. .58.2.8 owns missing source identities before .58.3. See docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
+- next_action: Start SESSION-STARTUP-READING.58.2.10 and retain authored attached conditional coordinates in Dart and Julia. .58.2.8 owns missing source identities before .58.3. See docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
