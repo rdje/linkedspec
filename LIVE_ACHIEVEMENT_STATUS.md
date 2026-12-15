@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.19.1 guards captured Perl scalar assignments before evaluating the RHS.
+SESSION-STARTUP-READING.19.2 guards deferred Perl push destinations before operand effects and child dispatch.
 
 ## Next Action
 
-SESSION-STARTUP-READING.19.2 owns deferred Perl `push` operand and child-dispatch timing.
+SESSION-STARTUP-READING.58.2.2 owns Perl receiver guard locations in the containing action.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.19.2 — Both deferred Perl push forms guard their actual destination early.
 - SESSION-STARTUP-READING.19.1 — Perl codeblock scalar assignment checks the existing receiver slot first.
 - SESSION-STARTUP-READING.58.2.1 — Generated Rust guard retains typed locations and operand order.
 - SESSION-STARTUP-READING.58.5 — Rust guard locates executed helper and array-end calls.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.19.2 owns deferred Perl `push` operand and child-dispatc
 - SESSION-STARTUP-READING.34.2 — Perl preserves returns after standalone CR comments.
 - SESSION-STARTUP-READING.34.1.5 — Dart and Julia retain named bare selectors through emission and semantic lookup.
 - SESSION-STARTUP-READING.34.1.4 — Tight and spaced comments after bare children preserve dispatch.
-- REPO-HYGIENE.37 — Rust and mixed output cleanup passed its liveness, allocation and CLI checks.
 
 ## History
 

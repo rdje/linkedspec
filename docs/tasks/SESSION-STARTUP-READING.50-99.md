@@ -656,10 +656,10 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.58.2`
   Status: `active`
   Goal: Verify final writes and exact diagnostics through Rust carriers and peer callback routes.
-  Dependencies: .58.1, .58.4, .58.5 and .19.
+  Dependencies: .58.1, .58.4, .58.5, .19.1 and .19.2.
   Children: `.58.2.1`, `.58.2.2`, `.58.2.3`
   Acceptance: Source spans, guard timing and typed failures across carriers. Own peer gaps.
-  Frontier: .19, then .58.2.2.
+  Frontier: .58.2.2.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2.1`
   Status: `done`

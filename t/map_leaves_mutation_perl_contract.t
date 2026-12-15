@@ -130,6 +130,52 @@ SPEC
  }
 };
 
+subtest 'deferred push guards its destination before operands or child dispatch' => sub {
+ for my $case (
+  ['binding push', '{|| push(tree, rhs()) }'],
+  ['child push', '{|| push(Child, tree) }'],
+ ) {
+  my ($label, $source) = @$case;
+  my ($tree, $audit, $child_calls) = ([1], 0, 0);
+  my $rhs = LinkedSpec::ActionIR::AST::parse_action_expr('{|| audit = 1; return(2) }');
+  my $callback = LinkedSpec::ActionIR::AST::parse_action_expr($source);
+  my %bindings = (tree => \$tree, audit => \$audit, rhs => \$rhs);
+  my $context = {descriptor => {spec => {Child => sub { ++$child_calls; return 2 }}}};
+  my $ok = eval {
+   LinkedSpec::BindingRuntime::map_leaves_mutation(\$tree, 1, 'tree', undef, sub {
+    return LinkedSpec::CodeblockRuntime::invoke($callback, [], \%bindings, 'callback', undef, $context);
+   });
+   1;
+  };
+  my $failure = $@;
+  ok(!$ok, "$label rejects the write");
+  if (ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($failure), "$label retains the typed error")) {
+   is($failure->{attempt}, 'push', "$label preserves its diagnostic attempt");
+   is($failure->{binding}, 'tree', "$label identifies its destination");
+  }
+  is($audit, 0, "$label does not evaluate the item");
+  is($child_calls, 0, "$label does not dispatch a child");
+  is_deeply($tree, [1], "$label leaves the receiver unchanged");
+ }
+
+ my ($receiver, $items, $child_calls) = ([1], [0], 0);
+ my %bindings = (Child => \$receiver, items => \$items);
+ my $context = {descriptor => {spec => {Child => sub { ++$child_calls; return 2 }}}};
+ my $callback = LinkedSpec::ActionIR::AST::parse_action_expr('{|| push(Child, items); return(3) }');
+ LinkedSpec::BindingRuntime::map_leaves_mutation(\$receiver, 1, 'Child', undef, sub {
+  return LinkedSpec::CodeblockRuntime::invoke($callback, [], \%bindings, 'callback', undef, $context);
+ });
+ is($child_calls, 1, 'a guarded binding with the child rule spelling permits a push to another slot');
+ is_deeply($items, [0, 2], 'child result appends to the actual destination');
+ is_deeply($receiver, [3], 'the healthy traversal publishes the replacement');
+
+ my $rhs = LinkedSpec::ActionIR::AST::parse_action_expr('{|| items = [4]; return(2) }');
+ $bindings{rhs} = \$rhs;
+ my $rebind = LinkedSpec::ActionIR::AST::parse_action_expr('{|| push(items, rhs()) }');
+ my $appended = LinkedSpec::CodeblockRuntime::invoke($rebind, [], \%bindings, 'rebind');
+ is_deeply($appended, [4, 2], 'ordinary push still reads the destination after the item rebinds it');
+};
+
 subtest 'dedicated receiver-mutation AST and exclusions agree with the neutral contract' => sub {
  for my $case (@{$contract->{valid_syntax_cases}}) {
   my $ast = LinkedSpec::ActionIR::AST::parse_action_expr($case->{source});

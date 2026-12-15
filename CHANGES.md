@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Guard deferred Perl push destinations
+
+A Perl codeblock now rejects `push` to an active `map_leaves!`
+receiver before evaluating the operands or dispatching a child.
+Pushes to other bindings continue to append to the current destination.
+
 ## 2026-12-15 — Guard deferred Perl scalar assignments
 
 A Perl codeblock invoked by `map_leaves!` now rejects a scalar assignment

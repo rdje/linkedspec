@@ -1159,8 +1159,9 @@ write_outer = {|| tree = []; return(2) };
 updated = tree.map_leaves!() { return(write_outer()) };
 ```
 
-A deferred Perl `push` currently checks the receiver after evaluating its
-operands or dispatching a child rule.
+Perl's deferred `push` also checks its destination before evaluating an
+item or invoking a child rule. In `push(Child, items)`, the destination
+is `items`.
 
 Traversal follows the receiver's original root kind and shape. For an array root, this records the callback paths `0`, `1/0`, and `2`; the nested harray at index `2` is one opaque cross-kind leaf:
 

@@ -279,9 +279,14 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: See perl-dynamic-codeblock-receiver-guard-gap.md.
   Commit: `SESSION-STARTUP-READING.19.1: guard deferred Perl assignments`.
 - ID: `SESSION-STARTUP-READING.19.2`
-  Status: `pending`
+  Status: `done`
   Goal: Guard deferred `push` before operands and child dispatch.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Push guard and callable contracts.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact assertions.
+  Verification: See .19.1 card.
+  Commit: `SESSION-STARTUP-READING.19.2: guard deferred Perl push before effects`.
 - ID: `SESSION-STARTUP-READING.20`
   Status: `pending`
   Goal: Remove Unicode-digit truncation and warning-producing scalar numeric coercion.
@@ -987,13 +992,13 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 
 - ID: `SESSION-STARTUP-READING.31`
   Status: `done`
-  Goal: Persist read-only forward reading, confirmed findings, and repair ownership from the canonical wait.
+  Goal: Record findings and owners.
   Verification tier: `focused`
   Focused checks: Recorded Toolbox/native controls and source locations; baseline/current identity and interval
     audits; existing Knowledge reconciliation; memory/doctrine/Knowledge/history checks; final scope/diff review.
   Canonical trigger: `none` — startup tracking only; policy, runtime, public, and infrastructure repairs remain separately owned.
-  Verification: `4e03dea37:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .31, preserves scope, acceptance and checks.
-  Commit: `SESSION-STARTUP-READING.31 - preserve forward reading and own confirmed repairs` — Forward coverage and confirmed findings durably owned; prior canonical success; queued checkpoints remain pending.
+  Verification: `4e03dea37:docs/tasks/SESSION-STARTUP-READING.04-49.md`, .31.
+  Commit: `SESSION-STARTUP-READING.31 - preserve forward reading and own confirmed repairs`.
 
 - ID: `SESSION-STARTUP-READING.32`
   Status: `pending`

@@ -6,7 +6,7 @@ answers:
   - "why does direct receiver assignment fail while a dynamic callback succeeds"
   - "which task owns the CodeblockRuntime receiver-write guard"
 date: 2026-09-06
-status: .19.1 repairs scalar assignment; .19.2 owns deferred push guard timing.
+status: .19.1 and .19.2 repair deferred scalar and push guards. Canonical verification remains with .58.3.
 tags: ["startup-reading","perl","codeblock","mutation"]
 evidence: "SESSION-STARTUP-READING.31 preserves the recorded Toolbox/source controls at reading baseline baeb984e36a94a15951cd23d4c52def5064cdaca. The owning task is SESSION-STARTUP-READING.19. No implementation repair or whole-project signoff is claimed."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/map_leaves_mutation_perl_contract.t t/callable_codeblock_literal_contract.t"
@@ -59,13 +59,21 @@ semantics still apply. The private guard assertions cover the authored span,
 the unchanged receiver, skipped RHS, same-spelling parameter and retry. The
 public Get and standalone emitted tests retain the typed receiver diagnostic.
 
-Deferred `push` already checks the destination before publication, after
-evaluating its operands and any child dispatch. A direct
+At `ee5ceca15`, deferred `push` checked the destination before publication,
+after evaluating its operands and any child dispatch. A direct
 `LinkedSpec::CodeblockRuntime::invoke` inside `BindingRuntime::map_leaves_mutation`
 with `tree` bound to `[1]` and `rhs = {|| audit = 1; return(2) }` rejects
 `{|| push(tree, rhs()) }` with `attempt=push` and `audit=1`. For
 `{|| push(Child, tree) }`, supply an invocation descriptor whose `spec.Child`
 handler increments a counter and returns `2`. It rejects with the same
-attempt after the handler has run once. .19.2 owns both precedence repairs.
-Deferred nested writes already check their binding before evaluating selectors
-and the RHS.
+attempt after the handler has run once.
+
+In .19.2 `CodeblockRuntime::_eval_call` selects the actual destination
+from the typed arguments and caller descriptor before evaluating either
+operand. It checks an existing slot before item evaluation or child dispatch.
+The final publication still resolves and reads the destination after the
+item runs, allowing that item to rebind an ordinary destination. The tests
+check zero effects on both failing routes, allow a child whose spelling
+matches a guarded binding when the actual destination is another slot, and
+retain the post-item snapshot. Deferred nested writes already check their
+binding before evaluating selectors and the RHS.

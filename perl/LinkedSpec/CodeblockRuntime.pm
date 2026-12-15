@@ -478,24 +478,28 @@ sub _eval_call {
   _error('unknown_helper', name => $name)
    unless ref($target) eq 'HASH' && ($target->{kind} // '') eq 'variable';
 
-  # Evaluate operands before taking the publication snapshot. The item may
-  # rebind the target, so the first operand's value is deliberately not reused.
-  _eval_expr($target, $ctx);
-  my $value = _eval_expr($item, $ctx);
   my $target_name = $target->{name};
   my $invocation = $ctx->{invocation};
+  my $handler;
   if (ref($item) eq 'HASH' && ($item->{kind} // '') eq 'variable'
    && ref($invocation->{descriptor}) eq 'HASH') {
    my $entry = $invocation->{descriptor}{spec}{$target_name};
-   my $handler = ref($entry) eq 'CODE' ? $entry
+   $handler = ref($entry) eq 'CODE' ? $entry
     : ref($entry) eq 'HASH' ? $entry->{handler} : undef;
-   if (ref($handler) eq 'CODE') {
-    $value = $handler->(
-     $invocation->{descriptor}, $invocation->{input}, $invocation->{match_info},
-    );
-    $target_name = $item->{name};
-   }
+   $target_name = $item->{name} if ref($handler) eq 'CODE';
   }
+  # In the child form the second operand is the destination. Guard the
+  # existing slot before either operand or the child handler can run.
+  my $guarded_binding = defined($target_name) ? $ctx->{bindings}{$target_name} : undef;
+  LinkedSpec::BindingRuntime::assert_receiver_writable(
+   $guarded_binding, $target_name, 'push', $node->{source_span},
+  ) if _is_scalar_binding_ref($guarded_binding);
+
+  # The item may rebind the destination. Take the snapshot after evaluation.
+  _eval_expr($target, $ctx);
+  my $value = _eval_expr($item, $ctx);
+  $value = $handler->($invocation->{descriptor}, $invocation->{input}, $invocation->{match_info})
+   if ref($handler) eq 'CODE';
   my $binding = _binding_ref($ctx, $target_name);
   LinkedSpec::BindingRuntime::assert_receiver_writable(
    $binding, $target_name, 'push', $node->{source_span},
