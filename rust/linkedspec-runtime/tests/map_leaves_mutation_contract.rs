@@ -8,7 +8,8 @@ use linkedspec_core::validation::validate;
 use linkedspec_runtime::engine::{Engine, ExecutionOptions};
 use linkedspec_runtime::source_emitter::{
     GENERATED_SOURCE_CONTRACT, GeneratedPlanRow, GeneratedSourceCode, GeneratedSourceStage,
-    emit_rust_source_v2, execute_generated_parser_v2, validate_generated_parser_plan_v2,
+    classify_generated_rule_family, emit_rust_source_v2, execute_generated_parser_v2,
+    validate_generated_parser_plan_v2,
 };
 use linkedspec_runtime::spec_parser::parse_spec_with_user_functions;
 use serde_json::{Value, json};
@@ -59,10 +60,13 @@ fn execute_action(action: &str) -> Result<Value, String> {
 }
 
 fn diagnostic(error: &str) -> Value {
-    let payload = error
-        .strip_prefix("user function '")
-        .and_then(|rest| rest.split_once(": ").map(|(_, payload)| payload))
-        .unwrap_or(error);
+    let mut payload = error;
+    while payload.starts_with("user function '") || payload.starts_with("codeblock '") {
+        let (_, inner) = payload
+            .split_once("': ")
+            .expect("callable diagnostic prefix");
+        payload = inner;
+    }
     serde_json::from_str(payload)
         .unwrap_or_else(|_| panic!("expected structured map_leaves! diagnostic: {error}"))
 }
@@ -569,6 +573,7 @@ fn receiver_validation_and_every_authored_reentrant_write_are_typed() {
         assert_eq!(payload["operation"], "map_leaves_mutation");
         assert_eq!(payload["binding"], "tree");
         assert_eq!(payload["method"], "map_leaves");
+        assert_eq!(payload["source_span"]["source_id"], "action:Top");
         if let Some(actual_kind) = actual_kind {
             assert_eq!(payload["actual_kind"], actual_kind);
             assert_eq!(payload["expected_kinds"], json!(["harray", "array"]));
@@ -660,7 +665,7 @@ fn receiver_write_spans_follow_the_executed_assignment() {
             assert_eq!(payload["attempt"], attempt, "{carrier}: {action}");
             assert_eq!(
                 payload["source_span"],
-                json!({"start": start, "end": start + 4, "unit": "unicode_scalar", "provenance": "authored"}),
+                json!({"start": start, "end": start + 4, "unit": "unicode_scalar", "provenance": "authored", "source_id": "action:Top"}),
                 "{carrier}: {action}"
             );
         }
@@ -709,9 +714,95 @@ fn receiver_write_spans_follow_the_executed_mutating_call() {
             assert_eq!(payload["binding"], "tree", "{carrier}: {action}");
             assert_eq!(
                 payload["source_span"],
-                json!({"start": start, "end": start + width, "unit": "unicode_scalar", "provenance": "authored"}),
+                json!({"start": start, "end": start + width, "unit": "unicode_scalar", "provenance": "authored", "source_id": "action:Top"}),
                 "{carrier}: {action}"
             );
+        }
+    }
+}
+
+#[test]
+fn receiver_write_spans_follow_the_authored_codeblock_definition() {
+    let literal = "{|| tree = []; return(2) }";
+    let effect = "return(tree.map_leaves!() { return(cb()) })";
+    let definition = format!("pad = '🪲'; return({literal})");
+    let stash = "\nfn stash(n, callback: codeblock) {return(callback)}\n";
+    for (action, definitions, source_id, start) in [
+        (
+            format!("tree = [1]; cb = {literal}; decoy = {literal}; {effect}"),
+            String::new(),
+            "action:Top",
+            21,
+        ),
+        (
+            format!("tree = [1]; cb = copy(call(Make)); decoy = {literal}; {effect}"),
+            format!("\nMake::\n I {{{definition}}}\n"),
+            "action:Make",
+            22,
+        ),
+        (
+            format!("tree = [1]; cb = copy(make()); decoy = {literal}; {effect}"),
+            format!("\nfn make() {{{definition}}}\n"),
+            "function:make",
+            22,
+        ),
+        (
+            format!("tree = ['🪲']; cb = stash(0) {{ tree = []; return(2) }}; {effect}"),
+            stash.to_owned(),
+            "action:Top",
+            30,
+        ),
+        (
+            format!("tree = ['🪲']; cb = stash(0, {{ tree = []; return(2) }}); {effect}"),
+            stash.to_owned(),
+            "action:Top",
+            30,
+        ),
+    ] {
+        let source = spec_for_action(&action) + &definitions;
+        let parsed = parse_spec_with_user_functions(&source).expect("parse guard fixture");
+        let restored: SpecFile = serde_json::from_slice(&serde_json::to_vec(&parsed).unwrap())
+            .expect("restore authored guard fixture");
+        for spec in [parsed, restored] {
+            validate(&spec).unwrap();
+            let compiled = compile(&spec).unwrap();
+            let error = Engine::new(compiled.clone())
+                .execute_value("xhello", &ExecutionOptions::new())
+                .expect_err("guarded codeblock write");
+            assert!(
+                error.contains("receiver_mutation_reentrant"),
+                "{action}: {error}"
+            );
+            let payload = diagnostic(&error);
+            assert_eq!(payload["code"], "receiver_mutation_reentrant", "{action}");
+            assert_eq!(
+                payload["source_span"],
+                json!({
+                    "start": start, "end": start + 4, "unit": "unicode_scalar",
+                    "provenance": "authored", "source_id": source_id,
+                }),
+                "{action}"
+            );
+            let mut plan = TOP_DONE_PLAN.to_vec();
+            if let Some(rule) = compiled.find("Make") {
+                plan.push(GeneratedPlanRow {
+                    label: "Make",
+                    family: classify_generated_rule_family(rule).contract_name(),
+                });
+            }
+            let generated = execute_generated_parser_v2(
+                &serde_json::to_string(&compiled).unwrap(),
+                &plan,
+                "xhello",
+                "codeblock-origin.spec",
+                GENERATED_SOURCE_CONTRACT,
+            )
+            .expect_err("guarded generated codeblock write");
+            assert_eq!(
+                generated.code,
+                GeneratedSourceCode::GeneratedExecutionFailed
+            );
+            assert_eq!(diagnostic(generated.detail.as_deref().unwrap()), payload);
         }
     }
 }
@@ -756,7 +847,7 @@ fn guarded_write_diagnostics_survive_generated_execution() {
         let start = before_write.chars().count();
         let expected_span = json!({
             "start": start, "end": start + highlighted.chars().count(),
-            "unit": "unicode_scalar", "provenance": "authored"
+            "unit": "unicode_scalar", "provenance": "authored", "source_id": "action:Top"
         });
         let error = execute_generated_parser_v2(
             &compiled_json,

@@ -1192,13 +1192,14 @@ tree = [1]; return(Top, tree.map_leaves!() { tree = 2 });
 In the Dart, Julia, and Lua in-process parsers, a receiver diagnostic names the action
 or function that defined the codeblock. On this action, the span is `[21, 25)` in `action:Top`,
 at `tree` inside `cb`. The later identical literal has its own location.
+Rust's runtime and generated parser error details carry the same source ID and span.
 
 ```text
 tree = [1]; cb = {|| tree = []; return(2) }; decoy = {|| tree = []; return(2) }; return(tree.map_leaves!() { return(cb()) })
 ```
 
-The definition travels with copies. For example, a copied block returned
-by the `Make` rule still has source `action:Make` when called from `Top`.
+The definition travels with copies. For example, `cb = copy(call(Make))`
+keeps source `action:Make` when you invoke `cb()` from `Top`.
 A block defined by `fn make()` has source `function:make`, with offsets
 counted from the function body.
 

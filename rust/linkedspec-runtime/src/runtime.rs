@@ -314,6 +314,8 @@ pub struct RuntimeContext {
     /// All callback invocations remain active for diagnostics. Bound names and
     /// inert callback records identify cycles; helper labels alone do not.
     codeblocks_active: Vec<ActiveCodeblockInvocation>,
+    /// Lexical action, function, or callback scopes. A detached callback has no source ID.
+    authored_source_ids: Vec<Option<String>>,
     /// Scoped child return overrides for action-edge blocks. Perl lowers
     /// `call(child)` inside `-> child { ... }` to the already-dispatched edge
     /// match; this stack lets Rust expose that same value without re-searching.
@@ -483,6 +485,7 @@ impl RuntimeContext {
             recursion_active: std::collections::HashSet::new(),
             user_functions_active: Vec::new(),
             codeblocks_active: Vec::new(),
+            authored_source_ids: Vec::new(),
             action_edge_call_results: Vec::new(),
             declaration_scopes: Vec::new(),
             declaration_scope_suppression_depth: 0,
@@ -2401,6 +2404,8 @@ impl RuntimeContext {
     pub(crate) fn enter_rule_variable_scope(&mut self, label: &str) {
         self.declaration_scopes
             .push(std::collections::HashMap::new());
+        self.authored_source_ids
+            .push(Some(format!("action:{label}")));
         // The rule's implicit accumulator is fresh on every invocation. The
         // existing declaration frame restores any caller binding on exit.
         self.declare_array(label);
@@ -2410,6 +2415,7 @@ impl RuntimeContext {
         let Some(scope) = self.declaration_scopes.pop() else {
             return;
         };
+        self.authored_source_ids.pop();
         for (name, snapshot) in scope {
             match snapshot.scalar {
                 Some(value) => {
@@ -2561,6 +2567,10 @@ impl RuntimeContext {
         !self.user_functions_active.is_empty()
     }
 
+    pub(crate) fn authored_source_id(&self) -> Option<&str> {
+        self.authored_source_ids.last().and_then(Option::as_deref)
+    }
+
     pub(crate) fn enter_user_function(&mut self, name: &str) -> bool {
         if self
             .user_functions_active
@@ -2570,6 +2580,8 @@ impl RuntimeContext {
             return false;
         }
         self.user_functions_active.push(name.to_string());
+        self.authored_source_ids
+            .push(Some(format!("function:{name}")));
         true
     }
 
@@ -2580,6 +2592,7 @@ impl RuntimeContext {
             .rposition(|active| active == name)
         {
             self.user_functions_active.remove(index);
+            self.authored_source_ids.pop();
         }
     }
 
@@ -2608,11 +2621,15 @@ impl RuntimeContext {
             binding_name: binding_name.map(str::to_string),
             value: value.clone(),
         });
+        self.authored_source_ids
+            .push(value.source_id().map(str::to_owned));
         Ok(())
     }
 
     pub(crate) fn exit_codeblock(&mut self) {
-        self.codeblocks_active.pop();
+        if self.codeblocks_active.pop().is_some() {
+            self.authored_source_ids.pop();
+        }
     }
 
     pub(crate) fn has_active_codeblock(&self) -> bool {

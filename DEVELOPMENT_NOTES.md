@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Keep Rust codeblock origins across runtime copies
+
+Rust scopes the receiver source ID to the active authored definition.
+The codeblock value retains that ID through cloning. The focused probe
+also exposed the single-argument `copy` fallback to an empty array for a
+codeblock. The existing direct-copy path now handles that value kind.
+The shared guard card records native and generated checks.
+
 ## 2026-12-15 — Keep Lua codeblock origins across runtime copies
 
 Lua uses a weak identity association for source IDs on runtime codeblocks.

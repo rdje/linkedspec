@@ -52,7 +52,7 @@ docs/knowledge/rust-edge-semantics-bug.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6bb996
 docs/knowledge/rust-emitted-cargo-manifest-path-portability-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	33c2db3450586b0301770f2e11ae6271c0f5c6551b5c10829f695dfef0c831b5
 docs/knowledge/rust-emptiness-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	17ca9172c5fd175cb12b7260f4e194080b6aaf4e6fefe2cc8202ea958993f489
 docs/knowledge/rust-entry-match-separation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	40d74b482b10958a44b786dd139f82bb48d2dd1ed3cffeda738f422c02c18a6f
-docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md	SESSION-STARTUP-READING.58.2.8.3	7a9319ca48c9b8b06e9d4a68ca57b9f6a08b29e106bde0c4398081fd694825cc
+docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md	SESSION-STARTUP-READING.58.2.8.4	098820576cd53789e83eebd5113410b459531b71b560568e3ece8571f24d6781
 docs/knowledge/rust-format-owned-packages.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	55e942b0b0d18e93f78c5b5d6a3bcdc38d52fbf8b5a209e38523fdabb7c897bd
 docs/knowledge/rust-free-default-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	285add86a44420c68ce5993f3881f255ce60a7b4ebe0a3818ba64c6107ff9ac9
 docs/knowledge/rust-free-string-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ca99b27a80d4f845051425815bdc33fb92b73c9079ba89d1946f11cdb91fccec

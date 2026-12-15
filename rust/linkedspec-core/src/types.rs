@@ -31,18 +31,39 @@ impl ParseMode {
 // ── Runtime value types (shared between core and runtime) ──
 
 /// An inert callable-codeblock record carried as runtime data.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct CodeblockValue {
     literal: CallableCodeblock,
+    source_id: Option<String>,
 }
 
 impl CodeblockValue {
     pub fn new(literal: CallableCodeblock) -> Self {
-        Self { literal }
+        Self {
+            literal,
+            source_id: None,
+        }
     }
 
     pub fn literal(&self) -> &CallableCodeblock {
         &self.literal
+    }
+
+    /// Attach the defining action or function for diagnostics during execution.
+    pub fn with_source_id(mut self, source_id: Option<String>) -> Self {
+        self.source_id = source_id;
+        self
+    }
+
+    pub fn source_id(&self) -> Option<&str> {
+        self.source_id.as_deref()
+    }
+}
+
+impl PartialEq for CodeblockValue {
+    fn eq(&self, other: &Self) -> bool {
+        // Equality follows the authored value record.
+        self.literal == other.literal
     }
 }
 

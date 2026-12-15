@@ -14,6 +14,7 @@ answers:
   - "why do Dart and Julia receiver spans drift after CRLF"
   - "how does Julia retain the defining receiver span of identical codeblocks"
   - "why did Lua receiver spans restart in contextual codeblocks returned by a function"
+  - "why did Rust copy turn a codeblock returned by a rule into an empty array"
 date: 2026-12-15
 status: .58.2.1 verifies generated Rust. .58.2.2/.58.2.4/.58.2.5 repair Perl offsets. .58.2.3/.58.2.7/.58.2.9/.58.2.10 repair Dart and Julia braced body offsets. .58.2.8 and .58.3 remain open.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
@@ -210,7 +211,18 @@ and `[30,34)` on both ABIs, including after spec restoration. The runner
 `bash tools/run_lua_project_data.sh` runs the map-leaves mutation and
 callable-codeblock test files with `puc` or `luajit`. For PUC 5.4.8 select
 the repo-local binary with `LINKEDSPEC_LUA_CMD` and its `pkgconfig`
-directory with `PKG_CONFIG_PATH`. .58.2.8.4 owns the Rust typed diagnostic.
+directory with `PKG_CONFIG_PATH`.
+
+.58.2.8.4 adds Rust `source_id` for missing, wrong-kind and guarded
+receivers. Rule entries, functions and invoked codeblocks establish their
+own diagnostic scope. The Rust runtime codeblock value carries its defining
+ID through copies while its JSON and equality use the authored record.
+The same-rule literal previously gave `[21,25)` without the ID. The rule
+fixture also exposed `copy(call(Make))` falling into the aggregate-target
+fallback and producing an empty array. Calling that result gave
+`value_not_callable`. A single-argument `copy` now clones the codeblock
+value. The native, restored and generated-plan fixtures cover the defining
+action or function, including `copy(make())`, and exact Unicode-scalar spans.
 
 Restored Dart execution through `executeGeneratedWithPlan` retains
 `action:Make` and `[22,26)`. A fresh emitted Dart module's public

@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.58.2.8.3 retains Lua codeblock source IDs and contextual argument offsets on both ABIs.
+SESSION-STARTUP-READING.58.2.8.4 retains Rust codeblock source IDs and keeps `copy` callable.
 
 ## Next Action
 
-SESSION-STARTUP-READING.58.2.8.4 adds defining source identities to Rust typed receiver diagnostics.
+SESSION-STARTUP-READING.58.2.8.5 checks and repairs typed receiver failures through emitted parser entry points.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.58.2.8.4 — Rust codeblock copies retain their defining source and span.
 - SESSION-STARTUP-READING.58.2.8.3 — Lua codeblock copies retain their defining source and span.
 - SESSION-STARTUP-READING.58.2.8.2 — Julia codeblock receiver diagnostics point to their actual definition.
 - SESSION-STARTUP-READING.58.2.8.1 — Dart codeblock receiver diagnostics point to their actual definition.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.58.2.8.4 adds defining source identities to Rust typed r
 - SESSION-STARTUP-READING.19.1 — Perl codeblock scalar assignment checks the existing receiver slot first.
 - SESSION-STARTUP-READING.58.2.1 — Generated Rust guard retains typed locations and operand order.
 - SESSION-STARTUP-READING.58.5 — Rust guard locates executed helper and array-end calls.
-- SESSION-STARTUP-READING.58.4 — Rust guard reports the executed scalar assignment or append.
 
 ## History
 

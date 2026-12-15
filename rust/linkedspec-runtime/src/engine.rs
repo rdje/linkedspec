@@ -622,17 +622,21 @@ enum ReceiverMutationFailure {
 struct ReceiverMutationError {
     binding: String,
     source_span: ExpressionSpan,
+    source_id: Option<String>,
     failure: ReceiverMutationFailure,
 }
 
 impl ReceiverMutationError {
     fn payload(&self) -> Value {
-        let source_span = json!({
+        let mut source_span = json!({
             "start": self.source_span.start,
             "end": self.source_span.end,
             "unit": "unicode_scalar",
             "provenance": "authored",
         });
+        if let Some(source_id) = &self.source_id {
+            source_span["source_id"] = json!(source_id);
+        }
         match &self.failure {
             ReceiverMutationFailure::Missing => json!({
                 "code": "map_leaves_mutation_receiver_missing",
@@ -6073,6 +6077,7 @@ impl Engine {
             source_span: explicit_span
                 .or(site_span)
                 .unwrap_or(ExpressionSpan { start: 0, end: 0 }),
+            source_id: ctx.authored_source_id().map(str::to_owned),
             failure: ReceiverMutationFailure::Reentrant { attempt },
         }
         .to_string())
@@ -6484,7 +6489,8 @@ impl Engine {
             )),
             Expr::CodeblockArgument(literal) | Expr::CodeblockLiteral(literal) => {
                 Ok(RuntimeValue::Codeblock(
-                    linkedspec_core::types::CodeblockValue::new(literal.clone()),
+                    CodeblockValue::new(literal.clone())
+                        .with_source_id(ctx.authored_source_id().map(str::to_owned)),
                 ))
             }
             Expr::StringLiteral { value } => Ok(RuntimeValue::Scalar(value.clone())),
@@ -7629,6 +7635,7 @@ impl Engine {
             return Err(ReceiverMutationError {
                 binding: receiver.name.clone(),
                 source_span: receiver.source_span,
+                source_id: ctx.authored_source_id().map(str::to_owned),
                 failure: ReceiverMutationFailure::Missing,
             }
             .to_string());
@@ -7640,6 +7647,7 @@ impl Engine {
             return Err(ReceiverMutationError {
                 binding: receiver.name.clone(),
                 source_span: receiver.source_span,
+                source_id: ctx.authored_source_id().map(str::to_owned),
                 failure: ReceiverMutationFailure::KindMismatch {
                     actual_kind: Self::receiver_mutation_value_kind(&snapshot),
                 },
@@ -7657,6 +7665,7 @@ impl Engine {
             return Err(ReceiverMutationError {
                 binding: receiver.name.clone(),
                 source_span: receiver.source_span,
+                source_id: ctx.authored_source_id().map(str::to_owned),
                 failure: ReceiverMutationFailure::Reentrant {
                     attempt: "map_leaves!".to_string(),
                 },
@@ -10791,6 +10800,7 @@ impl Engine {
                         RuntimeValue::Bool(_)
                         | RuntimeValue::Number(_)
                         | RuntimeValue::Scalar(_)
+                        | RuntimeValue::Codeblock(_)
                         | RuntimeValue::Undef
                             if args.len() == 1 =>
                         {

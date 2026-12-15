@@ -709,7 +709,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Reconcile receiver-diagnostic source identities across backends.
   Dependencies: .58.2.10.
   Children: `.58.2.8.1`, `.58.2.8.2`, `.58.2.8.3`, `.58.2.8.4`, `.58.2.8.5`
-  Frontier: .58.2.8.4.
+  Frontier: .58.2.8.5.
   Acceptance: Verify defining action/function origins before .58.3. See .58.2.1 card.
 - ID: `SESSION-STARTUP-READING.58.2.8.1`
   Status: `done`
@@ -742,9 +742,16 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: RED then both ABIs PASS. See .58.2.1 card.
   Commit: `SESSION-STARTUP-READING.58.2.8.3: retain Lua receiver source origins`.
 - ID: `SESSION-STARTUP-READING.58.2.8.4`
-  Status: `pending`
+  Status: `done`
   Goal: Include defining Rust receiver origins in its typed failure payloads.
   Acceptance: Compare native and generated spans to the neutral fields and authoring route.
+  Defect: `copy(call(Make))` stores an empty array when `Make` returns a codeblock. The callable-origin regression reproduces `value_not_callable`.
+  Verification tier: `focused`
+  Focused checks: Native, restored, plan, emitted, callable, book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact origins and spans.
+  Verification: RED then 14 Rust tests PASS. See .58.2.1 card.
+  Commit: `SESSION-STARTUP-READING.58.2.8.4: retain Rust receiver source origins`.
 - ID: `SESSION-STARTUP-READING.58.2.8.5`
   Status: `pending`
   Goal: Retain typed receiver diagnostics through the emitted Dart wrapper.
@@ -938,14 +945,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     do not silently widen that signature or conflate coalesce with coalesce_nonempty.
   Verification: PASS October26 locked/offline coalesce_lazy_values and direct selected_value_receivers tests after actual value/order and skipped-typed-error RED. Public Perl Get agrees with the shared fixture. Native/restored/generated-plan execution, compilation/rustfmt/book and fast continuity guards pass; broader62.3/.62.4 remains deferred.
   Aggregate decision: Select by RuntimeValue definedness, matching public Perl aggregate controls; retain the public scalar signature and describe aggregate cases as compatibility observations, not new general aggregate admission.
-  Setup correction: Initial num_div(1,0) control intentionally returns undef under the numeric contract, not an execution error. Replace it with a demonstrated nested_write_kind_conflict; the needed error control passes before asserting that an unneeded error is skipped. The initial bad error assertion is not product RED.
-  Acceptance Checklist:
-  - [x] REPRODUCE / ISSUE: Public authored fixture returns late text instead of defined empty text and order AXBCXXXX instead of ABC before repair; Perl Get confirms expected values. A needed typed-write conflict still fails, while an unneeded conflict wrongly executes before repair.
-  - [x] ROOT CAUSE (WHY + WHERE): Expr::Call's lazy selector omits coalesce, so normal eager collection runs every operand. Engine::call_helper's coalesce arm also excludes empty text via to_str instead of testing definedness alone.
-  - [x] FIX: Route ordinary coalesce to call_helper_lazy, evaluating each operand once until the first defined value. Keep needed errors and existing arity checks; use definedness in the evaluated-value arm too. Nonempty and receiver short-circuit work stays62.2-owned.
-  - [x] ADDRESSED (verified): Authored native/restored/generated-plan coalesce_lazy_values test PASS for empty/undef/zero/false, selected/nested/all-undef values, exact order and skipped versus needed runtime errors after actual RED.
-  - [x] NO REGRESSION: Direct selected_value_receivers test and first-party rustfmt PASS; public Perl fixture agrees, including bounded aggregate compatibility controls. No full crate suite or broad backend proof.
-  - [x] LOCKSTEP: Public examples, canonical coalesce fact/map, indexed/current task frontier and live handoff agree; book and fast continuity/history/diff guards pass before landing. Historical observations remain dated.
+  Exact setup correction and acceptance checklist: `791a1f093:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .62.1.
   Commit: `SESSION-STARTUP-READING.62.1 - lazily select Rust first-defined values`.
 - ID: `SESSION-STARTUP-READING.62.2`
   Status: `active` / bounded implementations complete; broad admission remains62.3/.62.4

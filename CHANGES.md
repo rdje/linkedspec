@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Locate guarded Rust writes in their codeblock definition
+
+Rust receiver diagnostics carry the defining action or function through
+native and generated execution. `copy` preserves a callable codeblock
+and its definition when a rule or function returns it.
+
 ## 2026-12-15 — Locate guarded Lua writes in their codeblock definition
 
 Lua receiver diagnostics identify the defining action or function. Contextual
