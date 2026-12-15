@@ -105,10 +105,12 @@ local function copy_value(value, active)
       if copied.kind ~= "codeblock_literal" then
         fail("runtime callable-codeblock source no longer parses as a literal")
       end
-      return copied
+    elseif copied.kind ~= "block_value" then
+      fail("runtime codeblock source no longer parses as a codeblock")
+    elseif value.kind == "codeblock_argument" then
+      copied = action_ast.contextual_codeblock_argument(copied)
     end
-    if copied.kind ~= "block_value" then fail("runtime codeblock source no longer parses as a codeblock") end
-    return value.kind == "codeblock_argument" and action_ast.contextual_codeblock_argument(copied) or copied
+    return action_ast.set_codeblock_source_id(copied, action_ast.codeblock_source_id(value))
   end
   local kind = json.kind(value)
   if kind ~= "array" and kind ~= "harray" then return value end
@@ -550,16 +552,17 @@ function typed_source.receiver_mutation.guard(ctx, name)
   return ctx.active_receiver_mutations[identity]
 end
 
+function typed_source.receiver_mutation.source_span(ctx, source_span)
+  local span = callable_codeblock.nested_write.source_span(source_span)
+  span.source_id = ctx.authored_source_id
+  return span
+end
+
 function typed_source.receiver_mutation.reject_write(engine, ctx, name, attempt, source_span)
   local guard = typed_source.receiver_mutation.guard(ctx, name)
   if guard == nil then return end
   local message = "cannot write active map_leaves! receiver binding '" .. name .. "' from its callback"
-  local authored_span = json.harray({
-    start = source_span.start,
-    ["end"] = source_span["end"],
-    unit = "unicode_scalar",
-    provenance = "authored",
-  })
+  local authored_span = typed_source.receiver_mutation.source_span(ctx, source_span)
   fail(message, {
     code = "receiver_mutation_reentrant",
     stage = "runtime_execution",
@@ -1416,7 +1419,7 @@ local function evaluate_final_codeblock(
 )
   local value
   if block_expr.kind == "block_value" or block_expr.kind == "codeblock_argument" then
-    value = copy_value(block_expr)
+    value = action_ast.set_codeblock_source_id(copy_value(block_expr), ctx.authored_source_id)
   else
     value = evaluate_expr(engine, block_expr, ctx, accumulator, edge_state)
   end
@@ -3131,11 +3134,14 @@ function callable_codeblock.execute_values(
     binding_name = active_name,
     record = record,
   }
+  local saved_authored_source_id = ctx.authored_source_id
+  ctx.authored_source_id = action_ast.codeblock_source_id(value)
   local executed, result = pcall(function()
     return runtime_scoped_binding.run_frame(ctx, bindings, copy_value, function()
       return evaluate_block_value(engine, body, ctx, json.array(), nil)
     end)
   end)
+  ctx.authored_source_id = saved_authored_source_id
   ctx.active_codeblocks[#ctx.active_codeblocks] = nil
   if not executed then error(result, 0) end
   return copy_value(result)
@@ -4769,7 +4775,7 @@ function typed_source.receiver_mutation.evaluate_chain(engine, expr, ctx, accumu
     typed_source.receiver_mutation.failure(engine, ctx, message, {
       code = "map_leaves_mutation_receiver_missing",
       binding = name,
-      source_span = callable_codeblock.nested_write.source_span(receiver.source_span),
+      source_span = typed_source.receiver_mutation.source_span(ctx, receiver.source_span),
     })
   end
 
@@ -4784,7 +4790,7 @@ function typed_source.receiver_mutation.evaluate_chain(engine, expr, ctx, accumu
       binding = name,
       expected_kinds = json.array({ "harray", "array" }),
       actual_kind = actual_kind,
-      source_span = callable_codeblock.nested_write.source_span(receiver.source_span),
+      source_span = typed_source.receiver_mutation.source_span(ctx, receiver.source_span),
     })
   end
 
@@ -4843,7 +4849,9 @@ evaluate_expr = function(engine, expr, ctx, accumulator, edge_state)
   if kind == "block_value" then
     return evaluate_block_value(engine, expr.block, ctx, accumulator, edge_state)
   end
-  if kind == "codeblock_argument" or kind == "codeblock_literal" then return copy_value(expr) end
+  if kind == "codeblock_argument" or kind == "codeblock_literal" then
+    return action_ast.set_codeblock_source_id(copy_value(expr), ctx.authored_source_id)
+  end
   if kind == "array_literal" then
     local result = json.array()
     for _, item in ipairs(expr.items) do
@@ -5861,6 +5869,7 @@ execute_user_function = function(engine, expr, ctx, accumulator, edge_state)
   local saved_harrays = ctx.harrays
   local saved_binding_identities = ctx.binding_identities
   local saved_active_user_functions = ctx.active_user_functions
+  local saved_authored_source_id = ctx.authored_source_id
   ctx.variables = frame_or_error.variables
   ctx.arrays = frame_or_error.arrays
   ctx.harrays = frame_or_error.harrays
@@ -5870,6 +5879,7 @@ execute_user_function = function(engine, expr, ctx, accumulator, edge_state)
     frame_or_error.harrays
   )
   ctx.active_user_functions = frame_or_error.active_path
+  ctx.authored_source_id = "function:" .. expr.name
 
   local executed, value_or_error = pcall(
     evaluate_block_value,
@@ -5884,6 +5894,7 @@ execute_user_function = function(engine, expr, ctx, accumulator, edge_state)
   ctx.harrays = saved_harrays
   ctx.binding_identities = saved_binding_identities
   ctx.active_user_functions = saved_active_user_functions
+  ctx.authored_source_id = saved_authored_source_id
 
   if not executed then
     if getmetatable(value_or_error) == ERROR_MT then
@@ -6480,6 +6491,8 @@ execute_rule = function(engine, label, entry_index, ctx, entry_slot)
   end
   ctx.accumulator_stack[#ctx.accumulator_stack + 1] = { label = label, values = accumulator }
   local trace_scope
+  local saved_authored_source_id = ctx.authored_source_id
+  ctx.authored_source_id = "action:" .. label
   local ok, result_or_flow = pcall(function()
     trace_scope = runtime_trace_scope(
       ctx,
@@ -6685,6 +6698,7 @@ execute_rule = function(engine, label, entry_index, ctx, entry_slot)
     end
     return rule_result(count > 0, value)
   end)
+  ctx.authored_source_id = saved_authored_source_id
   local recognition_result
   local recognition_terminal_error
   if ok then

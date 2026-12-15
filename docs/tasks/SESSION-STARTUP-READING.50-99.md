@@ -709,7 +709,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Reconcile receiver-diagnostic source identities across backends.
   Dependencies: .58.2.10.
   Children: `.58.2.8.1`, `.58.2.8.2`, `.58.2.8.3`, `.58.2.8.4`, `.58.2.8.5`
-  Frontier: .58.2.8.3.
+  Frontier: .58.2.8.4.
   Acceptance: Verify defining action/function origins before .58.3. See .58.2.1 card.
 - ID: `SESSION-STARTUP-READING.58.2.8.1`
   Status: `done`
@@ -732,9 +732,15 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: RED then Julia1163 PASS. See .58.2.1 card.
   Commit: `SESSION-STARTUP-READING.58.2.8.2: retain Julia receiver source origins`.
 - ID: `SESSION-STARTUP-READING.58.2.8.3`
-  Status: `pending`
+  Status: `done`
   Goal: Include defining Lua receiver origins on both supported ABIs.
   Acceptance: Verify typed copy and invocation provenance through normal entrypoints.
+  Verification tier: `focused`
+  Focused checks: PUC/JIT native, restored, callable, context, book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact origins and spans.
+  Verification: RED then both ABIs PASS. See .58.2.1 card.
+  Commit: `SESSION-STARTUP-READING.58.2.8.3: retain Lua receiver source origins`.
 - ID: `SESSION-STARTUP-READING.58.2.8.4`
   Status: `pending`
   Goal: Include defining Rust receiver origins in its typed failure payloads.

@@ -13,6 +13,7 @@ answers:
   - "where do Dart and Julia locate guarded array-end writes"
   - "why do Dart and Julia receiver spans drift after CRLF"
   - "how does Julia retain the defining receiver span of identical codeblocks"
+  - "why did Lua receiver spans restart in contextual codeblocks returned by a function"
 date: 2026-12-15
 status: .58.2.1 verifies generated Rust. .58.2.2/.58.2.4/.58.2.5 repair Perl offsets. .58.2.3/.58.2.7/.58.2.9/.58.2.10 repair Dart and Julia braced body offsets. .58.2.8 and .58.3 remain open.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
@@ -198,8 +199,18 @@ bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history
 
 Repository-local PUC Lua 5.4.8 and LuaJIT report the actual
 `[21,25)` for the first literal and `[22,26)` for the cross-rule and
-function examples. Both omit the source identity. .58.2.8.3 owns that
-projection, and .58.2.8.4 owns the Rust typed diagnostic.
+function examples. Before .58.2.8.3 both omitted the source identity.
+Function binding also reparsed contextual argument copies at offset zero.
+`tree = ["🪲"]; cb = stash(0) { tree = []; return(2) };` followed by the
+guarded invocation reported `[2,6)` for the inner write. The parenthesized
+spelling did too. Both production copy paths now retain provenance with the
+typed value, using a weak identity association. The registry parses copies
+from the original scalar offset. The two forms now report `action:Top`
+and `[30,34)` on both ABIs, including after spec restoration. The runner
+`bash tools/run_lua_project_data.sh` runs the map-leaves mutation and
+callable-codeblock test files with `puc` or `luajit`. For PUC 5.4.8 select
+the repo-local binary with `LINKEDSPEC_LUA_CMD` and its `pkgconfig`
+directory with `PKG_CONFIG_PATH`. .58.2.8.4 owns the Rust typed diagnostic.
 
 Restored Dart execution through `executeGeneratedWithPlan` retains
 `action:Make` and `[22,26)`. A fresh emitted Dart module's public

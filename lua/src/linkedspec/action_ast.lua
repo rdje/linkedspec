@@ -3,6 +3,8 @@ local json = require("linkedspec.json")
 local M = {}
 
 local NODE_MTS = {}
+-- Runtime origins follow individual codeblock values without entering the AST projection.
+local CODEBLOCK_SOURCE_IDS = setmetatable({}, { __mode = "k" })
 
 local function metatable_for(node_type)
   local metatable = NODE_MTS[node_type]
@@ -178,6 +180,15 @@ function M.contextual_codeblock_argument(block_value)
     body_span = block_value.block.source_span,
     block = block_value.block,
   })
+end
+
+function M.codeblock_source_id(value)
+  return CODEBLOCK_SOURCE_IDS[value]
+end
+
+function M.set_codeblock_source_id(value, source_id)
+  CODEBLOCK_SOURCE_IDS[value] = source_id
+  return value
 end
 
 function M.fluent_call(method, args, source, source_span, fields)

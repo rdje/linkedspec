@@ -76,19 +76,17 @@ local function clone_runtime_value(value, active)
   if action_ast.node_type(value) == "ActionExpr" and
       (value.kind == "block_value" or value.kind == "codeblock_argument" or
         value.kind == "codeblock_literal") then
-    local copied = value.kind == "codeblock_literal" and
-      action_parser.parse_action_expression_at(value.source, value.source_span.start) or
-      action_parser.parse_action_expression(value.source)
+    local copied = action_parser.parse_action_expression_at(value.source, value.source_span.start)
     if value.kind == "codeblock_literal" then
       if copied.kind ~= "codeblock_literal" then
         fail("evaluated callable-codeblock literals must retain parseable literal source")
       end
-      return copied
-    end
-    if copied.kind ~= "block_value" then
+    elseif copied.kind ~= "block_value" then
       fail("evaluated codeblock arguments must carry parseable block_value source")
+    elseif value.kind == "codeblock_argument" then
+      copied = action_ast.contextual_codeblock_argument(copied)
     end
-    return value.kind == "codeblock_argument" and action_ast.contextual_codeblock_argument(copied) or copied
+    return action_ast.set_codeblock_source_id(copied, action_ast.codeblock_source_id(value))
   end
   local kind = json.kind(value)
   if kind ~= "array" and kind ~= "harray" then

@@ -1189,7 +1189,7 @@ With the optional rule label, the attempted assignment highlights
 tree = [1]; return(Top, tree.map_leaves!() { tree = 2 });
 ```
 
-In the Dart and Julia in-process parsers, a receiver diagnostic names the action
+In the Dart, Julia, and Lua in-process parsers, a receiver diagnostic names the action
 or function that defined the codeblock. On this action, the span is `[21, 25)` in `action:Top`,
 at `tree` inside `cb`. The later identical literal has its own location.
 
@@ -1201,6 +1201,16 @@ The definition travels with copies. For example, a copied block returned
 by the `Make` rule still has source `action:Make` when called from `Top`.
 A block defined by `fn make()` has source `function:make`, with offsets
 counted from the function body.
+
+A contextual callback keeps its place too. With
+`fn stash(n, cb: codeblock) { return(cb) }` registered, this example passes the
+callback through `stash` before invoking it. The diagnostic
+points to the `tree` assignment inside the callback in `action:Top`.
+
+```text
+tree = [1]; cb = stash(0) { tree = []; return(2) };
+return(tree.map_leaves!() { return(cb()) });
+```
 
 Traversal follows the receiver's original root kind and shape. For an array root, this records the callback paths `0`, `1/0`, and `2`; the nested harray at index `2` is one opaque cross-kind leaf:
 

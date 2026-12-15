@@ -338,6 +338,78 @@ do
 end
 
 do
+  local literal = "{|| tree = []; return(2) }"
+  local effect = "return(tree.map_leaves!() { return(cb()) })"
+  local definition = 'pad = "🪲"; return(' .. literal .. ")"
+  local contextual = 'tree = ["🪲"]; cb = stash(0'
+  local contextual_start = #contextual - #"🪲" + 1
+  local stash = "\nfn stash(value, callback: codeblock) {return(callback)}\n"
+  local cases = {
+    {
+      label = "first identical literal",
+      action = "tree = [1]; cb = " .. literal .. "; decoy = " .. literal .. "; " .. effect,
+      source_id = "action:Top",
+      start = 21,
+    },
+    {
+      label = "copied rule result",
+      action = "tree = [1]; cb = copy(call(Make)); decoy = " .. literal .. "; " .. effect,
+      definitions = "\nMake:: I {" .. definition .. "}\n",
+      source_id = "action:Make",
+      start = 22,
+    },
+    {
+      label = "copied function result",
+      action = "tree = [1]; cb = copy(make()); decoy = " .. literal .. "; " .. effect,
+      definitions = "\nfn make() {" .. definition .. "}\n",
+      source_id = "function:make",
+      start = 22,
+    },
+    {
+      label = "attached argument returned by a function",
+      action = contextual .. ") { tree = []; return(2) }; " .. effect,
+      definitions = stash,
+      source_id = "action:Top",
+      start = contextual_start + #") { ",
+    },
+    {
+      label = "parenthesized argument returned by a function",
+      action = contextual .. ", { tree = []; return(2) }); " .. effect,
+      definitions = stash,
+      source_id = "action:Top",
+      start = contextual_start + #", { ",
+    },
+  }
+  for _, case in ipairs(cases) do
+    local spec = linkedspec.parse_spec_with_staged_user_function_definitions(
+      source_for_action(case.action) .. (case.definitions or "")
+    )
+    local restored = linkedspec.spec_ast.from_json(
+      "SpecFile", json.decode(json.encode(linkedspec.spec_ast.to_json(spec)))
+    )
+    for _, specfile in ipairs({ spec, restored }) do
+      local engine = linkedspec.runtime_engine(linkedspec.compile_spec(specfile))
+      local _, failure = capture(function() return linkedspec.runtime_parse(engine, "xhello") end)
+      local typed_failure = linkedspec.is_runtime_interpreter_error(failure)
+      check(typed_failure, case.label .. " typed failure")
+      if typed_failure then
+        local diagnostic = interpreter.to_json(failure.diagnostic)
+        check_equal(diagnostic.code, "receiver_mutation_reentrant", case.label .. " rejection")
+        if diagnostic.source_span then
+          check_equal(diagnostic.source_span.source_id, case.source_id, case.label .. " source_id")
+          check_equal(diagnostic.source_span.start, case.start, case.label .. " span start")
+          check_equal(diagnostic.source_span["end"], case.start + 4, case.label .. " span end")
+          check_equal(diagnostic.source_span.unit, "unicode_scalar", case.label .. " span unit")
+          check_equal(diagnostic.source_span.provenance, "authored", case.label .. " span provenance")
+        else
+          check(false, case.label .. " has a source span")
+        end
+      end
+    end
+  end
+end
+
+do
   local _, injected = capture(function() return linkedspec.runtime_parse({}, "x") end)
   injected.code = "continuation_failed"
   injected.message = "continuation requested failure"

@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Keep Lua codeblock origins across runtime copies
+
+Lua uses a weak identity association for source IDs on runtime codeblocks.
+The user-function registry preserves the authored base offset of contextual
+copies. Map-leaves, callable, and parser-context checks pass on PUC 5.4.8
+and LuaJIT. The shared receiver guard card records the exact regressions.
+
 ## 2026-12-15 — Keep Julia codeblock origins across runtime copies
 
 Julia carries the compiled body and defining source ID with the runtime body
