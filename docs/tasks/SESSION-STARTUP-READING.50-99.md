@@ -619,27 +619,36 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Enforce the active receiver-write guard on final value-block assignments in Rust.
   Dependencies: prerequisite .3/.4/.5; coordinate existing mutation and write-vivification authority.
-  Children: `.58.1`, `.58.2`, `.58.3`
+  Children: `.58.1`, `.58.4`, `.58.2`, `.58.3`
   Acceptance: Final and nonfinal placement must not alter same-receiver rejection or pre-evaluation ordering.
     Preserve unrelated bindings, scoped callback values, detached results and post-commit continuation.
 - ID: `SESSION-STARTUP-READING.58.1`
+  Status: `done`
+  Activation commit: `825fedb280bae47dca34a6346563f636fbe5627b`.
+  Goal: Guard final Rust value-block assignments.
+  Verification tier: `focused`
+  Focused checks: Native private and public contract tests, CLI, formatting and book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact assertions.
+  Verification: RED then GREEN. See rust-final-value-assignment-receiver-guard-gap.md.
+  Commit: `SESSION-STARTUP-READING.58.1: guard final Rust callback assignments`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — linkedspec-rust accepted final tree = {} and tree["x"] = value. P1 called cb = {|x| tree = x } reported 0 instead of 28 after dispatch repair.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — engine.rs:10385 eval_block_final_expr bypassed eval_expr. runtime.rs:2049 only knew callback sites.
+  - [x] **FIX** — Reuse guarded evaluation, preserve checkpoint rejection and locate deeper codeblock writes in their bodies.
+  - [x] **ADDRESSED (verified)** — cargo test receiver_mutation_final and final_writes_follow_ PASS including offset 28, effect order, rollback and retry.
+  - [x] **NO REGRESSION** — Nonfinal, return, append, legacy hash, nested and local binding controls pass.
+  - [x] **LOCKSTEP** — CLI twins, book, Knowledge and roadmap. Repeated sites and broader proof below.
+
+- ID: `SESSION-STARTUP-READING.58.4`
   Status: `pending`
-  Goal: Repair final-assignment guard dispatch through the shared Rust value-block evaluator.
-  Acceptance: Reproduce final scalar/nested assignments beside nonfinal and explicit-return twins; require
-    receiver_mutation_reentrant before segment/RHS effects, then route final assignments through the same
-    guarded evaluation authority without changing their returned values. Audit scalar/append/hash/nested
-    assignment branches and callers, including nested value blocks and callable bodies. Prove exact diagnostics,
-    receiver rollback, guard release, unrelated effects and legal same-spelling parameter/local controls.
-  Verification: `pending` repair — six paired primary Rust CLI/Perl Get fixtures at acbadc0f show Rust succeeds
-    for final tree = {} and tree["x"] = value while Perl rejects both with receiver_mutation_reentrant.
-    Nonfinal and explicit-return controls reject on both; unrelated final assignment agrees. eval_block_value
-    sends the last statement to eval_block_final_expr, whose direct scalar/nested branches bypass eval_expr's
-    assert_receiver_write_expr; the nested-write coordinator and set_scalar do not replace that guard.
+  Goal: P2. Correct Rust reentrant write spans. In tree = [1]; tree.map_leaves!() { if(false) { tree = 1 }; tree = 2 } the guarded assignment points at 45, not 57. Comments and regex text also steal the span.
+  Acceptance: Preserve rejection and identify the executed site with Unicode locations. See rust-final-value-assignment-receiver-guard-gap.md.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58.2`
   Status: `pending`
   Goal: Close final-write guard coverage across supported carriers and related callback routes.
-  Dependencies: .58.1.
+  Dependencies: .58.1 and .58.4.
   Acceptance: Run the repaired cases through native/serde/generated-plan/emitted/independently compiled Rust;
     verify source spans and expression-effect ordering rather than accepting generic CLI failure as proof.
     Inspect remaining backends with equivalent bounded controls; own and repair additional measured gaps.

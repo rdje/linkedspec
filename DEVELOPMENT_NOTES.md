@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Share the guarded assignment path
+
+Use eval_expr for value-block results, retaining the rejection of
+checkpoints as final values. Track call depth when activating the
+guard so a deeper codeblock reports its own target location.
+Repeated spellings can still select the wrong source span. See
+docs/knowledge/rust-final-value-assignment-receiver-guard-gap.md.
+
 ## 2026-12-15 — Avoid adding slice offsets
 
 Skip the requested prefix in the owned array snapshot, then take

@@ -6053,7 +6053,16 @@ impl Engine {
         let Some((target, attempt, explicit_span)) = Self::receiver_write_attempt(expr) else {
             return Ok(());
         };
-        let Some((binding, site_span)) = ctx.active_receiver_write(target, &attempt) else {
+        let Some((binding, site_span)) = ctx.active_receiver_write(target, &attempt, |call| {
+            let literal = call.literal();
+            Self::receiver_mutation_write_sites(
+                target,
+                &literal.body_source,
+                literal.body_span.start,
+            )
+            .get(&attempt)
+            .copied()
+        }) else {
             return Ok(());
         };
         Err(ReceiverMutationError {
@@ -6068,9 +6077,9 @@ impl Engine {
 
     fn receiver_mutation_write_sites(
         binding: &str,
-        body: &ReceiverMutationActionBlock,
+        source: &str,
+        source_start: usize,
     ) -> std::collections::HashMap<String, ExpressionSpan> {
-        let source = body.source.as_str();
         let bytes = source.as_bytes();
         let mut sites = std::collections::HashMap::new();
         let mut pos = 0usize;
@@ -6108,8 +6117,8 @@ impl Engine {
                 after += 1;
             }
             let span_for = |start: usize, end: usize| ExpressionSpan {
-                start: body.source_span.start + source[..start].chars().count(),
-                end: body.source_span.start + source[..end].chars().count(),
+                start: source_start + source[..start].chars().count(),
+                end: source_start + source[..end].chars().count(),
             };
 
             if token == binding {
@@ -7645,8 +7654,12 @@ impl Engine {
             .to_string());
         }
 
-        let write_sites =
-            Self::receiver_mutation_write_sites(&receiver.name, &mutation.callback.body);
+        let body = &mutation.callback.body;
+        let write_sites = Self::receiver_mutation_write_sites(
+            &receiver.name,
+            &body.source,
+            body.source_span.start,
+        );
         let Some(identity) = ctx.activate_receiver_mutation(&receiver.name, write_sites) else {
             return Err(ReceiverMutationError {
                 binding: receiver.name.clone(),
@@ -10375,35 +10388,17 @@ impl Engine {
         ctx: &mut RuntimeContext,
         rule_label: &str,
     ) -> Result<RuntimeValue, String> {
-        use linkedspec_core::expr::Expr;
-        if let Some(payload) = Self::return_call_payload(expr) {
-            return match payload {
-                Some(value) => self.eval_expr(value, ctx, rule_label),
-                None => Ok(RuntimeValue::Undef),
-            };
+        // A final checkpoint assignment cannot supply a block value. Keep
+        // its original diagnostic without starting a recognition transaction.
+        if let Expr::AssignScalar { value, .. } = expr
+            && matches!(value.as_ref(), Expr::RecognitionCheckpoint)
+        {
+            self.assert_receiver_write_expr(expr, ctx)?;
+            return self.eval_expr(value, ctx, rule_label);
         }
-
-        match expr {
-            Expr::AssignScalar { name, value } => {
-                let evaluated = self.eval_expr(value, ctx, rule_label)?;
-                ctx.set_scalar(name, evaluated.clone());
-                Ok(evaluated)
-            }
-            Expr::AssignArrayAppend { name, value } => {
-                self.eval_array_append_expression(name, value, ctx, rule_label)
-            }
-            Expr::AssignHashIndex { name, key, value } => {
-                self.eval_hash_index_assignment_expression(name, key, value, ctx, rule_label)
-            }
-            Expr::AssignNestedAccess {
-                base,
-                segments,
-                value,
-                ..
-            } => self
-                .eval_nested_access_assignment_expression(base, segments, value, ctx, rule_label),
-            _ => self.eval_expr(expr, ctx, rule_label),
-        }
+        // Explicit returns were handled by eval_block_value. All remaining
+        // expressions, including assignments, share the ordinary write guard.
+        self.eval_expr(expr, ctx, rule_label)
     }
 
     fn return_call_payload(
@@ -16048,6 +16043,129 @@ Boundary: /END/
 
     fn receiver_mutation_expr(source: &str) -> Expr {
         CodeBlock::parse(source).unwrap().statements[0].expr.clone()
+    }
+
+    #[test]
+    fn receiver_mutation_final_write_guard_precedes_operand_effects() {
+        let engine = nested_write_test_engine();
+        for (binding, body, attempt) in [
+            ("tree", r#"tree = { push(audit, "rhs"); {} }"#, "assign"),
+            (
+                "tree",
+                r#"tree[{ push(audit, "key"); "x" }] = { push(audit, "rhs"); value }"#,
+                "nested_write",
+            ),
+            (
+                "items",
+                r#"items += { push(audit, "rhs"); value }"#,
+                "append",
+            ),
+            ("tree", r#"return(tree = {})"#, "assign"),
+            ("tree", r#"tree = {}; return(value)"#, "assign"),
+            (
+                "tree",
+                r#"tree["x"] = value; return(value)"#,
+                "nested_write",
+            ),
+            (
+                "tree",
+                r#"return(if(true, { tree = {} }, else(value)))"#,
+                "assign",
+            ),
+        ] {
+            let mut ctx = RuntimeContext::new("x");
+            if binding == "tree" {
+                ctx.set_hash(binding, vec![("a".into(), RuntimeValue::Number(7.0))]);
+            } else {
+                ctx.set_array(binding, vec![RuntimeValue::Number(7.0)]);
+            }
+            let original = ctx.get_bare_value(binding);
+            ctx.set_array("audit", Vec::new());
+            let source = format!(r#"{binding}.map_leaves!() {{ audit += "é🦀"; {body} }}"#);
+            let start = source[..source.rfind(binding).unwrap()].chars().count();
+            let error = engine
+                .eval_expr(&receiver_mutation_expr(&source), &mut ctx, "Top")
+                .expect_err(body);
+            let payload: Value =
+                serde_json::from_str(&error).unwrap_or_else(|_| panic!("{body}: {error}"));
+            assert_eq!(
+                payload,
+                json!({
+                    "code": "receiver_mutation_reentrant",
+                    "operation": "map_leaves_mutation",
+                    "method": "map_leaves",
+                    "binding": binding,
+                    "attempt": attempt,
+                    "source_span": {"start": start, "end": start + binding.chars().count(), "unit": "unicode_scalar", "provenance": "authored"},
+                    "message": format!("cannot write active map_leaves! receiver binding '{binding}' from its callback"),
+                }),
+                "{source}"
+            );
+            assert_eq!(ctx.get_bare_value(binding), original);
+            assert_eq!(ctx.get_bare_value("audit").to_json(), json!(["é🦀"]));
+            let retry = receiver_mutation_expr(&format!("{binding}.map_leaves!() {{ value }}"));
+            assert_eq!(engine.eval_expr(&retry, &mut ctx, "Top").unwrap(), original);
+        }
+    }
+
+    #[test]
+    fn receiver_mutation_final_legacy_hash_assignment_is_guarded() {
+        let engine = nested_write_test_engine();
+        let mut ctx = RuntimeContext::new("x");
+        ctx.set_hash("tree", vec![("a".into(), RuntimeValue::Number(7.0))]);
+        // The current parser produces AssignNestedAccess. Exercise the
+        // earlier typed hash-index form directly with the same target.
+        let mut expr = receiver_mutation_expr(
+            r#"tree.map_leaves!() { tree[dispatch_span()] = dispatch_span() }"#,
+        );
+        let Expr::ReceiverMutationChain { mutation, .. } = &mut expr else {
+            panic!("expected receiver mutation");
+        };
+        mutation.callback.body.statements[0].expr = Expr::AssignHashIndex {
+            name: "tree".into(),
+            key: Box::new(receiver_mutation_expr("dispatch_span()")),
+            value: Box::new(receiver_mutation_expr("dispatch_span()")),
+        };
+        let error = engine.eval_expr(&expr, &mut ctx, "Top").unwrap_err();
+        let payload: Value = serde_json::from_str(&error).unwrap();
+        assert_eq!(payload["code"], "receiver_mutation_reentrant");
+        assert_eq!(payload["attempt"], "nested_write");
+        assert_eq!(ctx.get_bare_value("tree").to_json(), json!({"a": 7}));
+    }
+
+    #[test]
+    fn receiver_mutation_final_assignments_distinguish_scoped_bindings() {
+        let engine = nested_write_test_engine();
+        let mut ctx = RuntimeContext::new("x");
+        ctx.set_array("value", vec![RuntimeValue::Number(7.0)]);
+        let local = receiver_mutation_expr("value.map_leaves!() { value = add(value,1) }");
+        assert_eq!(
+            engine.eval_expr(&local, &mut ctx, "Top").unwrap().to_json(),
+            json!([8])
+        );
+        assert_eq!(ctx.get_bare_value("value").to_json(), json!([8]));
+
+        ctx.set_array("items", vec![RuntimeValue::Number(3.0)]);
+        let other = receiver_mutation_expr("items.map_leaves!() { copy = value }");
+        assert_eq!(
+            engine.eval_expr(&other, &mut ctx, "Top").unwrap().to_json(),
+            json!([3])
+        );
+        assert_eq!(ctx.get_bare_value("copy").to_json(), json!(3));
+    }
+
+    #[test]
+    fn final_checkpoint_cannot_supply_a_block_result() {
+        let engine = nested_write_test_engine();
+        let mut ctx = RuntimeContext::new("x");
+        let block = CodeBlock::parse("token = recognition_checkpoint()").unwrap();
+        assert_eq!(
+            engine
+                .eval_block_value(&block, &mut ctx, "Top")
+                .unwrap_err(),
+            "recognition_checkpoint must be assigned to a rule-local token in rule 'Top'"
+        );
+        assert!(!ctx.has_bare_binding("token"));
     }
 
     #[test]

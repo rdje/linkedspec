@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Guard final Rust callback assignments
+
+Rust rejects a write to the active map_leaves! receiver even as
+the last callback expression. Native tests, the CLI examples and
+the rendered book pass. Repeated write locations remain under .58.4.
+
 ## 2026-12-15 — Bound Rust array slices
 
 A start past the last element yields an empty array. A huge count

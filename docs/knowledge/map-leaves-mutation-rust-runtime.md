@@ -12,7 +12,7 @@ answers:
   - "does Rust map_leaves bang commit before continuation"
   - "do Rust map_leaves bang values share writable aliases"
   - "why did Rust parser-only mutation tests miss whitespace-only compilation failures"
-date: 2026-09-23
+date: 2026-12-15
 status: implemented under FUTURE-PARITY-BACKLOG.19.3.2; portable capability admitted under .19.7
 tags: [rust, dsl, actionir, map-leaves, mutation, identity, atomicity, generated-source, FUTURE-PARITY-BACKLOG]
 evidence: "Historical implementation and test evidence recorded 2026-09-01; the September reading update below does not rerun those native suites. FUTURE-PARITY-BACKLOG.19.3.2 adds ReceiverMutationChain with typed receiver/callback/continuation carriers and validates it at compiler, direct Engine, source-emitter, and generated-plan decode boundaries. RuntimeContext assigns stable binding identities and guards only the resolved receiver identity. The permanent contract passes 9/9 across 4 valid / 14 invalid / 5 excluded syntax cases, all base/special/composition behavior, serde/native/generated/emitted/independently compiled routes, and corrupt-node rejection; 3/3 private tests prove atomic rollback, guard release, unrelated effects, precedence, and post-commit failure. The unchanged neutral oracle rejects 167 base and 592 composition mutations."
@@ -21,11 +21,12 @@ reverify: "bash tools/run_python_project_data.sh tools/check_map_leaves_mutation
 
 # Rust `map_leaves!` receiver mutation
 
-Known exceptions: final scalar/nested callback assignments and statement regex
-substitution bypass Rust receiver protection. See
-[[rust-final-value-assignment-receiver-guard-gap]] and
-[[regex-substitution-callback-and-flag-discrepancies]]; startup `.58`/`.59`
-qualify current guard claims below.
+Startup `.58.1` routes final callback assignments through the expression
+guard. Focused native tests cover rejection, effect order and recovery.
+Repeated targets can still mislocate a rejected write (`.58.4`).
+See [[rust-final-value-assignment-receiver-guard-gap]] for the limits
+and deferred carrier checks. Statement regex substitution remains
+separate under `.59` in [[regex-substitution-callback-and-flag-discrepancies]].
 
 Rust parses only `IDENTIFIER.map_leaves!() { ACTION_BLOCK } CONTINUATION*` as a dedicated
 `receiver_mutation_chain`. The carrier retains the bare binding reference, exact method/callback/continuation

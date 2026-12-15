@@ -1,19 +1,58 @@
 ---
 id: rust-final-value-assignment-receiver-guard-gap
-title: "Rust final value-block assignments bypass the active map_leaves receiver guard"
+title: "Rust final value-block assignments share the active map_leaves receiver guard"
 answers:
   - "why does a final Rust map_leaves callback assignment bypass the receiver guard"
   - "does Rust reject final same-receiver nested writes inside map_leaves bang"
   - "which task owns the Rust final-expression receiver guard repair"
   - "why does adding return value change Rust map_leaves receiver-write rejection"
-date: 2026-09-07
-status: confirmed defect; repair owned by SESSION-STARTUP-READING.58.1-.3 after startup prerequisites
+  - "why does the Rust receiver guard point at a comment or a skipped assignment"
+  - "why did a Rust receiver write in a called codeblock have a zero span"
+date: 2026-12-15
+status: .58.1 focused dispatch repair. .58.4 owns site selection, .58.2 and .58.3 broader proof.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.19 compares six exact fixtures through the verified Rust primary CLI and Perl Get at clean activation acbadc0fce4abdc03585c0fd26c9a1f7545958e2. Rust accepts final scalar/nested writes to the active tree receiver; Perl rejects both with receiver_mutation_reentrant. Nonfinal and explicit-return controls reject on both, while unrelated final assignment agrees. Complete engine reading locates the final-assignment bypass around eval_expr's guard."
-reverify: "Recreate the six fixtures below and run the current managed Rust primary command and Perl Get/runtime_ctx_ref as described below; .58.1 owns exact native diagnostic and state assertions at repair time."
+reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed same_spelling_function_parameter_is_a_distinct_binding_identity"
 ---
 
-# Final value-block receiver-write guard gap
+# Final value-block writes
+
+At `825fedb28` the Rust CLI still accepted both final writes below.
+In .58.1 the final expression uses `eval_expr`, which checks the
+resolved binding before evaluating a write. This covers scalar, append,
+legacy hash index and nested path assignments. A recognition checkpoint
+still cannot supply the final block result. The ordinary assignment path
+would otherwise open a transaction. See [[map-leaves-mutation-rust-runtime]].
+
+The private engine tests verify exact errors, retained unrelated effects,
+unchanged receiver state and a successful retry. The native contract
+tests distinguish a local binding, a function parameter, a codeblock
+parameter and a write to the outer binding. For
+`tree = {"a":"A"}; cb = {|x| tree = x }; tree.map_leaves!() { cb(value) }`,
+the initial guard repair reported zero instead of offset 28. When a
+codeblock is called inside the traversal, use its own body and character
+base to find the write. A traversal started inside a codeblock still
+uses the immediate callback's sites.
+
+## Repeated target diagnostics
+
+SESSION-STARTUP-READING.58.4 owns an independent source-location defect.
+Use `execute_action` and `diagnostic` in the Rust map_leaves_mutation_contract
+test with `tree = [1]; tree.map_leaves!() { PREFIXtree = 2 }`.
+Substitute each prefix below, decoding LF. The write is rejected but
+`receiver_mutation_write_sites` keeps the first matching spelling per
+attempt, even in comments, regexes and inactive branches.
+
+| Prefix | Reported start | Executed start |
+| --- | ---: | ---: |
+| `# tree = ignored\n` | 35 | 50 |
+| `if(false) { tree = 1 }; ` | 45 | 57 |
+| `flag = matches("tree =", /tree =/); ` | 59 | 69 |
+
+Use the executed target in the original action's Unicode coordinates.
+Keep the binding guard independent of source lookup.
+
+# September reproduction
 
 Use input `xhello` and this complete source, replacing `BODY` with one table row:
 
@@ -41,7 +80,7 @@ build/call exception strings and warning arrays are empty. Its five rejected
 calls return null and record a typed detail under `last_error`; the successful
 control has no last_error. Existing failure trace output is captured separately.
 
-## Mechanism and repair ownership
+## September mechanism and repair ownership
 
 `rust/linkedspec-runtime/src/engine.rs`'s `eval_block_value` (7601) sends the last active statement to
 `eval_block_final_expr` (7740). Its scalar-assignment and nested-write branches

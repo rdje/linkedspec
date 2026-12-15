@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.60.1 fixes Rust array slice panics for oversized starts and counts. Focused native and CLI checks pass. .60.2 and .60.3 own broader checks.
+SESSION-STARTUP-READING.58.1 guards final Rust callback assignments. Focused native and CLI checks pass. .58.2 and .58.3 retain broader checks.
 
 ## Next Action
 
-SESSION-STARTUP-READING.58.1 owns the Rust final assignment receiver guard.
+SESSION-STARTUP-READING.58.4 owns Rust receiver diagnostic locations for repeated targets.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.58.1 — Rust checks final writes before selector and RHS effects.
 - SESSION-STARTUP-READING.60.1 — Rust slice clips both the start and requested count.
 - SESSION-STARTUP-READING.69 — Rust keeps line breaks after plain and indexed reads.
 - SESSION-STARTUP-READING.34.4 — Perl rejects a wrong closer before bootstrap.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.58.1 owns the Rust final assignment receiver guard.
 - SESSION-STARTUP-READING.34.1.6 — Perl ends comments before the next attached-branch statement or generated brace.
 - SESSION-STARTUP-READING.34.1.2 — Perl places the generated scalar assignment separator before the trailing comment.
 - SESSION-STARTUP-READING.34.1.3 — Perl and the comparison grammar preserve complete bare members before trailing comments.
-- SESSION-STARTUP-READING.34.1.1 — Perl validation ignores commented delimiters and targets while preserving raw quote boundaries.
 
 ## History
 

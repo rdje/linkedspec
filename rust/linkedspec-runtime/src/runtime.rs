@@ -343,6 +343,7 @@ type RuntimeDeclarationScope = std::collections::HashMap<String, RuntimeVariable
 struct ActiveReceiverMutation {
     binding: String,
     write_sites: std::collections::HashMap<String, ExpressionSpan>,
+    codeblock_depth: usize,
 }
 
 #[derive(Debug, Clone)]
@@ -2036,6 +2037,7 @@ impl RuntimeContext {
             ActiveReceiverMutation {
                 binding: name.to_string(),
                 write_sites,
+                codeblock_depth: self.codeblocks_active.len(),
             },
         );
         Some(identity)
@@ -2049,13 +2051,19 @@ impl RuntimeContext {
         &self,
         name: &str,
         attempt: &str,
+        locate_in_codeblock: impl FnOnce(&CodeblockValue) -> Option<ExpressionSpan>,
     ) -> Option<(&str, Option<ExpressionSpan>)> {
         let identity = self.binding_identity(name)?;
         let active = self.active_receiver_mutations.get(&identity)?;
-        Some((
-            active.binding.as_str(),
-            active.write_sites.get(attempt).copied(),
-        ))
+        // A callback invoked from a codeblock still owns its own write
+        // sites. Only a deeper call can move the write into another body.
+        let span = match self.codeblocks_active.last() {
+            Some(call) if self.codeblocks_active.len() > active.codeblock_depth => {
+                locate_in_codeblock(&call.value)
+            }
+            _ => active.write_sites.get(attempt).copied(),
+        };
+        Some((active.binding.as_str(), span))
     }
 
     // ── Scalars ──

@@ -395,6 +395,44 @@ Done::
 }
 
 #[test]
+fn final_writes_follow_the_receiver_identity_through_calls() {
+    let shadow = r#"fn local_write(tree) {
+ tree = cat(tree,"!")
+}
+
+Top::
+ -> Done {
+  tree = {"a":"A"}
+  cb = {|tree| tree = local_write(tree) }
+  result = tree.map_leaves!() { cb(value) }
+  return([tree,result])
+ }
+Done:
+ /[a-z]+/
+"#;
+    assert_eq!(
+        Engine::new(compile_source(shadow))
+            .execute_value("xhello", &ExecutionOptions::new())
+            .unwrap(),
+        json!([{"a":"A!"},{"a":"A!"}])
+    );
+
+    for action in [
+        r#"tree = {"a":"A"}; cb = {|x| tree = x }; tree.map_leaves!() { cb(value) }"#,
+        r#"cb = {|x| tree = ["🦀"]; tree.map_leaves!() { tree = x } }; cb(1)"#,
+    ] {
+        let error = execute_action(action).expect_err("the codeblock writes the active tree");
+        let payload = diagnostic(error.strip_prefix("codeblock 'cb': ").unwrap_or(&error));
+        assert_eq!(payload["code"], "receiver_mutation_reentrant");
+        assert_eq!(payload["attempt"], "assign");
+        assert_eq!(payload["binding"], "tree");
+        let start = action.split_once("tree = x").unwrap().0.chars().count();
+        assert_eq!(payload["source_span"]["start"], start);
+        assert_eq!(payload["source_span"]["end"], start + 4);
+    }
+}
+
+#[test]
 fn nested_write_compositions_execute_against_callback_and_shadow_identities() {
     let composition: Value =
         serde_json::from_str(COMPOSITION_JSON).expect("write/map-leaves composition JSON");
@@ -538,6 +576,16 @@ fn receiver_validation_and_every_authored_reentrant_write_are_typed() {
     }
 
     for (action, attempt, span) in [
+        (
+            r#"tree = { "a" : "A" }; tree.map_leaves!() { tree = {} }"#,
+            "assign",
+            (43, 47),
+        ),
+        (
+            r#"tree = { "a" : "A" }; tree.map_leaves!() { tree["x"] = value }"#,
+            "nested_write",
+            (43, 47),
+        ),
         (
             r#"tree = { "a" : "A" }; tree.map_leaves!() { tree = {}; return(value) }"#,
             "assign",

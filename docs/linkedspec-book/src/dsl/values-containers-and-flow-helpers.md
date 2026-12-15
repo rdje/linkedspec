@@ -1173,6 +1173,30 @@ tree.map_leaves!() {
 
 The same rollback applies when a callback itself fails after earlier leaf results were computed: no rebuilt leaf is committed, although ordinary effects already made to unrelated bindings remain. A same-spelling local or function parameter is a different binding identity and remains legal.
 
+In Rust the last expression of a callback supplies its value. That
+expression must follow the same write rules as earlier statements.
+This example fails with `receiver_mutation_reentrant` before the
+assignment can change `tree`.
+
+```text
+Top::
+ I { tree = {"a":"A"}; result = tree.map_leaves!() { tree = {} }; return([tree,result]) }
+ /x/ -> Done
+Done:
+ /[a-z]+/
+```
+
+Changing the body to `tree["x"] = value` also fails, even without a
+following `return`. To replace a leaf with an empty object, return it
+from the callback with `return({})`. On input `xhello` the example
+then returns `[{"a":{}},{"a":{}}]`. Assigning the object to a separate
+binding with `other = {}` as the final expression gives the same result.
+
+The Rust CLI reports an invocation failure. The runtime diagnostic
+names the binding and attempted operation. Its location can point to
+an earlier occurrence of the target in a comment, pattern or skipped
+branch. The active binding remains protected in those cases.
+
 The bang call returns a detached copy of the committed root. Consequently, mutating `updated` after this call does not mutate `tree` again:
 
 ```text
