@@ -119,8 +119,8 @@ since the complete block AST already reports the correct coordinate.
 Inserting `cb = {|| tree = []; return(2) };` after `tree = [1];` and using
 `return(cb())` as `BODY` reproduces the Perl .19 guard bypass through Get.
 Perl returns `[[2],[2]]` with no error. Dart, Julia, PUC Lua and LuaJIT
-reject the outer assignment with `receiver_mutation_reentrant`. The next
-product repair is the existing .19 owner for that bypass.
+reject the outer assignment with `receiver_mutation_reentrant`. See
+[[perl-dynamic-codeblock-receiver-guard-gap]] for the subsequent repair.
 
 # September reproduction
 

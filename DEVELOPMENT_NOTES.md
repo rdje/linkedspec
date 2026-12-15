@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Guard existing deferred scalar slots before evaluation
+
+CodeblockRuntime checks the resolved scalar reference before evaluating
+the assignment RHS. Absent slots still allocate at publication, and
+parameters continue to shadow their caller slots. The deferred `push`
+binding and child forms still evaluate before their existing check.
+See docs/knowledge/perl-dynamic-codeblock-receiver-guard-gap.md.
+
 ## 2026-12-15 — Check generated Rust guard detail before closeout
 
 The emitted-source test helper compiles five guarded examples in one

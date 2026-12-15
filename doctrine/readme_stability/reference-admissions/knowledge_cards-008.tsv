@@ -77,7 +77,7 @@ docs/knowledge/perl-direct-open-source-structure.md	TYPE-REFERENCE-BOOK.1.2.23.4
 docs/knowledge/perl-direct-read-autovivification-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4b257ffce04cac82f51dc77185156e9f93c215f9f0268377b1b66ce7701221e2
 docs/knowledge/perl-direct-read-selector-lifetime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cfcc7fffbaac7dfa1eb68991e5cecdcf2e376826e409f28bf56da65d15d64bdb
 docs/knowledge/perl-duplicate-regex-slot-identity-admission.md	JULIA-STARTUP-READING.2.16.11.2.3	b7fb03d26ec0fc92471f814b8ef025e68ef284281ecadf699355c791b675c8e5
-docs/knowledge/perl-dynamic-codeblock-receiver-guard-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9768d54b3bdd38669e3a122dd4bfd27c859fa20810b972a7b2d192dd02ed0008
+docs/knowledge/perl-dynamic-codeblock-receiver-guard-gap.md	SESSION-STARTUP-READING.19.1	287c09825b7f1b8a08eb640d3226d5a848b24679ec7bcf4d1fa3be304819f043
 docs/knowledge/perl-emitcontext-callback-capture.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e6dd57d3a8499859aa8e28a7912a4220f2704d694d7db27f8b575e9d6372c52
 docs/knowledge/perl-emitted-boundary-regex-catalog-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5e428ef766467f7c4b140889546ff248a4ab1a80cd1766dce33198ba25b298bf
 docs/knowledge/perl-emitted-ordinary-recursion-guard-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ee8e8db329ae8a585acdc81b9d7d8a797f292cd1782056ac101aa73d0c1d61b1

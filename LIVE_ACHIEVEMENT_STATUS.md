@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.58.2.1 verifies exact Rust guard details in generated modules. Peer probes reproduce the Perl callback bypass.
+SESSION-STARTUP-READING.19.1 guards captured Perl scalar assignments before evaluating the RHS.
 
 ## Next Action
 
-SESSION-STARTUP-READING.19 owns the confirmed Perl callback mutation bypass. .58.2.2 owns Perl action offsets.
+SESSION-STARTUP-READING.19.2 owns deferred Perl `push` operand and child-dispatch timing.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.19.1 — Perl codeblock scalar assignment checks the existing receiver slot first.
 - SESSION-STARTUP-READING.58.2.1 — Generated Rust guard retains typed locations and operand order.
 - SESSION-STARTUP-READING.58.5 — Rust guard locates executed helper and array-end calls.
 - SESSION-STARTUP-READING.58.4 — Rust guard reports the executed scalar assignment or append.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.19 owns the confirmed Perl callback mutation bypass. .58
 - SESSION-STARTUP-READING.34.1.5 — Dart and Julia retain named bare selectors through emission and semantic lookup.
 - SESSION-STARTUP-READING.34.1.4 — Tight and spaced comments after bare children preserve dispatch.
 - REPO-HYGIENE.37 — Rust and mixed output cleanup passed its liveness, allocation and CLI checks.
-- SESSION-STARTUP-READING.34.1.7 — Perl executes commented helpers with LF and CRLF.
 
 ## History
 

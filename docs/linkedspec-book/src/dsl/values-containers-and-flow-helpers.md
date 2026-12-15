@@ -1148,8 +1148,19 @@ The callback result replaces the current leaf; after all callbacks succeed, `tre
 
 The exclamation mark authorizes this traversal operation to replace leaves. It does not let callback code mutate the receiver binding directly. Assignment, bracket write, nested bang, mutation helpers, array-end methods, and binding-target array pipelines aimed at the active receiver fail with `receiver_mutation_reentrant`; unrelated bindings and distinct same-spelling scoped bindings remain legal. Callback failure leaves the receiver unchanged.
 
-In native Perl a callback can invoke a separate codeblock that assigns
-the outer receiver. A direct assignment in the callback is rejected.
+Perl also guards a scalar assignment in a separately invoked codeblock.
+This example fails with `receiver_mutation_reentrant` before the assignment
+evaluates its right-hand side. A parameter named `tree` in the codeblock
+would have its own binding.
+
+```text
+tree = [1];
+write_outer = {|| tree = []; return(2) };
+updated = tree.map_leaves!() { return(write_outer()) };
+```
+
+A deferred Perl `push` currently checks the receiver after evaluating its
+operands or dispatching a child rule.
 
 Traversal follows the receiver's original root kind and shape. For an array root, this records the callback paths `0`, `1/0`, and `2`; the nested harray at index `2` is one opaque cross-kind leaf:
 

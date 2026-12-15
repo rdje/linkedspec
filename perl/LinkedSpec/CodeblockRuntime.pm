@@ -757,8 +757,18 @@ sub _eval_expr {
   if $kind eq 'codeblock_literal_error';
 
  if ($kind eq 'assign_scalar') {
+  my $name = $node->{name};
+  my $binding = defined($name) && !ref($name) && $name =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/
+   ? $ctx->{bindings}{$name} : undef;
+  # Reject a guarded existing slot before the RHS, without creating an absent slot early.
+  if (_is_scalar_binding_ref($binding)) {
+   my $start = ref($node->{source_span}) eq 'HASH' ? $node->{source_span}{start} : undef;
+   my $target_span = defined($start) && !ref($start) && $start =~ /\A\d+\z/
+    ? _write_span({ start => $start, end => $start + length($name) }, $ctx) : undef;
+   LinkedSpec::BindingRuntime::assert_receiver_writable($binding, $name, 'assign', $target_span);
+  }
   my $value = _eval_expr($node->{value}, $ctx);
-  return _write_binding($ctx, $node->{name}, $value)
+  return _write_binding($ctx, $name, $value)
  }
  return _eval_nested_write($node, $ctx) if $kind eq 'assign_nested_access';
  if ($kind eq 'array_literal') {

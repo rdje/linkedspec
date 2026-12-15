@@ -263,14 +263,24 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: `pending` — CanonicalEvents independently scans the unmasked quoted spelling.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.19`
-  Status: `pending`
-  Goal: Enforce the active map_leaves! receiver guard for dynamic codeblock assignment.
+  Status: `active`
+  Goal: Guard deferred receiver writes.
   Dependencies: `.3`/`.4`/`.5`.
-  Acceptance: Lock the dynamic-callback bypass alongside the already-rejected direct write. Route nonparameter
-    binding writes through resolved receiver identity checks; preserve parameter shadowing, pure function scope,
-    atomic traversal/rebind, exception unwinding, detached results, and post-commit continuation.
-    Audit all CodeblockRuntime write paths and supported carriers; run direct-dependent mutation/callable proof.
-  Verification: `.31` RED reconfirmed at `687828f29`; `.58.2.1` owns the current probe evidence.
+  Children: `.19.1`, `.19.2`
+  Acceptance: Exact scope in `1fdc5cc21`, .19.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.19.1`
+  Status: `done`
+  Goal: Guard captured scalar writes before the RHS.
+  Verification tier: `focused`
+  Focused checks: Guard and callable contracts.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact assertions.
+  Verification: See perl-dynamic-codeblock-receiver-guard-gap.md.
+  Commit: `SESSION-STARTUP-READING.19.1: guard deferred Perl assignments`.
+- ID: `SESSION-STARTUP-READING.19.2`
+  Status: `pending`
+  Goal: Guard deferred `push` before operands and child dispatch.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.20`
   Status: `pending`

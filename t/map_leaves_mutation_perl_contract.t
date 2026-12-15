@@ -11,6 +11,7 @@ use Test::More;
 use LinkedSpec ();
 use LinkedSpec::ActionIR::AST ();
 use LinkedSpec::BindingRuntime ();
+use LinkedSpec::CodeblockRuntime ();
 
 sub slurp {
  my ($path) = @_;
@@ -56,6 +57,78 @@ sub receiver_error_projection {
  return undef unless ref($error);
  return {%$error}
 }
+
+subtest 'deferred assignment guards the resolved receiver before the RHS' => sub {
+ my $tree = [1];
+ my $audit = 0;
+ my $rhs = LinkedSpec::ActionIR::AST::parse_action_expr('{|| audit = 1; return(2) }');
+ my %bindings = (tree => \$tree, audit => \$audit, rhs => \$rhs);
+ my $source = '{|| tree = rhs() }';
+ my $callback = LinkedSpec::ActionIR::AST::parse_action_expr($source);
+ my $ok = eval {
+  LinkedSpec::BindingRuntime::map_leaves_mutation(\$tree, 1, 'tree', undef, sub {
+   return LinkedSpec::CodeblockRuntime::invoke($callback, [], \%bindings, 'callback');
+  });
+  1;
+ };
+ my $failure = $@;
+ ok(!$ok, 'captured outer assignment is rejected');
+ if (ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($failure), 'deferred failure retains the typed guard')) {
+  is($failure->{code}, 'receiver_mutation_reentrant', 'guard code');
+  is($failure->{attempt}, 'assign', 'guard attempt');
+  is($failure->{binding}, 'tree', 'guard identifies active receiver');
+  my $start = index($source, 'tree');
+  is_deeply($failure->{source_span}, {
+   source_id => 'action:<action>', start => $start, end => $start + length('tree'),
+   unit => 'unicode_scalar', provenance => 'authored',
+  }, 'guard points at the deferred target');
+ }
+ is($audit, 0, 'the RHS did not execute');
+ is_deeply($tree, [1], 'failure leaves the original receiver intact');
+
+ my $shadow = LinkedSpec::ActionIR::AST::parse_action_expr('{|tree| tree = rhs() }');
+ my $replacement = LinkedSpec::BindingRuntime::map_leaves_mutation(\$tree, 1, 'tree', undef, sub {
+  my $result = LinkedSpec::CodeblockRuntime::invoke($shadow, [$_[0]], \%bindings, 'shadow');
+  is_deeply($tree, [1], 'the shadow did not modify the active slot');
+  return $result;
+ });
+ is($audit, 1, 'the shadow assignment evaluates its RHS');
+ is_deeply($replacement, [2], 'a retry with a shadow parameter replaces the leaf');
+ is_deeply($tree, [2], 'the healthy traversal publishes the replacement');
+};
+
+subtest 'a public Perl callback cannot invoke a codeblock to assign its receiver' => sub {
+ my $source = <<'SPEC';
+Top::
+ -> Done { tree = [1]; cb = {|| tree = []; return(2) }; updated = tree.map_leaves!() { return(cb()) }; return([tree, updated]) }
+Done:
+ /[a-z]+/
+SPEC
+ my %runtime_context;
+ my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%runtime_context);
+ ok(ref($parser) eq 'CODE', 'public codeblock fixture compiles');
+ return unless ref($parser) eq 'CODE';
+ my $input = 'xhello';
+ is($parser->(\$input), undef, 'the public invocation rejects the write');
+ my $detail = $runtime_context{last_error}{detail};
+ ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($detail), 'public runtime context retains the receiver error');
+
+ my $module = LinkedSpec::emit_generated_source(\$source, source_identity => 'deferred-receiver-write.spec');
+ my $loaded = eval "package LinkedSpec::DeferredReceiverGuardGenerated; $module; 1";
+ ok($loaded, 'standalone source loads');
+ diag($@) unless $loaded;
+ return unless $loaded;
+ my $ran = eval { LinkedSpec::DeferredReceiverGuardGenerated::Execute(\$input); 1 };
+ my $error = $@;
+ ok(!$ran, 'standalone execution rejects the outer assignment');
+ my $emitted_detail = ref($error) eq 'HASH' ? $error->{detail} : undef;
+ ok(LinkedSpec::BindingRuntime::is_receiver_mutation_error($emitted_detail), 'standalone error retains the typed cause');
+ if (LinkedSpec::BindingRuntime::is_receiver_mutation_error($detail)
+     && LinkedSpec::BindingRuntime::is_receiver_mutation_error($emitted_detail)) {
+  is_deeply(receiver_error_projection($emitted_detail), receiver_error_projection($detail),
+   'native and standalone guard diagnostics agree');
+ }
+};
 
 subtest 'dedicated receiver-mutation AST and exclusions agree with the neutral contract' => sub {
  for my $case (@{$contract->{valid_syntax_cases}}) {
