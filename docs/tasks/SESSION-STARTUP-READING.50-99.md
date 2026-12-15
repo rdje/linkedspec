@@ -900,13 +900,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Tool-backed root cause: Public four-value helper/receiver controls return ["","",null,""] with no last_error. call_spec_handler_subst("Top", return(coalesce_nonempty(undef,""))) emits a guarded first operand with an unconditional empty-string tail. MethodLowering.pm's build_coalesce_nonempty_expr returns the final part without validating it; the same base shape is valid for first-defined coalesce but wrong for nonempty selection. Keep the Rust all-empty null oracle unchanged.
   Typed-value intake: Public Get with index=coalesce_nonempty(0,7); values[index]="new" reports nested_write_kind_conflict (expected harray, actual array). Comparing the returned scalar with ne '' adds text validity; action-regex-operands-and-runtime-kinds already owns this predicate mechanism in filters. This leaf owns temporary-comparison guards for all coalesce_nonempty positions so selected zero stays numeric, including the newly validated final operand.
   Acceptance: Use LinkedSpec public substitution/generated-source tools to find the exact mechanism before changes; fix ordinary/receiver exhaustion while preserving zero/false, selected values and lazy once-only effects. Retain the scalar signature and separate broader admission.
-  Acceptance Checklist:
-  - [x] REPRODUCE / ISSUE: Public Get/substitution isolates final empty-text leakage; valid native/fresh regression reproduces exhaustion and selected-zero array-index failure before repair. The test's initial heredoc layout error was corrected before collecting runtime RED and is not a product defect.
-  - [x] ROOT CAUSE (WHY + WHERE): MethodLowering.pm build_coalesce_nonempty_expr returns its last part unconditionally and compares selected scalars directly with ne ''. The first loses exhausted-null semantics; the second adds text validity to returned numeric values, matching the canonical predicate mechanism.
-  - [x] FIX: Validate every operand with an undef terminal fallback. Compare a separate scalar copy so returned values retain their original validity. Keep each operand expression in a once-only local and retain lazy ternary tails; ordinary coalesce and the selector classifier are unchanged.
-  - [x] ADDRESSED (verified): Small coalesce_nonempty_exhaustion native/fresh test PASS after actual RED for helper/receiver/nested exhaustion, zero/false, ABCDE order and numeric prefix/tail/receiver indices.
-  - [x] NO REGRESSION: Direct selected_scalar_receiver_contract test and changed-module/new-test/registration syntax checks PASS. Valid selections skip later effects; no full Phase0/callable suite or source-fault campaign.
-  - [x] LOCKSTEP: Register the regression; remove the book's Perl exception and document numeric identity. Canonical fact/map, indexed/current frontier and live handoff agree; book and fast continuity/history/diff guards pass before landing. Broader62.3/.62.4 remains open.
+  Exact checklist: `03a9d1456:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .62.2.3. Native and emitted helper and receiver checks pass.
   Commit: `SESSION-STARTUP-READING.62.2.3 - preserve Perl nonempty default boundaries`.
 - ID: `SESSION-STARTUP-READING.62.3`
   Status: `pending`
@@ -1163,16 +1157,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: `pending`
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.69`
-  Status: `pending`
-  Goal: Preserve newline statement boundaries after Rust bare-variable expression lookahead.
-  Dependencies: .3/.4/.5; .45 owns warning/drop, .49 owns the distinct regex suffix scanner.
-  Acceptance: Lock non-token assignment/read controls; preserve newline/CRLF/semicolon/space/comment
-    boundaries while recognizing calls, indexes and fluent continuations with exact source spans.
-    Cover native and supported reconstructed/generated routes; synchronize book and recurrence.
-  Verification: `pending` repair — .3.3.32 copied=tx newline control warns at byte84 and drops its I block;
-    its semicolon twin has no warning. parse_var_or_call consumes whitespace before checking suffixes
-    and does not restore it on the plain-variable path. No intended-body execution is inferred from null.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `03a9d14568b7ab7f5d30d75b39f5efacc5e2be03`.
+  Goal: Preserve newline separators after plain and indexed reads.
+  Dependencies: ADR0123, .45 and .49. .68 owns token use.
+  Verification tier: `focused`
+  Focused checks: Both parsers, JSON, generated v2, CLI and book.
+  Canonical trigger: Milestone or push.
+  Claim verification: none: Exact assertions.
+  Verification: RED then GREEN. CLI replay in rust-bare-variable-newline-consumption.md.
+  Commit: `SESSION-STARTUP-READING.69: preserve Rust statement breaks after variable reads`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — linkedspec-rust failed after copied = seed, items[0], table["n"] or array(7)[0] then LF and out = copied. Semicolon returned 7.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — expr.rs parse_var_or_call and parse_access_segments consumed the break.
+  - [x] **FIX** — Commit whitespace only for a suffix.
+  - [x] **ADDRESSED (verified)** — cargo test variable_statement_boundaries and runtime regex_statement_boundaries PASS.
+  - [x] **NO REGRESSION** — Multiline suffixes, comments, space rejection, spans, restored and generated values pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and roadmap.
 - ID: `SESSION-STARTUP-READING.70`
   Status: `pending`
   Goal: Preserve complete grouped-edge parsing and exact semantic selector/source correlation.

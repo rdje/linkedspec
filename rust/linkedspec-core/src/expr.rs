@@ -3289,9 +3289,19 @@ impl<'a> Parser<'a> {
         None
     }
 
+    /// Only a real suffix may consume a statement separator. Leave all
+    /// other whitespace to the enclosing expression or statement parser.
+    fn skip_whitespace_before_suffix(&mut self, suffixes: &str) {
+        let start = self.pos;
+        self.skip_whitespace();
+        if !self.peek().is_some_and(|ch| suffixes.contains(ch)) {
+            self.pos = start;
+        }
+    }
+
     fn parse_var_or_call(&mut self) -> Result<Expr, String> {
         let name = self.parse_name();
-        self.skip_whitespace();
+        self.skip_whitespace_before_suffix("([.");
 
         if self.peek() == Some('(') {
             // Function call
@@ -3515,7 +3525,7 @@ impl<'a> Parser<'a> {
                 },
             };
             segments.push(segment);
-            self.skip_whitespace();
+            self.skip_whitespace_before_suffix("[.");
         }
         Ok(segments)
     }

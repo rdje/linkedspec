@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Rust newline separators after reads
+
+Rust now compiles a variable or indexed read followed by a new
+statement on the next line. Calls, indexes and fluent methods can
+still continue a read. Both parser modes, native and restored
+execution, generated v2, the CLI and book examples pass focused checks.
+
 ## 2026-12-15 — Perl action delimiter errors
 
 A closing parenthesis can no longer end a brace block. Perl reports

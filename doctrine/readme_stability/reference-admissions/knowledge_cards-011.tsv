@@ -14,7 +14,7 @@ docs/knowledge/rust-array-pipeline-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3
 docs/knowledge/rust-array-slice-boundary-panics.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	70b8fabb8813bc998107ee42927ae75f33b6e0f5684fea12b2e9d321e758c59e
 docs/knowledge/rust-array-transform-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.78.2	ecdc63bac037b582f7772db7efda649b001e173f49f3325805ebcbba438821e3
 docs/knowledge/rust-array-tree-traversal-receiver-blocks.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d41a1ad187dcc25e90bf46dfd9cf3db45b6243aaa05dab0c214472edc7d9c9bf
-docs/knowledge/rust-bare-variable-newline-consumption.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8da50da82b131e5f7e8e400d1db5ef9e58538b57f2d1501c1bbe9d32500fa38c
+docs/knowledge/rust-bare-variable-newline-consumption.md	SESSION-STARTUP-READING.69	d03f762b4f77ebd1b5912408e9d1427fffe40ca33b13d5c50984808196ed2183
 docs/knowledge/rust-blind-fluent-parent-push.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	16f20cc09aa660ca21fb4f6b216599f3a774ab47cd67e11f0d9e3660638067ee
 docs/knowledge/rust-blind-fluent-return-values.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d25b8a6d36da97af4bd90d142f9b18ee072fef29bdf1a89ae8725b487f0fc9e7
 docs/knowledge/rust-blind-postcall-iteration-outcomes.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	75756a3c53ecb2b411d9df34110f73fb7da2fc9443ed61b5337765d9e47a6d34

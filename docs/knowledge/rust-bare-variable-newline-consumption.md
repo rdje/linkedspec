@@ -1,34 +1,48 @@
 ---
 id: rust-bare-variable-newline-consumption
-title: Rust bare-variable parsing consumes a following statement newline
+title: Rust preserves newlines after plain variables and indexed reads
 answers:
   - "why does a Rust bare variable assignment lose its newline separator"
   - "why does copied equals tx need a semicolon before recognition rollback"
   - "which task fixes Rust variable lookahead consuming newline"
-date: 2026-09-22
-status: dated native query/CLI parser counterexample; repair pending under SESSION-STARTUP-READING.69
+  - "why does an indexed read or array call result consume the next Rust statement"
+date: 2026-12-15
+status: focused repair under SESSION-STARTUP-READING.69, token-use enforcement remains separate
 tags: [rust, parser, newline, lookahead, assignment, startup-reading]
-evidence: "September 7 SESSION-STARTUP-READING.3.3.32 compares newline-only and semicolon token-copy sources with exact source mechanism. Task .69 still owns separator repair. September 22 .45.1 propagates reported rule-code parse failures instead of warning/drop; its carrier and canonical closeout remain .45.2/.45.3."
+evidence: "SESSION-STARTUP-READING.69 reproduced the separator loss with ordinary bindings. The core variable_statement_boundaries and runtime regex_statement_boundaries tests cover multiline suffixes, source positions and execution."
 reverify:
-  - "bash tools/project_data_run.sh rust/target/debug/linkedspec-rust --spec-file .linkedspec-data/scratch/startup91-semantic-failure/escape-controls/copy_active_token.spec --input c --trace none"
-  - "sed -n '3141,3187p' rust/linkedspec-core/src/expr.rs"
+  - "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-core -p linkedspec-runtime --test variable_statement_boundaries --test regex_statement_boundaries -- --test-threads=1"
+  - "rg -n 'skip_whitespace_before_suffix|fn parse_var_or_call|fn parse_access_segments' rust/linkedspec-core/src/expr.rs"
 ---
 
-The newline-only assignment `copied = tx` followed by `recognition_rollback(tx)` triggers
+## Ordinary values
+
+At `03a9d1456`, set `seed = 7; items = array(7); table = hash("n",7)` in
+a Rust initializer. Follow `copied = seed` with LF then `out = copied`.
+The primary CLI rejected compilation. Substituting `items[0]`, `table["n"]`
+or `array(7)[0]` for the read had the same effect. A semicolon or a
+trailing comment before LF let the next statement run. On input `x` the
+following `/x/ E { return(out) }` returned `7`.
+
+The plain name and final access segment both consumed the line break
+before checking the next character. Keep whitespace only for an actual
+suffix. An opening parenthesis can follow a name. An index or fluent
+method can follow either form. Otherwise the statement parser needs to
+see the separator. Both parser modes cover the character spans of
+adjacent writes. The runtime checks source and compiled JSON round trips,
+native execution and generated v2 execution. See the StatementSplit
+example in `docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md`.
+
+## September diagnosis
+
+The newline-only assignment `copied = tx` followed by `recognition_rollback(tx)` triggered
 `expected ';' or newline between statements at byte 84` in an I block. At the dated baseline, Rust semantic construction reported
 compiled and the CLI exited zero with null because compiler::parse_rule_code_block
-dropped this error class. Startup .45.1 now propagates reported rule-code parse
-errors; it does not repair the separate newline-consumption cause under .69. Adding a semicolon immediately after tx avoids the newline parse failure, while the separate
-forbidden token-use acceptance remains .68. Perl rejects both sources for the actual token-use violation.
+dropped this error class. Startup .45.1 made rule-code parse errors propagate.
+A semicolon after `tx` isolated the forbidden token use under .68.
+Perl rejected both sources for that use. The regex suffix flag scanner
+is separate under .49.
 
-`rust/linkedspec-core/src/expr.rs` parse_var_or_call at3141–3187 reads a name, calls skip_whitespace,
-then checks for call/index syntax. Its plain-variable path does not restore the consumed newline before
-returning through fluent parsing. The block separator check therefore sees the next statement identifier
-instead of its delimiter. This is distinct from the regex suffix flag scanner already owned by .49.
-
-Task .69 owns non-token controls and source-preserving variable/call/index/fluent lookahead correction,
-newline/CRLF/semicolon/space/comment boundaries, native/reconstructed/generated recurrence and book examples.
-The observation above proves only the exact compared sources; no parser repair has landed.
-The exact inputs, native responses/output/status and independent assertions share the manifest recorded in
-[[rust-recognition-token-variable-use-gap]]. Preserve the original warning case rather than using it as
-evidence that the intended I-block body executed.
+The historical inputs are described in [[rust-recognition-token-variable-use-gap]].
+The warning did not prove that the intended I block executed. Replay the
+ordinary examples above independently of those historical scratch files.

@@ -1,4 +1,4 @@
-//! Subsequent statements must survive regex parsing and supported carriers.
+//! Subsequent statements must survive suffix lookahead and supported carriers.
 
 use linkedspec_core::ast::{BodyElementKind, SpecFile};
 use linkedspec_core::compiler::compile;
@@ -57,6 +57,38 @@ fn assert_carriers(action: &str, result: &str) -> CompiledSpec {
         json!(7),
     );
     compiled
+}
+
+#[test]
+fn variable_and_indexed_reads_preserve_following_writes() {
+    for (setup, value) in [
+        ("seed = 7", "seed"),
+        ("items = array(7)", "items[0]"),
+        ("table = hash(\"n\", 7)", "table[\"n\"]"),
+        ("seed = 7", "array(7)[0]"),
+    ] {
+        for separator in ["\n", "\r", "\r\n", ";", " # note\n"] {
+            let prefix = format!("{setup}; copied = {value}{separator}");
+            let write = "out[\"clé\"] = copied";
+            let compiled = assert_carriers(&format!("{prefix}{write}"), "out[\"clé\"]");
+            let statements = &compiled.rules[0].preamble.as_ref().unwrap().statements;
+            assert_eq!(statements.len(), 3);
+            let Expr::AssignNestedAccess {
+                source,
+                source_span,
+                ..
+            } = &statements[2].expr
+            else {
+                panic!("expected the following nested write");
+            };
+            assert_eq!(source, write);
+            assert_eq!(source_span.start, prefix.chars().count());
+            assert_eq!(
+                source_span.end,
+                prefix.chars().count() + write.chars().count()
+            );
+        }
+    }
 }
 
 #[test]

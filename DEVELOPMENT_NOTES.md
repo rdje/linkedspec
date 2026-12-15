@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Keep suffix lookahead local
+
+Both plain names and the last index consumed the statement break.
+Restore the cursor unless an allowed continuation follows. Nested
+write spans still use character positions. The CLI comparison and
+control cases are in docs/knowledge/rust-bare-variable-newline-consumption.md.
+
 ## 2026-12-15 — Preserve expected closers across rule fragments
 
 Share the stack within one validation trial. Keep quote opener offsets

@@ -217,6 +217,29 @@ spaces do not create a boundary. Nested semicolons inside expression payloads st
 the payload. Executable examples without inline comments therefore omit line-ending semicolons
 when a newline already separates the statements.
 
+In Rust, a newline can end a statement whose last expression is a
+variable or an indexed read. This rule returns `14` on input `x`.
+
+```spec
+Top::
+ I {
+  seed = 7
+  copied = seed
+  items = array(7)
+  selected = items[0]
+  total = add(copied, selected)
+ }
+ /x/ E { return(total) }
+```
+
+You can add `# note` after `copied = seed` without changing the result.
+To place that assignment and the next one on a single line, write
+`copied = seed; items = array(7)`. Spaces alone cause a compile error.
+When the next line continues the expression, Rust keeps the two lines
+together. For example, `selected = items` followed by `[0]` still reads
+the first item. The same applies to a call such as `array` followed by
+`(7)` or a variable such as `text` followed by `.trim()`.
+
 The Perl reference supports newline separation after assignments, captures, cursor
 changes, and marker-control statements as well as helper calls. These sequences
 lower like their equivalents separated by semicolons on one line. Newlines inside parentheses, brackets, blocks, quoted strings, regex payloads,
