@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Keep Dart codeblock origins across runtime copies
+
+Dart keeps the defining ID and typed body with each codeblock value.
+Explicit and contextual bodies use containing Unicode-scalar coordinates.
+The generated-plan engine retains the diagnostic. .58.2.8.5 owns the
+separate emitted wrapper loss. The shared receiver guard knowledge card
+records exact Dart, Julia and Lua reproductions.
+
 ## 2026-12-15 — Compile attached conditionals from authored source
 
 Dart and Julia slice the original conditional and lower dotted fallbacks

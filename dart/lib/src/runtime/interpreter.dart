@@ -293,7 +293,6 @@ final class LinkedSpecRuntimeEngine {
   final ProgressiveExecutionSeed? boundedChildParseAuthority;
   final StagedAstEnrichmentSeed? stagedAstEnrichmentSeed;
   final Map<int, ActionBlock> _userFunctionBodyCache = <int, ActionBlock>{};
-  final Map<String, ActionBlock> _codeblockBodyCache = <String, ActionBlock>{};
 
   /// Returns a fresh detached catalog for all 92 source-boundary projections.
   JsonObject typedSourceProjectionRows() => sourceLocationProjectionRows();
@@ -3842,10 +3841,14 @@ final class LinkedSpecRuntimeEngine {
               ),
             ),
         };
-      case ActionCodeblockArgumentExpr(:final source, :final bodyAst):
-      case ActionCodeblockLiteralExpr(:final source, :final bodyAst):
-        _codeblockBodyCache[source] = bodyAst;
-        return _copyValue(expr.toJson());
+      case ActionCodeblockArgumentExpr(:final bodyAst):
+      case ActionCodeblockLiteralExpr(:final bodyAst):
+        final value = _copyValue(expr.toJson()) as Map<String, Object?>;
+        _codeblockOrigins[value] = _RuntimeCodeblockOrigin(
+          bodyAst,
+          context.authoredActionId,
+        );
+        return value;
       case ActionCodeblockLiteralErrorExpr(:final code):
         throw RuntimeInterpreterException(
           'invalid callable-codeblock literal in rule $ruleLabel: $code',
@@ -4391,7 +4394,7 @@ final class LinkedSpecRuntimeEngine {
           operation: 'map_leaves_mutation',
           binding: receiver.name,
           method: 'map_leaves',
-          sourceSpan: _receiverMutationSourceSpan(receiver.sourceSpan),
+          sourceSpan: _receiverMutationSourceSpan(context, receiver.sourceSpan),
         ),
       );
     }
@@ -4414,7 +4417,7 @@ final class LinkedSpecRuntimeEngine {
           method: 'map_leaves',
           expectedKinds: const ['harray', 'array'],
           actualKind: actualKind,
-          sourceSpan: _receiverMutationSourceSpan(receiver.sourceSpan),
+          sourceSpan: _receiverMutationSourceSpan(context, receiver.sourceSpan),
         ),
       );
     }
@@ -5533,10 +5536,8 @@ final class LinkedSpecRuntimeEngine {
       );
     }
 
-    final body = _codeblockBodyCache.putIfAbsent(
-      codeblock.sourceText,
-      () => parseActionBlock(codeblock.bodySource),
-    );
+    final body =
+        codeblock.origin?.body ?? parseActionBlock(codeblock.bodySource);
     final bindings = <_ScopedVariableBinding>[];
     context.activeCodeblocks.add(
       _ActiveCodeblockInvocation(
@@ -5545,6 +5546,7 @@ final class LinkedSpecRuntimeEngine {
         codeblock: codeblock,
       ),
     );
+    context._authoredActionIds.add(codeblock.origin?.sourceId);
     try {
       for (
         var index = 0;
@@ -5579,6 +5581,7 @@ final class LinkedSpecRuntimeEngine {
       for (final binding in bindings.reversed) {
         context.exitScopedVariable(binding);
       }
+      context._authoredActionIds.removeLast();
       context.activeCodeblocks.removeLast();
     }
   }
@@ -5650,6 +5653,7 @@ final class LinkedSpecRuntimeEngine {
       );
     }
 
+    context._authoredActionIds.add('function:${entry.name}');
     try {
       final flow = _executeValueBlockStatements(
         block,
@@ -5660,6 +5664,7 @@ final class LinkedSpecRuntimeEngine {
       );
       return flow.returned ? _copyValue(flow.value) : null;
     } finally {
+      context._authoredActionIds.removeLast();
       context.resumeRuleLocalBindingTracking();
       snapshot.restore(context);
       context.activeUserFunctions.removeLast();
@@ -10659,6 +10664,7 @@ final class _RuntimeExecutionContext {
   final List<RuntimeLifecycleEvent> lifecycleEvents = <RuntimeLifecycleEvent>[];
   final List<int> cursorStack = <int>[];
   final List<String> _ruleStack = <String>[];
+  final List<String?> _authoredActionIds = <String?>[];
   final List<Map<String, _VariableSnapshot>> _ruleLocalBindingScopes =
       <Map<String, _VariableSnapshot>>[];
   final List<_RecognitionRuntimeFrame> _recognitionFrames =
@@ -10676,6 +10682,10 @@ final class _RuntimeExecutionContext {
 
   String? get currentRuleLabel {
     return _ruleStack.isEmpty ? null : _ruleStack.last;
+  }
+
+  String? get authoredActionId {
+    return _authoredActionIds.isEmpty ? null : _authoredActionIds.last;
   }
 
   bool get hasActiveRecognitionTransaction =>
@@ -11495,11 +11505,13 @@ final class _RuntimeExecutionContext {
 
   void enterRule(String label) {
     _ruleStack.add(label);
+    _authoredActionIds.add('action:$label');
   }
 
   void exitRule() {
     if (_ruleStack.isNotEmpty) {
       _ruleStack.removeLast();
+      _authoredActionIds.removeLast();
     }
   }
 
@@ -12213,16 +12225,8 @@ List<Object?> _asArray(Object? value) {
 }
 
 Map<String, Object?> _asHash(Object? value) {
-  if (value is Map<String, Object?>) {
-    return {
-      for (final entry in value.entries) entry.key: _copyValue(entry.value),
-    };
-  }
   if (value is Map) {
-    return {
-      for (final entry in value.entries)
-        '${entry.key}': _copyValue(entry.value),
-    };
+    return _copyValue(value) as Map<String, Object?>;
   }
   return <String, Object?>{};
 }
@@ -12533,8 +12537,16 @@ ActionSourceSpan _bindingTargetSpan(ActionSourceSpan sourceSpan, String name) {
   );
 }
 
-Map<String, Object?> _receiverMutationSourceSpan(ActionSourceSpan span) {
-  return {...span.toJson(), 'unit': 'unicode_scalar', 'provenance': 'authored'};
+Map<String, Object?> _receiverMutationSourceSpan(
+  _RuntimeExecutionContext context,
+  ActionSourceSpan span,
+) {
+  return {
+    if (context.authoredActionId case final id?) 'source_id': id,
+    ...span.toJson(),
+    'unit': 'unicode_scalar',
+    'provenance': 'authored',
+  };
 }
 
 void _assertReceiverMutationWritable(
@@ -12570,7 +12582,7 @@ Never _throwReceiverMutationReentrant(
       binding: binding,
       method: 'map_leaves',
       attempt: attempt,
-      sourceSpan: _receiverMutationSourceSpan(sourceSpan),
+      sourceSpan: _receiverMutationSourceSpan(context, sourceSpan),
     ),
   );
 }
@@ -13085,9 +13097,18 @@ _RuntimeCodeblockValue? _decodeRuntimeCodeblock(Object? value) {
     restParam: restParam as String?,
     minArity: minArity,
     maxArity: maxArity as int?,
-    sourceText: value['source_text'] as String,
     bodySource: value['body_source'] as String,
+    origin: _codeblockOrigins[value],
   );
+}
+
+final _codeblockOrigins = Expando<_RuntimeCodeblockOrigin>();
+
+final class _RuntimeCodeblockOrigin {
+  const _RuntimeCodeblockOrigin(this.body, this.sourceId);
+
+  final ActionBlock body;
+  final String? sourceId;
 }
 
 final class _RuntimeCodeblockValue {
@@ -13097,8 +13118,8 @@ final class _RuntimeCodeblockValue {
     required this.restParam,
     required this.minArity,
     required this.maxArity,
-    required this.sourceText,
     required this.bodySource,
+    required this.origin,
   });
 
   // An owned copy keeps caller mutations out of active-cycle matching.
@@ -13107,8 +13128,8 @@ final class _RuntimeCodeblockValue {
   final String? restParam;
   final int minArity;
   final int? maxArity;
-  final String sourceText;
   final String bodySource;
+  final _RuntimeCodeblockOrigin? origin;
 }
 
 // Compare the inert callback data retained for active-cycle detection.
@@ -13170,9 +13191,12 @@ Object? _copyValue(Object? value) {
     return [for (final item in value) _copyValue(item)];
   }
   if (value is Map<String, Object?>) {
-    return {
+    final copy = {
       for (final entry in value.entries) entry.key: _copyValue(entry.value),
     };
+    final origin = _codeblockOrigins[value];
+    if (origin != null) _codeblockOrigins[copy] = origin;
+    return copy;
   }
   if (value is Map) {
     return {

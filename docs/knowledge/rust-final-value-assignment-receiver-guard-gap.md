@@ -163,12 +163,36 @@ the physical suffix. Julia's route suite also checks the physical CRLF
 that .58.2.7 restored after an opening brace, including reconstructed
 specs.
 
-.58.2.8 owns diagnostic source identities. The Dart and Julia failures
-above have `start`, `end`, `unit` and `provenance` without the neutral
-fixture's `source_id`. Lua's `typed_source.receiver_mutation.reject_write`
-builds the same four-field record. Reproduce both Lua ABIs through the
-public API and carry the defining action/function identity where the
-contract requires it, including callbacks invoked by another rule.
+.58.2.8 owns diagnostic source identities. The native Dart, Julia and
+Lua guard originally returned `start`, `end`, `unit` and `provenance`
+without the neutral fixture's `source_id`. Rust's typed
+`ReceiverMutationError::payload` builds the same four-field span.
+
+In .58.2.8.1 Dart uses the definition's typed body and origin throughout
+codeblock creation, copies and invocation. A shared text-keyed cache
+formerly gave the first explicit literal's write the later literal's
+span, `[57,61)` instead of `[21,25)`. Identical callback text also displaced
+locations when a block was returned by `Make` or `make()`. The origin now
+uses the scoped `action:<rule>` or `function:<name>` of the definition.
+Rules entered from a callable get their own action identity. Codeblock
+copies keep an out-of-band reference to their own typed body and origin.
+An explicitly authored body now uses Unicode-scalar coordinates across
+non-BMP text. Attached and parenthesized argument bodies keep their
+containing offset instead of restarting at zero. The public record
+retains its eight fields.
+
+The Julia native probe reports `[57,61)` for the identical-literal case
+and no source identity for blocks from `Make` or `make()`. .58.2.8.2 owns
+both repairs. Repository-local PUC Lua 5.4.8 and LuaJIT report the actual
+`[21,25)` for the first literal and `[22,26)` for the cross-rule and
+function examples. Both omit the source identity. .58.2.8.3 owns that
+projection, and .58.2.8.4 owns the Rust typed diagnostic.
+
+Restored Dart execution through `executeGeneratedWithPlan` retains
+`action:Make` and `[22,26)`. A fresh emitted Dart module's public
+`execute` reports `generated_execution_failed`. Its detail is only the
+receiver exception's string representation. .58.2.8.5 owns propagating
+the typed diagnostic through that wrapper and checking the peer routes.
 
 Perl Get loses the action origin in the same direct final-assignment
 specimen. `LinkedSpec::ActionIR::AST::parse_action_block` reports the

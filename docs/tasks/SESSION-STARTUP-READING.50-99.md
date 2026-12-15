@@ -705,10 +705,38 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: RED2 each. Dart46, Julia761 and book pass. See .58.2.1 card.
   Commit: `SESSION-STARTUP-READING.58.2.7: preserve braced edge source offsets`.
 - ID: `SESSION-STARTUP-READING.58.2.8`
+  Status: `active`
+  Goal: Reconcile receiver-diagnostic source identities across backends.
+  Dependencies: .58.2.10.
+  Children: `.58.2.8.1`, `.58.2.8.2`, `.58.2.8.3`, `.58.2.8.4`, `.58.2.8.5`
+  Frontier: .58.2.8.2.
+  Acceptance: Verify defining action/function origins before .58.3. See .58.2.1 card.
+- ID: `SESSION-STARTUP-READING.58.2.8.1`
+  Status: `done`
+  Goal: Preserve Dart receiver source identity through codeblock values.
+  Acceptance: The first identical literal keeps its location. Copies retain their defining rule or function.
+  Verification tier: `focused`
+  Focused checks: Native, restored plan, callable/scanner controls and book.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact origins and spans.
+  Verification: RED then Dart70 PASS and exact restored plan. See .58.2.1 card.
+  Commit: `SESSION-STARTUP-READING.58.2.8.1: retain Dart receiver source origins`.
+- ID: `SESSION-STARTUP-READING.58.2.8.2`
   Status: `pending`
-  Goal: Reconcile Dart, Julia and Lua receiver diagnostic source identities.
-  Dependencies: .58.2.3.
-  Acceptance: Locate the defining action or function in failure spans before .58.3. See .58.2.1 card.
+  Goal: Preserve Julia receiver origins and resolve identical-literal span aliasing.
+  Acceptance: Exact source and span across callable transport. See .58.2.1 card.
+- ID: `SESSION-STARTUP-READING.58.2.8.3`
+  Status: `pending`
+  Goal: Include defining Lua receiver origins on both supported ABIs.
+  Acceptance: Verify typed copy and invocation provenance through normal entrypoints.
+- ID: `SESSION-STARTUP-READING.58.2.8.4`
+  Status: `pending`
+  Goal: Include defining Rust receiver origins in its typed failure payloads.
+  Acceptance: Compare native and generated spans to the neutral fields and authoring route.
+- ID: `SESSION-STARTUP-READING.58.2.8.5`
+  Status: `pending`
+  Goal: Retain typed receiver diagnostics through the emitted Dart wrapper.
+  Acceptance: Preserve the inner code and authored span. Check Julia and Lua emitted routes. See .58.2.1 card.
 - ID: `SESSION-STARTUP-READING.58.2.9`
   Status: `done`
   Goal: Preserve Dart and Julia plain lifecycle diagnostic offsets.
@@ -867,13 +895,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Boundary intake: MethodLowering's public helper paths guard undefined needle/replacement/prefix/suffix operands too and return the original source for empty old/prefix/suffix. Include these adjacent boundaries in the small public fixture before deciding repairs; do not extend global coercion or regex admission.
   Identity follow-up: The same literal-removal contract returns the original source when a nonempty affix does not match. Add numeric zero controls before closing this slice; the earlier61.1 local string-zero controls did not establish cross-backend identity.
   Verification: PASS October26 locked/offline Rust scalar_predicate_boundaries and direct scalar_null_propagation tests after actual RED; public Perl Get independently confirms the shared boundary fixture's values. Rust retains numeric substring flags and boolean matches. Compilation/rustfmt/book/fast continuity checks pass; broad .61.3 remains deferred.
-  Acceptance Checklist:
-  - [x] REPRODUCE / ISSUE: Shared public fixture reproduces true null predicates, inserted empty-old replacements, lost undefined operands and numeric zero changed to text for empty removals. Public Perl Get returns authored boundary values with no last_error; retained project-local scalar61.2-red/perl logs distinguish these failures.
-  - [x] ROOT CAUSE (WHY + WHERE): Engine::call_helper erases undefined operands via to_str, then applies host string predicates/replacement/removal. MethodLowering's generated-source helper paths retain defined guards and empty-operand source identity.
-  - [x] FIX: Guard undefined required literal operands and null predicate subjects before coercion; preserve numeric versus boolean result kinds. Empty old/prefix/suffix and unmatched affixes return the original cloned source. Keep regex admission and global conversion unchanged.
-  - [x] ADDRESSED (verified): Authored native/restored/generated-plan fixture PASS for helper/receiver nulls, undefined extra operands, empty text/patterns and original numeric identity; matches stays boolean. The extra unmatched-affix numeric control is RED before repair and GREEN afterward; zero/false retain their original kinds. Eager SNR effects still run once.
-  - [x] NO REGRESSION: Defined Unicode/literal metacharacter, prefix/suffix and zero/false controls plus direct scalar_null_propagation cargo test PASS; no exhaustive matrix or dependency implementation inspection.
-  - [x] LOCKSTEP: Public boundary examples, canonical fact/map, selected-value contract, task index and live handoff synchronized; book/history/fast continuity/diff checks pass before landing.
+  Exact checklist: `b9eda7d10:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .61.2.
   Commit: `SESSION-STARTUP-READING.61.2 - preserve Rust scalar operand boundaries`.
 - ID: `SESSION-STARTUP-READING.61.3`
   Status: `pending`

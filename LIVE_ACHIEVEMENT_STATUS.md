@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.58.2.10 preserves authored source in Dart and Julia attached conditionals.
+SESSION-STARTUP-READING.58.2.8.1 retains each Dart codeblock's defining source and span.
 
 ## Next Action
 
-SESSION-STARTUP-READING.58.2.8 restores receiver diagnostic source identities in Dart, Julia and Lua.
+SESSION-STARTUP-READING.58.2.8.2 repairs Julia codeblock origins and span aliasing.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.58.2.8.1 — Dart codeblock receiver diagnostics point to their actual definition.
 - SESSION-STARTUP-READING.58.2.10 — Dart and Julia conditional spans retain physical source and dotted fallbacks.
 - SESSION-STARTUP-READING.58.2.9 — Plain Dart and Julia lifecycle spans count authored whitespace.
 - SESSION-STARTUP-READING.58.2.7 — Dart and Julia retain braced edge offsets across CRLF and indentation.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.58.2.8 restores receiver diagnostic source identities in
 - SESSION-STARTUP-READING.58.4 — Rust guard reports the executed scalar assignment or append.
 - SESSION-STARTUP-READING.58.1 — Rust checks final writes before selector and RHS effects.
 - SESSION-STARTUP-READING.60.1 — Rust slice clips both the start and requested count.
-- SESSION-STARTUP-READING.69 — Rust keeps line breaks after plain and indexed reads.
 
 ## History
 

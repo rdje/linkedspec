@@ -426,7 +426,7 @@ final class _ActionParser {
       version: 1,
       signature: parsed.signature!,
       bodySource: bodySource,
-      bodyAst: _child(bodySource, bodyStart).parseBlock(),
+      bodyAst: _child(bodySource, bodyStart, characterSpans: true).parseBlock(),
       bodySpan: _characterSpan(bodyStart, bodyEnd),
     );
   }
@@ -753,14 +753,7 @@ final class _ActionParser {
         ActionPositionalArgument(
           _contextualCodeblockCandidate(
             source: blockSource,
-            sourceSpan: _span(
-              start + attached.openIndex,
-              start + attached.closeIndex + 1,
-            ),
-            bodyAst: _child(
-              attached.body,
-              start + attached.openIndex + 1,
-            ).parseBlock(),
+            start: start + attached.openIndex,
             syntax: ActionContextualBlockSyntax.attached,
           ),
         ),
@@ -1666,14 +1659,7 @@ final class _ActionParser {
       ActionPositionalArgument(
         _contextualCodeblockCandidate(
           source: blockSource,
-          sourceSpan: _span(
-            start + attached.openIndex,
-            start + attached.closeIndex + 1,
-          ),
-          bodyAst: _child(
-            attached.body,
-            start + attached.openIndex + 1,
-          ).parseBlock(),
+          start: start + attached.openIndex,
           syntax: ActionContextualBlockSyntax.attached,
         ),
       ),
@@ -1718,14 +1704,17 @@ final class _ActionParser {
           args.add(
             ActionKeywordArgument(
               name: name,
-              value: _parenthesizedCodeblockCandidate(expression),
+              value: _parenthesizedCodeblockCandidate(expression, value.start),
             ),
           );
           continue;
         }
       }
       final parsedExpression = _child(part.text, part.start).parseExpression();
-      final expression = _parenthesizedCodeblockCandidate(parsedExpression);
+      final expression = _parenthesizedCodeblockCandidate(
+        parsedExpression,
+        part.start,
+      );
       final keywordIndex = _findTopLevelAssignmentEquals(
         part.text,
         scope: _scope(part.start),
@@ -1759,27 +1748,30 @@ final class _ActionParser {
     );
   }
 
-  ActionExpr _parenthesizedCodeblockCandidate(ActionExpr expression) {
+  ActionExpr _parenthesizedCodeblockCandidate(
+    ActionExpr expression,
+    int start,
+  ) {
     if (expression is! ActionBlockValueExpr) {
       return expression;
     }
     return _contextualCodeblockCandidate(
       source: expression.source,
-      sourceSpan: expression.sourceSpan,
-      bodyAst: expression.block,
+      start: start,
       syntax: ActionContextualBlockSyntax.parenthesized,
     );
   }
 
   ActionContextualCodeblockCandidateExpr _contextualCodeblockCandidate({
     required String source,
-    required ActionSourceSpan sourceSpan,
-    required ActionBlock bodyAst,
+    required int start,
     required ActionContextualBlockSyntax syntax,
   }) {
+    final bodySource = source.substring(1, source.length - 1);
+    final bodyStart = start + 1;
     return ActionContextualCodeblockCandidateExpr(
       source: source,
-      sourceSpan: sourceSpan,
+      sourceSpan: _characterSpan(start, start + source.length),
       syntax: syntax,
       version: 1,
       signature: const CallableSignature(
@@ -1790,9 +1782,9 @@ final class _ActionParser {
         minArity: 0,
         maxArity: 0,
       ),
-      bodySource: bodyAst.source,
-      bodyAst: parseActionBlock(bodyAst.source),
-      bodySpan: bodyAst.sourceSpan,
+      bodySource: bodySource,
+      bodyAst: _child(bodySource, bodyStart, characterSpans: true).parseBlock(),
+      bodySpan: _characterSpan(bodyStart, start + source.length - 1),
     );
   }
 }

@@ -552,6 +552,7 @@ return(array(initial, tree, mapped))
       expect(diagnostic['operation'], 'map_leaves_mutation');
       expect(diagnostic['binding'], 'tree');
       expect(diagnostic['method'], 'map_leaves');
+      expect((diagnostic['source_span']! as Map)['source_id'], 'action:Top');
       if (testCase.$3 != null) {
         expect(diagnostic['actual_kind'], testCase.$3);
         expect(diagnostic['expected_kinds'], ['harray', 'array']);
@@ -747,6 +748,75 @@ return(array(initial, tree, mapped))
                 'end',
                 start + 4,
               ),
+        ),
+      );
+    });
+  }
+
+  const writeBlock = '{|| tree = []; return(2) }';
+  const contextualBlock = '{ tree = []; return(2) }';
+  const definingBody = 'pad = "🪲"; return($writeBlock)';
+  const stashDefinition =
+      'fn stash(value, callback: codeblock) {return(callback)}\n';
+  for (final (label, setup, declaration, identity, definition) in const [
+    ('first literal', 'cb = $writeBlock;', '', 'action:Top', null),
+    (
+      'another rule',
+      'cb = copy(call(Make));',
+      'Make:: I {$definingBody}\n',
+      'action:Make',
+      definingBody,
+    ),
+    (
+      'a user function',
+      'cb = make();',
+      'fn make() {$definingBody}\n',
+      'function:make',
+      definingBody,
+    ),
+    (
+      'an attached argument',
+      'cb = stash(0) $contextualBlock;',
+      stashDefinition,
+      'action:Top',
+      null,
+    ),
+    (
+      'a parenthesized argument',
+      'cb = stash(0, $contextualBlock);',
+      stashDefinition,
+      'action:Top',
+      null,
+    ),
+  ]) {
+    test('a codeblock from $label keeps its receiver write origin', () {
+      final action =
+          'tree = [1]; $setup decoy = $writeBlock; '
+          'return(tree.map_leaves!() { return(cb()) })';
+      final authored = definition ?? action;
+      final start = authored
+          .substring(0, authored.indexOf('tree = []'))
+          .runes
+          .length;
+      final engine = _engineForSource(
+        '${_sourceForAction(action)}$declaration',
+      );
+      expect(
+        () => engine.parse('xhello'),
+        throwsA(
+          isA<RuntimeInterpreterException>()
+              .having(
+                (error) => error.diagnostic?.code,
+                'code',
+                'receiver_mutation_reentrant',
+              )
+              .having((error) => error.diagnostic?.sourceSpan, 'source span', {
+                'source_id': identity,
+                'start': start,
+                'end': start + 4,
+                'unit': 'unicode_scalar',
+                'provenance': 'authored',
+              }),
         ),
       );
     });

@@ -31,6 +31,10 @@ and `validateSpec(...)` rejects a null value before runtime binding.
 
 Literal and body spans are half-open Unicode character offsets in the containing ActionIR source. Nested literals
 retain that same coordinate space even though Dart parses string indices as UTF-16 code-unit offsets internally.
+
+In `SESSION-STARTUP-READING.58.2.8.1`, the typed body and origin belong
+to the runtime value and travel with its copies. The definition's source
+identity survives callable transport and is available for receiver guards.
 Construction returns a recursively copied plain map, captures no environment, and never evaluates the body.
 Action contract and removed-selector traversal likewise treat the retained body as a deferred leaf, so body calls
 and `retv` reads cannot become eager construction-time dependencies.

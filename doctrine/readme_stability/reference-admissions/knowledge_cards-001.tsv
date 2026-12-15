@@ -44,7 +44,7 @@ docs/knowledge/dart-body-fluent-suffix-loss.md	DART-STARTUP-READING.2.24.2	01a06
 docs/knowledge/dart-body-suffix-omission.md	DART-STARTUP-READING.2.6	bd0d71d56a0eb17f9608fece48a552c89629c77e229d425804337deb798e9e74
 docs/knowledge/dart-callable-array-transform-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.78.6.3	7253ce787407f2f3b2dffa18b045c0898014eda6b92bf1d10c502363be149db5
 docs/knowledge/dart-callable-codeblock-dynamic-invocation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5556e6d7d99a3cd27d74e40b02ada510ea8f7c873802fe3abeb60e3bc1769175
-docs/knowledge/dart-callable-codeblock-literal-state.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4a60999d34b474a49ebbacb2be548435009c8e59b94d68e2607410e9ffa14c41
+docs/knowledge/dart-callable-codeblock-literal-state.md	SESSION-STARTUP-READING.58.2.8.1	479968d127bc31cc8d726ecb78d7d514539fe295f423b8c5f031b4230287553f
 docs/knowledge/dart-callable-key-count-preservation.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5	9fa8980ee02429c595b2239d79103df9f24cac2ff1e8761b81ce1b819da148b2
 docs/knowledge/dart-callable-pipeline-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.79.6.3	66ec16087325b5116ba446b95c1ce75dbec3480a0478217c7c06fd7810df3d7f
 docs/knowledge/dart-callback-helper-recursion-identity-gap.md	DART-STARTUP-READING.2.8.1	2a4a0340bf3a7cb94ad14319ee5e67034aa899c123a3285564a59029b89161fc

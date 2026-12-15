@@ -739,13 +739,32 @@ Top::
           'version',
           'signature',
           'body_source',
-          'body_ast',
         ]) {
           expect(
             attached[field],
             parenthesized[field],
             reason: '$field for $attachedIndex/$parenthesizedIndex',
           );
+        }
+        for (final (index, record) in [
+          (attachedIndex, attached),
+          (parenthesizedIndex, parenthesized),
+        ]) {
+          final body = record['body_source']! as String;
+          final argument = items[index];
+          final offset = payload.code.indexOf(body, argument.sourceSpan.start);
+          expect(
+            offset,
+            inInclusiveRange(0, argument.sourceSpan.end - body.length),
+          );
+          final start = payload.code.substring(0, offset).runes.length;
+          final span = {'start': start, 'end': start + body.runes.length};
+          expect(record['body_span'], span);
+          expect(record['body_ast'], {
+            ...parseActionBlock('${' ' * start}$body').toJson(),
+            'source': body,
+            'source_span': span,
+          });
         }
         expect(attached['kind'], 'codeblock_argument');
         expect(_record(attached['signature'])['positional_params'], isEmpty);
