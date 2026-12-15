@@ -150,6 +150,9 @@ final class GeneratedSourceException implements Exception {
     String? ruleLabel,
     String? handlerFamily,
   }) {
+    final diagnostic = detail is RuntimeInterpreterException
+        ? detail.diagnostic
+        : null;
     return GeneratedSourceException(
       stage: GeneratedSourceStage.executeGenerated,
       code: GeneratedSourceCode.generatedExecutionFailed,
@@ -157,7 +160,10 @@ final class GeneratedSourceException implements Exception {
       sourceIdentity: sourceIdentity,
       ruleLabel: ruleLabel,
       handlerFamily: handlerFamily,
-      detail: detail.toString(),
+      detail:
+          diagnostic != null && diagnostic.operation == 'map_leaves_mutation'
+          ? jsonEncode(diagnostic.toJson())
+          : detail.toString(),
     );
   }
 

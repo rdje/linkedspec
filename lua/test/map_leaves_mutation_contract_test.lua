@@ -753,6 +753,38 @@ do
   check_equal(json.decode(cli.stdout), 2, "primary CLI result")
 end
 
+do
+  local identity = "map-leaves-mutation/lua-guard.spec"
+  local source = source_for_action(
+    "tree = [1]; cb = copy(call(Make)); return(tree.map_leaves!() { return(cb()) })"
+  ) .. '\nMake:: I {pad = "🪲"; return({|| tree = []; return(2) })}\n'
+  local emitted = linkedspec.emit_lua_source_v2(compile_source(source), identity)
+  local generated = load_generated_module(emitted, "@map-leaves-mutation-lua-guard")
+  for _, operation in ipairs({
+    function() return generated.execute("xhello") end,
+    function() return generated.execute_with_trace("xhello", linkedspec.trace_config()) end,
+  }) do
+    local _, failure = capture(operation)
+    local typed_failure = linkedspec.is_generated_source_error(failure)
+    check(typed_failure, "emitted receiver typed failure")
+    if typed_failure then
+      local wrapper = linkedspec.generated_source_error_to_json(failure)
+      check_equal(wrapper.code, "generated_execution_failed", "emitted receiver outer code")
+      check_equal(wrapper.stage, "execute_generated", "emitted receiver stage")
+      check_equal(wrapper.source_identity, identity, "emitted receiver module identity")
+      local decoded, diagnostic = capture(function() return json.decode(wrapper.detail) end)
+      check(decoded, "emitted receiver detail is a JSON diagnostic")
+      if decoded then
+        check_equal(diagnostic.code, "receiver_mutation_reentrant", "emitted receiver inner code")
+        check_same_json(diagnostic.source_span, json.harray({
+          source_id = "action:Make", start = 22, ["end"] = 26,
+          unit = "unicode_scalar", provenance = "authored",
+        }), "emitted receiver authored span")
+      end
+    end
+  end
+end
+
 if #failures == 0 then
   io.stdout:write("map-leaves mutation Lua dual-ABI admission: ", assertions, " assertions passed\n")
 else

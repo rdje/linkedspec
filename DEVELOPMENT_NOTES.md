@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Preserve receiver diagnostics in emitted error details
+
+Dart, Julia, and Lua encode the runtime receiver diagnostic when wrapping
+an execution failure. The generated error's outer identity and existing
+string-valued `detail` field carry both locations. Direct and traced probes
+through fresh emitted modules cover the same cross-rule callback.
+
 ## 2026-12-15 — Keep Rust codeblock origins across runtime copies
 
 Rust scopes the receiver source ID to the active authored definition.

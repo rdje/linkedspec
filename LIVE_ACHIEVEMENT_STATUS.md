@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.58.2.8.4 retains Rust codeblock source IDs and keeps `copy` callable.
+SESSION-STARTUP-READING.58.2.8.5 retains receiver diagnostics in emitted Dart, Julia and Lua parser errors.
 
 ## Next Action
 
-SESSION-STARTUP-READING.58.2.8.5 checks and repairs typed receiver failures through emitted parser entry points.
+SESSION-STARTUP-READING.58.3 closes the receiver guard examples and runs canonical proof.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.58.2.8.5 — Emitted parser errors retain the authored receiver diagnostic.
 - SESSION-STARTUP-READING.58.2.8.4 — Rust codeblock copies retain their defining source and span.
 - SESSION-STARTUP-READING.58.2.8.3 — Lua codeblock copies retain their defining source and span.
 - SESSION-STARTUP-READING.58.2.8.2 — Julia codeblock receiver diagnostics point to their actual definition.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.58.2.8.5 checks and repairs typed receiver failures thro
 - SESSION-STARTUP-READING.19.2 — Both deferred Perl push forms guard their actual destination early.
 - SESSION-STARTUP-READING.19.1 — Perl codeblock scalar assignment checks the existing receiver slot first.
 - SESSION-STARTUP-READING.58.2.1 — Generated Rust guard retains typed locations and operand order.
-- SESSION-STARTUP-READING.58.5 — Rust guard locates executed helper and array-end calls.
 
 ## History
 

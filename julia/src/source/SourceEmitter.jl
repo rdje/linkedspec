@@ -487,6 +487,12 @@ function generated_source_execution_failed(
     rule_label = nothing,
     handler_family = nothing,
 )
+    diagnostic = detail isa RuntimeInterpreterException ? detail.diagnostic : nothing
+    runtime_detail = if diagnostic !== nothing && diagnostic.operation == "map_leaves_mutation"
+        JSON3.write(to_json(diagnostic))
+    else
+        _generated_source_detail(detail)
+    end
     return GeneratedSourceException(
         ExecuteGeneratedStage,
         GeneratedExecutionFailedCode,
@@ -494,7 +500,7 @@ function generated_source_execution_failed(
         source_identity;
         rule_label = rule_label,
         handler_family = handler_family,
-        detail = _generated_source_detail(detail),
+        detail = runtime_detail,
     )
 end
 

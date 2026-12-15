@@ -980,6 +980,41 @@ return(array(tree, result))
         end
     end
 
+    @testset "emitted receiver errors preserve their typed detail" begin
+        identity = "map-leaves-mutation/julia-guard.spec"
+        source = _map_leaves_mutation_source(
+            "tree = [1]; cb = copy(call(Make)); return(tree.map_leaves!() { return(cb()) })",
+        ) * "\nMake:: I {pad = \"🪲\"; return({|| tree = []; return(2) })}\n"
+        compiled = _map_leaves_mutation_source_engine(source).compiled_spec
+        host = Module(gensym(:JuliaGuardedReceiverGenerated))
+        Base.include_string(host, emit_julia_source_v2(compiled, identity))
+        parser = getfield(host, :LinkedSpecGeneratedParser)
+        execute = getfield(parser, :execute)
+        execute_with_trace = getfield(parser, :execute_with_trace)
+        for operation in (
+            () -> Base.invokelatest(execute, "xhello"),
+            () -> Base.invokelatest(execute_with_trace, "xhello", LinkedSpecTraceConfig()),
+        )
+            failure = try
+                operation()
+                nothing
+            catch error
+                error
+            end
+            @test failure isa GeneratedSourceException
+            wrapper = to_json(failure)
+            @test wrapper["code"] == "generated_execution_failed"
+            @test wrapper["stage"] == "execute_generated"
+            @test wrapper["source_identity"] == identity
+            diagnostic = JSON3.read(wrapper["detail"], Dict{String,Any})
+            @test diagnostic["code"] == "receiver_mutation_reentrant"
+            @test diagnostic["source_span"] == Dict(
+                "source_id" => "action:Make", "start" => 22, "end" => 26,
+                "unit" => "unicode_scalar", "provenance" => "authored",
+            )
+        end
+    end
+
     @testset "typed state survives supported Julia routes" begin
         identity = "map-leaves-mutation/julia.spec"
         source = _map_leaves_mutation_source(

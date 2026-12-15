@@ -287,6 +287,10 @@ classification. V1 identities fail at `validate_generated_plan` with
 `generated_source_contract_version_mismatch` before embedded spec-payload decoding and direct callers must
 regenerate the artifact from its `.spec` source.
 
+For a `map_leaves!` receiver failure, decode the outer error's `detail` with
+`linkedspec.json.decode`. The resulting diagnostic contains the failing check's
+`code` and the authored `source_span`.
+
 The ten family names are `default`, `or_acode`, `and_single_acode`, `and_acode_seq`, `and_bcode`, `or_bcode`,
 `rep_acode`, `rep_bcode`, `rep_and_acode`, and `rep_and_bcode`. Validation distinguishes row-count, ordered-label,
 known-family mismatch, and unknown-family drift. Unknown names are rejected before expected-family comparison.

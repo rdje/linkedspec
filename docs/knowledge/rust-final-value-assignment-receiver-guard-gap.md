@@ -15,8 +15,9 @@ answers:
   - "how does Julia retain the defining receiver span of identical codeblocks"
   - "why did Lua receiver spans restart in contextual codeblocks returned by a function"
   - "why did Rust copy turn a codeblock returned by a rule into an empty array"
+  - "how do emitted parsers carry a receiver mutation diagnostic"
 date: 2026-12-15
-status: .58.2.1 verifies generated Rust. .58.2.2/.58.2.4/.58.2.5 repair Perl offsets. .58.2.3/.58.2.7/.58.2.9/.58.2.10 repair Dart and Julia braced body offsets. .58.2.8 and .58.3 remain open.
+status: .58.2 completes focused Rust, Perl, Dart, Julia and Lua receiver diagnostic repairs and emitted checks. .58.3 owns canonical closeout.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.19 compares six exact fixtures through the verified Rust primary CLI and Perl Get at clean activation acbadc0fce4abdc03585c0fd26c9a1f7545958e2. Rust accepts final scalar/nested writes to the active tree receiver; Perl rejects both with receiver_mutation_reentrant. Nonfinal and explicit-return controls reject on both, while unrelated final assignment agrees. Complete engine reading locates the final-assignment bypass around eval_expr's guard."
 reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed receiver_write_spans_follow_ same_spelling_function_parameter_is_a_distinct_binding_identity"
@@ -225,10 +226,15 @@ value. The native, restored and generated-plan fixtures cover the defining
 action or function, including `copy(make())`, and exact Unicode-scalar spans.
 
 Restored Dart execution through `executeGeneratedWithPlan` retains
-`action:Make` and `[22,26)`. A fresh emitted Dart module's public
-`execute` reports `generated_execution_failed`. Its detail is only the
-receiver exception's string representation. .58.2.8.5 owns propagating
-the typed diagnostic through that wrapper and checking the peer routes.
+`action:Make` and `[22,26)`. .58.2.8.5 reproduces lost receiver diagnostics
+in fresh emitted Dart, Julia and Lua modules. The generated wrapper emits
+`generated_execution_failed`, but the original detail is rendered as
+exception text. All three now encode the runtime diagnostic as JSON in
+the existing `detail` string for `map_leaves_mutation` failures. The
+outer failure still identifies the generated spec. Direct and traced
+emitted calls retain the inner `receiver_mutation_reentrant` code and
+the span `[22,26)` in `action:Make`, where the callback returned by `Make`
+was defined.
 
 Perl Get loses the action origin in the same direct final-assignment
 specimen. `LinkedSpec::ActionIR::AST::parse_action_block` reports the

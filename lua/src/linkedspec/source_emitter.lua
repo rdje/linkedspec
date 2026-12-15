@@ -249,6 +249,13 @@ end
 function M.generated_source_execution_failed(source_identity, detail, options)
   if options == nil then options = {} end
   require_options(options, "generated execution failure")
+  local runtime_detail
+  if interpreter.is_runtime_interpreter_error(detail) and detail.diagnostic ~= nil and
+      detail.diagnostic.operation == "map_leaves_mutation" then
+    runtime_detail = json.encode(interpreter.to_json(detail.diagnostic))
+  else
+    runtime_detail = tostring(detail)
+  end
   return M.generated_source_error({
     stage = M.EXECUTE_GENERATED_STAGE,
     code = M.GENERATED_EXECUTION_FAILED_CODE,
@@ -256,7 +263,7 @@ function M.generated_source_execution_failed(source_identity, detail, options)
     source_identity = require_string(source_identity, "source_identity", true),
     rule_label = options.rule_label,
     handler_family = options.handler_family,
-    detail = tostring(detail),
+    detail = runtime_detail,
   })
 end
 

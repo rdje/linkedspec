@@ -629,13 +629,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: RED/GREEN in rust-final-value-assignment-receiver-guard-gap.md.
   Commit: `SESSION-STARTUP-READING.58.5: locate guarded Rust mutation calls`.
 - ID: `SESSION-STARTUP-READING.58.2`
-  Status: `active`
+  Status: `done`
   Goal: Verify final writes and exact diagnostics through Rust carriers and peer callback routes.
   Dependencies: .58.1, .58.4, .58.5, .19.1 and .19.2.
   Children: `.58.2.1`, `.58.2.2`, `.58.2.3`, `.58.2.4`, `.58.2.5`, `.58.2.6`, `.58.2.7`, `.58.2.8`, `.58.2.9`, `.58.2.10`
   Acceptance: Source spans, guard timing and typed failures across carriers. Own peer gaps.
-  Frontier: .58.2.8.
-  Commit: `pending`
+  Outcome: Focused repairs verified. .58.3 owns canonical closeout.
 - ID: `SESSION-STARTUP-READING.58.2.1`
   Status: `done`
   Goal: Verify Rust guard diagnostics through generated execution.
@@ -705,11 +704,10 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: RED2 each. Dart46, Julia761 and book pass. See .58.2.1 card.
   Commit: `SESSION-STARTUP-READING.58.2.7: preserve braced edge source offsets`.
 - ID: `SESSION-STARTUP-READING.58.2.8`
-  Status: `active`
+  Status: `done`
   Goal: Reconcile receiver-diagnostic source identities across backends.
   Dependencies: .58.2.10.
   Children: `.58.2.8.1`, `.58.2.8.2`, `.58.2.8.3`, `.58.2.8.4`, `.58.2.8.5`
-  Frontier: .58.2.8.5.
   Acceptance: Verify defining action/function origins before .58.3. See .58.2.1 card.
 - ID: `SESSION-STARTUP-READING.58.2.8.1`
   Status: `done`
@@ -753,9 +751,16 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: RED then 14 Rust tests PASS. See .58.2.1 card.
   Commit: `SESSION-STARTUP-READING.58.2.8.4: retain Rust receiver source origins`.
 - ID: `SESSION-STARTUP-READING.58.2.8.5`
-  Status: `pending`
-  Goal: Retain typed receiver diagnostics through the emitted Dart wrapper.
-  Acceptance: Preserve the inner code and authored span. Check Julia and Lua emitted routes. See .58.2.1 card.
+  Status: `done`
+  Goal: Retain typed receiver diagnostics through emitted wrappers.
+  Defect: Dart, Julia and Lua emit receiver details as exception text. See .58.2.1 card.
+  Acceptance: Preserve the inner code and authored span through direct and traced execution.
+  Verification tier: `focused`
+  Focused checks: Fresh modules, emitter and sink controls, mdBook.
+  Canonical trigger: .58.3 or push.
+  Claim verification: none: Exact wrapper and inner diagnostic fields.
+  Verification: RED then Dart, Julia, PUC/JIT PASS.
+  Commit: `SESSION-STARTUP-READING.58.2.8.5: retain emitted receiver diagnostics`.
 - ID: `SESSION-STARTUP-READING.58.2.9`
   Status: `done`
   Goal: Preserve Dart and Julia plain lifecycle diagnostic offsets.

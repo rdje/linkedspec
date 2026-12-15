@@ -941,6 +941,13 @@ return(array(initial, tree, mapped))
       ).firstMatch(emitted)![1]!;
       final emittedSpecJson = utf8.decode(base64Decode(encodedSpec));
       expect(emittedSpecJson, contains('map_leaves!'));
+      const guardedAction =
+          'tree = [1]; cb = copy(call(Make)); '
+          'return(tree.map_leaves!() { return(cb()) })';
+      final guarded = _engineForSource(
+        '${_sourceForAction(guardedAction)}'
+        '\nMake:: I {pad = "🪲"; return({|| tree = []; return(2) })}\n',
+      ).compiledSpec;
       final packageRoot = Directory.current.absolute;
       final scratch = Directory.systemTemp.createTempSync(
         'linkedspec-dart-map-leaves-mutation-emitted-',
@@ -959,14 +966,31 @@ dependencies:
     path: ${jsonEncode(packageRoot.path)}
 ''');
         File('${scratch.path}/lib/generated.dart').writeAsStringSync(emitted);
+        File(
+          '${scratch.path}/lib/guarded.dart',
+        ).writeAsStringSync(emitDartSourceV2(guarded, identity));
         File('${scratch.path}/bin/main.dart').writeAsStringSync(r'''
 import 'dart:convert';
 
+import 'package:linkedspec_dart/linkedspec_dart.dart';
 import 'package:linkedspec_map_leaves_mutation_emitted_probe/generated.dart'
     as generated;
+import 'package:linkedspec_map_leaves_mutation_emitted_probe/guarded.dart'
+    as guarded;
 
 void main() {
-  print(jsonEncode(generated.execute('xhello')));
+  final failures = <Map<String, Object?>>[];
+  for (final execute in [
+    () => guarded.execute('xhello'),
+    () => guarded.executeWithTrace('xhello', const LinkedSpecTraceConfig()),
+  ]) {
+    try {
+      execute();
+    } on GeneratedSourceException catch (error) {
+      failures.add(error.toJson());
+    }
+  }
+  print(jsonEncode({'value': generated.execute('xhello'), 'failures': failures}));
 }
 ''');
         final environment = {
@@ -993,7 +1017,25 @@ void main() {
                 'stderr:\n${process.stderr}',
           );
           if (arguments.first == 'run') {
-            expect(jsonDecode((process.stdout as String).trim()), expected);
+            final result = jsonDecode((process.stdout as String).trim()) as Map;
+            expect(result['value'], expected);
+            final failures = _objects(result['failures']);
+            expect(failures, hasLength(2));
+            for (final failure in failures) {
+              expect(failure['code'], 'generated_execution_failed');
+              expect(failure['stage'], 'execute_generated');
+              expect(failure['source_identity'], identity);
+              final diagnostic =
+                  jsonDecode(failure['detail']! as String) as Map;
+              expect(diagnostic['code'], 'receiver_mutation_reentrant');
+              expect(diagnostic['source_span'], {
+                'source_id': 'action:Make',
+                'start': 22,
+                'end': 26,
+                'unit': 'unicode_scalar',
+                'provenance': 'authored',
+              });
+            }
           }
         }
       } finally {

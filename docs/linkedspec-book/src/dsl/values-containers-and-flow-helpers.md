@@ -1213,6 +1213,12 @@ tree = [1]; cb = stash(0) { tree = []; return(2) };
 return(tree.map_leaves!() { return(cb()) });
 ```
 
+When you run an emitted parser, the outer `generated_execution_failed` error
+identifies the generated spec in `source_identity`. Decode its `detail` string
+as JSON to read the receiver diagnostic. Its `code` is
+`receiver_mutation_reentrant` in these examples, and `source_span.source_id`
+names the definition that contains the attempted write.
+
 Traversal follows the receiver's original root kind and shape. For an array root, this records the callback paths `0`, `1/0`, and `2`; the nested harray at index `2` is one opaque cross-kind leaf:
 
 ```text
