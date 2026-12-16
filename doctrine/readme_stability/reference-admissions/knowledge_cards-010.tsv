@@ -108,7 +108,7 @@ docs/knowledge/referenced-intermediate-qualified-runtime-target.md	TYPE-REFERENC
 docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b120e475c964351dc166598a5a9f0f6129e26b7bc7d938044c30e0d74adf26c6
 docs/knowledge/repeated-and-falsey-group-acceptance.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bc965e157960453b887b2bc533b4baa0053156b9e2c2552fb8aca8d6b15738dd
 docs/knowledge/replacement-repair-engineering-history-capacity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	150150147f888200b5434b758e675aca17936831df77c930882436128cbd081b
-docs/knowledge/repo-generated-artifact-cleanup-boundary.md	REPO-HYGIENE.30	d6d813f316dd224ced8dd955266709bdfcc5be9b11a58eb1014da62478e97729
+docs/knowledge/repo-generated-artifact-cleanup-boundary.md	REPO-HYGIENE.38	e1ec77b5950b7551dc273b91ff45bf5e4491d14588cb61a1100b0c6954e1411a
 docs/knowledge/repository-root-path-portability.md	TYPE-REFERENCE-BOOK.1.2.23.3.78.2	5314485beb8a2d0d285ac5f1f162c6f5c21d4c449bf85d9f1d989eab8f8c37ff
 docs/knowledge/repository-root-relocation-process-proof.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	01a50226185352ff47d312072c38914ed46b4c0dcf85f8fe50772138d84f0954
 docs/knowledge/restricted-macos-ram-host-size-fallback.md	TYPE-REFERENCE-BOOK.1.2.23.4.14	469aec551a2e4bb4ce1338b416e30dc9f93add0c2361f10a99fb9eda501b98ad

@@ -14,6 +14,7 @@ answers:
   - "can I delete docs/linkedspec-book/book"
   - "how did the December 3 cleanup verify obsolete mdBook renders"
   - "where is the latest disk cleanup in the mdBook"
+  - "why does docs occupy fifteen GiB when the mdBook source is small"
   - "should cleanup delete rgx log files"
   - "should cleanup delete rgx bin files"
   - "which Julia generated artifacts are safe to delete"
@@ -62,6 +63,17 @@ outcomes; generated payloads remain ignored local data. Verify every disposal or
 untracking candidate and preserve unique source data. Default outgoing monitor
 retention is bounded; see [[bounded-outgoing-monitor-retention]]. Old dated custody
 observations below are historical facts, not permission to commit generated output.
+
+## December 16 requested cleanup
+
+Most of the `docs` footprint is in `docs/checkpoints`. The mdBook source
+occupied 3,500 KiB. `REPO-HYGIENE.38` removed five aliases after comparing
+all reconstructed bytes with their retained chunks. It also removed complete
+audit replays, idle managed runs, a rebuildable Rust target and superseded
+logs. Protected historical reader paths remain owned by `.26` and tracked
+artifact review remains under `TYPE-REFERENCE-BOOK.1.2.23.4.45.3`.
+Read `docs/checkpoints/REPO-HYGIENE.38/REVIEW.md` for the exact commands and
+the limits of allocated file counts.
 
 ## December 4 daily cleanup
 

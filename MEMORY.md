@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `59dac4693236004a28b8488cae0906105fa20c22` — clean activation for SESSION-STARTUP-READING.58.3.
-- latest_completed_leaf: `SESSION-STARTUP-READING.58.3`, subject `SESSION-STARTUP-READING.58.3: close receiver write guard verification`.
-- active_work_unit: `SESSION-STARTUP-READING.58.3` closes receiver guard verification with the canonical receipt.
+- activation_commit: `67e2bb0d5edbb89e6c3d32ca575f17a7671d4812` — clean activation for REPO-HYGIENE.38.
+- latest_completed_leaf: `REPO-HYGIENE.38`, subject `REPO-HYGIENE.38: reclaim verified local artifacts`.
+- active_work_unit: `SESSION-STARTUP-READING.59.1` repairs Perl statement substitution.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Complete the director-requested safe artifact cleanup in REPO-HYGIENE, then resume SESSION-STARTUP-READING.59.1 for Perl statement regex substitution. See docs/ARTIFACT_CLEANUP.md and docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md.
+- next_action: Reproduce Perl ordinary and callback statement regex substitution in SESSION-STARTUP-READING.59.1. See docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
@@ -26,7 +26,7 @@
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: The task evidence collection is near its byte limit. Use the canonical card for detail and the indexed reader for exact archived narratives. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4907 matches `5fd53ce31:DEVELOPMENT_NOTES.md` lines 245–457 and the indexed reader byte for byte. Earlier rollovers remain in Git.
-- cleanup: REPO-HYGIENE.37 records December 14 disposal in `docs/ARTIFACT_CLEANUP.md`. Preserve nested repositories, archived consumers and historical .26 inputs.
+- cleanup: REPO-HYGIENE.38 records December 16 disposal in `docs/ARTIFACT_CLEANUP.md`. `.26` retains historical reader inputs. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

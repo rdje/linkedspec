@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.38",
+  "claims": [
+    {
+      "name": "december-sixteen-local-disposition",
+      "statement": "The reviewed cleanup removed 21,590,999,040 allocated file bytes. A cold offline Rust CLI build succeeded after the main target was cleared.",
+      "scope": "LinkedSpec at 67e2bb0d5. Selected Cargo target inodes and single-link regular files in verified aliases, audit replays, idle managed runs and superseded logs. Excludes directory metadata and changes to free space elsewhere on the shared volume.",
+      "rederive": {
+        "status": "checked",
+        "command": "Use bash tools/run_python_project_data.sh with the dated rust_cleanup.py and copies_cleanup.py scopes under docs/checkpoints/REPO-HYGIENE.38. The review gives the exact cold offline Cargo and CLI command. Compare with du -ks rust/target and check the selected residue.",
+        "granularity": "Cargo per inode, verified copies per selected regular file and aggregated by cleanup scope.",
+        "result": "Rust census and du agreed on 15,906,160,640 allocated bytes. Five aliases removed 1,556,574,208 bytes, 27 replay directories removed 2,296,332,288, 20 abandoned runs removed 1,656,184,832, and four logs removed 175,747,072. The offline Rust CLI returned the JSON string ok."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A symlink or unrelated repository beneath a cleanup root is harmless to traverse, or apparent Cargo size measures unique allocation.",
+        "oracle": "Use the scoped fixture controls and compare independently allocated Rust bytes measured by du with per-inode allocation and Cargo's logical file total.",
+        "red_control": "Unknown links and a repository marker refused selection, and the adjacent file survived scoped removal. Cargo reported 42.7 GiB of logical output across 154,945 names, which the unique-inode census and du measured as 14.8 GiB allocated. Initial managed-run review refused eight directories with links until those exact fixture links were identified."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "The checks, selection rules, original reconstructable archive inputs and commands remain. Original allocated blocks, historical liveness and discarded raw CI transcripts cannot be replayed. Keep historical reader trees pending reconstruction support."
+      }
+    }
+  ]
+}

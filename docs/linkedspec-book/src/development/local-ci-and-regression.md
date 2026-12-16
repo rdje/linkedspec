@@ -1123,10 +1123,10 @@ assert(linkedspec.corpus_execution_passed(execution))
 
 ### Retaining repository-local caches
 
-The repository is on a high-capacity SSD, so reusable build and package caches are retained by default. Do not
-routinely delete `rust/target`, the repository-local Julia depot, Dart packages, or similar warmed state. A
-specific disposable per-run scratch directory may be removed only after proving that no process uses it and that
-it contains no retained diagnostic evidence.
+The book chapters live in `docs/linkedspec-book/src`. Most space under `docs` comes from `docs/checkpoints`, where older verification runs stored inputs and captured outputs.
+Keep warmed build and package caches by default, including the Rust target, Julia depot, and Dart packages.
+Remove disposable run directories only after checking that they are idle and contain no retained diagnostic evidence.
+The December 16 cleanup verified five checkpoint copies against their tracked inputs and rebuilt the Rust CLI offline after clearing the idle target.
 
 An explicitly requested October30 cleanup removes obsolete compiler object files from the old pre-adoption Cargo target. It selects only old, regular, non-executable, single-link `.rcgu.o` entries after permitted liveness checks and a reversible quarantine. The current offline Rust check passes with that old directory unavailable. Exact identity and residue checks preserve historical executables, hardlinked outputs, all other entries, source/evidence, package stores and current caches. The adjacent retained dependency repository is untouched. The dated claim records file metadata rather than physical free-space causality; this is not a recurring purge policy.
 

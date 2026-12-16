@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-16 — Verify local artifact disposal
+
+`REPO-HYGIENE.38` removed 21,590,999,040 allocated file bytes. The two cleanup
+recipes verify idle paths, reconstruction and residue. Cold Cargo rebuilt the
+CLI offline in a managed target and returned the expected JSON. Historical
+reader paths remain with `.26` and Git-tracked checkpoint classification with
+`TYPE-REFERENCE-BOOK.1.2.23.4.45.3`.
+
 ## 2026-12-15 — Bind receiver guard closeout to the canonical receipt
 
 Run `tools/run_ci_local.sh` with the six-runtime mutation and primary CLI

@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-12-14T19:37:40Z
-- Summary: REPO-HYGIENE.37 reduced allocated files by 30,708,559,872 bytes by rebuilding the Rust target offline and removing idle logs, compiler intermediates, old book renders and one outgoing estimate. See `docs/claims/REPO-HYGIENE.37.json`.
+- Date: 2026-12-16T20:20:07Z
+- Summary: REPO-HYGIENE.38 removed 21,590,999,040 allocated file bytes from the idle Rust target, exact checkpoint and replay copies, abandoned runs, and four superseded CI logs. The Rust CLI rebuilt offline. See `docs/claims/REPO-HYGIENE.38.json`.

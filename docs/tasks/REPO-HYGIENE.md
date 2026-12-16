@@ -32,7 +32,19 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.37`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.38`.
+
+- ID: `REPO-HYGIENE.38`
+  Status: `done`
+  Activation commit: `67e2bb0d5edbb89e6c3d32ca575f17a7671d4812`.
+  Goal: Reclaim safe generated artifacts across LinkedSpec and account for the large `docs` footprint.
+  Acceptance: Verify ignored output ownership, current use, regeneration and exact residue. Retain source inputs and other repositories. Update the cleanup record and book. Resume startup .59.1.
+  Verification tier: `focused`
+  Focused checks: Cargo identity and liveness, independent du, offline CLI build, exact copy oracles, guarded removal controls, residue, and book render.
+  Canonical trigger: Final clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.38.json`
+  Verification: Selected files accounted for 21,590,999,040 allocated bytes. Cold Rust CLI returned the expected JSON. The review records five categories and reader-dependent exclusions.
+  Commit: `REPO-HYGIENE.38: reclaim verified local artifacts`.
 
 - ID: `REPO-HYGIENE.37`
   Status: `done`
@@ -179,6 +191,7 @@ the durable handoff state current.
   Goal: Make published historical proof readers reconstruct ignored input trees on a clean checkout.
   Reproduction: The .1.1.1.2 guarded consumer opens the scratch path in its recorded observation. A missing copy fails input verification despite available Git sources and overlays.
   Acceptance: Regenerate and verify the manifest from retained sources in a managed run before reading it. Preserve historical instruments and observations.
+  December 16 intake: Historical reports name all 40 inspected trees in `pipeline-source-provenance`, `quoted-boundary`, `legacy-call-source`, and `mapped-replacement`. The mapped-replacement inverse opens its recorded `input_tree`. Retain the 164 verified large copies until their readers can rebuild their inputs. See .38.
 
 - ID: `REPO-HYGIENE.23`
   Status: `done` (2026-10-25)
@@ -558,6 +571,7 @@ the durable handoff state current.
 
 | Date | Leaf | Checks | Result |
 | --- | --- | --- | --- |
+| `2026-12-16` | `REPO-HYGIENE.38` | Guard controls, exact aliases, abandoned markers, Rust inode and du census, offline CLI, residue and book | PASS. Exact commands and scope in `docs/checkpoints/REPO-HYGIENE.38/REVIEW.md`. |
 | `2026-10-10–24` | `.15`, `.16`, `.22` | Exact dated checks retained at `b1aa4fd17:docs/tasks/REPO-HYGIENE.md` and in their claims. | PASS, zero removals. |
 | `2026-10-09` | `REPO-HYGIENE.14` | Guarded actual census/review, independent metadata and size/boundary/channel controls; memory/Knowledge/history/claims/diff/hooks | PASS — dated retained snapshot; zero removals. |
 | `2026-10-08` | `REPO-HYGIENE.13` | Actual census/live lstat/source guards/boundary fixtures/claim preservation; memory/Knowledge/history/diff and normal doctrines | PASS — dated retained snapshot; zero removals. |
@@ -578,6 +592,7 @@ the durable handoff state current.
 
 | Leaf | Commit subject or reference | Notes |
 | --- | --- | --- |
+| `REPO-HYGIENE.38` | `REPO-HYGIENE.38: reclaim verified local artifacts` | December 16 cleanup; resume startup `.59.1`. |
 | `REPO-HYGIENE.22` | `REPO-HYGIENE.22 - review retained artifacts with independent population checks` | Dated retention only; Rust17.3 follows clean landing. |
 | `REPO-HYGIENE.16` | `REPO-HYGIENE.16 - retain due artifact metadata review` | Dated actual metadata/zero removals and preceding readonly baseline; .10 before cache .9. |
 | `REPO-HYGIENE.15` | `REPO-HYGIENE.15 - retain due artifact review and repair commit pointers` | Dated metadata/full channels, zero removals, old attribution repaired; resume assignment required .5.2. |
@@ -645,12 +660,9 @@ the durable handoff state current.
 
 ## Acceptance Checklist — REPO-HYGIENE.18
 
-- [x] **REPRODUCE / ISSUE** — October16 cleanup is over24h old at clean e2ec1e96b; complete original507/full117862 and actual readonly baseline are retained before shared writes.
-- [x] **ROOT CAUSE (WHY + WHERE)** — Dated metadata needs a new observation. New readers exposed premature ordering, unfiltered gap inputs, archive/filesystem mode equality and an inline heading insertion; exact original sources/full reached channels and malformed root remain retained.
-- [x] **FIX** — Retain all artifacts/caches and latest-only date; filter non-live legs, keep mode fields separate and restore exact accepted preamble with anchored headings. One existing mode card and one complete dated engineering note preserve the re-derived rule; all original bytes remain recoverable.
-- [x] **ADDRESSED (verified)** — Actual capture/live metadata/independent lstat/traversal and four channel/three preservation controls PASS; full1486-mode census, corrected readers and readonly155/full40701 PASS.
-- [x] **NO REGRESSION** — Runtime/dependencies/gates/budgets remain exact. Both complete book89/four-control epochs pass; knowledge-map/scripts/check_knowledge_map.sh and both public history pressure checks PASS. No chmod, deletion or recovery/purge.
-- [x] **LOCKSTEP** — Current Knowledge twelve overlays, book entrypoint, cleanup record, roads/task frontiers, bounded live/current pointer and git diff --check align; if/while .5.2 follows the clean focused boundary.
+Completed the October 16 retention review with independent mode and reader
+checks. The exact accepted checklist is retained at
+`67e2bb0d5:docs/tasks/REPO-HYGIENE.md` under `REPO-HYGIENE.18`.
 
 ## Acceptance Checklist — REPO-HYGIENE.24.1
 
