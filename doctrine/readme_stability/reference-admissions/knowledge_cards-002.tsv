@@ -92,7 +92,7 @@ docs/knowledge/dart-starter-corpus-batch.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	abac
 docs/knowledge/dart-startup-reading-coverage.md	DART-STARTUP-READING.2.17.3	b306268ac6825003bed48956240c1cd1bcc41bac10d1ac8a6d8b70dc5629478a
 docs/knowledge/dart-statement-helper-mutation-parity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5a0ccf138381172752059e97c78ce4a7525f8de7e5d12071938706e3de9f9bc0
 docs/knowledge/dart-string-predicate-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d82227b070cb6545d7461869dbc1bd738f55a6684019529c8ad8210d43380caa
-docs/knowledge/dart-structural-pcre-parser-smoke-parity.md	SESSION-STARTUP-READING.57.6.2	c79026811ea954ea6ac6700efdc7ea8aa16ee84cf9375674e08aefb268865894
+docs/knowledge/dart-structural-pcre-parser-smoke-parity.md	SESSION-STARTUP-READING.58.3	84948164eab39d82c217b09dd0d05f25dab10ee19b912c1b9ef02f63cd20d8bd
 docs/knowledge/dart-trace-controls-sinks.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	38c614e98ab99d7495e2321e7395f678109c599d195c62c93c0864c2916cee0e
 docs/knowledge/dart-uniform-binding-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	04c752456f1c14ed6bb2d4e9b0c3ef312f04b266cbdc31ae8e47c87b16668508
 docs/knowledge/dart-user-function-runtime-execution.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b0445cf8ef6b02546141c17f86111c99ff21b89f5ea9f084e0190aea1bdd8aab

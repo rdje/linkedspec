@@ -10,6 +10,37 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-15 — Bind receiver guard closeout to the canonical receipt
+
+Run `tools/run_ci_local.sh` with the six-runtime mutation and primary CLI
+matrices enabled. The native and emitted receiver fixtures cover authored
+source IDs, executed spans, binding identity and operand ordering. Keep the
+dated pre-repair observations in the shared guard knowledge card.
+The reference-scope replay exposed missing committed source successors.
+The replay now validates those parents and images before exposing the
+archived inputs. The storage census also admits `t/ptchange.t`, which
+already allocates under the checkout's managed scratch root.
+The isolated historical audit checks the committed Dart parser, Phase0
+fixture and runtime/test source images before restoring the earlier audit
+views. The recovered logs and dated runtime results stay intact.
+The diagnostic-carrier check validates the exact Perl marker-identity and
+Julia host-identity source transitions above the original hard-cap inputs.
+The selector scanner recognizes the committed Perl dependency-release
+fixture and its two unchanged mocked selector inputs by exact digest.
+Phase0 now expects DSL validation to identify the rule after an unclosed
+action when its apparent closing brace is inside a comment. Its multiline
+helper and staged enrichment subprocess plans cover the added regressions.
+The Perl signed-selector fixture checks the authored action coordinates
+for callable failures through native and independently emitted execution.
+The Perl receiver-copy probe injects its typed operand into the parsed
+return statement and gives the typed and source receivers different values.
+Perl statement parsing forwards the original trim slot with its offset.
+The `set` path scopes the value AST around the existing callback dispatch.
+The main CLI matrix passed. The separate Unicode case exposed Dart's stale
+complete-line suffix after `f4eb11196`. Four current structural regex forms
+now stop before the trailing hash comment and retain their prior match spans.
+The audit checks the matcher against the closeout activation and current bytes.
+
 ## 2026-12-15 — Preserve receiver diagnostics in emitted error details
 
 Dart, Julia, and Lua encode the runtime receiver diagnostic when wrapping

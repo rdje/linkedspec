@@ -689,8 +689,8 @@
         "resolved_index": -1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 11,
+          "start": 34,
+          "end": 36,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -737,8 +737,8 @@
         "resolved_index": -1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 11,
+          "start": 26,
+          "end": 28,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -783,8 +783,8 @@
         "reason": "negative_integer",
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 11,
+          "start": 17,
+          "end": 19,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -833,8 +833,8 @@
         "reason": "negative_integer",
         "source_span": {
           "source_id": "action:Top",
-          "start": 16,
-          "end": 18,
+          "start": 33,
+          "end": 35,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -879,8 +879,8 @@
         "actual_kind": "null",
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 11,
+          "start": 29,
+          "end": 31,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -925,8 +925,8 @@
         "actual_kind": "harray",
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 11,
+          "start": 26,
+          "end": 28,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -975,8 +975,8 @@
         "actual_kind": "null",
         "source_span": {
           "source_id": "action:Top",
-          "start": 13,
-          "end": 15,
+          "start": 35,
+          "end": 37,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1021,8 +1021,8 @@
         "length": 1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 10,
+          "start": 28,
+          "end": 29,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1071,8 +1071,8 @@
         "length": 1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 13,
-          "end": 14,
+          "start": 34,
+          "end": 35,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1123,8 +1123,8 @@
         "resolved_index": -1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 13,
-          "end": 15,
+          "start": 34,
+          "end": 36,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1173,8 +1173,8 @@
         "reason": "kind_not_path_selector",
         "source_span": {
           "source_id": "action:Top",
-          "start": 13,
-          "end": 17,
+          "start": 30,
+          "end": 34,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1219,8 +1219,8 @@
         "reason": "kind_not_path_selector",
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 13,
+          "start": 29,
+          "end": 33,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1265,8 +1265,8 @@
         "reason": "fractional_number",
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 13,
+          "start": 28,
+          "end": 32,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1313,8 +1313,8 @@
         "resolved_index": -1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 11,
+          "start": 67,
+          "end": 69,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1397,8 +1397,8 @@
         "resolved_index": -1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 14,
-          "end": 16,
+          "start": 38,
+          "end": 40,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1782,8 +1782,8 @@
         "reason": "negative_integer",
         "source_span": {
           "source_id": "action:Top",
-          "start": 12,
-          "end": 14,
+          "start": 20,
+          "end": 22,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1806,8 +1806,8 @@
         "reason": "negative_integer",
         "source_span": {
           "source_id": "action:Top",
-          "start": 12,
-          "end": 14,
+          "start": 29,
+          "end": 31,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1877,8 +1877,8 @@
         "attempt": "nested_write",
         "source_span": {
           "source_id": "action:Top",
-          "start": 4,
-          "end": 8,
+          "start": 63,
+          "end": 67,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },

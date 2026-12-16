@@ -640,14 +640,18 @@ _StructuralRegExp? _compileStructuralRegex(
   );
 }
 
-const _specLifecycleLineBlockPattern =
-    r'''(?m:^[ \t]*(I|LS|LE|LX|E|EX|IT)[ \t]*(?<blkLBL>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkLBL))*+\})[ \t]*(?=\r?$))''';
+const _specLineEnd = r'(?=\r?$))';
+const _specCommentOrLineEnd = r'(?=#|\r?$))';
+const _specLifecycleLineBlockPrefix =
+    r'''(?m:^[ \t]*(I|LS|LE|LX|E|EX|IT)[ \t]*(?<blkLBL>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkLBL))*+\})[ \t]*''';
 const _specStandaloneLifecycleBlockPattern =
     r'''(?m:^[ \t]*(?<blkSLB>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkSLB))*+\})[ \t]*(?=\r?$))''';
 const _specStandaloneLifecycleMemberPattern =
     r'''(?:\G\s*|(?m:^[ \t]*))(?<blkSLB>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkSLB))*+\})''';
 const _specBareHeaderPrefix =
     r'(?m:(?:^|(?<inline_bare>\G)(?![ \t]*(?:I|LS|LE|LX|E|EX|IT)(?!\w)))[ \t]*';
+const _specBarePlainSuffix =
+    r')[ \t]*(?:\[[ \t]*(?<selector>[^\]\s]+)[ \t]*\][ \t]*)?[ \t]*';
 const _specBareFluentLifecycleGuard = r'(?!(?:I|LS|LE|LX|E|EX|IT)\s*\.)';
 const _specFunctionBodyTokenPrefix = r'\/\/[^\n]*|#[^\n]*|';
 const _specFunctionBodyTokenSuffix = r'|\/|(?&blk';
@@ -715,12 +719,12 @@ enum _StructuralRegexKind {
       return _StructuralRegexKind.specBareFluent;
     }
     if (headerBareTarget &&
-        pattern.endsWith(
-          r')[ \t]*(?:\[[ \t]*(?<selector>[^\]\s]+)[ \t]*\][ \t]*)?[ \t]*(?=\r?$))',
-        )) {
+        (pattern.endsWith('$_specBarePlainSuffix$_specLineEnd') ||
+            pattern.endsWith('$_specBarePlainSuffix$_specCommentOrLineEnd'))) {
       return _StructuralRegexKind.specBarePlain;
     }
-    if (pattern == _specLifecycleLineBlockPattern) {
+    if (pattern == '$_specLifecycleLineBlockPrefix$_specLineEnd' ||
+        pattern == '$_specLifecycleLineBlockPrefix$_specCommentOrLineEnd') {
       return _StructuralRegexKind.specLifecycleLineBlock;
     }
     if (pattern == _specStandaloneLifecycleBlockPattern) {
@@ -873,7 +877,8 @@ final class _StructuralRegExp implements Pattern {
        _isMultiLine = isMultiLine,
        _isUnicode = isUnicode,
        _isDotAll = isDotAll,
-       _hasBareHeader = pattern.startsWith(_specBareHeaderPrefix) {
+       _hasBareHeader = pattern.startsWith(_specBareHeaderPrefix),
+       _allowsTrailingComment = pattern.endsWith(_specCommentOrLineEnd) {
     _specPrefix = _compileSpecStructuralPrefix(
       pattern,
       kind,
@@ -891,6 +896,7 @@ final class _StructuralRegExp implements Pattern {
   final bool _isUnicode;
   final bool _isDotAll;
   final bool _hasBareHeader;
+  final bool _allowsTrailingComment;
   late final RegExp? _specPrefix;
   late final RegExp? _functionBodyToken = _compileFunctionBodyToken();
   static final _cursorWhitespacePrefix = RegExp(r'\s*');
@@ -1187,7 +1193,11 @@ final class _StructuralRegExp implements Pattern {
     if (blockEnd == null) {
       return null;
     }
-    final end = _physicalLineMatchEnd(input, blockEnd);
+    final end = _physicalLineMatchEnd(
+      input,
+      blockEnd,
+      allowComment: _allowsTrailingComment,
+    );
     if (end == null) {
       return null;
     }
@@ -1237,7 +1247,11 @@ final class _StructuralRegExp implements Pattern {
       block = input.substring(afterChain, blockEnd);
       contentEnd = blockEnd;
     }
-    final end = _physicalLineMatchEnd(input, contentEnd);
+    final end = _physicalLineMatchEnd(
+      input,
+      contentEnd,
+      allowComment: _allowsTrailingComment,
+    );
     if (end == null) {
       return null;
     }
@@ -1275,7 +1289,11 @@ final class _StructuralRegExp implements Pattern {
     if (match == null) {
       return null;
     }
-    final end = _physicalLineMatchEnd(input, match.prefix.end);
+    final end = _physicalLineMatchEnd(
+      input,
+      match.prefix.end,
+      allowComment: _allowsTrailingComment,
+    );
     if (end == null) {
       return null;
     }
@@ -1311,7 +1329,11 @@ final class _StructuralRegExp implements Pattern {
       return null;
     }
     final end = completeLine
-        ? _physicalLineMatchEnd(input, blockEnd)
+        ? _physicalLineMatchEnd(
+            input,
+            blockEnd,
+            allowComment: _allowsTrailingComment,
+          )
         : blockEnd;
     if (end == null) {
       return null;
@@ -2144,7 +2166,11 @@ int _skipWhitespace(String input, int start) {
   return cursor;
 }
 
-int? _physicalLineMatchEnd(String input, int start) {
+int? _physicalLineMatchEnd(
+  String input,
+  int start, {
+  bool allowComment = false,
+}) {
   var cursor = start;
   while (cursor < input.length) {
     final code = input.codeUnitAt(cursor);
@@ -2154,6 +2180,9 @@ int? _physicalLineMatchEnd(String input, int start) {
     cursor += 1;
   }
   if (cursor == input.length || input.codeUnitAt(cursor) == _lineFeed) {
+    return cursor;
+  }
+  if (allowComment && input.codeUnitAt(cursor) == _numberSign) {
     return cursor;
   }
   if (input.codeUnitAt(cursor) == _carriageReturn &&
@@ -2192,6 +2221,7 @@ const _lineFeed = 0x0a;
 const _carriageReturn = 0x0d;
 const _tab = 0x09;
 const _space = 0x20;
+const _numberSign = 0x23;
 const _asterisk = 0x2a;
 const _plus = 0x2b;
 const _question = 0x3f;

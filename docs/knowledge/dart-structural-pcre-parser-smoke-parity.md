@@ -16,6 +16,7 @@ answers:
   - "how does Dart handle self-hosted blkLBL and blkSLB recursive blocks"
   - "why did same-line standalone lifecycle grammar fail with Invalid group on Dart"
   - "how does Dart preserve cursor anchors for same-line bare lifecycle members"
+  - "why did the Dart self-hosted Unicode CLI fail with Invalid group after line comment support"
 date: 2026-09-24
 status: current
 tags: [dart, regex, parser-smoke, action-edge, ebnf, DART-BACKEND-PARITY]
@@ -64,6 +65,22 @@ accepted until their separate `.10.5.0.1.2` regeneration/freshness closeout.
 Related facts: [[dart-regex-dialect-bridge]], [[dart-shipped-corpus-smoke-split]],
 [[dart-residual-parser-smoke-split]], [[rust-action-edge-child-return-dispatch]],
 [[rust-perl-output-oracle]].
+
+## Trailing comments in the self-hosted grammar
+
+Commit `f4eb11196` changed the line-ending lookahead of three bare-edge
+patterns and the explicit lifecycle block in `specs/spec.spec`. The Dart
+bridge recognized only the earlier lifecycle suffix, so the public Unicode
+fixture reached Dart's `RegExp` with a recursive group and failed before
+matching the first member. The public SDK reports `FormatException: Invalid
+group` from `compileRuntimeRegex`.
+
+`SESSION-STARTUP-READING.58.3` accepts both authored suffixes. The structural
+match stops before `#` when the pattern includes that alternative, retaining
+horizontal whitespace and leaving the comment for the next grammar step.
+`dart/test/same_line_regex_slot_grammar_test.dart` reads all four canonical
+patterns and asserts match boundaries at EOF, CRLF and a comment. Existing
+suffix tests still reject arbitrary text after the member.
 
 ## Same-line standalone members
 

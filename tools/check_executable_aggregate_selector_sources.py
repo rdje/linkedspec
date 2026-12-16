@@ -89,13 +89,15 @@ HISTORICAL_DIAGNOSTIC_INPUTS = {
     't/actionir_method_value_capture.t':
         '9e9e1d9ab525d387ae3d1689a1c1465dab08f39ecccb78868ad62cee6ed50269',
 }
-# Exact owned revisions of maintained diagnostic consumers. Historical registrations
-# remain unchanged; edited bytes, copied paths and foreign owners do not qualify.
+# Exact owned revisions of maintained diagnostic consumers. Each entry gives the
+# owner, historical digest and reviewed successor digests for the same path.
 REVIEWED_DIAGNOSTIC_EVOLUTIONS = {
     't/actionir_method_value_capture.t': (
         'TYPE-REFERENCE-BOOK.1.2.20.1.18.2',
         '9e9e1d9ab525d387ae3d1689a1c1465dab08f39ecccb78868ad62cee6ed50269',
         'b968a347baf6ba5939a9b8149951609a66f3f20c202db2b643af1409cdd90335',
+        # b45513033 adds dependency-release controls and retains both mock inputs.
+        '373e335df705f7c8e9d18f69378861fdbcfd6c79dda87483626d630cb51a535f',
     ),
     't/actionir_method_general_return_capture.t': (
         'TYPE-REFERENCE-BOOK.1.2.3',
@@ -268,7 +270,7 @@ def classified_compatibility(path: str, line: str, source_bytes=None) -> bool:
                                    if path == 't/actionir_method_value_capture.t'
                                    else 'TYPE-REFERENCE-BOOK.1.2.3')
                 and evolved[1] == historical_digest
-                and evolved[2] == digest)
+                and digest in evolved[2:])
     if "must be" in line and path in {
         "dart/lib/src/runtime/interpreter.dart",
         "julia/src/runtime/Interpreter.jl",

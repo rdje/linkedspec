@@ -942,6 +942,18 @@ Negative selectors resolve against the array encountered after selector and RHS 
 
 The active receiver identity guard still wins before expressions. Expression failures then precede invalid selector kinds; the structural walk reports its first kind conflict, positive gap, missing negative target or negative underflow. A negative integer is conditionally valid, so a later globally invalid boolean selector is reported before an earlier latent underflow. Underflow reports the authored negative `index`, encountered `length`, `resolved_index = length + index`, the zero-based failing segment, authored Unicode-scalar source span and detached authored-value path prefix. Unchanged v1 diagnostics retain their existing fields and wording. Unrelated read coercions and effectful read receiver ordering are outside this extension.
 
+In Perl, a write inside a callable reports its selector in the enclosing
+action. This example reports `[34, 36)` in `action:Top`. The span covers
+`-4`, counting from the space after the opening brace.
+
+```text
+Top: /x/
+ I { tree=[10,20,30]; runner={|| tree[-4] = 99; return(tree) }; return(runner()) }
+```
+
+A direct assignment in an action can still report the selector offset
+from the assignment itself.
+
 The ordinary write example returns `[30,[10,99,30]]`:
 
 ```text
@@ -1258,10 +1270,25 @@ Done:
 ```
 
 Changing the body to `tree["x"] = value` also fails, even without a
-following `return`. To replace a leaf with an empty object, return it
-from the callback with `return({})`. On input `xhello` the example
-then returns `[{"a":{}},{"a":{}}]`. Assigning the object to a separate
-binding with `other = {}` as the final expression gives the same result.
+following `return`. Both of these callbacks try to write to the active
+receiver. The guard checks the target before evaluating its bracket
+selector or assignment value.
+
+```text
+tree.map_leaves!() { tree["x"] = value };
+```
+
+With the same receiver, adding an explicit result after the attempted
+write still gives `receiver_mutation_reentrant`.
+
+```text
+tree.map_leaves!() { tree["x"] = value; return(value) };
+```
+
+To replace a leaf with an empty object, return it from the callback with
+`return({})`. On input `xhello` the complete `Top` example then returns
+`[{"a":{}},{"a":{}}]`. Assigning the object to a separate binding with
+`other = {}` as the final expression gives the same result in Rust.
 
 The Rust CLI reports an invocation failure. The runtime diagnostic names
 the binding and attempted operation. Assignment, append and array-end
@@ -1300,9 +1327,8 @@ the body. Put it in `I.when(true) { ... }` and the offset starts at
 then highlights `[82, 86)`. For a write in `.otherwise { ... }`,
 the offset still counts from `when`.
 
-Rust records these locations when compiling the action. Older compiled
-actions still load. Recompile from the `.spec` source to refresh their
-locations.
+Rust records these locations when compiling the action. Recompile from
+the `.spec` source to refresh them.
 
 The bang call returns a detached copy of the committed root. Consequently, mutating `updated` after this call does not mutate `tree` again:
 
@@ -1313,13 +1339,17 @@ updated = tree.map_leaves!() {
 updated["extra"] = "copy-only";
 ```
 
-Nested write-vivification composes inside the detached callback leaf value. For `tree = { "leaf" : [] }`, this calls the callback once, creates the replacement, and does not revisit it:
+Use the detached `value` binding when you want to edit the leaf itself.
+Here a nested write creates an object in the leaf array. `return(value)`
+supplies the replacement, which is committed when the traversal succeeds.
 
 ```text
+tree = { "leaf" : [] };
 tree.map_leaves!() {
   value[0]["name"] = "A";
   return(value)
 };
+return(tree);
 ```
 
 The committed result is `{ "leaf" : [{ "name" : "A" }] }`. Continuation begins only after that atomic commit and after guard release. In this exact boundary case, the later dense-array-gap failure does not undo the already published leaf update:

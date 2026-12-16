@@ -1380,12 +1380,13 @@ sub _parse_method_value_ast_expr {
 }
 
 sub _parse_method_statement_ast_expr {
- my ($source, $fragment, $deps) = @_;
+ my ($source, undef, $deps) = @_;
+ # Preserve the caller's fragment slot when supplying its parsed offset.
  if (defined &LinkedSpec::ActionIR::SourceOrigins::_lowering_fragment_start) {
-  my $base_start = LinkedSpec::ActionIR::SourceOrigins::_lowering_fragment_start($source, $fragment);
-  return _parse_method_value_ast_expr($fragment, $deps, $base_start) if defined $base_start;
+  my $base_start = LinkedSpec::ActionIR::SourceOrigins::_lowering_fragment_start($source, $_[1]);
+  return _parse_method_value_ast_expr($_[1], $deps, $base_start) if defined $base_start;
  }
- return _parse_method_value_ast_expr($fragment, $deps)
+ return _parse_method_value_ast_expr($_[1], $deps)
 }
 
 sub _method_value_is_numeric_literal {
@@ -3586,9 +3587,10 @@ sub _lower_ast_call_statement {
    ? $deps->{lower_assign_statement}
    : sub { return _lower_assign_statement($_[0], $_[1], $deps) };
   my $nodes = $node->{args} || [];
-  my $lowered = _lower_set_arguments(
-   _bind_emission_dependency($lower_assign_statement), $effective_args, $value_source, $nodes->[-1],
-  );
+  my $outer_set_value_input = $_set_value_input;
+  local $_set_value_input = {source => $value_source, ast => $nodes->[-1]};
+  my $lowered = _bind_emission_dependency(ref($lower_assign_statement) eq 'CODE' ? $lower_assign_statement : sub { return $lower_assign_statement->(@_) })->($effective_args->[0], $effective_args->[1]);
+  $_set_value_input = $outer_set_value_input;
   return _actionir_ast_unsupported_helper_expr($method)
    unless defined($lowered) && length($lowered);
   my $target = $trim_action_ir_value->($effective_args->[0]);

@@ -41858,7 +41858,11 @@ SPEC
     my %commented_brace_ctx;
     my $invalid = LinkedSpec::Get(\$commented_brace_spec, runtime_ctx_ref => \%commented_brace_ctx);
     ok(!defined($invalid), 'closing brace inside a line comment does not close the action');
-    is($commented_brace_ctx{last_error}{stage}, 'bootstrap_parse', 'commented closing brace rejects during bootstrap parsing');
+    is_deeply(
+        [@{$commented_brace_ctx{last_error}}{qw(stage summary)}],
+        ['validate_dsl_syntax', 'Rule definition inside open block'],
+        'DSL validation reports the rule introduced after the unclosed action'
+    );
 
     my $spec_content = $commented_brace_spec;
     $spec_content =~ s/# keep; comment \}/# keep; comment\n }/;
@@ -49192,7 +49196,7 @@ subtest 'multiline regex helper validation' => sub {
     my $test_path = File::Spec->catfile($Bin, 'multiline_helper_pattern_validation.t');
     my ($exit_code, $out, $err) = run_perl_test_file_in_subprocess($test_path);
     is($exit_code, 0, 'multiline helper validation consumer passes') or diag($err || $out);
-    like($out, qr/^1\.\.15$/m, 'all fifteen regression groups finish');
+    like($out, qr/^1\.\.19$/m, 'all nineteen regression groups finish');
     unlike($out, qr/^not ok\b/m, 'consumer has no failing group');
 };
 
@@ -49202,7 +49206,7 @@ subtest 'admitted Perl staged-AST enrichment contract' => sub {
     my ($exit_code, $out, $err) = run_perl_test_file_in_subprocess($test_path);
     is($exit_code, 0, 'ordinary discovery executes the exact admitted staged-AST consumer')
         or diag($err || $out);
-    like($out, qr/^1\.\.143$/m, 'the admitted staged-AST consumer completes its exact top-level plan');
+    like($out, qr/^1\.\.145$/m, 'the admitted staged-AST consumer completes its exact top-level plan');
     unlike($out, qr/^not ok\b/m, 'the admitted staged-AST consumer has no failing assertion');
 };
 

@@ -90,6 +90,17 @@ Inside a pattern the hash stays literal. Replace the parent member with
 `-> Child[needed]` and the child's named declaration with `needed = /x#b/`.
 Input `x#bx#b` now gives `"parent-exit"` through the named slot.
 
+The self-hosted `spec.spec` parser follows the same line boundary when you use
+it to read a `.spec` as data. It retains `Child[needed]` in the first member
+below and the quoted `"#"` in the second. Both trailing comments end at the
+newline.
+
+```text
+Top::
+ Child[needed] # choose one slot
+ I { return("#") } # the quoted hash is data
+```
+
 ## Explicit action match selection
 
 Lua uses the target's matcher even when the edge shares a line with a matcher

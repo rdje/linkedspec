@@ -17,7 +17,7 @@ answers:
   - "why did Rust copy turn a codeblock returned by a rule into an empty array"
   - "how do emitted parsers carry a receiver mutation diagnostic"
 date: 2026-12-15
-status: .58.2 completes focused Rust, Perl, Dart, Julia and Lua receiver diagnostic repairs and emitted checks. .58.3 owns canonical closeout.
+status: .58.3 closes the receiver diagnostic repairs with the receipt-bound mutation and primary CLI matrices. Historical observations below retain their original scope.
 tags: [rust, mutation, map-leaves, assignment, guard, value-block, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.19 compares six exact fixtures through the verified Rust primary CLI and Perl Get at clean activation acbadc0fce4abdc03585c0fd26c9a1f7545958e2. Rust accepts final scalar/nested writes to the active tree receiver; Perl rejects both with receiver_mutation_reentrant. Nonfinal and explicit-return controls reject on both, while unrelated final assignment agrees. Complete engine reading locates the final-assignment bypass around eval_expr's guard."
 reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract -- --test-threads=1 receiver_mutation_ signed_write_guard_precedes_selector final_checkpoint_cannot_supply_a_block_result final_writes_follow_ receiver_validation_and_every_authored_reentrant_write_are_typed receiver_write_spans_follow_ same_spelling_function_parameter_is_a_distinct_binding_identity"
@@ -89,6 +89,69 @@ was RED at `[45,57)` and is now `[61,73)`. Focused guard, parser-consumer
 and mdBook checks passed. Generated-route proof follows below.
 
 ## Generated Rust and native peer probes
+
+.58.3 uses the existing six-runtime mutation oracle inside the canonical
+gate. It covers binding identity, final and nonfinal writes, callback-local
+nested writes, rejected operands and native or generated diagnostic routes.
+The mdBook examples show both placements of a guarded write and how to
+return an edited detached leaf. Run the exact staged verification with
+`LINKEDSPEC_RUN_MUTATION_MATRIX=1 LINKEDSPEC_RUN_CLI_MATRIX=1 bash tools/run_ci_local.sh`.
+The canonical receipt binds the candidate tree. See [[mutation-recurring-six-runtime-gate]].
+
+The first canonical attempt passed the doctrine registry and stopped in
+`tools/test_reference_scope.py` at the Lua action parser. The historical
+reader expected the classifier migration's exact postimage. The committed
+comment repair `5fd53ce31` superseded that parser source. Focused replay
+also exposed missing committed successors in the compiler, runtime and
+diagnostic source chains. The audit verifies the recorded parent, file
+preimage and successor digest before supplying the earlier source bytes.
+Run `bash tools/run_python_project_data.sh tools/test_reference_scope.py`
+to recheck scope controls. The isolated objective audit also required
+current Dart parser, fixture and runtime source admissions. It verifies
+committed source bytes and rejects perturbed or stale images before replay.
+Run the recovery audit with `bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py`.
+The standalone objective-image test has a deferred repair under
+`SUPPORTING-SOURCE-READING.2.18`.
+
+Later in CI, the staged diagnostic carrier check rejected the Perl consumer
+from marker repair `87c6c4619`. The check now admits that exact fixture and
+implementation, plus the Julia host-identity and authored-job test changes.
+The original hard-cap fixture, historical oracle and neutral contract stay
+bound to their original inputs. Recheck with
+`bash tools/run_python_project_data.sh tools/check_staged_diagnostic_adoption_sources.py`.
+
+The selector-retirement checker also rejected the private Perl fixture
+changed by `b45513033`. Its dependency-release checks leave both mocked
+selector inputs intact. The scanner accepts the new digest at that exact
+path and rejects edited or copied fixtures. Run
+`bash tools/run_python_project_data.sh tools/check_public_aggregate_selector_surface.py`.
+
+Phase0 still expected bootstrap parsing to reject a brace inside a comment.
+Perl's delimiter repair `03a9d1456` rejects the next rule during DSL
+validation because the action remains open. Phase0 checks that stage and
+diagnostic. It also checks the current multiline-helper and staged-enrichment
+plans, which grew after the corresponding repairs. The historical audit
+reverses those exact three assertions before applying its existing checks.
+
+The Perl signed-selector fixture also retained callable-statement offsets
+after the origin repair. Its callable errors now check the authored selector
+or active receiver through native and independently emitted execution.
+For `write/callable/underflow`, `[34,36)` in `action:Top` covers `-4`.
+The ordinary case reports `[5,7)` even though `-4` starts at 23 in the
+action. `.58.6` owns that remaining source-location defect.
+
+The receiver-copy probe was still intercepting an operand reparse. The
+typed return path keeps the original AST, so the probe now injects the
+operand when parsing the return statement. The source receiver holds
+`"raw"` and the typed receiver holds `"v"`; the observed copy contains
+`"v"` with the poisoned source strings absent from the emitted Perl.
+
+The private Perl preflight also found two callback regressions. Statement
+parsing passed a copy of the trimmed fragment, so the parser and value
+lowerer saw different slots. Passing the original slot preserves their
+shared updates and the source offset. The `set` lowering now scopes the
+retained value AST around the existing assignment callback dispatch, which
+keeps the selected callback's identity, argument aliases and errors.
 
 The test added after `687828f29`, `guarded_write_diagnostics_survive_generated_execution`,
 passes from a reconstructed source AST through the v2 plan and a fresh

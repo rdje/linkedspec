@@ -12,6 +12,14 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-15 — Close the receiver write guard repairs
+
+The book walks through final and nonfinal guarded writes, detached leaf
+edits, and source locations in emitted errors. The recurring mutation and
+primary CLI matrices verify the completed receiver repair set.
+Dart's self-hosted syntax parser also accepts line comments after bare edges
+and explicit lifecycle blocks in the current grammar.
+
 ## 2026-12-15 — Retain typed receiver failures in emitted parsers
 
 Emitted Dart, Julia, and Lua parsers preserve the receiver failure code,

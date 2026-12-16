@@ -263,12 +263,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: `pending` — CanonicalEvents independently scans the unmasked quoted spelling.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.19`
-  Status: `active`
+  Status: `done`
   Goal: Guard deferred receiver writes.
   Dependencies: `.3`/`.4`/`.5`.
   Children: `.19.1`, `.19.2`
   Acceptance: Exact scope in `1fdc5cc21`, .19.
-  Commit: `pending`
+  Verification: Canonical closeout under .58.3.
 - ID: `SESSION-STARTUP-READING.19.1`
   Status: `done`
   Goal: Guard captured scalar writes before the RHS.

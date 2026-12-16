@@ -328,7 +328,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Status: `pending`
   Goal: Repair and verify supporting-source findings.
   Dependencies: Source and tool evidence. ADR0123 governs scope.
-  Children: `.2.1` through `.2.17`.
+  Children: `.2.1` through `.2.18`.
   Verification: Leaf checks first. Close the parent after designated verification.
   Commit: `pending`
 
@@ -805,6 +805,13 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Next: Verify with a fresh cache after the Dart fix. Local fetch of 0.2.19 restored the gate.
   Claim verification: none: Exact dependency resolution result.
   Commit: `pending`
+
+- ID: `SUPPORTING-SOURCE-READING.2.18`
+  Status: `deferred`
+  Owner: LinkedSpec engineer.
+  Goal: Restore independent objective-image replay.
+  Reproduce: `bash tools/run_python_project_data.sh tools/test_current_objective_images.py` has stale transition and admission expectations. Canonical isolated recovery belongs to .58.3.
+  Schedule: Next objective audit. Preserve exact Git images.
 
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`

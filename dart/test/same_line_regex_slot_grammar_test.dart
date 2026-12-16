@@ -15,6 +15,32 @@ void main() {
       .single
       .pattern;
 
+  test('current grammar matches complete members before line comments', () {
+    final members = {
+      'bare_edge_plain': 'Child[slot]',
+      'bare_edge_block': 'Child { return("#") }',
+      'bare_edge_fluent': 'Child.return("#")',
+      'lifecycle_block_line': 'I { return("#") }',
+    };
+    for (final entry in members.entries) {
+      final pattern = parsed
+          .findRule(entry.key)!
+          .body
+          .map((element) => element.kind)
+          .whereType<RegexBodyElementKind>()
+          .single
+          .pattern;
+      final matcher = RuntimeRegexAlternation.compile([pattern]);
+      final member = ' ${entry.value} \t';
+      for (final tail in ['', '\r\n', '# comment\r\n']) {
+        final match = matcher.consumeMatch('$member$tail', 0);
+        expect(match?.text, member, reason: entry.key);
+        expect(match?.codeUnitEnd, member.length, reason: entry.key);
+      }
+      expect(matcher.consumeMatch('${member}other', 0), isNull);
+    }
+  });
+
   test('current bare-member grammar preserves cursor, captures and suffix', () {
     final matcher = RuntimeRegexAlternation.compile([pattern]);
     const prefix = 'Part:';

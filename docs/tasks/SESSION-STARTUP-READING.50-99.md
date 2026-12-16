@@ -591,10 +591,10 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.57.6.2: retain bare edges in the self-hosted grammar`
 
 - ID: `SESSION-STARTUP-READING.58`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Enforce the active receiver-write guard on final value-block assignments in Rust.
   Dependencies: prerequisite .3/.4/.5; coordinate existing mutation and write-vivification authority.
-  Children: `.58.1`, `.58.4`, `.58.5`, `.58.2`, `.58.3`
+  Children: `.58.1`, `.58.4`, `.58.5`, `.58.2`, `.58.3`, `.58.6`
   Acceptance: Final and nonfinal placement must not alter same-receiver rejection or pre-evaluation ordering.
     Preserve unrelated bindings, scoped callback values, detached results and post-commit continuation.
 - ID: `SESSION-STARTUP-READING.58.1`
@@ -782,14 +782,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: RED2 each. Dart72, Julia1102 and book pass. See .58.2.1 card.
   Commit: `SESSION-STARTUP-READING.58.2.10: preserve attached conditional source offsets`.
 - ID: `SESSION-STARTUP-READING.58.3`
-  Status: `pending`
+  Status: `done`
   Goal: Close public guard examples and recurring proof after final-write repairs.
   Dependencies: .58.1, .58.2.
-  Acceptance: Teach final/nonfinal receiver rejection and legal detached callback writes with exact examples;
-    update all current guard claims, retain dated pre-repair evidence, and run canonical public/cross-backend
-    closeout. Do not equate the currently passing neutral mutations with complete runtime path coverage.
-  Verification: `pending`
-  Commit: `pending`
+  Acceptance: Teach final and nonfinal rejection and detached callback writes. Keep historical evidence.
+  Verification tier: `canonical`
+  Focused checks: Public mutation examples, CLI routes and book.
+  Gate defects: Stale source replay, Phase0 and signed spans; Perl scratch, callback alias and dispatch; Dart self-hosted trailing `#` in four member patterns (f4eb11196). Unicode CLI passes in both environments on all five backends. Two Dart suites pass with exact EOF, CRLF and comment boundaries. The audit checks the preimage and requires the new matcher digest.
+  Canonical trigger: Exact staged receiver repair closeout with the mutation and primary CLI matrices.
+  Claim verification: none: Exact contract assertions.
+  Verification: Receipt-bound `tools/run_ci_local.sh` with `LINKEDSPEC_RUN_MUTATION_MATRIX=1` and `LINKEDSPEC_RUN_CLI_MATRIX=1`.
+  Commit: `SESSION-STARTUP-READING.58.3: close receiver write guard verification`.
+- ID: `SESSION-STARTUP-READING.58.6`
+  Status: `pending`
+  Owner: LinkedSpec engineer.
+  Goal: Preserve enclosing action spans for ordinary Perl signed-selector write errors.
+  Reproduce: `write/ordinary/underflow` in `tests/numeric-codeblocks/signed-array-selectors.json` reports `[5,7)` in `action:Top`; the authored `-4` begins at 23. Native and emitted callers get an inaccurate highlight.
+  Schedule: Focused repair after .59.1. Preserve exact selector and binding behavior.
 - ID: `SESSION-STARTUP-READING.59`
   Status: `pending`
   Goal: Restore consistent statement regex substitution and active-receiver protection.
@@ -974,13 +983,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: None for this bounded implementation under director feature-first cadence; receiver62.2.2 and broader62.3/.62.4 admission remain separate.
   Claim verification: none: deterministic authored value/order/skipped-error regression; no quantified corpus, exhaustive or portable admission measurement.
   Acceptance: Skip only undef and empty text, evaluate the needed operand prefix once, preserve zero/false and nested/selected/all-empty results, propagate needed errors and skip unneeded errors. Reconcile aggregate compatibility against public Perl without broadening the scalar signature; leave receiver paths for .62.2.2.
-  Acceptance Checklist:
-  - [x] REPRODUCE / ISSUE: Shared public fixture returns order AXBCDXXXX instead of ABCD and falls through empty aggregates before repair. A selected safe value still triggers a later typed-write error. Perl Get confirms authored values/order and bounded aggregate compatibility.
-  - [x] ROOT CAUSE (WHY + WHERE): Expr::Call omits coalesce_nonempty from lazy dispatch; Engine::call_helper uses to_str to test nonemptiness, erasing aggregate identity. This is independent of the ordinary coalesce62.1 repair.
-  - [x] FIX: Route ordinary nonempty calls through existing lazy selection and share coalesce_accepts, rejecting undef and only empty Scalar text for nonempty mode. Preserve zero/false and actual values; keep the scalar signature and qualify aggregate controls.
-  - [x] ADDRESSED (verified): Locked/offline compilation and authored coalesce_nonempty_values native/restored/generated-plan value/order/needed-versus-skipped-error tests PASS after actual RED.
-  - [x] NO REGRESSION: Direct coalesce_lazy_values tests and first-party rustfmt PASS; all-empty, zero/false, nested/selected and bounded aggregate controls agree. No full crate suite or receiver admission claim.
-  - [x] LOCKSTEP: Public nonempty examples, canonical fact/map, indexed/current task frontier and live handoff agree; book and fast continuity/history/diff guards pass before landing. Receiver .62.2.2 is next.
+  Verification and exact checklist: `04c9d093f:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .62.2.1.
   Commit: `SESSION-STARTUP-READING.62.2.1 - lazily select Rust nonempty defaults`.
 - ID: `SESSION-STARTUP-READING.62.2.2`
   Status: `done`

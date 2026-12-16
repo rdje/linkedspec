@@ -36,6 +36,26 @@ MIGRATIONS = {
     'lua/test/staged_ast_enrichment_contract_test.lua': [
         ('diagnostics = 37,', 'diagnostics = 38,'), ('mutations = 123,', 'mutations = 134,')],
 }
+PERL_MARKER_PARENT = 'f317a7f137f9239d64ff53a1da390bdc76f63233'
+PERL_MARKER_COMMIT = '87c6c4619262de95a738ccde2fc0ce972a231ac6'
+JULIA_STAGED_PARENT = '0464344d469b8441624773aa269a2af9e80ae765'
+JULIA_STAGED_COMMIT = '01ef62e3151c10be4325fda775c1e5e1549b7187'
+STAGED_SUCCESSORS = {
+    't/staged_ast_enrichment_perl_contract.t': (
+        (PERL_MARKER_PARENT, PERL_MARKER_COMMIT,
+         '0d3889b281ed9e257ebf117d5aa2cb6e459bf3045dab504a5ed962629835f176'),),
+    'perl/LinkedSpec/StagedASTEnrichment.pm': (
+        (PERL_MARKER_PARENT, PERL_MARKER_COMMIT,
+         '24e54ff47b7704d914e7ade95292e3d0f7a4b0c647a771c77f5c6afab098621c'),),
+    'julia/test/staged_ast_enrichment_contract_test.jl': (
+        (JULIA_STAGED_PARENT, JULIA_STAGED_COMMIT,
+         '6bc7a8a86ede9f03962a8c6afdc44d903e26bd2ab81e73688d460712d8bab969'),
+        (JULIA_STAGED_COMMIT, 'cd079f3d9e4f21f72fd577e247ba8301b2ac65ae',
+         '4b0ad3b08a3271984ad7c319c749dfc6a47aec26ea8fda12ec2692d4d8205086'),),
+    'julia/src/runtime/StagedAstEnrichment.jl': (
+        (JULIA_STAGED_PARENT, JULIA_STAGED_COMMIT,
+         '9bc87519c530811e14618a2b5f38a2849a1a2399cfa93f17663a12690a1668c2'),),
+}
 
 
 def baseline(path, revision=BASE):
@@ -67,6 +87,16 @@ def lua_consumer_image(path, seed):
     return current.decode()
 
 
+def reviewed_successor(path, previous):
+    for parent, commit, fingerprint in STAGED_SUCCESSORS.get(path, ()):
+        actual_parent = subprocess.check_output(['git', 'rev-parse', commit + '^1']).decode().strip()
+        assert actual_parent == parent, path + ': staged successor parent changed'
+        assert baseline(path, parent) == previous, path + ': staged successor preimage changed'
+        previous = baseline(path, commit)
+        assert hashlib.sha256(previous.encode()).hexdigest() == fingerprint, path + ': staged successor changed'
+    return previous
+
+
 @cache
 def expected_consumer(path):
     value = baseline(path)
@@ -74,7 +104,7 @@ def expected_consumer(path):
         assert value.count(old) == 1, path + ': inventory migration anchor'
         value = value.replace(old, new)
     seed = lua_seed_successor(path, value)
-    return lua_consumer_image(path, seed) if path == LUA_SEED_PATHS[1] else seed
+    return lua_consumer_image(path, seed) if path == LUA_SEED_PATHS[1] else reviewed_successor(path, seed)
 
 
 def verify_consumer(path, value):
@@ -91,10 +121,15 @@ def main():
         verify_consumer(path, Path(path).read_text())
     controls = 0
     for path in MIGRATIONS:
-        for suffix in ['\n# unowned oracle change\n', '\n# changed 64-byte input\n']:
+        original = Path(path).read_text()
+        candidates = [original + '\n# unowned oracle change\n', original + '\n# changed 64-byte input\n']
+        if path in STAGED_SUCCESSORS:
+            candidates.append(baseline(path, STAGED_SUCCESSORS[path][-1][0]))
+        for candidate in candidates:
             try:
-                verify_consumer(path, Path(path).read_text() + suffix)
-            except AssertionError:
+                verify_consumer(path, candidate)
+            except AssertionError as error:
+                assert str(error) == path + ': original consumer inputs changed'
                 controls += 1
             else:
                 raise AssertionError('preservation corruption accepted')
@@ -127,8 +162,8 @@ def main():
             images = tuple(hashlib.sha256(value.encode()).hexdigest() for value in (expected, actual))
             assert images == LUA_STAGED_NATIVE_SHA256, path + ': unreviewed Lua staged source transition'
         else:
-            assert actual == expected, path + ': unreviewed diagnostic implementation/input change'
-    print(f'PASS: five whole consumers, exact inventory and reviewed Lua transitions, {controls} corruption rejections, '
+            assert actual == reviewed_successor(path, expected), path + ': unreviewed diagnostic implementation/input change'
+    print(f'PASS: five whole consumers, exact inventory and reviewed Perl, Julia and Lua transitions, {controls} corruption rejections, '
           'historical oracle and original fixture, and exact neutral delta.')
 
 

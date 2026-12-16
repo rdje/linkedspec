@@ -23,6 +23,7 @@
     "t/native_spec_resolution.t",
     "t/nested_tree_readiness.t",
     "t/phase0_regression.t",
+    "t/ptchange.t",
     "t/recognition_effect_carriers.t",
     "t/repeated_action_result_perl_contract.t",
     "t/root_rule_selection_perl_routes.t",

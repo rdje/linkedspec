@@ -56,16 +56,22 @@ sub observations {
   my $original = \&LinkedSpec::ActionIR::AST::parse_action_expr;
   local *LinkedSpec::ActionIR::AST::parse_action_expr = sub {
    my ($expr, @rest) = @_;
-   if ($expr eq 'meta.copy()') {
+   my $node = $original->($expr, @rest);
+   if ($expr eq 'return(meta.copy())') {
+    my $copy = $node->{args}[0];
+    die 'Expected a typed return and copy chain'
+     unless $node->{kind} eq 'call' && $copy->{kind} eq 'fluent_chain';
     ++$typed_calls;
-    return {kind => 'fluent_chain', source => '__poison_chain__()',
-     receiver => {kind => 'variable', name => 'meta', source => '__poison_receiver__()'},
-     calls => [{method => 'copy', args => [], source => '__poison_call__()'}]};
+    $copy->{source} = '__poison_chain__()';
+    $copy->{receiver}{name} = 'typed_meta';
+    $copy->{receiver}{source} = '__poison_receiver__()';
+    $copy->{calls}[0]{source} = '__poison_call__()';
    }
-   return $original->($expr, @rest);
+   return $node;
   };
-  $typed_source = LinkedSpec::call_spec_handler_subst('Top', 'meta = {"k":"v"}; return(meta.copy())');
-  my $run = eval 'sub { my $meta; '.$typed_source.' }';
+  $typed_source = LinkedSpec::call_spec_handler_subst('Top',
+   'meta = {"k":"raw"}; typed_meta = {"k":"v"}; return(meta.copy())');
+  my $run = eval 'sub { my ($meta, $typed_meta); '.$typed_source.' }';
   die $@ unless $run;
   $typed_value = $run->();
  }
