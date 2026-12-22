@@ -32,18 +32,29 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.38`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.39`.
+
+- ID: `REPO-HYGIENE.39`
+  Status: `done`
+  Goal: Retire the ignored Perl and Rust substitution test logs from this session.
+  Acceptance: Verify same-volume files, ignored paths, ownership and absence.
+  Verification tier: `focused`
+  Focused checks: Exact log census, residue, book and commit checks.
+  Canonical trigger: Final clean push.
+  Claim verification: none: Routine disposal of known test output.
+  Verification: Ownership, ignore, idle and residue PASS.
+  Commit: `REPO-HYGIENE.39: clear completed substitution test logs`.
 
 - ID: `REPO-HYGIENE.38`
   Status: `done`
   Activation commit: `67e2bb0d5edbb89e6c3d32ca575f17a7671d4812`.
-  Goal: Reclaim safe generated artifacts across LinkedSpec and account for the large `docs` footprint.
-  Acceptance: Verify ignored output ownership, current use, regeneration and exact residue. Retain source inputs and other repositories. Update the cleanup record and book. Resume startup .59.1.
+  Goal: Verify artifact cleanup.
+  Review: `docs/checkpoints/REPO-HYGIENE.38/REVIEW.md`.
   Verification tier: `focused`
   Focused checks: Cargo identity and liveness, independent du, offline CLI build, exact copy oracles, guarded removal controls, residue, and book render.
   Canonical trigger: Final clean push.
   Claim verification: `docs/claims/REPO-HYGIENE.38.json`
-  Verification: Selected files accounted for 21,590,999,040 allocated bytes. Cold Rust CLI returned the expected JSON. The review records five categories and reader-dependent exclusions.
+  Verification: PASS.
   Commit: `REPO-HYGIENE.38: reclaim verified local artifacts`.
 
 - ID: `REPO-HYGIENE.37`

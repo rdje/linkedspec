@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-12-16T20:20:07Z
-- Summary: REPO-HYGIENE.38 removed 21,590,999,040 allocated file bytes from the idle Rust target, exact checkpoint and replay copies, abandoned runs, and four superseded CI logs. The Rust CLI rebuilt offline. See `docs/claims/REPO-HYGIENE.38.json`.
+- Date: 2026-12-22T13:43:59Z
+- Summary: REPO-HYGIENE.39 removed the completed Perl and Rust substitution test logs from managed scratch after verifying their ownership and checking for readers.

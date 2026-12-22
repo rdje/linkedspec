@@ -6,7 +6,7 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.59.2 guards Rust statement substitution in receiver callbacks.
+REPO-HYGIENE.39 clears the completed Perl and Rust substitution test logs.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Probe substitution carriers and remaining implementations in SESSION-STARTUP-REA
 
 ## Recent Completions
 
+- REPO-HYGIENE.39 — Verified disposal of the completed substitution test logs.
 - SESSION-STARTUP-READING.59.2 — Rust binding guards, operand order, retry and pure slicing pass the focused checks.
 - SESSION-STARTUP-READING.59.1 — Perl flags, replacement captures and callback guards pass focused native and emitted checks.
 - REPO-HYGIENE.38 — Safe artifact cleanup and a successful cold offline Rust CLI rebuild.
@@ -29,7 +30,6 @@ Probe substitution carriers and remaining implementations in SESSION-STARTUP-REA
 - SESSION-STARTUP-READING.58.2.3 — Dart and Julia array-end guards use the executed receiver identifier.
 - SESSION-STARTUP-READING.58.2.5 — Perl deferred receiver diagnostics retain the defining action or function and typed span.
 - SESSION-STARTUP-READING.58.2.4 — Perl return and set arguments preserve authored receiver locations.
-- SESSION-STARTUP-READING.58.2.6 — Perl scalar assignment preserves opaque and undefined lowering results.
 
 ## History
 

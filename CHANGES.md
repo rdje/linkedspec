@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-22 — Clear completed substitution test logs
+
+The recurring cleanup removed the ignored Perl and Rust substitution logs
+from managed scratch and verified that the selected paths were gone.
+
 ## 2026-12-22 — Guard Rust statement substitution targets
 
 Rust rejects `regex_subst` and statement `substr` when the target is the

@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `5955c0a9031f91f112c5cb0c65c106daa1aa6393` — clean activation for SESSION-STARTUP-READING.59.2.
-- latest_completed_leaf: `SESSION-STARTUP-READING.59.2`, subject `SESSION-STARTUP-READING.59.2: guard Rust substitution targets`.
+- activation_commit: `3b8e44481799069580ea1bf20b5f3305f215753b` — clean activation for REPO-HYGIENE.39.
+- latest_completed_leaf: `REPO-HYGIENE.39`, subject `REPO-HYGIENE.39: clear completed substitution test logs`.
 - active_work_unit: `SESSION-STARTUP-READING.59.3` owns remaining substitution composition.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Probe Dart, Julia and both Lua runtimes on the ordinary, unrelated-target and active-receiver substitution cases in SESSION-STARTUP-READING.59.3. See docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md.
@@ -25,8 +25,8 @@
 - discussion_intake_2026_12_15: The mdBook must stand alone and teach through progressively richer worked examples. Format .1 and book .41.8 own the missing readiness view. The director delegates pace and priority. LinkedSpec is a work in progress with the director as its sole user. Compatibility alone does not justify retaining superseded paths. Migrate active uses and docs before retiring an old path. Lispish illustrated the principle.
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: The task evidence collection is near its byte limit. Use the canonical card for detail and the indexed reader for exact archived narratives. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
-- history_intake: Engineering-notes rollover 4907 matches `5fd53ce31:DEVELOPMENT_NOTES.md` lines 245–457 and the indexed reader byte for byte. Earlier rollovers remain in Git.
-- cleanup: REPO-HYGIENE.38 records December 16 disposal in `docs/ARTIFACT_CLEANUP.md`. `.26` retains historical reader inputs. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
+- history_intake: Engineering-notes rollover 4906 matches `5955c0a90:DEVELOPMENT_NOTES.md` lines 246–460 and the indexed reader byte for byte. Earlier rollovers remain in Git.
+- cleanup: REPO-HYGIENE.39 records December 22 disposal in `docs/ARTIFACT_CLEANUP.md`. `.26` retains historical reader inputs. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.
