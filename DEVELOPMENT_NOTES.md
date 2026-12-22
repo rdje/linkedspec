@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-22 — Admit mdBook growth without a size ceiling
+
+ADR `0146` moves the CI chapter into the uncapped mdBook reference scope and
+gives standalone guide paths their existing individual limits. Public reference
+admissions can grow by adding pages. Historical objective checks bind the two
+changed routing and reference sources to their reviewed predecessors in Git.
+The first canonical run also exposed missing replay provenance for the committed
+Perl and Rust substitution repairs. The successor reader verifies those exact
+Git sources before returning the original audit inputs.
+
 ## 2026-12-22 — Reclaim idle local build artifacts
 
 The December 22 cleanup checks both pathname and inode to refuse a held file.

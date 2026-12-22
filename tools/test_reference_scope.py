@@ -1,6 +1,7 @@
 """Exercise maintained-reference admission and the generated-ledger migration."""
 from hashlib import sha256
 import importlib.util
+import json
 from pathlib import Path
 
 from reference_scope import (
@@ -70,6 +71,44 @@ def legacy(content):
     return {INDEX: index, PAGE: page}
 
 
+def mdbook_size_controls(files):
+    root = Path(__file__).resolve().parents[1]
+    registry = [json.loads(line) for line in (root / ROUTES).read_bytes().splitlines()]
+    public = next(item for item in registry if item.get("id") == "public_reference")
+    diagnostics = next(item for item in registry if item.get("id") == "diagnostics")
+    route = next(item for item in registry if item.get("id") == "policy.author.016")
+    chapter = route["marker"]
+    assert route["target_surface"] == "public_reference"
+    assert diagnostics["members"] == ["TOOLBOX.md"]
+
+    small = b"text\n"
+    source = ADMISSIONS + "public_reference-000.tsv"
+    guide = "USER_GUIDE.md"
+    oversized = (b"x" * 104 + b"\n") * 5001
+    public_files = {name: small for name in public["member_limits"]}
+    public_files.update({"docs/linkedspec-book/src/SUMMARY.md": small, chapter: oversized})
+
+    def admission(contents):
+        return b"".join(row(name, OWNER, body) for name, body in sorted(contents.items()))
+
+    candidate = files | public_files | {ROUTES: files[ROUTES] + canonical(public),
+                                        source: admission(public_files)}
+    member_count = len(public_files) + 1
+    assert verify(Memory(candidate, candidate)) == (member_count, 2)
+    rejected(Memory(candidate | {chapter: oversized + b"\n"}, candidate), "stale maintained-reference")
+    for over_limit in (b"x\n" * 5001, b"x" * 524289):
+        changed_guide = public_files | {guide: over_limit}
+        rejected(Memory(candidate | changed_guide | {source: admission(changed_guide)}, candidate),
+                 "maintained reference exceeds per-file bound: " + guide)
+
+    with_pages = candidate.copy()
+    for index in range(1000, 1512):
+        new_chapter = f"docs/linkedspec-book/src/appendix/fixture-{index}.md"
+        with_pages[new_chapter] = small
+        with_pages[ADMISSIONS + f"public_reference-{index}.tsv"] = row(new_chapter, OWNER, small)
+    assert verify(Memory(with_pages, candidate)) == (member_count + 512, 514)
+
+
 def historical_source_controls():
     root = Path(__file__).resolve().parents[1]
     spec = importlib.util.spec_from_file_location(
@@ -80,6 +119,10 @@ def historical_source_controls():
     for name in artifact.SOURCES:
         assert artifact.read_before(name) == audit.git("show", f"7186055aa^:{name}")
     assert len(audit.falsify_current_source_stage(audit.owned_bare_edge_artifact_stage)) == 8
+    mdbook = audit.owned_mdbook_reference_scope_stage()
+    for name in mdbook.SOURCES:
+        assert mdbook.read_before(name) == audit.git("show", f"ce6c65b3a:{name}")
+    assert len(audit.falsify_current_source_stage(audit.owned_mdbook_reference_scope_stage)) == 8
     factory = audit.owned_factory_source_stage()
     compiler = "perl/LinkedSpec/Compiler.pm"
     before = audit.git("show", f"487f2c868^:{compiler}")
@@ -167,8 +210,9 @@ def main():
     rejected(Memory(files | {SOURCE: files[SOURCE] * 129}, files), "admission source row bound")
     large = b"x\n" * 513
     rejected(Memory(files | {FACT: large, SOURCE: row(FACT, OWNER, large)}, files), "per-file bound")
+    mdbook_size_controls(files)
     historical_source_controls()
-    print("reference-scope controls: PASS migration, stable provenance, owner, bounds, corruption and unknown growth")
+    print("reference-scope controls: PASS migration, stable provenance, owners, limits and mdBook growth")
 
 
 if __name__ == "__main__":

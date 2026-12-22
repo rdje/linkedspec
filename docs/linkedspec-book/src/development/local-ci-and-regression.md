@@ -18,9 +18,12 @@ bash tools/run_ci_local.sh
 ```
 
 This is the canonical regression gate for local development. For snippet-level lowering evidence, see [Inspecting `.spec` Code Generation](codegen-inspector.md).
+
+If the system `lua` differs from the declared PUC Lua 5.4.8 runtime, select the matching interpreter and development headers before running CI. Use the repository-local environment in the [Lua integration guide](../public-api/integration-lua.md#select-a-runtime-and-matching-native-products).
+
 ## Verification tiers
 
-During the director’s feature-completion phase, compile and run a quick targeted check, commit, then implement the next feature. Broad suites, exhaustive proof and global registry scans are deferred until feature coverage is complete. The current document-pressure/freshness failures are retained under `TYPE-REFERENCE-BOOK.1.2.20.1` and must be repaired before canonical admission or push; focused feature checks are not a full-doctrine receipt. The baseline automated tiers remain:
+During the director’s feature-completion phase, compile and run a quick targeted check, commit, then implement the next feature. Broad suites, exhaustive proof and global registry scans are deferred until feature coverage is complete. Run the exact canonical gate at the boundaries below.
 
 - A **focused commit** runs the tests for the changed behavior, its direct dependents, the relevant backend or
   component gate, all repository doctrines, documentation-history pressure checks, and diff hygiene. Book changes
@@ -56,7 +59,9 @@ bash scripts/check_readme_stability.sh
 perl scripts/check_readme_routing_pressure.pl --report
 ```
 
-The data-only registry declares 62 routes over 20 surfaces. The checker independently extracts 39 README reader routes, five policy/enforcement reader routes, 18 policy author-overflow routes, and the actual failure hints; it rejects any mismatch, missing or symlinked local target, route cycle, incompatible lifecycle/control, stale generated owner, unowned debt growth, staged/worktree split, or unreviewed threshold increase. Its in-memory mutation oracle must report 40/40. At adoption, live status, task evidence, change history, and engineering notes were immutable measured debt. Live status remains a bounded current view under ADR `0067`, and current task evidence retains its collection ceilings. Accepted ADR `0139` classifies changes and engineering notes as exact query archives with bounded hot roots, segments and paged catalogs; it admits maintained decisions, facts and public references through a task-bound scope ledger with their existing per-file ceilings. Former debt and lifetime aggregate limits remain historical facts, with exact old/new contracts in the accepted ADR.
+The data-only registry declares 62 routes over 20 surfaces. The checker independently extracts 39 README reader routes, five policy/enforcement reader routes, 18 policy author-overflow routes, and the actual failure hints. It rejects any mismatch, missing or symlinked local target, route cycle, incompatible lifecycle/control, stale generated owner, unowned debt growth, staged/worktree split, or unreviewed threshold increase. Its in-memory mutation oracle must report 40/40. Live status remains a bounded current view under ADR `0067`, and current task evidence retains its collection ceilings. ADR `0139` classifies changes and engineering notes as exact query archives with bounded hot roots, segments and paged catalogs. It admits maintained decisions, facts and public references through a task-bound scope ledger.
+
+ADR `0146` gives this chapter and the rest of the mdBook unlimited space. The routing check verifies each maintained chapter’s path and content fingerprint. `TOOLBOX.md` retains its existing diagnostics budget.
 
 Historical admission and unchanged-closeout evidence, including exact commits and runtime results, lives in `docs/knowledge/readme-stability-policy.md` and `docs/tasks/README-STABILITY-POLICY.md`. See [accepted decision authority](documentation-workflow.md#accepted-decision-authority) for the Status rule and examples.
 #### Bounded views over exact history

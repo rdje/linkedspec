@@ -15,4 +15,5 @@ docs/decisions/0142-dart-regex-type-views.md	DART-STARTUP-READING.2.25.3	fbb8877
 docs/decisions/0143-hard-staged-diagnostic-byte-caps.md	DART-STARTUP-READING.2.17.1.2	33cd1ca567fe5c6039a747921611217ad502c20c6e815eba2f921f8d2ef52c3d
 docs/decisions/0144-single-choice-empty-action-null-result.md	SESSION-STARTUP-READING.27.3.2	915b91193080e859ccc41b535390ed22064be7bc0ff703528688faded8e05558
 docs/decisions/0145-plain-decimal-cat-numeric-fragments.md	SESSION-STARTUP-READING.55.2.5	a2c3bee2e1491f7ef82266561c12e3f524d55c281112809d3b3634c312ff937d
-docs/decisions/INDEX.md	SESSION-STARTUP-READING.27.3.2	3d142e883084dc56d8ae2a68c1c610b0c45975910ac3601ca6e42ebe3fdf1ba5
+docs/decisions/0146-unbounded-mdbook-content.md	LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17	466a6c711a3b52e2b723d0e4c6a8b615401afbd3e0211b5e4c0dadfc89ae52c0
+docs/decisions/INDEX.md	LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17	5a9f8362ef49dd5ef41ef8b80d13a434a052bf77aba48a83fd6d575d25d52bee

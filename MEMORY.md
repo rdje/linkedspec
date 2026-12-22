@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `d5ee2d614df357459711f14a43fc891802efd254` — clean activation for REPO-HYGIENE.40.
-- latest_completed_leaf: `REPO-HYGIENE.40`, subject `REPO-HYGIENE.40: remove idle local build artifacts`.
-- active_work_unit: `REPO-HYGIENE.40` completed. Select the mdBook policy leaf from clean Git.
-- run_state: PNT in progress. Complete the mdBook policy change before resuming substitution repair.
-- next_action: Register the next live-document-pressure leaf and remove the mdBook size limits from the diagnostics and public reference checks. Resume SESSION-STARTUP-READING.59.3 afterward.
+- activation_commit: `ce6c65b3aebd69814f0633e5b1adb15371e78f9d` — clean activation for LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17.
+- latest_completed_leaf: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17`, subject `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17: remove mdBook size limits`.
+- active_work_unit: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17` completed under ADR `0146`.
+- run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
+- next_action: Probe Dart, Julia and both Lua runtimes on the ordinary, unrelated-target and active-receiver substitution cases in SESSION-STARTUP-READING.59.3. See docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md.
 - in_flight_uncommitted: none.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

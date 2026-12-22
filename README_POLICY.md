@@ -91,7 +91,7 @@ Controls follow lifecycle:
 | --- | --- |
 | Hot/live file | Independent line and byte ceilings plus overwrite, review, or staleness semantics |
 | Current task collection | Bounded membership plus per-part, file-count, and aggregate ceilings |
-| Maintained canonical reference | Bounded paged admission ledger binding each path/hash to its task owner; existing per-file ceilings |
+| Maintained canonical reference | Paged admissions binding each path and content fingerprint to its task owner, with per-file ceilings where declared |
 | Generated index | Size ceilings plus a reproducible freshness verifier against canonical sources |
 | Exact query archive | Bounded hot roots, immutable source segments and paged catalogs; exact reconstruction and retained-page identity |
 | External service | Named authority, lifecycle owner, and stable HTTPS query/link contract |
@@ -99,9 +99,10 @@ Controls follow lifecycle:
 | Repository or command path | Exact existence, non-symlink, and executable controls where applicable |
 
 Accepted ADR `0139` distinguishes maintained scope and retained history from finite current work.
-Maintained references retain their canonical paths and per-file ceilings; new or changed bytes require
-exact ledger admission under the selected task owner. No lifetime aggregate cap is raised. Archive
-segments, catalog pages and hot roots remain independently bounded and exact retrieval is mandatory.
+New or changed maintained-reference content requires exact ledger admission under the selected task
+owner. Under ADR `0146`, the mdBook has no project limit on chapter size or chapter count. Admission
+pages can be added as needed. Standalone user and backend guides keep individual ceilings. Archive
+segments, catalog pages and hot roots retain their budgets and exact retrieval requirements.
 
 Legacy destinations already above a healthy size are debt, not reusable ideals. Their dated baseline is immutable;
 further growth is rejected unless an exact finite transition owner is active and the change remains within both its

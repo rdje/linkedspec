@@ -1834,9 +1834,36 @@ def owned_bare_edge_artifact_stage(read=None):
     return stage
 
 
+def owned_mdbook_reference_scope_stage(read=None):
+    """Restore the prior routing and scope sources for historical objectives."""
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+    sources = (
+        ('doctrine/readme_stability/routes.jsonl',
+         'd1decfe5fa87b60b068daedad7484d863fad3835053c7bae693109df90488d9c',
+         'a66f65b1d7456e56d77746e5524ddccdf6dda700dd0bfd9b39815e26d66ad904'),
+        ('tools/reference_scope.py',
+         '5112e47a3e96e51267434daa21377d369f20503f4c785f896cf7f02906bcd8a0',
+         '75c2a5d31ce4a3898ac0303463efd66b576064e83a9dcb22fb9083db90d621f9'),
+    )
+
+    class MdBookReferenceStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = tuple(row[0] for row in sources)
+        SUPPORT = ()
+
+    owner = 'LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17'
+    activation = 'ce6c65b3aebd69814f0633e5b1adb15371e78f9d'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[],
+                sources=[dict(path=name, before_sha256=before, current_sha256=current)
+                         for name, before, current in sources])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return MdBookReferenceStage(raw, digest(raw), owner, activation, git, read)
+
+
 def owned_reference_scope_migration_stage(read=None):
     """Expose the exact predecessor of the reference-scope source migration."""
-    artifacts = owned_bare_edge_artifact_stage(read)
+    mdbook = owned_mdbook_reference_scope_stage(read)
+    artifacts = owned_bare_edge_artifact_stage(mdbook.read_before)
     diagnostic_consumer = owned_lua_diagnostic_consumer_stage(artifacts.read_before)
     read = owned_lua_classifier_migration_stage(diagnostic_consumer.read_before).read_before
     current_image_admissions(read)
@@ -3325,10 +3352,12 @@ def owned_product_successor_reader(read, images):
          '049c5874f4f0feaa7a16bb46b26c61041d6565de92f57aa292400d4cb2652d57'),
         ('julia/src/runtime/Interpreter.jl', 'cafe605ffd0d876ba66d413fc663f5192c52b7f8',
          '55b087547c9524d9ff2ce9cd237470d813182b73932a743b69d1a0446364bc34'),
-        ('rust/linkedspec-core/src/expr.rs', '687828f29bcfd75d088d30cf3044fcda46a4a033',
-         '58ee3a074d555fa6e66285b8c9be28d668c6bc03336034d7c32c31db05e88f3f'),
-        ('rust/linkedspec-runtime/src/engine.rs', 'e7eb81e9377a5cfc7a0ea571bbb57c6d1f97c62f',
-         '99c7ad31e4619dcfa99bd4374a4734faac938593211b66e99d0d37fcb0775033'),
+        ('perl/LinkedSpec/ActionIR/Contracts.pm', '5955c0a9031f91f112c5cb0c65c106daa1aa6393',
+         'fb82fe254c7cef42878044547b4f19045506f63ff547b9d1e56d46a8b25251c1'),
+        ('rust/linkedspec-core/src/expr.rs', '3b8e44481799069580ea1bf20b5f3305f215753b',
+         'e5e889dc7e2ea1cf2814266cda625113a09d5e79932320febd0214974165aabc'),
+        ('rust/linkedspec-runtime/src/engine.rs', '3b8e44481799069580ea1bf20b5f3305f215753b',
+         'e6a76cd85e4cd31c51a50a4b279117a7eb7186c2229ffe2605fe57ea5acea7d6'),
         ('rust/linkedspec-runtime/src/runtime.rs', 'e7eb81e9377a5cfc7a0ea571bbb57c6d1f97c62f',
          '4b50d0823334a50aee019458bca7dbcfe018bd0a8011a60b4f11ad9633a85c1d'),
     )

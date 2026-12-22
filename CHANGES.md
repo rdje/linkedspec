@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-22 — Remove mdBook size limits
+
+Chapters can grow in size and number. The routing and reference checks still
+verify maintained paths, content fingerprints and task ownership.
+
 ## 2026-12-22 — Reclaim idle local build artifacts
 
 Removed the reproducible local Rust target, idle compiler intermediates and

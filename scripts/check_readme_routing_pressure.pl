@@ -377,9 +377,17 @@ sub validate_surface_contracts {
                 if $surface->{verifier} !~ /\A(?:task_tree_metadata|knowledge_map)\z/;
         }
         if ($surface->{control} eq 'scoped_reference') {
-            push @contract_errors, "maintained surface $id requires maintained_scope and exact per-file limits"
-                if $surface->{verifier} ne 'maintained_scope'
-                || join(',', sort keys %{$surface->{limits}}) ne 'max_bytes_per_file,max_lines_per_file';
+            my $defaults = join(',', sort keys %{$surface->{limits}});
+            my $overrides = $surface->{member_limits};
+            my %exact_members = map { $_ => 1 } @{$surface->{members}};
+            my $invalid_override = grep {
+                !$exact_members{$_} || /[*?]/
+                    || join(',', sort keys %{$overrides->{$_}}) ne 'max_bytes,max_lines'
+            } keys %$overrides;
+            push @contract_errors, "maintained surface $id requires maintained_scope and exact per-file controls"
+                if $surface->{verifier} ne 'maintained_scope' || $invalid_override
+                || !($defaults eq 'max_bytes_per_file,max_lines_per_file' && !keys %$overrides
+                    || $defaults eq '' && keys %$overrides);
         }
         if ($surface->{state} eq 'debt') {
             push @contract_errors, "debt surface $id requires baseline and transition owner/deltas"

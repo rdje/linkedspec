@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Handle the director's storage and mdBook requests, then resume runtime repairs.
+Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.40 clears idle Rust build output and superseded book renders.
+LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17 removes project size limits on the mdBook.
 
 ## Next Action
 
-Remove project-imposed mdBook size limits. Continue SESSION-STARTUP-READING.59.3 afterward.
+Probe substitution carriers and remaining implementations in SESSION-STARTUP-READING.59.3.
 
 ## Recent Completions
 
+- LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17 — mdBook chapter growth and provenance checks pass.
 - REPO-HYGIENE.40 — Verified disposal of idle compiler output and superseded renders.
 - REPO-HYGIENE.39 — Verified disposal of the completed substitution test logs.
 - SESSION-STARTUP-READING.59.2 — Rust binding guards, operand order, retry and pure slicing pass the focused checks.
@@ -29,7 +30,6 @@ Remove project-imposed mdBook size limits. Continue SESSION-STARTUP-READING.59.3
 - SESSION-STARTUP-READING.58.2.9 — Plain Dart and Julia lifecycle spans count authored whitespace.
 - SESSION-STARTUP-READING.58.2.7 — Dart and Julia retain braced edge offsets across CRLF and indentation.
 - SESSION-STARTUP-READING.58.2.3 — Dart and Julia array-end guards use the executed receiver identifier.
-- SESSION-STARTUP-READING.58.2.5 — Perl deferred receiver diagnostics retain the defining action or function and typed span.
 
 ## History
 

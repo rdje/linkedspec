@@ -3,10 +3,10 @@
 ## Metadata
 
 - Tree ID: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT`
-- Status: `done` / .0-.16 complete; startup migration canonically gated
+- Status: `done` / .0-.17 complete
 - Roadmap lane: `Repository architecture / documentation sustainability`
 - Created: `2026-08-09`
-- Last updated: `2026-09-24` (.16.2 atomic migration; independent preservation and canonical acceptance)
+- Last updated: `2026-12-22`
 - Owner: repo-local workflow
 
 ## Goal
@@ -19,7 +19,7 @@ query-first history, navigable partitions, and mechanically controlled aggregate
 
 - Do not delete unique information, historical evidence, task acceptance data, or user-facing reference prose.
 - Do not hide maintained user documentation only in Git history when it still needs direct navigation.
-- Do not treat sharding alone as containment; every collection needs per-part, file-count, and aggregate controls.
+- Keep bounded working views within their declared controls. Maintained mdBook content follows ADR `0146`.
 - Do not change language, compiler, runtime, backend, fixture, CLI, protocol, storage-root, or hosted-CI behavior.
 - Do not activate a migration while `README-STABILITY-POLICY.4` is dirty or before its closure checker lands;
   clean closeout `0bcb5a36` satisfies this dependency.
@@ -58,10 +58,32 @@ or the README `.4` adoption/closeout that installs the guard.
 ## Task Tree
 
 - ID: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT`
-  Status: `done` (.0-.16 complete; resume startup .89)
+  Status: `done` (.0-.17 complete)
   Goal: Replace measured oversized routed destinations with bounded views over durable stores.
   Depends on: `README-STABILITY-POLICY.4.2`
-  Children: `.0-.16`
+  Children: `.0-.17`
+
+- ID: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17`
+  Status: `done`
+  Activation commit: `ce6c65b3aebd69814f0633e5b1adb15371e78f9d`.
+  Goal: Remove every project size limit on mdBook chapters and chapter count.
+  Acceptance: Preserve reference provenance, standalone guide limits, historical replay and book rendering.
+  Verification tier: `canonical`
+  Focused checks: Oversized chapter, paged admissions, scoped limits and prior source recovery.
+  Canonical trigger: Routing and reference checker infrastructure.
+  Claim verification: none: Tests verify a policy contract.
+  Replay repair: The exact `.59.1` and `.59.2` substitutions now pass the isolated historical replay.
+  Toolchain: Canonical CI uses the repository-local PUC Lua 5.4.8 pair when system Lua differs.
+  Commit: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17: remove mdBook size limits`.
+
+  #### Acceptance Checklist — mdBook sizing
+
+  - [x] **REPRODUCE / ISSUE** — The old reference checker rejects a 5,001-line chapter above 512 KiB.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The routes inherit per-file limits and apply a second diagnostics limit.
+  - [x] **FIX** — Route the chapter through public reference and scope ceilings to standalone guides.
+  - [x] **ADDRESSED (verified)** — Oversized chapter, additional admission pages and mdbook build pass.
+  - [x] **NO REGRESSION** — Large standalone guides and stale fingerprints fail. Historical sources recover exactly.
+  - [x] **LOCKSTEP** — ADR `0146`, the scope ledger, the book and memory agree. `git diff --check` passes.
 
 - ID: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.0`
   Status: `done` (2026-08-09; committed atomically at `dc8dd896` as 176/300; brief cleared; clean proof passed;
@@ -552,7 +574,7 @@ or the README `.4` adoption/closeout that installs the guard.
 
 ## Current Frontier
 
-Containment is complete through `.16.2` at its canonical atomic landing. Resume `SESSION-STARTUP-READING.89` through the registered lookup, then `.51`. The source plan and independent migration proof live in docs/knowledge/startup-task-partition-plan.md and checkpoints LIVE-DOCUMENT-PRESSURE-CONTAINMENT.16.1-plan.json / .16.2-verification.json. The following .15-era directions are historical.
+ADR `0146` completes `.17`. Resume substitution checks in `SESSION-STARTUP-READING.59.3`. The `.16.2` migration proof remains in `docs/knowledge/startup-task-partition-plan.md`. The directions below describe the `.15` era.
 
 Director steering during .15 (2026-09-21): `rgx/subs/pgen/grammars/*.ebnf` are explicitly offered as optional inputs for training/validating `ebnf.spec`. Retain this input authorization for an appropriate future EBNF task-tree leaf after the current clean boundary; no grammar reading or training occurs in .15. This narrow caller-authorized input use does not authorize dependency implementation analysis or pin changes.
 

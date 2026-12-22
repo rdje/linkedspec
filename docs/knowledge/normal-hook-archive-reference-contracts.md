@@ -5,6 +5,7 @@ answers:
   - "are history catalog pages canonical source metadata or generated retrieval indexes"
   - "why are history lifetime totals replaced by archive contracts"
   - "how are canonical reference changes admitted without aggregate cap increases"
+  - "does the mdBook have a chapter size or chapter count limit"
   - "where is the TYPE reference task tree after narrative containment"
   - "how can closed task narratives be reconstructed exactly"
   - "does claim caching preserve staged snapshot checks"
@@ -28,7 +29,8 @@ catalog pages. The public history reader resolves both flat and paged catalogs. 
 before replacing the root preserves readers using older roots. The gate retains all prior rows/pages
 and compares segment bytes with their declared Git source slices.
 
-Maintained decisions, facts and public references keep their canonical paths and existing per-file bounds.
+Maintained decisions, facts and public references keep their canonical paths.
+ADR `0146` removes mdBook content and chapter-count limits. The five standalone guides retain their individual bounds.
 The bounded source declarations under `doctrine/readme_stability/reference-admissions/` bind each
 member's approved fingerprint to a unique task owner. The checker rejects undeclared membership,
 stale bytes, symbolic files, provenance reassignment and removal without a preservation migration.

@@ -1,4 +1,4 @@
-"""Strict, bounded scope admission for maintained canonical references."""
+"""Validate paged admissions and configured limits for maintained references."""
 from collections import Counter
 import hashlib
 import json
@@ -216,16 +216,25 @@ def surfaces(snapshot):
     result = {r["id"]: r for r in rows if r.get("type") == "surface" and r.get("control") == "scoped_reference"}
     require(result, "no maintained-reference scope is declared")
     for value in result.values():
-        require(set(value["limits"]) == {"max_lines_per_file", "max_bytes_per_file"},
-                "maintained-reference per-file controls are incomplete")
-        require(all(type(x) is int and x > 0 for x in value["limits"].values()),
-                "maintained-reference bounds must be JSON integers")
+        defaults = value["limits"]
+        overrides = value.get("member_limits", {})
+        require((set(defaults) == {"max_lines_per_file", "max_bytes_per_file"} and not overrides)
+                or (not defaults and overrides), "maintained-reference per-file controls are incomplete")
+        for name, bounds in overrides.items():
+            require(name in value["members"] and not any(mark in name for mark in "*?")
+                    and set(bounds) == {"max_lines", "max_bytes"},
+                    "maintained-reference limits require an exact member path: " + name)
+        for bounds in (defaults, *overrides.values()):
+            require(all(type(x) is int and x > 0 for x in bounds.values()),
+                    "maintained-reference bounds must be JSON integers")
     return result
 
 
 def members(snapshot, declared):
     result = {}
     for role, surface in sorted(declared.items()):
+        defaults = {key.removesuffix("_per_file"): value for key, value in surface["limits"].items()}
+        overrides = surface.get("member_limits", {})
         selected = set()
         for glob in surface["members"]:
             matches = {name for name in snapshot.paths if pattern(glob, name)}
@@ -234,8 +243,8 @@ def members(snapshot, declared):
         for name in sorted(selected):
             raw = snapshot.read(name)
             require(b"\0" not in raw, "maintained reference is not text: " + name)
-            bounds = surface["limits"]
-            require(len(raw) <= bounds["max_bytes_per_file"] and count_lines(raw) <= bounds["max_lines_per_file"],
+            bounds = overrides.get(name, defaults)
+            require(not bounds or (len(raw) <= bounds["max_bytes"] and count_lines(raw) <= bounds["max_lines"]),
                     "maintained reference exceeds per-file bound: " + name)
             result[role, name] = hashlib.sha256(raw).hexdigest()
     return result
@@ -296,10 +305,13 @@ def load_legacy(read):
 def admission_sources(read, paths):
     entries = {}
     files = sorted(name for name in paths if name.startswith(ADMISSIONS))
-    require(0 < len(files) < 512, "admission source count exceeds its bound or is empty")
+    require(files, "admission sources are empty")
+    require(sum(not name.startswith(ADMISSIONS + "public_reference-") for name in files) < 512,
+            "admission source count exceeds its bound")
     for name in files:
-        shard = re.fullmatch(r"([a-z][a-z0-9_]*)-[0-9]{3}\.tsv", name[len(ADMISSIONS):])
-        require(shard, "invalid reference admission source: " + name)
+        shard = re.fullmatch(r"([a-z][a-z0-9_]*)-([0-9]{3}|[1-9][0-9]{3,})\.tsv", name[len(ADMISSIONS):])
+        require(shard and (shard[1] == "public_reference" or len(shard[2]) == 3),
+                "invalid reference admission source: " + name)
         role = shard[1]
         raw = read(name)
         require(len(raw) <= FILE_BYTES and raw.endswith(b"\n"), "admission source byte/newline bound: " + name)

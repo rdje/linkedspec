@@ -96,7 +96,7 @@ docs/knowledge/nested-tree-rust-carrier-readiness.md	TYPE-REFERENCE-BOOK.1.2.20.
 docs/knowledge/neutral-cli-fixture-runner.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	93d1165949725d5190e865a488c3fcbb64ab881a24341c3dde5bf61b5944fee7
 docs/knowledge/non-codegen-capability-parity-closed.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	42943d77c6686847f64b4cfe4d4d3191b1c4ab7f9a99ca8e6a4d9cd93f915bfb
 docs/knowledge/noncurrent-helper-code-purge-inventory.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	766208f46523611e8d62082bee29dca9a3ec6c6c4b13357bab1d840318343819
-docs/knowledge/normal-hook-archive-reference-contracts.md	JULIA-STARTUP-READING.2.29	889e48a279ac7fbcd183d9d43c6893b0039f370698da55eb9fe844dfd8c0d229
+docs/knowledge/normal-hook-archive-reference-contracts.md	LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17	bdb4f74ef459e14e4bfbedd6912638f959f893b6a12bc5c8c92eb4745b769387
 docs/knowledge/numeric-comparison-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	56e18a249441d2e53f58c2cb57cbc55f34e4c67871ac34c4f7e17efc1ce95518
 docs/knowledge/opaque-pack-byte-recovery-prototype.md	TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0	01248107c2ef50006e0359b0c0852d8682e9e093c94b7664f0584112be63ee41
 docs/knowledge/optional-native-parser-acceleration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5d2959e255c45036e7930fc857fcdb503afc9159801245b0e0147bd5a962822d

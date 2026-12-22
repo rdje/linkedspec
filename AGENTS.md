@@ -69,6 +69,8 @@ Startup uses the targeted-reading and 2–5 minute recovery guidance in `SESSION
 - **Keep `README.md` a bounded stable landing page** (`README_POLICY.md`, ADR `0063`). Route changing detail to
   its canonical owner; `scripts/check_readme_stability.sh` unconditionally enforces both README budgets and the
   registry-backed resulting-tree pressure controls of every reader/overflow destination.
+- **The mdBook has no size limit** (ADR `0146`). Keep chapter paths and fingerprints current in the reference
+  admission ledger. Add ledger pages as the book grows.
 - **Route every durable thing to a layer and commit before the turn ends** — resume
   pointer (`MEMORY.md`, overwrite-only, capped) / task-trees (`docs/tasks/`) / decision
   records (`docs/decisions/`) / git history. Nothing important may live only in this
