@@ -1166,7 +1166,7 @@ sub _lower_push_statement {
 
 sub _lower_regex_subst_statement {
  my @args = @_;
- return _call_actionir_owner_with_deps('method_lowering', '_lower_regex_subst_statement', @args)
+ return _call_actionir_owner_with_deps('method_lowering', '_lower_regex_subst_statement', @args, 1)
 }
 
 sub _lower_return_undef_statement {

@@ -2658,9 +2658,16 @@ sub _build_assignment_and_regex_contracts {
    unresolved_pattern => qr/\b(?:substr|regex_subst)\s*\(\s*(?:(?:\w+)\s*,\s*)?(?::\w+|\w+)\s*,/o,
    lower              => sub {
     my ($code) = @_;
-    my $lower = $d->{lower_regex_subst_statement};
-    $code =~ s/\b(?:substr|regex_subst)\s*\(\s*(?:(?<scope>\w+)\s*,\s*)?(?<target>:\w+|\w+)\s*,\s*(?<pattern>(?:\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|\/(?:\\.|[^\/])*\/))\s*,\s*(?<replacement>(?:\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|\/\/|\/(?:\\.|[^\/])*\/))\s*,\s*(?<flags>\w*)\s*\)/$lower->($+{target}, $+{pattern}, $+{replacement}, $+{flags}) || $&/ge;
-    return $code
+    my $pattern = LinkedSpec::OwnerDispatch::dispatch_owner_call(
+     __PACKAGE__, 'LinkedSpec::ActionIR::MethodExpr', '_regex_subst_statement_pattern');
+    if ($code =~ /\A\s*$pattern\s*\z/) {
+     my $lowered = $d->{lower_regex_subst_statement}->(@+{qw(target pattern replacement flags)});
+     return $lowered if defined($lowered);
+    }
+    my ($helper) = $code =~ /\A\s*(regex_subst|substr)\s*\(/;
+    return $code unless defined $helper;
+    return LinkedSpec::OwnerDispatch::dispatch_owner_call(
+     __PACKAGE__, 'LinkedSpec::ActionIR::MethodLowering', '_actionir_ast_unsupported_helper_expr', $helper)
    },
   },
  ])

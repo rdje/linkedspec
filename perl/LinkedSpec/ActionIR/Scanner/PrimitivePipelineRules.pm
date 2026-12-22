@@ -468,17 +468,29 @@ foreach my $statement (@$statements) {
 
 sub _scan_contract_regex_subst {
  my ($code) = @_;
+ return [] unless $code =~ /\b(?:regex_subst|substr)\s*\(/;
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::MethodExpr');
+ my $pattern = LinkedSpec::ActionIR::MethodExpr::_regex_subst_statement_pattern();
+ my $framed = ref($LinkedSpec::ActionIR::ScannerCore::_source_event_recorder) eq 'CODE'
+  ? LinkedSpec::ActionIR::ScannerCore::_split_scanner_statements_with_source_frames(\&_split_action_ir_statements, $code)
+  : undef;
+ my $statements = $framed ? $framed->{statements} : _split_action_ir_statements($code);
  my @events;
-while ($code =~ /\b(?:substr|regex_subst)\s*\(\s*(?:(?<scope>\w+)\s*,\s*)?(?<target>:\w+|\w+)\s*,\s*(?<pattern>(?:\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|\/(?:\\.|[^\/])*\/))\s*,\s*(?<replacement>(?:\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|\/\/|\/(?:\\.|[^\/])*\/))\s*,\s*(?<flags>\w*)\s*\)/g) {
- my ($source_start, $source_end) = ($-[0], $+[0]);
- push @events, LinkedSpec::ActionIR::ScannerCore::_record_scanned_source_event({
-  raw => $&,
-  args => {
-   scope => $+{scope}, target => $+{target}, pattern => $+{pattern},
-   replacement => $+{replacement}, flags => $+{flags},
-  },
- }, $code, $source_start, $source_end);
-}
+ for my $index (0 .. $#$statements) {
+  my $statement = _trim_action_ir_value($statements->[$index]);
+  next unless defined($statement) && $statement =~ /\A(?:regex_subst|substr)\s*\(/;
+  my $args;
+  if ($statement =~ /\A$pattern\z/) {
+   $args = { map { $_ => $+{$_} } qw(scope target pattern replacement flags) };
+  } else {
+   my $call = _parse_method_function_expr($statement);
+   next unless $call && LinkedSpec::ActionIR::MethodExpr::_is_regex_subst_statement_call(
+    $call->{method}, scalar(@{$call->{args}}));
+   $args = {};
+  }
+  push @events, LinkedSpec::ActionIR::ScannerCore::_record_statement_source_event(
+   {raw => $statement, args => $args}, $framed ? $framed->{source_frames}[$index] : undef);
+ }
  return \@events
 }
 

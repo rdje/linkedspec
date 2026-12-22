@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.38 reclaims idle build outputs and verified recovery copies.
+SESSION-STARTUP-READING.59.1 restores Perl substitution statements in ordinary actions and callbacks.
 
 ## Next Action
 
-Repair Perl statement regex substitution in SESSION-STARTUP-READING.59.1.
+Guard Rust substitution targets in SESSION-STARTUP-READING.59.2.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.59.1 — Perl flags, replacement captures and callback guards pass focused native and emitted checks.
 - REPO-HYGIENE.38 — Safe artifact cleanup and a successful cold offline Rust CLI rebuild.
 - SESSION-STARTUP-READING.58.3 — Receiver write guard repairs close with the mutation and CLI matrices.
 - SESSION-STARTUP-READING.58.2.8.5 — Emitted parser errors retain the authored receiver diagnostic.
@@ -29,7 +30,6 @@ Repair Perl statement regex substitution in SESSION-STARTUP-READING.59.1.
 - SESSION-STARTUP-READING.58.2.4 — Perl return and set arguments preserve authored receiver locations.
 - SESSION-STARTUP-READING.58.2.6 — Perl scalar assignment preserves opaque and undefined lowering results.
 - SESSION-STARTUP-READING.58.2.2 — Perl preserves authored receiver guard locations for standalone and assigned expressions.
-- SESSION-STARTUP-READING.19.2 — Both deferred Perl push forms guard their actual destination early.
 
 ## History
 

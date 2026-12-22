@@ -297,6 +297,27 @@ sub _host_quote_end {
  return $pos + 1;
 }
 
+my $substitution_string = qr/(?:"(?:\\.|[^"])*"|'(?:\\.|[^'])*')/s;
+my $substitution_regex = qr{/(?:\\.|[^/])*/}s;
+my $substitution_replacement = qr/(?:$substitution_string|$substitution_regex)/;
+my $substitution_flags = qr/(?:\w*|$substitution_string)/;
+
+sub _regex_subst_statement_pattern {
+ return qr/
+  (?:regex_subst|substr)\s*\(
+   \s*(?:(?<scope>\w+)\s*,\s*)?(?<target>:?\w+)\s*,
+   \s*(?<pattern>$substitution_string|$substitution_regex(?:[A-Za-z]*))\s*,
+   \s*(?<replacement>$substitution_replacement)\s*,
+   \s*(?<flags>$substitution_flags)\s*
+  \)
+ /x
+}
+
+sub _is_regex_subst_statement_call {
+ my ($method, $arity) = @_;
+ return $method eq 'regex_subst' || ($method eq 'substr' && $arity >= 4)
+}
+
 # This recognizer admits a complete regex token in a helper's pattern position.
 # In particular, an array argument may contain both /(14,2) and host arithmetic
 # such as 14/cos; merging those into one /.../cos token changes accepted values.
@@ -321,7 +342,7 @@ sub _helper_pattern_tail {
   # The existing substitution contract requires a literal replacement and a
   # separate flags argument. A slash in another numeric argument cannot supply
   # the pattern terminator by consuming that replacement.
-  return $tail =~ /\A\s*,\s*(?:"(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\/(?:\\.|[^\/])*\/)\s*,\s*\w*\s*\)/so;
+  return $tail =~ /\A\s*,\s*$substitution_replacement\s*,\s*$substitution_flags\s*\)/s;
  }
  return 0;
 }

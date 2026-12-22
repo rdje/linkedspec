@@ -9,11 +9,47 @@ answers:
   - "where are callback substitution and flag-form repairs tracked"
   - "does an unsupported helper descriptor stop Perl execution"
 date: 2026-09-07
-status: confirmed bounded discrepancies; repair SESSION-STARTUP-READING.59.1-.59.4 pending
+status: Perl reference repaired under SESSION-STARTUP-READING.59.1; Rust and shared acceptance pending
 tags: [rust, perl, actionir, regex, substitution, callbacks, receiver-mutation, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.20 at 14a66b821d3ebb64eb91781ebd44e0b80e1f2030 reads engine.rs 7879-9278 and records ten paired primary Rust/Perl Get controls, ten lowering/generated-source captures, and six exact callback descriptor controls. Ordinary bare-g substitutions agree. Quoted flags and callback contexts diverge; Rust accepts four active-receiver substitutions, while Perl emits unsupported-helper markers for those calls and for two unrelated scalar controls. Independent assertions pass after matching the actual Perl error type/stage fields."
-reverify: "bash tools/run_python_project_data.sh tools/check_map_leaves_mutation_contract.py && rg -n 'receiver_write_attempt|regex_subst_call_parts|lower_regex_subst_statement|lower_ast_block_side_effect_statement' rust/linkedspec-runtime/src/engine.rs perl/LinkedSpec/ActionIR/MethodLowering.pm"
+reverify: "bash tools/project_data_run.sh prove -Iperl t/regex_substitution_statement.t t/actionir_method_regex_undef_required_capture.t t/multiline_helper_pattern_validation.t t/map_leaves_mutation_perl_contract.t"
 ---
+
+# Perl repair in SESSION-STARTUP-READING.59.1
+
+The authored regression `t/regex_substitution_statement.t` replays the ordinary
+and callback forms on `LinkedSpec::Get`, `return_descriptor`,
+`call_spec_handler_subst` and independently loaded `emit_generated_source`.
+The September callback and quoted-flag discrepancies persisted at activation.
+The repair also observed that Perl emitted its host program name for `$0`.
+The new match-reference control distinguishes the actual match from the
+host value, and the flag negative uses a literal replacement to distinguish
+accepted regex modifiers from host-only modifiers.
+
+`MethodExpr` shares the literal call pattern between the ordinary statement
+scanner and callback lowering. `MethodLowering` uses the same emitter for both,
+validates authored flags, preserves literal patterns and replacement references,
+and consults `BindingRuntime::assert_receiver_writable` with the target AST
+span and scalar slot. Guarded callbacks report typed errors in both native and
+emitted parsers. Malformed statement forms use the existing unresolved helper
+diagnostic and leave their operands unevaluated. The private dependency capture
+path retains its input copies and callback order.
+
+The per-leaf commit gate required a shorter task record because the task
+collection was already close to its byte ceiling at `2a93a296c`. The original
+acceptance remains at that revision in `docs/tasks/SESSION-STARTUP-READING.50-99.md`
+under `.59.1`. The general task capacity remains with the existing containment
+owner `TYPE-REFERENCE-BOOK.1.2.20`.
+
+The focused checks use the `reverify` command above, plus
+`t/actionir_method_regex_undef_required_capture_cold.t` and
+`t/actionir_contract_dependency_capture.t` in the same prove invocation.
+The installed Perl compiled the named BNF, ebnf, lib_reader, simenv, tablegrep
+and vhdl specifications and resolved each descriptor. The two book examples
+run through `LinkedSpec::Get` and the book renders with
+`bash tools/run_mdbook_local.sh`.
+
+# September intake
 
 # Exact substitution boundaries
 

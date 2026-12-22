@@ -800,7 +800,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Reproduce: `write/ordinary/underflow` in `tests/numeric-codeblocks/signed-array-selectors.json` reports `[5,7)` in `action:Top`; the authored `-4` begins at 23. Native and emitted callers get an inaccurate highlight.
   Schedule: Focused repair after .59.1. Preserve exact selector and binding behavior.
 - ID: `SESSION-STARTUP-READING.59`
-  Status: `pending`
+  Status: `active`
   Goal: Restore consistent statement regex substitution and active-receiver protection.
   Dependencies: prerequisite .3/.4/.5; coordinate .58 shared receiver-guard repair.
   Children: `.59.1`, `.59.2`, `.59.3`, `.59.4`
@@ -808,19 +808,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     reject active-receiver writes before effects, and retain pure substr slicing. Exact September evidence is
     in regex-substitution-callback-and-flag-discrepancies; no backend is credited with unmeasured coverage.
 - ID: `SESSION-STARTUP-READING.59.1`
-  Status: `pending`
+  Status: `done`
   Goal: Repair Perl statement substitution across ordinary and callback lowering.
-  Acceptance: Reconcile the public scalar-flags signature with bare-token examples and quoted flag controls.
-    Route valid substr/regex_subst statements through their mutation owner inside callbacks and ordinary actions;
-    preserve aliases, literal patterns/replacements and flag semantics. Do not silently replace supported
-    statements with unsupported-helper markers. Guard active targets before operand effects and preserve legal
-    unrelated callback writes. Explicitly diagnose rejected forms without leaking host calls.
-  Verification: `pending` repair — ten paired CLI/Get probes show ordinary bare-g substitutions agree, but
-    Perl quoted regex_subst leaks a host call, quoted substr yields a marker, and both callback spellings yield
-    markers even for unrelated scalar targets. Six callback descriptors record one unresolved helper and ready=0.
-    MethodLowering block statement dispatch omits this mutation family; Contracts' ordinary matcher accepts
-    bare-word flags only. Retained lowered/generated source proves the actual paths.
-  Commit: `pending`
+  Activation: `2a93a296c4c56bc4e180ee54d648e3f17a56caba`.
+  Verification tier: `focused`
+  Focused checks: Substitution, dependencies, shipped specs and book. Commands in `docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md`.
+  Canonical trigger: .59.3/.59.4 and clean push.
+  Claim verification: none: Correctness regressions.
+  Acceptance: Both aliases resolve flags and protect active receivers before effects. Original scope at activation.
+  Verification: Native, emitted and compatibility checks PASS.
+  Commit: `SESSION-STARTUP-READING.59.1: repair Perl statement regex substitution`.
+
+  ## Acceptance Checklist
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` reproduces both failures.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `dump_parser_source` shows a host call or marker.
+  - [x] **FIX** — Share literal emission and guard the slot.
+  - [x] **ADDRESSED (verified)** — `prove -Iperl t/regex_substitution_statement.t` PASS.
+  - [x] **NO REGRESSION** — Selected dependencies and shipped specs pass.
+  - [x] **LOCKSTEP** — Helpers, fact card, roadmap, live docs.
+
 - ID: `SESSION-STARTUP-READING.59.2`
   Status: `pending`
   Goal: Guard Rust regex-substitution targets through the shared receiver identity authority.

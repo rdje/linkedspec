@@ -2095,11 +2095,14 @@ normalizer result retains its own identity. These controlled callbacks describe
 the private seam; they do not bypass public argument validation.
 
 Existing public generated forms remain: `regex_subst(text, /A/, "X", g)` and
-`substr(text, /A/, "X", g)` emit `$text =~ s{A}{X}g`; `return_undef()` and
-`return_undef(Top)` emit `return undef`. These are source observations, not new
-execution or cross-backend admissions. Quoted flags, callback statement routing
-and active-receiver protection remain separately tracked repairs under
-`SESSION-STARTUP-READING.59`.
+`substr(text, /A/, "X", g)` emit `$text =~ s{A}{X}g`. Both `return_undef()` and
+`return_undef(Top)` emit `return undef`. Ordinary ActionIR scanning and callback
+AST lowering recognize the same literal substitution statement. For a tracked
+receiver name, callback lowering passes the actual scalar slot and authored
+target span to the existing receiver guard before substitution. The
+[helper reference](value-container-flow-helper-reference.md) shows the Perl
+statement and callback forms. `SESSION-STARTUP-READING.59` tracks the remaining
+runtime checks.
 
 Known and opaque required children cannot donate equal-text publication to either
 enclosing owner; known capture uses the actual selected callback identity. The

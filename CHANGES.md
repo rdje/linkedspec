@@ -12,6 +12,14 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-22 — Repair Perl statement regex substitution
+
+Perl accepts bare and quoted flags for `regex_subst` and its statement
+`substr` alias. Callbacks can update a separate scalar, and attempts to
+update the active receiver carry the typed guard diagnostic. Focused native
+and emitted tests confirm substitution, literal replacement references,
+malformed forms and pure character slicing.
+
 ## 2026-12-16 — Reclaim verified local artifacts
 
 Removed the idle Cargo target, exact checkpoint and replay copies, abandoned

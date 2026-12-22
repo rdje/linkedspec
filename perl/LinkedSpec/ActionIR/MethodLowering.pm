@@ -909,6 +909,30 @@ sub _lower_ast_diagnostic_output_call {
  );
 }
 
+sub _lower_ast_regex_subst_statement {
+ my ($node, $deps) = @_;
+ return undef unless ref($node) eq 'HASH' && ($node->{kind} // '') eq 'call';
+ my $helper = $node->{name} // '';
+ return undef unless $helper eq 'regex_subst' || $helper eq 'substr';
+ my $args = $node->{args};
+ return undef unless ref($args) eq 'ARRAY';
+ my $pattern = LinkedSpec::OwnerDispatch::dispatch_owner_call(
+  __PACKAGE__, 'LinkedSpec::ActionIR::MethodExpr', '_regex_subst_statement_pattern');
+ unless (!$node->{trailing_block_arg} && ($node->{source} // '') =~ /\A$pattern\z/) {
+  return undef unless LinkedSpec::ActionIR::MethodExpr::_is_regex_subst_statement_call($helper, scalar @$args);
+  return _actionir_ast_unsupported_helper_expr($helper)
+ }
+ my ($scope, $target, $regex, $replacement, $flags) = @+{qw(scope target pattern replacement flags)};
+ my $lowered = _lower_regex_subst_statement($target, $regex, $replacement, $flags, 1, $deps);
+ return _actionir_ast_unsupported_helper_expr($helper) unless defined $lowered;
+ return $lowered unless _receiver_mutation_target_is_tracked($target, $deps);
+ my $target_node = $args->[defined($scope) ? 1 : 0];
+ my $guarded = ref($target_node) eq 'HASH' && ($target_node->{name} // '') eq $target
+  ? _receiver_write_guarded_expr($target, 'regex_subst', $target_node->{source_span}, $deps, $lowered)
+  : undef;
+ return $guarded // _actionir_ast_unsupported_helper_expr($helper)
+}
+
 sub _lower_ast_block_side_effect_statement {
  my ($stmt_or_node, $deps) = @_;
  my $node = ref($stmt_or_node) eq 'HASH' && ($stmt_or_node->{kind} // '') eq 'action_stmt'
@@ -924,6 +948,8 @@ sub _lower_ast_block_side_effect_statement {
   if $kind eq 'call' && _parser_state_helper_is_forbidden_in_function($node->{name}, $deps);
  my $output = _lower_ast_diagnostic_output_call($node, $deps);
  return $output if defined($output);
+ my $substitution = _lower_ast_regex_subst_statement($node, $deps);
+ return $substitution if defined($substitution);
  if ($kind eq 'call' && ($node->{name} // '') =~ /\A(?:save_cursor|restore_cursor|rewind_entry_start|rewind_match_start)\z/o) {
   return undef unless ($node->{source_method} // $node->{name}) eq $node->{name}
    && !$node->{trailing_block_arg} && ref($node->{args}) eq 'ARRAY' && !@{$node->{args}};
@@ -1080,7 +1106,7 @@ sub _group_ast_switch_value_statements {
 # Attached statement bodies suppress implicit values; nested eager blocks invoke
 # the value lowerer again and therefore get their own lexical channel.
 sub _lower_ast_control_block_value {
- my ($node, $lower_value, $lower_statement, $lower_case, $normalize_return) = @_;
+ my ($node, $lower_value, $lower_statement, $lower_case, $normalize_return, $lower_final_statement) = @_;
  my $statements = $node->{block}{statements};
  return undef unless ref($statements) eq 'ARRAY';
  my $expr_at = sub {
@@ -1240,7 +1266,7 @@ sub _lower_ast_control_block_value {
     return undef unless defined($value) && length($value);
     $lowered = '$__ls_block_value = '.$value.'; $__ls_block_done = 1;';
    } elsif ($yield_final && $index == $#$items) {
-    my $value = $lower_value->($expr);
+    my $value = $lower_final_statement->($items->[$index]) // $lower_value->($expr);
     return undef unless defined($value) && length($value);
     $lowered = '$__ls_block_value = '.$value.';';
    } else {
@@ -5490,6 +5516,12 @@ my $lower_numeric_array_reducer_source_expr = sub {
   return undef unless ref($node) eq 'HASH' && ($node->{kind} // '') eq 'block_value';
   my $statements = $node->{block}{statements};
   return undef unless ref($statements) eq 'ARRAY' && @$statements;
+  my $lower_final_substitution = sub {
+   my ($statement) = @_;
+   return undef unless $node->{map_leaves_callback};
+   my $lowered = _lower_ast_regex_subst_statement($statement->{expr}, $deps);
+   return defined($lowered) ? 'do { '.$lowered.'; undef }' : undef
+  };
 
   if (grep { ref($_->{expr}) eq 'HASH'
       && (($_->{expr}{kind} // '') =~ /\Acontrol_/
@@ -5542,7 +5574,8 @@ my $lower_numeric_array_reducer_source_expr = sub {
     splice(@nodes, 0, @$args - @$effective);
     return \@nodes;
    };
-   return _lower_ast_control_block_value($node, $lower_value, $lower_statement, $lower_case, $normalize_return);
+   return _lower_ast_control_block_value(
+    $node, $lower_value, $lower_statement, $lower_case, $normalize_return, $lower_final_substitution);
   }
 
   my @return_payloads;
@@ -5583,7 +5616,8 @@ my $lower_numeric_array_reducer_source_expr = sub {
     my $stmt = $statements->[$idx];
     my $is_last = ($idx == $#$statements);
     if ($is_last) {
-     my $value_expr = $lower_ast_value_node->($stmt->{expr}, { bare_scalar_read => 1 });
+     my $value_expr = $lower_final_substitution->($stmt)
+      // $lower_ast_value_node->($stmt->{expr}, { bare_scalar_read => 1 });
      $value_expr = $legacy_method_value_expr->($stmt->{expr}{source})
       unless defined($value_expr) && length($value_expr);
      return undef unless defined($value_expr) && length($value_expr);
@@ -5612,7 +5646,8 @@ my $lower_numeric_array_reducer_source_expr = sub {
      push @lowered, $return_payloads[$idx];
      next;
     }
-    my $value_expr = $lower_ast_value_node->($stmt->{expr}, { bare_scalar_read => 1 });
+    my $value_expr = $lower_final_substitution->($stmt)
+     // $lower_ast_value_node->($stmt->{expr}, { bare_scalar_read => 1 });
     $value_expr = $legacy_method_value_expr->($stmt->{expr}{source})
      unless defined($value_expr) && length($value_expr);
     return undef unless defined($value_expr) && length($value_expr);
@@ -7511,6 +7546,7 @@ my $lower_numeric_array_reducer_source_expr = sub {
    block => $callback->{body},
    source => $callback->{source},
    source_span => $callback->{source_span},
+   map_leaves_callback => 1,
   };
   my $callback_expr = $lower_ast_block_value_node->($callback_node);
   return undef unless defined($callback_expr) && length($callback_expr);
@@ -10848,11 +10884,13 @@ sub _lower_push_statement {
 #------------------------------------------------------------------------------
 # Function: _lower_regex_subst_statement
 # Purpose : Lower regex substitution method helper calls for scalar targets.
-# Args    : ($target, $pattern, $replacement, $flags, $deps)
+# Args    : ($target, $pattern, $replacement, $flags, [$authored], $deps)
 # Returns : Perl statement string or undef
 #------------------------------------------------------------------------------
 sub _lower_regex_subst_statement {
- my ($target, $pattern, $replacement, $flags, $deps) = @_;
+ my ($target, $pattern, $replacement, $flags, @context) = @_;
+ my $deps = pop @context;
+ my ($authored) = @context;
  my $require_dep = sub {
   my ($name) = @_;
   my $cb = (ref($deps) eq 'HASH') ? $deps->{$name} : undef;
@@ -10867,12 +10905,29 @@ sub _lower_regex_subst_statement {
  my $symbol = $extract_scalar_symbol_name->($target);
  return undef unless defined $symbol;
 
+ my $pattern_flags = '';
+ if ($authored && $pattern =~ m{\A(/(?:\\.|[^/])*/)([A-Za-z]+)\z}s) {
+  ($pattern, $pattern_flags) = ($1, $2);
+  return undef if $pattern_flags =~ /[^imsx]/;
+ }
  my $pattern_raw = $strip_literal_delimiters->($pattern);
  my $replacement_raw = $strip_literal_delimiters->($replacement);
  return undef unless defined($pattern_raw) && defined($replacement_raw);
 
  $flags = $trim_action_ir_value->($flags // '');
  $flags = '' unless defined $flags;
+ return "\$$symbol =~ s{$pattern_raw}{$replacement_raw}$flags" unless $authored;
+ $flags =~ s/\A(['"])([A-Za-z]*)\1\z/$2/;
+ return undef if $flags =~ /[^gimsxo]/;
+ $flags = join '', grep { index($flags.$pattern_flags, $_) >= 0 } qw(g i m s x o);
+ $pattern_raw = '(?:)' if $pattern_raw eq '';
+ $replacement_raw =~ s{(\\.)|\$0(?![0-9])}{defined($1) ? $1 : '$&'}ges;
+ if ($pattern_raw =~ /[{}]/ || $replacement_raw =~ /[{}]/) {
+  for ($pattern_raw, $replacement_raw) {
+   s{(\\.)|/}{defined($1) ? $1 : '\\/'}ges;
+  }
+  return "\$$symbol =~ s/$pattern_raw/$replacement_raw/$flags"
+ }
  return "\$$symbol =~ s{$pattern_raw}{$replacement_raw}$flags"
 }
 

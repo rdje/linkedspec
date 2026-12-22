@@ -1034,6 +1034,39 @@ flags; `o` is accepted as a compatibility no-op. Keep this form out of receiver-
 `substr(value, start, length?)` means character slicing. Single-quoted and double-quoted scalar literals are the
 same variant-agnostic `.spec` surface on every backend; prefer the delimiter that keeps the pattern readable.
 
+On Perl, write the flags as a bare token such as `g` or a quoted literal such as
+`"g"`. An empty string selects a single replacement with no extra pattern flags.
+This lifecycle action returns `["dog dog", "bc"]`.
+
+```text
+Example:: I {
+  text = "cat cat"
+  regex_subst(text, /cat/, "dog", "g")
+  return([text, substr("abcd", 1, 2)])
+}
+```
+
+The same substitution can update a separate scalar from a Perl `map_leaves!`
+callback. Here the callback reads the updated scalar, so the resulting pair is
+`["DOG", ["DOG"]]`.
+
+```text
+Example:: I {
+  label = "CAT"
+  tree = ["cat"]
+  tree.map_leaves!() {
+    substr(label, /cat/i, "DOG", "")
+    return(label)
+  }
+  return([label, tree])
+}
+```
+
+A callback that targets `tree` with either substitution spelling raises
+`receiver_mutation_reentrant` at that target. Perl records unsupported
+substitution forms in the descriptor's `unresolved_helpers`. The Rust receiver
+repair and the remaining backend checks have their own acceptance tasks.
+
 Example:
 
 ```text

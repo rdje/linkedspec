@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-22 — Share Perl regex substitution statement lowering
+
+`SESSION-STARTUP-READING.59.1` gives whole ActionIR statements and callback
+ASTs the same literal recognizer and emitter. The authored path checks flags
+and makes `$0` refer to the current match. The existing required dependency
+callbacks keep their private semantics. A callback guard uses the target
+node's authored span and the actual binding slot. Run
+`prove -Iperl t/regex_substitution_statement.t` to compare native and standalone
+emitted behavior. The Knowledge Map card retains the original discrepancies.
+
 ## 2026-12-16 — Verify local artifact disposal
 
 `REPO-HYGIENE.38` removed 21,590,999,040 allocated file bytes. The two cleanup
