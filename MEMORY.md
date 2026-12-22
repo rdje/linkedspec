@@ -1,8 +1,8 @@
 # MEMORY
 
-- activation_commit: `ce6c65b3aebd69814f0633e5b1adb15371e78f9d` — clean activation for LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17.
-- latest_completed_leaf: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17`, subject `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17: remove mdBook size limits`.
-- active_work_unit: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17` completed under ADR `0146`.
+- activation_commit: `c5a090a43bc08376f847385af98771d94f696e88` — clean activation for REPO-HYGIENE.41.
+- latest_completed_leaf: `REPO-HYGIENE.41`, subject `REPO-HYGIENE.41: reclaim post-CI build artifacts`.
+- active_work_unit: `SESSION-STARTUP-READING.59.3` owns remaining substitution composition.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Probe Dart, Julia and both Lua runtimes on the ordinary, unrelated-target and active-receiver substitution cases in SESSION-STARTUP-READING.59.3. See docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md.
 - in_flight_uncommitted: none.
@@ -26,7 +26,7 @@
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: The task evidence collection is near its byte limit. Use the canonical card for detail and the indexed reader for exact archived narratives. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4906 matches `5955c0a90:DEVELOPMENT_NOTES.md` lines 246–460 and the indexed reader byte for byte. Earlier rollovers remain in Git.
-- cleanup: REPO-HYGIENE.40 records December 22 disposal in `docs/ARTIFACT_CLEANUP.md`. `.26` retains historical reader inputs. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
+- cleanup: REPO-HYGIENE.41 records post-CI disposal in `docs/ARTIFACT_CLEANUP.md`. `.26` retains historical reader inputs. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

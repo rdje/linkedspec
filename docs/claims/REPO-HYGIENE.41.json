@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.41",
+  "claims": [
+    {
+      "name": "mdbook-post-ci-disposal",
+      "statement": "The cleanup removed 9,140,228,096 allocated file bytes. Locked offline Cargo resolution passed afterward. The accepted CI run independently removed its managed scratch on exit.",
+      "scope": "LinkedSpec at c5a090a43. Unique inodes in rust/target and four single-link superseded logs. The CI scratch observation is separate from the selected-file total.",
+      "rederive": {
+        "status": "checked",
+        "command": "Compare du -x -k -s rust/target with docs/checkpoints/REPO-HYGIENE.38/rust_cleanup.py before removal. Verify the four logs with stat and the identities in the task review. Check exact residue and run cargo metadata --locked --offline through tools/run_cargo_local.sh.",
+        "granularity": "Allocated bytes per unique Cargo inode and per separately checked single-link log.",
+        "result": "The Cargo census and du agreed on 9,139,625,984 bytes across 13,106 inodes. The four logs accounted for 602,112 bytes. Each selected path was absent after disposal. Offline resolution and the committed receipt check passed."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Cargo's per-name total is a measure of unique allocated storage.",
+        "oracle": "Compare native Cargo output with the independent du measurement and device/inode census.",
+        "red_control": "Cargo reported 13.6 GiB over 34,349 names. The 13,106-inode census and du measured 9,139,625,984 allocated bytes."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "Tracked recipes and independent checks remain. Removed inode allocations, superseded transcripts and historical live-process state cannot be replayed. The successful canonical transcript remains locally with its receipt."
+      }
+    }
+  ]
+}

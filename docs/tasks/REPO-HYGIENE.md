@@ -6,7 +6,7 @@
 - Status: `active` / .24.1/.24.2 complete; remaining checker/residue work scheduled
 - Roadmap lane: `Overall roadmap — repository maintenance`
 - Created: `2026-06-16`
-- Last updated: `2026-12-22`
+- Last updated: `2026-12-23`
 - Owner: repo-local workflow
 
 ## Goal
@@ -32,7 +32,19 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.40`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.41`.
+
+- ID: `REPO-HYGIENE.41`
+  Status: `done`
+  Activation commit: `c5a090a43bc08376f847385af98771d94f696e88`.
+  Goal: Reclaim idle output after canonical CI on the director's renewed cleanup request.
+  Acceptance: Preserve the verification receipt, toolchain inputs, and retained readers.
+  Verification tier: `focused`
+  Focused checks: Cargo target allocation and liveness, receipt, exact log census, offline metadata, residue, and book render.
+  Canonical trigger: Final clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.41.json`
+  Verification: Cargo removal and offline resolution PASS. Four logs removed. Receipt and current book preserved.
+  Commit: `REPO-HYGIENE.41: reclaim post-CI build artifacts`.
 
 - ID: `REPO-HYGIENE.40`
   Status: `done`
@@ -596,12 +608,7 @@ the durable handoff state current.
 | --- | --- | --- | --- |
 | `2026-12-16` | `REPO-HYGIENE.38` | Guard controls, exact aliases, abandoned markers, Rust inode and du census, offline CLI, residue and book | PASS. Exact commands and scope in `docs/checkpoints/REPO-HYGIENE.38/REVIEW.md`. |
 | `2026-10-02–24` | `.7`–`.16`, `.22` | Exact dated checks at `d5ee2d614:docs/tasks/REPO-HYGIENE.md` under Verification Log. | Dated snapshots and lifecycle qualifications. |
-| `2026-10-01` | `REPO-HYGIENE.6` | Parent artifact and explicit Rust log/bin census; permitted process/run inspection; mdBook render; memory/history/Knowledge/doctrine/diff gates | PASS — zero removals; exact counts and exclusions in the checkpoint. Milestone2aeed31ff preserves canonical signoff; .1.1.3.4 remains unstarted. |
-| `2026-07-17` | `REPO-HYGIENE.5` | Exact checks in `226f9dacb351:docs/tasks/REPO-HYGIENE.md` under Verification Log. | 16G observed between the immediate readings. |
-| `2026-07-06` | `REPO-HYGIENE.2` | `.gitignore` update; `.gitmodules` `ignore = dirty`; `git status --ignored`; `git ls-files --stage rgx`; `git submodule status -- rgx`; memory/doctrine/Knowledge Map/diff checks | `.claude/projects/` is ignored; `rgx` remains a tracked submodule/gitlink at `8763a0e`; dirty submodule worktree state no longer dirties parent status. |
-| `2026-07-07` | `REPO-HYGIENE.3` | `du -sh rust/target docs/linkedspec-book/book`; ignored/tracked checks; artifact scans for `.log`, `.bin`, `.tmp`, `.bak`, `.DS_Store`, and `.swp`; `rm -rf rust/target docs/linkedspec-book/book`; post-clean existence/status checks; memory/KM/doctrine/diff gates | PASS — removed ignored/untracked `rust/target` (5.2G) and `docs/linkedspec-book/book` (7.0M). Main checkout has no remaining safe log/bin/temp artifact hits outside `.git`, ignored targets, and `rgx`. Submodule `rgx` log/bin hits were preserved as fixture/stimulus/issue corpus material. Cargo/mdBook were not run because they would recreate the removed artifacts. |
-| `2026-07-10` | `REPO-HYGIENE.4` | Exact checks in `226f9dacb351:docs/tasks/REPO-HYGIENE.md` under Verification Log. | Original artifact and volume results retained. |
-| `2026-06-16` | `REPO-HYGIENE.1` | `scripts/check_memory_architecture.sh` exit 0; `perl -c perl/LinkedSpec.pm` OK; git status clean | PASS |
+| `2026-06-16–10-01` | `.1`–`.6` | Exact checks and results at `c5a090a43:docs/tasks/REPO-HYGIENE.md` under Verification Log. | Initial policy, build cleanup and retained artifact review. |
 
 ## Commit Log
 

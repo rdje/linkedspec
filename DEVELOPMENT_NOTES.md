@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Retire output after canonical CI
+
+The managed CI runner removed its 13.1 GiB workspace when it exited. The
+separate Cargo target remained available until the mdBook commit completed.
+Cleanup verified the target was idle before using Cargo, checked offline
+resolution afterward, and kept the committed receipt and successful transcript.
+
 ## 2026-12-22 — Admit mdBook growth without a size ceiling
 
 ADR `0146` moves the CI chapter into the uncapped mdBook reference scope and

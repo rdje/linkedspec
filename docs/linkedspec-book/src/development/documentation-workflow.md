@@ -1331,6 +1331,10 @@ output counts each file name, while allocated storage counts a hardlinked file
 once. Use the allocated total to describe what was removed and measure volume
 free space separately.
 
+Canonical CI removes its managed scratch directory when the run finishes
+successfully. Cargo's reusable `rust/target` lives outside that directory.
+Check that CI has exited and the target is idle before running `cargo clean`.
+
 {{#include ../../../ARTIFACT_CLEANUP.md:3:4}}
 
 An old test tree can contain both generated copies and unique inputs. Match

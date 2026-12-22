@@ -6,7 +6,7 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17 removes project size limits on the mdBook.
+REPO-HYGIENE.41 removes the idle Rust target and superseded logs after canonical CI.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Probe substitution carriers and remaining implementations in SESSION-STARTUP-REA
 
 ## Recent Completions
 
+- REPO-HYGIENE.41 — Verified post-CI cleanup and locked offline Cargo resolution.
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17 — mdBook chapter growth and provenance checks pass.
 - REPO-HYGIENE.40 — Verified disposal of idle compiler output and superseded renders.
 - REPO-HYGIENE.39 — Verified disposal of the completed substitution test logs.
@@ -29,7 +30,6 @@ Probe substitution carriers and remaining implementations in SESSION-STARTUP-REA
 - SESSION-STARTUP-READING.58.2.10 — Dart and Julia conditional spans retain physical source and dotted fallbacks.
 - SESSION-STARTUP-READING.58.2.9 — Plain Dart and Julia lifecycle spans count authored whitespace.
 - SESSION-STARTUP-READING.58.2.7 — Dart and Julia retain braced edge offsets across CRLF and indentation.
-- SESSION-STARTUP-READING.58.2.3 — Dart and Julia array-end guards use the executed receiver identifier.
 
 ## History
 
