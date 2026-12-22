@@ -9,10 +9,12 @@ answers:
   - "where are callback substitution and flag-form repairs tracked"
   - "does an unsupported helper descriptor stop Perl execution"
 date: 2026-09-07
-status: Perl reference repaired under SESSION-STARTUP-READING.59.1; Rust and shared acceptance pending
+status: Perl substitution repaired under SESSION-STARTUP-READING.59.1 and Rust receiver guard under .59.2. Shared acceptance pending.
 tags: [rust, perl, actionir, regex, substitution, callbacks, receiver-mutation, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.20 at 14a66b821d3ebb64eb91781ebd44e0b80e1f2030 reads engine.rs 7879-9278 and records ten paired primary Rust/Perl Get controls, ten lowering/generated-source captures, and six exact callback descriptor controls. Ordinary bare-g substitutions agree. Quoted flags and callback contexts diverge; Rust accepts four active-receiver substitutions, while Perl emits unsupported-helper markers for those calls and for two unrelated scalar controls. Independent assertions pass after matching the actual Perl error type/stage fields."
-reverify: "bash tools/project_data_run.sh prove -Iperl t/regex_substitution_statement.t t/actionir_method_regex_undef_required_capture.t t/multiline_helper_pattern_validation.t t/map_leaves_mutation_perl_contract.t"
+reverify:
+  - "bash tools/project_data_run.sh prove -Iperl t/regex_substitution_statement.t t/actionir_method_regex_undef_required_capture.t t/multiline_helper_pattern_validation.t t/map_leaves_mutation_perl_contract.t"
+  - "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract --test scalar_string_results --no-fail-fast -- regex_substitution named_target_regex_mutation_keeps_its_dedicated_overload receiver_mutation_final_write_guard_precedes_operand_effects receiver_write_spans_follow_the_executed_mutating_call --test-threads=1"
 ---
 
 # Perl repair in SESSION-STARTUP-READING.59.1
@@ -48,6 +50,28 @@ The installed Perl compiled the named BNF, ebnf, lib_reader, simenv, tablegrep
 and vhdl specifications and resolved each descriptor. The two book examples
 run through `LinkedSpec::Get` and the book renders with
 `bash tools/run_mdbook_local.sh`.
+
+# Rust repair in SESSION-STARTUP-READING.59.2
+
+The current CLI still returned two roots with empty-string leaves when an
+ordinary `regex_subst(tree, /A/, "X", "g")` call or scoped
+`substr(Top, tree, /A/, "X", g)` ran inside `tree.map_leaves!()`. The new
+native guard tests observed successful returns where a receiver error was
+required. The local parameter and pure slicing control already succeeded.
+
+The core expression owner now shares the existing substitution target
+selection with the interpreter. It keeps the scoped target preference and
+requires the four operand slots of the mutating overload. The parser
+records the full authored call span. The interpreter issues its existing
+receiver check before evaluating arguments and uses the same overload
+selection when applying the substitution.
+
+The private engine regression checks that unrelated effects completed before
+the rejected call survive, all three substitution operands are skipped, the
+receiver is unchanged, and the next traversal and continuation succeed. The
+native contract checks ordinary and scoped calls, final and nonfinal placement,
+Unicode call offsets, an unrelated scalar, a local parameter with the active
+receiver's spelling, and pure `substr` slicing.
 
 # September intake
 

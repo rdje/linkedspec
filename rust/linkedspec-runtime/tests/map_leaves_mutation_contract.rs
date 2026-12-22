@@ -437,6 +437,66 @@ Done:
 }
 
 #[test]
+fn regex_substitution_rejects_the_active_receiver_in_both_statement_positions() {
+    for (tree, call, tail, helper) in [
+        (
+            r#"["A"]"#,
+            r#"regex_subst(tree, /A/, "X", "g")"#,
+            "",
+            "regex_subst",
+        ),
+        (
+            r#"{"a":"A"}"#,
+            r#"substr(Top, tree, /A/, "X", g)"#,
+            "; return(value)",
+            "substr",
+        ),
+    ] {
+        let prefix = format!(r#"tag = "é🦀"; tree = {tree}; tree.map_leaves!() {{ "#);
+        let action = format!("{prefix}{call}{tail} }}");
+        let failure =
+            execute_action(&action).expect_err("substitution must reject the active receiver");
+        let payload = diagnostic(&failure);
+        assert_eq!(payload["code"], "receiver_mutation_reentrant");
+        assert_eq!(payload["binding"], "tree");
+        assert_eq!(payload["attempt"], format!("helper:{helper}"));
+        let start = prefix.chars().count();
+        assert_eq!(
+            payload["source_span"],
+            json!({"source_id": "action:Top", "start": start, "end": start + call.chars().count(),
+                "unit": "unicode_scalar", "provenance": "authored"})
+        );
+    }
+}
+
+#[test]
+fn regex_substitution_resolves_shadow_bindings_and_leaves_pure_slicing_available() {
+    let source = r#"fn local_subst(tree) {
+    regex_subst(tree, /A/, "X", "g")
+    return(tree)
+}
+
+Top::
+ -> Done {
+  tree = ["AA"]
+  text = "AB"
+  result = tree.map_leaves!() {
+    substr(tree, 0, 1)
+    substr(text, /A/, "X", "g")
+    return(cat(local_subst(value), substr(text, 1, 1)))
+  }
+  return([text, tree, result])
+ }
+Done:
+ /[a-z]+/
+"#;
+    let value = Engine::new(compile_source(source))
+        .execute_value("xhello", &ExecutionOptions::new())
+        .unwrap();
+    assert_eq!(value, json!(["XB", ["XXB"], ["XXB"]]));
+}
+
+#[test]
 fn nested_write_compositions_execute_against_callback_and_shadow_identities() {
     let composition: Value =
         serde_json::from_str(COMPOSITION_JSON).expect("write/map-leaves composition JSON");

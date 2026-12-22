@@ -456,6 +456,25 @@ pub fn binding_write_helper<'a>(name: &'a str, args: &[Arg]) -> Option<&'a str> 
     }
 }
 
+/// Resolves the mutation target and its argument index for statement substitution.
+#[doc(hidden)]
+pub fn regex_substitution_target<'a>(name: &str, args: &'a [Arg]) -> Option<(&'a str, usize)> {
+    if !matches!(name, "substr" | "regex_subst") {
+        return None;
+    }
+    if args.len() >= 5
+        && let Expr::Variable { name } = args[1].value()
+    {
+        return Some((name.as_str(), 1));
+    }
+    if args.len() >= 4
+        && let Expr::Variable { name } = args[0].value()
+    {
+        return Some((name.as_str(), 0));
+    }
+    None
+}
+
 /// The array-end methods that can write their receiver binding.
 pub fn is_binding_array_end_mutation(method: &str) -> bool {
     matches!(
@@ -3585,7 +3604,9 @@ impl<'a> Parser<'a> {
     }
 
     fn authored_call(&self, name: String, args: Vec<Arg>, start: usize, end: usize) -> Expr {
-        let call_span = binding_write_helper(&name, &args).map(|_| ExpressionSpan {
+        let writes_binding = binding_write_helper(&name, &args).is_some()
+            || regex_substitution_target(&name, &args).is_some();
+        let call_span = writes_binding.then(|| ExpressionSpan {
             start: self.character_offset(start),
             end: self.character_offset(end),
         });

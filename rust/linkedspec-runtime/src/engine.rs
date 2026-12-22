@@ -58,6 +58,7 @@ use linkedspec_core::expr::{
     AccessSegment, Arg, CodeBlock, Expr, ExpressionSpan, FluentCall, ReceiverMutationActionBlock,
     ReceiverMutationBindingReference, ReceiverMutationCall, ReceiverMutationContinuationCall,
     WritePathSegment, binding_write_helper, is_binding_array_end_mutation,
+    regex_substitution_target,
 };
 use linkedspec_core::trace::{TraceConfig, TraceEmitter, TraceLevel};
 use linkedspec_core::types::{
@@ -835,27 +836,6 @@ fn regex_literal_arg(args: &[Arg], index: usize) -> Option<&str> {
         Some(Expr::RegexLiteral { pattern }) => Some(pattern.as_str()),
         _ => None,
     }
-}
-
-fn scalar_mutation_target_arg(arg: &Arg) -> Option<String> {
-    match arg.value() {
-        Expr::Variable { name } => Some(name.clone()),
-        _ => None,
-    }
-}
-
-fn regex_subst_call_parts(raw_args: &[Arg]) -> Option<(String, usize, usize, usize)> {
-    if raw_args.len() >= 5
-        && let Some(target) = scalar_mutation_target_arg(&raw_args[1])
-    {
-        return Some((target, 2, 3, 4));
-    }
-    if raw_args.len() >= 4
-        && let Some(target) = scalar_mutation_target_arg(&raw_args[0])
-    {
-        return Some((target, 1, 2, 3));
-    }
-    None
 }
 
 fn array_mutation_target_arg(arg: &Arg) -> Option<String> {
@@ -6043,6 +6023,9 @@ impl Engine {
                 args,
                 call_span,
             } => {
+                if let Some((target, _)) = regex_substitution_target(name, args) {
+                    return Some((target, format!("helper:{name}"), *call_span));
+                }
                 let Expr::Variable { name: target } = args.first()?.value() else {
                     return None;
                 };
@@ -11037,25 +11020,23 @@ impl Engine {
             // so the more complete hash behavior remains in the current arms.)
             // ── String/array index ──
             "substr" | "regex_subst" => {
-                if let Some((target, pattern_idx, replacement_idx, flags_idx)) =
-                    regex_subst_call_parts(raw_args)
-                {
-                    let pattern = literal_or_value_arg_text(raw_args, args, pattern_idx);
-                    let replacement = literal_or_value_arg_text(raw_args, args, replacement_idx);
-                    let flags = regex_subst_flags_arg(raw_args, args, flags_idx);
+                if let Some((target, target_index)) = regex_substitution_target(name, raw_args) {
+                    let pattern = literal_or_value_arg_text(raw_args, args, target_index + 1);
+                    let replacement = literal_or_value_arg_text(raw_args, args, target_index + 2);
+                    let flags = regex_subst_flags_arg(raw_args, args, target_index + 3);
                     let effective_pattern = regex_subst_pattern_with_flags(&pattern, &flags);
                     let re = rgx_core::Regex::compile(&effective_pattern).map_err(|e| {
                         format!(
                             "regex_subst({target}) in rule '{rule_label}' has invalid pattern /{pattern}/: {e}"
                         )
                     })?;
-                    let current = ctx.get_scalar(&target).to_str();
+                    let current = ctx.get_scalar(target).to_str();
                     let updated = if flags.contains('g') {
                         re.replace_all(&current, replacement.as_str()).into_owned()
                     } else {
                         re.replace(&current, replacement.as_str()).into_owned()
                     };
-                    ctx.set_scalar(&target, RuntimeValue::Scalar(updated));
+                    ctx.set_scalar(target, RuntimeValue::Scalar(updated));
                     return Ok(RuntimeValue::Undef);
                 }
                 if name == "regex_subst" {
@@ -16114,6 +16095,39 @@ Boundary: /END/
             assert_eq!(ctx.get_bare_value("audit").to_json(), json!(["é🦀"]));
             let retry = receiver_mutation_expr(&format!("{binding}.map_leaves!() {{ value }}"));
             assert_eq!(engine.eval_expr(&retry, &mut ctx, "Top").unwrap(), original);
+        }
+    }
+
+    #[test]
+    fn receiver_mutation_regex_substitution_guard_skips_operands_and_releases_the_binding() {
+        let engine = nested_write_test_engine();
+        for (helper, target, tail) in [
+            ("regex_subst", "tree", ""),
+            ("substr", "Top, tree", "; return(value)"),
+        ] {
+            let mut ctx = RuntimeContext::new("x");
+            let original = RuntimeValue::Array(vec![RuntimeValue::Scalar("A".into())]);
+            ctx.set_scalar("tree", original.clone());
+            ctx.set_array("audit", Vec::new());
+            let source = format!(
+                r#"tree.map_leaves!() {{ audit += "before"; {helper}({target}, {{ audit += "pattern"; "A" }}, {{ audit += "replacement"; "X" }}, {{ audit += "flags"; "g" }}){tail} }}"#
+            );
+            let failure = engine
+                .eval_expr(&receiver_mutation_expr(&source), &mut ctx, "Top")
+                .expect_err("substitution should fail before evaluating its operands");
+            let payload: Value = serde_json::from_str(&failure).unwrap();
+            assert_eq!(payload["code"], "receiver_mutation_reentrant");
+            assert_eq!(payload["attempt"], format!("helper:{helper}"));
+            assert_eq!(ctx.get_bare_value("tree"), original);
+            assert_eq!(ctx.get_bare_value("audit").to_json(), json!(["before"]));
+            let retry = receiver_mutation_expr("tree.map_leaves!() { value }.count()");
+            let result = engine.eval_expr(&retry, &mut ctx, "Top").unwrap();
+            assert_eq!(result, RuntimeValue::Number(1.0));
+            assert_eq!(ctx.get_bare_value("tree"), original);
+            ctx.set_scalar("tree", RuntimeValue::Scalar("A".into()));
+            let outside = receiver_mutation_expr(r#"regex_subst(tree, /A/, "X", "g")"#);
+            engine.eval_expr(&outside, &mut ctx, "Top").unwrap();
+            assert_eq!(ctx.get_bare_value("tree"), RuntimeValue::Scalar("X".into()));
         }
     }
 

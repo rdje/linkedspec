@@ -1063,9 +1063,11 @@ Example:: I {
 ```
 
 A callback that targets `tree` with either substitution spelling raises
-`receiver_mutation_reentrant` at that target. Perl records unsupported
-substitution forms in the descriptor's `unresolved_helpers`. The Rust receiver
-repair and the remaining backend checks have their own acceptance tasks.
+`receiver_mutation_reentrant` on Perl and Rust. Rust's structured runtime
+error includes the call location. The guard runs before evaluating the pattern,
+replacement or flags. A function parameter with the same name as the active
+receiver can still be updated because it is a separate binding. Perl records
+unsupported substitution forms in the descriptor's `unresolved_helpers`.
 
 Example:
 

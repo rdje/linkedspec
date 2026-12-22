@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-22 — Guard Rust statement substitution targets
+
+Rust rejects `regex_subst` and statement `substr` when the target is the
+active `map_leaves!` receiver. The guard checks the resolved slot before
+operand evaluation. Focused tests cover scoped targets, retained unrelated
+effects, a successful retry and pure character slicing.
+
 ## 2026-12-22 — Repair Perl statement regex substitution
 
 Perl accepts bare and quoted flags for `regex_subst` and its statement

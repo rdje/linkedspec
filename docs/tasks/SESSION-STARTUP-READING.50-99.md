@@ -828,18 +828,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Helpers, fact card, roadmap, live docs.
 
 - ID: `SESSION-STARTUP-READING.59.2`
-  Status: `pending`
+  Status: `done`
   Goal: Guard Rust regex-substitution targets through the shared receiver identity authority.
   Dependencies: .58.1; coordinate .59.1.
-  Acceptance: Recognize every admitted target/signature without intercepting pure substr slicing; reject an
-    active receiver before evaluating pattern/replacement/flags. Test scalar/hash/array receiver identity,
-    unrelated and same-spelling scoped bindings, final/nonfinal placement, rollback, guard release and
-    continuation. Avoid a string-name-only guard or a second competing mutation authority.
-  Verification: `pending` repair — Rust primary accepts all four active-receiver controls and returns two
-    roots with empty-string leaves. receiver_write_attempt omits substr/regex_subst, while call_helper reads
-    the private scalar slot, performs replacement, and calls unguarded set_scalar. Unrelated scalar controls
-    correctly produce X. Fresh direct structured diagnostics and effect/rollback proofs remain repair work.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Native, CLI and direct dependencies. See `docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md`.
+  Canonical trigger: .59.3/.59.4 and clean push.
+  Claim verification: none: Correctness regressions.
+  Acceptance: Both overloads guard before effects and retain legitimate writes. Exact scope at `5955c0a90`.
+  Verification: `cargo test` filters and CLI PASS.
+  Commit: `SESSION-STARTUP-READING.59.2: guard Rust substitution targets`.
+
+  ## Acceptance Checklist
+  - [x] **REPRODUCE / ISSUE** — Rust CLI publishes empty leaves on the measured writes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter target selection bypasses guard dispatch.
+  - [x] **FIX** — Reuse one overload selector and existing guard.
+  - [x] **ADDRESSED (verified)** — `cargo test` verifies typed rejection, skipped effects and retry.
+  - [x] **NO REGRESSION** — Native string and scope controls pass.
+  - [x] **LOCKSTEP** — Helper book, fact card, roadmap and live docs.
+
 - ID: `SESSION-STARTUP-READING.59.3`
   Status: `pending`
   Goal: Close substitution composition through supported carriers and remaining backends.
