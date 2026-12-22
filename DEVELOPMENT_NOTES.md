@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Share Dart substitution target and statement resolution
+
+Scoped Dart calls resolve the binding after the rule label. Flagged calls keep
+their mutation role at the end of a callback. Recognition classification and
+execution agree on the target and statement role. The three direct Dart suites
+and changed-file analysis pass, and the primary CLI runs the book example.
+
 ## 2026-12-23 — Retire output after canonical CI
 
 The managed CI runner removed its 13.1 GiB workspace when it exited. The

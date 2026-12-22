@@ -1,11 +1,12 @@
 # MEMORY
 
-- activation_commit: `c5a090a43bc08376f847385af98771d94f696e88` — clean activation for REPO-HYGIENE.41.
-- latest_completed_leaf: `REPO-HYGIENE.41`, subject `REPO-HYGIENE.41: reclaim post-CI build artifacts`.
-- active_work_unit: `SESSION-STARTUP-READING.59.3` owns remaining substitution composition.
+- activation_commit: `30afe23f599fe92c50c11d7e90268df90a3e6241` — clean activation for SESSION-STARTUP-READING.59.3.1.
+- latest_completed_leaf: `SESSION-STARTUP-READING.59.3.1`, subject `SESSION-STARTUP-READING.59.3.1: fix Dart scoped substitutions`.
+- active_work_unit: `SESSION-STARTUP-READING.59.3.1` Dart scoped substitution complete; no open edits.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Probe Dart, Julia and both Lua runtimes on the ordinary, unrelated-target and active-receiver substitution cases in SESSION-STARTUP-READING.59.3. See docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md.
+- next_action: Prepare requested publication under TYPE-REFERENCE-BOOK.1.2.23.4.45.3 and .30. Verify the outgoing-artifact blocker first. Julia .59.3.2 and Lua .59.3.3 follow.
 - in_flight_uncommitted: none.
+- publication: Director 2026-12-23 requests the earliest eligible push, then a 500-commit cadence. Fresh origin/main is `3e04f0830`; first outgoing commit `a9e2799c5` carries generated CI logs. Clear unpublished outputs before transfer and run exact-HEAD canonical CI.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.

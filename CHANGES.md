@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-23 — Resolve scoped substitution targets in Dart
+
+Both statement spellings update the named scalar. A scoped call that targets an
+active `map_leaves!` receiver fails before executing any substitution operand,
+including when the call is the callback's final expression.
+
 ## 2026-12-23 — Reclaim post-CI build artifacts
 
 Cleared the idle Cargo target and four superseded verification logs after the

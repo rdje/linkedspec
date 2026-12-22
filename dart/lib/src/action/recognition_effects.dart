@@ -107,18 +107,7 @@ String? recognitionStatementMutationEffect(ActionExpr expr) {
       expr.args.length == arity &&
       expr.args.first.value is ActionVariableExpr)
     return 'aggregate_write';
-  final target = expr.args.first.value;
-  final scalarTarget =
-      target is ActionVariableExpr ||
-      (target is ActionCallExpr &&
-          target.name == 'scalar' &&
-          target.args.length == 1 &&
-          target.args.single.value is ActionVariableExpr);
-  if ((name == 'substr' || name == 'regex_subst') &&
-      expr.args.length >= 3 &&
-      scalarTarget)
-    return 'binding_write';
-  return null;
+  return actionRegexSubstitutionTarget(expr) == null ? null : 'binding_write';
 }
 
 String recognitionExpressionBaseEffect(
@@ -351,7 +340,8 @@ Iterable<RecognitionOperand> recognitionBlockOperands(
       expr: statement.expr,
       valueScope: valueScope,
       statementContext: valueScope
-          ? !(finalExpressionYields && index == block.statements.length - 1)
+          ? !(finalExpressionYields && index == block.statements.length - 1) ||
+                isExplicitRegexSubstitutionStatement(statement.expr)
           : statement.dropsValue,
     );
   }

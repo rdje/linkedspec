@@ -434,8 +434,11 @@ uses bare typed bindings for scalar, array, harray, or codeblock values.
 `set(items, [])`, `copy(items)`, `push(items, value)`, and `items += value`
 all resolve the same typed binding; exact retired selectors reject before
 execution. `call(...)` refreshes the runtime `retv` channel with the child result.
-Statement-form `substr(...)` and `regex_subst(...)` now mutate scalar targets,
-replacement strings expand `$n` capture placeholders, explicit
+Statement-form `substr(...)` and `regex_subst(...)` mutate scalar targets,
+including `regex_subst(Rule, target, pattern, replacement, flags)`. A callback
+cannot target its active receiver. The runtime checks the binding before
+evaluating the pattern, replacement or flags. Replacement strings expand
+`$n` capture placeholders. Explicit
 `split(target, source, delimiter)` replaces the bare typed array target, and
 entry/local regex start line/column helpers are available.
 Rule regexes and helper regex values now share a runtime compiler that normalizes

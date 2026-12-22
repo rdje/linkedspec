@@ -2354,11 +2354,14 @@ final class LinkedSpecRuntimeEngine {
       final statement = statements[index];
       final expr = statement.expr;
       final isLast = index == statements.length - 1;
+      final statementContext =
+          !(isLast && finalExpressionYields) ||
+          isExplicitRegexSubstitutionStatement(expr);
       _assertRecognitionExpression(
         expr,
         context,
         ruleLabel,
-        statementContext: !(isLast && finalExpressionYields),
+        statementContext: statementContext,
       );
 
       if (expr is ActionControlIfExpr &&
@@ -2488,6 +2491,7 @@ final class LinkedSpecRuntimeEngine {
             context,
             ruleLabel,
             currentEdge: currentEdge,
+            statementContext: statementContext,
           ),
         );
       }
@@ -8199,30 +8203,24 @@ final class LinkedSpecRuntimeEngine {
     String ruleLabel,
     _CurrentActionEdge? currentEdge,
   ) {
+    final target = actionRegexSubstitutionTarget(call);
+    if (target == null) return false;
     final helperName = canonicalActionHelperName(call.name);
-    if (helperName != 'substr' && helperName != 'regex_subst') {
-      return false;
-    }
-    final args = call.args.map((arg) => arg.value).toList();
-    if (args.length < 3) {
-      return false;
-    }
-    final target = _scalarTargetName(args[0]);
-    if (target == null || target.isEmpty) {
-      return false;
-    }
     _assertReceiverMutationWritable(
       context,
-      target,
+      target.name,
       'helper:$helperName',
       call.sourceSpan,
     );
-    final source = _scalarString(context.variables[target], nullAsEmpty: true);
+    final source = _scalarString(
+      context.variables[target.name],
+      nullAsEmpty: true,
+    );
     if (source == null) {
       return false;
     }
     final patternValue = _evaluatePatternArgument(
-      args[1],
+      call.args[target.index + 1].value,
       context,
       ruleLabel,
       currentEdge,
@@ -8233,11 +8231,12 @@ final class LinkedSpecRuntimeEngine {
     if (pattern == null) {
       return false;
     }
-    final replacement = args[2] is ActionRegexLiteralExpr
-        ? (args[2] as ActionRegexLiteralExpr).pattern
+    final replacementExpr = call.args[target.index + 2].value;
+    final replacement = replacementExpr is ActionRegexLiteralExpr
+        ? replacementExpr.pattern
         : (_scalarString(
                 _evaluateExpression(
-                  args[2],
+                  replacementExpr,
                   context,
                   ruleLabel,
                   currentEdge: currentEdge,
@@ -8245,8 +8244,14 @@ final class LinkedSpecRuntimeEngine {
                 nullAsEmpty: true,
               ) ??
               '');
-    final flags = args.length >= 4
-        ? _regexFlagString(args[3], context, ruleLabel, currentEdge)
+    final flagIndex = target.index + 3;
+    final flags = call.args.length > flagIndex
+        ? _regexFlagString(
+            call.args[flagIndex].value,
+            context,
+            ruleLabel,
+            currentEdge,
+          )
         : '';
     final regex = _compileRegex(pattern, flags: flags);
     if (regex == null) {
@@ -8259,10 +8264,10 @@ final class LinkedSpecRuntimeEngine {
       global: flags.contains('g'),
     );
     context.assertRecognitionEffects(['binding_write'], rule: ruleLabel);
-    context.ensureBindingIdentity(target);
-    context.variables[target] = updated;
-    context.arrays.remove(target);
-    context.hashes.remove(target);
+    context.ensureBindingIdentity(target.name);
+    context.variables[target.name] = updated;
+    context.arrays.remove(target.name);
+    context.hashes.remove(target.name);
     return true;
   }
 
@@ -12173,19 +12178,6 @@ String _ruleNameFromExpr(
     currentEdge: currentEdge,
   );
   return _stringValue(evaluated);
-}
-
-String? _scalarTargetName(ActionExpr expr) {
-  final variable = _variableName(expr);
-  if (variable != null) {
-    return variable;
-  }
-  if (expr is! ActionCallExpr ||
-      expr.name != 'scalar' ||
-      expr.args.length != 1) {
-    return null;
-  }
-  return _variableName(expr.args.single.value);
 }
 
 bool _hasArrayValue(_RuntimeExecutionContext context, String name) {

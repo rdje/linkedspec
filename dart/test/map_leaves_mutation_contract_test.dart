@@ -653,6 +653,40 @@ return(array(initial, tree, mapped))
     expect(setKeyEvents, isEmpty);
   });
 
+  test('scoped regex substitution guards the receiver before operands', () {
+    for (final helper in ['substr', 'regex_subst']) {
+      final write =
+          '$helper(Top, tree, { say("pattern"); /a/ }, '
+          '{ say("replacement"); "b" }, { say("flags"); "g" })';
+      for (final callback in [
+        '$write; return("changed")',
+        'if(false) { return("skip") }; $write',
+      ]) {
+        final action =
+            'tree = ["🪲"]; return(tree.map_leaves!() { $callback })';
+        final events = <RuntimeDiagnosticOutputEvent>[];
+        final engine = _engineForAction(action);
+        try {
+          engine.parse('xhello', diagnosticOutputSink: events.add);
+          fail('$helper unexpectedly succeeded');
+        } on RuntimeInterpreterException catch (error) {
+          final diagnostic = error.diagnostic!;
+          final span = diagnostic.sourceSpan!;
+          expect(diagnostic.code, 'receiver_mutation_reentrant');
+          expect(diagnostic.attempt, 'helper:$helper');
+          expect(diagnostic.binding, 'tree');
+          expect(span['unit'], 'unicode_scalar');
+          expect(span['provenance'], 'authored');
+          expect(
+            _scalarSlice(action, span['start'] as int, span['end'] as int),
+            write,
+          );
+        }
+        expect(events, isEmpty);
+      }
+    }
+  });
+
   test('array-end re-entry points to the executed receiver identifier', () {
     for (final (method, arguments) in const [
       ('push_back', '2'),

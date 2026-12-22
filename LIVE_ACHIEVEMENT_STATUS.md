@@ -6,14 +6,15 @@ Repair tracked runtime and validation defects.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.41 removes the idle Rust target and superseded logs after canonical CI.
+SESSION-STARTUP-READING.59.3.1 restores Dart scoped substitution and guards the active callback receiver.
 
 ## Next Action
 
-Probe substitution carriers and remaining implementations in SESSION-STARTUP-READING.59.3.
+Clear the unpublished artifact blocker under TYPE-REFERENCE-BOOK.1.2.23.4.45.3 for the requested push. Julia and Lua follow under SESSION-STARTUP-READING.59.3.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.59.3.1 — Dart scoped substitution passes focused native, restored and generated checks.
 - REPO-HYGIENE.41 — Verified post-CI cleanup and locked offline Cargo resolution.
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17 — mdBook chapter growth and provenance checks pass.
 - REPO-HYGIENE.40 — Verified disposal of idle compiler output and superseded renders.
@@ -29,7 +30,6 @@ Probe substitution carriers and remaining implementations in SESSION-STARTUP-REA
 - SESSION-STARTUP-READING.58.2.8.1 — Dart codeblock receiver diagnostics point to their actual definition.
 - SESSION-STARTUP-READING.58.2.10 — Dart and Julia conditional spans retain physical source and dotted fallbacks.
 - SESSION-STARTUP-READING.58.2.9 — Plain Dart and Julia lifecycle spans count authored whitespace.
-- SESSION-STARTUP-READING.58.2.7 — Dart and Julia retain braced edge offsets across CRLF and indentation.
 
 ## History
 

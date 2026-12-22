@@ -121,6 +121,35 @@ String canonicalActionHelperName(String name) {
       name;
 }
 
+/// Selects the scalar binding and argument offset for statement substitution.
+({String name, int index})? actionRegexSubstitutionTarget(ActionCallExpr call) {
+  final helper = canonicalActionHelperName(call.name);
+  if ((helper != 'substr' && helper != 'regex_subst') || call.args.length < 3) {
+    return null;
+  }
+  if (call.args.length >= 5) {
+    final target = _substitutionScalarName(call.args[1].value);
+    if (target != null) return (name: target, index: 1);
+  }
+  final target = _substitutionScalarName(call.args.first.value);
+  return target == null ? null : (name: target, index: 0);
+}
+
+/// A flagged substitution has more operands than character slicing.
+bool isExplicitRegexSubstitutionStatement(ActionExpr expr) =>
+    expr is ActionCallExpr &&
+    expr.args.length >= 4 &&
+    actionRegexSubstitutionTarget(expr) != null;
+
+String? _substitutionScalarName(ActionExpr expr) {
+  if (expr is ActionCallExpr &&
+      expr.name == 'scalar' &&
+      expr.args.length == 1) {
+    expr = expr.args.single.value;
+  }
+  return expr is ActionVariableExpr && expr.name.isNotEmpty ? expr.name : null;
+}
+
 bool isKnownActionIrCallName(String name) {
   return knownActionIrCallNames.contains(name);
 }

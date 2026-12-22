@@ -1062,10 +1062,30 @@ Example:: I {
 }
 ```
 
-A callback that targets `tree` with either substitution spelling raises
-`receiver_mutation_reentrant` on Perl and Rust. Rust's structured runtime
-error includes the call location. The guard runs before evaluating the pattern,
-replacement or flags. A function parameter with the same name as the active
+On Dart, both `regex_subst` and statement `substr` accept an initial rule name
+before the scalar binding. This parser returns `["YY", ["YY"], "bc"]` for `x`.
+The callback substitutes into the separate `text` binding and returns its updated
+value as the new leaf.
+
+```text
+Example::
+  I {
+    text = "AA"
+    regex_subst(Example, text, /A/, "X", "g")
+    tree = ["leaf"]
+    tree.map_leaves!() {
+      substr(Example, text, /X/, "Y", g)
+      return(text)
+    }
+    return([text, tree, substr("abcd", 1, 2)])
+  }
+  /x/
+```
+
+On Perl, Rust and Dart, targeting the active `tree` binding with either
+substitution spelling raises `receiver_mutation_reentrant` before evaluating
+the pattern, replacement or flags. The structured Rust and Dart errors include
+the authored call location. A function parameter with the same name as the active
 receiver can still be updated because it is a separate binding. Perl records
 unsupported substitution forms in the descriptor's `unresolved_helpers`.
 

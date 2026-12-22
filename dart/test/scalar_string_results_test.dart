@@ -140,4 +140,33 @@ Top::
       ['xbx', 'yba'],
     );
   });
+
+  test(
+    'scoped regex substitution updates the named scalar in each carrier',
+    () {
+      for (final helper in ['substr', 'regex_subst']) {
+        assertConsumers(
+          '''
+Top::
+ I {
+   text = "AA";
+   $helper(Top, text, /A/, "X", "g");
+   tree = ["leaf"];
+   tree.map_leaves!() { $helper(Top, text, /X/, "Y", g); return(text) };
+   slices = ["leaf"];
+   sample = "abcd";
+   slices.map_leaves!() { substr(sample, 1, 2) };
+   return([text, tree, slices]);
+ }
+ /x/
+''',
+          [
+            'YY',
+            ['YY'],
+            ['bc'],
+          ],
+        );
+      }
+    },
+  );
 }

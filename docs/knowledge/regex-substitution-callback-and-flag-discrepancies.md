@@ -9,12 +9,13 @@ answers:
   - "where are callback substitution and flag-form repairs tracked"
   - "does an unsupported helper descriptor stop Perl execution"
 date: 2026-09-07
-status: Perl substitution repaired under SESSION-STARTUP-READING.59.1 and Rust receiver guard under .59.2. Shared acceptance pending.
-tags: [rust, perl, actionir, regex, substitution, callbacks, receiver-mutation, diagnostics]
+status: Perl substitution repaired under SESSION-STARTUP-READING.59.1, Rust receiver guard under .59.2 and Dart scoped target under .59.3.1. Julia, Lua and shared acceptance pending.
+tags: [rust, perl, dart, actionir, regex, substitution, callbacks, receiver-mutation, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.20 at 14a66b821d3ebb64eb91781ebd44e0b80e1f2030 reads engine.rs 7879-9278 and records ten paired primary Rust/Perl Get controls, ten lowering/generated-source captures, and six exact callback descriptor controls. Ordinary bare-g substitutions agree. Quoted flags and callback contexts diverge; Rust accepts four active-receiver substitutions, while Perl emits unsupported-helper markers for those calls and for two unrelated scalar controls. Independent assertions pass after matching the actual Perl error type/stage fields."
 reverify:
   - "bash tools/project_data_run.sh prove -Iperl t/regex_substitution_statement.t t/actionir_method_regex_undef_required_capture.t t/multiline_helper_pattern_validation.t t/map_leaves_mutation_perl_contract.t"
   - "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract --test scalar_string_results --no-fail-fast -- regex_substitution named_target_regex_mutation_keeps_its_dedicated_overload receiver_mutation_final_write_guard_precedes_operand_effects receiver_write_spans_follow_the_executed_mutating_call --test-threads=1"
+  - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/scalar_string_results_test.dart test/map_leaves_mutation_contract_test.dart test/recognition_transaction_contract_test.dart"
 ---
 
 # Perl repair in SESSION-STARTUP-READING.59.1
@@ -72,6 +73,24 @@ receiver is unchanged, and the next traversal and continuation succeed. The
 native contract checks ordinary and scoped calls, final and nonfinal placement,
 Unicode call offsets, an unrelated scalar, a local parameter with the active
 receiver's spelling, and pure `substr` slicing.
+
+# Dart repair in SESSION-STARTUP-READING.59.3.1
+
+With `text = "AA"`, Dart's CLI returned `"AA"` after
+`regex_subst(Top, text, /A/, "X", "g")`. A callback using
+`substr(Top, tree, /A/, "X", "g")` could also continue against its active
+receiver. Both paths treated `Top` as the scalar target. The shared
+`actionRegexSubstitutionTarget` selector now serves recognition-effect
+classification and execution. Runtime checks the resolved binding before any
+substitution operand runs. The authored tests exercise both spellings in ordinary
+and unrelated callback writes through native, restored and generated plans.
+They also check pure slicing and the full Unicode call span on rejected final
+and nonfinal callback writes, with no operand diagnostics emitted.
+
+The same initial CLI probes showed that Julia, PUC Lua and LuaJIT reject the
+valid scoped scalar call and let a scoped receiver write complete. Julia
+`.59.3.2` and Lua `.59.3.3` own reproduction and repair. Their unscoped calls
+and pure character slicing passed the initial controls.
 
 # September intake
 

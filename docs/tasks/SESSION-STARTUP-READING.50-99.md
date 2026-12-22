@@ -818,14 +818,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Both aliases resolve flags and protect active receivers before effects. Original scope at activation.
   Verification: Native, emitted and compatibility checks PASS.
   Commit: `SESSION-STARTUP-READING.59.1: repair Perl statement regex substitution`.
-
-  ## Acceptance Checklist
-  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` reproduces both failures.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — `dump_parser_source` shows a host call or marker.
-  - [x] **FIX** — Share literal emission and guard the slot.
-  - [x] **ADDRESSED (verified)** — `prove -Iperl t/regex_substitution_statement.t` PASS.
-  - [x] **NO REGRESSION** — Selected dependencies and shipped specs pass.
-  - [x] **LOCKSTEP** — Helpers, fact card, roadmap, live docs.
+  Exact checklist: `5955c0a90:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
 
 - ID: `SESSION-STARTUP-READING.59.2`
   Status: `done`
@@ -838,26 +831,40 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Both overloads guard before effects and retain legitimate writes. Exact scope at `5955c0a90`.
   Verification: `cargo test` filters and CLI PASS.
   Commit: `SESSION-STARTUP-READING.59.2: guard Rust substitution targets`.
-
-  ## Acceptance Checklist
-  - [x] **REPRODUCE / ISSUE** — Rust CLI publishes empty leaves on the measured writes.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter target selection bypasses guard dispatch.
-  - [x] **FIX** — Reuse one overload selector and existing guard.
-  - [x] **ADDRESSED (verified)** — `cargo test` verifies typed rejection, skipped effects and retry.
-  - [x] **NO REGRESSION** — Native string and scope controls pass.
-  - [x] **LOCKSTEP** — Helper book, fact card, roadmap and live docs.
+  Exact checklist: `3b8e44481:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
 
 - ID: `SESSION-STARTUP-READING.59.3`
-  Status: `pending`
+  Status: `active`
   Goal: Close substitution composition through supported carriers and remaining backends.
   Dependencies: .59.1, .59.2.
+  Children: `.59.3.1`, `.59.3.2`, `.59.3.3`.
   Acceptance: Add independent permanent regressions for exact values, descriptor readiness, diagnostics,
     target spans and pre-evaluation effects; exercise reconstructed/generated/emitted/standalone routes.
     Probe Dart, Julia, PUC Lua and LuaJIT and fix or explicitly task-own every measured discrepancy.
     Keep the existing neutral contract's receiver-identity invariant and strengthen runtime recurrence.
-  Verification: `pending` — September evidence covers primary Rust and live Perl plus diagnostic source
-    capture only; captured generated source was inspected, not independently executed.
-  Commit: `pending`
+  Verification: Cross-carrier closure pending after the focused backend repairs.
+- ID: `SESSION-STARTUP-READING.59.3.1`
+  Status: `done`
+  Activation: `30afe23f599fe92c50c11d7e90268df90a3e6241`.
+  Goal: Select the scoped substitution target in Dart before evaluating operands.
+  Verification tier: `focused`
+  Focused checks: Scoped native, restored and generated values, typed guard and direct helpers.
+  Canonical trigger: .59.4 and final push.
+  Claim verification: none: Correctness regressions.
+  Commit: `SESSION-STARTUP-READING.59.3.1: fix Dart scoped substitutions`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — CLI kept `AA`; scoped receiver calls completed.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Dart dispatch read the scope as target; final callbacks used value dispatch.
+  - [x] **FIX** — Shared target selection and explicit flagged-statement role.
+  - [x] **ADDRESSED (verified)** — `dart test` 45, analyzer and CLI book sample pass.
+  - [x] **NO REGRESSION** — Native, restored and generated values and pure slices agree.
+  - [x] **LOCKSTEP** — Book, Dart guide, Knowledge Map and live docs pass `git diff --check`.
+- ID: `SESSION-STARTUP-READING.59.3.2`
+  Status: `pending`
+  Goal: Repair Julia scoped substitution. CLI rejects the scalar case and admits a receiver write.
+- ID: `SESSION-STARTUP-READING.59.3.3`
+  Status: `pending`
+  Goal: Repair scoped Lua substitution. Both ABIs reject the scalar case and admit the guarded callback.
 - ID: `SESSION-STARTUP-READING.59.4`
   Status: `pending`
   Goal: Align substitution and receiver-write public teaching after repaired recurrence.
