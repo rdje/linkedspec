@@ -6,7 +6,7 @@
 - Status: `active` / .24.1/.24.2 complete; remaining checker/residue work scheduled
 - Roadmap lane: `Overall roadmap — repository maintenance`
 - Created: `2026-06-16`
-- Last updated: `2026-12-14`
+- Last updated: `2026-12-22`
 - Owner: repo-local workflow
 
 ## Goal
@@ -32,7 +32,19 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.39`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.40`.
+
+- ID: `REPO-HYGIENE.40`
+  Status: `done`
+  Activation commit: `d5ee2d614df357459711f14a43fc891802efd254`.
+  Goal: Reclaim verified idle generated output after the director's storage request.
+  Acceptance: Preserve authored data, dependency stores, live readers, and nested repositories.
+  Verification tier: `focused`
+  Focused checks: Cargo output provenance, liveness, allocation, residue, and book render.
+  Canonical trigger: Final clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.40.json`
+  Verification: Held-file refusal, per-inode allocation, residue and offline Cargo PASS. See `docs/checkpoints/REPO-HYGIENE.40/REVIEW.md`.
+  Commit: `REPO-HYGIENE.40: remove idle local build artifacts`.
 
 - ID: `REPO-HYGIENE.39`
   Status: `done`
@@ -583,15 +595,7 @@ the durable handoff state current.
 | Date | Leaf | Checks | Result |
 | --- | --- | --- | --- |
 | `2026-12-16` | `REPO-HYGIENE.38` | Guard controls, exact aliases, abandoned markers, Rust inode and du census, offline CLI, residue and book | PASS. Exact commands and scope in `docs/checkpoints/REPO-HYGIENE.38/REVIEW.md`. |
-| `2026-10-10–24` | `.15`, `.16`, `.22` | Exact dated checks retained at `b1aa4fd17:docs/tasks/REPO-HYGIENE.md` and in their claims. | PASS, zero removals. |
-| `2026-10-09` | `REPO-HYGIENE.14` | Guarded actual census/review, independent metadata and size/boundary/channel controls; memory/Knowledge/history/claims/diff/hooks | PASS — dated retained snapshot; zero removals. |
-| `2026-10-08` | `REPO-HYGIENE.13` | Actual census/live lstat/source guards/boundary fixtures/claim preservation; memory/Knowledge/history/diff and normal doctrines | PASS — dated retained snapshot; zero removals. |
-| `2026-10-08` | `REPO-HYGIENE.12` | Original/qualified card and current book review; unchanged production/test/CI paths; memory/Knowledge/history/diff and normal doctrines | Historical lifecycle qualification only; no new measurement. |
-| `2026-10-07` | `REPO-HYGIENE.11` | Actual census/live lstat/full channels/book/freeze; memory/Knowledge/history/claims/doctrines/diff | PASS — 10838 parent rows/13805895079 bytes; zero removals. |
-| `2026-10-06` | `REPO-HYGIENE.10` | Actual census/live reviewer; original Legacy claim freeze; complete book/render controls; retained-claim replay; memory/history/Knowledge/claims/doctrines/diff | PASS — 8931 parent candidates/12619808609 bytes;483 incremental rows/2390808555 bytes; nine nested repositories excluded; zero removals;224 original bindings/112 unique hashes. |
-| `2026-10-04` | `REPO-HYGIENE.9` | Actual census/live lstat/fresh metadata, two metadata/four channel/five book controls; claim/Knowledge/history/memory/doctrine/diff | PASS — zero removals; retained exact snapshot; producer hooks .1.1.1.2 next. |
-| `2026-10-03` | `REPO-HYGIENE.8` | Tracked census/live lstat/fresh metadata and corruption/fixture controls; book/history/memory/Knowledge/doctrine/diff | PASS — zero removals; exact snapshot retained; compiler .6.1 next. |
-| `2026-10-02` | `REPO-HYGIENE.7` | Archived census/review; actual per-path and fixture/corrupt-count controls; book/memory/history/Knowledge/doctrine/diff | PASS — zero removals; exact dated scope/enumeration in checkpoint. Resume claim-policy .0.2.1.4.1. |
+| `2026-10-02–24` | `.7`–`.16`, `.22` | Exact dated checks at `d5ee2d614:docs/tasks/REPO-HYGIENE.md` under Verification Log. | Dated snapshots and lifecycle qualifications. |
 | `2026-10-01` | `REPO-HYGIENE.6` | Parent artifact and explicit Rust log/bin census; permitted process/run inspection; mdBook render; memory/history/Knowledge/doctrine/diff gates | PASS — zero removals; exact counts and exclusions in the checkpoint. Milestone2aeed31ff preserves canonical signoff; .1.1.3.4 remains unstarted. |
 | `2026-07-17` | `REPO-HYGIENE.5` | Exact checks in `226f9dacb351:docs/tasks/REPO-HYGIENE.md` under Verification Log. | 16G observed between the immediate readings. |
 | `2026-07-06` | `REPO-HYGIENE.2` | `.gitignore` update; `.gitmodules` `ignore = dirty`; `git status --ignored`; `git ls-files --stage rgx`; `git submodule status -- rgx`; memory/doctrine/Knowledge Map/diff checks | `.claude/projects/` is ignored; `rgx` remains a tracked submodule/gitlink at `8763a0e`; dirty submodule worktree state no longer dirties parent status. |

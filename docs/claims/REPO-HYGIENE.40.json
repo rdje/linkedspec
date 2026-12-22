@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.40",
+  "claims": [
+    {
+      "name": "december-twenty-two-local-disposition",
+      "statement": "The reviewed cleanup removed 4,196,786,176 allocated file bytes. Locked offline Cargo resolution passed after removal of the local Rust target.",
+      "scope": "LinkedSpec at d5ee2d614. The main Cargo target, single-link compiler intermediates and ten superseded renders. The total excludes directory metadata and changes to free space elsewhere on the volume.",
+      "rederive": {
+        "status": "checked",
+        "command": "Run the reviewed scope commands under docs/checkpoints/REPO-HYGIENE.40/REVIEW.md, compare the pre-clean Rust census with du, reconcile archive selection and removal digests and check exact residue.",
+        "granularity": "Allocated bytes by unique inode for the Cargo target and by single-link regular file for archived outputs.",
+        "result": "Cargo census and du agreed on 2,987,884,544 allocated bytes. The matching archive plan removed 935,288,832 compiler bytes and 273,612,800 render bytes. The Cargo target was absent immediately after clean and locked offline metadata passed."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "An open compiler file can qualify for removal or Cargo's per-name total measures unique allocated storage.",
+        "oracle": "Check the actual held-file refusal, compare the unique-inode census with independent du, and check selected paths for residue.",
+        "red_control": "Holding a selected file open caused removal eligibility to fail. Cargo reported 4.2 GiB across 9,290 file names while du and the unique-inode census measured 2,987,884,544 allocated bytes."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "Tracked recipes and safeguards can be rerun. Original disposable file allocations and historical live-process state cannot be replayed. The owner tracks reproduction and retention boundaries for historical readers."
+      }
+    }
+  ]
+}

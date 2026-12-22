@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-22 — Reclaim idle local build artifacts
+
+Removed the reproducible local Rust target, idle compiler intermediates and
+superseded mdBook renders. Checked the selected paths for residue and verified
+locked offline Cargo dependency resolution after cleanup.
+
 ## 2026-12-22 — Clear completed substitution test logs
 
 The recurring cleanup removed the ignored Perl and Rust substitution logs

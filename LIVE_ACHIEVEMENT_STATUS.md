@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair tracked runtime and validation defects.
+Handle the director's storage and mdBook requests, then resume runtime repairs.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.39 clears the completed Perl and Rust substitution test logs.
+REPO-HYGIENE.40 clears idle Rust build output and superseded book renders.
 
 ## Next Action
 
-Probe substitution carriers and remaining implementations in SESSION-STARTUP-READING.59.3.
+Remove project-imposed mdBook size limits. Continue SESSION-STARTUP-READING.59.3 afterward.
 
 ## Recent Completions
 
+- REPO-HYGIENE.40 — Verified disposal of idle compiler output and superseded renders.
 - REPO-HYGIENE.39 — Verified disposal of the completed substitution test logs.
 - SESSION-STARTUP-READING.59.2 — Rust binding guards, operand order, retry and pure slicing pass the focused checks.
 - SESSION-STARTUP-READING.59.1 — Perl flags, replacement captures and callback guards pass focused native and emitted checks.
@@ -29,7 +30,6 @@ Probe substitution carriers and remaining implementations in SESSION-STARTUP-REA
 - SESSION-STARTUP-READING.58.2.7 — Dart and Julia retain braced edge offsets across CRLF and indentation.
 - SESSION-STARTUP-READING.58.2.3 — Dart and Julia array-end guards use the executed receiver identifier.
 - SESSION-STARTUP-READING.58.2.5 — Perl deferred receiver diagnostics retain the defining action or function and typed span.
-- SESSION-STARTUP-READING.58.2.4 — Perl return and set arguments preserve authored receiver locations.
 
 ## History
 

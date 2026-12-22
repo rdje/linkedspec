@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-22 — Reclaim idle local build artifacts
+
+The December 22 cleanup checks both pathname and inode to refuse a held file.
+It fingerprints the selected metadata before disposal. The archived Cargo targets
+have retained executable and package inputs, so only recognized standalone
+compiler files qualify there. The current target can be rebuilt with the locked
+manifest and repository-local Cargo store. See `docs/checkpoints/REPO-HYGIENE.40/REVIEW.md`.
+
 ## 2026-12-22 — Share the Rust substitution target selector
 
 `SESSION-STARTUP-READING.59.2` uses one target selector in the parser, receiver

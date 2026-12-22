@@ -1322,6 +1322,13 @@ its generated layout and check that no retained reader or running process uses
 it. Keep the current render available. Rebuild the manual from its sources with
 `bash tools/run_mdbook_local.sh` and update `docs/ARTIFACT_CLEANUP.md`.
 
+For example, the December 22 cleanup retired standalone compiler intermediates
+and superseded book renders under `.linkedspec-data`, then checked each selected
+path for residue. The current Rust target was cleaned through Cargo. Cargo's
+output counts each file name, while allocated storage counts a hardlinked file
+once. Use the allocated total to describe what was removed and measure volume
+free space separately.
+
 {{#include ../../../ARTIFACT_CLEANUP.md:3:4}}
 
 An old test tree can contain both generated copies and unique inputs. Match
