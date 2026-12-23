@@ -45,6 +45,7 @@ docs/checkpoints/**/__pycache__/
 /docs/checkpoints/monitor-pack-recovery45-2026-11-18/**/*.part
 /docs/checkpoints/monitor-cohort-seed45-2026-11-18/**/*.gz
 /docs/checkpoints/monitor-cohort-seed45-2026-11-18/**/*.part
+/docs/checkpoints/monitor-cohort-seed45-2026-11-18/manifest.json
 /docs/checkpoints/current-monitor-recovery45-2026-11-18/**
 !/docs/checkpoints/current-monitor-recovery45-2026-11-18/**/
 !/docs/checkpoints/current-monitor-recovery45-2026-11-18/PLAN.md

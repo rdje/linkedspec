@@ -49,3 +49,9 @@ outputs to ignored storage and preserve the authored publisher. A source recipe
 restores missing historical outputs from the original commit. The parent owns
 the remaining checkpoint families. See
 `docs/checkpoints/publication-outcome-2026-11-17/REVIEW.md`.
+
+Task `.45.3.6.1` locates the monitor seed's generated manifest and payload parts
+under `.linkedspec-data/historical-artifacts/`. `review_local.py` uses the sealed
+reader to verify the local inverse against the recorded digest. The original raw
+pack was unavailable during migration. The seed `REVIEW.md` records restoration
+and replay boundaries.

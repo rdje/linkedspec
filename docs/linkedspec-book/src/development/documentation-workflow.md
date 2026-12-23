@@ -939,6 +939,14 @@ Restore missing outputs for that packet from its recorded revision:
 bash tools/run_python_project_data.sh docs/checkpoints/publication-outcome-2026-11-17/packet_artifacts.py
 ```
 
+The retained monitor seed uses a local manifest and payload parts. Its reviewer
+assembles the archived layout in managed scratch and checks recovery against
+the recorded digest:
+
+```bash
+bash tools/run_python_project_data.sh docs/checkpoints/monitor-cohort-seed45-2026-11-18/review_local.py
+```
+
 When a historical claim needs equivalent sources from a different commit,
 verify the file modes, blob IDs and native claim check before changing its
 source revision.

@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `d0ab746c73877e1a416f44e5e458da8bf0930e12` — clean activation for TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8.
-- latest_completed_leaf: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8`, subject `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8: retire remaining publication packet outputs`.
-- active_work_unit: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8` November publication packet output migration complete.
+- activation_commit: `ba40fa8b576301dfbaa6c5dcf45664588011e187` — clean activation for TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1.
+- latest_completed_leaf: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1`, subject `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1: relocate monitor seed artifacts`.
+- active_work_unit: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1` monitor seed artifact migration complete.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Continue forward-only artifact classification under TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1–.4. Run canonical CI before the conditionally approved push. Julia .59.3.2 and Lua .59.3.3 follow.
+- next_action: Continue artifact cleanup under TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2–.4. Then repair exact verifier bindings under .45.3.9 and run canonical CI before the approved push. Julia .59.3.2 and Lua .59.3.3 follow.
 - in_flight_uncommitted: none.
 - publication: Director 2026-12-23 bars history rewrites and approves a fast-forward push after tracked output cleanup and exact-HEAD canonical CI. Fresh origin/main was `3e04f0830`; `a9e2799c5` retains the historical outputs. Set the normal cadence to 500 commits after the push.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

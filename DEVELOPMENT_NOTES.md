@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Preserve the local monitor seed inverse
+
+The generated manifest matches Git and every payload part matches the recorded
+size, digest and mode. The local reader links those files into managed scratch
+for the original sealed verifier. Its default recovery is unchanged from the
+pre-move run. The raw original was absent in both runs.
+
 ## 2026-12-23 — Restore publication outputs from their original revision
 
 The November publication capture is historical data. Both reviewers read their

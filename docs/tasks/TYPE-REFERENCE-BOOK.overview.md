@@ -3977,11 +3977,16 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Exact checklist: `abb36c1da:docs/tasks/TYPE-REFERENCE-BOOK.overview.md`.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1`
-  Status: `pending`
+  Status: `done`
   Priority: P1 after3.6.0, before removal/history repair/features.
-  Goal: Classify monitor-cohort-seed45-2026-11-18 generated manifest and its mixed cohort/dictionary metadata, preserving reviewed choices, unique inputs and source-reference consumers before tracking changes.
-  Acceptance: Read actual produce.py/review.py and public inverse contracts; separate derived rows from required authored selection/source constraints, verify regeneration or honest historical unavailability, then assign bounded migration leaves. No blanket family removal.
-  Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/PLAN.md frontier; manifest26598657 bytes at253adfb, producer153/consumer39. Remaining families/source inventory stay parent3.6/45.3-owned.
+  Goal: Move the seed manifest and its verified local payload parts to ignored project data.
+  Acceptance: Preserve exact manifest/payload bytes and authored inputs, keep the sealed inverse runnable and document the unavailable original pack.
+  Verification tier: `focused`
+  Focused checks: Manifest/index equality, payload digests, reader and forced-add refusal.
+  Canonical trigger: Exact-HEAD push.
+  Claim verification: none: Exact preservation and historical reader correctness.
+  Scope: `docs/checkpoints/monitor-cohort-seed45-2026-11-18/REVIEW.md`.
+  Verification: `git ls-files`, exact copies, sealed inverse and forced-add refusal pass.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2`
   Status: `pending`
@@ -4048,13 +4053,13 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Canonical trigger: Exact-HEAD push.
   Claim verification: none: Exact preservation and reader correctness.
   Scope: `docs/checkpoints/publication-outcome-2026-11-17/REVIEW.md`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — `git ls-files` shows the remaining command output and archives tracked.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — The old publication capture wrote the packet's generated output into the checkpoint.
-  - [x] **FIX** — Verified the local mirror and untracked output; the readers resolve local files.
-  - [x] **ADDRESSED (verified)** — Restoration and source/index comparisons pass.
-  - [x] **NO REGRESSION** — Both readers and indexed forced-add controls pass.
-  - [x] **LOCKSTEP** — Review, Knowledge Map, book and `git diff --check`.
+  Exact checklist: `ba40fa8b5:docs/tasks/TYPE-REFERENCE-BOOK.overview.md`.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9`
+  Status: `pending`
+  Goal: Bind the new ignore rules and Dart substitution sources in the historical CI verifier before publication.
+  Reproduce: `owned_factory_source_stage` refuses the new `.gitignore`, then the Dart interpreter when only the old ignore source is projected. The prior versions of those paths and Dart action contracts pass the source-image checks.
+  Schedule: After the selected artifact moves, before exact-HEAD CI and push.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.1`
   Status: `superseded`

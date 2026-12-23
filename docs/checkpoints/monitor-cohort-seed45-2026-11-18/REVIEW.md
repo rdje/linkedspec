@@ -23,15 +23,34 @@ provides no whole-cohort, future, physical or net-space projection.
 ## Readonly verification
 
 ```sh
-bash tools/run_python_project_data.sh docs/checkpoints/monitor-cohort-seed45-2026-11-18/review.py
-bash tools/run_python_project_data.sh docs/checkpoints/monitor-cohort-seed45-2026-11-18/review.py --originals
+bash tools/run_python_project_data.sh docs/checkpoints/monitor-cohort-seed45-2026-11-18/review_local.py
 ```
 
-Default recovery needs only tracked payload/metadata, the accepted qualified
-inverse and immutable activation-reachable Git blobs. The second mode also
-compares every reconstructed byte with the selected original and checks current
-stat preservation of every frozen/excluded pack. Neither uses encoder work
-indexes or temporary dictionary caches. Never replay the one-shot writers.
+Task `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1` moved the generated manifest and
+21 payload parts to their original relative paths under
+`.linkedspec-data/historical-artifacts/`. The tracked manifest was compared
+against the Git index. Each payload was verified against its recorded size and
+SHA-256 before retiring its previous path. Cohort selection, dictionaries and
+the sealed reviewer stay available at their recorded source paths.
+
+The entrypoint links the exact inputs into managed scratch and runs the
+original reviewer with its original relative layout. The inverse uses local
+payloads and activation-reachable Git blobs. To restore a missing manifest
+from an existing checkout with the recorded ancestry:
+
+```bash
+artifact=docs/checkpoints/monitor-cohort-seed45-2026-11-18/manifest.json
+local_dir=.linkedspec-data/historical-artifacts
+mkdir -p "$local_dir/$(dirname "$artifact")"
+git show "4378be2dd:$artifact" > "$local_dir/$artifact"
+chmod 644 "$local_dir/$artifact"
+```
+
+The original raw pack is absent from the current host. The original
+`review.py --originals` requires the original cohort paths. The verified local
+inverse checks the recorded source digest. It does not rerun the original
+comparison. Retain the local payload parts for historical replay and keep the
+one-shot writers retired.
 
 An actual work-directory unavailability control independently checks that boundary.
 Its first strict namespace guard refuses an additional native reverse-index
