@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Retire six tracked publication outputs
+
+The copies under `.linkedspec-data/historical-artifacts/` match the original
+index bytes and file modes. The publication and parent-route readers use those
+copies after the tracked paths are removed. A standalone source file preserves
+the archived publication recipe.
+
 ## 2026-12-23 — Verify published claim input identities
 
 The first outgoing commit contains generated CI outputs. Three historical

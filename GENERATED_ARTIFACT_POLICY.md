@@ -47,6 +47,12 @@ workflow and verify regeneration. Ordinary deletion commits do not remove old
 blobs from history; inspect the unpublished object range before publishing.
 Coordinate any already-published history rewrite explicitly.
 
+For LinkedSpec, preserve existing Git history. When retiring a tracked output,
+copy it to `.linkedspec-data/historical-artifacts/` with its repository-relative
+path, verify its bytes and mode, and remove its tracked copy in a new commit.
+Keep unique authored source outside the generated archive. A later fast-forward
+push of the cleanup also publishes the older commits in the outgoing range.
+
 Global agent instructions should contain the rule itself. Projects adopt this
 policy and its check into their own repository; another project's agent remains
 responsible for its own files and Git history. Adoption does not authorize an

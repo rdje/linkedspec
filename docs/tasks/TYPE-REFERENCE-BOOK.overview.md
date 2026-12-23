@@ -3865,6 +3865,7 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Acceptance: Full Scope contract; preserve authored/unique inputs and never untrack unclassified files.
   Source-reference boundary: Rebind all claim/CI/epoch/MEM preimages, incl809ce9e; retain every source.
   Schedule: Deferred under director rule24 (2026-11-20) unless a concrete current-product blocker or explicit reprioritization. This overrides older P1/before-features schedules in open descendants and their plans. No broad untracking; preserve all authored/unique inputs.
+  Director 2026-12-23: Preserve Git history. Copy verified generated files to ignored project data before untracking.
   Scope: docs/checkpoints/generated-monitor-telemetry45-2026-11-19/PLAN.md
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0`
@@ -3973,13 +3974,7 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
 
   Outcome: Complete253adfb85136-path/13.36GB logical metadata agrees with native private/real index and object sizes. Three tree corruptions and omitted-reference refusal pass;30163 scanned/7078 native-matched files, explicit49 oversize exclusions. No classification/removal; P1 next families and semantic inventory3.6.1–.5 owned.
 
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Frozen parent Git tree/index/object intake exposes13.36GB tracked logical content and four large current outgoing candidates. Candidate extensions alone are not removal authority; original31-ahead monitor147291493 is separately measured.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — WHY: old checkpoint capture/recovery producers place outputs and mixed input metadata in versioned paths. WHERE: seed produce.py153/review.py39; root-anchor capture_qualified.py45–51; channel normalize_channel.py51; compiler cleanup.py282/review.py142. Each has its own P1 classification owner, not blanket untracking.
-  - [x] **FIX** — Authored bounded read-only recipe enumerates complete Git metadata and selected literal references. Separate candidate discovery from semantic source/producer decisions; preserve all local/authored/unique inputs and never retain an artifact-bearing tree merely for old census replay.
-  - [x] **ADDRESSED (verified)** — Native private/activation real index and independent object metadata agree. Missing/duplicate/size specimens refuse; native grep7078 matches and omitted-file refusal pass. Default/current reports otherwise exact; stderr empty, runs absent, real index/HEAD preserved.
-  - [x] **NO REGRESSION** — No tracking, payload, history, remote, submodule implementation, shared gate/CI or product-runtime change. Explicit49 oversize and format/semantic limitations remain; no all-artifact/fresh-clone/native/physical admission.
-  - [x] **LOCKSTEP** — PLAN/REVIEW/claims, Knowledge/book and task/live pointers align;3.6.1–.5 and45.3.4 own classification/source migration/published coordination. Historical replay gaps remain disclosed rather than storing generated snapshots.
+  Exact checklist: `abb36c1da:docs/tasks/TYPE-REFERENCE-BOOK.overview.md`.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1`
   Status: `pending`
@@ -4011,9 +4006,9 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5`
   Status: `active`
-  Priority: P1 after selected producer classifications; mandatory before unpublished repair/publication.
-  Goal: Resolve actual executable claim/CI/epoch/MEM source preimage contracts from the refreshed literal intake; preserve every required authored input through history repair.
-  Acceptance: Review consumers rather than treating40-hex matches as dependencies. Distinguish required source objects, dated observations, derived metadata and unavailable output replay. Verify retained authored identities/fresh-clone recovery without keeping generated artifact-bearing trees; extend safe source migration before any rewrite.
+  Priority: P1 for references affected by tracked-output removal.
+  Goal: Preserve authored claim/CI/epoch/MEM inputs and keep affected readers working during forward-only cleanup.
+  Acceptance: Review active consumers and preserve their authored identities. Document any local-output requirement for historical replay. Existing Git revisions remain available.
   Scope: Parent3.6/45.3 source-reference boundary; source/CI stages include809ce9e,1c8a642,457a1a6,fa808b5,ba54913 and later focused heads. Refresh new references introduced after frozen253adfb.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1`
@@ -4027,12 +4022,29 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Verification: Claim reader and wrong-revision controls pass.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.4`
-  Status: `pending`
+  Status: `superseded`
   Priority: P1 before publication or any published rewrite.
   Goal: Prepare a concrete coordinated published-history repair plan for verified generated blobs, including the115 monitor entries in cached origin3e04.
   Schedule: After producer classification/source-reference inventory; before requesting rewrite approval or executing a published rewrite.
   Acceptance: Inventory affected refs/consumers, preserve recoverable authored preimages, specify verification/migration/rollback and coordination, then obtain explicit authority for the concrete published rewrite. No force push or other-repository writes under this planning leaf.
   Scope: docs/checkpoints/generated-review-monitors45-2026-11-19/PLAN.md; parent45.3 owns all remaining classification and unpublished repair.
+  Decision: The director ruled out history rewrites on 2026-12-23. Parent .45.3 owns forward-only cleanup.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7`
+  Status: `done`
+  Goal: Move verified November 17 CI records and a publication archive to ignored local storage; preserve the authored script and historical readers.
+  Verification tier: `focused`
+  Focused checks: Copy/index identity, focused historical readers and forced-add refusal.
+  Canonical trigger: Exact-HEAD push.
+  Claim verification: none: Exact preservation and reader correctness.
+  Scope: `docs/checkpoints/publication-outcome-2026-11-17/REVIEW.md`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — `git ls-files` shows old publication CI records and a generated archive tracked.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The old capture and publication scripts copied their command output into the checkpoint.
+  - [x] **FIX** — Verified six mirrored copies, extracted one authored source, untracked the generated files and redirected the readers.
+  - [x] **ADDRESSED (verified)** — Git byte/mode checks, both readers and the staged-artifact guard pass.
+  - [x] **NO REGRESSION** — All eight historical rejection controls pass with the ignored copies.
+  - [x] **LOCKSTEP** — Review, Knowledge Map, mdBook, live docs and `git diff --check`.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.1`
   Status: `superseded`

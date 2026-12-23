@@ -41,8 +41,9 @@ Old unpublished blobs remain until the separately scheduled source-reference
 repair; this is not a claim that every checkpoint or Git history is clean.
 
 The first outgoing commit after `3e04f083`, `a9e2799c5`, includes generated CI
-logs and recovery archives. The block applies to any descendant's push. The
-first claim repair binds three historical records to identical modes and blobs
-already available from `3e04f083`. Other outgoing source references and artifact
-classification stay with `.45.3.6.5` and its parent. See
-`docs/checkpoints/generated-candidate-inventory-2026-11-19/SOURCE-REFERENCES.md`.
+logs and recovery archives. The director requires those commits to stay in
+history and approved a fast-forward push after verified tracked-output cleanup.
+The first claim repair binds three records to identical modes and blobs at
+`3e04f083`. Task `.45.3.7` untracks six files after verifying the ignored copies
+and extracts an authored publisher. The parent owns the remaining cleanup. See
+`docs/checkpoints/publication-outcome-2026-11-17/REVIEW.md`.

@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `73dcfea0d4805a2aefefb5f00cbf4cf0701fe28b` — clean activation for TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1.
-- latest_completed_leaf: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1`, subject `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1: bind claims to published sources`.
-- active_work_unit: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1` claim source rebind complete.
+- activation_commit: `355436a9b6efdda7305db9f86e7db64e0ae297cc` — clean activation for TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7.
+- latest_completed_leaf: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7`, subject `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7: move publication outputs out of Git tracking`.
+- active_work_unit: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7` selected publication output migration complete.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Continue TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5 with remaining outgoing source identities. Classify and remove generated outputs under .45.3 before the requested publication; Julia .59.3.2 and Lua .59.3.3 follow.
+- next_action: Continue forward-only artifact classification and relocation under TYPE-REFERENCE-BOOK.1.2.23.4.45.3. Run canonical CI before the conditionally approved push. Julia .59.3.2 and Lua .59.3.3 follow.
 - in_flight_uncommitted: none.
-- publication: Director 2026-12-23 requests the earliest eligible push, then a 500-commit cadence. Fresh origin/main is `3e04f0830`; first outgoing commit `a9e2799c5` carries generated CI logs. Clear unpublished outputs before transfer and run exact-HEAD canonical CI.
+- publication: Director 2026-12-23 bars history rewrites and approves a fast-forward push after tracked output cleanup and exact-HEAD canonical CI. Fresh origin/main was `3e04f0830`; `a9e2799c5` retains the historical outputs. Set the normal cadence to 500 commits after the push.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.
@@ -28,6 +28,6 @@
 - maintenance: The task evidence collection is near its byte limit. Use the canonical card for detail and the indexed reader for exact archived narratives. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4906 matches `5955c0a90:DEVELOPMENT_NOTES.md` lines 246–460 and the indexed reader byte for byte. Earlier rollovers remain in Git.
 - cleanup: REPO-HYGIENE.41 records post-CI disposal in `docs/ARTIFACT_CLEANUP.md`. `.26` retains historical reader inputs. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
-- boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
+- boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. Preserve existing Git history. Push only after publication prerequisites and authority are satisfied.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

@@ -926,12 +926,16 @@ normal hooks using its exact receipt, at a local estimate of 1.49967 GB. Fresh
 Git and API reads agreed on `main`; the unfinished admission owners stayed open.
 
 Before a push, inspect the entire outgoing Git history for generated files.
-Deleting a file from the tip leaves older blobs in the outgoing history. When
-a historical claim refers to a commit that carries generated files, check
-whether the published base already provides the same mode and blob at every
-required input path. If it does, point the claim at that published source and
-run the claim verifier against it. Preserve the recorded observation and its
-scope in the claim record.
+LinkedSpec retires tracked outputs in new commits and preserves the existing
+history. Copy verified generated files to `.linkedspec-data/historical-artifacts/`
+using their repository-relative paths. Verify bytes and file modes before
+removing the tracked copies, and keep any unique authored files separately.
+A fast-forward push still transfers older outgoing commits and their blobs.
+For example, the retired November 17 CI transcript is read from
+`.linkedspec-data/historical-artifacts/docs/checkpoints/publication-outcome-2026-11-17/events/ci-stdout.log.gz`.
+When a historical claim needs equivalent sources from a different commit,
+verify the file modes, blob IDs and native claim check before changing its
+source revision.
 
 The estimate concerns a local serialized artifact; remote negotiation and wire
 bytes can differ. Source/config/ref/object metadata and independent validation are

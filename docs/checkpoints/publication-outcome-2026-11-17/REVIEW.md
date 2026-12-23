@@ -1,5 +1,37 @@
 # Published approximate-budget checkpoint
 
+## Local historical files
+
+Task `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7` moved the five `events/ci-*`
+records and `publication-before.tar.gz` to the same repository-relative paths
+under `.linkedspec-data/historical-artifacts/`. The tracked
+[`publish_outcome.py`](publish_outcome.py) preserves the archive's unique
+authored publisher verbatim. It remains a dated recipe. The other three
+archive members match their files in published commit `3e04f0830`.
+
+`review.py` and `review_links.py` use the local copies. A clone with the
+recorded ancestry can restore a missing copy directly from `a9e2799c5`.
+For example, from the repository root:
+
+```bash
+artifact=docs/checkpoints/publication-outcome-2026-11-17/events/ci-stdout.log.gz
+local_dir=.linkedspec-data/historical-artifacts
+mkdir -p "$local_dir/$(dirname "$artifact")"
+git show "a9e2799c5:$artifact" > "$local_dir/$artifact"
+chmod 644 "$local_dir/$artifact"
+bash tools/run_python_project_data.sh docs/checkpoints/publication-outcome-2026-11-17/review.py
+```
+
+The declaration `doctrine/generated_artifacts/publication-outcome-ci.json`
+lists the six paths. The original modes and bytes were checked against the
+real index before untracking. Both historical readers passed their eight
+combined rejection controls after the move. The index guard rejected a forced
+addition of each of the six paths in an isolated index. If the original commit
+or local copies are unavailable, the affected historical replay needs those
+inputs restored.
+
+## Recorded publication
+
 Owner: `TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1`.
 Clean activation and published checkpoint:
 `3e04f0830abb0338542027d7bf2d2634c34596e7`.

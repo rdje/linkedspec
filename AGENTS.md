@@ -46,6 +46,8 @@ Startup uses the targeted-reading and 2–5 minute recovery guidance in `SESSION
 - **Generated artifacts stay out of Git** (`GENERATED_ARTIFACT_POLICY.md`, director instruction 2026-11-18).
   Keep sources, recipes and authored inputs; regenerate outputs into ignored same-volume storage.
   Never commit caches, proof archives, snapshots, reports, recovery payloads or derived indexes.
+  Preserve LinkedSpec's existing Git history. Verify copies of retired outputs in ignored
+  `.linkedspec-data/` before removing their tracked copies in new commits.
   `scripts/check_generated_artifacts.sh` checks the index in pre-commit and CI, including forced additions.
   This supersedes older generated-evidence retention and regenerate-and-stage instructions.
 - **Other Git repositories are strictly read-only (director instruction, 2026-09-27).** This agent owns LinkedSpec only. Do not edit, stage, commit, amend, revert, push, or create scratch data in another repository. A notification request or a recipient's feedback protocol does not authorize repository writes. Prepare notices and recovery material inside LinkedSpec; the other repository's owner applies its changes. The unauthorized ARCHOGEN documentation commit is recorded in `docs/incidents/2026-09-27-archogen-write.md`.

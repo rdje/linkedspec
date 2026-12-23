@@ -42,6 +42,12 @@ revision remains in the dated history.
 
 ## Remaining source and publication prerequisites
 
+The director instructed us on December 23 to preserve all Git history and
+approved a fast-forward push after the generated-file cleanup is addressed.
+The cleanup moves verified outputs to an ignored location and commits their
+removal from the current tree. The older blobs remain in their original commits.
+Keep existing claim and CI preimages that the preserved ancestry provides.
+
 The Dart diagnostic claims `.2.17.1.1` and `.2.17.3` and the repeated Cargo
 diagnostic claim in `SESSION-STARTUP-READING.80.1.1` require source versions
 from the unpublished range. Verification of those lives with `.45.3.6.5`,

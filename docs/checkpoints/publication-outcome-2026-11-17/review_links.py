@@ -7,6 +7,8 @@ import re
 import tarfile
 
 BASE = Path(__file__).resolve().parent
+REPO = BASE.parents[2]
+LOCAL = REPO / '.linkedspec-data' / 'historical-artifacts' / BASE.relative_to(REPO)
 PART = 'docs/tasks/TYPE-REFERENCE-BOOK.overview.md'
 PARENT = 'TYPE-REFERENCE-BOOK.1.2.23.4'
 OLD_CHILD, NEW_CHILD = PARENT + '.37', PARENT + '.38'
@@ -19,11 +21,18 @@ def node(text, identity):
 def children(text):
     return next(line for line in text.splitlines() if line.startswith('  Children:'))
 
-with tarfile.open(BASE / 'publication-before.tar.gz') as archive:
+publication_archive = BASE / 'publication-before.tar.gz'
+if not publication_archive.exists():
+    publication_archive = LOCAL / publication_archive.name
+if not publication_archive.is_file():
+    raise SystemExit(f'Missing historical artifact {publication_archive.relative_to(REPO)}. See {BASE.relative_to(REPO)}/REVIEW.md.')
+assert not publication_archive.is_symlink()
+with tarfile.open(publication_archive) as archive:
     before = archive.extractfile(PART).read().decode()
 with tarfile.open(BASE / 'links-before.tar.gz') as archive:
     after = archive.extractfile(PART).read().decode()
-    assert archive.extractfile(str(Path(__file__).relative_to(Path.cwd()))).read() == Path(__file__).read_bytes()
+    archived_reader = archive.extractfile(str(Path(__file__).relative_to(REPO))).read()
+    assert hashlib.sha256(archived_reader).hexdigest() == 'd0a2459509afff6014fa208e87b04dee9d7cafa5e4bc6b6a90e9c7cc07c38782'
 assert gzip.decompress((BASE / 'task-after.md.gz').read_bytes()).decode() == after
 inputs = json.loads((BASE / 'link-inputs.json').read_text())
 assert hashlib.sha256(after.encode()).hexdigest() == inputs['part']['sha256']

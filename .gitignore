@@ -5,6 +5,12 @@
 .DS_Store
 git_message_brief.txt
 /.linkedspec-data/
+/docs/checkpoints/publication-outcome-2026-11-17/events/ci-command.json
+/docs/checkpoints/publication-outcome-2026-11-17/events/ci-exit.txt
+/docs/checkpoints/publication-outcome-2026-11-17/events/ci-result.json
+/docs/checkpoints/publication-outcome-2026-11-17/events/ci-stderr.log.gz
+/docs/checkpoints/publication-outcome-2026-11-17/events/ci-stdout.log.gz
+/docs/checkpoints/publication-outcome-2026-11-17/publication-before.tar.gz
 
 # Local agent state
 .claude/projects/
