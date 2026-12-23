@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Bind source successors before historical verification
+
+The historical verifier refused the updated ignore rules and Dart substitution
+inputs. Its exact source stages now verify Git parents and content digests for
+the ignore-rule chain and the Dart interpreter, and admit the corresponding
+Dart action contract image. Negative controls reject altered inputs.
+
 ## 2026-12-23 — Separate the compiler test capture from its source
 
 The historical reader verifies the decompressed executable identity from

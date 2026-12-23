@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-23 — Bind current inputs in historical CI
+
+Historical CI recognizes the committed generated-output ignore rules and the
+Dart substitution sources while checking the original source images.
+
 ## 2026-12-23 — Move a historical Rust test executable to ignored storage
 
 The compiler-cache reader uses the verified local capture. The archived bytes

@@ -3963,7 +3963,7 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0`
   Status: `done`
-  Activation: Clean253adfb296f5a7005fb1046da01359ea3745a7c1; all11/post-pointer/brief0, no jobs. Postmonitor147291493 bytes/31 ahead versus cached3e04, native0/no raw/latest3.
+  Activation: Clean `253adfb296f5a7005fb1046da01359ea3745a7c1`.
   Goal: Produce a complete source-reproducible tracked-path and outgoing-object intake, independently check its coverage/size identities, and identify the next producer/reference classification frontier.
   Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/PLAN.md intake contract. Metadata/citation discovery only; no output classification from extensions and no tracking or history removal.
   Acceptance: Complete non-submodule HEAD/index metadata agreement, outgoing unique-object inventory and bounded literal-reference discovery with explicit exclusions; concise findings/explicit limitations and bounded follow-up owners. Reports remain ignored.
@@ -3972,7 +3972,7 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Canonical trigger: Final clean push; any shared enforcement or consumer repair belongs to a separate admitted leaf.
   Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0.json`
 
-  Outcome: Complete253adfb85136-path/13.36GB logical metadata agrees with native private/real index and object sizes. Three tree corruptions and omitted-reference refusal pass;30163 scanned/7078 native-matched files, explicit49 oversize exclusions. No classification/removal; P1 next families and semantic inventory3.6.1–.5 owned.
+  Outcome: Native inventory and refusal checks pass. Disposition belongs to .6.1–.5.
 
   Exact checklist: `abb36c1da:docs/tasks/TYPE-REFERENCE-BOOK.overview.md`.
 
@@ -4066,10 +4066,22 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Exact checklist: `ba40fa8b5:docs/tasks/TYPE-REFERENCE-BOOK.overview.md`.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9`
-  Status: `pending`
-  Goal: Bind the new ignore rules and Dart substitution sources in the historical CI verifier before publication.
-  Reproduce: `owned_factory_source_stage` refuses the new `.gitignore`, then the Dart interpreter when only the old ignore source is projected. The prior versions of those paths and Dart action contracts pass the source-image checks.
-  Schedule: After the selected artifact moves, before exact-HEAD CI and push.
+  Status: `done`
+  Goal: Bind committed ignore rules and Dart substitution sources in historical CI.
+  Reproduce: Current ignore rules and Dart inputs fail their historical source bindings.
+  Scope: `tests/language-readiness/verify_objectives.py`.
+  Verification tier: `canonical`
+  Focused checks: Committed images, historical projections and unreviewed-input refusals.
+  Canonical trigger: CI verifier repair and exact-HEAD push.
+  Claim verification: none: Source-image correctness only.
+
+  Acceptance Checklist
+  - [x] **REPRODUCE / ISSUE** — Current source images refused.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Missing successor bindings in the verifier.
+  - [x] **FIX** — Bind the exact Git inputs.
+  - [x] **ADDRESSED (verified)** — Historical projections pass.
+  - [x] **NO REGRESSION** — Altered images refused.
+  - [x] **LOCKSTEP** — Task, book and verifier agree.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.1`
   Status: `superseded`

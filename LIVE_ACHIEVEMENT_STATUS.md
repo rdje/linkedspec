@@ -6,14 +6,15 @@ Prepare the verified tracked-output cleanup for the requested publication.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4 moves the historical Rust executable capture to ignored storage.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 binds the committed ignore rules and Dart sources for historical CI.
 
 ## Next Action
 
-Repair verifier bindings under TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 before canonical CI and the approved push.
+Publish the verified cleanup by fast-forward, then record the 500-commit policy.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 — Historical source checks accept the reviewed successors.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4 — The compiler-cache reader verifies the executable from the local archive.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.3 — The staged patch replays with two preserved draft inputs in a private index.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2 — The historical Perl reader passes with local capture output.
@@ -29,7 +30,6 @@ Repair verifier bindings under TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 before canoni
 - SESSION-STARTUP-READING.59.2 — Rust binding guards, operand order, retry and pure slicing pass the focused checks.
 - SESSION-STARTUP-READING.59.1 — Perl flags, replacement captures and callback guards pass focused native and emitted checks.
 - REPO-HYGIENE.38 — Safe artifact cleanup and a successful cold offline Rust CLI rebuild.
-- SESSION-STARTUP-READING.58.3 — Receiver write guard repairs close with the mutation and CLI matrices.
 
 ## History
 

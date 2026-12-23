@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `3c8690754564507147fa9c7cd9cd3169008a00b9` — clean activation for TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4.
-- latest_completed_leaf: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4`, subject `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4: relocate the compiler test executable capture`.
-- active_work_unit: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4` compiler test capture relocation complete.
+- activation_commit: `fef1293a2e45d73a5ee579b7217378e7638c371c` — clean activation for TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9.
+- latest_completed_leaf: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9`, subject `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9: bind current inputs in historical CI`.
+- active_work_unit: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9` historical verifier repair complete.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Repair exact verifier bindings under TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 and run canonical CI before the approved push. Julia .59.3.2 and Lua .59.3.3 follow.
+- next_action: Publish the canonically verified cleanup by fast-forward, verify the remote ref and set the push cadence to 500. Julia .59.3.2 and Lua .59.3.3 follow.
 - in_flight_uncommitted: none.
 - publication: Director 2026-12-23 bars history rewrites and approves a fast-forward push after tracked output cleanup and exact-HEAD canonical CI. Fresh origin/main was `3e04f0830`; `a9e2799c5` retains the historical outputs. Set the normal cadence to 500 commits after the push.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

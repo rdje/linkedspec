@@ -38,6 +38,12 @@ Each task-tree leaf records its tier and exact focused checks. For canonical wor
 
 This means a normal batch pays for focused proof on each commit and full proof once before push. Local Git hooks remain bypassable, and hosted CI remains disabled, so this is strong normal-workflow enforcement rather than a claim of literal impossibility. Publish earlier when the [outgoing byte budget](documentation-workflow.md#outgoing-publication-byte-budget) requires it.
 
+The historical objective verifier also checks reviewed successors before reading
+historical source images. For example, it checks the committed ignore-rule
+changes for the generated-output cleanup and the Dart scoped substitution
+sources. The recorded predecessors supply the historical check. Edits outside
+the reviewed source images fail that check.
+
 ### Task-evidence coverage
 
 The TASK-ACCEPTANCE gate requires a staged task file with the completed TOOLBOX acceptance checklist for changes under `.github/workflows/`, `.githooks/`, `bin/`, `perl/`, `rust/`, `dart/`, `julia/`, `lua/`, `specs/`, `t/`, `tests/`, `tools/` and `scripts/`. This includes backend guides and manifests within those directories. Changes confined to root or `docs/` prose do not trigger this particular gate.

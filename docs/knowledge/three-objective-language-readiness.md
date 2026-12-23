@@ -490,3 +490,13 @@ fixture at the historical seed. The dedicated guard compares the seed to its
 independent inventory migration, then follows the same committed transitions as
 the replay. The isolated audit validates the new guard, restores its exact prior
 source for the classifier migration, and retains the older corruption controls.
+
+## December 23 generated-output and Dart successor bindings
+
+The historical source check rejected the current ignore rules, and then the
+Dart interpreter and action contracts, because their reviewed successor
+images were absent. TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 checks the committed
+ignore-rule lineage and the Dart substitution images from `73dcfea0`.
+The original source digests and historical inputs still drive replay.
+The composed source checks accept the documented images and reject changes
+or earlier versions at the current boundary.

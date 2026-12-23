@@ -1406,6 +1406,10 @@ def owned_dart_post_constructor_stage(read=None):
          'd575a21e96189ecdf73a8bbfd9d1b6a7d7d3d170',
          '3b85fde66776bd0a7188945a28891fdf056a974bc99938192b380d7f0ea3eb4b',
          'd83264f4d9a57bf8cf93ed0db7ac029aedb11314ecd7a6aa1f20c4f86998e3ee'),
+        ('SESSION-STARTUP-READING.59.3.1', '30afe23f599fe92c50c11d7e90268df90a3e6241',
+         '73dcfea0d4805a2aefefb5f00cbf4cf0701fe28b',
+         'd83264f4d9a57bf8cf93ed0db7ac029aedb11314ecd7a6aa1f20c4f86998e3ee',
+         'b712ab775027f97085f1a23595a0cbbb117b52613068712435c3ace0adbef5b2'),
     )
 
     class RuntimeStage(_IMAGE_MODULE.SourceBackedCIStage):
@@ -1420,7 +1424,7 @@ def owned_dart_post_constructor_stage(read=None):
                 scope='Source identities only; no historical runtime replay or unrelated defect closure')
 
     activation = '6d79b3cbb315075bef57883e5bd37bcc5424aab9'
-    current_activation = 'd575a21e96189ecdf73a8bbfd9d1b6a7d7d3d170'
+    current_activation = transitions[-1][2]
     data = dict(version=1, owner='DART-STARTUP-READING.2.17.3',
         activation_commit=activation,
         sources=[dict(path=name, before_sha256=transitions[0][3],
@@ -1734,6 +1738,24 @@ def owned_lua_classifier_migration_stage(read=None):
     """Preserve historical CI inputs beneath the Lua classifier migration."""
     read = read_relative if read is None else read
     images = current_image_admissions(read)
+    ignore = '.gitignore'
+    ignore_before, ignore_after = lua_audit_images(
+        ignore,
+        'fd77ca473b22222c81ad157a6cca4dc080df166b051696b5ed5d01cc59457461',
+        (('355436a9b6efdda7305db9f86e7db64e0ae297cc', 'd0ab746c73877e1a416f44e5e458da8bf0930e12',
+          '59ec1b6b29e6d5f40745b5a0faf87e704c739e61ce2659bace9492d4a2e930fe'),
+         ('d0ab746c73877e1a416f44e5e458da8bf0930e12', 'ba40fa8b576301dfbaa6c5dcf45664588011e187',
+          '9491d4dd6d94cdf3c17d28fb7d514d811961a450fc75ba984b5f92da02988600'),
+         ('ba40fa8b576301dfbaa6c5dcf45664588011e187', '4fb8f486965e3d136635b25ea2c1ee8659265ab0',
+          '9f4cc634f92c7fda5dca46f4656d69801a03576f91060ec6221a9ee6558f6e02'),
+         ('4fb8f486965e3d136635b25ea2c1ee8659265ab0', 'ec92239e4247029f3aed82178140b0577763c834',
+          '7812f049431328b320163f8a7137f91fc928685854ae71433074094c797719f6'),
+         ('ec92239e4247029f3aed82178140b0577763c834', '3c8690754564507147fa9c7cd9cd3169008a00b9',
+          '6bb629d016c40f7879f9266a57eed7ede9ee74fb57247feb7aa009f1bc66f3d6'),
+         ('3c8690754564507147fa9c7cd9cd3169008a00b9', 'fef1293a2e45d73a5ee579b7217378e7638c371c',
+          '36bb4ec76a792a5f1c446b63abfe88724c46a4bbf8a93122301f569f16f76956')),
+        images,
+    )
     parser = 'lua/src/linkedspec/action_parser.lua'
     parser_before, parser_after = lua_audit_images(
         parser,
@@ -1742,9 +1764,13 @@ def owned_lua_classifier_migration_stage(read=None):
           '47ce899208d868706af71cdfc4265f89203d9e6efe2564ec07f8b5cc0cab09fc'),),
         images,
     )
+    require(read(ignore) == ignore_after, 'unreviewed artifact CI source: ' + ignore)
     require(read(parser) == parser_after, 'unreviewed artifact CI source: ' + parser)
-    successor_read = read
-    read = lambda path: parser_before if path == parser else successor_read(path)
+    before_successors = {ignore: ignore_before, parser: parser_before}
+
+    def read_at_classifier(path):
+        return before_successors[path] if path in before_successors else read(path)
+
     sources = (
         ('.gitignore',
          '98e895f7d36047c2150deafb48e8c272ec5ee67874eac2b606cc26b667f557c6',
@@ -1770,7 +1796,7 @@ def owned_lua_classifier_migration_stage(read=None):
         sources=[dict(path=name, before_sha256=before, current_sha256=current)
                  for name, before, current in sources])
     raw = json.dumps(data, sort_keys=True).encode()
-    return LuaClassifierStage(raw, digest(raw), owner, activation, git, read)
+    return LuaClassifierStage(raw, digest(raw), owner, activation, git, read_at_classifier)
 
 
 def owned_lua_diagnostic_consumer_stage(read=None):
@@ -3348,6 +3374,8 @@ def phase0_fixture_reader(read, images, expected_table=PHASE0_FIXTURE_SHA256):
 def owned_product_successor_reader(read, images):
     """Verify exact current sources before exposing the existing product images."""
     reviewed = (
+        ('dart/lib/src/action/action_contracts.dart', '73dcfea0d4805a2aefefb5f00cbf4cf0701fe28b',
+         '1cf2ae7e71e4175d9ecb19595fe24f47c230f426379381e2f4479468579d7e9b'),
         ('dart/test/inter_match_gap_capture_contract_test.dart', '9f88514278872196677027a96f9a6b86a8a7a631',
          '049c5874f4f0feaa7a16bb46b26c61041d6565de92f57aa292400d4cb2652d57'),
         ('julia/src/runtime/Interpreter.jl', 'cafe605ffd0d876ba66d413fc663f5192c52b7f8',
