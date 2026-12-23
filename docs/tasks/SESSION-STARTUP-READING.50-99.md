@@ -852,16 +852,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: .59.4 and final push.
   Claim verification: none: Correctness regressions.
   Commit: `SESSION-STARTUP-READING.59.3.1: fix Dart scoped substitutions`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — CLI kept `AA`; scoped receiver calls completed.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Dart dispatch read the scope as target; final callbacks used value dispatch.
-  - [x] **FIX** — Shared target selection and explicit flagged-statement role.
-  - [x] **ADDRESSED (verified)** — `dart test` 45, analyzer and CLI book sample pass.
-  - [x] **NO REGRESSION** — Native, restored and generated values and pure slices agree.
-  - [x] **LOCKSTEP** — Book, Dart guide, Knowledge Map and live docs pass `git diff --check`.
+  Verification: Dart native/restored/generated, analyzer and CLI checks pass.
+  Exact checklist: `73dcfea0d:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .59.3.1.
 - ID: `SESSION-STARTUP-READING.59.3.2`
-  Status: `pending`
-  Goal: Repair Julia scoped substitution. CLI rejects the scalar case and admits a receiver write.
+  Status: `done`
+  Goal: Resolve the Julia scoped substitution target before evaluating its operands.
+  Verification tier: `focused`
+  Focused checks: Native, generated and emitted values, typed receiver guards and scalar slicing.
+  Canonical trigger: .59.4 and final push.
+  Claim verification: none: Authored correctness regressions.
+  Commit: `SESSION-STARTUP-READING.59.3.2: fix Julia scoped substitutions`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — CLI scalar call failed; receiver call returned.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter selected the scope as target.
+  - [x] **FIX** — Select the binding and offset together; guard final mutations.
+  - [x] **ADDRESSED (verified)** — CLI and 708 focused tests pass.
+  - [x] **NO REGRESSION** — Native, generated and emitted values, guards and slices pass.
+  - [x] **LOCKSTEP** — Book, Knowledge Map and task record agree.
 - ID: `SESSION-STARTUP-READING.59.3.3`
   Status: `pending`
   Goal: Repair scoped Lua substitution. Both ABIs reject the scalar case and admit the guarded callback.
@@ -872,6 +879,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Document exact flags and statement/value boundaries, working unrelated callback substitution,
     active-receiver rejection and invalid-form diagnostics with substantial examples. Reconcile all broad
     helper-guard claims; retain dated defect evidence and run rendered-book plus canonical no-drift closeout.
+    Bind the committed Julia and Lua sources before historical CI.
   Verification: `pending`
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.60`

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Resume scoped substitution repairs after the verified publication.
+Repair scoped substitution across the remaining backends.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.42 records the fast-forward to `a4eabffcd` and sets the normal push cadence to 500 commits.
+SESSION-STARTUP-READING.59.3.2 resolves Julia scoped targets and rejects active receiver writes before operand effects.
 
 ## Next Action
 
-Resume Julia scoped substitutions under SESSION-STARTUP-READING.59.3.2.
+Repair Lua scoped substitution under SESSION-STARTUP-READING.59.3.3.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.59.3.2 — Julia passes scoped native, generated and emitted checks.
 - REPO-HYGIENE.42 — Remote SHA verified and 500-commit cadence recorded.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 — Historical source checks accept the reviewed successors.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4 — The compiler-cache reader verifies the executable from the local archive.
@@ -29,7 +30,6 @@ Resume Julia scoped substitutions under SESSION-STARTUP-READING.59.3.2.
 - REPO-HYGIENE.40 — Verified disposal of idle compiler output and superseded renders.
 - REPO-HYGIENE.39 — Verified disposal of the completed substitution test logs.
 - SESSION-STARTUP-READING.59.2 — Rust binding guards, operand order, retry and pure slicing pass the focused checks.
-- SESSION-STARTUP-READING.59.1 — Perl flags, replacement captures and callback guards pass focused native and emitted checks.
 
 ## History
 

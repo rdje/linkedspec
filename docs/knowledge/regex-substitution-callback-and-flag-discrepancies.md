@@ -9,13 +9,14 @@ answers:
   - "where are callback substitution and flag-form repairs tracked"
   - "does an unsupported helper descriptor stop Perl execution"
 date: 2026-09-07
-status: Perl substitution repaired under SESSION-STARTUP-READING.59.1, Rust receiver guard under .59.2 and Dart scoped target under .59.3.1. Julia, Lua and shared acceptance pending.
-tags: [rust, perl, dart, actionir, regex, substitution, callbacks, receiver-mutation, diagnostics]
+status: Perl substitution repaired under SESSION-STARTUP-READING.59.1, Rust receiver guard under .59.2, Dart scoped target under .59.3.1 and Julia scoped target under .59.3.2. Lua and shared acceptance pending.
+tags: [rust, perl, dart, julia, actionir, regex, substitution, callbacks, receiver-mutation, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.20 at 14a66b821d3ebb64eb91781ebd44e0b80e1f2030 reads engine.rs 7879-9278 and records ten paired primary Rust/Perl Get controls, ten lowering/generated-source captures, and six exact callback descriptor controls. Ordinary bare-g substitutions agree. Quoted flags and callback contexts diverge; Rust accepts four active-receiver substitutions, while Perl emits unsupported-helper markers for those calls and for two unrelated scalar controls. Independent assertions pass after matching the actual Perl error type/stage fields."
 reverify:
   - "bash tools/project_data_run.sh prove -Iperl t/regex_substitution_statement.t t/actionir_method_regex_undef_required_capture.t t/multiline_helper_pattern_validation.t t/map_leaves_mutation_perl_contract.t"
   - "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract --test scalar_string_results --no-fail-fast -- regex_substitution named_target_regex_mutation_keeps_its_dedicated_overload receiver_mutation_final_write_guard_precedes_operand_effects receiver_write_spans_follow_the_executed_mutating_call --test-threads=1"
   - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/scalar_string_results_test.dart test/map_leaves_mutation_contract_test.dart test/recognition_transaction_contract_test.dart"
+  - "bash tools/run_julia_project_data.sh --project=julia --startup-file=no -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT = pwd(); include(\"julia/test/scalar_string_results_test.jl\"); include(\"julia/test/substring_optional_arguments_test.jl\"); include(\"julia/test/map_leaves_mutation_contract_test.jl\")'"
 ---
 
 # Perl repair in SESSION-STARTUP-READING.59.1
@@ -87,10 +88,22 @@ and unrelated callback writes through native, restored and generated plans.
 They also check pure slicing and the full Unicode call span on rejected final
 and nonfinal callback writes, with no operand diagnostics emitted.
 
-The same initial CLI probes showed that Julia, PUC Lua and LuaJIT reject the
-valid scoped scalar call and let a scoped receiver write complete. Julia
-`.59.3.2` and Lua `.59.3.3` own reproduction and repair. Their unscoped calls
-and pure character slicing passed the initial controls.
+# Julia repair in SESSION-STARTUP-READING.59.3.2
+
+The primary Julia CLI rejected `regex_subst(Top, text, /A/, "X", "g")`
+and returned the receiver unchanged after a callback attempted
+`substr(Top, tree, /A/, "X", g)`. The interpreter selected the initial
+rule name as the target and read the wrong operands. It now resolves the
+scalar name and operand offset together. It checks the active receiver against
+that binding before evaluating the pattern, flags or replacement.
+
+A flagged call at the end of a value block uses statement semantics. A pure
+character slice can still supply the final value. Focused native, generated
+and emitted checks cover scoped values. Native callback checks verify guard
+behavior, authored call spans and skipped operand effects.
+
+The initial PUC Lua and LuaJIT probes showed the scoped scalar failure and
+missed receiver guard. Lua `.59.3.3` owns that repair.
 
 # September intake
 

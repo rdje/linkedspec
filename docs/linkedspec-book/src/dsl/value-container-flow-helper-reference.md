@@ -1062,7 +1062,7 @@ Example:: I {
 }
 ```
 
-On Dart, both `regex_subst` and statement `substr` accept an initial rule name
+On Dart and Julia, both `regex_subst` and statement `substr` accept an initial rule name
 before the scalar binding. This parser returns `["YY", ["YY"], "bc"]` for `x`.
 The callback substitutes into the separate `text` binding and returns its updated
 value as the new leaf.
@@ -1082,12 +1082,16 @@ Example::
   /x/
 ```
 
-On Perl, Rust and Dart, targeting the active `tree` binding with either
+On Perl, Rust, Dart and Julia, targeting the active `tree` binding with either
 substitution spelling raises `receiver_mutation_reentrant` before evaluating
-the pattern, replacement or flags. The structured Rust and Dart errors include
+the pattern, replacement or flags. The structured Rust, Dart and Julia errors include
 the authored call location. A function parameter with the same name as the active
 receiver can still be updated because it is a separate binding. Perl records
 unsupported substitution forms in the descriptor's `unresolved_helpers`.
+
+In Julia, the guard also applies if a flagged substitution is the final call
+in the callback. A final pure slice such as `substr(value, 1, 2)` returns the
+slice for the new leaf.
 
 Example:
 

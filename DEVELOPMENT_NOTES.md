@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Resolve scoped substitution once in Julia
+
+The Julia dispatcher uses the selected scalar name and operand offset for
+the receiver guard and substitution. Flagged calls can take the statement path
+as the final expression of a callback. The scoped CLI probes and the focused
+scalar, generated and receiver suites verify the behavior.
+
 ## 2026-12-23 — Verify the fast-forward publication boundary
 
 The push reused the promoted exact-HEAD CI receipt. GitHub reported a

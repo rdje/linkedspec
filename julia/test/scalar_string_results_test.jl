@@ -97,4 +97,25 @@ end
     @testset "Dedicated named-target regex mutation" begin
         check_scalar_string_consumers(raw"""Top:: I { text="aba";substr(text,/a/,"x","g");other="aba";regex_subst(other,/a/,"y","");return([text,other]); }""", Any["xbx","yba"])
     end
+    @testset "Scoped regex substitution keeps pure slicing separate" begin
+        check_scalar_string_consumers(
+            raw"""
+            Top::
+              I {
+                text = "AA"
+                regex_subst(Top, text, /A/, "X", "g")
+                tree = ["leaf"]
+                tree.map_leaves!() {
+                  substr(Top, text, /X/, "Y", g)
+                  return(text)
+                }
+                sliced = ["abcd"]
+                sliced.map_leaves!() { substr(value, 1, 2) }
+                return([text, tree, sliced])
+              }
+              /x/
+            """,
+            Any["YY", Any["YY"], Any["bc"]],
+        )
+    end
 end

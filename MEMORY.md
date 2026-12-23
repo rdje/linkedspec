@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `a4eabffcd7eaaca8b9f7f4b48614ec8f59f483e0` — clean activation for REPO-HYGIENE.42.
-- latest_completed_leaf: `REPO-HYGIENE.42`, subject `REPO-HYGIENE.42: set the normal push cadence to 500 commits`.
-- active_work_unit: `REPO-HYGIENE.42` publication and cadence record complete.
+- activation_commit: `23eeda487b9da85a106ccb1dedbe5fe0d47d15d7` — clean activation for SESSION-STARTUP-READING.59.3.2.
+- latest_completed_leaf: `SESSION-STARTUP-READING.59.3.2`, subject `SESSION-STARTUP-READING.59.3.2: fix Julia scoped substitutions`.
+- active_work_unit: `SESSION-STARTUP-READING.59.3.2` Julia scoped substitution repair complete.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Resume scoped substitutions with Julia under SESSION-STARTUP-READING.59.3.2. Lua .59.3.3 follows.
+- next_action: Repair Lua scoped substitutions under SESSION-STARTUP-READING.59.3.3. Shared checks and teaching follow under .59.4.
 - in_flight_uncommitted: none.
 - publication: Verified fast-forward from `3e04f0830` to `a4eabffcd7eaaca8b9f7f4b48614ec8f59f483e0`. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

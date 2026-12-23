@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-23 — Fix scoped regex substitution in Julia
+
+The interpreter resolves the scalar target in scoped `substr` and
+`regex_subst` calls before evaluating operands. Guarded writes fail in
+final and nonfinal callback positions. Character slicing still returns a value.
+
 ## 2026-12-23 — Set the normal push cadence to 500 commits
 
 The canonical policy and book record the 500-commit threshold after the

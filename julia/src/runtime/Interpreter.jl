@@ -3848,6 +3848,7 @@ function _execute_runtime_value_statements!(
                 context,
                 rule_label,
                 current_edge,
+                _is_explicit_runtime_regex_substitution(expr),
             )))
         end
 
@@ -8560,6 +8561,23 @@ function _call_runtime_substr(values)
     return String(chars[start + 1:stop])
 end
 
+function _runtime_regex_substitution_target(args)
+    length(args) >= 3 || return nothing
+    if length(args) >= 5
+        scoped_target = _runtime_variable_name(args[2])
+        scoped_target !== nothing && return (name = scoped_target, index = 2)
+    end
+    target = _runtime_variable_name(args[1])
+    return target === nothing ? nothing : (name = target, index = 1)
+end
+
+function _is_explicit_runtime_regex_substitution(expr)
+    expr isa ActionCallExpr || return false
+    canonical_action_helper_name(expr.name) in ("substr", "regex_subst") || return false
+    args = ActionExpr[arg.value for arg in expr.args if arg isa ActionPositionalArgument]
+    return length(args) >= 4 && _runtime_regex_substitution_target(args) !== nothing
+end
+
 function _execute_runtime_regex_substitution_statement!(
     engine,
     helper_name,
@@ -8569,13 +8587,10 @@ function _execute_runtime_regex_substitution_statement!(
     rule_label,
     current_edge,
 )
-    if length(args) < 3
-        return false
-    end
-    target = _runtime_variable_name(args[1])
-    if target === nothing
-        return false
-    end
+    selection = _runtime_regex_substitution_target(args)
+    selection === nothing && return false
+    target = selection.name
+    target_index = selection.index
 
     _assert_runtime_receiver_mutation_writable!(
         engine,
@@ -8585,13 +8600,13 @@ function _execute_runtime_regex_substitution_statement!(
         call_span,
         rule_label,
     )
-    if length(args) < 4
+    if length(args) < target_index + 3
         return false
     end
 
     pattern_value = _evaluate_runtime_action_expr!(
         engine,
-        args[2],
+        args[target_index + 1],
         context,
         rule_label,
         current_edge,
@@ -8602,13 +8617,13 @@ function _execute_runtime_regex_substitution_statement!(
         return false
     end
     pattern_flags = pattern_value isa _RuntimeRegexValue ? pattern_value.flags : ""
-    explicit_flags = length(args) >= 4 ? _runtime_regex_substitution_flags!(
+    explicit_flags = _runtime_regex_substitution_flags!(
         engine,
-        args[4],
+        args[target_index + 3],
         context,
         rule_label,
         current_edge,
-    ) : ""
+    )
     flags = join(unique(collect(pattern_flags * explicit_flags)))
     regex = _runtime_compile_helper_regex(pattern, flags)
     if regex === nothing
@@ -8619,7 +8634,7 @@ function _execute_runtime_regex_substitution_statement!(
 
     replacement_value = _evaluate_runtime_action_expr!(
         engine,
-        args[3],
+        args[target_index + 2],
         context,
         rule_label,
         current_edge,

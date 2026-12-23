@@ -795,6 +795,27 @@ return(array(tree, result))
         @test pure_substr_statement.value == "a1"
     end
 
+    @testset "guards the scoped substitution target in final and nonfinal callback positions" begin
+        for spelling in ("regex_subst", "substr"), suffix in ("", "; return(value)")
+            attempt = spelling * raw"""(Top, tree, { say("pattern"); /a/ }, { say("replacement"); "b" }, { say("flags"); "g" })"""
+            action = "label = \"🙂\"; tree = [\"a\"]; tree.map_leaves!() { " *
+                     attempt * suffix * " }; return(tree)"
+            events = RuntimeDiagnosticOutputEvent[]
+            failure = _map_leaves_mutation_failure(
+                action;
+                diagnostic_output_sink = event -> push!(events, event),
+            )
+            diagnostic = to_json(failure.diagnostic)
+            @test diagnostic["code"] == "receiver_mutation_reentrant"
+            @test diagnostic["binding"] == "tree"
+            @test diagnostic["attempt"] == "helper:$spelling"
+            span = diagnostic["source_span"]
+            @test span["unit"] == "unicode_scalar"
+            @test _map_leaves_mutation_scalar_slice(action, span["start"], span["end"]) == attempt
+            @test isempty(events)
+        end
+    end
+
     @testset "array-end re-entry points to the executed receiver identifier" begin
         for (method, arguments) in (
             ("push_back", "2"),
