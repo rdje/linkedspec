@@ -105,7 +105,7 @@ docs/knowledge/recursive-source-observation-audit.md	TYPE-REFERENCE-BOOK.1.2.20.
 docs/knowledge/reference-scope-selected-owner.md	TYPE-REFERENCE-BOOK.1.2.23.3.74.4	9f45e1af52c5affe16f70b70e3012131abe194347b3dda6c54124dd29018ba9c
 docs/knowledge/referenced-intermediate-edge-ownership-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3e3c5de29df8a161df5982bb1cb6c7ee3a3c6cd376315cef0c723a7d9ef53e31
 docs/knowledge/referenced-intermediate-qualified-runtime-target.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	10c88baade89d49b2f5513aa0c7644dde6ecd0806bb4df635879834f44c2d6db
-docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md	SESSION-STARTUP-READING.59.3.2	6d685f66e5917b324ee43396eaecb9b815499001bfd85359abc6f158291160e0
+docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md	SESSION-STARTUP-READING.59.3.3	5eb5212f5dd1a0fbd0754500a9c66c1804b6d8cea4f1ba69eeb9f1a2f7f2f1dc
 docs/knowledge/repeated-and-falsey-group-acceptance.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bc965e157960453b887b2bc533b4baa0053156b9e2c2552fb8aca8d6b15738dd
 docs/knowledge/replacement-repair-engineering-history-capacity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	150150147f888200b5434b758e675aca17936831df77c930882436128cbd081b
 docs/knowledge/repo-generated-artifact-cleanup-boundary.md	REPO-HYGIENE.38	e1ec77b5950b7551dc273b91ff45bf5e4491d14588cb61a1100b0c6954e1411a

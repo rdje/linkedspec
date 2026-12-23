@@ -5157,13 +5157,20 @@ local function substitution_flag_text(engine, expr, ctx, accumulator, edge_state
   return scalar_string(value, true) or ""
 end
 
-local function execute_regex_substitution_statement(engine, expr, ctx, accumulator, edge_state)
+local function execute_regex_substitution_statement(engine, expr, ctx, accumulator, edge_state, require_flags)
   if expr.kind ~= "call" then return false end
   local name = action_contracts.canonical_action_helper_name(expr.name)
   if name ~= "substr" and name ~= "regex_subst" then return false end
   if not expr.args[1] then return false end
-  local target_expr = argument_expr(expr.args[1])
+  local target_index = 1
+  if #expr.args >= 5 and argument_expr(expr.args[2]).kind == "variable" then
+    target_index = 2
+  end
+  local target_expr = argument_expr(expr.args[target_index])
   if target_expr.kind ~= "variable" then return false end
+  local flags_index = target_index + 3
+  if require_flags and #expr.args < flags_index then return false end
+
   typed_source.receiver_mutation.reject_write(
     engine,
     ctx,
@@ -5171,9 +5178,9 @@ local function execute_regex_substitution_statement(engine, expr, ctx, accumulat
     "helper:" .. name,
     expr.source_span
   )
-  if #expr.args < 4 then return false end
+  if #expr.args < flags_index then return false end
 
-  local pattern_value = evaluate_expr(engine, argument_expr(expr.args[2]), ctx, accumulator, edge_state)
+  local pattern_value = evaluate_expr(engine, argument_expr(expr.args[target_index + 1]), ctx, accumulator, edge_state)
   local pattern
   local pattern_flags = ""
   if getmetatable(pattern_value) == HELPER_REGEX_MT then
@@ -5186,7 +5193,7 @@ local function execute_regex_substitution_statement(engine, expr, ctx, accumulat
 
   local explicit_flags = substitution_flag_text(
     engine,
-    argument_expr(expr.args[4]),
+    argument_expr(expr.args[flags_index]),
     ctx,
     accumulator,
     edge_state
@@ -5206,7 +5213,7 @@ local function execute_regex_substitution_statement(engine, expr, ctx, accumulat
 
   local replacement_value = evaluate_expr(
     engine,
-    argument_expr(expr.args[3]),
+    argument_expr(expr.args[target_index + 2]),
     ctx,
     accumulator,
     edge_state
@@ -5713,6 +5720,9 @@ evaluate_block_value = function(engine, block, ctx, accumulator, edge_state)
         return json.null
       end
       if is_last then
+        if execute_regex_substitution_statement(engine, statement.expr, ctx, accumulator, edge_state, true) then
+          return json.null
+        end
         return evaluate_expr(engine, statement.expr, ctx, accumulator, edge_state)
       end
       return execute_dropped_statement(engine, statement, ctx, accumulator, edge_state)

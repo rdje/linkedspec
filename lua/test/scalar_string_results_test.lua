@@ -34,4 +34,20 @@ check_consumers([=[Top:: I { raw=[trim(" a "),lowercase("AB"),uppercase("ab"),re
 check_consumers(fixture("scalar_string_result_receiver_values","spec"),fixture("scalar_string_result_receiver_values","json"))
 check_consumers([=[Top:: I { order="";source=substr({order=cat(order,"S");undef},{order=cat(order,"I");0},{order=cat(order,"L");1});start=substr("abc",undef);return([source,start,undef.substr(0),"abc".substr(undef),substr("abc",0,undef),order,substr("abc",1.5),substr("abc",-1,1),substr("abc",0,1.5),substr("abc",0,-1),substr("abc",true)]); }]=], '[null,null,null,null,null,"SIL","abc","a","","","bc"]')
 check_consumers([=[Top:: I { text="aba";substr(text,/a/,"x","g");other="aba";regex_subst(other,/a/,"y","");return([text,other]); }]=], '["xbx","yba"]')
+check_consumers([=[
+Top::
+  I {
+    text = "AA"
+    regex_subst(Top, text, /A/, "X", "g")
+    tree = ["leaf"]
+    tree.map_leaves!() {
+      substr(Top, text, /X/, "Y", g)
+      return(text)
+    }
+    sliced = ["abcd"]
+    sliced.map_leaves!() { substr(value, 1, 2) }
+    return([text, tree, sliced])
+  }
+  /x/
+]=], '["YY",["YY"],["bc"]]')
 io.stdout:write("scalar String identities results shapes slices and mutation checks passed\n")

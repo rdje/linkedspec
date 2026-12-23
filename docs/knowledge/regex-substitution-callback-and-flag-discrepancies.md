@@ -9,8 +9,8 @@ answers:
   - "where are callback substitution and flag-form repairs tracked"
   - "does an unsupported helper descriptor stop Perl execution"
 date: 2026-09-07
-status: Perl substitution repaired under SESSION-STARTUP-READING.59.1, Rust receiver guard under .59.2, Dart scoped target under .59.3.1 and Julia scoped target under .59.3.2. Lua and shared acceptance pending.
-tags: [rust, perl, dart, julia, actionir, regex, substitution, callbacks, receiver-mutation, diagnostics]
+status: Focused repairs complete for Perl, Rust, Dart, Julia and Lua through SESSION-STARTUP-READING.59.3.3. Shared acceptance pending under .59.4.
+tags: [rust, perl, dart, julia, lua, actionir, regex, substitution, callbacks, receiver-mutation, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.20 at 14a66b821d3ebb64eb91781ebd44e0b80e1f2030 reads engine.rs 7879-9278 and records ten paired primary Rust/Perl Get controls, ten lowering/generated-source captures, and six exact callback descriptor controls. Ordinary bare-g substitutions agree. Quoted flags and callback contexts diverge; Rust accepts four active-receiver substitutions, while Perl emits unsupported-helper markers for those calls and for two unrelated scalar controls. Independent assertions pass after matching the actual Perl error type/stage fields."
 reverify:
   - "bash tools/project_data_run.sh prove -Iperl t/regex_substitution_statement.t t/actionir_method_regex_undef_required_capture.t t/multiline_helper_pattern_validation.t t/map_leaves_mutation_perl_contract.t"
@@ -102,8 +102,22 @@ character slice can still supply the final value. Focused native, generated
 and emitted checks cover scoped values. Native callback checks verify guard
 behavior, authored call spans and skipped operand effects.
 
-The initial PUC Lua and LuaJIT probes showed the scoped scalar failure and
-missed receiver guard. Lua `.59.3.3` owns that repair.
+# Lua repair in SESSION-STARTUP-READING.59.3.3
+
+The PUC Lua and LuaJIT commands rejected the scoped scalar call and returned
+after an attempted write to the active receiver. The statement interpreter now
+selects the second binding for the scoped form and applies the receiver guard
+before evaluating the pattern, flags or replacement. The final callback
+position uses that same statement path for flagged substitutions.
+
+Both ABIs pass the primary CLI example and reject the scoped receiver write.
+Their native, generated and emitted checks verify scoped values and pure
+slices. The receiver suite checks both spellings in final and nonfinal positions
+with authored Unicode spans and zero operand diagnostics.
+Run `lua/test/scalar_string_results_test.lua`,
+`lua/test/substring_optional_arguments_test.lua` and
+`lua/test/map_leaves_mutation_contract_test.lua` through
+`tools/run_lua_project_data.sh` on each ABI.
 
 # September intake
 

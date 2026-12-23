@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair scoped substitution across the remaining backends.
+Complete shared verification for the scoped substitution repairs.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.59.3.2 resolves Julia scoped targets and rejects active receiver writes before operand effects.
+SESSION-STARTUP-READING.59.3.3 resolves Lua scoped targets and guards callback writes on both ABIs.
 
 ## Next Action
 
-Repair Lua scoped substitution under SESSION-STARTUP-READING.59.3.3.
+Resume shared substitution verification and teaching under SESSION-STARTUP-READING.59.4.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.59.3.3 — PUC Lua and LuaJIT pass the scoped checks.
 - SESSION-STARTUP-READING.59.3.2 — Julia passes scoped native, generated and emitted checks.
 - REPO-HYGIENE.42 — Remote SHA verified and 500-commit cadence recorded.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 — Historical source checks accept the reviewed successors.
@@ -29,7 +30,6 @@ Repair Lua scoped substitution under SESSION-STARTUP-READING.59.3.3.
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17 — mdBook chapter growth and provenance checks pass.
 - REPO-HYGIENE.40 — Verified disposal of idle compiler output and superseded renders.
 - REPO-HYGIENE.39 — Verified disposal of the completed substitution test logs.
-- SESSION-STARTUP-READING.59.2 — Rust binding guards, operand order, retry and pure slicing pass the focused checks.
 
 ## History
 

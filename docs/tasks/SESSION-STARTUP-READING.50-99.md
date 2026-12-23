@@ -862,16 +862,23 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: .59.4 and final push.
   Claim verification: none: Authored correctness regressions.
   Commit: `SESSION-STARTUP-READING.59.3.2: fix Julia scoped substitutions`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — CLI scalar call failed; receiver call returned.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter selected the scope as target.
-  - [x] **FIX** — Select the binding and offset together; guard final mutations.
-  - [x] **ADDRESSED (verified)** — CLI and 708 focused tests pass.
-  - [x] **NO REGRESSION** — Native, generated and emitted values, guards and slices pass.
-  - [x] **LOCKSTEP** — Book, Knowledge Map and task record agree.
+  Verification: CLI and 708 focused tests pass.
+  Exact checklist: `c2b07c41d:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .59.3.2.
 - ID: `SESSION-STARTUP-READING.59.3.3`
-  Status: `pending`
-  Goal: Repair scoped Lua substitution. Both ABIs reject the scalar case and admit the guarded callback.
+  Status: `done`
+  Goal: Resolve Lua scoped targets on both ABIs.
+  Verification tier: `focused`
+  Focused checks: Both CLIs, carriers, typed guards and slices.
+  Canonical trigger: .59.4 and final push.
+  Claim verification: none: Authored correctness regressions.
+  Commit: `SESSION-STARTUP-READING.59.3.3: fix Lua scoped substitutions`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both CLIs miss the scoped binding.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Lua dispatch targets the scope.
+  - [x] **FIX** — Select the target and guard flagged final calls.
+  - [x] **ADDRESSED (verified)** — Both ABIs pass focused CLI and carrier checks.
+  - [x] **NO REGRESSION** — Slices, Unicode spans and pre-effect refusal pass.
+  - [x] **LOCKSTEP** — Book, Knowledge Map and task record agree.
 - ID: `SESSION-STARTUP-READING.59.4`
   Status: `pending`
   Goal: Align substitution and receiver-write public teaching after repaired recurrence.

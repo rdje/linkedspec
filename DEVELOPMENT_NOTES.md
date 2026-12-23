@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Share Lua substitution dispatch across callback positions
+
+The Lua statement path selects the scoped binding and its operand offset before
+applying the existing receiver guard. Final calls require the flags operand to
+enter that path. Both ABIs pass the scoped CLI, carrier and receiver checks.
+
 ## 2026-12-23 — Resolve scoped substitution once in Julia
 
 The Julia dispatcher uses the selected scalar name and operand offset for

@@ -529,6 +529,29 @@ for _, row in ipairs(guarded_paths) do
   check_equal(#events, 0, row[2] .. " operands do not run")
 end
 
+for _, spelling in ipairs({ "regex_subst", "substr" }) do
+  for _, suffix in ipairs({ "", "; return(value)" }) do
+    local attempt = spelling ..
+      '(Top, tree, { say("pattern"); /a/ }, { say("replacement"); "b" }, { say("flags"); "g" })'
+    local action = 'label = "🙂"; tree = ["a"]; tree.map_leaves!() { ' ..
+      attempt .. suffix .. " }; return(tree)"
+    local events = {}
+    local failure = runtime_failure(action, {
+      diagnostic_sink = function(event) events[#events + 1] = event end,
+    })
+    if linkedspec.is_runtime_interpreter_error(failure) then
+      local diagnostic = interpreter.to_json(failure.diagnostic)
+      check_equal(diagnostic.code, "receiver_mutation_reentrant", spelling .. " scoped guard")
+      check_equal(diagnostic.binding, "tree", spelling .. " scoped binding")
+      check_equal(diagnostic.attempt, "helper:" .. spelling, spelling .. " scoped attempt")
+      local span = diagnostic.source_span
+      check_equal(span.unit, "unicode_scalar", spelling .. " scoped span unit")
+      check_equal(scalar_slice(action, span.start, span["end"]), attempt, spelling .. " scoped call span")
+    end
+    check_equal(#events, 0, spelling .. " scoped operands do not run")
+  end
+end
+
 do
   local events = {}
   local failure = runtime_failure(
