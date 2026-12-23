@@ -60,3 +60,8 @@ Task `.45.3.6.2` moves the qualified Perl source-anchor captures and derived
 analysis to the same ignored mirror. The final historical reader still runs
 its original controls with the local copies. The authored specimens and
 archive inputs remain available at the same source boundaries.
+
+Task `.45.3.6.3` moves the six-source staged patch to the ignored mirror.
+Its original activation is outside current branch history. The local archive
+retains the two exact draft preimages needed to replay on a reachable parent.
+The checkpoint `REVIEW.md` records the reader and restoration commands.

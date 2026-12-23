@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-23 — Move the staged recovery patch to ignored storage
+
+The six-source checkpoint replays the generated patch in an isolated index
+using a reachable parent and preserved draft inputs.
+
 ## 2026-12-23 — Move qualified Perl capture output to ignored storage
 
 The historical source-anchor reader uses verified local command channels and

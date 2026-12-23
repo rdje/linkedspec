@@ -951,6 +951,12 @@ The historical Perl root-source reader also uses ignored capture output.
 Its checkpoint review identifies the original Git revision needed to restore
 any missing local channel. Authored specimens stay in the repository.
 
+The six-source checkpoint also keeps its staged recovery patch and two exact
+draft inputs in the ignored mirror. Its historical review command checks the
+patch and replays it in a temporary Git index using a reachable parent.
+See `docs/checkpoints/task-capacity-six-2026-11-17/REVIEW.md` for restoration
+commands and the required draft inputs.
+
 When a historical claim needs equivalent sources from a different commit,
 verify the file modes, blob IDs and native claim check before changing its
 source revision.

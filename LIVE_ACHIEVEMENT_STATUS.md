@@ -6,14 +6,15 @@ Retire verified generated output from the tracked tree before the requested publ
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2 moves the qualified Perl capture outputs to ignored storage.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.3 moves the staged recovery patch to ignored storage and verifies replay.
 
 ## Next Action
 
-Review the staged patch and compiler artifacts under TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.3–.4. Repair the verifier bindings under .45.3.9 before canonical CI and the approved push.
+Review the compiler capture under TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4. Repair the verifier bindings under .45.3.9 before canonical CI and the approved push.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.3 — The staged patch replays with two preserved draft inputs in a private index.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2 — The historical Perl reader passes with local capture output.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1 — Monitor seed artifacts are local and the sealed inverse passes.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8 — Verified packet restoration and historical readers with generated output outside tracking.
@@ -29,7 +30,6 @@ Review the staged patch and compiler artifacts under TYPE-REFERENCE-BOOK.1.2.23.
 - REPO-HYGIENE.38 — Safe artifact cleanup and a successful cold offline Rust CLI rebuild.
 - SESSION-STARTUP-READING.58.3 — Receiver write guard repairs close with the mutation and CLI matrices.
 - SESSION-STARTUP-READING.58.2.8.5 — Emitted parser errors retain the authored receiver diagnostic.
-- SESSION-STARTUP-READING.58.2.8.4 — Rust codeblock copies retain their defining source and span.
 
 ## History
 

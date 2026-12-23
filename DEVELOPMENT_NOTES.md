@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Replay a staged draft from a reachable parent
+
+The original patch predated the reachable landing parent. Only the two
+named draft preimages differ among touched paths. Isolated replay verifies
+the recorded patch digest and exact result blob IDs, rejects modified inputs,
+and leaves the live index untouched.
+
 ## 2026-12-23 — Preserve the Perl source-anchor reader after untracking captures
 
 The qualified command captures and derived analysis now live in ignored project

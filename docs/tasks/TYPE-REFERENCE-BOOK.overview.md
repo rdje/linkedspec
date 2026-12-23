@@ -4000,11 +4000,14 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Verification: Exact index copies, final historical reviewer and forced-add refusals.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.3`
-  Status: `pending`
-  Priority: P1 after3.6.2; before history repair/features.
-  Goal: Classify task-capacity-six-2026-11-17/channel-staged-before.patch.gz17197892 bytes, preserving any unique authored preimage represented by the captured patch.
-  Acceptance: Review normalize_channel.py51 and actual readers/source references; retain required authored inputs before considering any generated patch removal. Verify reconstruction or disclose unavailable replay.
-  Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/REVIEW.md; captured patch is unclassified input until this review.
+  Status: `done`
+  Goal: Move the generated staged patch to ignored storage with the two exact draft preimages needed for replay.
+  Scope: `docs/checkpoints/task-capacity-six-2026-11-17/REVIEW.md`.
+  Verification tier: `focused`
+  Focused checks: Copy/index identity, isolated historical replay and forced-add refusal.
+  Canonical trigger: Exact-HEAD push.
+  Claim verification: none: Exact preservation and historical reader correctness.
+  Verification: Replay from a reachable parent and wrong-input controls pass.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4`
   Status: `pending`

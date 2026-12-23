@@ -104,3 +104,35 @@ recovery verifies the original archive body and rejects two body/identity
 corruptions. Six-source data result fields remain exactly unchanged. This
 is representation repair, not a global artifact-retention review or native
 input-origin closeout. Normal hooks must pass on the final restaged candidate.
+
+## Local staged recovery patch
+
+The generated staged diff now lives in
+`.linkedspec-data/historical-artifacts/docs/checkpoints/task-capacity-six-2026-11-17/channel-staged-before.patch.gz`.
+The original activation `b22c39a0620024b49561a883de44048bf8afc310` is no longer
+reachable from the current branch. Its draft `KNOWLEDGE_MAP.md` and `MEMORY.md`
+preimages are retained in the mirror's `staged-before-preimages/` directory.
+The reviewer checks those two inputs, the captured patch digest, and the blob
+IDs resulting from applying it to the private index of reachable parent
+`d0465873b761dbaa1412fcfb5355d79b662435ee^1`. The real index, checkout and Git
+object store are used read-only during this check.
+
+```bash
+bash tools/run_python_project_data.sh docs/checkpoints/task-capacity-six-2026-11-17/review_staged_patch.py
+```
+
+To restore the compressed patch in a checkout with the historical commit:
+
+```bash
+packet=docs/checkpoints/task-capacity-six-2026-11-17
+mirror=".linkedspec-data/historical-artifacts/$packet"
+source="d0465873b761dbaa1412fcfb5355d79b662435ee:$packet/channel-staged-before.patch.gz"
+git cat-file -e "$source" && mkdir -p "$mirror" &&
+  (set -o noclobber
+   git cat-file blob "$source" > "$mirror/channel-staged-before.patch.gz")
+```
+
+A checkout without the original activation needs the two exact draft preimages
+from the local archive as well. If the original activation is present, extract
+them with `git show b22c39a0620024b49561a883de44048bf8afc310:<filename>`.
+The reader rejects a changed patch or preimage.
