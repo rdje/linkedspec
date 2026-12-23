@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Preserve the Perl source-anchor reader after untracking captures
+
+The qualified command captures and derived analysis now live in ignored project
+data. The final reader restores the identity of its archived source from Git
+and observes the same source anchors and rejection controls through local inputs.
+
 ## 2026-12-23 — Preserve the local monitor seed inverse
 
 The generated manifest matches Git and every payload part matches the recorded

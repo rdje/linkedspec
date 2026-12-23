@@ -947,6 +947,10 @@ the recorded digest:
 bash tools/run_python_project_data.sh docs/checkpoints/monitor-cohort-seed45-2026-11-18/review_local.py
 ```
 
+The historical Perl root-source reader also uses ignored capture output.
+Its checkpoint review identifies the original Git revision needed to restore
+any missing local channel. Authored specimens stay in the repository.
+
 When a historical claim needs equivalent sources from a different commit,
 verify the file modes, blob IDs and native claim check before changing its
 source revision.

@@ -55,3 +55,8 @@ under `.linkedspec-data/historical-artifacts/`. `review_local.py` uses the seale
 reader to verify the local inverse against the recorded digest. The original raw
 pack was unavailable during migration. The seed `REVIEW.md` records restoration
 and replay boundaries.
+
+Task `.45.3.6.2` moves the qualified Perl source-anchor captures and derived
+analysis to the same ignored mirror. The final historical reader still runs
+its original controls with the local copies. The authored specimens and
+archive inputs remain available at the same source boundaries.

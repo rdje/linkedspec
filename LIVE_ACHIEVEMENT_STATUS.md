@@ -6,14 +6,15 @@ Retire verified generated output from the tracked tree before the requested publ
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1 moves the monitor seed manifest and payloads to ignored storage.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2 moves the qualified Perl capture outputs to ignored storage.
 
 ## Next Action
 
-Review the remaining Perl capture, staged patch and compiler artifacts under TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2–.4. Repair the verifier bindings under .45.3.9 before canonical CI and the approved push.
+Review the staged patch and compiler artifacts under TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.3–.4. Repair the verifier bindings under .45.3.9 before canonical CI and the approved push.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2 — The historical Perl reader passes with local capture output.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1 — Monitor seed artifacts are local and the sealed inverse passes.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8 — Verified packet restoration and historical readers with generated output outside tracking.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7 — Six historical publication outputs moved to verified ignored storage.
@@ -29,7 +30,6 @@ Review the remaining Perl capture, staged patch and compiler artifacts under TYP
 - SESSION-STARTUP-READING.58.3 — Receiver write guard repairs close with the mutation and CLI matrices.
 - SESSION-STARTUP-READING.58.2.8.5 — Emitted parser errors retain the authored receiver diagnostic.
 - SESSION-STARTUP-READING.58.2.8.4 — Rust codeblock copies retain their defining source and span.
-- SESSION-STARTUP-READING.58.2.8.3 — Lua codeblock copies retain their defining source and span.
 
 ## History
 

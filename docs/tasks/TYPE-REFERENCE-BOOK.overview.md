@@ -3989,11 +3989,15 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Verification: `git ls-files`, exact copies, sealed inverse and forced-add refusal pass.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2`
-  Status: `pending`
+  Status: `done`
   Priority: P1 after3.6.1; before history repair/features.
-  Goal: Classify perl-root-source-anchors-2026-11-18 command-channel outputs, beginning with qualified-corpus-stdout.gz21968703 bytes; preserve all authored/unique inputs and historical consumer contracts.
-  Acceptance: Review capture_qualified.py45–51 and review_qualified.py48; prove source input preservation and regeneration/availability before a bounded tracking repair. No extension-based removal.
-  Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/REVIEW.md; parent3.6 remains open.
+  Goal: Move verified Perl capture channels and derived analysis, preserving authored specimens and the final reviewer.
+  Verification tier: `focused`
+  Focused checks: Producer and archive identity, copy/index proof, final reader and forced-add refusal.
+  Canonical trigger: Exact-HEAD push.
+  Claim verification: none: Exact preservation and historical reader correctness.
+  Scope: `docs/checkpoints/perl-root-source-anchors-2026-11-18/REVIEW.md`.
+  Verification: Exact index copies, final historical reviewer and forced-add refusals.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.3`
   Status: `pending`

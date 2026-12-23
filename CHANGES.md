@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-23 — Move qualified Perl capture output to ignored storage
+
+The historical source-anchor reader uses verified local command channels and
+derived analysis. Its authored specimens and input archives stay available.
+
 ## 2026-12-23 — Move monitor seed data to ignored storage
 
 The generated manifest and payloads now live in local project data. The

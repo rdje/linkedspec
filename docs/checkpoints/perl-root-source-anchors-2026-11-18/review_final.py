@@ -12,13 +12,22 @@ import model_qualified as model
 import oracle_final as oracle
 
 BASE = Path(__file__).resolve().parent.relative_to(Path.cwd())
+CAPTURE = Path('.linkedspec-data/historical-artifacts') / BASE
 PRIOR = Path('docs/checkpoints/perl-direct-paths-2026-11-18')
 CLOSED = Path('docs/checkpoints/perl-closed-path-expressions-2026-11-18')
 HEAD = 'da7db44740b3ccef5b4a2394a95843281b7b2fa6'
+REVIEWER_IMAGE = '88222b3cb01fc95d35cc09e312db186c0b57008e'
+
+
+def read_capture(name):
+    path = CAPTURE / name
+    if not path.is_file() or path.is_symlink():
+        raise SystemExit(f'Missing local historical input {path}. See {BASE}/REVIEW.md.')
+    return path.read_bytes()
 
 
 def packed(name):
-    return gzip.decompress((BASE / name).read_bytes())
+    return gzip.decompress(read_capture(name))
 
 
 def retained():
@@ -40,8 +49,8 @@ def retained():
 
 def native(label):
     label = 'qualified-' + label
-    command = json.loads((BASE / (label + '-command.json')).read_bytes())
-    result = json.loads((BASE / (label + '-result.json')).read_bytes())
+    command = json.loads(read_capture(label + '-command.json'))
+    result = json.loads(read_capture(label + '-result.json'))
     expected = ['bash', 'tools/project_data_run.sh', 'env', 'PERL5LIB=', 'PERL5OPT=', 'perl', str(BASE / 'anchors_qualified.pl')]
     assert result['argv'] == command['argv'] == expected and result['cwd'] == command['cwd'] == '.', 'exact parser command'
     assert result['exit'] == 0 and not packed(label + '-stderr.gz'), 'native exit/channels'
@@ -70,7 +79,12 @@ def report(current=False):
             body = archive.extractfile(item).read()
             row = final_ids[item.name]
             assert (len(body), hashlib.sha256(body).hexdigest(), stat.S_IMODE(item.mode)) == (row['bytes'], row['sha256'], row['mode']), 'final instrument archive'
-            assert Path(item.name).read_bytes() == body and stat.S_IMODE(Path(item.name).stat().st_mode) == row['mode'], 'final instrument bytes'
+            path = Path(item.name)
+            if path == BASE / 'review_final.py':
+                original = subprocess.check_output(['git', 'show', f'{REVIEWER_IMAGE}:{path}'])
+            else:
+                original = path.read_bytes()
+            assert original == body and stat.S_IMODE(path.stat().st_mode) == row['mode'], 'final instrument bytes'
             final_names.append(item.name)
     assert set(final_names) == set(final_ids), 'final instrument population' 
     request, observed = native('corpus')

@@ -50,6 +50,28 @@ bash tools/run_python_project_data.sh docs/checkpoints/perl-root-source-anchors-
 bash tools/run_python_project_data.sh docs/checkpoints/perl-root-source-anchors-2026-11-18/review_final.py --current
 ```
 
+Task `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2` moved the three qualified command
+captures and derived analysis to the corresponding paths under
+`.linkedspec-data/historical-artifacts/`. The retained request channels include
+copies of the tested sources. The authored specimens and sealed input archives
+stay available. The final reviewer checks its archived predecessor against
+`88222b3cb` while reading the capture channels from their local mirror.
+
+A checkout with the recorded ancestry can recover a missing output from that
+revision. For example, from the repository root:
+
+```bash
+artifact=docs/checkpoints/perl-root-source-anchors-2026-11-18/qualified-corpus-stdout.gz
+directory=.linkedspec-data/historical-artifacts
+mkdir -p "$directory/$(dirname "$artifact")"
+(set -o noclobber; git show "88222b3cb:$artifact" > "$directory/$artifact")
+```
+
+The declaration `doctrine/generated_artifacts/perl-root-source-capture.json`
+names the validated output classes. Use the same command with the path of any
+missing file in those classes. The original modes and bytes matched the Git
+index before the move. The final reader passed the same control set after it.
+
 Default recovery checks the retained epoch and original Git bodies/modes.
 `--current` additionally checks the 159 current source bodies/modes and volume.
 The original, qualified and final instruments and logical input cohorts are

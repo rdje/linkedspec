@@ -46,6 +46,12 @@ docs/checkpoints/**/__pycache__/
 /docs/checkpoints/monitor-cohort-seed45-2026-11-18/**/*.gz
 /docs/checkpoints/monitor-cohort-seed45-2026-11-18/**/*.part
 /docs/checkpoints/monitor-cohort-seed45-2026-11-18/manifest.json
+/docs/checkpoints/perl-root-source-anchors-2026-11-18/qualified-*-command.json
+/docs/checkpoints/perl-root-source-anchors-2026-11-18/qualified-*-result.json
+/docs/checkpoints/perl-root-source-anchors-2026-11-18/qualified-*-stdin.gz
+/docs/checkpoints/perl-root-source-anchors-2026-11-18/qualified-*-stdout.gz
+/docs/checkpoints/perl-root-source-anchors-2026-11-18/qualified-*-stderr.gz
+/docs/checkpoints/perl-root-source-anchors-2026-11-18/qualified-analysis.json.gz
 /docs/checkpoints/current-monitor-recovery45-2026-11-18/**
 !/docs/checkpoints/current-monitor-recovery45-2026-11-18/**/
 !/docs/checkpoints/current-monitor-recovery45-2026-11-18/PLAN.md
