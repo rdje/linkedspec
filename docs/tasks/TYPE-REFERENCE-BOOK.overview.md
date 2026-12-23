@@ -4010,11 +4010,21 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/REVIEW.md; prior telemetry migration does not classify this binary capture.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5`
-  Status: `pending`
+  Status: `active`
   Priority: P1 after selected producer classifications; mandatory before unpublished repair/publication.
   Goal: Resolve actual executable claim/CI/epoch/MEM source preimage contracts from the refreshed literal intake; preserve every required authored input through history repair.
   Acceptance: Review consumers rather than treating40-hex matches as dependencies. Distinguish required source objects, dated observations, derived metadata and unavailable output replay. Verify retained authored identities/fresh-clone recovery without keeping generated artifact-bearing trees; extend safe source migration before any rewrite.
   Scope: Parent3.6/45.3 source-reference boundary; source/CI stages include809ce9e,1c8a642,457a1a6,fa808b5,ba54913 and later focused heads. Refresh new references introduced after frozen253adfb.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1`
+  Status: `done`
+  Goal: Bind three historical claims to identical published inputs.
+  Verification tier: `focused`
+  Focused checks: Native claim reader, Git blob and mode comparisons, wrong-source refusal.
+  Canonical trigger: Exact-HEAD push.
+  Claim verification: none: Exact source identity preservation.
+  Scope: `docs/checkpoints/generated-candidate-inventory-2026-11-19/SOURCE-REFERENCES.md`.
+  Verification: Claim reader and wrong-revision controls pass.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.4`
   Status: `pending`

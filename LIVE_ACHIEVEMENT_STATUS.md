@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair tracked runtime and validation defects.
+Prepare the requested publication by clearing generated output from the outgoing range.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.59.3.1 restores Dart scoped substitution and guards the active callback receiver.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1 preserves historical claim inputs at the published base.
 
 ## Next Action
 
-Clear the unpublished artifact blocker under TYPE-REFERENCE-BOOK.1.2.23.4.45.3 for the requested push. Julia and Lua follow under SESSION-STARTUP-READING.59.3.
+Preserve the remaining source references and classify the first outgoing proof packet under TYPE-REFERENCE-BOOK.1.2.23.4.45.3. Julia and Lua follow under SESSION-STARTUP-READING.59.3.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1 — Historical claims verify from identical published inputs.
 - SESSION-STARTUP-READING.59.3.1 — Dart scoped substitution passes focused native, restored and generated checks.
 - REPO-HYGIENE.41 — Verified post-CI cleanup and locked offline Cargo resolution.
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17 — mdBook chapter growth and provenance checks pass.
@@ -29,7 +30,6 @@ Clear the unpublished artifact blocker under TYPE-REFERENCE-BOOK.1.2.23.4.45.3 f
 - SESSION-STARTUP-READING.58.2.8.2 — Julia codeblock receiver diagnostics point to their actual definition.
 - SESSION-STARTUP-READING.58.2.8.1 — Dart codeblock receiver diagnostics point to their actual definition.
 - SESSION-STARTUP-READING.58.2.10 — Dart and Julia conditional spans retain physical source and dotted fallbacks.
-- SESSION-STARTUP-READING.58.2.9 — Plain Dart and Julia lifecycle spans count authored whitespace.
 
 ## History
 

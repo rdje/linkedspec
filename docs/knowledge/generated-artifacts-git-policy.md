@@ -39,3 +39,10 @@ Owned source declaration shards extend the unchanged base. Real force-add and
 weaker-worktree controls pass; see [[generated-artifact-indexed-declarations]].
 Old unpublished blobs remain until the separately scheduled source-reference
 repair; this is not a claim that every checkpoint or Git history is clean.
+
+The first outgoing commit after `3e04f083`, `a9e2799c5`, includes generated CI
+logs and recovery archives. The block applies to any descendant's push. The
+first claim repair binds three historical records to identical modes and blobs
+already available from `3e04f083`. Other outgoing source references and artifact
+classification stay with `.45.3.6.5` and its parent. See
+`docs/checkpoints/generated-candidate-inventory-2026-11-19/SOURCE-REFERENCES.md`.

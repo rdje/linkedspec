@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `30afe23f599fe92c50c11d7e90268df90a3e6241` — clean activation for SESSION-STARTUP-READING.59.3.1.
-- latest_completed_leaf: `SESSION-STARTUP-READING.59.3.1`, subject `SESSION-STARTUP-READING.59.3.1: fix Dart scoped substitutions`.
-- active_work_unit: `SESSION-STARTUP-READING.59.3.1` Dart scoped substitution complete; no open edits.
+- activation_commit: `73dcfea0d4805a2aefefb5f00cbf4cf0701fe28b` — clean activation for TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1.
+- latest_completed_leaf: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1`, subject `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1: bind claims to published sources`.
+- active_work_unit: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1` claim source rebind complete.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Prepare requested publication under TYPE-REFERENCE-BOOK.1.2.23.4.45.3 and .30. Verify the outgoing-artifact blocker first. Julia .59.3.2 and Lua .59.3.3 follow.
+- next_action: Continue TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5 with remaining outgoing source identities. Classify and remove generated outputs under .45.3 before the requested publication; Julia .59.3.2 and Lua .59.3.3 follow.
 - in_flight_uncommitted: none.
 - publication: Director 2026-12-23 requests the earliest eligible push, then a 500-commit cadence. Fresh origin/main is `3e04f0830`; first outgoing commit `a9e2799c5` carries generated CI logs. Clear unpublished outputs before transfer and run exact-HEAD canonical CI.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

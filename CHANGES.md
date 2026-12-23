@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-23 — Preserve published sources for historical claims
+
+Three historical claim records now verify their inputs at the published base.
+Every declared source has the same Git blob and file mode as before.
+
 ## 2026-12-23 — Resolve scoped substitution targets in Dart
 
 Both statement spellings update the named scalar. A scoped call that targets an

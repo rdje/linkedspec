@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Verify published claim input identities
+
+The first outgoing commit contains generated CI outputs. Three historical
+claims can use the published base for their existing input hashes. Git supplied
+identical regular-file modes and blob IDs for every selected path. The claim
+reader accepted the published source and rejected the root-commit control.
+Three product claims and the artifact CI stage still need source migration.
+
 ## 2026-12-23 — Share Dart substitution target and statement resolution
 
 Scoped Dart calls resolve the binding after the rule label. Flagged calls keep
