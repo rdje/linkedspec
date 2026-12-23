@@ -4010,11 +4010,14 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Verification: Replay from a reachable parent and wrong-input controls pass.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4`
-  Status: `pending`
-  Priority: P1 after3.6.3; before history repair/features.
-  Goal: Classify compiler-cache-cleanup45-2026-11-18/actual-test-executable.gz14219814 bytes and affected historical consumers.
-  Acceptance: Review cleanup.py282/review.py142 and published build/test contracts; retain source/dependencies/recipes, verify regeneration/availability, and assign a bounded output tracking repair. No submodule implementation inspection.
-  Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/REVIEW.md; prior telemetry migration does not classify this binary capture.
+  Status: `done`
+  Goal: Move the generated Rust test executable capture to ignored storage.
+  Scope: `docs/checkpoints/compiler-cache-cleanup45-2026-11-18/REVIEW.md`.
+  Verification tier: `focused`
+  Focused checks: Copy/index identity, historical reader, Cargo target and forced-add refusal.
+  Canonical trigger: Exact-HEAD push.
+  Claim verification: none: Exact preservation and historical reader correctness.
+  Verification: Historical replay, altered capture/forced-add refusals and locked offline Rust target pass.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5`
   Status: `active`

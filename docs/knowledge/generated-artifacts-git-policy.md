@@ -65,3 +65,7 @@ Task `.45.3.6.3` moves the six-source staged patch to the ignored mirror.
 Its original activation is outside current branch history. The local archive
 retains the two exact draft preimages needed to replay on a reachable parent.
 The checkpoint `REVIEW.md` records the reader and restoration commands.
+
+Task `.45.3.6.4` moves the compiler-cache checkpoint's Rust test executable
+capture to ignored storage. The historical reader verifies it as data. Its
+`REVIEW.md` records the Git restoration and current Cargo test recipe.

@@ -10,6 +10,7 @@ import struct
 import tarfile
 
 BASE = Path(__file__).resolve().parent.relative_to(Path.cwd())
+EXECUTABLE_CAPTURE = Path('.linkedspec-data/historical-artifacts') / BASE / 'actual-test-executable.gz'
 
 
 def load(name):
@@ -139,7 +140,8 @@ def report(current=False):
     result, command = load('rust-result.json'), load('rust-command.json')
     assert result['argv'] == command['argv'] and result['exit'] == 0
     assert b'6 passed; 0 failed' in gzip.decompress((BASE / 'rust-stdout.gz').read_bytes()), 'actual Rust6 output'
-    executable = gzip.decompress((BASE / 'actual-test-executable.gz').read_bytes())
+    with gzip.open(EXECUTABLE_CAPTURE, 'rb') as capture:
+        executable = capture.read()
     row = load('rust-proof.json')['executable']
     assert (len(executable), hashlib.sha256(executable).hexdigest()) == (row['bytes'], row['sha256']), 'actual test executable identity'
     controls = []

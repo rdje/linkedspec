@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Separate the compiler test capture from its source
+
+The historical reader verifies the decompressed executable identity from
+the ignored mirror. Its original Git blob and the locked offline Cargo
+target serve exact historical restoration and current regeneration.
+
 ## 2026-12-23 — Replay a staged draft from a reachable parent
 
 The original patch predated the reachable landing parent. Only the two

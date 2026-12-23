@@ -66,6 +66,27 @@ compares the dated remaining namespace. Later compiler work can legitimately mak
 that optional comparison stale. Never replay preparation, capture, phase or
 publication writers.
 
+The historical reader verifies the uncompressed size and digest of the Rust
+test executable from the ignored archive. Restore the exact captured bytes from
+the original Git revision if the local copy is missing:
+
+```bash
+packet=docs/checkpoints/compiler-cache-cleanup45-2026-11-18
+mirror=".linkedspec-data/historical-artifacts/$packet"
+source="05a17b159fa3bd7a506c53d83bdf7e2523310e2e:$packet/actual-test-executable.gz"
+git cat-file -e "$source" && mkdir -p "$mirror" &&
+  (set -o noclobber
+   git cat-file blob "$source" > "$mirror/actual-test-executable.gz")
+```
+
+For a current build and run, use Cargo's regular test entrypoint. This command
+produces the current target in project-local storage. The historical verifier
+uses the captured executable as data.
+
+```bash
+CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -p linkedspec-runtime --test rule_call_result_selection
+```
+
 Actual owned instruments and logical inputs are retained before their respective
 phase uses. Full external toolchain/library/native/cache/OS, per-read/physical/
 outer-first-use/source-origin custody remains4.2/SESSION5. Unrelated process

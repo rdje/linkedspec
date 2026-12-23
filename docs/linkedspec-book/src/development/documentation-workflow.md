@@ -957,6 +957,11 @@ patch and replays it in a temporary Git index using a reachable parent.
 See `docs/checkpoints/task-capacity-six-2026-11-17/REVIEW.md` for restoration
 commands and the required draft inputs.
 
+The compiler-cache checkpoint keeps its captured Rust test executable in the
+same ignored mirror. The historical reader checks the archived bytes.
+`docs/checkpoints/compiler-cache-cleanup45-2026-11-18/REVIEW.md` lists the exact
+Git restoration and the ordinary Cargo test command for a current build.
+
 When a historical claim needs equivalent sources from a different commit,
 verify the file modes, blob IDs and native claim check before changing its
 source revision.
