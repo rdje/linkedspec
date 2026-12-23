@@ -2,33 +2,35 @@
 
 ## Local historical files
 
-Task `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7` moved the five `events/ci-*`
-records and `publication-before.tar.gz` to the same repository-relative paths
-under `.linkedspec-data/historical-artifacts/`. The tracked
+Tasks `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7` and `.45.3.8` moved the packet's
+generated command receipts, transcripts, indexes and archives to the same
+repository-relative paths under `.linkedspec-data/historical-artifacts/`. The tracked
 [`publish_outcome.py`](publish_outcome.py) preserves the archive's unique
 authored publisher verbatim. It remains a dated recipe. The other three
 archive members match their files in published commit `3e04f0830`.
 
 `review.py` and `review_links.py` use the local copies. A clone with the
-recorded ancestry can restore a missing copy directly from `a9e2799c5`.
-For example, from the repository root:
+recorded ancestry can restore missing copies directly from `a9e2799c5`.
+From the repository root, run:
 
 ```bash
-artifact=docs/checkpoints/publication-outcome-2026-11-17/events/ci-stdout.log.gz
-local_dir=.linkedspec-data/historical-artifacts
-mkdir -p "$local_dir/$(dirname "$artifact")"
-git show "a9e2799c5:$artifact" > "$local_dir/$artifact"
-chmod 644 "$local_dir/$artifact"
+bash tools/run_python_project_data.sh docs/checkpoints/publication-outcome-2026-11-17/packet_artifacts.py
 bash tools/run_python_project_data.sh docs/checkpoints/publication-outcome-2026-11-17/review.py
+bash tools/run_python_project_data.sh docs/checkpoints/publication-outcome-2026-11-17/review_links.py
 ```
 
-The declaration `doctrine/generated_artifacts/publication-outcome-ci.json`
-lists the six paths. The original modes and bytes were checked against the
-real index before untracking. Both historical readers passed their eight
-combined rejection controls after the move. The index guard rejected a forced
-addition of each of the six paths in an isolated index. If the original commit
-or local copies are unavailable, the affected historical replay needs those
-inputs restored.
+The restorer verifies existing copies and reports a mismatch before replacing
+an existing file. Before untracking, the copied files were checked against the
+real index. The archive review matched authored script and source members to
+tracked files or preserved Git revisions. The captured commit brief matches
+the published message with trailing newlines removed. Captured command records
+match their verified local equivalents.
+
+Both historical readers passed their eight combined rejection controls after
+the move. The index guard rejected actual forced additions across the seven
+file types declared in `doctrine/generated_artifacts/publication-outcome-ci.json`.
+If the capture commit and local copies are both unavailable, historical replay
+requires recovery of the original inputs.
 
 ## Recorded publication
 

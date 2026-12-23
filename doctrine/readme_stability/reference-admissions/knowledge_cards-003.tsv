@@ -21,7 +21,7 @@ docs/knowledge/general-staged-ast-current-boundary.md	TYPE-REFERENCE-BOOK.1.2.20
 docs/knowledge/general-staged-ast-enrichment-neutral-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bf842211b5ee2994c5836d9bb741adbb57215e80e8da5b51cd9188ae363aefaa
 docs/knowledge/general-staged-ast-enrichment-recomposition.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a17f5f7f51195960e86473227a71251d8a6de246704141c2e12f286738afc553
 docs/knowledge/generated-artifact-indexed-declarations.md	TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5	7f31798bcbb07dde1849fca2eb9c6a97c09531e40fb0250f31a1942f76cb9990
-docs/knowledge/generated-artifacts-git-policy.md	TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7	0e08962269690d2238a40354787cb41c60125871428f4e60070befb988e4ded2
+docs/knowledge/generated-artifacts-git-policy.md	TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8	691c2ada8eeb37f27bb38daae93e5553274c85fe8389968e1672beb0706b6419
 docs/knowledge/generated-source-contract-v1.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cbdba9150c9d8879467794b29cbd365a4c528d8bc17e0dfa16a2793748ef02f8
 docs/knowledge/generated-source-parity-audit.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c3c2888677c1d0ea557319353e3539b5412327fcacfea91bb5e3b93e9d79e4de
 docs/knowledge/generated-source-perl-rust-baseline-admitted.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	127f55bdc3c242ace50d462edbcec89410b674ebacd1b52f59b13c258f7cf2df

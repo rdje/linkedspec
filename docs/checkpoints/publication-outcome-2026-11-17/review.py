@@ -6,22 +6,18 @@ from pathlib import Path
 import subprocess
 import tarfile
 
-BASE = Path(__file__).resolve().parent
-REPO = BASE.parents[2]
-LOCAL = REPO / '.linkedspec-data' / 'historical-artifacts' / BASE.relative_to(REPO)
+from packet_artifacts import BASE, artifact_path
+
 HEAD = '3e04f0830abb0338542027d7bf2d2634c34596e7'
 OLD = '4683555ec51f04b8977812ce4e984c5cc6e6f42c'
-manifest = json.loads((BASE / 'events-manifest.json').read_text())
+manifest = json.loads(artifact_path('events-manifest.json').read_text())
 assert manifest['published_head'] == HEAD
 data = {}
 for item in manifest['entries']:
     relative = Path(item['target'])
     assert not relative.is_absolute() and '..' not in relative.parts
-    path = BASE / relative
-    if not path.exists():
-        path = LOCAL / relative
-    if not path.is_file():
-        raise SystemExit(f'Missing historical artifact {path.relative_to(REPO)}. See {BASE.relative_to(REPO)}/REVIEW.md.')
+    # The capture manifest contains both authored recipes and generated records.
+    path = BASE / relative if relative.suffix == '.py' else artifact_path(relative)
     assert not path.is_symlink()
     stored = path.read_bytes()
     assert len(stored) == item['stored_bytes']
@@ -32,10 +28,10 @@ for item in manifest['entries']:
     assert hashlib.sha256(body).hexdigest() == item['source_sha256']
     data[item['target'].removesuffix('.gz') if item['encoding'] == 'gzip' else item['target']] = body
 assert len(data) == len(manifest['entries'])
-with tarfile.open(BASE / 'capture-before.tar.gz') as archive:
+with tarfile.open(artifact_path('capture-before.tar.gz')) as archive:
     source = archive.extractfile('.linkedspec-data/publication-checkpoint-2026-11-17/review_outcome.py').read()
     assert source == (BASE / 'events/review_outcome.py').read_bytes()
-with tarfile.open(BASE / 'events/push-before.tar.gz') as archive:
+with tarfile.open(artifact_path('events/push-before.tar.gz')) as archive:
     for item in json.loads(data['events/push-inputs.json']):
         member = archive.getmember(item['path'])
         body = archive.extractfile(member).read()

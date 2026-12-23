@@ -933,6 +933,12 @@ removing the tracked copies, and keep any unique authored files separately.
 A fast-forward push still transfers older outgoing commits and their blobs.
 For example, the retired November 17 CI transcript is read from
 `.linkedspec-data/historical-artifacts/docs/checkpoints/publication-outcome-2026-11-17/events/ci-stdout.log.gz`.
+Restore missing outputs for that packet from its recorded revision:
+
+```bash
+bash tools/run_python_project_data.sh docs/checkpoints/publication-outcome-2026-11-17/packet_artifacts.py
+```
+
 When a historical claim needs equivalent sources from a different commit,
 verify the file modes, blob IDs and native claim check before changing its
 source revision.

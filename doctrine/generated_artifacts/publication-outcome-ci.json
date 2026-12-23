@@ -1,14 +1,15 @@
 {
   "version": 1,
-  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7",
-  "paths": [
-    "docs/checkpoints/publication-outcome-2026-11-17/events/ci-command.json",
-    "docs/checkpoints/publication-outcome-2026-11-17/events/ci-exit.txt",
-    "docs/checkpoints/publication-outcome-2026-11-17/events/ci-result.json",
-    "docs/checkpoints/publication-outcome-2026-11-17/events/ci-stderr.log.gz",
-    "docs/checkpoints/publication-outcome-2026-11-17/events/ci-stdout.log.gz",
-    "docs/checkpoints/publication-outcome-2026-11-17/publication-before.tar.gz"
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8",
+  "paths": [],
+  "globs": [
+    "docs/checkpoints/publication-outcome-2026-11-17/*.gz",
+    "docs/checkpoints/publication-outcome-2026-11-17/*.html",
+    "docs/checkpoints/publication-outcome-2026-11-17/*.json",
+    "docs/checkpoints/publication-outcome-2026-11-17/*.receipt",
+    "docs/checkpoints/publication-outcome-2026-11-17/*.stderr",
+    "docs/checkpoints/publication-outcome-2026-11-17/*.stdout",
+    "docs/checkpoints/publication-outcome-2026-11-17/*.txt"
   ],
-  "globs": [],
   "snapshot_globs": []
 }

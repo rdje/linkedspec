@@ -44,6 +44,8 @@ The first outgoing commit after `3e04f083`, `a9e2799c5`, includes generated CI
 logs and recovery archives. The director requires those commits to stay in
 history and approved a fast-forward push after verified tracked-output cleanup.
 The first claim repair binds three records to identical modes and blobs at
-`3e04f083`. Task `.45.3.7` untracks six files after verifying the ignored copies
-and extracts an authored publisher. The parent owns the remaining cleanup. See
+`3e04f083`. Tasks `.45.3.7` and `.45.3.8` move the verified publication packet
+outputs to ignored storage and preserve the authored publisher. A source recipe
+restores missing historical outputs from the original commit. The parent owns
+the remaining checkpoint families. See
 `docs/checkpoints/publication-outcome-2026-11-17/REVIEW.md`.

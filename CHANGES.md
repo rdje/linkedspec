@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-23 — Retire the remaining November publication outputs
+
+Both historical review commands read the packet from ignored project data.
+The restoration command checks local copies against the original Git revision.
+
 ## 2026-12-23 — Move November publication outputs out of the tracked tree
 
 The historical readers use verified local CI records and a local archive. The

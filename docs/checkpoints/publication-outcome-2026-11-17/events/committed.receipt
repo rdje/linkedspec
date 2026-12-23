@@ -1,5 +1,0 @@
-version=1
-state=committed
-head=3e04f0830abb0338542027d7bf2d2634c34596e7
-content=3f0acb659ef0bacb428cd8f98fc48ada0fe03e22
-gate=tools/run_ci_local.sh

@@ -10,6 +10,8 @@ import tarfile
 ROOT = Path.cwd().resolve()
 BASE = Path(__file__).resolve().parent.relative_to(ROOT)
 PART = Path('docs/tasks/TYPE-REFERENCE-BOOK.overview.md')
+if subprocess.check_output(['git', 'rev-parse', 'HEAD']).strip() != b'3e04f0830abb0338542027d7bf2d2634c34596e7':
+    raise SystemExit('The dated link capture is retired. Use packet_artifacts.py to restore its outputs.')
 assert not (BASE / 'links-before.tar.gz').exists(), 'one-shot link capture already exists'
 with tarfile.open(BASE / 'links-before.tar.gz', 'x:gz') as archive:
     for path in (Path(__file__).relative_to(ROOT), BASE / 'review_links.py', PART,

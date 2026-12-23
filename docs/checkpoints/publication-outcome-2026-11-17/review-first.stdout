@@ -1,1 +1,0 @@
-{"published_head": "3e04f0830abb0338542027d7bf2d2634c34596e7", "rejected_controls": ["gate-exit", "gate-fingerprint", "staged-receipt", "ssh-readback", "api-readback", "pack-scope"], "result": "PASS", "scope": "Historical retained event/source/receipt/ref evidence only; no live-state, wire-size, optional-matrix or source/native admission claim."}

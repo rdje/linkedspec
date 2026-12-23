@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Restore publication outputs from their original revision
+
+The November publication capture is historical data. Both reviewers read their
+verified local inputs. `packet_artifacts.py` restores missing outputs and checks
+existing file bytes and modes against the capture commit. The archive comparison
+confirmed the remaining source members before untracking.
+
 ## 2026-12-23 — Retire six tracked publication outputs
 
 The copies under `.linkedspec-data/historical-artifacts/` match the original

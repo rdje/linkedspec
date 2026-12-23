@@ -4038,13 +4038,23 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Canonical trigger: Exact-HEAD push.
   Claim verification: none: Exact preservation and reader correctness.
   Scope: `docs/checkpoints/publication-outcome-2026-11-17/REVIEW.md`.
+  Exact checklist: `d0ab746c7:docs/tasks/TYPE-REFERENCE-BOOK.overview.md`.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8`
+  Status: `done`
+  Goal: Move the remaining verified November publication outputs to ignored storage and preserve historical reader entrypoints.
+  Verification tier: `focused`
+  Focused checks: Manifest and archive identity, exact copy/index comparison, historical readers and forced additions.
+  Canonical trigger: Exact-HEAD push.
+  Claim verification: none: Exact preservation and reader correctness.
+  Scope: `docs/checkpoints/publication-outcome-2026-11-17/REVIEW.md`.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — `git ls-files` shows old publication CI records and a generated archive tracked.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — The old capture and publication scripts copied their command output into the checkpoint.
-  - [x] **FIX** — Verified six mirrored copies, extracted one authored source, untracked the generated files and redirected the readers.
-  - [x] **ADDRESSED (verified)** — Git byte/mode checks, both readers and the staged-artifact guard pass.
-  - [x] **NO REGRESSION** — All eight historical rejection controls pass with the ignored copies.
-  - [x] **LOCKSTEP** — Review, Knowledge Map, mdBook, live docs and `git diff --check`.
+  - [x] **REPRODUCE / ISSUE** — `git ls-files` shows the remaining command output and archives tracked.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The old publication capture wrote the packet's generated output into the checkpoint.
+  - [x] **FIX** — Verified the local mirror and untracked output; the readers resolve local files.
+  - [x] **ADDRESSED (verified)** — Restoration and source/index comparisons pass.
+  - [x] **NO REGRESSION** — Both readers and indexed forced-add controls pass.
+  - [x] **LOCKSTEP** — Review, Knowledge Map, book and `git diff --check`.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.1`
   Status: `superseded`

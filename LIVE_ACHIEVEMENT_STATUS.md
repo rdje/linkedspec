@@ -6,14 +6,15 @@ Retire verified generated output from the tracked tree before the requested publ
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7 moves six publication outputs to ignored storage and preserves the authored archive member.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8 moves the remaining November publication packet outputs and preserves both historical readers.
 
 ## Next Action
 
-Continue forward-only artifact cleanup under TYPE-REFERENCE-BOOK.1.2.23.4.45.3, then run canonical CI before the approved push. Julia and Lua follow under SESSION-STARTUP-READING.59.3.
+Review the largest remaining generated candidates under TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1–.4. Run canonical CI before the approved push. Julia and Lua follow under SESSION-STARTUP-READING.59.3.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8 — Verified packet restoration and historical readers with generated output outside tracking.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7 — Six historical publication outputs moved to verified ignored storage.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1 — Historical claims verify from identical published inputs.
 - SESSION-STARTUP-READING.59.3.1 — Dart scoped substitution passes focused native, restored and generated checks.
@@ -29,7 +30,6 @@ Continue forward-only artifact cleanup under TYPE-REFERENCE-BOOK.1.2.23.4.45.3, 
 - SESSION-STARTUP-READING.58.2.8.4 — Rust codeblock copies retain their defining source and span.
 - SESSION-STARTUP-READING.58.2.8.3 — Lua codeblock copies retain their defining source and span.
 - SESSION-STARTUP-READING.58.2.8.2 — Julia codeblock receiver diagnostics point to their actual definition.
-- SESSION-STARTUP-READING.58.2.8.1 — Dart codeblock receiver diagnostics point to their actual definition.
 
 ## History
 
