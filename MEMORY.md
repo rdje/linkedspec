@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `fef1293a2e45d73a5ee579b7217378e7638c371c` — clean activation for TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9.
-- latest_completed_leaf: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9`, subject `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9: bind current inputs in historical CI`.
-- active_work_unit: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9` historical verifier repair complete.
+- activation_commit: `a4eabffcd7eaaca8b9f7f4b48614ec8f59f483e0` — clean activation for REPO-HYGIENE.42.
+- latest_completed_leaf: `REPO-HYGIENE.42`, subject `REPO-HYGIENE.42: set the normal push cadence to 500 commits`.
+- active_work_unit: `REPO-HYGIENE.42` publication and cadence record complete.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Publish the canonically verified cleanup by fast-forward, verify the remote ref and set the push cadence to 500. Julia .59.3.2 and Lua .59.3.3 follow.
+- next_action: Resume scoped substitutions with Julia under SESSION-STARTUP-READING.59.3.2. Lua .59.3.3 follows.
 - in_flight_uncommitted: none.
-- publication: Director 2026-12-23 bars history rewrites and approves a fast-forward push after tracked output cleanup and exact-HEAD canonical CI. Fresh origin/main was `3e04f0830`; `a9e2799c5` retains the historical outputs. Set the normal cadence to 500 commits after the push.
+- publication: Verified fast-forward from `3e04f0830` to `a4eabffcd7eaaca8b9f7f4b48614ec8f59f483e0`. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.

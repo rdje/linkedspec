@@ -32,7 +32,18 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.41`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.42`.
+
+- ID: `REPO-HYGIENE.42`
+  Status: `done`
+  Goal: Record the 500-commit push cadence after the approved fast-forward.
+  Acceptance: Document the ahead-count trigger and the early byte budget.
+  Verification tier: `focused`
+  Focused checks: Remote SHA, policy, book and documentation checks.
+  Canonical trigger: Next clean push.
+  Claim verification: none: Publication policy and ref identity.
+  Verification: Remote `a4eabffcd` confirmed; the rendered book retains both triggers.
+  Commit: `REPO-HYGIENE.42: set the normal push cadence to 500 commits`.
 
 - ID: `REPO-HYGIENE.41`
   Status: `done`
@@ -688,12 +699,9 @@ checks. The exact accepted checklist is retained at
 
 ## Acceptance Checklist — REPO-HYGIENE.24.1
 
-- [x] **REPRODUCE / ISSUE** — Public managed before invocation passes41 checks but leaves a104124416-byte legacy view; pure report helper accepts README.md with its hash unchanged.
-- [x] **ROOT CAUSE (WHY + WHERE)** — tools/test_document_history_rollover.py allocates outside its managed run and permits arbitrary root-relative report writes; lexical directory validation also needs an explicit parent-component refusal.
-- [x] **FIX** — Validate the live owned run, use its lifetime, constrain reports to fresh ignored non-run paths and create exclusively through checked directory handles. Shared wrapper and language tools remain unchanged.
-- [x] **ADDRESSED (verified)** — Final native41 matches before; success/default failure clean runs, explicit retention survives then purges only its isolated case. Reports survive and13 intended path/ownership/overwrite refusals pass.
-- [x] **NO REGRESSION** — Only the two injected command rows fail in failure controls;39 others remain healthy. Direct document-history/registered doctrines and exact staged canonical gate govern landing; no broader language admission is inferred.
-- [x] **LOCKSTEP** — Book, Knowledge, source/report contract, claims, task/frontier/live/memory and histories describe the same bounded repair; legacy-view disposal remains separate .24.2.
+The managed report repair passed the native and rejection checks. The exact
+accepted checklist is retained at
+`a4eabffcd:docs/tasks/REPO-HYGIENE.md` under `REPO-HYGIENE.24.1`.
 
 ## Acceptance Checklist — REPO-HYGIENE.24.2
 

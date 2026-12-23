@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-23 — Set the normal push cadence to 500 commits
+
+The canonical policy and book record the 500-commit threshold after the
+verified fast-forward to `a4eabffcd`. The 1.5 GB early trigger still applies.
+
 ## 2026-12-23 — Bind current inputs in historical CI
 
 Historical CI recognizes the committed generated-output ignore rules and the

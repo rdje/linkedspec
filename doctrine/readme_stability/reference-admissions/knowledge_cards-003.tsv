@@ -26,7 +26,7 @@ docs/knowledge/generated-source-contract-v1.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c
 docs/knowledge/generated-source-parity-audit.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c3c2888677c1d0ea557319353e3539b5412327fcacfea91bb5e3b93e9d79e4de
 docs/knowledge/generated-source-perl-rust-baseline-admitted.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	127f55bdc3c242ace50d462edbcec89410b674ebacd1b52f59b13c258f7cf2df
 docs/knowledge/generic-trailing-codeblock-argument-correction.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	aaee5c296afee746b7a3d41fadf993cd1d2fc0ba2745255559dee48b577ad874
-docs/knowledge/github-size-safe-publication.md	TYPE-REFERENCE-BOOK.1.2.23.4.30.1	7b1ee290f89af3057ceef2fac07b12ff71530b7196d4e9954107f551c2ad57d5
+docs/knowledge/github-size-safe-publication.md	REPO-HYGIENE.42	997c8a5ff4d56817d091275a5cdc0681e824397a537c89758b6e9e830e695e73
 docs/knowledge/governed-capture-helpers-missing-shared-inventory.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a86b37bcce7c3c5cf95e1d5a9f8f027fdeecebd3266b4a30914340b3ade7c69c
 docs/knowledge/grouped-edge-book-child-return-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	39f7b54a953ced79a47722da0a27002d1690d79b0711008b9fbdfec28450aebc
 docs/knowledge/guarded-ast-change-history-capacity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4bb8cc5c47862a4ba3f035bf18fd06879452dcf705c8dd7dca37528d6b4ecd38

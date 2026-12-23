@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Verify the fast-forward publication boundary
+
+The push reused the promoted exact-HEAD CI receipt. GitHub reported a
+fast-forward from `3e04f083` to `a4eabffcd`, then an independent ref read
+matched the published commit. The director's new 500-commit trigger follows
+that publication under the existing byte policy.
+
 ## 2026-12-23 — Bind source successors before historical verification
 
 The historical verifier refused the updated ignore rules and Dart substitution

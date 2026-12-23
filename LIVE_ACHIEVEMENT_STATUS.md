@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Prepare the verified tracked-output cleanup for the requested publication.
+Resume scoped substitution repairs after the verified publication.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 binds the committed ignore rules and Dart sources for historical CI.
+REPO-HYGIENE.42 records the fast-forward to `a4eabffcd` and sets the normal push cadence to 500 commits.
 
 ## Next Action
 
-Publish the verified cleanup by fast-forward, then record the 500-commit policy.
+Resume Julia scoped substitutions under SESSION-STARTUP-READING.59.3.2.
 
 ## Recent Completions
 
+- REPO-HYGIENE.42 — Remote SHA verified and 500-commit cadence recorded.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 — Historical source checks accept the reviewed successors.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4 — The compiler-cache reader verifies the executable from the local archive.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.3 — The staged patch replays with two preserved draft inputs in a private index.
@@ -29,7 +30,6 @@ Publish the verified cleanup by fast-forward, then record the 500-commit policy.
 - REPO-HYGIENE.39 — Verified disposal of the completed substitution test logs.
 - SESSION-STARTUP-READING.59.2 — Rust binding guards, operand order, retry and pure slicing pass the focused checks.
 - SESSION-STARTUP-READING.59.1 — Perl flags, replacement captures and callback guards pass focused native and emitted checks.
-- REPO-HYGIENE.38 — Safe artifact cleanup and a successful cold offline Rust CLI rebuild.
 
 ## History
 

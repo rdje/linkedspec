@@ -2,7 +2,7 @@ December 15 frontier. Focused checks cover indexed child entry in Dart, Perl and
 
 `SESSION-STARTUP-READING.58.3` closes the receiver-write guard repairs and public examples across the supported runtimes. `.59.1` repairs Perl statement regex substitution, `.59.2` guards Rust substitution targets and `.59.3.1` resolves Dart scoped targets. `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17` removes mdBook size limits and `REPO-HYGIENE.41` clears its idle build output. Startup `.59.3` owns the remaining runtime and carrier checks.
 
-`TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1` verifies historical claims from identical published inputs. `.45.3.7`, `.45.3.8`, and `.45.3.6.1` through `.45.3.6.4` move the selected publication outputs, monitor seed, Perl captures, staged patch and Rust executable capture to ignored storage. `.45.3.9` repairs the historical verifier bindings for the exact publication gate.
+`TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1` verifies historical claims from identical published inputs. `.45.3.7`, `.45.3.8`, and `.45.3.6.1` through `.45.3.6.4` move the selected publication outputs, monitor seed, Perl captures, staged patch and Rust executable capture to ignored storage. `.45.3.9` repairs the historical verifier bindings. The verified fast-forward landed at `a4eabffcd`. `REPO-HYGIENE.42` records the new 500-commit cadence. Julia scoped substitutions .59.3.2 are next.
 
 `SESSION-STARTUP-READING.23` preserves the compiler's actual failing rule and dependency evidence in Perl semantic queries.
 `.24` preserves caller exception state across Perl trace detail callbacks.

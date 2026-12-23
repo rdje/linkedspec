@@ -894,6 +894,13 @@ Closeout `.2` independently recomposed the committed checker, both hook views, a
 and historical documentation owners without implementation change; it found no current contradiction and made
 the only two unqualified historical task statements point explicitly to ADR `0065`.
 
+## Normal push cadence
+
+The normal push cadence is **500 commits ahead of `origin/main`**. Refresh the
+remote state and run `git rev-list --count origin/main..HEAD` to check the count.
+Finish the active leaf and its commit checks before publishing, and verify
+the updated remote ref after the push.
+
 ## Outgoing publication byte budget
 
 The director’s 1,500,000,000-byte early push trigger takes precedence over the batch
@@ -924,6 +931,8 @@ resume PNT afterward. Check fresh remote identity before transfer.
 For example, checkpoint `3e04f083` published after the default canonical gate and
 normal hooks using its exact receipt, at a local estimate of 1.49967 GB. Fresh
 Git and API reads agreed on `main`; the unfinished admission owners stayed open.
+The December 23 fast-forward to `a4eabffcd` published the tracked-output cleanup
+with its existing history and an exact CI receipt. The remote read-back agreed.
 
 Before a push, inspect the entire outgoing Git history for generated files.
 LinkedSpec retires tracked outputs in new commits and preserves the existing

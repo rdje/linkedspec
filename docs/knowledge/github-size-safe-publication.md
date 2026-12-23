@@ -8,6 +8,7 @@ answers:
   - "where are the original backlog planner and actual publication records retained"
   - "are successive Git range object lists disjoint"
   - "when must LinkedSpec push before batch cadence completes"
+  - "what is the normal LinkedSpec push cadence in commits ahead of origin/main"
   - "what is the conservative GitHub outgoing push budget"
   - "why can packed object count exceed the outgoing revision list"
   - "how does sparse Git pack walking add already remote objects"
@@ -22,6 +23,11 @@ evidence: "Primary Git/GitHub contracts; original records, raw/normalized plans,
 reverify: "bash tools/run_python_project_data.sh docs/checkpoints/publication-custody-2026-11-04/review.py; optional --verify-objects repeats full opaque body hashes. Historical close_claim.py requires accepted eda3c81 Git inputs. The original mode-only preserve_publication_claim.py recipe is historical at accepted2286c6606 inputs. Later advisory-boundary preservation: bash tools/run_python_project_data.sh docs/checkpoints/task-headroom-lua-2026-11-07/preserve_advisory_claim.py. Archived planners/publisher remain retired."
 ---
 
+The normal push cadence is **500 commits ahead of `origin/main`** as of
+December 23. The policy took effect after the verified fast-forward to
+`a4eabffcd7eaaca8b9f7f4b48614ec8f59f483e0`. Use
+`git rev-list --count origin/main..HEAD` after refreshing the remote state.
+The early byte trigger and exact-HEAD CI requirements apply at publication.
 
 Current director override, November12: monitor the estimated serialized outgoing
 pack after every leaf and before large growth. Publish around1,500,000,000 bytes
