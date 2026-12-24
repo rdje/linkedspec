@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `991c87713a9999883802e9506db930dd2fc23aa7` — clean activation for SESSION-STARTUP-READING.60.2.3.
-- latest_completed_leaf: `SESSION-STARTUP-READING.60.2.3`, subject `SESSION-STARTUP-READING.60.2.3: clip Perl whole numeric counts`.
-- active_work_unit: `SESSION-STARTUP-READING.60.2.3` Perl input slice and front-drop counts pass focused checks.
+- activation_commit: `8273e6aca47ae3fa7a99a865f7be08edbde9826c` — clean activation for SESSION-STARTUP-READING.60.2.4.
+- latest_completed_leaf: `SESSION-STARTUP-READING.60.2.4`, subject `SESSION-STARTUP-READING.60.2.4: bound Perl array starts and counts`.
+- active_work_unit: `SESSION-STARTUP-READING.60.2.4` Perl array starts and counts pass focused checks.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Repair the four Perl array count cases under SESSION-STARTUP-READING.60.2.4. Bind the Lua source and run canonical verification under .60.3 afterward.
+- next_action: Repair the Perl input_slice start under SESSION-STARTUP-READING.60.2.5, then bind the Lua interpreter and run canonical verification under .60.3.
 - in_flight_uncommitted: none.
 - publication: Verified fast-forward from `3e04f0830` to `a4eabffcd7eaaca8b9f7f4b48614ec8f59f483e0`. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

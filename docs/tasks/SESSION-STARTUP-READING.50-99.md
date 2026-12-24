@@ -896,13 +896,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: Final clean push after reviewed successor bindings.
   Claim verification: none: Exact return and rejection assertions.
   Commit: `SESSION-STARTUP-READING.59.5: honor Rust and Dart substitution flags`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — CLI and carrier RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Trailing flags ignored.
-  - [x] **FIX** — Validate flags and apply Dart `x` once.
-  - [x] **ADDRESSED (verified)** — CLI and carriers pass.
-  - [x] **NO REGRESSION** — Target guards and slices pass.
-  - [x] **LOCKSTEP** — Book and fact card updated.
+  Checklist: `0cce7be20:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .59.5.
 - ID: `SESSION-STARTUP-READING.59.6`
   Status: `done`
   Goal: Bind Rust and Dart flag repairs in the historical verifier.
@@ -913,13 +907,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: Next milestone or final clean push.
   Claim verification: none: Exact source and rejection assertions.
   Commit: `SESSION-STARTUP-READING.59.6: bind substitution flag source images`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Both readers reject the repaired sources.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Bindings predate .59.5.
-  - [x] **FIX** — Admit exact committed images.
-  - [x] **ADDRESSED (verified)** — Isolated recovery passes.
-  - [x] **NO REGRESSION** — Altered and old images reject.
-  - [x] **LOCKSTEP** — Book and archive verified.
+  Checklist: `229984705:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .59.6.
 - ID: `SESSION-STARTUP-READING.59.7`
   Status: `pending`
   Goal: Verify substitution flag repairs at the next canonical milestone or clean push.
@@ -946,7 +934,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Prove slice safety through supported Rust carriers and equivalent backend boundaries.
   Dependencies: .60.1.
-  Children: `.60.2.1` through `.60.2.4`.
+  Children: `.60.2.1` through `.60.2.5`.
   Acceptance: Verify helper and receiver slice, take and drop across Rust carriers and peers. Own count gaps.
   Exact intake: .60.2 at `22acd0418:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
 - ID: `SESSION-STARTUP-READING.60.2.1`
@@ -978,18 +966,29 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Get, CLI, emitted code, selected Phase 0 and book.
   Canonical trigger: .60.3.
   Claim verification: none: Exact result assertions.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get and CLI RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — `call_spec_handler_subst` shows spelling-based fallback.
-  - [x] **FIX** — Clip native whole counts.
-  - [x] **ADDRESSED (verified)** — Focused checks PASS.
-  - [x] **NO REGRESSION** — Quoted and ordinary controls PASS.
-  - [x] **LOCKSTEP** — Book examples PASS.
   Commit: `SESSION-STARTUP-READING.60.2.3: clip Perl whole numeric counts`.
+  Checklist: `8273e6aca:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.2.3.
 - ID: `SESSION-STARTUP-READING.60.2.4`
-  Status: `pending`
-  Goal: Fix Perl wide counts in slice, take, take_last and drop_back.
+  Status: `done`
+  Goal: Bound wide Perl array starts and counts.
   Dependencies: .60.2.3.
+  Evidence: `docs/knowledge/perl-source-location-slice-compatibility.md`.
+  Verification tier: `focused`
+  Focused checks: Get, CLI, emitted code, selected Phase 0 and book.
+  Canonical trigger: .60.3.
+  Claim verification: none: Exact result assertions.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — CLI RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `call_spec_handler_subst` shows decimal guards.
+  - [x] **FIX** — Bound starts and counts.
+  - [x] **ADDRESSED (verified)** — Focused checks PASS.
+  - [x] **NO REGRESSION** — Quoted counts and effects pass.
+  - [x] **LOCKSTEP** — Book and card.
+  Commit: `SESSION-STARTUP-READING.60.2.4: bound Perl array starts and counts`.
+- ID: `SESSION-STARTUP-READING.60.2.5`
+  Status: `pending`
+  Goal: Reject out-of-range wide Perl input_slice starts.
+  Dependencies: .60.2.4.
   Evidence: `docs/knowledge/perl-source-location-slice-compatibility.md`.
 - ID: `SESSION-STARTUP-READING.60.3`
   Status: `pending`

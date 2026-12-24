@@ -470,6 +470,10 @@ returns `"abc"`, and `input_slice(4,100000000000000000000.0)` returns `""`.
 Use an unquoted number for this behavior. Quoted widths keep Perl's existing
 text conversion.
 
+On Perl 5.34.1 for macOS, `input_slice(100000000000000000000.0,1)`
+on `xabc` currently returns `"c"` through the compatibility path. The
+start exceeds the input length.
+
 Dart and Perl enforce two positional arguments before evaluating the operands
 of a reached `input_slice` call. Missing, surplus and colon-keyword arguments
 raise `helper_arity_mismatch`; they do not supply defaults or ignore extras.

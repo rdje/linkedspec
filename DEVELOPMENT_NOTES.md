@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-24 — Bound wide Perl array starts and counts
+
+The array helpers share the native whole-number count check. Slice compares
+its width with the remaining elements before forming the last index. The
+focused regression checks large starts and counts in free and receiver forms
+with Perl Get and emitted code. It also checks the existing quoted-count
+results and evaluates an explicit width once even at an out-of-range start.
+
 ## 2026-12-24 — Preserve Perl whole counts that display in scientific notation
 
 Perl now recognizes a native finite whole number independently of its string

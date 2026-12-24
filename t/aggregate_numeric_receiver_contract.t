@@ -203,5 +203,49 @@ SPEC
     }
 };
 
+subtest 'wide whole Perl array starts and counts' => sub {
+    my $spec = <<'SPEC';
+Top:: I {
+    items = [1,2];
+    wide = 100000000000000000000.0;
+    calls = 0;
+    takes = [take([1,2],wide), items.take(wide),
+        take_last([1,2],wide), items.take_last(wide)];
+    slices = [slice([1,2],1,wide), items.slice(1,wide), slice([1,2],wide),
+        items.slice(wide,{calls=num_add(calls,1);1}), slice(items,1),
+        slice(items,2,wide)];
+    drops = [drop_back([1,2],wide), items.drop_back(wide)];
+    quoted = [take(items,"1e+20"), slice(items,1,"1e+20"),
+        take_last(items,"1e+20"), drop_back(items,"1e+20")];
+    return([takes,slices,drops,quoted,items,calls]);
+}
+SPEC
+    my $expected = $json->encode([
+        [[1,2], [1,2], [1,2], [1,2]],
+        [[2], [2], [], [], [2], []],
+        [[], []],
+        [[], [], [], [1,2]],
+        [1,2], 1,
+    ]);
+
+    my %context;
+    my $parser = LinkedSpec::Get(\$spec, runtime_ctx_ref => \%context);
+    my $input = 'x';
+    my $actual = $parser->(\$input);
+    is($context{last_error}, undef, 'native helpers finish');
+    is($json->encode($actual), $expected, 'native bounds preserve quoted counts and operand effects');
+
+    my $emitted = LinkedSpec::emit_generated_source(
+        \$spec, source_identity => 'wide-array-starts-and-counts.spec');
+    my $loaded = eval "package LinkedSpec::WideArrayStartAndCountGenerated; $emitted; 1";
+    ok($loaded, 'generated source compiles') or diag($@);
+    if ($loaded) {
+        my $fresh_input = 'x';
+        my $fresh = eval { LinkedSpec::WideArrayStartAndCountGenerated::Execute(\$fresh_input) };
+        is("$@", '', 'generated helpers finish');
+        is($json->encode($fresh), $expected, 'generated bounds preserve quoted counts and operand effects');
+    }
+};
+
 done_testing() unless caller;
 1;

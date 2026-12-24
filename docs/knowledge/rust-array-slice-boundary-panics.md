@@ -8,7 +8,7 @@ answers:
   - "which task owns Rust array slice bounds repair"
   - "how does PUC Lua clip large array slice widths and front-drop counts"
 date: 2026-12-15
-status: .60.2.1 verifies Rust, .60.2.2 repairs Lua and .60.2.3 repairs Perl whole numeric counts. Canonical closure remains with .60.3.
+status: .60.2.1 verifies Rust, .60.2.2 repairs Lua and .60.2.3/.60.2.4 repair Perl whole numeric bounds. Canonical closure remains with .60.3.
 tags: [rust, array, slice, bounds, panic, runtime, parity]
 evidence: "SESSION-STARTUP-READING.3.3.21 at 19e943a4b7cbe68a5f538ff3f0ef17c54fc549f3 reads engine.rs 9279-10777, reproduces four small range panics and one Rust-only addition-overflow panic, and compares six bounded cases with Perl Get. Lowered/generated Perl text shows the existing bounds guards. Independent assertions check exact values, exit 101 and panic locations."
 reverify:
@@ -57,7 +57,7 @@ index. The exact Lua regression covers helper and receiver forms, empty arrays,
 zero counts, beyond-end starts and retention of the original array. It passes
 in native, generated-plan and freshly loaded emitted code on PUC Lua and
 LuaJIT. The shared integer controls return equal arrays in all six CLI routes.
-For the Perl whole-count repair, see [[perl-source-location-slice-compatibility]].
+For Perl whole-number bounds in source and array helpers, see [[perl-source-location-slice-compatibility]].
 
 # September reproduction and cause
 

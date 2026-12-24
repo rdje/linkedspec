@@ -132,11 +132,16 @@ sub is_nonnegative_whole_number {
  return POSIX::isfinite($value) && $value >= 0 && $value == int($value)
 }
 
-sub drop_front_count {
+sub array_count {
  my ($value) = @_;
  return $value if is_nonnegative_whole_number($value);
  return 0 unless defined($value) && $value =~ /\A-?\d+\z/;
  return $value < 0 ? 0 : $value
+}
+
+# Earlier emitted handlers call this entry point.
+sub drop_front_count {
+ return array_count(@_)
 }
 
 sub _normalized {

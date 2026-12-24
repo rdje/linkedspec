@@ -6,14 +6,15 @@ Continue product verification for array-slicing boundaries.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.60.2.3 repairs large whole-number inputs to Perl source slice and array front-drop.
+SESSION-STARTUP-READING.60.2.4 repairs wide Perl array slice starts and the neighboring array counts.
 
 ## Next Action
 
-Repair the neighboring Perl array counts under SESSION-STARTUP-READING.60.2.4.
+Repair Perl out-of-range source starts under SESSION-STARTUP-READING.60.2.5.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.60.2.4 — Perl array bounds pass Get, emitted, CLI and selected Phase 0 checks.
 - SESSION-STARTUP-READING.60.2.3 — Perl Get, emitted code and CLI pass the wide-count checks.
 - REPO-HYGIENE.43 — Idle Rust build output and a superseded test log reclaimed.
 - SESSION-STARTUP-READING.60.2.2 — Both Lua ABIs pass array clipping and shared signed-maximum checks.
@@ -29,7 +30,6 @@ Repair the neighboring Perl array counts under SESSION-STARTUP-READING.60.2.4.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.3 — The staged patch replays with two preserved draft inputs in a private index.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2 — The historical Perl reader passes with local capture output.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1 — Monitor seed artifacts are local and the sealed inverse passes.
-- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8 — Verified packet restoration and historical readers with generated output outside tracking.
 
 ## History
 
