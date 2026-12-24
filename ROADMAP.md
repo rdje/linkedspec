@@ -4,7 +4,7 @@ December 15 frontier. Focused checks cover indexed child entry in Dart, Perl and
 
 `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1` verifies historical claims from identical published inputs. `.45.3.7`, `.45.3.8`, and `.45.3.6.1` through `.45.3.6.4` move the selected publication outputs, monitor seed, Perl captures, staged patch and Rust executable capture to ignored storage. `.45.3.9` repairs the historical verifier bindings. The verified fast-forward landed at `a4eabffcd`. `REPO-HYGIENE.42` records the new 500-commit cadence.
 
-`SESSION-STARTUP-READING.60.2.1` verifies array slice, take and drop bounds on the selected Rust carriers. `.60.2.2` owns peer behavior and repairs before the `.60.3` closeout.
+`SESSION-STARTUP-READING.60.2.1` verifies Rust array bounds through the selected carriers. `.60.2.2` fixes Lua clipping and verifies shared signed-maximum counts. `.60.2.3` owns the Perl wide numeric-count fallback before the `.60.3` closeout.
 
 `SESSION-STARTUP-READING.23` preserves the compiler's actual failing rule and dependency evidence in Perl semantic queries.
 `.24` preserves caller exception state across Perl trace detail callbacks.

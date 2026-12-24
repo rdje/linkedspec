@@ -40,4 +40,19 @@ Top:: /x/ E {
  return([mutated,named,bad_push,direct,empty,empty_helpers,selected,pipeline,overloads,text,bridge,even,from_function,invalid_source,summed,order,items,saved,bad_sum,bad_avg,bad_median,bad_range,effects,[1,2].sum().drop_front(1),[1,2].min().sorted(),[1,2].sum().uppercase_each()]);
 }]=],
   '[7,[1,2,3],null,[13,5,5,5,3,7],[1,null,null,null,null,null],[0,1,null,null],[12,5],[7,6],[4,7,4,3],"3 TOTAL","A",5,24,null,13,"SA",[2,4,6,8],[2,4,6],null,null,null,null,0,null,null,null]')
+
+check_consumers([=[Top:: /x/ E {
+  items = [1,2,3]
+  largest = 9223372036854775807
+  return([slice(items,1,largest),items.slice(1,largest),items.slice(largest,largest),
+          slice([],1,largest),items.slice(1,0),items])
+}]=], '[[2,3],[2,3],[],[],[],[1,2,3]]')
+
+check_consumers([=[Top:: /x/ E {
+  items = [1,2,3]
+  largest = 9223372036854775807
+  return([drop_front(items,largest),items.drop_front(largest),drop_front([],largest),
+          items.drop_front(0),items.drop_front(1),items.drop_back(largest),items])
+}]=], '[[],[],[],[1,2,3],[2,3],[],[1,2,3]]')
+
 io.stdout:write("aggregate numeric receiver checks passed\n")

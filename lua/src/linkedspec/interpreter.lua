@@ -1913,7 +1913,7 @@ local function evaluate_array_helper(engine, name, values)
       first = math.max(1, #items - count + 1)
       if count == 0 then first = #items + 1 end
     elseif name == "drop_front" then
-      first = math.min(#items + 1, count + 1)
+      first = math.min(#items, count) + 1
     else
       last = math.max(0, #items - count)
     end
@@ -1926,7 +1926,7 @@ local function evaluate_array_helper(engine, name, values)
     local width = nonnegative_array_count(values[3], #items)
     local result = json.array()
     if start >= #items then return result end
-    local last = math.min(#items, start + width)
+    local last = start + math.min(width, #items - start)
     for index = start + 1, last do result[#result + 1] = copy_value(items[index]) end
     return result
   end

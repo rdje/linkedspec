@@ -6,13 +6,16 @@ answers:
   - "why does slice panic at engine.rs 9776"
   - "can a large array slice count overflow in Rust"
   - "which task owns Rust array slice bounds repair"
+  - "how does PUC Lua clip large array slice widths and front-drop counts"
 date: 2026-12-15
-status: SESSION-STARTUP-READING.60.1 repaired Rust. .60.2.1 verifies native, restored, generated-plan and standalone output. Peer checks remain with .60.2.2.
+status: .60.1 repairs Rust and .60.2.1 verifies its carriers. .60.2.2 repairs Lua and verifies shared integer counts. Perl count conversion remains with .60.2.3.
 tags: [rust, array, slice, bounds, panic, runtime, parity]
 evidence: "SESSION-STARTUP-READING.3.3.21 at 19e943a4b7cbe68a5f538ff3f0ef17c54fc549f3 reads engine.rs 9279-10777, reproduces four small range panics and one Rust-only addition-overflow panic, and compares six bounded cases with Perl Get. Lowered/generated Perl text shows the existing bounds guards. Independent assertions check exact values, exit 101 and panic locations."
 reverify:
   - "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --test integration_test array_slice_bounds_preserve_the_input -- --exact"
   - "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --test source_emitter array_slice_bounds_survive_rust_carriers -- --exact --test-threads=1"
+  - "bash tools/run_lua_project_data.sh puc lua/test/aggregate_numeric_receivers_test.lua"
+  - "bash tools/run_lua_project_data.sh luajit lua/test/aggregate_numeric_receivers_test.lua"
 ---
 
 # Rust bounds repair
@@ -37,7 +40,24 @@ starts, and empty input arrays. The same fixture checks the four neighboring
 array edge helpers at the large count. Rust bounds the subtraction in `take_last`
 and `drop_back` by the array length, and `take` and `drop_front` use iterators.
 The fixture reads back the original array after computing the separate results.
-Peer behavior remains with .60.2.2 and canonical closure with .60.3.
+Canonical closure remains with .60.3.
+
+# Lua array bounds repair
+
+`SESSION-STARTUP-READING.60.2.2` ran the shared example with counts of four and
+the signed 64-bit maximum. The bounded controls passed. On PUC Lua 5.4.8 the
+maximum exposed two additions in `evaluate_array_helper` that ran before the
+bounds checks. The nonzero-start slice returned an empty array in place of its
+available suffix. The front-drop calculation failed to advance within the
+array's index range.
+
+The slice caps its width to the remaining elements before forming the end
+index. The front-drop branch caps the count before converting it to a one-based
+index. The exact Lua regression covers helper and receiver forms, empty arrays,
+zero counts, beyond-end starts and retention of the original array. It passes
+in native, generated-plan and freshly loaded emitted code on PUC Lua and
+LuaJIT. The shared integer controls return equal arrays in all six CLI routes.
+The separately recorded Perl floating-count behavior remains with .60.2.3.
 
 # September reproduction and cause
 

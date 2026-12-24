@@ -946,13 +946,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Prove slice safety through supported Rust carriers and equivalent backend boundaries.
   Dependencies: .60.1.
-  Children: `.60.2.1`, `.60.2.2`.
-  Acceptance: Add independent exact-value regressions for helper and receiver forms, exercise direct,
-    serialized/generated/emitted/standalone consumers, and inspect adjacent take/drop slicing arithmetic.
-    Probe remaining backends with bounded inputs; fix or task-own every measured discrepancy.
-  Verification: `pending`. Preserve independent carrier proof, count-kind policy and Perl large-count
-    fallback repair. Prior exact probes and backend owners at `22acd0418:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.2.
-  Commit: `pending`
+  Children: `.60.2.1`, `.60.2.2`, `.60.2.3`.
+  Acceptance: Verify helper and receiver slice, take and drop across Rust carriers and peers. Own count gaps.
+  Exact intake: .60.2 at `22acd0418:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
 - ID: `SESSION-STARTUP-READING.60.2.1`
   Status: `done`
   Goal: Verify Rust array slice bounds through a shared book example and all source carriers.
@@ -970,15 +966,33 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Neighboring helpers and input retention pass.
   - [x] **LOCKSTEP** — Book and fact card use the same fixture.
 - ID: `SESSION-STARTUP-READING.60.2.2`
-  Status: `pending`
-  Goal: Verify peer array bounds and own any confirmed backend repairs.
+  Status: `done`
+  Goal: Bound Lua array slice and front-drop arithmetic at signed maximum.
   Dependencies: .60.2.1.
+  Defect: PUC `slice` and `drop_front` overflow index arithmetic.
+  Verification tier: `focused`
+  Focused checks: Both Lua ABIs, native/plan/emitted carriers and primary CLI.
+  Canonical trigger: .60.3 or clean push.
+  Claim verification: none: Exact bound and value assertions.
+  Commit: `SESSION-STARTUP-READING.60.2.2: clip Lua array helper bounds`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — PUC native loses the expected suffix.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Indices add before clipping.
+  - [x] **FIX** — Clip counts before adding.
+  - [x] **ADDRESSED (verified)** — Both Lua ABIs and CLI pass.
+  - [x] **NO REGRESSION** — Zero, empty and ordinary controls pass.
+  - [x] **LOCKSTEP** — Book and fact card updated.
+- ID: `SESSION-STARTUP-READING.60.2.3`
+  Status: `pending`
+  Goal: Address the recorded Perl wide numeric-count fallback.
+  Dependencies: .60.2.2.
 - ID: `SESSION-STARTUP-READING.60.3`
   Status: `pending`
   Goal: Close slice examples and canonical recurrence after bounds repair.
   Dependencies: .60.1, .60.2.
   Acceptance: Teach exact-end/beyond-end/empty/omitted/large-count behavior with helper/receiver examples;
     keep README bounded and synchronize current Knowledge, public book and recurrence with canonical proof.
+    Bind the reviewed Lua interpreter before canonical CI.
   Verification: `pending`
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.61`
@@ -1763,9 +1777,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `done`
   Goal: Deliver a separate native Rust file-consumer path for the tagged complete-document grammar.
   Children: `SEXPR-DOCUMENT-INTEGRATION.1`; clean .83.2.2 dependency is satisfied by 77d7b3db1.
-  Scope: A native sexpr_file example using existing public loader/engine APIs and the versioned result; preserve lispish_file's historical adapter. Share only genuinely common file/loader plumbing when needed; no subprocess parsing or guessed token kinds.
+  Scope: Native file consumer through public loader and engine APIs. Preserve the Lispish adapter.
   Acceptance: Verify every supplied SEMULITH kind case and all four ARCHOGEN forms, valid/invalid UTF-8 and paths, empty documents, errors without partial document output, multiple files through one engine, executable-relative grammar assets and relocation. Document exact kind/lexeme use and current limits in the public book with examples; preserve all historical file-consumer checks and select the warranted delivery tier.
-  Verification: PASS: all 37 unchanged authored cases through each of six public-loader routes (222 outcomes), with 21 process groups per route covering exact values, typed rejection or the Rust text adapter Display, prior-output retention, relative Unicode grammar paths, invalid UTF-8 and missing grammar. Native Rust file replay passes 37 cases/36 groups; historical Lispish passes 26 values/18 groups. The recurring grammar driver adds token round trips and same-engine post-rejection reuse; exact staged canonical proof is mandatory for this admission and enforced by the landing hook. Formal closeout is SEXPR-DOCUMENT-INTEGRATION.2.
+  Verification: Public loaders and Lispish replay pass. Exact scope and checks at `c3d511aa9:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .83.2.3.
   Commit: `SEXPR-DOCUMENT-INTEGRATION.2 - admit complete document integration`
 - ID: `SESSION-STARTUP-READING.83.3`
   Status: `done`

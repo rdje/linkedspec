@@ -1460,6 +1460,11 @@ array, and `drop_front` and `drop_back` return empty arrays. The last result
 shows that `items` retains its original contents. Use nonnegative integer
 positions and counts in shared specs.
 
+Replace the large count in this example with `9223372036854775807` to use the
+signed 64-bit maximum. Perl, Rust, Dart, Julia, PUC Lua 5.4.8 and LuaJIT all
+return the same arrays on `xhello`. Lua clips the requested width and the
+front-drop count to the available elements before calculating array indices.
+
 In Perl, a numeric or string scalar supplies no array elements to these
 free helpers. In this example, count and membership return zero, selections
 and an unsuccessful index lookup return null, and join returns empty text.

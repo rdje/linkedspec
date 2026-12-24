@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-24 — Keep Lua array index arithmetic in bounds
+
+The Lua runtime clips widths before adding the start and caps front-drop
+counts before forming the first retained index. The test distinguishes a
+missing suffix from a valid empty result. It also checks the unchanged source
+array and both helper spellings through the existing Lua carriers.
+
 ## 2026-12-24 — Share the Rust array bounds example across carriers
 
 The example covers clip, empty, zero-count and omitted-count results with an
