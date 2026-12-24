@@ -1410,6 +1410,10 @@ def owned_dart_post_constructor_stage(read=None):
          '73dcfea0d4805a2aefefb5f00cbf4cf0701fe28b',
          'd83264f4d9a57bf8cf93ed0db7ac029aedb11314ecd7a6aa1f20c4f86998e3ee',
          'b712ab775027f97085f1a23595a0cbbb117b52613068712435c3ace0adbef5b2'),
+        ('SESSION-STARTUP-READING.59.5', '31210d95803d62a359e15236e89b1d49884a4337',
+         '0cce7be20a4ab2e868154302acd4049f17003d46',
+         'b712ab775027f97085f1a23595a0cbbb117b52613068712435c3ace0adbef5b2',
+         '60dc7d3852182f985598a5cd399e161975ff2e73b4c115acfb74b5cf8cf9d186'),
     )
 
     class RuntimeStage(_IMAGE_MODULE.SourceBackedCIStage):
@@ -3386,8 +3390,8 @@ def owned_product_successor_reader(read, images):
          'fb82fe254c7cef42878044547b4f19045506f63ff547b9d1e56d46a8b25251c1'),
         ('rust/linkedspec-core/src/expr.rs', '3b8e44481799069580ea1bf20b5f3305f215753b',
          'e5e889dc7e2ea1cf2814266cda625113a09d5e79932320febd0214974165aabc'),
-        ('rust/linkedspec-runtime/src/engine.rs', '3b8e44481799069580ea1bf20b5f3305f215753b',
-         'e6a76cd85e4cd31c51a50a4b279117a7eb7186c2229ffe2605fe57ea5acea7d6'),
+        ('rust/linkedspec-runtime/src/engine.rs', '0cce7be20a4ab2e868154302acd4049f17003d46',
+         'a56509560e177093c5181804bdee0a537050148b2bf9ce8bc3c6f398efa68682'),
         ('rust/linkedspec-runtime/src/runtime.rs', 'e7eb81e9377a5cfc7a0ea571bbb57c6d1f97c62f',
          '4b50d0823334a50aee019458bca7dbcfe018bd0a8011a60b4f11ad9633a85c1d'),
     )

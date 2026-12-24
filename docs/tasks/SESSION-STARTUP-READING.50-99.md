@@ -224,7 +224,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — Independent numeric/bit-level targets, actual native/generated/emitted observations and effective physical source faults/restoration.
   - [x] **NO REGRESSION** — Direct-dependent numeric, binding, source-record/registry and signed-selector contracts; historical source integrity and exact canonical admission.
   - [x] **LOCKSTEP** — Current book, canonical facts, live pointers, task frontier and clean committed handoff agree without claiming .55.2/.55.3 or other backends complete.
-  Verification: Core36, native/spec/compiled/plan212 and public metadata23 pass; actual progressive bridge66, emitted49+function4, primary CLI52/104 plus4 function controls and private AST77 checks pass. Exact JSON integer tokens and independent IEEE bits distinguish value preservation. Runtime/core libraries189/202 and core types8 pass; eight direct suites260 and fresh unchanged readiness parent6/emitted4/4/3 pass with actual source/workspace/executable custody.
+  Verification: Numeric conversion and exact bit controls pass across carriers. Exact inventory at `0cce7be20:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.1.
   Exact physical controls: `87c6c4619:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.1.
   Exact documentation and qualifications: `87c6c4619:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.1.
   Exact canonical frontier correction: `87c6c4619:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .55.1.
@@ -803,7 +803,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Restore consistent statement regex substitution and active-receiver protection.
   Dependencies: prerequisite .3/.4/.5; coordinate .58 shared receiver-guard repair.
-  Children: `.59.1`, `.59.2`, `.59.3`, `.59.4`, `.59.5`, `.59.6`
+  Children: `.59.1`, `.59.2`, `.59.3`, `.59.4`, `.59.5`, `.59.6`, `.59.7`
   Acceptance: Preserve documented ordinary substitution, resolve flag-form and callback lowering discrepancies,
     reject active-receiver writes before effects, and retain pure substr slicing. Exact September evidence is
     in regex-substitution-callback-and-flag-discrepancies; no backend is credited with unmeasured coverage.
@@ -838,10 +838,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Close substitution composition through supported carriers and remaining backends.
   Dependencies: .59.1, .59.2.
   Children: `.59.3.1`, `.59.3.2`, `.59.3.3`.
-  Acceptance: Add independent permanent regressions for exact values, descriptor readiness, diagnostics,
-    target spans and pre-evaluation effects; exercise reconstructed/generated/emitted/standalone routes.
-    Probe Dart, Julia, PUC Lua and LuaJIT and fix or explicitly task-own every measured discrepancy.
-    Keep the existing neutral contract's receiver-identity invariant and strengthen runtime recurrence.
+  Acceptance: Preserve carrier values, diagnostics, target spans and pre-evaluation effects.
+  Exact scope: .59.3 at `31210d958:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
   Verification: Backend carrier checks and shared CLI scope pass. Flag findings owned by .59.5.
 - ID: `SESSION-STARTUP-READING.59.3.1`
   Status: `done`
@@ -878,10 +876,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Owner: LinkedSpec engineer.
   Goal: Align substitution and receiver-write public teaching after repaired recurrence.
   Dependencies: .59.1-.59.3.
-  Acceptance: Document exact flags and statement/value boundaries, working unrelated callback substitution,
-    active-receiver rejection and invalid-form diagnostics with substantial examples. Reconcile all broad
-    helper-guard claims; retain dated defect evidence and run rendered-book plus canonical no-drift closeout.
-    Bind the committed Julia and Lua sources before historical CI.
+  Acceptance: Teach flags, callbacks and diagnostics. Verify exact Julia/Lua sources and render the book.
+  Exact scope: .59.4 at `31210d958:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
   Verification tier: `canonical`
   Focused checks: Public examples, exact source replay and book.
   Canonical trigger: Staged cross-backend substitution closeout.
@@ -908,10 +904,26 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Target guards and slices pass.
   - [x] **LOCKSTEP** — Book and fact card updated.
 - ID: `SESSION-STARTUP-READING.59.6`
-  Status: `pending`
+  Status: `done`
   Goal: Bind Rust and Dart flag repairs in the historical verifier.
   Dependencies: .59.5.
   Acceptance: Admit exact successors and retain original source views and negative controls.
+  Verification tier: `focused`
+  Focused checks: Committed images, historical recovery, stale and altered input controls.
+  Canonical trigger: Next milestone or final clean push.
+  Claim verification: none: Exact source and rejection assertions.
+  Commit: `SESSION-STARTUP-READING.59.6: bind substitution flag source images`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both readers reject the repaired sources.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Bindings predate .59.5.
+  - [x] **FIX** — Admit exact committed images.
+  - [x] **ADDRESSED (verified)** — Isolated recovery passes.
+  - [x] **NO REGRESSION** — Altered and old images reject.
+  - [x] **LOCKSTEP** — Book and archive verified.
+- ID: `SESSION-STARTUP-READING.59.7`
+  Status: `pending`
+  Goal: Verify substitution flag repairs at the next canonical milestone or clean push.
+  Dependencies: .59.6.
 - ID: `SESSION-STARTUP-READING.60`
   Status: `pending`
   Goal: Make Rust array slicing obey documented bounds without panics.

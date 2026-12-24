@@ -10,7 +10,7 @@ answers:
   - "does an unsupported helper descriptor stop Perl execution"
   - "which backends ignore unsupported substitution flags or a trailing x flag"
 date: 2026-09-07
-status: Scoped substitution and callback guards verified under SESSION-STARTUP-READING.59.4. Rust and Dart flag repairs receive focused verification under .59.5.
+status: Scoped substitution and guards verified under SESSION-STARTUP-READING.59.4. Rust and Dart flag repairs pass focused checks under .59.5 and historical replay under .59.6.
 tags: [rust, perl, dart, julia, lua, actionir, regex, substitution, callbacks, receiver-mutation, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.20 at 14a66b821d3ebb64eb91781ebd44e0b80e1f2030 reads engine.rs 7879-9278 and records ten paired primary Rust/Perl Get controls, ten lowering/generated-source captures, and six exact callback descriptor controls. Ordinary bare-g substitutions agree. Quoted flags and callback contexts diverge; Rust accepts four active-receiver substitutions, while Perl emits unsupported-helper markers for those calls and for two unrelated scalar controls. Independent assertions pass after matching the actual Perl error type/stage fields."
 reverify:
@@ -127,8 +127,11 @@ the scalar. Dart applies extended spacing for a trailing `x` and reuses the
 already-normalized pattern when a slash literal itself carries `x`. The
 escaped-space control with both flag positions distinguishes one normalization
 from repeating it. Native, restored and generated-plan calls own the exact
-result and diagnostic checks in both affected backends. `.59.6` owns the
-historical source bindings for the next canonical gate.
+result and diagnostic checks in both affected backends. `.59.6` binds the
+reviewed sources from `0cce7be20` in the historical verifier. Dart records
+the exact parent `31210d958` and successor. Rust's product reader accepts
+the exact new engine and retains the existing predecessor. Historical recovery
+replays the earlier inputs with stale and altered input controls.
 
 # Follow-up flag discrepancies from December 23
 

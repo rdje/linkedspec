@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-24 — Preserve historical source views after flag repairs
+
+Dart records the exact parent and successor. Rust updates the existing
+product successor admission. The historical verifier reuses the original
+predecessors and rejects drift. Full CI is deferred to the next milestone
+or clean push under .59.7.
+
 ## 2026-12-24 — Apply extended substitution spacing once in Dart
 
 The statement path validates trailing flags and reuses the slash pattern's

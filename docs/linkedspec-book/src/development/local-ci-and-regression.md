@@ -40,9 +40,10 @@ This means a normal batch pays for focused proof on each commit and full proof o
 
 The historical objective verifier also checks reviewed successors before reading
 historical source images. For example, it checks the committed ignore-rule
-changes for the generated-output cleanup and the Dart scoped substitution
-sources. The recorded predecessors supply the historical check. Edits outside
-the reviewed source images fail that check.
+changes for the generated-output cleanup and the committed Rust and Dart
+substitution repairs. The runtime evidence for flag handling comes from the
+current regression suites. The historical verifier checks the reviewed source
+bytes and uses the recorded predecessors for the earlier proof.
 
 ### Task-evidence coverage
 
