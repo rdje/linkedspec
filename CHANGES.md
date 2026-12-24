@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-24 — Bound Perl input_slice starts
+
+SESSION-STARTUP-READING.60.2.5 returns `undef` for native whole-number
+source starts beyond the input. Focused native, emitted and CLI checks
+cover the exact end, beyond-end starts and existing compatibility cases.
+
 ## 2026-12-24 — Honor wide Perl array starts and counts
 
 SESSION-STARTUP-READING.60.2.4 applies the whole-number bounds to `slice`,

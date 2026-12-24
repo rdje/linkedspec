@@ -1,6 +1,6 @@
 ---
 id: perl-source-location-slice-compatibility
-title: Perl source slicing preserves host compatibility outside validated typed bounds
+title: Perl bounds whole-number source slices and array counts
 answers:
   - "why does Perl source_slice use substr outside typed source bounds"
   - "do typed Perl capture helper projections deep-copy collections"
@@ -9,7 +9,7 @@ answers:
   - "how does Perl clip a wide array slice start or take count"
   - "why does Perl input_slice read text from a wide out-of-range start"
 date: 2026-12-24
-status: .60.2.3 and .60.2.4 repair native whole-count clipping with focused verification
+status: .60.2.3 through .60.2.5 repair native whole-number bounds with focused verification
 tags: [perl, source-location, compatibility, privacy, startup-reading]
 evidence: "SESSION-STARTUP-READING.3.2.45 reads SourceLocation 1–700 at unchanged baseline baeb984e; canonical da8185b9 passes the three Perl typed-value/projection/recursive suites with 18 tests and typed neutral 14/0/231."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/typed_source_location_values.t t/typed_source_location_perl_contract.t t/recursive_observation_perl_contract.t && bash tools/run_python_project_data.sh tools/check_typed_source_location_contract.py"
@@ -19,11 +19,12 @@ The source/value architecture remains in [[typed-source-location-runtime-rollout
 authority owns decoded text and conversion tables; opaque typed records retain source identity, offsets,
 and provenance without source text or a live authority reference.
 
-With a validated start, `SourceLocation::Runtime::source_slice_text` clips a
-finite nonnegative whole-number width to the remaining text before forming a
-typed span. An in-range nonnegative ASCII integer width can also use the typed
-span. The other existing forms still use host `substr`. A missing start or
-width returns `undef`.
+With ordinary scalar operands, `SourceLocation::Runtime::source_slice_text`
+returns `undef` when a native nonnegative whole-number start exceeds the
+input length. At a validated start it clips a finite nonnegative whole-number
+width before forming a typed span. A nonnegative ASCII integer width that
+fits can also use a typed span. The other existing forms still use host
+`substr`. A missing start or width returns `undef`.
 
 Capture list/map projections copy their outer array/hash only. Mark/cursor helpers keep their established
 scalar registers, and validated positions/spans materialize the existing primitive results. This does not
@@ -86,14 +87,17 @@ entry point.
 
 ## 2026-12-24 — wide source start outside the input
 
-Perl Get on `xabc` returns `["",null,"c"]` for `input_slice(4,1)`,
-`input_slice(5,1)` and `input_slice(100000000000000000000.0,1)` in
-order. The ordinary beyond-end call emits the host `substr` warning.
+Before .60.2.5, Perl Get on `xabc` returned `["",null,"c"]` for
+`input_slice(4,1)`, `input_slice(5,1)` and
+`input_slice(100000000000000000000.0,1)` in order. The ordinary
+beyond-end call emitted the host `substr` warning.
 The lowered call uses `SourceLocation::Runtime::source_slice_text`.
 The native start displays as `1e+20`, misses the ASCII start check, and
-the host fallback reproduces the unexpected `"c"`. This can read text
-from an out-of-range numeric position. `SESSION-STARTUP-READING.60.2.5`
-owns the repair before canonical verification.
+the host fallback reproduces the unexpected `"c"`. The repair checks the
+native start before host conversion. The CLI now returns `["",null,null]`
+without a host warning. The Unicode aggregate test checks the same boundaries
+through Get and emitted code, alongside a quoted in-range start and the prior
+negative-offset behavior.
 
 ## 2026-09-11 — historical floating-count fallback boundary
 

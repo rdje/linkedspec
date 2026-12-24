@@ -8,7 +8,7 @@ answers:
   - "which task owns Rust array slice bounds repair"
   - "how does PUC Lua clip large array slice widths and front-drop counts"
 date: 2026-12-15
-status: .60.2.1 verifies Rust, .60.2.2 repairs Lua and .60.2.3/.60.2.4 repair Perl whole numeric bounds. Canonical closure remains with .60.3.
+status: .60.2.1 verifies Rust, .60.2.2 repairs Lua and .60.2.3 through .60.2.5 repair Perl whole numeric bounds. Canonical closure remains with .60.3.
 tags: [rust, array, slice, bounds, panic, runtime, parity]
 evidence: "SESSION-STARTUP-READING.3.3.21 at 19e943a4b7cbe68a5f538ff3f0ef17c54fc549f3 reads engine.rs 9279-10777, reproduces four small range panics and one Rust-only addition-overflow panic, and compares six bounded cases with Perl Get. Lowered/generated Perl text shows the existing bounds guards. Independent assertions check exact values, exit 101 and panic locations."
 reverify:

@@ -877,12 +877,11 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Align substitution and receiver-write public teaching after repaired recurrence.
   Dependencies: .59.1-.59.3.
   Acceptance: Teach flags, callbacks and diagnostics. Verify exact Julia/Lua sources and render the book.
-  Exact scope: .59.4 at `31210d958:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
   Verification tier: `canonical`
   Focused checks: Public examples, exact source replay and book.
   Canonical trigger: Staged cross-backend substitution closeout.
   Claim verification: none: Exact contract assertions.
-  Verification: Primary CLIs, Perl descriptors, image controls and book pass. Canonical staged receipt required.
+  Verification: Canonical proof and scope at `31210d958:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .59.4.
   Commit: `SESSION-STARTUP-READING.59.4: verify scoped substitutions across backends`.
 - ID: `SESSION-STARTUP-READING.59.5`
   Status: `done`
@@ -926,9 +925,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Native integration tests, CLI, formatting and book.
   Canonical trigger: .60.3 or push.
   Claim verification: none: Exact assertions.
-  Verification: RED then GREEN. CLI cases in rust-array-slice-boundary-panics.md.
   Commit: `SESSION-STARTUP-READING.60.1: bound Rust array slices by available elements`.
-  Exact checklist: `1833513ae:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.1.
+  Verification and checklist: `1833513ae:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.1.
 
 - ID: `SESSION-STARTUP-READING.60.2`
   Status: `active`
@@ -977,19 +975,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Get, CLI, emitted code, selected Phase 0 and book.
   Canonical trigger: .60.3.
   Claim verification: none: Exact result assertions.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — CLI RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — `call_spec_handler_subst` shows decimal guards.
-  - [x] **FIX** — Bound starts and counts.
-  - [x] **ADDRESSED (verified)** — Focused checks PASS.
-  - [x] **NO REGRESSION** — Quoted counts and effects pass.
-  - [x] **LOCKSTEP** — Book and card.
   Commit: `SESSION-STARTUP-READING.60.2.4: bound Perl array starts and counts`.
+  Checklist: `9ccdf8f5a:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.2.4.
 - ID: `SESSION-STARTUP-READING.60.2.5`
-  Status: `pending`
-  Goal: Reject out-of-range wide Perl input_slice starts.
+  Status: `done`
+  Goal: Bound wide Perl input_slice starts.
   Dependencies: .60.2.4.
   Evidence: `docs/knowledge/perl-source-location-slice-compatibility.md`.
+  Verification tier: `focused`
+  Focused checks: Get, emitted, CLI and book.
+  Canonical trigger: .60.3.
+  Claim verification: none: Exact assertions.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Decimal gate reaches host substr.
+  - [x] **FIX** — Bound native starts.
+  - [x] **ADDRESSED (verified)** — Proof PASS.
+  - [x] **NO REGRESSION** — Text and end controls PASS.
+  - [x] **LOCKSTEP** — Book PASS.
+  Commit: `SESSION-STARTUP-READING.60.2.5: bound Perl input slice starts`.
 - ID: `SESSION-STARTUP-READING.60.3`
   Status: `pending`
   Goal: Close slice examples and canonical recurrence after bounds repair.

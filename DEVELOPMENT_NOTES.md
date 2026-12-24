@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-24 — Check Perl source starts before host conversion
+
+A native nonnegative whole-number start beyond the source now returns
+`undef` before the host converts it. The exact-end empty result, quoted
+in-range start and negative-offset compatibility remain covered by the
+Unicode native and emitted cases. The CLI checks the book examples.
+
 ## 2026-12-24 — Bound wide Perl array starts and counts
 
 The array helpers share the native whole-number count check. Slice compares

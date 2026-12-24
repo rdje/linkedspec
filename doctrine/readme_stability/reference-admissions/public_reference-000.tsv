@@ -23,7 +23,7 @@ docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	SESSION-STARTUP-R
 docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	JULIA-STARTUP-READING.2.16.11.3.1	6c52e3da3f1f58a419cce966c5c8b32ad48353806a220f29954d6c1636686c19
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	SESSION-STARTUP-READING.58.2.10	64a0c1f024108714361f27e17f40f0f28bbad71c272805fe8ecd308f388adac3
-docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	SESSION-STARTUP-READING.60.2.4	228e19afd0cfe2687ecba82b1404613dcea475ea54773f6424f483c8beda94b7
+docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	SESSION-STARTUP-READING.60.2.5	caaf9d28747053e5c2773955f45370851b43e3895f805427dcc5c3a7790e24c7
 docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	SESSION-STARTUP-READING.60.2.4	ec07eeb9fa59909253959d02bf9760e91b404daf0663fd6a54aea61e293bbec4
 docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	SESSION-STARTUP-READING.59.4	64418cd134e668f732cd9b4584caa4a8c615d86584182b5bb2469fd7317e4388
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23

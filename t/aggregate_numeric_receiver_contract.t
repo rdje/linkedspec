@@ -169,6 +169,8 @@ Top::
     return([
         input_slice(1,wide), input_slice(4,wide), input_slice(1,2),
         input_slice(1,"1e+20"),
+        input_slice(4,1), input_slice(5,1), input_slice(wide,1),
+        input_slice("1",1), input_slice(-1,1),
         drop_front([1,2],wide), drop_front(items,wide), items.drop_front(wide),
         drop_front(items,"1e+20"), drop_front(items,"1"), drop_front(items,2.5),
         drop_front(items,-1), drop_front(items), items
@@ -182,6 +184,7 @@ SPEC
     my $compatibility_slice = substr($input, 1, $quoted_width);
     my $expected = $json->encode([
         '🙂éZ', '', '🙂é', $compatibility_slice,
+        '', undef, undef, '🙂', 'Z',
         [], [], [], [1,2], [2], [1,2], [1,2], [2], [1,2],
     ]);
 

@@ -561,9 +561,12 @@ sub source_slice_text {
  my ($info, $string_ref, $start, $width, $provenance) = @_;
  return undef unless defined($start) && defined($width);
  my $source_length = length($$string_ref);
+ my $start_is_whole_number = !ref($width)
+  && LinkedSpec::Numeric::is_nonnegative_whole_number($start);
+ return undef if $start_is_whole_number && $start > $source_length;
  if (
   !ref($start) && !ref($width)
-  && $start =~ /\A(?:0|[1-9][0-9]*)\z/
+  && ($start_is_whole_number || $start =~ /\A(?:0|[1-9][0-9]*)\z/)
   && $start <= $source_length
  ) {
   my $remaining = $source_length - $start;
