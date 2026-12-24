@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-24 — Reclaim idle Rust build output
+
+REPO-HYGIENE.43 removed 10.24 GiB across the idle Rust target and a
+superseded log. The selected paths had no file residue, and
+locked offline Cargo dependency metadata matched before and after.
+
 ## 2026-12-24 — Clip Lua array bounds before calculating indices
 
 Lua bounds large slice widths and front-drop counts before addition. Both

@@ -32,7 +32,18 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.42`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.43`.
+
+- ID: `REPO-HYGIENE.43`
+  Status: `done`
+  Goal: Reclaim due, idle LinkedSpec build output and the superseded Rust test log.
+  Acceptance: Preserve source inputs, dependency stores, historical readers and current book output.
+  Verification tier: `focused`
+  Focused checks: Target inode and allocation census, liveness, residue, locked offline resolution and book.
+  Canonical trigger: Next clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.43.json`
+  Verification: Guarded Cargo clean and exact log unlink removed 10,992,136,192 allocated bytes. No file residue. Offline metadata matched byte for byte.
+  Commit: `REPO-HYGIENE.43: reclaim idle generated build output`.
 
 - ID: `REPO-HYGIENE.42`
   Status: `done`
@@ -648,7 +659,7 @@ the durable handoff state current.
 
 - `2026-10-23`: .21 completes the due retained review, accepted12 custody and current book example; no removals. Resume director-priority signed17.
 
-- `2026-10-11`: .16 completes the due retained review with zero removals, exact metadata/full channels/readonly24/9306 and preceding optional-kind baseline. Own fixed-baseline namespace repair .3.2.1.10 immediately after clean landing, before cache .9.
+- `2026-10-11`: .16 metadata review retained all outputs. Exact chronology in `b8c281d64:docs/tasks/REPO-HYGIENE.md`.
 
 - 2026-10-09: `.14` completes the due retained metadata review at the clean foundation boundary; producer/input authority .2.1 follows.
 
@@ -680,7 +691,7 @@ the durable handoff state current.
   caches, and fifteen provenance/liveness-checked stale generation logs; preserved depot content, the unrelated
   18G `claude-501` tree, unknown temp trees, `rgx` corpus artifacts, and all tracked content.
 
-- `2026-10-10`: Due retained .15 metadata review passes with13433 parent rows/15594802423 bytes and three separate Rust locations; zero removals. Fresh per-file metadata, traversal and four channel controls pass; readonly19-input7303-byte claim/Knowledge1339/10272 align. A premature review rejected a missing capture before any verification write; final review follows capture completion. Targeted Git audit repairs .1/.2 original pending commit projections without changing dated proof. Normal hooks govern clean landing before assignment required .5.2.
+- `2026-10-10`: .15 metadata review retained all outputs and repaired commit pointers. Exact chronology in `b8c281d64:docs/tasks/REPO-HYGIENE.md`.
 
 ## Acceptance Checklist — REPO-HYGIENE.17
 

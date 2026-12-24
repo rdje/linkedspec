@@ -8,7 +8,8 @@ answers:
   - "why can Rust target allocated blocks change while its bytes remain identical"
   - "does cargo clean dry-run create a compiler-information cache"
   - "where is the November18 Rust target cleanup verified"
-date: 2026-11-18
+  - "why does the empty Cargo target directory come back after cleaning"
+date: 2026-12-24
 status: dated focused monitor/Rust cleanup; historical raw replay unavailable
 tags: [cleanup, git, rust, storage, hardlinks]
 evidence: "docs/checkpoints/local-monitor-cleanup45-2026-11-18/REVIEW.md; docs/checkpoints/rust-target-cleanup45-2026-11-18/REVIEW.md; docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1.json"
@@ -52,3 +53,9 @@ Default Cargo clean --dry-run creates .rustc_info.json (352 bytes in the actual
 tiny fixture). The documented CARGO_CACHE_RUSTC_INFO=0 switch prevents that output;
 empty/one-name/two-hardlink-name controls report0/1/2 files without changing
 captured metadata. Do not assume a dry-run is universally free of side effects.
+
+`tools/project_data_env.sh` prepares `CARGO_TARGET_DIR` when a project-data
+wrapper starts. On December 24 the guarded clean left the target absent.
+The next wrapper created an empty target directory. With
+`CARGO_CACHE_RUSTC_INFO=0`, running locked offline Cargo metadata left it empty
+and returned the exact pre-clean metadata. See `docs/claims/REPO-HYGIENE.43.json`.

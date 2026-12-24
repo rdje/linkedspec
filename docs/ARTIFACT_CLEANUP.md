@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-12-22T23:01:20Z
-- Summary: REPO-HYGIENE.41 removed 9,140,228,096 allocated file bytes from the idle Cargo target and four superseded verification logs. The CI wrapper separately removed its 13.1 GiB workspace.
+- Date: 2026-12-24T06:26:39Z
+- Summary: REPO-HYGIENE.43 removed 10,992,136,192 allocated file bytes (10.24 GiB) from the idle Cargo target and a superseded test log. Locked offline dependency metadata was byte-identical afterward.

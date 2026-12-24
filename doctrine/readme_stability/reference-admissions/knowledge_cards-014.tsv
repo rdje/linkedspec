@@ -33,7 +33,7 @@ docs/knowledge/variant-specific-cli-requirement.md	TYPE-REFERENCE-BOOK.1.2.20.1.
 docs/knowledge/verification-cadence-policy.md	TYPE-REFERENCE-BOOK.1.2.23.4.10.2	c5b7696fdd8941bf39df7a85383a892ebd043ef81719d87ab1bb30f9ae1d96f4
 docs/knowledge/verification-field-task-epoch.md	TYPE-REFERENCE-BOOK.1.2.23.4.44.0	26b34ffd4ed07aca52b9b454733f4ab0bd956e411607e85059d4d63a188252d9
 docs/knowledge/verification-output-chunk-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	06909441328e5b042a3abd5f911b622eed668e5d6f4d3d029e952ef4f00f33c7
-docs/knowledge/verified-monitor-retirement-and-rust-accounting.md	TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2	0afaf326f4eb1ece00741b464268ab1718e8ecdada462708e53d1d76dcf4d602
+docs/knowledge/verified-monitor-retirement-and-rust-accounting.md	REPO-HYGIENE.43	1abc175c15aea69305dfa17fbbebd418dbb22d3655d72b744c9ac35d57500563
 docs/knowledge/with-result-selection-source-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4dc6beed40a22aa352a1aad1a450c46c73623bb2f95f50cce0cfc0a20bdf767f
 docs/knowledge/working-vars-no-strict-need-my-lexical.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bef0745a3fd57bbce5fe7fef8db35a7f47350fc0baa2d7b3ea91c9ab329f3243
 docs/knowledge/write-map-leaves-neutral-composition.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1f45c33b8ce6ec4f32f1a86bb6765da6b583eaed1521af81d0e70bf042b02aa4

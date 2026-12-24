@@ -10,6 +10,17 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-24 — Check Cargo resolution after reclaiming its target
+
+The guarded clean found no external hardlinks or active readers and removed
+the idle target. Cargo's dry run counted all 57,409 names. The inode census
+counted 18,586 unique files and agreed with `du -x -k -s rust/target` on
+10,988,752,896 allocated bytes. The project-data wrapper recreates the empty
+target directory for later invocations. With `CARGO_CACHE_RUSTC_INFO=0`,
+locked offline `cargo metadata` matched before and after and left it empty.
+The cleanup also removed one superseded test transcript. The passing focused
+transcript remains available.
+
 ## 2026-12-24 — Keep Lua array index arithmetic in bounds
 
 The Lua runtime clips widths before adding the start and caps front-drop

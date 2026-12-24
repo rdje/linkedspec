@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.43",
+  "claims": [
+    {
+      "name": "december-twenty-four-idle-output",
+      "statement": "The cleanup removed 10,992,136,192 allocated file bytes. Locked offline Cargo metadata matched byte for byte before and after the operation.",
+      "scope": "LinkedSpec at b8c281d64. Unique inodes in rust/target and the single-link superseded substitution-flags-59.5-rust.log. The measure covers allocated file blocks.",
+      "rederive": {
+        "status": "checked",
+        "command": "Compare du -x -k -s rust/target with the guarded census in docs/checkpoints/REPO-HYGIENE.38/rust_cleanup.py before applying it. Check the superseded log with the regular, ignored, idle_file and remove_file helpers in copies_cleanup.py from the same directory. Check both selections for file residue and compare cargo metadata --locked --offline --format-version 1 through tools/run_cargo_local.sh with CARGO_CACHE_RUSTC_INFO=0 before and after removal.",
+        "granularity": "Allocated bytes per unique Cargo inode and for one independently verified single-link log.",
+        "result": "The 18,586-inode target census and du agreed on 10,988,752,896 bytes. The single-link log accounted for 3,383,296 bytes. Cargo removed the target, its wrapper recreated an empty directory for metadata, and the selected log was absent. The passing focused log remained available."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Cargo's per-name total measures the allocated storage occupied by unique files.",
+        "oracle": "Compare native Cargo dry-run output with independent du and the device/inode census.",
+        "red_control": "Cargo reported 19.2 GiB over 57,409 names, while du and the independent guarded count of 18,586 unique inodes agreed on 10,988,752,896 allocated bytes."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "The tracked guard and rebuild recipes remain. Removed inode allocations, expired process state, and the superseded transcript are unavailable for exact historical replay."
+      }
+    }
+  ]
+}

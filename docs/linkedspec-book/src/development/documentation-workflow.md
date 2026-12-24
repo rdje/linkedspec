@@ -1385,6 +1385,11 @@ Canonical CI removes its managed scratch directory when the run finishes
 successfully. Cargo's reusable `rust/target` lives outside that directory.
 Check that CI has exited and the target is idle before running `cargo clean`.
 
+To verify dependency resolution after cleanup, run
+`CARGO_CACHE_RUSTC_INFO=0 bash tools/run_cargo_local.sh metadata --manifest-path rust/Cargo.toml --locked --offline --format-version 1`.
+Compare the output with a capture from before cleaning. The wrapper prepares
+an empty target directory, so check that it contains no build files.
+
 {{#include ../../../ARTIFACT_CLEANUP.md:3:4}}
 
 An old test tree can contain both generated copies and unique inputs. Match
