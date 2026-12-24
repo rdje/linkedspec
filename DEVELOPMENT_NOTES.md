@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-24 — Share the Rust array bounds example across carriers
+
+The example covers clip, empty, zero-count and omitted-count results with an
+independent expected value. Adjacent take and drop helpers check the same
+oversized count. The emitted module runs in the existing standalone crate
+harness, alongside restoration and generated-plan checks in the caller.
+
 ## 2026-12-24 — Preserve historical source views after flag repairs
 
 Dart records the exact parent and successor. Rust updates the existing

@@ -432,6 +432,69 @@ mod cat_example {
 }
 
 #[test]
+fn array_slice_bounds_survive_rust_carriers() {
+    let source = include_str!("../../../examples/array-slice-bounds.spec");
+    let parsed = parse_spec_with_user_functions(source).expect("parse array slice example");
+    validate(&parsed).expect("validate array slice example");
+    let compiled = compile(&parsed).expect("compile array slice example");
+    let serialized = serde_json::to_string(&compiled).expect("serialize array slice example");
+    let restored: CompiledSpec = serde_json::from_str(&serialized).expect("restore compiled spec");
+    let expected = json!([
+        [2, 3],
+        [2, 3],
+        [[], [], [], []],
+        [[1, 2, 3], [1, 2, 3], [], []],
+        [1, 2, 3]
+    ]);
+    for candidate in [compiled.clone(), restored] {
+        assert_eq!(
+            Engine::new(candidate)
+                .execute_value("xhello", &ExecutionOptions::new())
+                .expect("execute array slice example"),
+            expected
+        );
+    }
+    let plan = [
+        GeneratedPlanRow {
+            label: "Top",
+            family: "default",
+        },
+        GeneratedPlanRow {
+            label: "Done",
+            family: "default",
+        },
+    ];
+    let identity = "examples/array-slice-bounds.spec";
+    assert_eq!(
+        execute_generated_parser_v2(
+            &serialized,
+            &plan,
+            "xhello",
+            identity,
+            GENERATED_SOURCE_CONTRACT
+        )
+        .expect("execute generated array slice plan"),
+        expected
+    );
+
+    let emitted = emit_rust_source_v2(&compiled, identity).expect("emit array slice example");
+    let expected_json = expected.to_string();
+    run_generated_crate(
+        "linkedspec_array_slice_bounds",
+        format!(
+            r#"
+{emitted}
+#[test]
+fn standalone_array_slice_bounds() {{
+    let expected: serde_json::Value = serde_json::from_str({expected_json:?}).unwrap();
+    assert_eq!(crate::execute("xhello").unwrap(), expected);
+}}
+"#
+        ),
+    );
+}
+
+#[test]
 fn emitted_compact_hash_key_book_example_preserves_evaluated_keys() {
     let source = include_str!("../../../examples/compact-hash-keys.spec");
     let parsed = parse_spec_with_user_functions(source).expect("parse compact-key book example");

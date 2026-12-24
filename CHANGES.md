@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-24 — Verify array slice bounds through Rust carriers
+
+The book and the Rust regression share one executable slice example. The
+native, restored, generated and independently compiled routes preserve the
+exact arrays for extreme counts and leave the source array intact.
+
 ## 2026-12-24 — Bind reviewed Rust and Dart substitution sources
 
 Historical replay accepts the reviewed flag repair and reuses the recorded

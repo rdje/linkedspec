@@ -6,14 +6,15 @@ Continue product verification for array-slicing boundaries.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.59.6 binds the repaired source images and verifies historical replay.
+SESSION-STARTUP-READING.60.2.1 verifies the Rust array bounds example through all selected carriers.
 
 ## Next Action
 
-Continue the array-slicing carrier and backend boundary work under SESSION-STARTUP-READING.60.2.
+Probe peer array-slicing boundaries and own any confirmed repairs under SESSION-STARTUP-READING.60.2.2.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.60.2.1 — Rust array slice, take and drop examples pass focused carrier checks.
 - SESSION-STARTUP-READING.59.6 — The reviewed Rust and Dart images pass historical replay.
 - SESSION-STARTUP-READING.59.5 — Rust and Dart substitution flag regressions pass focused checks.
 - SESSION-STARTUP-READING.59.4 — The examples, book and historical source replay pass.
@@ -29,7 +30,6 @@ Continue the array-slicing carrier and backend boundary work under SESSION-START
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7 — Six historical publication outputs moved to verified ignored storage.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5.1 — Historical claims verify from identical published inputs.
 - SESSION-STARTUP-READING.59.3.1 — Dart scoped substitution passes focused native, restored and generated checks.
-- REPO-HYGIENE.41 — Verified post-CI cleanup and locked offline Cargo resolution.
 
 ## History
 

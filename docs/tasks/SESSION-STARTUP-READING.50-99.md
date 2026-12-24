@@ -925,7 +925,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Verify substitution flag repairs at the next canonical milestone or clean push.
   Dependencies: .59.6.
 - ID: `SESSION-STARTUP-READING.60`
-  Status: `pending`
+  Status: `active`
   Goal: Make Rust array slicing obey documented bounds without panics.
   Dependencies: prerequisite .3/.4/.5; coordinate .55 integer-conversion boundaries.
   Children: `.60.1`, `.60.2`, `.60.3`
@@ -943,15 +943,36 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Exact checklist: `1833513ae:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.1.
 
 - ID: `SESSION-STARTUP-READING.60.2`
-  Status: `pending`
+  Status: `active`
   Goal: Prove slice safety through supported Rust carriers and equivalent backend boundaries.
   Dependencies: .60.1.
+  Children: `.60.2.1`, `.60.2.2`.
   Acceptance: Add independent exact-value regressions for helper and receiver forms, exercise direct,
     serialized/generated/emitted/standalone consumers, and inspect adjacent take/drop slicing arithmetic.
     Probe remaining backends with bounded inputs; fix or task-own every measured discrepancy.
   Verification: `pending`. Preserve independent carrier proof, count-kind policy and Perl large-count
     fallback repair. Prior exact probes and backend owners at `22acd0418:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.2.
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.60.2.1`
+  Status: `done`
+  Goal: Verify Rust array slice bounds through a shared book example and all source carriers.
+  Verification tier: `focused`
+  Focused checks: Native, serialized, generated-plan and compiled emitted results, primary CLI and book.
+  Canonical trigger: .60.3 or clean push.
+  Claim verification: none: Exact contract assertions.
+  Acceptance: Preserve the source array and bound slice, take and drop across extreme counts.
+  Commit: `SESSION-STARTUP-READING.60.2.1: verify Rust array slice carriers`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Preserve .60.1 panic inputs.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — .60.1 documents unchecked addition and indexing.
+  - [x] **FIX** — Run one exact book fixture across carriers.
+  - [x] **ADDRESSED (verified)** — CLI and compiled carriers pass.
+  - [x] **NO REGRESSION** — Neighboring helpers and input retention pass.
+  - [x] **LOCKSTEP** — Book and fact card use the same fixture.
+- ID: `SESSION-STARTUP-READING.60.2.2`
+  Status: `pending`
+  Goal: Verify peer array bounds and own any confirmed backend repairs.
+  Dependencies: .60.2.1.
 - ID: `SESSION-STARTUP-READING.60.3`
   Status: `pending`
   Goal: Close slice examples and canonical recurrence after bounds repair.
@@ -1728,7 +1749,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Dependencies: .83.1 and .45.3 committed with clean handoffs.
   Scope: The versioned grammar, exact authored expectations, source/descriptor readiness, native regression integration, all five backend integration guides and their shared landing page, and reviewed public chapter inventories (mutation70/selector69); preserve Lispish. Canonical mechanism and inventory evidence: docs/knowledge/sexpr-document-design.md and docs/knowledge/mutation-public-surface-no-drift.md.
   Acceptance: Consume all 37 authored cases without regenerating expected values from the parser. Prove complete recognition, all top-level forms, exact atom kinds/lexemes, both quote/backslash boundaries, EOF comments and atomic rejection. Exercise Perl/Rust/Dart/Julia/PUC Lua/LuaJIT with compiled-engine reuse after failures; retain an independent mutation showing that EOF alone cannot detect skipped text. Add precise further fixtures only when justified by implementation evidence. Run canonical proof for this public grammar implementation boundary before landing.
-  Verification: PASS: all 37 authored cases on six native runtimes (222 case outcomes), 21 token-spelling round trips per route and 16 same-engine post-rejection reuse checks per route. Perl has 44 top-level/168 nested assertions including descriptor readiness and the independent catch-all mutation; Rust one complete contract test, Dart 38 tests, Julia 91 assertions, and both Lua routes pass. Three initial Dart EOF-comment failures become green with a portable grammar branch, without changing authored expectations. Historical Lispish quoted-LF fixtures pass 3/3 on Perl, and the new book command returns its exact documented value. Formatting, Dart analysis, shell syntax, book, Knowledge/memory/history/diff and doctrine checks govern landing. The public grammar/recurring-CI boundary requires the exact staged canonical receipt; native file delivery and final report admission remain separate. Complete shipped-inventory proof PASS: Rust auto-discovery parses, validates and compiles all 22 grammars; Perl return_descriptor passes 67 assertions (inventory plus three readiness checks per grammar); the public catalog lists the same 22 filenames exactly once. Current invariant prose no longer embeds a stale fixed count, and the 70/69 public guards retain every semantic mutation check. The Rust integration guide command builds and returns the exact documented two-form tagged value through the public loader and generic native consumer. Direct consumer boundary checks also pass empty documents, ordered two-form input and interstitial-junk rejection with empty stdout.
+  Verification: Canonical contract and shipped inventory pass. Exact record at `229984705:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .83.2.2.
   Commit: `SESSION-STARTUP-READING.83.2.2 - implement complete s-expression documents`
 
   Acceptance Checklist:

@@ -1449,22 +1449,16 @@ the end. Omitting the count keeps every remaining item. A count larger
 than the remaining length has the same effect, even when adding it to
 the start would overflow a machine integer.
 
-```spec
-Top::
- /x/ -> Done {
-  items = [1,2,3]
-  tail = slice(items,1)
-  wide = items.slice(1,18446744073709551616)
-  return([tail,wide,items.slice(3),slice(items,4,1),slice([],1,0),items])
- }
-Done:
- /[a-z]+/
+```text
+{{#include ../../../../examples/array-slice-bounds.spec}}
 ```
 
-On input `xhello` the Rust CLI returns
-`[[2,3],[2,3],[],[],[],[1,2,3]]`. The last array shows that both
-forms leave `items` unchanged. Use nonnegative integer positions and
-counts in shared specs.
+On input `xhello`, the Rust CLI, restored parser, generated plan and standalone
+emitted parser return `[[2,3],[2,3],[[],[],[],[]],[[1,2,3],[1,2,3],[],[]],[1,2,3]]`.
+When a count exceeds the array length, `take` and `take_last` keep the whole
+array, and `drop_front` and `drop_back` return empty arrays. The last result
+shows that `items` retains its original contents. Use nonnegative integer
+positions and counts in shared specs.
 
 In Perl, a numeric or string scalar supplies no array elements to these
 free helpers. In this example, count and membership return zero, selections

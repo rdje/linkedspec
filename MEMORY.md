@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `0cce7be20a4ab2e868154302acd4049f17003d46` — clean activation for SESSION-STARTUP-READING.59.6.
-- latest_completed_leaf: `SESSION-STARTUP-READING.59.6`, subject `SESSION-STARTUP-READING.59.6: bind substitution flag source images`.
-- active_work_unit: `SESSION-STARTUP-READING.59.6` substitution flag sources pass historical replay.
+- activation_commit: `22998470564f49984350acf1ee6bf5d285dafb21` — clean activation for SESSION-STARTUP-READING.60.2.1.
+- latest_completed_leaf: `SESSION-STARTUP-READING.60.2.1`, subject `SESSION-STARTUP-READING.60.2.1: verify Rust array slice carriers`.
+- active_work_unit: `SESSION-STARTUP-READING.60.2.1` Rust array bounds pass focused carrier checks.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Continue array-slicing carrier and backend verification under SESSION-STARTUP-READING.60.2. Substitution flag canonical verification stays with .59.7.
+- next_action: Probe peer array bounds and own repairs under SESSION-STARTUP-READING.60.2.2. Use the existing slice-boundary Knowledge Map cards and keep count-kind policy separate. .59.7 retains substitution flag canonical verification.
 - in_flight_uncommitted: none.
 - publication: Verified fast-forward from `3e04f0830` to `a4eabffcd7eaaca8b9f7f4b48614ec8f59f483e0`. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

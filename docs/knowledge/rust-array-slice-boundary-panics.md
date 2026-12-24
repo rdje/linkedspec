@@ -7,10 +7,12 @@ answers:
   - "can a large array slice count overflow in Rust"
   - "which task owns Rust array slice bounds repair"
 date: 2026-12-15
-status: SESSION-STARTUP-READING.60.1 fixed with focused Rust checks. Carrier and backend verification remains with .60.2 and .60.3.
+status: SESSION-STARTUP-READING.60.1 repaired Rust. .60.2.1 verifies native, restored, generated-plan and standalone output. Peer checks remain with .60.2.2.
 tags: [rust, array, slice, bounds, panic, runtime, parity]
 evidence: "SESSION-STARTUP-READING.3.3.21 at 19e943a4b7cbe68a5f538ff3f0ef17c54fc549f3 reads engine.rs 9279-10777, reproduces four small range panics and one Rust-only addition-overflow panic, and compares six bounded cases with Perl Get. Lowered/generated Perl text shows the existing bounds guards. Independent assertions check exact values, exit 101 and panic locations."
-reverify: "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --test integration_test array_slice_bounds_preserve_the_input -- --exact"
+reverify:
+  - "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --test integration_test array_slice_bounds_preserve_the_input -- --exact"
+  - "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --test source_emitter array_slice_bounds_survive_rust_carriers -- --exact --test-threads=1"
 ---
 
 # Rust bounds repair
@@ -29,7 +31,13 @@ with the current Rust CLI. The integration test checks the helper and
 receiver against the same source array and reads it back unchanged.
 Existing Rust numeric conversion clips negatives to zero and truncates
 positive fractions. Shared count policy stays under FUTURE-PARITY-BACKLOG.5.
-Carrier and backend verification remains with .60.2 and .60.3.
+The book and the Rust carrier regression share `examples/array-slice-bounds.spec`.
+The exact result covers omitted, zero and excessive counts, exact and beyond-end
+starts, and empty input arrays. The same fixture checks the four neighboring
+array edge helpers at the large count. Rust bounds the subtraction in `take_last`
+and `drop_back` by the array length, and `take` and `drop_front` use iterators.
+The fixture reads back the original array after computing the separate results.
+Peer behavior remains with .60.2.2 and canonical closure with .60.3.
 
 # September reproduction and cause
 
