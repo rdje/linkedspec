@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-24 — Apply extended substitution spacing once in Dart
+
+The statement path validates trailing flags and reuses the slash pattern's
+existing `x` normalization. Applying it again would discard a space that was
+escaped in the authored regex. Tests exercise both flag placements with the
+existing target selector and receiver guard.
+
 ## 2026-12-23 — Replay substitution source boundaries
 
 The audit admits the committed Julia interpreter and records the Lua

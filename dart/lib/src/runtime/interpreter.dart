@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import '../action/action_ast.dart';
@@ -8219,8 +8220,9 @@ final class LinkedSpecRuntimeEngine {
     if (source == null) {
       return false;
     }
+    final patternExpr = call.args[target.index + 1].value;
     final patternValue = _evaluatePatternArgument(
-      call.args[target.index + 1].value,
+      patternExpr,
       context,
       ruleLabel,
       currentEdge,
@@ -8253,7 +8255,20 @@ final class LinkedSpecRuntimeEngine {
             currentEdge,
           )
         : '';
-    final regex = _compileRegex(pattern, flags: flags);
+    if (flags.split('').any((flag) => !'gimosx'.contains(flag))) {
+      throw RuntimeInterpreterException(
+        '$helperName(${target.name}) in rule $ruleLabel '
+        'has invalid flags ${jsonEncode(flags)}',
+      );
+    }
+    final extended =
+        flags.contains('x') &&
+        (patternExpr is! ActionRegexLiteralExpr ||
+            !patternExpr.flags.contains('x'));
+    final regex = _compileRegex(
+      extended ? _extendedActionRegexPattern(pattern) : pattern,
+      flags: flags,
+    );
     if (regex == null) {
       return false;
     }

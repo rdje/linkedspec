@@ -574,8 +574,8 @@ Complete text/regex domains, contextual use and portable admission remain separa
 - **Returns**: Read the updated scalar by its name after the statement.
 - **Behavior**: `g` replaces all matches and `""` replaces the first. The flags can be a bare token or
   quoted literal. Slash patterns can carry `i`, `m`, `s`, and `x`. The compatibility flag `o` has no effect.
-  In Dart, put `x` on the slash pattern itself. Replacement strings can use `$0` for the whole
-  match and `$1` for the first capture.
+  Use `x` on the slash pattern or in the last argument to ignore unescaped pattern spacing.
+  Replacement strings can use `$0` for the whole match and `$1` for the first capture.
 - **Callbacks**: A `map_leaves!` callback may substitute into a separate scalar binding. A call aimed at
   the active receiver raises `receiver_mutation_reentrant` before any substitution operand runs.
 - **Boundary**: Use `substr(value, start, length?)` for a pure slice and `replace_substr(...)` for literal

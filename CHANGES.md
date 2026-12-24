@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-24 — Honor statement substitution flags in Rust and Dart
+
+Rust and Dart reject unsupported trailing flags before changing the scalar.
+Dart handles extended spacing in either flag position. Focused carrier and
+receiver checks cover the repair. Historical source binding follows in .59.6.
+
 ## 2026-12-23 — Verify scoped regex substitution across backends
 
 LinkedSpec's reference shows scoped and ordinary substitutions, callback

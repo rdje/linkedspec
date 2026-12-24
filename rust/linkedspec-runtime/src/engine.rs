@@ -11024,6 +11024,11 @@ impl Engine {
                     let pattern = literal_or_value_arg_text(raw_args, args, target_index + 1);
                     let replacement = literal_or_value_arg_text(raw_args, args, target_index + 2);
                     let flags = regex_subst_flags_arg(raw_args, args, target_index + 3);
+                    if flags.chars().any(|flag| !"gimosx".contains(flag)) {
+                        return Err(format!(
+                            "{name}({target}) in rule '{rule_label}' has invalid flags {flags:?}"
+                        ));
+                    }
                     let effective_pattern = regex_subst_pattern_with_flags(&pattern, &flags);
                     let re = rgx_core::Regex::compile(&effective_pattern).map_err(|e| {
                         format!(

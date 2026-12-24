@@ -803,7 +803,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Restore consistent statement regex substitution and active-receiver protection.
   Dependencies: prerequisite .3/.4/.5; coordinate .58 shared receiver-guard repair.
-  Children: `.59.1`, `.59.2`, `.59.3`, `.59.4`, `.59.5`
+  Children: `.59.1`, `.59.2`, `.59.3`, `.59.4`, `.59.5`, `.59.6`
   Acceptance: Preserve documented ordinary substitution, resolve flag-form and callback lowering discrepancies,
     reject active-receiver writes before effects, and retain pure substr slicing. Exact September evidence is
     in regex-substitution-callback-and-flag-discrepancies; no backend is credited with unmeasured coverage.
@@ -889,13 +889,29 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: Primary CLIs, Perl descriptors, image controls and book pass. Canonical staged receipt required.
   Commit: `SESSION-STARTUP-READING.59.4: verify scoped substitutions across backends`.
 - ID: `SESSION-STARTUP-READING.59.5`
-  Status: `pending`
+  Status: `done`
   Owner: LinkedSpec engineer.
   Goal: Honor the statement substitution flag contract in Rust and Dart.
   Dependencies: .59.4.
   Reproduce: `docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md`.
   Acceptance: Reject unsupported flags before mutation. Dart applies trailing `x` as for slash `x`.
-  Schedule: Next focused product work. Keep both aliases and active binding guards intact.
+  Verification tier: `focused`
+  Focused checks: Native, restored and plan flags, CLI and direct receiver guards.
+  Canonical trigger: Final clean push after reviewed successor bindings.
+  Claim verification: none: Exact return and rejection assertions.
+  Commit: `SESSION-STARTUP-READING.59.5: honor Rust and Dart substitution flags`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — CLI and carrier RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Trailing flags ignored.
+  - [x] **FIX** — Validate flags and apply Dart `x` once.
+  - [x] **ADDRESSED (verified)** — CLI and carriers pass.
+  - [x] **NO REGRESSION** — Target guards and slices pass.
+  - [x] **LOCKSTEP** — Book and fact card updated.
+- ID: `SESSION-STARTUP-READING.59.6`
+  Status: `pending`
+  Goal: Bind Rust and Dart flag repairs in the historical verifier.
+  Dependencies: .59.5.
+  Acceptance: Admit exact successors and retain original source views and negative controls.
 - ID: `SESSION-STARTUP-READING.60`
   Status: `pending`
   Goal: Make Rust array slicing obey documented bounds without panics.

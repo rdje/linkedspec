@@ -10,12 +10,12 @@ answers:
   - "does an unsupported helper descriptor stop Perl execution"
   - "which backends ignore unsupported substitution flags or a trailing x flag"
 date: 2026-09-07
-status: Scoped substitution and callback guards verified under SESSION-STARTUP-READING.59.4. Flag follow-up owned by .59.5.
+status: Scoped substitution and callback guards verified under SESSION-STARTUP-READING.59.4. Rust and Dart flag repairs receive focused verification under .59.5.
 tags: [rust, perl, dart, julia, lua, actionir, regex, substitution, callbacks, receiver-mutation, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.20 at 14a66b821d3ebb64eb91781ebd44e0b80e1f2030 reads engine.rs 7879-9278 and records ten paired primary Rust/Perl Get controls, ten lowering/generated-source captures, and six exact callback descriptor controls. Ordinary bare-g substitutions agree. Quoted flags and callback contexts diverge; Rust accepts four active-receiver substitutions, while Perl emits unsupported-helper markers for those calls and for two unrelated scalar controls. Independent assertions pass after matching the actual Perl error type/stage fields."
 reverify:
   - "bash tools/project_data_run.sh prove -Iperl t/regex_substitution_statement.t t/actionir_method_regex_undef_required_capture.t t/multiline_helper_pattern_validation.t t/map_leaves_mutation_perl_contract.t"
-  - "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract --test scalar_string_results --no-fail-fast -- regex_substitution named_target_regex_mutation_keeps_its_dedicated_overload receiver_mutation_final_write_guard_precedes_operand_effects receiver_write_spans_follow_the_executed_mutating_call --test-threads=1"
+  - "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib --test map_leaves_mutation_contract --test scalar_string_results --no-fail-fast -- regex_substitution named_target_regex_mutation_keeps_its_dedicated_overload named_target_substitution_rejects_unsupported_flags receiver_mutation_final_write_guard_precedes_operand_effects receiver_write_spans_follow_the_executed_mutating_call --test-threads=1"
   - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/scalar_string_results_test.dart test/map_leaves_mutation_contract_test.dart test/recognition_transaction_contract_test.dart"
   - "bash tools/run_julia_project_data.sh --project=julia --startup-file=no -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT = pwd(); include(\"julia/test/scalar_string_results_test.jl\"); include(\"julia/test/substring_optional_arguments_test.jl\"); include(\"julia/test/map_leaves_mutation_contract_test.jl\")'"
 ---
@@ -120,6 +120,16 @@ Run `lua/test/scalar_string_results_test.lua`,
 `lua/test/map_leaves_mutation_contract_test.lua` through
 `tools/run_lua_project_data.sh` on each ABI.
 
+# Rust and Dart flag repair in SESSION-STARTUP-READING.59.5
+
+Both statement spellings now reject unsupported trailing flags before writing
+the scalar. Dart applies extended spacing for a trailing `x` and reuses the
+already-normalized pattern when a slash literal itself carries `x`. The
+escaped-space control with both flag positions distinguishes one normalization
+from repeating it. Native, restored and generated-plan calls own the exact
+result and diagnostic checks in both affected backends. `.59.6` owns the
+historical source bindings for the next canonical gate.
+
 # Follow-up flag discrepancies from December 23
 
 The ordinary, detached callback, and scoped examples return the same values
@@ -143,9 +153,7 @@ on Dart. Switching the Dart call to `/A A/x` with trailing `""` returns `"X"`.
 Dart's `_regexLiteralPattern` normalizes extended spacing for slash flags.
 The substitution passes the trailing flags separately to `_compileRegex`,
 which handles `i`, `m`, and `s` without extended-spacing normalization.
-`SESSION-STARTUP-READING.59.5` owns the Rust and Dart fixes and their regression
-checks. Until then, the reference teaches the accepted flag spellings and these
-observed differences.
+`SESSION-STARTUP-READING.59.5` owns the repairs for these observations.
 
 # September intake
 

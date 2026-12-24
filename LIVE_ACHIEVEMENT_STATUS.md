@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue product repairs for statement regex substitution.
+Complete verification of statement regex substitution flags.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.59.4 verifies scoped substitution examples and binds the repaired source images.
+SESSION-STARTUP-READING.59.5 repairs unsupported Rust and Dart flags and Dart's trailing `x`.
 
 ## Next Action
 
-Reproduce the Rust and Dart substitution flag gaps under SESSION-STARTUP-READING.59.5.
+Bind the reviewed Rust and Dart sources under SESSION-STARTUP-READING.59.6 before canonical CI.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.59.5 — Rust and Dart substitution flag regressions pass focused checks.
 - SESSION-STARTUP-READING.59.4 — The examples, book and historical source replay pass.
 - SESSION-STARTUP-READING.59.3.3 — PUC Lua and LuaJIT pass the scoped checks.
 - SESSION-STARTUP-READING.59.3.2 — Julia passes scoped native, generated and emitted checks.
@@ -29,7 +30,6 @@ Reproduce the Rust and Dart substitution flag gaps under SESSION-STARTUP-READING
 - SESSION-STARTUP-READING.59.3.1 — Dart scoped substitution passes focused native, restored and generated checks.
 - REPO-HYGIENE.41 — Verified post-CI cleanup and locked offline Cargo resolution.
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17 — mdBook chapter growth and provenance checks pass.
-- REPO-HYGIENE.40 — Verified disposal of idle compiler output and superseded renders.
 
 ## History
 

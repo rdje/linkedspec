@@ -142,6 +142,60 @@ Top::
   });
 
   test(
+    'named target substitution rejects unsupported flags in each carrier',
+    () {
+      for (final call in [
+        'regex_subst(text, /A/, "X", e)',
+        'substr(Top, text, /A/, "X", "ge")',
+      ]) {
+        final parsed = parseSpecWithStagedUserFunctionDefinitions(
+          'Top:: I { text = "AA"; $call; return(text) } /x/',
+        );
+        final compiled = compileSpec(parsed);
+        final restored = SpecFile.fromJson(
+          (jsonDecode(jsonEncode(parsed.toJson())) as Map)
+              .cast<String, Object?>(),
+        );
+        final invalidFlags = throwsA(
+          predicate<Object>(
+            (error) => error.toString().contains('invalid flags'),
+          ),
+        );
+        for (final candidate in [compiled, compileSpec(restored)]) {
+          expect(
+            () => LinkedSpecRuntimeEngine(candidate).execute('x'),
+            invalidFlags,
+          );
+        }
+        expect(
+          () => executeGeneratedParserV2(
+            compiled,
+            buildGeneratedRulePlan(compiled),
+            'x',
+            'substitution-flags.spec',
+          ),
+          invalidFlags,
+        );
+      }
+    },
+  );
+
+  test('statement substitution applies extended spacing exactly once', () {
+    assertConsumers(
+      r'''Top:: I {
+        explicit = "AA aa";
+        regex_subst(explicit, /a a/, "X", gix);
+        slash = "AA";
+        substr(Top, slash, /A A/x, "Y", "");
+        repeated = "A A";
+        regex_subst(repeated, /A\ A/x, "Z", "x");
+        return([explicit, slash, repeated]);
+      } /x/''',
+      ['X X', 'Y', 'Z'],
+    );
+  });
+
+  test(
     'scoped regex substitution updates the named scalar in each carrier',
     () {
       for (final helper in ['substr', 'regex_subst']) {

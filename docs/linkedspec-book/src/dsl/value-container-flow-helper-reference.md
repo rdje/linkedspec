@@ -1039,9 +1039,12 @@ Write flags as a bare token such as `g` or a quoted literal such as `"g"`.
 `g` replaces all matches and `""` replaces the first match using the pattern's
 own flags. The pattern flags `i`, `m`, `s`, and `x` enable case folding,
 line anchors, dot matching newlines, and extended pattern spacing respectively.
-`o` is accepted for compatibility and has no effect. For extended matching in
-Dart, attach `x` to the slash pattern, as in `/A A/x`. A trailing `"x"` currently
-leaves the pattern's space significant in Dart.
+`o` is accepted for compatibility and has no effect.
+
+For example, `regex_subst(text, /a a/, "X", gix)` changes `"AA aa"` to `"X X"`.
+The `x` mode ignores the unescaped space in the pattern and `i` matches both
+letter cases. With `text = "A A"`, `regex_subst(text, /A\ A/x, "X", "x")`
+matches the escaped space and leaves `text` as `"X"`.
 
 This lifecycle action returns `["dog dog", "bc"]`.
 
@@ -1121,9 +1124,8 @@ fails during callback execution.
 
 Use only `g`, `i`, `m`, `s`, `x`, and `o` in the last argument. For example,
 with `text = "AA"`, `regex_subst(text, /A/, "X", e)` keeps `"AA"` on Perl,
-which marks the helper unresolved. Julia and Lua reject the call with an
-invalid-pattern-or-flags error. Rust and Dart currently ignore the unsupported
-`e` and change `text` to `"XA"`.
+which marks the helper unresolved. Rust and Dart reject the call with an invalid
+flags error. Julia and Lua report an invalid pattern or flags error.
 
 Example:
 

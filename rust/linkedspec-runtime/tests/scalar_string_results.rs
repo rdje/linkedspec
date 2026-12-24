@@ -53,6 +53,46 @@ fn named_target_regex_mutation_keeps_its_dedicated_overload() {
     );
 }
 
+#[test]
+fn named_target_substitution_rejects_unsupported_flags() {
+    for call in [
+        r#"regex_subst(text, /A/, "X", e)"#,
+        r#"substr(Top, text, /A/, "X", "ge")"#,
+    ] {
+        let source = format!(r#"Top:: I {{ text = "AA"; {call}; return(text) }} /x/"#);
+        let parsed = parse_spec_with_user_functions(&source).expect("parse");
+        validate(&parsed).expect("validate");
+        let spec = compile(&parsed).expect("compile");
+        let serialized = serde_json::to_string(&spec).expect("serialize");
+        let restored: CompiledSpec = serde_json::from_str(&serialized).expect("restore");
+        for candidate in [spec, restored] {
+            let error = Engine::new(candidate)
+                .execute_value("x", &ExecutionOptions::new())
+                .expect_err("unsupported flags must reject the substitution");
+            assert!(error.contains("invalid flags"), "{error}");
+        }
+        let plan = [GeneratedPlanRow {
+            label: "Top",
+            family: "default",
+        }];
+        let error = execute_generated_parser_v2(
+            &serialized,
+            &plan,
+            "x",
+            "substitution-flags.spec",
+            GENERATED_SOURCE_CONTRACT,
+        )
+        .expect_err("generated execution must also reject the substitution");
+        assert!(
+            error
+                .detail
+                .as_deref()
+                .is_some_and(|detail| detail.contains("invalid flags")),
+            "{error:?}"
+        );
+    }
+}
+
 fn assert_consumers(source: &str, expected: Value) {
     let parsed = parse_spec_with_user_functions(source).expect("parse");
     validate(&parsed).expect("validate");
