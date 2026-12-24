@@ -6,7 +6,7 @@ answers:
   - "does Julia input_slice require two arguments"
   - "does Julia input_slice evaluate an extra argument"
   - "why does Julia converting a large slice count throw InexactError"
-  - "why does Perl input_slice with a large floating width return ab"
+  - "why did Perl input_slice with a large floating width return ab"
   - "which task owns Julia input slice arity"
 date: 2026-09-11
 status: native arity repaired with focused proof; broader carriers and floating conversion remain open
@@ -82,12 +82,13 @@ Separately, Interpreter8996-9000 converts integral floating values directly to
 Int without catching range failure. Float64 1e20 therefore throws InexactError
 before input_slice/drop_front can apply a fallback. Existing Julia .2.9.1/.2 own
 that generic conversion boundary; copying the measured Perl values is not a fix.
-Perl SourceLocation558-571 checks ASCII integer spelling and otherwise calls host
+At the September baseline, Perl SourceLocation558-571 checks ASCII integer spelling and calls host
 substr, as recorded in [[perl-source-location-slice-compatibility]]. Here 1e20
 stringifies as 1e+20, fails that check, and host substr(xabc,1,1e20) returns ab.
 Perl's generated drop_front rejects that spelling and resets the count to zero.
-Startup .60.2 owns coherent count acceptance/repair across these routes. These
-measurements establish the mechanism, not a new normative numeric policy.
+Startup .60.2.3 later corrected the Perl whole-count conversion. See
+[[perl-source-location-slice-compatibility]] for the current behavior. The Perl
+recipe below records the original comparison.
 
 Existing core4/capture2/scope3/cursor17/complete-marks13/diagnostic82/logical232/
 typed-source127/write406 suites pass (886 plus one selected-set equality).

@@ -415,6 +415,8 @@ use 5.010;
 use strict;
 use warnings;
 
+use LinkedSpec::Numeric ();
+
 my $INPUT_SOURCE_ID = 'input';
 
 sub ensure_authority {
@@ -562,11 +564,17 @@ sub source_slice_text {
  if (
   !ref($start) && !ref($width)
   && $start =~ /\A(?:0|[1-9][0-9]*)\z/
-  && $width =~ /\A(?:0|[1-9][0-9]*)\z/
   && $start <= $source_length
-  && $width <= $source_length - $start
  ) {
-  return span_text($info, $string_ref, $start, $start + $width, $provenance)
+  my $remaining = $source_length - $start;
+  my $bounded_width;
+  if (LinkedSpec::Numeric::is_nonnegative_whole_number($width)) {
+   $bounded_width = $width > $remaining ? $remaining : $width;
+  } elsif ($width =~ /\A(?:0|[1-9][0-9]*)\z/ && $width <= $remaining) {
+   $bounded_width = $width;
+  }
+  return span_text($info, $string_ref, $start, $start + $bounded_width, $provenance)
+   if defined($bounded_width);
  }
  return substr($$string_ref, $start, $width)
 }

@@ -1465,6 +1465,27 @@ signed 64-bit maximum. Perl, Rust, Dart, Julia, PUC Lua 5.4.8 and LuaJIT all
 return the same arrays on `xhello`. Lua clips the requested width and the
 front-drop count to the available elements before calculating array indices.
 
+Perl's `drop_front` treats a finite whole-number count at least as large as the
+array length as an empty result. This also applies when Perl displays the
+number in scientific notation.
+
+```text
+Top:: I {
+    items = [1,2];
+    return([drop_front(items,100000000000000000000.0),
+        items.drop_front(100000000000000000000.0), items]);
+}
+```
+
+The result is `[[],[],[1,2]]`. The two calls return new arrays and `items`
+retains its contents. A quoted count such as `"1e+20"` keeps the existing
+text handling and drops zero elements. Regenerate existing Perl parser sources
+to pick up the front-drop change.
+
+Perl's `take`, `slice`, `take_last` and `drop_back` still read the count's
+decimal spelling. The same large number in those helpers follows their
+compatibility fallback and supplies a count of zero.
+
 In Perl, a numeric or string scalar supplies no array elements to these
 free helpers. In this example, count and membership return zero, selections
 and an unsuccessful index lookup return null, and join returns empty text.

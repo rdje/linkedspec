@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-24 — Clip wide Perl source widths and front-drop counts
+
+SESSION-STARTUP-READING.60.2.3 uses the remaining text or array length to
+bound a large whole numeric count. Native and emitted parsers pass the
+same checks, including controls for the existing quoted-count behavior.
+
 ## 2026-12-24 — Reclaim idle Rust build output
 
 REPO-HYGIENE.43 removed 10.24 GiB across the idle Rust target and a

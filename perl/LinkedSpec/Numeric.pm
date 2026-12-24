@@ -122,6 +122,23 @@ sub scalar_number {
  return POSIX::isfinite($number) ? $number : undef
 }
 
+sub is_nonnegative_whole_number {
+ my ($value) = @_;
+ return 0 unless defined($value) && !ref($value);
+ my $flags = B::svref_2object(\$value)->FLAGS;
+ # A string can also carry a cached numeric representation.
+ return 0 if $flags & B::SVf_POK();
+ return 0 unless $flags & (B::SVf_IOK() | B::SVf_NOK());
+ return POSIX::isfinite($value) && $value >= 0 && $value == int($value)
+}
+
+sub drop_front_count {
+ my ($value) = @_;
+ return $value if is_nonnegative_whole_number($value);
+ return 0 unless defined($value) && $value =~ /\A-?\d+\z/;
+ return $value < 0 ? 0 : $value
+}
+
 sub _normalized {
  my ($value) = @_;
  return undef unless defined($value) && POSIX::isfinite($value);

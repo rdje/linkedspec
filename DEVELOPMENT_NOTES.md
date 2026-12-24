@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-24 — Preserve Perl whole counts that display in scientific notation
+
+Perl now recognizes a native finite whole number independently of its string
+spelling. A source slice bounds the width before forming the end offset.
+Explicit front-drop counts keep scalar evaluation and compare with the array
+length before selecting elements. A quoted count still follows the prior
+compatibility handling. The Unicode source case and array controls pass with
+Perl Get and freshly loaded emitted code.
+
 ## 2026-12-24 — Check Cargo resolution after reclaiming its target
 
 The guarded clean found no external hardlinks or active readers and removed

@@ -6,14 +6,15 @@ Continue product verification for array-slicing boundaries.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.43 reclaims the idle Rust target and a superseded test log. Locked offline metadata matches.
+SESSION-STARTUP-READING.60.2.3 repairs large whole-number inputs to Perl source slice and array front-drop.
 
 ## Next Action
 
-Reproduce the Perl wide numeric-count boundaries under SESSION-STARTUP-READING.60.2.3.
+Repair the neighboring Perl array counts under SESSION-STARTUP-READING.60.2.4.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.60.2.3 — Perl Get, emitted code and CLI pass the wide-count checks.
 - REPO-HYGIENE.43 — Idle Rust build output and a superseded test log reclaimed.
 - SESSION-STARTUP-READING.60.2.2 — Both Lua ABIs pass array clipping and shared signed-maximum checks.
 - SESSION-STARTUP-READING.60.2.1 — Rust array slice, take and drop examples pass focused carrier checks.
@@ -29,7 +30,6 @@ Reproduce the Perl wide numeric-count boundaries under SESSION-STARTUP-READING.6
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2 — The historical Perl reader passes with local capture output.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1 — Monitor seed artifacts are local and the sealed inverse passes.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.8 — Verified packet restoration and historical readers with generated output outside tracking.
-- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.7 — Six historical publication outputs moved to verified ignored storage.
 
 ## History
 

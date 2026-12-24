@@ -160,5 +160,48 @@ SPEC
     }
 };
 
+subtest 'wide whole Perl counts clip before indexing' => sub {
+    my $spec = <<'SPEC';
+Top::
+ -> Done {
+    items = [1,2];
+    wide = 100000000000000000000.0;
+    return([
+        input_slice(1,wide), input_slice(4,wide), input_slice(1,2),
+        input_slice(1,"1e+20"),
+        drop_front([1,2],wide), drop_front(items,wide), items.drop_front(wide),
+        drop_front(items,"1e+20"), drop_front(items,"1"), drop_front(items,2.5),
+        drop_front(items,-1), drop_front(items), items
+    ]);
+ }
+Done:
+ /x/
+SPEC
+    my $input = 'x🙂éZ';
+    my $quoted_width = '1e+20';
+    my $compatibility_slice = substr($input, 1, $quoted_width);
+    my $expected = $json->encode([
+        '🙂éZ', '', '🙂é', $compatibility_slice,
+        [], [], [], [1,2], [2], [1,2], [1,2], [2], [1,2],
+    ]);
+
+    my %context;
+    my $parser = LinkedSpec::Get(\$spec, runtime_ctx_ref => \%context);
+    my $actual = $parser->(\$input);
+    is($context{last_error}, undef, 'native helpers finish');
+    is($json->encode($actual), $expected, 'native helpers clip native counts and retain compatibility');
+
+    my $emitted = LinkedSpec::emit_generated_source(
+        \$spec, source_identity => 'wide-slice-and-drop-counts.spec');
+    my $loaded = eval "package LinkedSpec::WideCountGenerated; $emitted; 1";
+    ok($loaded, 'generated source compiles') or diag($@);
+    if ($loaded) {
+        my $fresh_input = 'x🙂éZ';
+        my $fresh = eval { LinkedSpec::WideCountGenerated::Execute(\$fresh_input) };
+        is("$@", '', 'generated helpers finish');
+        is($json->encode($fresh), $expected, 'generated helpers clip native counts and retain compatibility');
+    }
+};
+
 done_testing() unless caller;
 1;

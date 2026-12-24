@@ -8671,6 +8671,7 @@ if ($method_call && $method_call->{method} eq 'num_add') {
    $tail_skip_expr = _lower_method_value_expr($tail_args->[1], $deps);
    $tail_skip_expr = $trim_action_ir_value->($tail_args->[1]) unless defined($tail_skip_expr) && length($tail_skip_expr);
    return undef unless defined($tail_skip_expr) && length($tail_skip_expr);
+   $tail_skip_expr = 'LinkedSpec::Numeric::drop_front_count(scalar('.$tail_skip_expr.'))';
   }
 
   my $array_symbol = $extract_array_symbol_name->($target_expr);
@@ -8678,7 +8679,7 @@ if ($method_call && $method_call->{method} eq 'num_add') {
       && !_method_value_is_numeric_literal($target_expr, $deps)) {
    return 'do { my $__ls_tail_len = scalar(@'.$array_symbol.'); $__ls_tail_len > 1 ? [@'.$array_symbol.'[1 .. $__ls_tail_len - 1]] : [] }'
     unless $tail_has_explicit_count;
-   return 'do { my $__ls_tail_skip = '.$tail_skip_expr.'; $__ls_tail_skip = 0 unless defined($__ls_tail_skip) && $__ls_tail_skip =~ /\A-?\d+\z/; $__ls_tail_skip = 0 if $__ls_tail_skip < 0; my $__ls_tail_len = scalar(@'.$array_symbol.'); $__ls_tail_len > $__ls_tail_skip ? [@'.$array_symbol.'[$__ls_tail_skip .. $__ls_tail_len - 1]] : [] }';
+   return 'do { my $__ls_tail_skip = '.$tail_skip_expr.'; my $__ls_tail_len = scalar(@'.$array_symbol.'); $__ls_tail_len > $__ls_tail_skip ? [@'.$array_symbol.'[$__ls_tail_skip .. $__ls_tail_len - 1]] : [] }';
   }
 
   my $lowered_target = _lower_method_value_expr($target_expr, $deps);
@@ -8687,7 +8688,7 @@ if ($method_call && $method_call->{method} eq 'num_add') {
 
   return 'do { my $__ls_tail = '.$lowered_target.'; if (defined($__ls_tail) && ref($__ls_tail) eq \'ARRAY\') { my $__ls_tail_len = scalar(@{$__ls_tail}); $__ls_tail_len > 1 ? [@{$__ls_tail}[1 .. $__ls_tail_len - 1]] : [] } else { [] } }'
    unless $tail_has_explicit_count;
-  return 'do { my $__ls_tail = '.$lowered_target.'; if (defined($__ls_tail) && ref($__ls_tail) eq \'ARRAY\') { my $__ls_tail_skip = '.$tail_skip_expr.'; $__ls_tail_skip = 0 unless defined($__ls_tail_skip) && $__ls_tail_skip =~ /\A-?\d+\z/; $__ls_tail_skip = 0 if $__ls_tail_skip < 0; my $__ls_tail_len = scalar(@{$__ls_tail}); $__ls_tail_len > $__ls_tail_skip ? [@{$__ls_tail}[$__ls_tail_skip .. $__ls_tail_len - 1]] : [] } else { [] } }';
+  return 'do { my $__ls_tail = '.$lowered_target.'; if (defined($__ls_tail) && ref($__ls_tail) eq \'ARRAY\') { my $__ls_tail_skip = '.$tail_skip_expr.'; my $__ls_tail_len = scalar(@{$__ls_tail}); $__ls_tail_len > $__ls_tail_skip ? [@{$__ls_tail}[$__ls_tail_skip .. $__ls_tail_len - 1]] : [] } else { [] } }';
  }
  if ($method_call && $method_call->{method} eq 'take') {
   my $take_args = $normalize_collection_args->($method_call->{args} || [], 1, 2);

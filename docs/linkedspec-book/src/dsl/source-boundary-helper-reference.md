@@ -463,6 +463,13 @@ On both Lua hosts, a whole width larger than the available suffix returns that
 suffix. A start at or beyond the end returns the empty string. For Unicode and
 maximum-width examples, see [Lua input-slice clipping](values-containers-and-flow-helpers.md#lua-input-slice-clipping).
 
+For a nonnegative integer start within the input or at its end, Perl clips a
+finite nonnegative whole-number width to the available text before computing the end
+offset. On input `xabc`, `input_slice(1,100000000000000000000.0)`
+returns `"abc"`, and `input_slice(4,100000000000000000000.0)` returns `""`.
+Use an unquoted number for this behavior. Quoted widths keep Perl's existing
+text conversion.
+
 Dart and Perl enforce two positional arguments before evaluating the operands
 of a reached `input_slice` call. Missing, surplus and colon-keyword arguments
 raise `helper_arity_mismatch`; they do not supply defaults or ignore extras.

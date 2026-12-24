@@ -946,7 +946,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Prove slice safety through supported Rust carriers and equivalent backend boundaries.
   Dependencies: .60.1.
-  Children: `.60.2.1`, `.60.2.2`, `.60.2.3`.
+  Children: `.60.2.1` through `.60.2.4`.
   Acceptance: Verify helper and receiver slice, take and drop across Rust carriers and peers. Own count gaps.
   Exact intake: .60.2 at `22acd0418:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
 - ID: `SESSION-STARTUP-READING.60.2.1`
@@ -958,13 +958,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Claim verification: none: Exact contract assertions.
   Acceptance: Preserve the source array and bound slice, take and drop across extreme counts.
   Commit: `SESSION-STARTUP-READING.60.2.1: verify Rust array slice carriers`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Preserve .60.1 panic inputs.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — .60.1 documents unchecked addition and indexing.
-  - [x] **FIX** — Run one exact book fixture across carriers.
-  - [x] **ADDRESSED (verified)** — CLI and compiled carriers pass.
-  - [x] **NO REGRESSION** — Neighboring helpers and input retention pass.
-  - [x] **LOCKSTEP** — Book and fact card use the same fixture.
+  Exact checklist: `c3d511aa9:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.2.1.
 - ID: `SESSION-STARTUP-READING.60.2.2`
   Status: `done`
   Goal: Bound Lua array slice and front-drop arithmetic at signed maximum.
@@ -975,17 +969,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: .60.3 or clean push.
   Claim verification: none: Exact bound and value assertions.
   Commit: `SESSION-STARTUP-READING.60.2.2: clip Lua array helper bounds`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — PUC native loses the expected suffix.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Indices add before clipping.
-  - [x] **FIX** — Clip counts before adding.
-  - [x] **ADDRESSED (verified)** — Both Lua ABIs and CLI pass.
-  - [x] **NO REGRESSION** — Zero, empty and ordinary controls pass.
-  - [x] **LOCKSTEP** — Book and fact card updated.
+  Exact checklist: `b8c281d64:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.2.2.
 - ID: `SESSION-STARTUP-READING.60.2.3`
-  Status: `pending`
+  Status: `done`
   Goal: Address the recorded Perl wide numeric-count fallback.
   Dependencies: .60.2.2.
+  Verification tier: `focused`
+  Focused checks: Get, CLI, emitted code, selected Phase 0 and book.
+  Canonical trigger: .60.3.
+  Claim verification: none: Exact result assertions.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get and CLI RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `call_spec_handler_subst` shows spelling-based fallback.
+  - [x] **FIX** — Clip native whole counts.
+  - [x] **ADDRESSED (verified)** — Focused checks PASS.
+  - [x] **NO REGRESSION** — Quoted and ordinary controls PASS.
+  - [x] **LOCKSTEP** — Book examples PASS.
+  Commit: `SESSION-STARTUP-READING.60.2.3: clip Perl whole numeric counts`.
+- ID: `SESSION-STARTUP-READING.60.2.4`
+  Status: `pending`
+  Goal: Fix Perl wide counts in slice, take, take_last and drop_back.
+  Dependencies: .60.2.3.
+  Evidence: `docs/knowledge/perl-source-location-slice-compatibility.md`.
 - ID: `SESSION-STARTUP-READING.60.3`
   Status: `pending`
   Goal: Close slice examples and canonical recurrence after bounds repair.
