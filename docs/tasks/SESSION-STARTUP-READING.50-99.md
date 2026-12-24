@@ -788,7 +788,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Teach final and nonfinal rejection and detached callback writes. Keep historical evidence.
   Verification tier: `canonical`
   Focused checks: Public mutation examples, CLI routes and book.
-  Gate defects: Stale source replay, Phase0 and signed spans; Perl scratch, callback alias and dispatch; Dart self-hosted trailing `#` in four member patterns (f4eb11196). Unicode CLI passes in both environments on all five backends. Two Dart suites pass with exact EOF, CRLF and comment boundaries. The audit checks the preimage and requires the new matcher digest.
+  Gate defects: See .58.3 at `22acd0418:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
   Canonical trigger: Exact staged receiver repair closeout with the mutation and primary CLI matrices.
   Claim verification: none: Exact contract assertions.
   Verification: Receipt-bound `tools/run_ci_local.sh` with `LINKEDSPEC_RUN_MUTATION_MATRIX=1` and `LINKEDSPEC_RUN_CLI_MATRIX=1`.
@@ -803,7 +803,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `active`
   Goal: Restore consistent statement regex substitution and active-receiver protection.
   Dependencies: prerequisite .3/.4/.5; coordinate .58 shared receiver-guard repair.
-  Children: `.59.1`, `.59.2`, `.59.3`, `.59.4`
+  Children: `.59.1`, `.59.2`, `.59.3`, `.59.4`, `.59.5`
   Acceptance: Preserve documented ordinary substitution, resolve flag-form and callback lowering discrepancies,
     reject active-receiver writes before effects, and retain pure substr slicing. Exact September evidence is
     in regex-substitution-callback-and-flag-discrepancies; no backend is credited with unmeasured coverage.
@@ -834,7 +834,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Exact checklist: `3b8e44481:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
 
 - ID: `SESSION-STARTUP-READING.59.3`
-  Status: `active`
+  Status: `done`
   Goal: Close substitution composition through supported carriers and remaining backends.
   Dependencies: .59.1, .59.2.
   Children: `.59.3.1`, `.59.3.2`, `.59.3.3`.
@@ -842,7 +842,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     target spans and pre-evaluation effects; exercise reconstructed/generated/emitted/standalone routes.
     Probe Dart, Julia, PUC Lua and LuaJIT and fix or explicitly task-own every measured discrepancy.
     Keep the existing neutral contract's receiver-identity invariant and strengthen runtime recurrence.
-  Verification: Cross-carrier closure pending after the focused backend repairs.
+  Verification: Backend carrier checks and shared CLI scope pass. Flag findings owned by .59.5.
 - ID: `SESSION-STARTUP-READING.59.3.1`
   Status: `done`
   Activation: `30afe23f599fe92c50c11d7e90268df90a3e6241`.
@@ -872,23 +872,30 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: .59.4 and final push.
   Claim verification: none: Authored correctness regressions.
   Commit: `SESSION-STARTUP-READING.59.3.3: fix Lua scoped substitutions`.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Both CLIs miss the scoped binding.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Lua dispatch targets the scope.
-  - [x] **FIX** — Select the target and guard flagged final calls.
-  - [x] **ADDRESSED (verified)** — Both ABIs pass focused CLI and carrier checks.
-  - [x] **NO REGRESSION** — Slices, Unicode spans and pre-effect refusal pass.
-  - [x] **LOCKSTEP** — Book, Knowledge Map and task record agree.
+  Verification: Both ABIs pass CLI and carrier checks. Checklist at `22acd0418`, this leaf.
 - ID: `SESSION-STARTUP-READING.59.4`
-  Status: `pending`
+  Status: `done`
+  Owner: LinkedSpec engineer.
   Goal: Align substitution and receiver-write public teaching after repaired recurrence.
   Dependencies: .59.1-.59.3.
   Acceptance: Document exact flags and statement/value boundaries, working unrelated callback substitution,
     active-receiver rejection and invalid-form diagnostics with substantial examples. Reconcile all broad
     helper-guard claims; retain dated defect evidence and run rendered-book plus canonical no-drift closeout.
     Bind the committed Julia and Lua sources before historical CI.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `canonical`
+  Focused checks: Public examples, exact source replay and book.
+  Canonical trigger: Staged cross-backend substitution closeout.
+  Claim verification: none: Exact contract assertions.
+  Verification: Primary CLIs, Perl descriptors, image controls and book pass. Canonical staged receipt required.
+  Commit: `SESSION-STARTUP-READING.59.4: verify scoped substitutions across backends`.
+- ID: `SESSION-STARTUP-READING.59.5`
+  Status: `pending`
+  Owner: LinkedSpec engineer.
+  Goal: Honor the statement substitution flag contract in Rust and Dart.
+  Dependencies: .59.4.
+  Reproduce: `docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md`.
+  Acceptance: Reject unsupported flags before mutation. Dart applies trailing `x` as for slash `x`.
+  Schedule: Next focused product work. Keep both aliases and active binding guards intact.
 - ID: `SESSION-STARTUP-READING.60`
   Status: `pending`
   Goal: Make Rust array slicing obey documented bounds without panics.
@@ -914,11 +921,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Add independent exact-value regressions for helper and receiver forms, exercise direct,
     serialized/generated/emitted/standalone consumers, and inspect adjacent take/drop slicing arithmetic.
     Probe remaining backends with bounded inputs; fix or task-own every measured discrepancy.
-  Verification: `pending` — the original .60 intake measured primary Rust and public Perl; its captured
-    diagnostic source alone did not credit large-count Perl execution or structured carriers.
-    Julia .1.17 adds native/reconstructed and executed Perl large-count controls: drop_front throws and slice/substr truncate incorrectly in Julia while the paired Perl controls succeed. Julia .2.10 owns repair; exact replay and carrier limitations live in docs/knowledge/julia-large-number-and-slice-boundaries.md.
-    Julia .1.18 confirms safe typed clipping at Int maximum but conversion failure for Float64 1e20. Perl falls back to host substr and returns ab for input_slice(1,1e20) on xabc; its drop_front instead treats scientific spelling as invalid and leaves [1,2]. This owner must reconcile accepted count kinds/ranges and repair or explicitly reject unsafe fallback behavior; exact causal replay is in docs/knowledge/julia-input-slice-arity-and-count-boundaries.md. Julia .2.9 owns conversion, .2.11 arity.
-    Lua .1.20 repeats six fresh Perl facade/lowering/source controls: integral max-width clips correctly but floating 1e20 still yields ab; both Lua hosts yield abc for that floating case. Lua .2.13.3/.4 separately own PUC typed-slice integer overflow. Preserve this owner for accepted count policy and Perl fallback repair; no reference result is automatically normative. Exact replay: docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md.
+  Verification: `pending`. Preserve independent carrier proof, count-kind policy and Perl large-count
+    fallback repair. Prior exact probes and backend owners at `22acd0418:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.2.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.60.3`
   Status: `pending`

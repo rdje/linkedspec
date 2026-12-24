@@ -569,16 +569,18 @@ Complete text/regex domains, contextual use and portable admission remain separa
 
 ### `substr(target, pattern, replacement, flags)` / `regex_subst(...)`
 - **Signature**: `substr(target, pattern: regex-or-scalar, replacement: scalar, flags: scalar)` or
-  `regex_subst(target, pattern, replacement, flags)`
-- **Returns**: no value; mutates the named scalar target.
-- **Behavior**: Applies regex substitution to the current scalar target value. `g` performs global replacement;
-  `i`, `m`, `s`, and `x` are regex flags; `o` is accepted as a compatibility no-op. Replacement strings can use
-  `$0` for the whole match and numbered capture references such as `$1`.
-- **Perl**: The statement accepts flags as a bare token or quoted literal. Slash patterns can carry
-  their own `i`, `m`, `s`, and `x` flags. A `map_leaves!` callback may substitute into another scalar
-  binding. The active receiver raises `receiver_mutation_reentrant` at the attempted target.
-- **Boundary**: This is the legacy statement-style mutation form used by shipped specs. It is intentionally
-  separate from pure `substr(value, start, length?)` character slicing and from literal `replace_substr(...)`.
+  `regex_subst(target, pattern, replacement, flags)`. Either spelling accepts an initial rule name,
+  as in `regex_subst(Example, target, /cat/, "dog", g)`.
+- **Returns**: Read the updated scalar by its name after the statement.
+- **Behavior**: `g` replaces all matches and `""` replaces the first. The flags can be a bare token or
+  quoted literal. Slash patterns can carry `i`, `m`, `s`, and `x`. The compatibility flag `o` has no effect.
+  In Dart, put `x` on the slash pattern itself. Replacement strings can use `$0` for the whole
+  match and `$1` for the first capture.
+- **Callbacks**: A `map_leaves!` callback may substitute into a separate scalar binding. A call aimed at
+  the active receiver raises `receiver_mutation_reentrant` before any substitution operand runs.
+- **Boundary**: Use `substr(value, start, length?)` for a pure slice and `replace_substr(...)` for literal
+  replacement. See the [worked substitution examples](../dsl/value-container-flow-helper-reference.md#statement-style-regex-substitution)
+  for scoped calls, the active receiver diagnostic, and Perl descriptor reporting for invalid forms.
 - **Example**: `substr(value, '"|\s', "", go)` removes quotes and whitespace from `value` in place. Single quotes
   keep the embedded double quote readable; the equivalent double-quoted pattern remains valid.
 

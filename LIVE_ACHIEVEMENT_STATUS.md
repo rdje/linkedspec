@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Complete shared verification for the scoped substitution repairs.
+Continue product repairs for statement regex substitution.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.59.3.3 resolves Lua scoped targets and guards callback writes on both ABIs.
+SESSION-STARTUP-READING.59.4 verifies scoped substitution examples and binds the repaired source images.
 
 ## Next Action
 
-Resume shared substitution verification and teaching under SESSION-STARTUP-READING.59.4.
+Reproduce the Rust and Dart substitution flag gaps under SESSION-STARTUP-READING.59.5.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.59.4 — The examples, book and historical source replay pass.
 - SESSION-STARTUP-READING.59.3.3 — PUC Lua and LuaJIT pass the scoped checks.
 - SESSION-STARTUP-READING.59.3.2 — Julia passes scoped native, generated and emitted checks.
 - REPO-HYGIENE.42 — Remote SHA verified and 500-commit cadence recorded.
@@ -29,7 +30,6 @@ Resume shared substitution verification and teaching under SESSION-STARTUP-READI
 - REPO-HYGIENE.41 — Verified post-CI cleanup and locked offline Cargo resolution.
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17 — mdBook chapter growth and provenance checks pass.
 - REPO-HYGIENE.40 — Verified disposal of idle compiler output and superseded renders.
-- REPO-HYGIENE.39 — Verified disposal of the completed substitution test logs.
 
 ## History
 

@@ -1022,20 +1022,27 @@ Rationale:
 - Use `cat(...)` when the rule already knows the fragments and does not need array staging.
 - Use `coalesce(length(...), 0)` when missing text should count as zero. Plain `length(undef)` stays undefined.
 
-Statement-style regex substitution is a separate mutation form used by some shipped specs:
+### Statement-style regex substitution
+
+Use `regex_subst` or the four-argument `substr` form to change a scalar.
 
 ```text
 substr(value, '"|\s', "", go)
 regex_subst(value, /^\[(\d+)\]$/, "$1", o)
 ```
 
-Those forms mutate the named scalar target. `g` applies the replacement globally; `i`, `m`, `s`, and `x` are regex
-flags; `o` is accepted as a compatibility no-op. Keep this form out of receiver-dot value chains, where
-`substr(value, start, length?)` means character slicing. Single-quoted and double-quoted scalar literals are the
-same variant-agnostic `.spec` surface on every backend; prefer the delimiter that keeps the pattern readable.
+Each call updates the named scalar in place. Use it as a statement and read the
+target on the next line. For character slicing in a value expression or receiver
+chain, use `substr(value, start, length?)`.
 
-On Perl, write the flags as a bare token such as `g` or a quoted literal such as
-`"g"`. An empty string selects a single replacement with no extra pattern flags.
+Write flags as a bare token such as `g` or a quoted literal such as `"g"`.
+`g` replaces all matches and `""` replaces the first match using the pattern's
+own flags. The pattern flags `i`, `m`, `s`, and `x` enable case folding,
+line anchors, dot matching newlines, and extended pattern spacing respectively.
+`o` is accepted for compatibility and has no effect. For extended matching in
+Dart, attach `x` to the slash pattern, as in `/A A/x`. A trailing `"x"` currently
+leaves the pattern's space significant in Dart.
+
 This lifecycle action returns `["dog dog", "bc"]`.
 
 ```text
@@ -1046,7 +1053,7 @@ Example:: I {
 }
 ```
 
-The same substitution can update a separate scalar from a Perl `map_leaves!`
+The same substitution can update a separate scalar from a `map_leaves!`
 callback. Here the callback reads the updated scalar, so the resulting pair is
 `["DOG", ["DOG"]]`.
 
@@ -1062,8 +1069,8 @@ Example:: I {
 }
 ```
 
-On Dart, Julia and Lua, both `regex_subst` and statement `substr` accept an initial rule name
-before the scalar binding. This parser returns `["YY", ["YY"], "bc"]` for `x`.
+Both `regex_subst` and statement `substr` accept an initial rule name before the
+scalar binding. This parser returns `["YY", ["YY"], "bc"]` for `x`.
 The callback substitutes into the separate `text` binding and returns its updated
 value as the new leaf.
 
@@ -1082,16 +1089,41 @@ Example::
   /x/
 ```
 
-On Perl, Rust, Dart, Julia and Lua, targeting the active `tree` binding with either
-substitution spelling raises `receiver_mutation_reentrant` before evaluating
-the pattern, replacement or flags. The structured Rust, Dart, Julia and Lua errors include
-the authored call location. A function parameter with the same name as the active
-receiver can still be updated because it is a separate binding. Perl records
-unsupported substitution forms in the descriptor's `unresolved_helpers`.
+Targeting the active traversal receiver with either spelling raises
+`receiver_mutation_reentrant` before evaluating the pattern, replacement, or
+flags. This parser fails on `x` at the attempted write inside the callback.
 
-In Julia and Lua, the guard also applies if a flagged substitution is the final call
-in the callback. A final pure slice such as `substr(value, 1, 2)` returns the
-slice for the new leaf.
+```text
+Example::
+  I {
+    tree = ["leaf"]
+    tree.map_leaves!() {
+      regex_subst(Example, tree, /leaf/, "X", "g")
+      return(value)
+    }
+    return(tree)
+  }
+  /x/
+```
+
+Perl identifies the authored target span. Rust, Dart, Julia and Lua identify the
+authored call span. Protection follows the resolved binding, so a function
+parameter with the same spelling can be updated through its own binding.
+The guard also applies in the callback's final position. A final pure slice
+such as `substr(value, 1, 2)` supplies the slice as the new leaf.
+
+Perl reports invalid substitution forms through the descriptor's
+`unresolved_helpers`. For example, `result = regex_subst(text, /A/, "X", "g")`
+and `regex_subst(text, /A/, { text = "effect"; "X" }, g)` both add
+`regex_subst` to that list. The rejected calls leave `text` unchanged and skip
+their operands. A well-formed call against the active receiver is resolved and
+fails during callback execution.
+
+Use only `g`, `i`, `m`, `s`, `x`, and `o` in the last argument. For example,
+with `text = "AA"`, `regex_subst(text, /A/, "X", e)` keeps `"AA"` on Perl,
+which marks the helper unresolved. Julia and Lua reject the call with an
+invalid-pattern-or-flags error. Rust and Dart currently ignore the unsupported
+`e` and change `text` to `"XA"`.
 
 Example:
 

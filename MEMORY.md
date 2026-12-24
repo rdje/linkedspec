@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `c2b07c41d08dc449c3e96ae3261e2d579f8148fe` — clean activation for SESSION-STARTUP-READING.59.3.3.
-- latest_completed_leaf: `SESSION-STARTUP-READING.59.3.3`, subject `SESSION-STARTUP-READING.59.3.3: fix Lua scoped substitutions`.
-- active_work_unit: `SESSION-STARTUP-READING.59.3.3` Lua scoped substitution repair complete.
+- activation_commit: `22acd0418ffd49e05be48c5f949fed2e0f49a981` — clean activation for SESSION-STARTUP-READING.59.4.
+- latest_completed_leaf: `SESSION-STARTUP-READING.59.4`, subject `SESSION-STARTUP-READING.59.4: verify scoped substitutions across backends`.
+- active_work_unit: `SESSION-STARTUP-READING.59.4` scoped substitution verification complete.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Resume shared substitution checks and teaching under SESSION-STARTUP-READING.59.4. Bind the committed Julia and Lua runtime images before canonical CI.
+- next_action: Reproduce and repair unsupported Rust/Dart flags and Dart's trailing `x` under SESSION-STARTUP-READING.59.5. The substitution Knowledge Map card has the CLI cases.
 - in_flight_uncommitted: none.
 - publication: Verified fast-forward from `3e04f0830` to `a4eabffcd7eaaca8b9f7f4b48614ec8f59f483e0`. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

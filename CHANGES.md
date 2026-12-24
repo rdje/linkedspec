@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-23 — Verify scoped regex substitution across backends
+
+LinkedSpec's reference shows scoped and ordinary substitutions, callback
+binding protection, and Perl descriptor diagnostics. Historical CI checks the
+exact new Julia and Lua sources. Follow-up .59.5 owns Rust and Dart flag gaps.
+
 ## 2026-12-23 — Fix scoped regex substitution in Lua
 
 PUC Lua and LuaJIT select the scalar target in scoped `substr` and

@@ -8,8 +8,9 @@ answers:
   - "do quoted regex substitution flags work on Perl and Rust"
   - "where are callback substitution and flag-form repairs tracked"
   - "does an unsupported helper descriptor stop Perl execution"
+  - "which backends ignore unsupported substitution flags or a trailing x flag"
 date: 2026-09-07
-status: Focused repairs complete for Perl, Rust, Dart, Julia and Lua through SESSION-STARTUP-READING.59.3.3. Shared acceptance pending under .59.4.
+status: Scoped substitution and callback guards verified under SESSION-STARTUP-READING.59.4. Flag follow-up owned by .59.5.
 tags: [rust, perl, dart, julia, lua, actionir, regex, substitution, callbacks, receiver-mutation, diagnostics]
 evidence: "SESSION-STARTUP-READING.3.3.20 at 14a66b821d3ebb64eb91781ebd44e0b80e1f2030 reads engine.rs 7879-9278 and records ten paired primary Rust/Perl Get controls, ten lowering/generated-source captures, and six exact callback descriptor controls. Ordinary bare-g substitutions agree. Quoted flags and callback contexts diverge; Rust accepts four active-receiver substitutions, while Perl emits unsupported-helper markers for those calls and for two unrelated scalar controls. Independent assertions pass after matching the actual Perl error type/stage fields."
 reverify:
@@ -118,6 +119,33 @@ Run `lua/test/scalar_string_results_test.lua`,
 `lua/test/substring_optional_arguments_test.lua` and
 `lua/test/map_leaves_mutation_contract_test.lua` through
 `tools/run_lua_project_data.sh` on each ABI.
+
+# Follow-up flag discrepancies from December 23
+
+The ordinary, detached callback, and scoped examples return the same values
+through the Perl, Rust, Dart, Julia, PUC Lua 5.4.8 and LuaJIT CLIs. An active
+receiver write exits with parser failure in each CLI. Existing native and
+emitted regressions inspect the typed cause and span behind that failure.
+All six invocations expand `$0` and `$1` in the control `regex_subst(text,
+/(a)/, "$0/$1", "ig")`, returning `"A/Aa/a"` from `text = "Aa"`.
+
+Run the primary Rust and Dart commands with `--input x` and the inline spec
+`Top:: I { text = "AA"; regex_subst(text, /A/, "X", e); return(text) } /x/`.
+Both return `"XA"` with exit 0. Rust's `regex_subst_pattern_with_flags` selects
+recognized letters and the dispatcher applies the replacement even when an
+unknown letter remains. Dart's `_compileRegex` reads recognized booleans and
+the mutation statement records a successful write. The same source leaves
+`"AA"` unchanged on Perl, whose descriptor marks the helper unresolved, and
+fails on Julia, PUC Lua and LuaJIT.
+
+Replacing `/A/` with `/A A/` and `e` with `"x"` returns `"X"` on Rust and `"AA"`
+on Dart. Switching the Dart call to `/A A/x` with trailing `""` returns `"X"`.
+Dart's `_regexLiteralPattern` normalizes extended spacing for slash flags.
+The substitution passes the trailing flags separately to `_compileRegex`,
+which handles `i`, `m`, and `s` without extended-spacing normalization.
+`SESSION-STARTUP-READING.59.5` owns the Rust and Dart fixes and their regression
+checks. Until then, the reference teaches the accepted flag spellings and these
+observed differences.
 
 # September intake
 

@@ -2100,9 +2100,9 @@ Existing public generated forms remain: `regex_subst(text, /A/, "X", g)` and
 AST lowering recognize the same literal substitution statement. For a tracked
 receiver name, callback lowering passes the actual scalar slot and authored
 target span to the existing receiver guard before substitution. The
-[helper reference](value-container-flow-helper-reference.md) shows the Perl
-statement and callback forms. `SESSION-STARTUP-READING.59` tracks the remaining
-runtime checks.
+[helper reference](value-container-flow-helper-reference.md#statement-style-regex-substitution)
+shows the statement and callback forms and explains how Perl reports unresolved
+substitution uses in a descriptor.
 
 Known and opaque required children cannot donate equal-text publication to either
 enclosing owner; known capture uses the actual selected callback identity. The

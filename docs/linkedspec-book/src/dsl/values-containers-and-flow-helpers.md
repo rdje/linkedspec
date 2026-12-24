@@ -1160,6 +1160,11 @@ The callback result replaces the current leaf; after all callbacks succeed, `tre
 
 The exclamation mark authorizes this traversal operation to replace leaves. It does not let callback code mutate the receiver binding directly. Assignment, bracket write, nested bang, mutation helpers, array-end methods, and binding-target array pipelines aimed at the active receiver fail with `receiver_mutation_reentrant`; unrelated bindings and distinct same-spelling scoped bindings remain legal. Callback failure leaves the receiver unchanged.
 
+[Statement regex substitutions](value-container-flow-helper-reference.md#statement-style-regex-substitution)
+follow the same rule for `regex_subst` and the mutating overload of `substr`,
+including calls that start with a rule name. The guard checks the selected
+binding before any pattern, replacement, or flag expression runs.
+
 Perl also guards a scalar assignment in a separately invoked codeblock.
 This example fails with `receiver_mutation_reentrant` before the assignment
 evaluates its right-hand side. A parameter named `tree` in the codeblock

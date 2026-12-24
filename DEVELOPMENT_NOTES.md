@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-23 — Replay substitution source boundaries
+
+The audit admits the committed Julia interpreter and records the Lua
+parent/successor pair. Historical images still resolve to their existing
+sources. The focused replay rejects modified current inputs and the Julia
+predecessor used in place of its current image.
+
 ## 2026-12-23 — Share Lua substitution dispatch across callback positions
 
 The Lua statement path selects the scoped binding and its operand offset before
