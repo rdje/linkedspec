@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-12-24T06:26:39Z
-- Summary: REPO-HYGIENE.43 removed 10,992,136,192 allocated file bytes (10.24 GiB) from the idle Cargo target and a superseded test log. Locked offline dependency metadata was byte-identical afterward.
+- Date: 2026-12-25T19:10:24Z
+- Summary: HOSTED-CI.1 removed stale historical recovery fixtures after matching their generated payloads to the committed archive manifest. Other scratch entries were retained.

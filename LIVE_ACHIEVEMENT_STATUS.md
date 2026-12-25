@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Prepare GitHub-hosted CI using the shared canonical gate.
+Verify GitHub-hosted CI and the shared canonical gate on a published `main` push.
 
 ## Latest Completed Slice
 
-LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18 removes aggregate task-store ceilings and retains bounded task views.
+HOSTED-CI.1 restores hosted triggers and prepares the clean runner for the canonical gate.
 
 ## Next Action
 
-Open the hosted CI restoration leaf and verify its run on an authorized push to `main`.
+Push the canonically verified `main` and observe the exact GitHub Actions run through completion.
 
 ## Recent Completions
 
+- HOSTED-CI.1 — Hosted workflow delegates to the canonical gate after toolchain setup.
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18 — Bounded task views over a growing task store.
 - SESSION-STARTUP-READING.60.3 — Reviewed Lua interpreter and shared slice examples recorded.
 - SESSION-STARTUP-READING.60.2.5 — Perl source starts beyond the input return null in Get, emitted code and CLI.
@@ -29,7 +30,6 @@ Open the hosted CI restoration leaf and verify its run on an authorized push to 
 - SESSION-STARTUP-READING.59.3.2 — Julia passes scoped native, generated and emitted checks.
 - REPO-HYGIENE.42 — Remote SHA verified and 500-commit cadence recorded.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 — Historical source checks accept the reviewed successors.
-- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4 — The compiler-cache reader verifies the executable from the local archive.
 
 ## History
 

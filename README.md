@@ -91,7 +91,7 @@ bash tools/run_ci_local.sh
 ```
 
 Focused checks, staged-candidate receipts, and gate composition are documented in [TOOLBOX.md](TOOLBOX.md). Hosted
-GitHub Actions are intentionally disabled; the local gate is authoritative.
+GitHub Actions runs this same gate on `main` pushes, pull requests, and manual runs.
 
 ## Status and support
 

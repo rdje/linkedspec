@@ -115,6 +115,10 @@ def historical_source_controls():
         "reference_scope_objectives", root / "tests/language-readiness/verify_objectives.py")
     audit = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(audit)
+    hosted = audit.owned_hosted_ci_doctrine_stage()
+    for name in hosted.SOURCES:
+        assert hosted.read_before(name) == audit.git("show", f"7abcb59f9:{name}")
+    assert len(audit.falsify_current_source_stage(audit.owned_hosted_ci_doctrine_stage)) == 4
     artifact = audit.owned_bare_edge_artifact_stage()
     for name in artifact.SOURCES:
         assert artifact.read_before(name) == audit.git("show", f"7186055aa^:{name}")

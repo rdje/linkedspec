@@ -8,6 +8,9 @@ December 15 frontier. Focused checks cover indexed child entry in Dart, Perl and
 
 `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18` removes aggregate task-store ceilings. Reader views and individual task parts retain their bounds under ADR `0147`.
 
+`HOSTED-CI.1` restores GitHub Actions around the shared canonical gate under ADR `0148`.
+`HOSTED-CI.2` owns the authorized `main` push and observation of the exact hosted run.
+
 `SESSION-STARTUP-READING.23` preserves the compiler's actual failing rule and dependency evidence in Perl semantic queries.
 `.24` preserves caller exception state across Perl trace detail callbacks.
 `.25.1` makes `gd_check` use the reference value's magnitude for percentage tolerances.

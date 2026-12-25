@@ -14,9 +14,8 @@
 #   E3 git hook    : .githooks/pre-commit calls this (fast local gate; activate via
 #                    `git config core.hooksPath .githooks`). HONEST LIMIT: a local hook is
 #                    bypassable (`--no-verify`, unset hooksPath) — it is not the backstop.
-#   E4 CI          : tools/run_ci_local.sh runs the same driver. Hosted GitHub Actions is disabled
-#                    (docs/decisions/0004) — the local CI gate is the source of truth, so the
-#                    un-bypassable leg is only as strong as the next local-gate run.
+#   E4 CI          : tools/run_ci_local.sh runs the same driver locally and in GitHub Actions
+#                    (docs/decisions/0148-hosted-ci-shared-gate.md).
 #
 # Check-script contract (DOCTRINE_ENFORCEMENT.md §4): each registered check is any executable that
 # (1) exits 0 iff the doctrine holds, nonzero on breach; (2) explains breaches on stderr;

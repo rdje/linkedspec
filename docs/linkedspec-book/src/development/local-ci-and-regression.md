@@ -36,7 +36,7 @@ The staged task-tree delta changes verification declarations for exactly one sta
 
 Each task-tree leaf records its tier and exact focused checks. For canonical work, first stage the exact candidate and leave no unstaged tracked or untracked non-ignored files. The gate binds success to base `HEAD` and a read-only SHA-256 of Git's full-index binary staged diff in repository-local project data. The pre-commit doctrine rejects a missing or stale canonical receipt. After commit, an exact receipt can be promoted to committed `HEAD`; the pre-push hook reuses it only when it matches, otherwise it runs the complete gate once.
 
-This means a normal batch pays for focused proof on each commit and full proof once before push. Local Git hooks remain bypassable, and hosted CI remains disabled, so this is strong normal-workflow enforcement rather than a claim of literal impossibility. Publish earlier when the [outgoing byte budget](documentation-workflow.md#outgoing-publication-byte-budget) requires it.
+This means a normal batch runs focused proof on each commit and full proof once before push. GitHub Actions also runs the shared gate after a push to `main`. Publish earlier when the [outgoing byte budget](documentation-workflow.md#outgoing-publication-byte-budget) requires it.
 
 The historical objective verifier also checks reviewed successors before reading
 historical source images. For example, it checks the committed ignore-rule
@@ -596,10 +596,11 @@ The GitHub workflow is intentionally kept as a thin wrapper around the same comm
 
 ```text
 .github/workflows/ci.yml
-  -> bash tools/run_ci_local.sh
+  -> bash tools/run_hosted_ci.sh
+  -> exec bash tools/run_ci_local.sh
 ```
 
-That means local validation and hosted validation are intentionally not two separate systems when hosted CI is enabled.
+The middle step prepares the runner. The last step runs the same tests and selects the same defaults as a local invocation.
 ## Primary CLI conformance fixtures
 
 The primary command has a separate backend-neutral, byte-exact fixture runner:
@@ -1215,17 +1216,19 @@ and the exact four-backend callable matrix.
 
 ## Hosted GitHub Actions status
 
-Hosted GitHub Actions CI is currently disabled for cost-control reasons.
+The `ci` workflow runs on pushes to `main`, pull requests, and manual dispatch. For a manual run, open the repository's Actions tab, select **ci**, choose **Run workflow**, and select the ref to test. The regression job reports both setup failures and failures from `tools/run_ci_local.sh`.
 
-The workflow file remains tracked because the local CI script audits it as part of the repository's validation surface, but the hosted workflow no longer runs on `push` or `pull_request`. It is left behind `workflow_dispatch` with a disabled job guard, so even an accidental manual dispatch does not spend runner minutes.
+The hosted job uses an arm64 macOS runner. Its disposable checkout volume gives the shared process-locality test a separate filesystem from the runner's temporary directories. The setup step prepares Perl, Rust, Dart, Julia, PUC Lua 5.4.8, LuaJIT, native dependencies, and the locked package inputs. It uses full Git ancestry and fetches historical file contents on demand. It also fetches the task-index inputs that the gate reads offline.
 
-To re-enable hosted CI later, restore the `push` and `pull_request` triggers in `.github/workflows/ci.yml`, remove the job-level disabled guard, and run the local gate before pushing the re-enable commit.
+For external testing, subscribe to GitHub's `workflow_run` event and accept the `completed` action. For example, to start work on the exact revision from a push, select `workflow_run.event == "push"` and `workflow_run.head_branch == "main"` for the `ci` workflow, then test `workflow_run.head_sha`. Dispatch on the completed action for every conclusion, including `success` and `failure`. GitHub reports the conclusion separately. External delivery requires a subscription. [GitHub webhook event and payload](https://docs.github.com/en/webhooks/webhook-events-and-payloads#workflow_run)
+
+GitHub lists three CPU cores, 7 GB of RAM, and 14 GB of storage for the standard arm64 macOS runner. The six-hour job limit covers setup and the gate. The sparse checkout volume uses physical storage from that same runner. The Actions run page shows the failing step when setup, resources, or a regression prevents the gate from passing. [Runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) [Job limits](https://docs.github.com/en/actions/reference/limits)
 
 ## What the local gate checks
 
 `tools/run_ci_local.sh` currently does the following:
 
-- verifies required commands are available: `git`, `perl`, and `prove`,
+- verifies `git`, `perl`, `prove`, `python3`, `dart`, and `julia` are available and initializes the macOS sandbox,
 - verifies required tracked files exist, including the primary CLI, neutral manifest/runner/tests, local gate,
   `perl/LinkedSpec.pm`, and `t/phase0_regression.t`,
 - verifies key tracked input directories are present and non-empty,

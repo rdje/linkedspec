@@ -1,7 +1,7 @@
 # 0004 — Hosted GitHub Actions CI is disabled; `tools/run_ci_local.sh` is the source of truth
 
 - Date: 2026-06-04
-- Status: accepted; per-ordinary-commit cadence superseded by ADR `0073`
+- Status: superseded by ADR `0148` for hosting and ADR `0073` for local verification cadence
 - Tags: ci, environment
 
 ## Context

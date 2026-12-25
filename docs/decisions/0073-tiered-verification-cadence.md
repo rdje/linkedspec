@@ -4,6 +4,9 @@
 - Status: accepted; implementation owned by `VERIFICATION-CADENCE-POLICY.0`
 - Tags: verification, testing, local-ci, commit-workflow, hooks, doctrine, productivity, receipts
 
+ADR `0148` restores hosted execution of the same gate. The local verification
+tiers and exact pre-push receipt policy in this decision still apply.
+
 ## Context
 
 LinkedSpec's complete local CI gate is intentionally broad and remains the source of truth because hosted GitHub

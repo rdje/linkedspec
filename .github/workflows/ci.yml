@@ -1,27 +1,41 @@
 name: ci
 
-# Hosted GitHub Actions CI is intentionally disabled to avoid consuming the
-# account's included Actions minutes. Keep this workflow tracked because the
-# local CI gate audits that GitHub CI delegates to the same repo-root script.
-# Re-enable by restoring push/pull_request triggers and removing the job guard.
-on:
+'on':
   workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
 
 jobs:
   phase0-regression:
-    if: ${{ false }}
-    runs-on: ubuntu-latest
+    runs-on: macos-26
     steps:
+      - name: Prepare the checkout volume
+        run: |
+          set -euo pipefail
+          runner_data="$GITHUB_WORKSPACE/.linkedspec-data"
+          mount_path="$runner_data/hosted-volume"
+          mkdir -p "$mount_path"
+          available_kib=$(df -Pk "$runner_data" | awk 'NR == 2 { print $4 }')
+          [[ "$available_kib" =~ ^[1-9][0-9]*$ ]]
+          hdiutil create -size "${available_kib}k" -type SPARSE -fs APFS -volname LinkedSpec-CI "$runner_data/hosted.sparseimage"
+          sudo -n hdiutil attach -nobrowse -owners off -mountpoint "$mount_path" "$runner_data/hosted.sparseimage"
+          test "$(/usr/bin/stat -f %d "$mount_path")" != "$(/usr/bin/stat -f %d /tmp/)"
+          sudo -n install -d -o "$(id -un)" -g "$(id -gn)" "$mount_path/checkout"
+          df -h "$runner_data" "$mount_path"
+
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Show Perl toolchain
-        run: |
-          perl -V:version
-          prove --version
+        with:
+          path: .linkedspec-data/hosted-volume/checkout
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
 
       - name: Run shared local CI gate
-        run: bash tools/run_ci_local.sh
+        working-directory: .linkedspec-data/hosted-volume/checkout
+        run: bash tools/run_hosted_ci.sh

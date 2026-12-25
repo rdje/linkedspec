@@ -101,8 +101,8 @@ Startup uses the targeted-reading and 2–5 minute recovery guidance in `SESSION
 `scripts/check_memory_architecture.sh` (E2 invariants), `.githooks/` (E3 fast commit plus canonical push boundary —
 activate once with `git config core.hooksPath .githooks`), and the local CI gate
 `tools/run_ci_local.sh` (E4 backstop, which runs the self-check first). Hosted GitHub
-Actions is disabled (`docs/decisions/0004-hosted-ci-disabled-local-gate.md`), so the
-local gate is the source of truth. The composed **Knowledge Map** retrieval layer **is
+Actions uses the same canonical gate (`docs/decisions/0148-hosted-ci-shared-gate.md`).
+The composed **Knowledge Map** retrieval layer **is
 adopted** here (`knowledge-map/` bundle, derived `KNOWLEDGE_MAP.md`, fact cards in
 `docs/knowledge/`); its gate (`knowledge-map/scripts/check_knowledge_map.sh` + the
 local regeneration pre-commit step) runs in `.githooks/pre-commit` and `tools/run_ci_local.sh`.

@@ -1,7 +1,7 @@
 docs/decisions/0001-task-tree-and-commit-doctrine.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ea6c76ce5cf7c86a99260773de3bec8eade01d183831e21794d839819f8800f8
 docs/decisions/0002-all-target-actionir-ready-invariant.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5c6407e12b8471eea6f9fa3955db7908a2d8356b75c7618826d0a83f23d3e0a2
 docs/decisions/0003-raw-perl-free-spec-authoring.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0d25361633aac15599afb235840f6433ea193c9d9531079ce257f559514f8f39
-docs/decisions/0004-hosted-ci-disabled-local-gate.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	23ef8b13356097904cfa7f03fe968e306830867521c5af4629765b9b6c91cc9b
+docs/decisions/0004-hosted-ci-disabled-local-gate.md	HOSTED-CI.1	44ea3e019133386e3d092e1bdc4501bd63d5cd899096274ddbd309fd27723824
 docs/decisions/0005-knowledge-map-retrieval-layer.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9a32ac895e20706460cbae95c980716b2163864d5442e0df95af826adb149f32
 docs/decisions/0006-multi-backend-vision.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a23af6aa80fea31346edf113fdfab53c79b1df81e6c8cf1b44cc4ad0a8c95be
 docs/decisions/0007-spec-format-terse-direction.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8b97269f089eef161633c209fb3cd7dcad2d8ad4190c472755280c6bf1bdde8a
@@ -70,7 +70,7 @@ docs/decisions/0069-bounded-change-and-notes-history.md	TYPE-REFERENCE-BOOK.1.2.
 docs/decisions/0070-engineering-notes-eleventh-segment-capacity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3e5c13d8853cc99d4d5ee5713ff018cf0fca51df361b8f969cb0e5858225f0a6
 docs/decisions/0071-engineering-notes-twelfth-segment-capacity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	20c6589c55c23277a9df95f7b991315a25ffb8ad5e592334b807be60a0376d98
 docs/decisions/0072-change-history-seventeenth-member-capacity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	98ec9ea9d610a9f2d85e9e71511bda5a7a7b974f177e06556ebc8354476e7601
-docs/decisions/0073-tiered-verification-cadence.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	703570c5e38d74b4a447d844fdb59974c7fe559a90a8e6ede2db0a4f8a8d0736
+docs/decisions/0073-tiered-verification-cadence.md	HOSTED-CI.1	2b00725e0dcfb95344aebfad843185d6b7ac42b9b45304e1d96b966ebc8e5d64
 docs/decisions/0074-dart-gap-admission-mutation-correction.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	873ca7e7f585fd9862305ad5fe732512ef66d41bdf14193fff288f7b2fbcabdd
 docs/decisions/0075-engineering-notes-thirteenth-segment-capacity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	27710533cfe8d5133db926396fd80afd54b829e18142679905180414a4c94106
 docs/decisions/0076-change-history-eighteenth-member-capacity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9e7484ed278350bb8655230de42eb28e52ed7dce645b6ae7912919a0ffdf6fa7

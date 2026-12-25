@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Canonical batch/push boundary for the hosted-CI-disabled LinkedSpec repository.
+# Canonical local verification before publishing LinkedSpec commits.
 set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"

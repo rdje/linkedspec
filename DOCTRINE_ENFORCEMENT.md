@@ -169,11 +169,9 @@ Same model as `MEMORY_ARCHITECTURE.md` §9.
   locally. `.githooks/pre-push` requires canonical proof for exact clean `HEAD`, running the complete local gate
   unless an exact promoted receipt already exists. *Honest limit:* local hooks can be bypassed or skipped if
   `core.hooksPath` is not set — they catch the normal workflow but are not hosted enforcement.
-- **E4 — CI gate.** The **same** driver runs in `tools/run_ci_local.sh`. **LinkedSpec reality:**
-  hosted GitHub Actions is disabled to conserve Actions minutes (`docs/decisions/0004`), so the local
-  CI gate is the source of truth. ADR `0073` runs it at designated canonical leaves and the normal pre-push
-  boundary rather than on every ordinary commit.
-  Re-enabling an auto CI doctrine-gate job is the true "no matter what".
+- **E4 — CI gate.** `tools/run_ci_local.sh` runs the **same** driver. ADR `0073` requires it at designated
+  canonical leaves and the normal pre-push boundary. Hosted GitHub Actions prepares its runner and calls the
+  same gate on pushes to `main`, pull requests, and manual runs (ADR `0148`).
 
 To land non-compliant work, an author would have to defeat all four.
 
@@ -221,8 +219,8 @@ made the commit. DISCOVERY (C) is per-harness via the bootstrap pointer files.
 
 ## 9. Honest limits (state them; do not over-claim)
 
-- **Local hooks are bypassable** (`--no-verify`, unset `hooksPath`). The CI gate is the backstop; with
-  hosted CI disabled (`docs/decisions/0004`), enforcement is only as strong as the next local-gate run.
+- **Local hooks are bypassable** (`--no-verify`, unset `hooksPath`). The hosted workflow independently
+  reports the gate outcome. Blocking merges or direct pushes depends on repository rules.
 - **Evidence-presence can be gamed** by pasting fake tool output — *unless* the check re-runs the cited
   command. Prefer structural and oracle checks.
 - **A check cannot prove intent / understanding** — only that the *artifacts and oracles reproduce*.

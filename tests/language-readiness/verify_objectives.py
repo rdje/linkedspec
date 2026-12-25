@@ -1921,9 +1921,30 @@ def owned_mdbook_reference_scope_stage(read):
     return MdBookReferenceStage(raw, digest(raw), owner, activation, git, read)
 
 
+def owned_hosted_ci_doctrine_stage(read=None):
+    """Preserve the doctrine driver used by the earlier CI support tables."""
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+    name = 'scripts/check_doctrines.sh'
+
+    class HostedCIDoctrineStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = (name,)
+        SUPPORT = ()
+
+    owner = 'HOSTED-CI.1'
+    activation = '7abcb59f9e175f9a78c6ddaf2d8dc5b427f340f4'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[], sources=[dict(
+        path=name,
+        before_sha256='19d74421986e49df14abf09cd21275a749950baf8bcb9b163be01676e20bae65',
+        current_sha256='36eb5a51ea17aca53f8f9952b790b726b00078640402d20c27ca49714ca13785')])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return HostedCIDoctrineStage(raw, digest(raw), owner, activation, git, read)
+
+
 def owned_reference_scope_migration_stage(read=None):
     """Expose the exact predecessor of the reference-scope source migration."""
-    task_store = owned_unbounded_task_store_stage(read)
+    hosted = owned_hosted_ci_doctrine_stage(read)
+    task_store = owned_unbounded_task_store_stage(hosted.read_before)
     mdbook = owned_mdbook_reference_scope_stage(task_store.read_before)
     artifacts = owned_bare_edge_artifact_stage(mdbook.read_before)
     diagnostic_consumer = owned_lua_diagnostic_consumer_stage(artifacts.read_before)
