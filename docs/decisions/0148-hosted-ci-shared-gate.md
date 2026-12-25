@@ -18,6 +18,10 @@ dispatch. `tools/run_hosted_ci.sh` prepares the runner and invokes
 `tools/run_ci_local.sh` with the shared gate's normal defaults. The hosted job
 reports setup and gate failures as Actions failures.
 
+GitHub must also enable Actions for `rdje/linkedspec` in the repository
+settings. `HOSTED-CI.2.1` owns the server-side activation and its API readback.
+The next push after activation supplies the event for hosted push verification.
+
 Use the GitHub-hosted arm64 `macos-26` image, whose Command Line Tools and
 `sandbox-exec` support the process-locality test. The disposable checkout volume
 lets that test exercise its real off-volume controls. CI uses full commit

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Verify GitHub-hosted CI and the shared canonical gate on a published `main` push.
+Verify GitHub-hosted CI after enabling Actions in the repository settings.
 
 ## Latest Completed Slice
 
-HOSTED-CI.1 restores hosted triggers and prepares the clean runner for the canonical gate.
+HOSTED-CI.2.1 enables repository Actions and confirms acceptance of the first hosted manual run.
 
 ## Next Action
 
-Push the canonically verified `main` and observe the exact GitHub Actions run through completion.
+Check the manual setup, then verify the enabled repository creates a completed hosted run for the next `main` push.
 
 ## Recent Completions
 
+- HOSTED-CI.2.1 — GitHub Actions enabled in repository settings and manual run accepted.
 - HOSTED-CI.1 — Hosted workflow delegates to the canonical gate after toolchain setup.
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18 — Bounded task views over a growing task store.
 - SESSION-STARTUP-READING.60.3 — Reviewed Lua interpreter and shared slice examples recorded.
@@ -29,7 +30,6 @@ Push the canonically verified `main` and observe the exact GitHub Actions run th
 - SESSION-STARTUP-READING.59.3.3 — PUC Lua and LuaJIT pass the scoped checks.
 - SESSION-STARTUP-READING.59.3.2 — Julia passes scoped native, generated and emitted checks.
 - REPO-HYGIENE.42 — Remote SHA verified and 500-commit cadence recorded.
-- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 — Historical source checks accept the reviewed successors.
 
 ## History
 

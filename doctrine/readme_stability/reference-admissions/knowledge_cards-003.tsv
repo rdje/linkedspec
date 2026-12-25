@@ -48,7 +48,7 @@ docs/knowledge/historical-selector-diagnostic-classification.md	TYPE-REFERENCE-B
 docs/knowledge/history-fixture-managed-lifetime.md	REPO-HYGIENE.24.2	7a06520b40f5b8fa0f7f20b4c0fad2398dedb663df56e555c9eeef832db3ed89
 docs/knowledge/history-fixture-verified-copy-disposal.md	REPO-HYGIENE.25	53dde0aeb680af3c8958590087488b0ce035e818832cf29aec4334813ab99df8
 docs/knowledge/hlink-scalarref-oracle-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	707ab66f1f39951b8cca2dd1b60508585c22172f7062bab3ed10482b899f79d5
-docs/knowledge/hosted-ci-disabled-run-local-gate.md	HOSTED-CI.1	6a3153ea4d7a7760b0328baafe7db1747ce7acecd30b711c7e9ba10ae326e6bb
+docs/knowledge/hosted-ci-disabled-run-local-gate.md	HOSTED-CI.2.1	40c661940e4b6447b00c8cf2f1edfbf89e678a105f5eacf2834cb884d3cd355b
 docs/knowledge/hygiene-closed-task-narrative-headroom.md	TYPE-REFERENCE-BOOK.1.2.23.4.29	1656e7a3ad63d988772912ce50459226daf8fe6090255d07a1fdb42775f52faf
 docs/knowledge/if-statement-alias-shape-portability.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	182aaeae8906d46c2e66a8dd46b43841759e0c0b30f380ab56411dc38fc401bc
 docs/knowledge/index-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0c6ec2556c6eb54481cdd347970064e23e2e34a70889a41ae192d2173dcd1bbb

@@ -17,5 +17,5 @@ docs/decisions/0144-single-choice-empty-action-null-result.md	SESSION-STARTUP-RE
 docs/decisions/0145-plain-decimal-cat-numeric-fragments.md	SESSION-STARTUP-READING.55.2.5	a2c3bee2e1491f7ef82266561c12e3f524d55c281112809d3b3634c312ff937d
 docs/decisions/0146-unbounded-mdbook-content.md	LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17	466a6c711a3b52e2b723d0e4c6a8b615401afbd3e0211b5e4c0dadfc89ae52c0
 docs/decisions/0147-unbounded-task-store.md	LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18	2055c755e32c995b0cf7b8418894964fd219d4586214b851abe7bf930f48f6f8
-docs/decisions/0148-hosted-ci-shared-gate.md	HOSTED-CI.1	bc17bda995bdd14fe29bfa0434b2fe78269648c45dfe0f4d619f2edf172df52b
+docs/decisions/0148-hosted-ci-shared-gate.md	HOSTED-CI.2.1	28c964d39fed61ab41e1fce6553b42526eeef7c90f36ded72b7a29d556fca490
 docs/decisions/INDEX.md	HOSTED-CI.1	09c9eef314fda1483abb6d4b577ba32880dade24fadc060e40c0c33e5da2763c

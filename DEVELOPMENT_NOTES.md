@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Verify repository activation independently of workflow state
+
+GitHub reported `ci.yml` as active and returned no run for the initial
+`main` push. The repository Actions permissions endpoint returned
+`enabled: false`. Enabling Actions there produced a true readback and GitHub
+accepted a manual run for the published revision. The next `main` push tests
+automatic dispatch on the enabled repository.
+
 ## 2026-12-25 — Prepare a clean hosted runner for the shared gate
 
 The canonical containment test requires macOS and temporary directories on a

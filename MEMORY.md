@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `7abcb59f9e175f9a78c6ddaf2d8dc5b427f340f4` — clean activation for HOSTED-CI.1.
-- latest_completed_leaf: `HOSTED-CI.1`, subject `HOSTED-CI.1: restore Actions using the canonical gate`.
-- active_work_unit: `HOSTED-CI.1` hosted workflow and runner preparation.
+- activation_commit: `9a1b13340d888ba5e6844c83afe9b5a9311bfe4d` — clean activation for HOSTED-CI.2.1.
+- latest_completed_leaf: `HOSTED-CI.2.1`, subject `HOSTED-CI.2.1: record repository Actions activation`.
+- active_work_unit: `HOSTED-CI.2.1` repository Actions activation.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Push canonically verified `main` and observe that commit's GitHub Actions run through completion.
+- next_action: Check manual run `51862070691`, then run canonical CI before the next `main` push and observe its completion under `HOSTED-CI.2.2`.
 - in_flight_uncommitted: none.
-- publication: Verified fast-forward from `3e04f0830` to `a4eabffcd7eaaca8b9f7f4b48614ec8f59f483e0`. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
+- publication: Verified fast-forward from `a4eabffcd` to `9a1b13340d888ba5e6844c83afe9b5a9311bfe4d`. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.

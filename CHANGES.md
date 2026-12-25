@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-26 — Enable Actions in the GitHub repository settings
+
+HOSTED-CI.2.1 verified the repository-level Actions setting and the initial
+manual run. HOSTED-CI.2.2 owns the push after repository activation.
+
 ## 2026-12-25 — Restore GitHub-hosted CI
 
 HOSTED-CI.1 enables `main` pushes, pull requests, and manual runs. The runner
