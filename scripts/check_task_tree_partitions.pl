@@ -207,8 +207,6 @@ for my $path (@task_files) {
     $total_bytes += length($bytes);
     push @errors, collection_member_errors($path, $lines, length($bytes));
 }
-push @errors, collection_total_errors(scalar(@task_files), $total_lines, $total_bytes);
-
 finish(\@errors, scalar(@task_files), $total_lines, $total_bytes, scalar(keys %ids));
 
 sub collection_member_errors {
@@ -219,47 +217,29 @@ sub collection_member_errors {
     return @errors;
 }
 
-sub collection_total_errors {
-    my ($files, $lines, $bytes) = @_;
-    my @errors;
-    push @errors, 'task collection exceeds 128 files' if $files > 128;
-    push @errors, 'task collection exceeds 120,000 lines' if $lines > 120_000;
-    push @errors, 'task collection exceeds 12,582,912 bytes' if $bytes > 12_582_912;
-    return @errors;
-}
-
 sub collection_registry_errors {
     my ($records) = @_;
     return ('task capacity registry is not an array') if ref($records) ne 'ARRAY';
     my @rows = grep { ref($_) eq 'HASH' && ($_->{id} // '') eq 'task_evidence' } @$records;
     return ('task capacity registry needs exactly one task_evidence row') if @rows != 1;
     my $limits = $rows[0]{limits};
-    my @keys = qw(max_files max_total_lines max_total_bytes max_lines_per_file max_bytes_per_file);
-    return ('task capacity limits do not have the exact five fields') if !exact_keys($limits, \@keys);
+    my @keys = qw(max_lines_per_file max_bytes_per_file);
+    return ('task capacity limits must declare only per-part lines and bytes')
+        if !exact_keys($limits, \@keys);
     for my $key (@keys) {
         return ("task capacity $key is not a positive integer")
             if !defined($limits->{$key}) || ref($limits->{$key})
                 || $limits->{$key} !~ /\A[1-9][0-9]*\z/;
     }
-    my @aggregate = @{$limits}{qw(max_files max_total_lines max_total_bytes)};
-    my @member = @{$limits}{qw(max_lines_per_file max_bytes_per_file)};
+    my @member = @{$limits}{@keys};
     my @errors;
-    push @errors, 'task aggregate checker rejects the registry inclusive boundary'
-        if collection_total_errors(@aggregate);
     push @errors, 'task member checker rejects the registry inclusive boundary'
         if collection_member_errors('registry-boundary.md', @member);
-    for my $i (0 .. 2) {
-        my @over = @aggregate;
-        ++$over[$i];
-        my @got = collection_total_errors(@over);
-        push @errors, 'task aggregate checker does not reject exactly registry ' . $keys[$i] . '+1'
-            if @got != 1;
-    }
-    for my $i (0 .. 1) {
+    for my $i (0 .. $#keys) {
         my @over = @member;
         ++$over[$i];
         my @got = collection_member_errors('registry-boundary.md', @over);
-        push @errors, 'task member checker does not reject exactly registry ' . $keys[$i + 3] . '+1'
+        push @errors, 'task member checker does not reject exactly registry ' . $keys[$i] . '+1'
             if @got != 1;
     }
     return @errors;
@@ -272,7 +252,7 @@ sub finish {
         exit 1;
     }
     print "[task-tree-partitions] PASS: 8 semantic parts, 1 immutable history part, $ids_count stable IDs; "
-        . "$files task files / $lines lines / $bytes bytes within bounded collection\n";
+        . "$files task files / $lines lines / $bytes bytes across the task store\n";
     exit 0;
 }
 
@@ -423,7 +403,6 @@ sub command_capture {
 sub run_self_tests {
     my $registry_fixture = sub {
         return [{id => 'task_evidence', limits => {
-            max_files => 128, max_total_lines => 120_000, max_total_bytes => 12_582_912,
             max_lines_per_file => 8_000, max_bytes_per_file => 1_048_576,
         }}];
     };
@@ -435,18 +414,27 @@ sub run_self_tests {
         }],
         ['registry_capacity_invalid', sub {
             my $records = $registry_fixture->();
-            $records->[0]{limits}{max_total_lines} = 0;
+            $records->[0]{limits}{max_lines_per_file} = 0;
             return !!collection_registry_errors($records);
         }],
         ['registry_capacity_line_drift', sub {
             my $records = $registry_fixture->();
-            --$records->[0]{limits}{max_total_lines};
+            --$records->[0]{limits}{max_lines_per_file};
             return !!collection_registry_errors($records);
         }],
         ['registry_capacity_byte_drift', sub {
             my $records = $registry_fixture->();
-            ++$records->[0]{limits}{max_total_bytes};
+            ++$records->[0]{limits}{max_bytes_per_file};
             return !!collection_registry_errors($records);
+        }],
+        ['registry_rejects_aggregate_limits', sub {
+            for my $key (qw(max_files max_total_lines max_total_bytes)) {
+                my $records = $registry_fixture->();
+                $records->[0]{limits}{$key} = 1;
+                return 0 unless same_strings([collection_registry_errors($records)],
+                    ['task capacity limits must declare only per-part lines and bytes']);
+            }
+            return 1;
         }],
         ['absolute_path', sub { !safe_path('/tmp/x') }],
         ['traversal_path', sub { !safe_path('../x') && !safe_path('a/../b') && !safe_path('./x') }],
@@ -459,21 +447,8 @@ sub run_self_tests {
         ['line_count_no_lf', sub { line_count("a\nb") == 2 }],
         ['line_limit', sub { 5_001 > 5_000 }],
         ['byte_limit', sub { 786_433 > 786_432 }],
-        ['collection_inclusive_bounds', sub {
-            return same_strings([collection_total_errors(128, 120_000, 12_582_912)], [])
-                && same_strings([collection_member_errors('member.md', 8_000, 1_048_576)], []);
-        }],
-        ['collection_file_limit', sub {
-            return same_strings([collection_total_errors(129, 120_000, 12_582_912)],
-                ['task collection exceeds 128 files']);
-        }],
-        ['collection_line_limit', sub {
-            return same_strings([collection_total_errors(128, 120_001, 12_582_912)],
-                ['task collection exceeds 120,000 lines']);
-        }],
-        ['collection_byte_limit', sub {
-            return same_strings([collection_total_errors(128, 120_000, 12_582_913)],
-                ['task collection exceeds 12,582,912 bytes']);
+        ['collection_member_inclusive_bounds', sub {
+            return same_strings([collection_member_errors('member.md', 8_000, 1_048_576)], []);
         }],
         ['collection_member_line_limit', sub {
             return same_strings([collection_member_errors('member.md', 8_001, 1_048_576)],
@@ -483,13 +458,10 @@ sub run_self_tests {
             return same_strings([collection_member_errors('member.md', 8_000, 1_048_577)],
                 ['task collection member exceeds 1,048,576 bytes: member.md']);
         }],
-        ['collection_independent_errors', sub {
-            return same_strings([collection_total_errors(129, 120_001, 12_582_913)],
-                ['task collection exceeds 128 files', 'task collection exceeds 120,000 lines',
-                 'task collection exceeds 12,582,912 bytes'])
-                && same_strings([collection_member_errors('member.md', 8_001, 1_048_577)],
-                    ['task collection member exceeds 8,000 lines: member.md',
-                     'task collection member exceeds 1,048,576 bytes: member.md']);
+        ['collection_member_independent_errors', sub {
+            return same_strings([collection_member_errors('member.md', 8_001, 1_048_577)],
+                ['task collection member exceeds 8,000 lines: member.md',
+                 'task collection member exceeds 1,048,576 bytes: member.md']);
         }],
         ['part_00', sub { part_owns_id('00-08', "$TREE.8.9") && !part_owns_id('00-08', "$TREE.9") }],
         ['part_09', sub { part_owns_id('09', "$TREE.9.1") && !part_owns_id('09', "$TREE.10") }],

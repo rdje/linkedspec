@@ -6,6 +6,8 @@ December 15 frontier. Focused checks cover indexed child entry in Dart, Perl and
 
 `SESSION-STARTUP-READING.60.2.1` verifies Rust array bounds through the selected carriers. `.60.2.2` fixes Lua clipping and verifies shared signed-maximum counts. `.60.2.3` repairs Perl source widths and front-drop counts, `.60.2.4` repairs wide Perl array starts and counts, and `.60.2.5` bounds Perl source starts. Those slices pass focused checks. `.60.3` binds the reviewed Lua interpreter at the canonical boundary.
 
+`LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18` removes aggregate task-store ceilings. Reader views and individual task parts retain their bounds under ADR `0147`.
+
 `SESSION-STARTUP-READING.23` preserves the compiler's actual failing rule and dependency evidence in Perl semantic queries.
 `.24` preserves caller exception state across Perl trace detail callbacks.
 `.25.1` makes `gd_check` use the reference value's magnitude for percentage tolerances.

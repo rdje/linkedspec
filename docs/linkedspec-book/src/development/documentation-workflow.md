@@ -46,6 +46,11 @@ Accepted ADR `0139` adopts exact query archives for the two author histories and
 
 ADR `0146` removes line, byte and chapter-count limits from the mdBook. You can extend a chapter when the topic needs more explanation. When adding a chapter, link it from the table of contents and record its admission. Add a page to the admission ledger when its current page fills. The standalone user and backend guides retain their individual size limits.
 
+ADR `0147` removes aggregate file, line, and byte ceilings from the task store.
+Keep task parts and their indexes within their individual bounds. To open the
+part that owns a task, run `perl tools/read_task_tree.pl --tree SESSION-STARTUP-READING --id SESSION-STARTUP-READING.60.3`.
+Sealing closed records remains optional. Existing stable IDs still resolve through the index.
+
 The public book explains LinkedSpec to the outside world. The continuity docs help the project survive crashes, handoffs, and long refactoring sessions.
 
 ## Accepted decision authority
@@ -237,7 +242,7 @@ my $root = 'outer';
 
 PPI token and statement `content` omit heredoc bodies; document `serialize` preserves the full source. Keep raw source gaps explicitly opaque alongside token spans. A generated string or heredoc can contain later executable text, so token counts do not establish an absence of effects. Nine inert specimens, an actual changed-source RED and corruption controls qualify these source views. The source-change oracle checks actual request text, and a shadow-lineage control rejects even with healthy source spans. Conditional constructions and application execution remain separate work.
 
-Collection and index limits are separate contracts. The TYPE task index is outside the task-evidence aggregate member patterns, while the existing task-metadata checker independently requires its canonical five records to fit 16,384 bytes. A retained-input control accepts the real index and rejects a canonical five-record oversized input at that exact bound. Existing limits and checker behavior remain unchanged; task narrative capacity is renewed before the next source-anchor slice.
+The retained TYPE task-index check requires its canonical five records to fit 16,384 bytes. Its earlier evidence accepts the real index and rejects a canonical five-record oversized input at that exact bound. The task store itself now follows ADR `0147`.
 
 Ten further task-data epochs retain 52 IDs and move 37 closed verification narratives behind exact-source pointers, renewing 9,383 current-text bytes. All governing fields, open bodies, prefixes and complete frontier sections remain exact. Every original source and node is recoverable through the public reader; all 62 queries and 80 preservation controls pass. For example:
 

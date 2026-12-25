@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `ddddb4f9a00d84ae94767bea552d1824128459eb` — clean activation for SESSION-STARTUP-READING.60.3.
-- latest_completed_leaf: `SESSION-STARTUP-READING.60.3`, subject `SESSION-STARTUP-READING.60.3: verify slice bounds at the canonical boundary`.
-- active_work_unit: `SESSION-STARTUP-READING.60.3` slice-boundary milestone, replay inputs, and Perl AST count check.
+- activation_commit: `6900504ff3b26c0baccdc0e22300f061bb30c071` — clean activation for LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18.
+- latest_completed_leaf: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18`, subject `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18: remove aggregate task-store limits`.
+- active_work_unit: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18` task-store growth and bounded reader views.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Open the task-store cap removal under `LIVE-DOCUMENT-PRESSURE-CONTAINMENT`. The director's startup policy requires bounded reader views without global task-store size ceilings.
+- next_action: Open the requested hosted CI restoration. Use the shared canonical gate, verify the `main` push and watch its Actions completion.
 - in_flight_uncommitted: none.
 - publication: Verified fast-forward from `3e04f0830` to `a4eabffcd7eaaca8b9f7f4b48614ec8f59f483e0`. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
@@ -25,7 +25,7 @@
 - discussion_intake_2026_12_08: Graphical `.spec` review and authoring is a long-term direction after current roadmap work. See `docs/knowledge/parser-authoring-dbinp-intake.md` for a source-linked review view and later diff-previewed edits.
 - discussion_intake_2026_12_15: The mdBook must stand alone and teach through progressively richer worked examples. Format .1 and book .41.8 own the missing readiness view. The director delegates pace and priority. LinkedSpec is a work in progress with the director as its sole user. Compatibility alone does not justify retaining superseded paths. Migrate active uses and docs before retiring an old path. Lispish illustrated the principle.
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
-- maintenance: Check the slice receipt against deferred substitution verification `.59.7` after repairing the task-store gate. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
+- maintenance: Dot's confirmed escape-parity report belongs to `SUPPORTING-SOURCE-READING.2.4`. Daily safe artifact cleanup is due. Check the slice receipt against deferred substitution verification `.59.7` after the requested work. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4906 matches `5955c0a90:DEVELOPMENT_NOTES.md` lines 246–460 and the indexed reader byte for byte. Earlier rollovers remain in Git.
 - cleanup: REPO-HYGIENE.43 records the idle Rust target and superseded log disposal in `docs/ARTIFACT_CLEANUP.md`. `.26` retains historical reader inputs. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. Preserve existing Git history. Push only after publication prerequisites and authority are satisfied.

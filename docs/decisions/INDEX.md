@@ -171,6 +171,7 @@ changed* lives in git (layer D), not here.
 | [0137](0137-finite-selection-history-members.md) | Two measured history members for count/first continuity | 2026-10-21 | accepted engineering maintenance; canonical admission required | history, capacity, verification |
 | [0138](0138-scalar-null-value-copy.md) | Preserve scalar/null values through function and receiver copy; retain container depths | 2026-10-27 | accepted implementation target; rollout/admission open | language, copy, scalar, compatibility |
 | [0146](0146-unbounded-mdbook-content.md) | Remove chapter size and count limits on the mdBook | 2026-12-22 | accepted | mdBook, documentation, routing |
+| [0147](0147-unbounded-task-store.md) | Allow the task store to grow while bounding reader views | 2026-12-25 | accepted | task trees, documentation, routing |
 
 ## How to add a record
 1. Copy the shape of an existing record (`Date`, `Status`, `Tags`, then `## Context /

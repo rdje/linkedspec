@@ -90,7 +90,7 @@ Controls follow lifecycle:
 | Destination class | Required pressure control |
 | --- | --- |
 | Hot/live file | Independent line and byte ceilings plus overwrite, review, or staleness semantics |
-| Current task collection | Bounded membership plus per-part, file-count, and aggregate ceilings |
+| Task store | Bounded reader indexes and parts, with exact retrieval by stable task ID |
 | Maintained canonical reference | Paged admissions binding each path and content fingerprint to its task owner, with per-file ceilings where declared |
 | Generated index | Size ceilings plus a reproducible freshness verifier against canonical sources |
 | Exact query archive | Bounded hot roots, immutable source segments and paged catalogs; exact reconstruction and retained-page identity |
@@ -103,6 +103,9 @@ New or changed maintained-reference content requires exact ledger admission unde
 owner. Under ADR `0146`, the mdBook has no project limit on chapter size or chapter count. Admission
 pages can be added as needed. Standalone user and backend guides keep individual ceilings. Archive
 segments, catalog pages and hot roots retain their budgets and exact retrieval requirements.
+
+ADR `0147` authorizes task-store growth without aggregate byte, line, or file-count ceilings.
+Read a bounded index and the owning part when retrieving a task. Sealing closed records is optional.
 
 Legacy destinations already above a healthy size are debt, not reusable ideals. Their dated baseline is immutable;
 further growth is rejected unless an exact finite transition owner is active and the change remains within both its

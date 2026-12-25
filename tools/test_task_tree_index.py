@@ -191,7 +191,25 @@ def main():
     future_path.write_bytes(future_body)  # Healthy working text hides the staged loss from the old gate.
     old_script = view / 'scripts/check_old_task_tree_partitions.pl'
     old_script.write_bytes(real_git('show', BASE + ':scripts/check_task_tree_partitions.pl'))
-    old = native(['perl', 'scripts/check_old_task_tree_partitions.pl'])
+    registry_name = 'doctrine/readme_stability/routes.jsonl'
+    registry_path = view / registry_name
+    current_registry = registry_path.read_bytes()
+    unrelated_tasks = run / 'unrelated-task-files'
+    unrelated_tasks.mkdir()
+    try:
+        # The old worktree gate applies a historical store-wide limit. Give it
+        # the historical registry and only the task family it checks for lost IDs.
+        # Both gate runs read the same private index and the same FUTURE content.
+        for path in sorted(future_path.parent.glob('*.md')):
+            if not path.name.startswith('FUTURE-PARITY-BACKLOG.'):
+                path.rename(unrelated_tasks / path.name)
+        registry_path.write_bytes(real_git('show', BASE + ':' + registry_name))
+        old = native(['perl', 'scripts/check_old_task_tree_partitions.pl'])
+    finally:
+        registry_path.write_bytes(current_registry)
+        for path in unrelated_tasks.iterdir():
+            path.rename(future_path.parent / path.name)
+        old_script.unlink()
     require(old.returncode == 0 and not old.stderr, 'old working-source gate baseline differs: ' + old.stderr.decode())
     rejected = native(['perl', 'scripts/check_task_tree_partitions.pl'])
     require(rejected.returncode == 1 and identity.encode() in rejected.stderr
@@ -200,7 +218,6 @@ def main():
     git('add', '--', future_name)
     restored = native(['perl', 'scripts/check_task_tree_partitions.pl'])
     require(restored.returncode == 0 and not restored.stderr, 'healthy staged restoration refused: ' + restored.stderr.decode())
-    old_script.unlink()
 
     for name, identity_pair in witness.items():
         require((digest((ROOT / name).read_bytes()), stat.S_IMODE((ROOT / name).stat().st_mode)) == identity_pair,

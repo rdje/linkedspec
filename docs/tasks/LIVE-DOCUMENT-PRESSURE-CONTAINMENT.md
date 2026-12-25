@@ -3,7 +3,7 @@
 ## Metadata
 
 - Tree ID: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT`
-- Status: `done` / .0-.17 complete
+- Status: `active` / .0-.18 complete, .19 deferred
 - Roadmap lane: `Repository architecture / documentation sustainability`
 - Created: `2026-08-09`
 - Last updated: `2026-12-22`
@@ -13,7 +13,7 @@
 
 Resolve the measured destination-pressure debt exposed by README routing closure. Preserve exact history and
 maintained reference material while replacing oversized neighboring sinks with bounded current views,
-query-first history, navigable partitions, and mechanically controlled aggregate stores.
+query-first history, navigable partitions, and bounded reader indexes.
 
 ## Non-Goals
 
@@ -58,10 +58,44 @@ or the README `.4` adoption/closeout that installs the guard.
 ## Task Tree
 
 - ID: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT`
-  Status: `done` (.0-.17 complete)
+  Status: `active` (.0-.18 complete, .19 deferred)
   Goal: Replace measured oversized routed destinations with bounded views over durable stores.
   Depends on: `README-STABILITY-POLICY.4.2`
-  Children: `.0-.17`
+  Children: `.0-.19`
+
+- ID: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.19`
+  Status: `pending`
+  Goal: Enforce a byte ceiling alongside the existing MEMORY.md line ceiling.
+  Issue: The current resume-pointer guard checks `wc -l` alone, so dense text can pass without an enforced byte bound.
+  Priority: Deferred until the requested hosted CI restoration and escape-parity work.
+
+- ID: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18`
+  Status: `done`
+  Activation commit: `6900504ff3b26c0baccdc0e22300f061bb30c071`.
+  Goal: Remove the global task-store byte, line, and file-count ceilings under the director's startup policy.
+  Acceptance: Keep bounded task views, exact part and history retrieval, stable IDs, and per-part controls.
+    Permit store growth past the retired aggregate thresholds. Reject oversized individual views.
+  Scope: Task routing registry, partition checker, exact historical replay, and the task and book contracts.
+    The aggregate byte ceiling blocks adding the hosted CI plan and Dot's escape-parity reproducer.
+  Verification tier: `canonical`
+  Focused checks: Over-threshold task store, oversized part rejection, routing registry, and historical replay.
+  Canonical trigger: Routing and task verification infrastructure.
+  Claim verification: none: Exact contract checks.
+  Decision: `docs/decisions/0147-unbounded-task-store.md`.
+  Commit: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18: remove aggregate task-store limits`.
+
+  #### Acceptance Checklist — task-store growth
+
+  - [x] **REPRODUCE / ISSUE** — Opening `.18` fails the old partition checker on the aggregate byte ceiling.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The partition checker and route registry impose global ceilings. Startup partition validation pins the former route owner.
+  - [x] **FIX** — Retain per-part limits in both enforcers and preserve the original source images for replay.
+  - [x] **ADDRESSED (verified)** — The actual and isolated task stores pass. The isolated store exceeds all three retired thresholds.
+  - [x] **NO REGRESSION** — Registry mutations reject restored global limits and oversized parts still fail.
+  - [x] **LOCKSTEP** — ADR `0147`, the reference admissions and the rendered book document the revised contract.
+  Verification: The previous checker rejects the isolated store at every retired threshold. The revised checker accepts it and rejects an oversized reader part. The primary index is byte-identical after the isolated proof. The canonical receipt is required.
+  Canonical retry: The first run exposed a stale task-index test setup. The legacy checker now reads its historical registry and the relevant FUTURE task files. Its comparison still uses the staged loss of `FUTURE-PARITY-BACKLOG.0` and passes with the same rejection and restoration results.
+  Reference-scope controls: The second run exposed a predecessor callback entering the current-source stage.
+    Compose the task-store and mdBook readers explicitly. The focused fixture checks corruption at both stages.
 
 - ID: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.17`
   Status: `done`
@@ -574,7 +608,11 @@ or the README `.4` adoption/closeout that installs the guard.
 
 ## Current Frontier
 
-ADR `0146` completes `.17`. Resume substitution checks in `SESSION-STARTUP-READING.59.3`. The `.16.2` migration proof remains in `docs/knowledge/startup-task-partition-plan.md`. The directions below describe the `.15` era.
+ADR `0147` completes `.18`. The next requested slice restores hosted GitHub Actions CI using the shared gate.
+Dot's escape-parity reproducer belongs to `SUPPORTING-SOURCE-READING.2.4`. On the current checkout,
+`Top::` with `I { return("a\r\nb"); }` and empty input returns CR and LF on Perl and literal backslashes
+on both Lua ABIs. The typed Perl AST preserves the backslashes. `.19` stays deferred.
+The `.16.2` migration proof remains in `docs/knowledge/startup-task-partition-plan.md`.
 
 Director steering during .15 (2026-09-21): `rgx/subs/pgen/grammars/*.ebnf` are explicitly offered as optional inputs for training/validating `ebnf.spec`. Retain this input authorization for an appropriate future EBNF task-tree leaf after the current clean boundary; no grammar reading or training occurs in .15. This narrow caller-authorized input use does not authorize dependency implementation analysis or pin changes.
 

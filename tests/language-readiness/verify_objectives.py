@@ -1864,9 +1864,40 @@ def owned_bare_edge_artifact_stage(read=None):
     return stage
 
 
-def owned_mdbook_reference_scope_stage(read=None):
-    """Restore the prior routing and scope sources for historical objectives."""
+def owned_unbounded_task_store_stage(read=None):
+    """Admit per-part task limits and retain the prior gate sources."""
     read = read_relative if read is None else read
+    current_image_admissions(read)
+    sources = (
+        ('doctrine/readme_stability/routes.jsonl',
+         'a66f65b1d7456e56d77746e5524ddccdf6dda700dd0bfd9b39815e26d66ad904',
+         'a96040576e90daf075923f14616f43ad08c93df41c0a0dda192fd3ddd22b3554'),
+        ('scripts/check_startup_task_partitions.pl',
+         'f80068b18497d057e43d9a9df83b021adf62508eba40e7a3ff77bbb8161411ec',
+         'f39ad299c1ed797cd4e290b3fbf9bef3cc797b1a47eca807a33483197387cd80'),
+        ('scripts/check_task_tree_partitions.pl',
+         '41802df07ab96313bac183bb288f643ae0dc50344c3fe9af2a9212eaeff25fa8',
+         '572598e57f4c32ea4448fd6ea87c1e6d270f23faed6524bc364dbea76f134eec'),
+        ('tools/test_task_tree_index.py',
+         'a6eb456292488c4bd7c25aa2c043b13bcd1d6b15e8f094d2e5edc36fdb09728e',
+         'e6f204ce91e06dae9f442b8723fd570c6d305c206b8ba387b9a526a64b2c2343'),
+    )
+
+    class TaskStoreStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = tuple(row[0] for row in sources)
+        SUPPORT = ()
+
+    owner = 'LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18'
+    activation = '6900504ff3b26c0baccdc0e22300f061bb30c071'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[],
+                sources=[dict(path=name, before_sha256=before, current_sha256=current)
+                         for name, before, current in sources])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return TaskStoreStage(raw, digest(raw), owner, activation, git, read)
+
+
+def owned_mdbook_reference_scope_stage(read):
+    """Restore the prior routing and scope sources for historical objectives."""
     current_image_admissions(read)
     sources = (
         ('doctrine/readme_stability/routes.jsonl',
@@ -1892,7 +1923,8 @@ def owned_mdbook_reference_scope_stage(read=None):
 
 def owned_reference_scope_migration_stage(read=None):
     """Expose the exact predecessor of the reference-scope source migration."""
-    mdbook = owned_mdbook_reference_scope_stage(read)
+    task_store = owned_unbounded_task_store_stage(read)
+    mdbook = owned_mdbook_reference_scope_stage(task_store.read_before)
     artifacts = owned_bare_edge_artifact_stage(mdbook.read_before)
     diagnostic_consumer = owned_lua_diagnostic_consumer_stage(artifacts.read_before)
     read = owned_lua_classifier_migration_stage(diagnostic_consumer.read_before).read_before

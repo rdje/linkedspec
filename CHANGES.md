@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-25 — Let the task store grow
+
+LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18 removes aggregate file, line, and byte
+ceilings. Task parts and reader indexes retain their own bounds.
+
 ## 2026-12-24 — Close the slice bounds milestone
 
 SESSION-STARTUP-READING.60.3 registers the reviewed Lua interpreter and

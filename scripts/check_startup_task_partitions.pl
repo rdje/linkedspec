@@ -179,7 +179,8 @@ sub registry_errors {
     return (@errors, 'registry must have one task_evidence owner') if @task != 1;
     my $r = $task[0];
     push @errors, 'startup route ownership differs'
-        if ($r->{authority} // '') ne $AUTHORITY || ($r->{owner} // '') ne 'LIVE-DOCUMENT-PRESSURE-CONTAINMENT.16.2'
+        if ($r->{authority} // '') ne 'docs/decisions/0147-unbounded-task-store.md'
+        || ($r->{owner} // '') ne 'LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18'
         || ($r->{verifier} // '') ne 'task_tree_metadata' || ($r->{state} // '') ne 'current';
     push @errors, 'task source collection must exclude generated indexes'
         if ref($r->{members}) ne 'ARRAY' || @{$r->{members}} != 1 || $r->{members}[0] ne 'docs/tasks/*.md';
@@ -192,7 +193,6 @@ sub registry_errors {
         push @errors, "registry member limit differs: $path"
             if !same($r->{member_limits}{$path}, $expected{$path});
     }
-    # The existing collection checker owns aggregate limits and its equality guard.
     return @errors;
 }
 

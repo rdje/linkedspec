@@ -76,6 +76,9 @@ blob. Keep four layers, each with its own lifecycle:
 Rule of thumb: **A is rewritten · B grows by unit · C grows by record · D is queried,
 not loaded.** Nothing is appended to A. Nothing durable lives only in the chat.
 
+The layer-B store grows without global file, line, or byte ceilings under ADR `0147`.
+Bound each index and task part so readers can load the active unit directly.
+
 Why this maps onto task-trees: a task-tree system already gives you layer **B** —
 structured, per-unit, in-repo, with status/frontier/verification/commit logs. This
 standard adds the *other three* layers around it so the task-trees aren't doing jobs

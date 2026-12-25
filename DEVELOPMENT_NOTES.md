@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-25 — Keep task limits on individual reader views
+
+Opening `.18` reproduced the old aggregate byte rejection. An isolated store
+above all three retired thresholds passes while an oversized part fails.
+Historical replay admits the reviewed registry and partition checkers before
+supplying the earlier gate images.
+The staged-input comparison uses the historical registry and FUTURE task
+family for its old-checker control. Both checks use the same staged fault.
+Reference-scope controls exercise each historical source stage separately.
+
 ## 2026-12-24 — Bind the Lua bounds repair to its committed source
 
 The historical verifier admits the interpreter from `b8c281d64` after

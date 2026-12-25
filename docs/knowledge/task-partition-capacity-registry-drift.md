@@ -6,14 +6,21 @@ answers:
   - "do all task collection gates use the approved capacity"
   - "why did supporting source reading 1.18 fail its first commit"
   - "where is the duplicate task capacity checker repair owned"
+  - "does the task store have a global size cap"
 date: 2026-09-13
-status: current; ADR0122 and containment .15.1 synchronize the subsequently approved task limits
+status: Historical aggregate limits superseded by ADR 0147. Per-part checks remain current.
 tags: [tasks, capacity, doctrine, verification, continuity, SUPPORTING-SOURCE-READING]
 evidence: "SUPPORTING-SOURCE-READING.1.18 normal hooks exit1: TASK-TREE-METADATA and README-STABILITY fail the older 88000-line cap, seven other doctrines pass. Exact production-function boundary probes expose line and byte disagreement with the approved registry. .2.6 owns repair after startup prerequisites. The revised reading task decomposition retains seven concrete grammar/literal repair slices with focused verification in each, removing nine redundant nodes; no source, registry, gate or prior history change."
-reverify: "Use the current applied-correction recipe in docs/knowledge/conformance-evidence-capacity-admission.md and run scripts/check_task_tree_metadata.sh. The September13 recipes below preserve their historical source hashes and registry assumptions."
+reverify: "Run perl scripts/check_task_tree_partitions.pl and bash scripts/check_readme_stability.sh. The September recipes below preserve their historical source hashes and registry assumptions."
 ---
 
-Current September21 disposition: containment `.15.1` applies the director-granted
+ADR `0147` removes the task store's aggregate file-count, line, and byte limits.
+The `task_evidence` registry row retains its per-part bounds and exact index
+overrides. `scripts/check_task_tree_partitions.pl` checks the same per-part
+limits and rejects a registry that restores an aggregate limit. Stable task IDs
+still resolve to their owning parts.
+
+September21 disposition: containment `.15.1` applies the director-granted
 exact mirror/test correction for ADR0122:120,000 aggregate lines/12,582,912 bytes.
 The existing agreement guard correctly blocked the initial unsynchronized
 candidate with four errors. Applied source cb9dd627 passes37 self-tests/50 registry

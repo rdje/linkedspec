@@ -190,6 +190,9 @@ Remove project-specific sections that do not apply to the new project.
 
 ## Registered Partitioned Trees
 
+The task store can grow as new work is recorded. Bound reader indexes and task
+parts under ADR `0147`. Sealing closed records is optional and exact lookup remains available.
+
 `FUTURE-PARITY-BACKLOG`, `SESSION-STARTUP-READING` and `TYPE-REFERENCE-BOOK` use bounded current roots and
 mutable semantic parts. FUTURE and STARTUP retain source-declared immutable history parts; TYPE retains exact
 closed predecessor narrative separately under `docs/history/task-narrative/`, with current contracts in four
