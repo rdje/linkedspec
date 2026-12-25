@@ -1455,6 +1455,9 @@ the start would overflow a machine integer.
 
 On input `xhello`, the Rust CLI, restored parser, generated plan and standalone
 emitted parser return `[[2,3],[2,3],[[],[],[],[]],[[1,2,3],[1,2,3],[],[]],[1,2,3]]`.
+The four empty results cover an exact-end start, a start past the end, an
+empty input array and a zero width. The first result keeps the suffix from
+index one with the width omitted.
 When a count exceeds the array length, `take` and `take_last` keep the whole
 array, and `drop_front` and `drop_back` return empty arrays. The last result
 shows that `items` retains its original contents. Use nonnegative integer

@@ -10,6 +10,27 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-24 — Bind the Lua bounds repair to its committed source
+
+The historical verifier admits the interpreter from `b8c281d64` after
+checking its first parent and preimage. It supplies the original audit
+image to the historical reader. A previous interpreter and an altered
+successor each fail the check. The milestone requires a canonical receipt
+for the exact staged candidate.
+
+The first canonical run rejected the current Phase 0 fixture. The Perl
+count lowerings changed emitted-source assertions in `8273e6aca` and
+`9ccdf8f5a`. The reader verifies both commit parents and complete file
+images before restoring the older fixture.
+The isolated historical recovery audit passes with the revised reader.
+
+The next canonical run passed historical recovery and stopped in
+`t/actionir_ast_parser.t`. The `take` test expected a bare count assignment.
+The probe showed that a grouped return reaches the AST seam before the
+count is serialized for compatibility lowering. The test now supplies an
+AST count of two for source text containing one and executes the lowered
+Perl against three values.
+
 ## 2026-12-24 — Check Perl source starts before host conversion
 
 A native nonnegative whole-number start beyond the source now returns

@@ -912,7 +912,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Goal: Verify substitution flag repairs at the next canonical milestone or clean push.
   Dependencies: .59.6.
 - ID: `SESSION-STARTUP-READING.60`
-  Status: `active`
+  Status: `done`
   Goal: Make Rust array slicing obey documented bounds without panics.
   Dependencies: prerequisite .3/.4/.5; coordinate .55 integer-conversion boundaries.
   Children: `.60.1`, `.60.2`, `.60.3`
@@ -929,7 +929,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification and checklist: `1833513ae:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.1.
 
 - ID: `SESSION-STARTUP-READING.60.2`
-  Status: `active`
+  Status: `done`
   Goal: Prove slice safety through supported Rust carriers and equivalent backend boundaries.
   Dependencies: .60.1.
   Children: `.60.2.1` through `.60.2.5`.
@@ -986,23 +986,26 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Focused checks: Get, emitted, CLI and book.
   Canonical trigger: .60.3.
   Claim verification: none: Exact assertions.
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Decimal gate reaches host substr.
-  - [x] **FIX** — Bound native starts.
-  - [x] **ADDRESSED (verified)** — Proof PASS.
-  - [x] **NO REGRESSION** — Text and end controls PASS.
-  - [x] **LOCKSTEP** — Book PASS.
   Commit: `SESSION-STARTUP-READING.60.2.5: bound Perl input slice starts`.
+  Checklist: `ddddb4f9a:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .60.2.5.
 - ID: `SESSION-STARTUP-READING.60.3`
-  Status: `pending`
+  Status: `done`
   Goal: Close slice examples and canonical recurrence after bounds repair.
   Dependencies: .60.1, .60.2.
-  Acceptance: Teach exact-end/beyond-end/empty/omitted/large-count behavior with helper/receiver examples;
-    keep README bounded and synchronize current Knowledge, public book and recurrence with canonical proof.
-    Bind the reviewed Lua interpreter before canonical CI.
-  Verification: `pending`
-  Commit: `pending`
+  Acceptance: Teach all slice bounds in helper/receiver forms and close canonical CI.
+  Verification tier: `canonical`
+  Focused checks: Historical replay, AST count observation and book.
+  Canonical trigger: Array-bounds milestone.
+  Claim verification: none: Exact behavioral and source assertions.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Replay and `t/actionir_ast_parser.t` RED in CI.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Stale replay images and a bare `take` count assertion.
+  - [x] **FIX** — Bind images and execute the emitted AST count.
+  - [x] **ADDRESSED (verified)** — AST passed and wrong count failed.
+  - [x] **NO REGRESSION** — Stale or altered images reject.
+  - [x] **LOCKSTEP** — `bin/linkedspec`, book.
+  Verification: Isolated replay passed. Canonical receipt required.
+  Commit: `SESSION-STARTUP-READING.60.3: verify slice bounds at the canonical boundary`.
 - ID: `SESSION-STARTUP-READING.61`
   Status: `active`
   Goal: Preserve scalar helper null and empty-input semantics across runtime dispatch.
@@ -1020,7 +1023,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Cover length, trim, lowercase, uppercase, replace_substr, rm_prefix and rm_suffix in helper
     and receiver forms; preserve empty-string/zero/false distinctions, Unicode mapping and array cardinality.
     Guard null before text coercion without broad changes to unrelated dynamic conversion semantics.
-  Verification: PASS October26 authored scalar_null_propagation vector on native/restored/generated-plan execution and direct selected_value_receivers regression; locked/offline Cargo compilation and rustfmt pass. Historical September7 comparison remains dated evidence, not a new replay. Broader admission remains .61.3; adjacent predicates/empty-old repair is .61.2.
+  Verification: October 26 checks PASS. Exact outcomes at `ddddb4f9a:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .61.1.
   Exact checklist: `05ff6543f:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .61.1.
   Commit: `SESSION-STARTUP-READING.61.1 - preserve Rust scalar source nulls`; trim prerequisite remains TYPE-REFERENCE-BOOK.1.2.23.3.1.2.
 - ID: `SESSION-STARTUP-READING.61.2`
@@ -1037,7 +1040,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     before implementation; do not bless all values merely because a host string conversion accepts them.
   Boundary intake: MethodLowering's public helper paths guard undefined needle/replacement/prefix/suffix operands too and return the original source for empty old/prefix/suffix. Include these adjacent boundaries in the small public fixture before deciding repairs; do not extend global coercion or regex admission.
   Identity follow-up: The same literal-removal contract returns the original source when a nonempty affix does not match. Add numeric zero controls before closing this slice; the earlier61.1 local string-zero controls did not establish cross-backend identity.
-  Verification: PASS October26 locked/offline Rust scalar_predicate_boundaries and direct scalar_null_propagation tests after actual RED; public Perl Get independently confirms the shared boundary fixture's values. Rust retains numeric substring flags and boolean matches. Compilation/rustfmt/book/fast continuity checks pass; broad .61.3 remains deferred.
+  Verification: October 26 checks PASS. Exact outcomes at `ddddb4f9a:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .61.2.
   Exact checklist: `b9eda7d10:docs/tasks/SESSION-STARTUP-READING.50-99.md`, .61.2.
   Commit: `SESSION-STARTUP-READING.61.2 - preserve Rust scalar operand boundaries`.
 - ID: `SESSION-STARTUP-READING.61.3`

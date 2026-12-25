@@ -2037,6 +2037,8 @@ LUA_AUDIT_TRANSITIONS = (
          '2bf67d82605dbdf54cedeb59def56f816df6f0b76a1f4238feff7184c9f1aa27'),
         ('c2b07c41d08dc449c3e96ae3261e2d579f8148fe', '22acd0418ffd49e05be48c5f949fed2e0f49a981',
          '5d076ec33706939de22b91c8331a4fa48fa9aca9540c9c1e72ec58e2d59d7182'),
+        ('c3d511aa99da48f925ead41fef5225eb93320ed9', 'b8c281d6412d56b0c5c981987f223c432a07ae0f',
+         '536a25f708ecaa34dbddc9f1888b11916022c2267ab761b739bd3c4ac51587e5'),
     )),
     ('lua/src/linkedspec/compiled_spec.lua',
      '9615ba900b620694926d24cccd8f4f2c08853fb498968dd5458bd14e33079ff8', (
@@ -3276,6 +3278,18 @@ def phase0_assertion_fixture_reader(read, images):
     for before, after in updates:
         require(expected.count(before) == 1, 'Phase0 closeout assertion anchor mismatch')
         expected = expected.replace(before, after, 1)
+    count_transitions = (
+        ('991c87713a9999883802e9506db930dd2fc23aa7', '8273e6aca47ae3fa7a99a865f7be08edbde9826c',
+         '71f71b017dd905260f3a47d7cbabdd18e677378d518319a90dd73dc5041567e3'),
+        ('8273e6aca47ae3fa7a99a865f7be08edbde9826c', '9ccdf8f5ab7c759e6e94f2fa9e85688d93aacb9f',
+         '21c4ce4593e9a87381f18576091e210ae221782aac4c2991d87738b4cd5a912e'),
+    )
+    for parent, commit, fingerprint in count_transitions:
+        require(git('rev-parse', commit + '^1').strip() == parent.encode(),
+                'Phase0 array count fixture successor parent mismatch')
+        require(images.image(parent, PHASE0_FIXTURE, digest(expected)) == expected,
+                'Phase0 array count fixture successor preimage mismatch')
+        expected = images.image(commit, PHASE0_FIXTURE, fingerprint)
     require(actual == expected,
             'unreviewed current Phase0 assertion fixture')
     committed = images.image(PHASE0_ASSERTION_ACTIVATION, PHASE0_FIXTURE, PHASE0_RUNTIME_AFTER)

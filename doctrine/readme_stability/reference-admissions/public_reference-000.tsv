@@ -14,7 +14,7 @@ docs/linkedspec-book/src/compiler/pipeline-overview.md	SESSION-STARTUP-READING.4
 docs/linkedspec-book/src/compiler/staged-ast-enrichment.md	SESSION-STARTUP-READING.44.1	d04f7ece61e9a6b161a3e02c8ba3facc42712d76d350ee5af174e1cf91cb4fff
 docs/linkedspec-book/src/development/codegen-inspector.md	SESSION-STARTUP-READING.55.3.2	10cead04c345aaecb8a831eec17c26785e99d63c42178a62856246368479a95d
 docs/linkedspec-book/src/development/documentation-workflow.md	REPO-HYGIENE.43	9da4bfbaada9307dab3f54fdacc4ce354ba28c58cf3cba05d2768870fa0f6280
-docs/linkedspec-book/src/development/local-ci-and-regression.md	SESSION-STARTUP-READING.59.6	0f8c8158537101cf4cdd8f550621ea8d7c4052e7804e4c8cfbab823d3cfde695
+docs/linkedspec-book/src/development/local-ci-and-regression.md	SESSION-STARTUP-READING.60.3	24e9bdab129e0eda0234d2bfd81f1008b77e9cd09410cb436e37dad45924b8ca
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
 docs/linkedspec-book/src/development/regression-fixtures.md	SESSION-STARTUP-READING.26.4	a274b537b1576e6c501442c1d8b62b341ffd906f3acedb6ef9c82818cab829dd
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	SESSION-STARTUP-READING.58.3	fa6fb7fc8198bb923aad535ca819b83b6d4741dee0d8e98b3aa6f69013007c2e
@@ -24,7 +24,7 @@ docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	JULIA-STARTUP
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	SESSION-STARTUP-READING.58.2.10	64a0c1f024108714361f27e17f40f0f28bbad71c272805fe8ecd308f388adac3
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	SESSION-STARTUP-READING.60.2.5	caaf9d28747053e5c2773955f45370851b43e3895f805427dcc5c3a7790e24c7
-docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	SESSION-STARTUP-READING.60.2.4	ec07eeb9fa59909253959d02bf9760e91b404daf0663fd6a54aea61e293bbec4
+docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	SESSION-STARTUP-READING.60.3	815137e7fc613177eb2fdd379cee4f2c3e656c254a63c53009b639725a73be5c
 docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	SESSION-STARTUP-READING.59.4	64418cd134e668f732cd9b4584caa4a8c615d86584182b5bb2469fd7317e4388
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6

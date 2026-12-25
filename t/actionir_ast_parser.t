@@ -1089,7 +1089,7 @@ subtest 'aggregate helper-call lowering consumes AST call nodes' => sub {
                     'take',
                     '__bad_take_host_call__()',
                     $var->('items'),
-                    $num->(1),
+                    $num->(2),
                 );
             }
             return $orig_parse_action_expr->($expr, @rest);
@@ -1103,9 +1103,13 @@ subtest 'aggregate helper-call lowering consumes AST call nodes' => sub {
         like($sum, qr/\$__ls_num_sum_total/, 'AST aggregate lowering preserves numeric reducer output');
         like($sum, qr/\@items\b/, 'AST aggregate lowering preserves array symbol slots for numeric reducers');
 
-        my $take = LinkedSpec::call_spec_handler_subst('Top', q{return(take(items,1))});
+        my $take = LinkedSpec::call_spec_handler_subst('Top', q{return((take(items,1)))});
         like($take, qr/\@items\b/, 'AST aggregate lowering preserves array collection symbol slots');
-        like($take, qr/\$__ls_take_count = 1\b/, 'AST aggregate lowering preserves collection count value slots');
+        is_deeply(
+            lowered_observation('my @items = qw(first second third); ' . $take),
+            { value => ['first', 'second'] },
+            'take executes the AST count instead of the count in the source text',
+        );
 
         my $merge = LinkedSpec::call_spec_handler_subst('Top', q{return(merge_hash(base,set_key(overlay,"stage",cat("a","b"))))});
         like($merge, qr/%base/, 'AST aggregate lowering preserves merge_hash hash source slots');

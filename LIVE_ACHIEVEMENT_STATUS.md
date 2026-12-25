@@ -6,14 +6,15 @@ Continue product verification for array-slicing boundaries.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.60.2.5 bounds native Perl source slice starts by the input length.
+SESSION-STARTUP-READING.60.3 closes the slice milestone with the reviewed Lua interpreter and shared book examples.
 
 ## Next Action
 
-Bind the reviewed Lua interpreter and run canonical slice verification under SESSION-STARTUP-READING.60.3.
+Check the milestone receipt for the deferred substitution-flag verification under SESSION-STARTUP-READING.59.7.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.60.3 — Reviewed Lua interpreter and shared slice examples recorded.
 - SESSION-STARTUP-READING.60.2.5 — Perl source starts beyond the input return null in Get, emitted code and CLI.
 - SESSION-STARTUP-READING.60.2.4 — Perl array bounds pass Get, emitted, CLI and selected Phase 0 checks.
 - SESSION-STARTUP-READING.60.2.3 — Perl Get, emitted code and CLI pass the wide-count checks.
@@ -29,7 +30,6 @@ Bind the reviewed Lua interpreter and run canonical slice verification under SES
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.9 — Historical source checks accept the reviewed successors.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4 — The compiler-cache reader verifies the executable from the local archive.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.3 — The staged patch replays with two preserved draft inputs in a private index.
-- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2 — The historical Perl reader passes with local capture output.
 
 ## History
 

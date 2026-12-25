@@ -7,8 +7,10 @@ answers:
   - "can a large array slice count overflow in Rust"
   - "which task owns Rust array slice bounds repair"
   - "how does PUC Lua clip large array slice widths and front-drop counts"
+  - "which Lua interpreter does the slice bounds canonical verification admit"
+  - "how is the Perl take count from the AST verified after bounds normalization"
 date: 2026-12-15
-status: .60.2.1 verifies Rust, .60.2.2 repairs Lua and .60.2.3 through .60.2.5 repair Perl whole numeric bounds. Canonical closure remains with .60.3.
+status: .60.2.1 through .60.2.5 pass focused bounds checks. .60.3 binds the Lua interpreter at the canonical boundary.
 tags: [rust, array, slice, bounds, panic, runtime, parity]
 evidence: "SESSION-STARTUP-READING.3.3.21 at 19e943a4b7cbe68a5f538ff3f0ef17c54fc549f3 reads engine.rs 9279-10777, reproduces four small range panics and one Rust-only addition-overflow panic, and compares six bounded cases with Perl Get. Lowered/generated Perl text shows the existing bounds guards. Independent assertions check exact values, exit 101 and panic locations."
 reverify:
@@ -16,6 +18,7 @@ reverify:
   - "bash tools/ram_guard.sh -- bash tools/run_cargo_local.sh test -j1 --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --test source_emitter array_slice_bounds_survive_rust_carriers -- --exact --test-threads=1"
   - "bash tools/run_lua_project_data.sh puc lua/test/aggregate_numeric_receivers_test.lua"
   - "bash tools/run_lua_project_data.sh luajit lua/test/aggregate_numeric_receivers_test.lua"
+  - "bash tools/project_data_run.sh prove -Iperl t/actionir_ast_parser.t"
 ---
 
 # Rust bounds repair
@@ -40,7 +43,7 @@ starts, and empty input arrays. The same fixture checks the four neighboring
 array edge helpers at the large count. Rust bounds the subtraction in `take_last`
 and `drop_back` by the array length, and `take` and `drop_front` use iterators.
 The fixture reads back the original array after computing the separate results.
-Canonical closure remains with .60.3.
+The canonical closeout is owned by .60.3.
 
 # Lua array bounds repair
 
@@ -58,6 +61,26 @@ zero counts, beyond-end starts and retention of the original array. It passes
 in native, generated-plan and freshly loaded emitted code on PUC Lua and
 LuaJIT. The shared integer controls return equal arrays in all six CLI routes.
 For Perl whole-number bounds in source and array helpers, see [[perl-source-location-slice-compatibility]].
+
+Under `.60.3`, the historical verifier admits the exact interpreter from
+`b8c281d64` after confirming its first parent `c3d511aa9` and the existing
+preimage. It supplies the original audit image to the earlier proof and
+rejects an older or altered current interpreter. The bounds regression
+exercises the current implementation.
+
+The Phase 0 historical replay likewise admits the exact count-lowering
+assertions committed in `8273e6aca` and `9ccdf8f5a`. Both source links preserve
+the recorded predecessors. The initial canonical run stopped at the stale
+fixture check. The replay now verifies both successors before restoring the
+older assertions.
+
+The subsequent canonical run passed that replay and exposed a stale `take`
+assignment match in `t/actionir_ast_parser.t`. The compatibility probe
+shows that `return((take(items,1)))` reaches the grouped-value AST seam
+before it serializes the helper arguments for compatibility lowering.
+The replacement supplies a typed AST count of two and executes the lowered
+Perl against three items. Returning the first two items distinguishes the
+AST count from the count in the source text.
 
 # September reproduction and cause
 

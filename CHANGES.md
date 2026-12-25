@@ -12,6 +12,14 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-24 — Close the slice bounds milestone
+
+SESSION-STARTUP-READING.60.3 registers the reviewed Lua interpreter and
+Perl Phase 0 fixtures for historical replay and documents the shared array
+slice results. The ActionIR array-count regression compares the lowered
+result with the count set in the AST. The canonical gate verifies the exact
+candidate.
+
 ## 2026-12-24 — Bound Perl input_slice starts
 
 SESSION-STARTUP-READING.60.2.5 returns `undef` for native whole-number

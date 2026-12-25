@@ -40,10 +40,19 @@ This means a normal batch pays for focused proof on each commit and full proof o
 
 The historical objective verifier also checks reviewed successors before reading
 historical source images. For example, it checks the committed ignore-rule
-changes for the generated-output cleanup and the committed Rust and Dart
-substitution repairs. The runtime evidence for flag handling comes from the
-current regression suites. The historical verifier checks the reviewed source
-bytes and uses the recorded predecessors for the earlier proof.
+changes for the generated-output cleanup, the Rust and Dart substitution
+repairs, and the Lua array bounds repair in `b8c281d64`. Current regression
+suites exercise flag and bounds behavior. The historical verifier checks the
+reviewed source bytes and uses the recorded predecessors for the earlier proof.
+
+The Phase 0 fixture replay checks the committed Perl array assertions in
+`8273e6aca` and `9ccdf8f5a` before restoring the fixture used by the earlier
+audit.
+
+The current Perl ActionIR suite tests count lowering by running emitted code.
+It lowers `return((take(items,1)))` from a test AST with a count of two.
+With three input items, the lowered code returns the first two, confirming
+it uses the AST value through count normalization.
 
 ### Task-evidence coverage
 
