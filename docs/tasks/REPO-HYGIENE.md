@@ -32,7 +32,19 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.44`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.45`.
+
+- ID: `REPO-HYGIENE.45`
+  Status: `done`
+  Activation commit: `5b46f5bd1b987e51d39eb52c8ecceb0fc96bc41b`.
+  Goal: Remove the disposable standalone RGX replay checkout after director authorization.
+  Acceptance: Confirm the exact ignored clone, clean detached revision, isolated Git storage and idle process state. Verify absence and the same registered submodule revision after deletion.
+  Verification tier: `focused`
+  Focused checks: Git root and status, open-file check, same-volume removal, residue and registered RGX pin.
+  Canonical trigger: Next clean push.
+  Claim verification: none: Exact paths, process state and Git identities.
+  Outcome: Removed only `.linkedspec-data/rgx-adoption-2162/exact-replay/vendor/rgx` after the director authorized that exact disposable checkout. Git reported a clean detached `bd49eab4`, a separate Git directory, and no local branch or stash. `lsof -nP +D` reported no open files. The clone is absent, the standalone Cargo lockfile remains, and `rgx/` and the Gitlink still resolve to `bd49eab4`.
+  Commit: `REPO-HYGIENE.45: remove the completed RGX replay checkout`.
 
 - ID: `REPO-HYGIENE.44`
   Status: `done`
@@ -43,7 +55,7 @@ the durable handoff state current.
   Focused checks: Local volume, Git boundaries, process liveness, allocation accounting, committed-byte comparison, residue and offline Cargo metadata.
   Canonical trigger: Next clean push.
   Claim verification: `docs/claims/REPO-HYGIENE.44.json`
-  Outcome: Removed 16,244,690,944 allocated file bytes from the idle Cargo target, verified copies, completed replay fixtures and superseded logs. Offline metadata matched and all selected files were absent. The independent hosted run continued. Keep the separately rooted RGX replay checkout and the older candidate patches with object versions outside current refs.
+  Outcome: Removed 16,244,690,944 allocated file bytes from the idle Cargo target, verified copies, completed replay fixtures and superseded logs. Offline metadata matched and all selected files were absent. The independent hosted run continued. This pass retained the older candidate patches and the separate RGX replay checkout. `.45` records the separately authorized disposition of that checkout.
   Commit: `REPO-HYGIENE.44: clean idle CI outputs and verified copies`.
 
 - ID: `REPO-HYGIENE.43`
@@ -595,6 +607,7 @@ the durable handoff state current.
 | 20 | `REPO-HYGIENE.17` | `done` | October16 metadata/full channels/zero removals verified; attached parser .5.1.1 follows. |
 | 21 | `REPO-HYGIENE.18` | `done` | Dated metadata and full historical custody verified; readonly155/full40701 passes; resume if/while .5.2 after clean commit. |
 | 22 | `REPO-HYGIENE.44` | `done` | Requested local cleanup completed after the verified main push. |
+| 23 | `REPO-HYGIENE.45` | `done` | Removed the director-authorized standalone RGX replay checkout. |
 
 ## Decisions
 

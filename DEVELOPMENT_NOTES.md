@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Retire the isolated RGX test checkout
+
+The standalone replay had already verified the published RGX fix. The replay
+clone and the registered submodule were both at `bd49eab4`, with separate
+Git directories. The director authorized the exact replay directory for
+deletion. Git status, open-file checks and the post-removal pin passed. The
+standalone Cargo lockfile remains next to the retained replay inputs.
+
 ## 2026-12-26 — Verify local cleanup against retained Git inputs
 
 The guarded cleanup removed the idle Cargo target and old CI logs. It matched

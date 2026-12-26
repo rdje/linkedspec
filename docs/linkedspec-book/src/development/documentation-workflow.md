@@ -1406,9 +1406,13 @@ committed parts and rebuilt both archived executable byte streams for the
 comparison. It checked the historical replay directories against their archive
 manifest. For example, the cleanup's read-only selection can be checked with
 `bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.44/cleanup.py`.
-An RGX checkout inside scratch has its own Git root and remains outside the
-cleanup. Preserve older candidate patches if they contain versions absent from
-reachable Git history.
+
+The isolated RGX replay had its own Git root. After the test was complete, the
+maintainer authorized removal of that exact checkout. Git status and open-file
+checks confirmed it was idle at the same revision as the registered submodule.
+After removal, the registered checkout and Gitlink still resolved to the same
+revision. Preserve older candidate patches if they contain versions absent
+from reachable Git history.
 
 An explicitly requested November18 cleanup removes only inactive, unbound, fully closed compiler-cache groups from the two current incremental directories. Opaque compiler headers, payload hashes, all-mode claim bindings and successful alias-aware process inspection qualify the selection. Both old caches are quarantined before one offline Rust target passes all six tests. The actual disposal removes 1,410 inodes totaling 6,588,628,992 allocated metadata bytes and retains 25,720 other entries; those totals do not establish physical/APFS free-space causality. Original disposable bytes are not archived. A cache recreated during verification remains retained separately.
 

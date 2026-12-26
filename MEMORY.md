@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `300a954d31b894cce774d931f16273c5d10246a6` — clean activation for REPO-HYGIENE.44.
-- latest_completed_leaf: `REPO-HYGIENE.44`, subject `REPO-HYGIENE.44: clean idle CI outputs and verified copies`.
-- active_work_unit: `REPO-HYGIENE.44` verified idle output disposal.
+- activation_commit: `5b46f5bd1b987e51d39eb52c8ecceb0fc96bc41b` — clean activation for REPO-HYGIENE.45.
+- latest_completed_leaf: `REPO-HYGIENE.45`, subject `REPO-HYGIENE.45: remove the completed RGX replay checkout`.
+- active_work_unit: `REPO-HYGIENE.45` authorized replay checkout disposal.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Monitor `main` push run `51898180251` for `300a954d3` under `HOSTED-CI.2.2.2`, then repair the Dot escape-parity report in `SUPPORTING-SOURCE-READING.2.4`.
+- next_action: Inspect the shared-gate failure of completed `main` push run `51898180251` for `300a954d3` under `HOSTED-CI.2.2.2`, then repair Dot's escape-parity report in `SUPPORTING-SOURCE-READING.2.4`.
 - in_flight_uncommitted: none.
 - publication: Verified fast-forward to `300a954d31b894cce774d931f16273c5d10246a6` after local CI and the clean fixture. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
@@ -27,7 +27,7 @@
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: Dot's confirmed escape-parity report belongs to `SUPPORTING-SOURCE-READING.2.4`. Check the slice receipt against deferred substitution verification `.59.7` after the requested work. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4906 matches `5955c0a90:DEVELOPMENT_NOTES.md` lines 246–460 and the indexed reader byte for byte. Earlier rollovers remain in Git.
-- cleanup: REPO-HYGIENE.44 records the idle build and copy cleanup in `docs/ARTIFACT_CLEANUP.md`. HOSTED-CI.3 owns collision-safe scratch allocation. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
+- cleanup: REPO-HYGIENE.45 records authorized replay clone removal in `docs/ARTIFACT_CLEANUP.md`. `.44` records idle build and copy cleanup. HOSTED-CI.3 owns collision-safe scratch allocation. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. Preserve existing Git history. Push only after publication prerequisites and authority are satisfied.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

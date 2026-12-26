@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Observe the GitHub Actions run triggered by the verified push of the CI repair.
+Investigate the shared CI step failure in the completed GitHub Actions run triggered by the verified push.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.44 cleaned idle builds and verified local copies after the local gate finished.
+REPO-HYGIENE.45 removed the director-authorized standalone RGX replay checkout and verified the registered pin.
 
 ## Next Action
 
-Observe GitHub Actions run `51898180251` through completion, then repair the Perl string-literal parity defect.
+Inspect the shared CI step failure from run `51898180251`, then repair the Perl string-literal parity defect.
 
 ## Recent Completions
 
+- REPO-HYGIENE.45 — Authorized standalone RGX replay checkout removed and the registered revision verified.
 - REPO-HYGIENE.44 — Idle Rust builds, exact copies, complete replay fixtures and superseded logs reclaimed.
 - HOSTED-CI.2.2.1 — Clean hosted CI inputs and managed Knowledge Map scratch repaired.
 - HOSTED-CI.2.1 — GitHub Actions enabled in repository settings and manual run accepted.
@@ -29,7 +30,6 @@ Observe GitHub Actions run `51898180251` through completion, then repair the Per
 - SESSION-STARTUP-READING.59.6 — The reviewed Rust and Dart images pass historical replay.
 - SESSION-STARTUP-READING.59.5 — Rust and Dart substitution flag regressions pass focused checks.
 - SESSION-STARTUP-READING.59.4 — The examples, book and historical source replay pass.
-- SESSION-STARTUP-READING.59.3.3 — PUC Lua and LuaJIT pass the scoped checks.
 
 ## History
 
