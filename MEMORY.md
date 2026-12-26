@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `845ff51da8cfe30e4d546abd64d81197f3aa3c78` — clean activation for SUPPORTING-SOURCE-READING.2.4.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.4`, subject `SUPPORTING-SOURCE-READING.2.4: preserve DSL string values in generated Perl`.
-- active_work_unit: `SUPPORTING-SOURCE-READING.2.4` Perl string escape parity.
+- activation_commit: `b821596e539cf9519a9469963113c314050ac3a0` — clean activation for SUPPORTING-SOURCE-READING.2.19.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.19`, subject `SUPPORTING-SOURCE-READING.2.19: expect the preserved gap directive`.
+- active_work_unit: `HOSTED-CI.2.2.4` exact pre-push gate and hosted recheck.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Activate `HOSTED-CI.2.2.4` for exact canonical verification at the next publication boundary and observe the resulting hosted run.
+- next_action: Run exact canonical CI with the repo-local PUC Lua 5.4.8 executable and matching pkg-config headers, then publish the hosted fix and observe its run under `HOSTED-CI.2.2.4`.
 - in_flight_uncommitted: none.
 - publication: Verified fast-forward to `300a954d31b894cce774d931f16273c5d10246a6` after local CI and the clean fixture. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

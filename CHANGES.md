@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-26 — Verify the preserved gap directive
+
+SUPPORTING-SOURCE-READING.2.19 expects the authored `@capture_gaps` text in
+the current Perl gap-capture AST fixture and keeps the original fixture in
+historical replay.
+
 ## 2026-12-26 — Preserve DSL string values in Perl
 
 SUPPORTING-SOURCE-READING.2.4 preserves parsed strings through native and

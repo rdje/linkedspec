@@ -284,6 +284,12 @@ boundary. The explicit `capture_gaps_directive` CLI entry now returns
 below record the earlier defective outputs. See
 [[single-quoted-action-strings-variant-contract]].
 
+`SUPPORTING-SOURCE-READING.2.19` updates the current full `spec_file` AST
+assertion in `t/inter_match_gap_capture_perl_contract.t` to expect the
+same directive text. Canonical CI had found that this assertion still
+expected the empty field. The historical audit reads the exact predecessor
+test from Git through the source-backed fixture stage.
+
 # Exact dated reproductions
 
 The four blocks intentionally assert the current defective results alongside

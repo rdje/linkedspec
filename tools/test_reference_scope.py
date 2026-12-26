@@ -135,6 +135,10 @@ def historical_source_controls():
     for name in string_fixture.SOURCES:
         assert string_fixture.read_before(name) == audit.git("show", f"845ff51da:{name}")
     assert len(audit.falsify_current_source_stage(audit.owned_perl_string_fixture_stage)) == 4
+    gap_directive_fixture = audit.owned_perl_gap_directive_fixture_stage()
+    for name in gap_directive_fixture.SOURCES:
+        assert gap_directive_fixture.read_before(name) == audit.git("show", f"b821596e5:{name}")
+    assert len(audit.falsify_current_source_stage(audit.owned_perl_gap_directive_fixture_stage)) == 4
     task_store = audit.owned_unbounded_task_store_stage(task_index.read_before)
     for name in task_store.SOURCES:
         assert task_store.read_before(name) == audit.git("show", f"6900504ff:{name}")

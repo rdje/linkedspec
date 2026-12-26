@@ -170,7 +170,7 @@ SPEC
   [
    [
     { type => 'rule', label => 'Top', top => 1, mode => '' },
-    { type => 'capture_gaps', directive => '' },
+    { type => 'capture_gaps', directive => '@capture_gaps' },
     { type => 'action_edge', targets => 'Part[head]', code => '{ return("hit") }' },
    ],
    [

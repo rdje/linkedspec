@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Align the gap-capture AST fixture with string preservation
+
+The canonical Perl gap-capture suite exposed a stale empty directive value.
+The permanent grammar explicitly returns `@capture_gaps` and the repaired
+Perl emitter preserves it. The current fixture checks the full AST and the
+historical audit restores the old fixture from its exact activation commit.
+
 ## 2026-12-26 — Emit the parsed string value across Perl lowering routes
 
 Dot's original CRLF literal reaches the Perl AST with both authored

@@ -328,7 +328,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Status: `pending`
   Goal: Repair and verify supporting-source findings.
   Dependencies: Source and tool evidence. ADR0123 governs scope.
-  Children: `.2.1` through `.2.18`.
+  Children: `.2.1` through `.2.19`.
   Verification: Leaf checks first. Close the parent after designated verification.
   Commit: `pending`
 
@@ -828,6 +828,27 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Reproduce: `bash tools/run_python_project_data.sh tools/test_current_objective_images.py` has stale transition and admission expectations. Canonical isolated recovery belongs to .58.3.
   Schedule: Next objective audit. Preserve exact Git images.
 
+- ID: `SUPPORTING-SOURCE-READING.2.19`
+  Status: `done`
+  Activation commit: `b821596e539cf9519a9469963113c314050ac3a0`.
+  Goal: Align the canonical Perl gap-capture assertion with the repaired directive literal.
+  Issue: Canonical CI reports one failing assertion in the Perl inter-match gap suite. The permanent grammar returns the authored `@capture_gaps` text, while the full AST expectation still captures the old empty field.
+  Acceptance: Update the one current expectation, preserve the complete AST comparison and historical fixture bytes, and verify the Perl gap suite and its source replay.
+  Verification tier: `focused`
+  Focused checks: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/inter_match_gap_capture_perl_contract.t`, `bash tools/run_python_project_data.sh tools/check_inter_match_gap_capture_contract.py`, and `bash tools/run_python_project_data.sh tools/test_reference_scope.py`.
+  Canonical trigger: Next clean push under HOSTED-CI.2.2.4.
+  Claim verification: none: Exact expected AST, current fixture and retained Git predecessor.
+  Commit: `SUPPORTING-SOURCE-READING.2.19: expect the preserved gap directive`.
+
+  Acceptance Checklist (.2.19):
+
+  - [x] **REPRODUCE / ISSUE** — Canonical Perl gap-capture execution fails at the permanent grammar AST comparison on the empty expected field.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `specs/spec.spec` authors `"@capture_gaps"` in the directive node. `.2.4` preserves it through the Perl literal emitter. The current AST comparison still expects the prior interpolation result.
+  - [x] **FIX** — Expect the literal in the existing full AST comparison. Register the exact predecessor test image for historical replay.
+  - [x] **ADDRESSED (verified)** — The Perl gap-capture suite and the neutral contract pass.
+  - [x] **NO REGRESSION** — The reference-scope controls check predecessor bytes and reject corrupt source. The AST comparison retains the named-selector and anonymous-regex checks.
+  - [x] **LOCKSTEP** — The self-hosted grammar fact card records the live expectation and preserved historical fixture.
+
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
   Activation commit: `51fa104fe3b8cff023bb9272e17e4f2a222f9ecf`.
@@ -858,7 +879,8 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
 | 1 | `SUPPORTING-SOURCE-READING.2.16.3` | `done` | Result sent. Dart .2.21.1 is the next product repair. |
-| 2 | `SUPPORTING-SOURCE-READING.2.4` | `done` | Perl escape parity verified. HOSTED-CI.2.2.4 owns the next publication check. |
+| 2 | `SUPPORTING-SOURCE-READING.2.4` | `done` | Perl escape parity verified. |
+| 3 | `SUPPORTING-SOURCE-READING.2.19` | `done` | Gap directive expectation corrected. HOSTED-CI.2.2.4 owns the next publication check. |
 
 ## Decisions
 

@@ -2001,9 +2001,29 @@ def owned_perl_string_fixture_stage(read=None):
     return PerlStringFixtureStage(raw, digest(raw), owner, activation, git, read)
 
 
+def owned_perl_gap_directive_fixture_stage(read=None):
+    """Keep the original gap-capture fixture available to historical audits."""
+    read = read_relative if read is None else read
+    name = 't/inter_match_gap_capture_perl_contract.t'
+
+    class PerlGapDirectiveFixtureStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = (name,)
+        SUPPORT = ()
+
+    owner = 'SUPPORTING-SOURCE-READING.2.19'
+    activation = 'b821596e539cf9519a9469963113c314050ac3a0'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[], sources=[dict(
+        path=name,
+        before_sha256='4604ccc0cf68949146a3778ea5627d4a470fdb3925f4b5f1114a2cbe5eb90e52',
+        current_sha256='f771bd5266d2a82013781c2016d625e55c2358face764913b8c8e5da4018dcdc')])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return PerlGapDirectiveFixtureStage(raw, digest(raw), owner, activation, git, read)
+
+
 def owned_reference_scope_migration_stage(read=None):
     """Expose the exact predecessor of the reference-scope source migration."""
-    string_fixture = owned_perl_string_fixture_stage(read)
+    gap_directive_fixture = owned_perl_gap_directive_fixture_stage(read)
+    string_fixture = owned_perl_string_fixture_stage(gap_directive_fixture.read_before)
     task_narrative = owned_hosted_task_narrative_stage(string_fixture.read_before)
     task_index = owned_hosted_task_index_stage(task_narrative.read_before)
     hosted = owned_hosted_ci_doctrine_stage(task_index.read_before)
