@@ -6,6 +6,7 @@ answers:
   - "how are history regression fixtures cleaned after success and failure"
   - "where may the history regression write its optional report"
   - "how can a history regression failure retain diagnosis safely"
+  - "why does the document history verifier reject a Git linked worktree"
 date: 2026-11-18
 status: canonical producer repair07b219cbf; focused old-copy disposal24.2 verified
 tags: [history, cleanup, storage, reports, lifecycle]
@@ -36,3 +37,12 @@ this shared producer repair; focused results do not imply wider language admissi
 Use the maintained Python wrapper. Optional reports are ignored local outputs;
 choose a new filename for a new run. Exact historical native replay and full
 outer provenance remain4.2. REPO-HYGIENE.24.2 removes716184 verified source copies with41 regeneration checks passing; unmatched files remain owned24.4. See [[history-fixture-verified-copy-disposal]]. Authored inputs and every other repository remain protected.
+
+## Linked worktree verification
+
+The history regression requires `git rev-parse --absolute-git-dir` to resolve
+inside its checkout root. A Git linked worktree under `.linkedspec-data/`
+resolves to the primary checkout's `.git/worktrees/` directory, so the
+history freshness check in the README gate rejected this layout during
+`SESSION-STARTUP-READING.14.3`. Transfer the identical reviewed staged patch
+to the primary checkout and run the normal commit hook there.

@@ -704,6 +704,65 @@ sub _rule_scalar_declaration {
     return $declaration;
 }
 
+# Collect returns in the enclosing action so the handler can continue.
+# These fragments already contain Perl, including quote operators emitted by helpers.
+sub _capture_action_returns {
+    my ($code, $target, $require_space) = @_;
+    return $code if index($code, 'return') < 0;
+    require Text::Balanced;
+
+    my $identifier = qr/(?:::)?\w+(?:(?:::|')\w+)*/;
+    my $variable = qr/[\$@%&*](?:\#?$identifier|\{\^?$identifier\}|\^[A-Z])/;
+    my $return_spacing = $require_space ? qr/\s+/ : qr/\s*/;
+    my $quote_operator = qr/(?:q[qwrx]?|m|s|tr|y)\b(?:[^\s\w]|[ \t]+[^\s\w#])/;
+    my $sub_header = '\s*(?:\w+(?:::\w+)*\s*)?(?:\([^()]*\)\s*)?(?::\w+(?:\([^()]*\))?\s*)*';
+
+    local $@;
+    pos($code) = 0;
+    my $expects_value = 1;
+    my $previous = '';
+    my @returns;
+    while (pos($code) < length($code)) {
+        next if $code =~ /\G(?:\s+|\#[^\n]*)/gc;
+        my $start = pos($code);
+        if ($code =~ /\G(?=["'\x60])/gc
+            || ($expects_value && $code =~ m{\G(?=/)}gc)
+            || ($previous ne '->' && $code =~ /\G(?=$quote_operator)/gc)) {
+            my ($quote) = Text::Balanced::extract_quotelike($code, '');
+            if (defined $quote) {
+                $expects_value = 0;
+                $previous = '';
+                next;
+            }
+        }
+        if ($previous =~ /\A(?:[\$@%].*|->|[}\]])\z/ && $code =~ /\G\{\s*return\s*\}/gc) {
+            $expects_value = 0;
+            $previous = '}';
+            next;
+        }
+        $code =~ m{\G($variable|$identifier|->|=>|=~|!~|&&|\|\||//|.)}gcs;
+        my $token = $1;
+        if ($token eq 'sub' && $previous ne '->') {
+            my ($body) = Text::Balanced::extract_codeblock($code, '{}', $sub_header, '{}()[]');
+            if (defined $body) {
+                $expects_value = 0;
+                $previous = '';
+                next;
+            }
+        }
+        if ($token eq 'return' && $previous ne '->' && $code !~ /\G(?=\s*=>)/gc
+            && $code =~ /\G$return_spacing/gc) {
+            push @returns, [$start, pos($code) - $start];
+        }
+        $expects_value = $token =~ m{\A(?:[\[\(\{;,=:?!+*%|&^~/.-]|=>|[!=]~|&&|\|\||//|return|and|or|not|split|grep|map)\z};
+        $previous = $token;
+    }
+    for my $span (reverse @returns) {
+        substr($code, $span->[0], $span->[1], "$target = ");
+    }
+    return $code;
+}
+
 sub _recognition_miss_statement {
     my ($label) = @_;
     return 'LinkedSpec::RecognitionTransactionRuntime::note_miss($descr, $STRING, '
@@ -1224,8 +1283,7 @@ sub _emit_and_single_acode_handler {
     my $collection_declaration = $collect ? 'my @' . $label . '_collect;' : '';
     my $result = $collect ? '\@' . $label . '_collect' : 'undef';
     if (defined($and_icode) && length($and_icode)) {
-        my $transformed = $and_icode;
-        $transformed =~ s/\breturn\s*/"\$" . $label . " = "/eg;
+        my $transformed = _capture_action_returns($and_icode, '$' . $label);
         $and_icode_block = '
    # IMATCH←LMATCH bridge — let I-block code read regex captures
    $IMATCH      = $LMATCH;
@@ -1279,10 +1337,7 @@ sub _build_and_icode_slot_dispatch {
     my $code = '';
     for my $slot (@{$ir->{and_icode_slots} || []}) {
         next unless defined($slot->{code}) && length($slot->{code});
-        my $transformed = $slot->{code};
-        # Retain the single-regex return-to-assignment convention. The separate
-        # SESSION-STARTUP-READING.14 repair owns literal-safe return lowering.
-        $transformed =~ s/\breturn\s*/\$__ls_and_icode_result = /g;
+        my $transformed = _capture_action_returns($slot->{code}, '$__ls_and_icode_result');
         $code .= '
   if ($idx == ' . $slot->{regex_index} . ') {
    my $__ls_and_icode_result;
@@ -2106,14 +2161,7 @@ sub _emit_rep_acode_handler {
             . _quote_perl_string($label) . ', "IT");'
         : '';
 
-    # REP: replace return with assignment so loop collects
-    my $acodes_ref = $ir->{acodes_ref};
-    my @acodes_transformed;
-    foreach my $acode (@$acodes_ref) {
-        my $transformed = $acode;
-        $transformed =~ s/\breturn\s+/"\$" . $label . " = "/eg;
-        push @acodes_transformed, $transformed;
-    }
+    my @acodes_transformed = map { _capture_action_returns($_, '$' . $label, 1) } @{$ir->{acodes_ref}};
     my $entry_only_declaration = '';
     if (length($entry_only_flag)) {
         # A child-entry-only action has no caller result to collect.

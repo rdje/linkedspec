@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Capture complete executable Perl returns
+
+Three active handler templates now share a token-aware capture pass over
+lowered Perl. It skips quoted tokens and nested subroutine bodies, distinguishes
+identifiers and bare hash keys, and retains action-level return assignment.
+The focused regression exercises native and independently loaded handlers.
+
 ## 2026-12-26 — Keep the Perl rule result scalar invocation-local
 
 Selected AND I-block and repeated-action handlers wrote through the package

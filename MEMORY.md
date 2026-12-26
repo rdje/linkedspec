@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `8c405575f14c393d5ba4deb6275c5c75b3572a66` — clean activation for SESSION-STARTUP-READING.14.3.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.3`, subject `SESSION-STARTUP-READING.14.3: isolate Perl action result storage`.
-- active_work_unit: `SESSION-STARTUP-READING.14.1` literal-safe return lowering.
+- activation_commit: `c30d390496ec082362f16a110915a40f506cf283` — clean activation for SESSION-STARTUP-READING.14.1.1.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.1.1`, subject `SESSION-STARTUP-READING.14.1.1: preserve Perl action literals during result capture`.
+- active_work_unit: `SESSION-STARTUP-READING.10` blind AND generation from package state.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce and repair executable return lowering without changing literal payloads in the selected Perl handlers.
+- next_action: Remove the ambient package reads from blind AND compilation. A seeded public source probe reproduces failure in independently loaded output; the prototype passes native and generated controls. See `docs/knowledge/specentry-and-bcode-unbound-inputs.md` for the owning handoff.
 - in_flight_uncommitted: none.
 - publication: Verified `origin/main` at `8c405575f` after canonical CI. Hosted push run `52012666243` is in progress under `HOSTED-CI.2.2.4`. Normal cadence is 500 commits ahead of origin/main with a 1.5 GB early trigger.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

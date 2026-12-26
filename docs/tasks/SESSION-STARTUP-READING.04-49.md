@@ -152,6 +152,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.14.1`
   Status: `pending`
   Goal: Rewrite executable I-block/repeated-action returns without modifying literals, identifiers, or nested return scopes.
+  Children: `.14.1.1`
   Acceptance: Lock selected per-regex I-block plain/return/returning payloads and explicit-edge controls, plus
     bounded REP plain/return/return-value cases. Cover all retained return-to-assignment emitter sites.
     Replace whole-string substitution with an appropriate structured or token-aware lowering boundary;
@@ -161,6 +162,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     Update book/Knowledge and commit. Split safe children first if the shared lowering change exceeds this slice.
   Verification: `pending` — `.3.2.14` captures I-block literal corruption; `.3.2.15` proves bounded REP corruption too.
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.14.1.1`
+  Status: `done`
+  Activation commit: `c30d390496ec082362f16a110915a40f506cf283`.
+  Goal: Preserve literal and callable contents while capturing results in the Perl AND I-block and repeated-action templates.
+  Dependencies: `.14.3`; the blind-edge handoff remains governed by `.10` and `.13`.
+  Acceptance: Preserve strings, escaped quotes, pattern operands, comments, identifier spelling and executable returns inside nested callables. Exercise single and ordered AND slots and repeated actions in native and independently loaded Perl. Preserve action fallthrough, collected values, capture bridges and cursor positions. Leave broader cross-backend and blind-edge integration under `.14.1`.
+  Verification tier: `focused`
+  Focused checks: `perl -c -Iperl perl/LinkedSpec/HandlerVariantEmitter.pm`; `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t t/generated_source_contract.t t/recognition_handler_effects.t`; `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/trace_ruleir_planning.t t/sparse_and_action_slots_perl_regression.t t/duplicate_regex_slot_identity_perl_contract.t t/perl_blind_scalar_declarations.t`; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs Perl result capture in existing handler variants.
+  Claim verification: none: Authored expected values, cursors, scope and source text on the selected runtime routes.
+  Verification: Parent emitter fails the new literal/callable subtest. All eight final Perl suites and mdBook rendering pass. The Perl CLI and PUC Lua 5.4.8 CLI preserve the tested string payloads, with the sole-regex AND result packaged as a Perl list and a Lua scalar.
+  Commit: `SESSION-STARTUP-READING.14.1.1: preserve Perl action literals during result capture`.
+
+  Acceptance Checklist (.14.1.1):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` and freshly loaded `LinkedSpec::emit_generated_source` change string values and regex matches. The old emitter rewrites an identifier and the control flow of a nested Perl subroutine.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Three active `HandlerVariantEmitter` templates substitute over entire lowered action strings, including quoted, commented or nested source.
+  - [x] **FIX** — Select executable return tokens at the enclosing action scope, then assign to the existing result destination. Skip quotes, comments, identifiers, literal keys and nested Perl subroutine bodies.
+  - [x] **ADDRESSED (verified)** — Native and independently loaded Perl preserve literals and nested early returns with the correct cursor, AND capture bridge and repeated-action fallthrough.
+  - [x] **NO REGRESSION** — Lifecycle, repetition, generated, recognition effects, planning, sparse action, duplicate-slot and blind-scalar suites pass.
+  - [x] **LOCKSTEP** — Update the mdBook and Knowledge card. Record the bounded Perl/Lua CLI comparison and retain blind handoff ownership.
+
 - ID: `SESSION-STARTUP-READING.14.2`
   Status: `pending`
   Goal: Make generated single-acode AND I-block and repeated-acode result storage invocation-local.

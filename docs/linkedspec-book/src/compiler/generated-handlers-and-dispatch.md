@@ -548,6 +548,12 @@ The single-action AND and repeated-action templates reuse a preamble declaration
 rule result scalar when present. Otherwise they declare it in the generated handler so
 each invocation starts with its own result slot, even when two parsers use the same rule label.
 
+Single-slot and ordered AND I-blocks, and repeated edge actions, capture executable
+`return` tokens in the enclosing action. A capture supplies the value for the handler's
+collection and execution continues through the remaining action and lifecycle code.
+Quoted text, patterns, identifiers, comments, and returns within a nested Perl subroutine
+retain their original spelling or scope.
+
 ### Full compilation flow
 
 ```

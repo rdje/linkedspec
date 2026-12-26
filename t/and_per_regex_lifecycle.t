@@ -246,6 +246,70 @@ PERL
  }
 };
 
+subtest 'action result capture preserves literal data and callable scope' => sub {
+ my @cases = (
+  ['single AND return word', q{value = "return"; return(value)}, ['return']],
+  ['single AND escaped string', q{return("he said \"return\"")}, ['he said "return"']],
+  ['single AND single-quoted string', q{return('return value')}, ['return value']],
+  ['single AND regex', q{return(matches("return", /return\b/))}, [1]],
+  ['single AND identifier', q{set(returning,"ok"); return(returning)}, ['ok']],
+  ['single AND hash key', q{my %values = (return => "return"); return $values{return};}, ['return']],
+  ['single AND nested return', q{my $reader = sub { return "early"; "late" }; return $reader->()}, ['early']],
+  ['single AND lvalue sub', q{my $value = "return"; my $reader = sub :lvalue { return $value }; return $reader->();}, ['return']],
+  ['single AND branch', q{if (true) { return("return value") }}, ['return value']],
+  ['single AND host quote', q{my $value = q{return value}; return $value}, ['return value']],
+  ['single AND defined-or', q{my $value = undef // "return"; return $value}, ['return']],
+ );
+ @cases = map { [$_->[0], "Top::AND\n /x/ I { $_->[1] }\n", 'x', $_->[2]] } @cases;
+ push @cases,
+  ['ordered AND slots', <<'SPEC', 'xy', ['returning', ['return value','y']]],
+Top::AND
+ /x/ I { return("returning") }
+ /(y)/ I { return(array("return value",entry_group(0))) }
+SPEC
+  ['repeated action', <<'SPEC', 'xx', ['return value','return value']],
+Top::OR{2,2}
+ /x/ -> Top { return("fallthrough"); return("return value") }
+SPEC
+  ['ordinary explicit edge', <<'SPEC', 'x', 'return value'],
+Top::
+ /x/ -> Top { return("return value") }
+SPEC
+  ['comment', <<'SPEC', 'x', ['kept'], qr/\# preserve return in this comment/];
+Top::AND
+ /x/ I { value = "kept"; # preserve return in this comment
+         return(value) }
+SPEC
+
+ for my $case (@cases) {
+  my ($name, $spec, $input, $expected, $source_pattern) = @$case;
+  my $parser = LinkedSpec::Get(\$spec, trace_level => -1);
+  ok(ref($parser) eq 'CODE', "$name compiles");
+  if (ref($parser) eq 'CODE') {
+   my $text = $input;
+   is_deeply($parser->(\$text), $expected, "$name native result");
+   is(pos($text), length($input), "$name native cursor");
+  }
+  my $emitted = eval { LinkedSpec::emit_generated_source(\$spec, trace_level => -1) };
+  unless (ok(defined($emitted) && length($emitted), "$name emits")) {
+   diag $@ if $@;
+   next;
+  }
+  like($emitted, $source_pattern, "$name emitted text is preserved") if $source_pattern;
+  my $program = "package FreshReturnCapture;\n".$emitted."\npackage main;\n". <<'PERL';
+use JSON::PP ();
+my $input = shift @ARGV;
+my $result = FreshReturnCapture::Execute(\$input);
+print JSON::PP->new->canonical->encode([$result, pos($input)]);
+PERL
+  my ($status, $out, $err) = run_child($program, $^X, '-I'.$Bin.'/../perl', '-', $input);
+  is($status, 0, "$name emitted source executes") or diag $err;
+  is($err, '', "$name emitted source has no diagnostics");
+  my $result = eval { JSON::PP->new->decode($out) };
+  is_deeply($result, [$expected, length($input)], "$name emitted result and cursor");
+ }
+};
+
 subtest 'normal file CLI preserves collections and policy rejection' => sub {
  my $scratch="$Bin/../.linkedspec-data/scratch";make_path($scratch);
  my $fixtures=tempdir('and-per-regex-XXXXXX',DIR=>$scratch,CLEANUP=>1);
