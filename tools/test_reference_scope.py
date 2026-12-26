@@ -115,6 +115,7 @@ def historical_source_controls():
         "reference_scope_objectives", root / "tests/language-readiness/verify_objectives.py")
     audit = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(audit)
+    factory = audit.owned_factory_source_stage()
     hosted = audit.owned_hosted_ci_doctrine_stage()
     for name in hosted.SOURCES:
         assert hosted.read_before(name) == audit.git("show", f"7abcb59f9:{name}")
@@ -138,6 +139,7 @@ def historical_source_controls():
     gap_directive_fixture = audit.owned_perl_gap_directive_fixture_stage()
     for name in gap_directive_fixture.SOURCES:
         assert gap_directive_fixture.read_before(name) == audit.git("show", f"b821596e5:{name}")
+        assert factory.read_before(name) == gap_directive_fixture.read_before(name)
     assert len(audit.falsify_current_source_stage(audit.owned_perl_gap_directive_fixture_stage)) == 4
     task_store = audit.owned_unbounded_task_store_stage(task_index.read_before)
     for name in task_store.SOURCES:
@@ -149,7 +151,6 @@ def historical_source_controls():
         assert mdbook.read_before(name) == audit.git("show", f"ce6c65b3a:{name}")
     assert len(audit.falsify_current_source_stage(
         audit.owned_mdbook_reference_scope_stage, task_store.read_before)) == 8
-    factory = audit.owned_factory_source_stage()
     compiler = "perl/LinkedSpec/Compiler.pm"
     before = audit.git("show", f"487f2c868^:{compiler}")
     assert factory.read_before(compiler) == before

@@ -328,7 +328,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Status: `pending`
   Goal: Repair and verify supporting-source findings.
   Dependencies: Source and tool evidence. ADR0123 governs scope.
-  Children: `.2.1` through `.2.19`.
+  Children: `.2.1` through `.2.20`.
   Verification: Leaf checks first. Close the parent after designated verification.
   Commit: `pending`
 
@@ -849,6 +849,27 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   - [x] **NO REGRESSION** — The reference-scope controls check predecessor bytes and reject corrupt source. The AST comparison retains the named-selector and anonymous-regex checks.
   - [x] **LOCKSTEP** — The self-hosted grammar fact card records the live expectation and preserved historical fixture.
 
+- ID: `SUPPORTING-SOURCE-READING.2.20`
+  Status: `done`
+  Activation commit: `c860c82528293989a1bfc4387a76b31a0083b9e5`.
+  Goal: Initialize the historical-image reader before the first gap-directive fixture stage.
+  Issue: A fresh isolated recovery run reaches `owned_perl_gap_directive_fixture_stage` with `_IMAGE_MODULE` unset. The focused reference-scope test had already initialized it earlier in the same process.
+  Acceptance: Exercise the composed reader before any other stage in the focused test and run the complete isolated recovery with its existing integrity controls.
+  Verification tier: `focused`
+  Focused checks: `bash tools/run_python_project_data.sh tools/test_reference_scope.py` and `bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py`.
+  Canonical trigger: Next clean push under HOSTED-CI.2.2.4.
+  Claim verification: none: Exact cold initialization, predecessor bytes and existing recovery controls.
+  Commit: `SUPPORTING-SOURCE-READING.2.20: initialize cold historical fixture replay`.
+
+  Acceptance Checklist (.2.20):
+
+  - [x] **REPRODUCE / ISSUE** — The canonical isolated recovery and direct replay raise `AttributeError` on the gap directive stage's first use of `_IMAGE_MODULE`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The new outer stage accessed the lazy module before calling `current_image_admissions`. Earlier stages masked the omission in the focused test.
+  - [x] **FIX** — Initialize the stage through the existing image admission entry point. Run the composed reader first in the reference-scope test.
+  - [x] **ADDRESSED (verified)** — The cold reference-scope test and full isolated historical recovery pass.
+  - [x] **NO REGRESSION** — Exact predecessor reads, corrupt-current-source denials, deterministic capture and denied I/O controls pass.
+  - [x] **LOCKSTEP** — The self-hosted grammar fact card records the initialization and the cold test route.
+
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
   Activation commit: `51fa104fe3b8cff023bb9272e17e4f2a222f9ecf`.
@@ -880,7 +901,8 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 | --- | --- | --- | --- |
 | 1 | `SUPPORTING-SOURCE-READING.2.16.3` | `done` | Result sent. Dart .2.21.1 is the next product repair. |
 | 2 | `SUPPORTING-SOURCE-READING.2.4` | `done` | Perl escape parity verified. |
-| 3 | `SUPPORTING-SOURCE-READING.2.19` | `done` | Gap directive expectation corrected. HOSTED-CI.2.2.4 owns the next publication check. |
+| 3 | `SUPPORTING-SOURCE-READING.2.19` | `done` | Gap directive expectation corrected. |
+| 4 | `SUPPORTING-SOURCE-READING.2.20` | `done` | Cold historical fixture replay verified. HOSTED-CI.2.2.4 owns the next publication check. |
 
 ## Decisions
 

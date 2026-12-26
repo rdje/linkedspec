@@ -6,7 +6,7 @@ Prepare the next exact pre-push verification and hosted recheck.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.19 aligns the Perl gap-capture AST fixture with the preserved directive text.
+SUPPORTING-SOURCE-READING.2.20 initializes the historical gap-capture fixture reader from a fresh import.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Run exact canonical CI with the repository's PUC Lua 5.4.8 toolchain, then obser
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.20 — The composed historical gap-capture reader initializes from a fresh import and restores the predecessor.
 - SUPPORTING-SOURCE-READING.2.19 — The current Perl gap-capture AST expectation and its historical fixture agree with their respective source revisions.
 - SUPPORTING-SOURCE-READING.2.4 — Dot's Perl string-literal parity repair verified through direct, aggregate, and generated execution.
 - HOSTED-CI.2.2.3 — Fresh-runner task-narrative fixture workspace repaired and focused checks passed.
@@ -29,7 +30,6 @@ Run exact canonical CI with the repository's PUC Lua 5.4.8 toolchain, then obser
 - SESSION-STARTUP-READING.60.2.4 — Perl array bounds pass Get, emitted, CLI and selected Phase 0 checks.
 - SESSION-STARTUP-READING.60.2.3 — Perl Get, emitted code and CLI pass the wide-count checks.
 - REPO-HYGIENE.43 — Idle Rust build output and a superseded test log reclaimed.
-- SESSION-STARTUP-READING.60.2.2 — Both Lua ABIs pass array clipping and shared signed-maximum checks.
 
 ## History
 

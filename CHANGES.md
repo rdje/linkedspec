@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-26 — Initialize cold historical fixture replay
+
+SUPPORTING-SOURCE-READING.2.20 initializes the historical-image reader before
+the gap directive fixture stage and checks the composed reader from a fresh import.
+
 ## 2026-12-26 — Verify the preserved gap directive
 
 SUPPORTING-SOURCE-READING.2.19 expects the authored `@capture_gaps` text in

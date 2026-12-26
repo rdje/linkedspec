@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Exercise historical fixture replay from a fresh import
+
+The standalone recovery starts with no historical-image module loaded. The
+gap directive stage now initializes it before resolving the predecessor.
+The reference-scope test constructs the composed reader immediately after
+import and checks that it exposes the original fixture bytes.
+
 ## 2026-12-26 — Align the gap-capture AST fixture with string preservation
 
 The canonical Perl gap-capture suite exposed a stale empty directive value.

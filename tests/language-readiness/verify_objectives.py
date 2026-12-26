@@ -2004,6 +2004,7 @@ def owned_perl_string_fixture_stage(read=None):
 def owned_perl_gap_directive_fixture_stage(read=None):
     """Keep the original gap-capture fixture available to historical audits."""
     read = read_relative if read is None else read
+    current_image_admissions(read)
     name = 't/inter_match_gap_capture_perl_contract.t'
 
     class PerlGapDirectiveFixtureStage(_IMAGE_MODULE.SourceBackedCIStage):

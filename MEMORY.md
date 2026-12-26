@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `b821596e539cf9519a9469963113c314050ac3a0` — clean activation for SUPPORTING-SOURCE-READING.2.19.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.19`, subject `SUPPORTING-SOURCE-READING.2.19: expect the preserved gap directive`.
+- activation_commit: `c860c82528293989a1bfc4387a76b31a0083b9e5` — clean activation for SUPPORTING-SOURCE-READING.2.20.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.20`, subject `SUPPORTING-SOURCE-READING.2.20: initialize cold historical fixture replay`.
 - active_work_unit: `HOSTED-CI.2.2.4` exact pre-push gate and hosted recheck.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Run exact canonical CI with the repo-local PUC Lua 5.4.8 executable and matching pkg-config headers, then publish the hosted fix and observe its run under `HOSTED-CI.2.2.4`.
