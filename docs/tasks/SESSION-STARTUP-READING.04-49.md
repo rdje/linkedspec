@@ -148,7 +148,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Preserve literal data and invocation-local result state in I-block and repeated-action emission.
   Dependencies: `.3`, `.4`, `.5` required-reading completion; blind occurrence repair `.13` precedes this activity.
-  Children: `.14.1`, `.14.2`
+  Children: `.14.1`, `.14.2`, `.14.3`
 - ID: `SESSION-STARTUP-READING.14.1`
   Status: `pending`
   Goal: Rewrite executable I-block/repeated-action returns without modifying literals, identifiers, or nested return scopes.
@@ -172,6 +172,27 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     book/Knowledge, and commit before mutation setup. Preserve recognition/cursor and return-shape contracts.
   Verification: `pending` — `.3.2.14` proves I-block package dependency; `.3.2.15` also proves REP package writes on plain literals.
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.14.3`
+  Status: `done`
+  Activation commit: `8c405575f14c393d5ba4deb6275c5c75b3572a66`.
+  Goal: Isolate the rule result scalar in the single-regex AND and repeated-action Perl handlers.
+  Scope: Exercise ordinary returned values independently of literal rewriting. Keep `.14.1` and `.14.2` as the owners of the full literal and result-scope contracts.
+  Acceptance: Seed the package scalar in native and independently loaded handlers. Preserve the seed, collected value and cursor across calls. Reuse an authored declaration when present and retain existing lifecycle, generated and repeated-action results.
+  Verification tier: `focused`
+  Focused checks: `perl -c -Iperl perl/LinkedSpec/HandlerVariantEmitter.pm`; `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t t/generated_source_contract.t t/recognition_handler_effects.t`; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs the existing Perl result scope with the same handler format and public syntax.
+  Claim verification: none: Exact package-state, returned-value and cursor assertions across native and emitted handlers.
+  Commit: `SESSION-STARTUP-READING.14.3: isolate Perl action result storage`.
+
+  Acceptance Checklist (.14.3):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` and independently loaded generated Perl overwrite a seeded package scalar after a plain AND I-block or repeated edge return.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The single-action AND and REP action templates assign the captured action value to the rule scalar without declaring it when the preamble supplies no declaration.
+  - [x] **FIX** — Emit the rule scalar declaration through the existing helper before either handler collects an action result. The helper reuses a leading preamble declaration.
+  - [x] **ADDRESSED (verified)** — The package-seed cases pass across successive calls, and native and freshly loaded Perl preserve the collected values and consumed input.
+  - [x] **NO REGRESSION** — Lifecycle, repetition, recognition effects and generated-source suites pass.
+  - [x] **LOCKSTEP** — The mdBook describes invocation-local result storage and the fact card retains the original reproduction and remaining literal-rewrite scope.
+
 - ID: `SESSION-STARTUP-READING.15`
   Status: `pending`
   Goal: Preserve the containing ActionIR coordinate space through every nested block parser call.

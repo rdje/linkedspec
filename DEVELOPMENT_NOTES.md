@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Keep the Perl rule result scalar invocation-local
+
+Selected AND I-block and repeated-action handlers wrote through the package
+scalar when the preamble lacked a lexical declaration. Both now reuse the
+common declaration helper. Native and freshly loaded regressions seed the
+package scalar and check it alongside the collected values and cursor.
+
 ## 2026-12-26 — Exercise historical fixture replay from a fresh import
 
 The standalone recovery starts with no historical-image module loaded. The

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Prepare the next exact pre-push verification and hosted recheck.
+Repair Perl action return lowering and result isolation.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.20 initializes the historical gap-capture fixture reader from a fresh import.
+SESSION-STARTUP-READING.14.3 isolates the rule result scalar for selected AND and repeated-action Perl handlers.
 
 ## Next Action
 
-Run exact canonical CI with the repository's PUC Lua 5.4.8 toolchain, then observe hosted CI under HOSTED-CI.2.2.4.
+Continue with literal-safe return lowering under SESSION-STARTUP-READING.14.1.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.3 — Native and independently loaded Perl handlers preserve seeded package scalars.
 - SUPPORTING-SOURCE-READING.2.20 — The composed historical gap-capture reader initializes from a fresh import and restores the predecessor.
 - SUPPORTING-SOURCE-READING.2.19 — The current Perl gap-capture AST expectation and its historical fixture agree with their respective source revisions.
 - SUPPORTING-SOURCE-READING.2.4 — Dot's Perl string-literal parity repair verified through direct, aggregate, and generated execution.
@@ -29,7 +30,6 @@ Run exact canonical CI with the repository's PUC Lua 5.4.8 toolchain, then obser
 - SESSION-STARTUP-READING.60.2.5 — Perl source starts beyond the input return null in Get, emitted code and CLI.
 - SESSION-STARTUP-READING.60.2.4 — Perl array bounds pass Get, emitted, CLI and selected Phase 0 checks.
 - SESSION-STARTUP-READING.60.2.3 — Perl Get, emitted code and CLI pass the wide-count checks.
-- REPO-HYGIENE.43 — Idle Rust build output and a superseded test log reclaimed.
 
 ## History
 

@@ -206,6 +206,46 @@ subtest 'fresh emitted lifecycle-only and sparse-action handlers' => sub {
  }
 };
 
+subtest 'action result storage is private to the handler invocation' => sub {
+ for my $case (
+  ['per-regex AND', "Top::AND\n /x/ I { return(\"hit\") }\n", 'x', ['hit']],
+  ['repeated action', "Top::OR{2,2}\n /x/ -> Top { return(\"hit\") }\n", 'xx', ['hit','hit']],
+ ) {
+  my ($label, $source, $input, $expected) = @$case;
+  my $parser = LinkedSpec::Get(\$source, trace_level => -1);
+  ok(ref($parser) eq 'CODE', "$label compiles") or next;
+  for my $seed ('previous result', 'caller value') {
+   local $LinkedSpec::SpecEntry::Top = $seed;
+   my $text = $input;
+   is_deeply($parser->(\$text), $expected, "$label collects the native result");
+   is(pos($text), length($input), "$label preserves the native cursor");
+   is($LinkedSpec::SpecEntry::Top, $seed, "$label preserves the native package scalar");
+  }
+
+  my $emitted = LinkedSpec::emit_generated_source(\$source, trace_level => -1);
+  ok(defined($emitted) && length($emitted), "$label emits") or next;
+  my $program = "package FreshActionScope;\n".$emitted."\npackage main;\n". <<'PERL';
+use JSON::PP ();
+my ($input, @seeds) = @ARGV;
+my @results;
+for my $seed (@seeds) {
+ local $FreshActionScope::Top = $seed;
+ my $text = $input;
+ my $value = FreshActionScope::Execute(\$text);
+ push @results, [$value, pos($text), $FreshActionScope::Top];
+}
+print JSON::PP->new->canonical->encode(\@results);
+PERL
+  my @seeds = ('previous result', 'caller value');
+  my ($status, $out, $err) = run_child($program, $^X, '-I'.$Bin.'/../perl', '-', $input, @seeds);
+  is($status, 0, "$label emitted code executes") or diag $err;
+  is($err, '', "$label emitted code has no diagnostics");
+  my $results = eval { JSON::PP->new->decode($out) };
+  is_deeply($results, [map { [$expected, length($input), $_] } @seeds],
+   "$label preserves emitted results, cursors and package scalars");
+ }
+};
+
 subtest 'normal file CLI preserves collections and policy rejection' => sub {
  my $scratch="$Bin/../.linkedspec-data/scratch";make_path($scratch);
  my $fixtures=tempdir('and-per-regex-XXXXXX',DIR=>$scratch,CLEANUP=>1);

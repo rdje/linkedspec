@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `c860c82528293989a1bfc4387a76b31a0083b9e5` — clean activation for SUPPORTING-SOURCE-READING.2.20.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.20`, subject `SUPPORTING-SOURCE-READING.2.20: initialize cold historical fixture replay`.
-- active_work_unit: `HOSTED-CI.2.2.4` exact pre-push gate and hosted recheck.
+- activation_commit: `8c405575f14c393d5ba4deb6275c5c75b3572a66` — clean activation for SESSION-STARTUP-READING.14.3.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.3`, subject `SESSION-STARTUP-READING.14.3: isolate Perl action result storage`.
+- active_work_unit: `SESSION-STARTUP-READING.14.1` literal-safe return lowering.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Run exact canonical CI with the repo-local PUC Lua 5.4.8 executable and matching pkg-config headers, then publish the hosted fix and observe its run under `HOSTED-CI.2.2.4`.
+- next_action: Reproduce and repair executable return lowering without changing literal payloads in the selected Perl handlers.
 - in_flight_uncommitted: none.
-- publication: Verified fast-forward to `300a954d31b894cce774d931f16273c5d10246a6` after local CI and the clean fixture. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
+- publication: Verified `origin/main` at `8c405575f` after canonical CI. Hosted push run `52012666243` is in progress under `HOSTED-CI.2.2.4`. Normal cadence is 500 commits ahead of origin/main with a 1.5 GB early trigger.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.

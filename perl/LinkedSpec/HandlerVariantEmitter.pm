@@ -1242,9 +1242,11 @@ sub _emit_and_single_acode_handler {
 ';
     }
 
+    my $rule_scalar = length($and_icode_block) ? _rule_scalar_declaration($ir) : '';
+    $rule_scalar .= "\n " if length($rule_scalar);
     return '
 
- ' . $collection_declaration . '
+ ' . $rule_scalar . $collection_declaration . '
  my $minfo = ' . $match_expr . ';
 ' . $match_trace . '
  unless($minfo) {
@@ -2209,9 +2211,11 @@ sub _emit_rep_acode_handler {
 
     my $miss = _recognition_miss_statement($label);
     my $before_attempt = _private_handler_variable($ir, '__ls_before_attempt');
+    my $rule_scalar = _rule_scalar_declaration($ir);
+    $rule_scalar = "   $rule_scalar\n" if length($rule_scalar);
 
     return <<"PERL";
-   my \$min = $min;
+${rule_scalar}   my \$min = $min;
    my \$max = $max;
    my \@${label}_collect;
    my \$ccount = 0;

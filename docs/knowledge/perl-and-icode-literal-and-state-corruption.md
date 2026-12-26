@@ -9,7 +9,7 @@ answers:
   - "why does a repeated action change a quoted return value"
   - "why does a repetition handler write LinkedSpec::SpecEntry package state"
 date: 2026-09-06
-status: confirmed native literal corruption and package-state dependency; SESSION-STARTUP-READING.14 owns repair after reading
+status: selected result storage repaired by SESSION-STARTUP-READING.14.3; literal rewriting remains open
 tags: [perl, emitter, and, repetition, lifecycle, literals, lexical-scope, defect]
 evidence: "SESSION-STARTUP-READING.3.2.14 proves quoted return/returning corruption and package-Top dependency in selected AND I-blocks. SESSION-STARTUP-READING.3.2.15 extends Get/source/package-seed controls to OR{2,2}: plain and return survive but return value becomes seed-dependent growing text; even the plain repetition writes package Top. Both single-acode AND and repeated-acode templates omit the scalar result lexical."
 reverify: "rg -n 'sub _emit_(and_(single_acode|bcode)|rep_acode)_handler|transformed =~|my @.*label.*_collect' perl/LinkedSpec/HandlerVariantEmitter.pm"
@@ -103,3 +103,12 @@ control also establishes the scope defect without relying on literal corruption.
 Repairs `.14.1` and `.14.2` now explicitly cover both selected I-block and repeated-action
 emission. The bounded fixture completes two matches; it does not test unbounded or
 zero-progress loops. Other-backend and independently loaded-source proof remains with repair.
+
+## Invocation-local scalar in the selected Perl handlers
+
+`SESSION-STARTUP-READING.14.3` makes the single-regex AND and repeated-action
+templates reuse the rule scalar declaration from the preamble or emit their
+own declaration inside the handler. With either handler, a plain return now
+preserves a seeded package scalar in native and independently loaded execution.
+Reverify with `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t`.
+The broader literal-rewrite and recursive acceptance remain under `.14.1` and `.14.2`.

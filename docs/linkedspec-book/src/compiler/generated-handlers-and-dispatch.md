@@ -544,6 +544,10 @@ For AND rules that combine a regex match with per-regex I-block code, `HandlerVa
 
 This mechanism avoids `MIXED_ACTIONS` and is supported in `and_bcode`, `and_single_acode`, and `and_acode_seq` variant kinds.
 
+The single-action AND and repeated-action templates reuse a preamble declaration for the
+rule result scalar when present. Otherwise they declare it in the generated handler so
+each invocation starts with its own result slot, even when two parsers use the same rule label.
+
 ### Full compilation flow
 
 ```
