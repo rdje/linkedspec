@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `9a1b13340d888ba5e6844c83afe9b5a9311bfe4d` — clean activation for HOSTED-CI.2.1.
-- latest_completed_leaf: `HOSTED-CI.2.1`, subject `HOSTED-CI.2.1: record repository Actions activation`.
-- active_work_unit: `HOSTED-CI.2.1` repository Actions activation.
+- activation_commit: `cd28087bd78d0eb7442547f9a575d249e2deb649` — clean activation for HOSTED-CI.2.2.1.
+- latest_completed_leaf: `HOSTED-CI.2.2.1`, subject `HOSTED-CI.2.2.1: fix canonical CI on clean checkouts`.
+- active_work_unit: `HOSTED-CI.2.2.1` clean-hosted canonical CI repair.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Check manual run `51862070691`, then run canonical CI before the next `main` push and observe its completion under `HOSTED-CI.2.2`.
+- next_action: Verify the task-index fixture from clean HEAD, push the canonically verified commit, and monitor the resulting run under `HOSTED-CI.2.2.2`. Manual run `51862070691` is a separate hosted check.
 - in_flight_uncommitted: none.
 - publication: Verified fast-forward from `a4eabffcd` to `9a1b13340d888ba5e6844c83afe9b5a9311bfe4d`. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

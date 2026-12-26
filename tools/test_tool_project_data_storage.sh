@@ -211,6 +211,20 @@ done
 valid_map="$case_root/knowledge/KNOWLEDGE_MAP.md"
 KM_OUTPUT="$valid_map" bash "$REPO_ROOT/knowledge-map/scripts/gen_knowledge_map.sh" >/dev/null
 assert_local_real_path "$valid_map"
+mktemp_bin="$case_root/mktemp-bin"
+mkdir -p "$mktemp_bin"
+cat > "$mktemp_bin/mktemp" <<'SH'
+#!/usr/bin/env bash
+if [[ $# -eq 0 ]]; then
+ printf 'mktemp fixture requires an explicit template\n' >&2
+ exit 64
+fi
+exec "$LINKEDSPEC_TEST_REAL_MKTEMP" "$@"
+SH
+chmod +x "$mktemp_bin/mktemp"
+real_mktemp="$(command -v mktemp)"
+PATH="$mktemp_bin:$PATH" LINKEDSPEC_TEST_REAL_MKTEMP="$real_mktemp" KM_OUTPUT="$valid_map" \
+ bash "$REPO_ROOT/knowledge-map/scripts/check_knowledge_map.sh"
 set +e
 KM_OUTPUT="$case_root/output-link/KNOWLEDGE_MAP.md" \
  bash "$REPO_ROOT/knowledge-map/scripts/gen_knowledge_map.sh" >/dev/null 2>"$case_root/knowledge-symlink.err"

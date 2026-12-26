@@ -8,6 +8,7 @@ answers:
   - How is the GENERATED-TASK-INDEX.0 Julia narrative recovered without snapshots?
   - Which authored inputs regenerate FUTURE and SESSION task indexes?
   - Does task lookup use staged sources or unstaged local files?
+  - Why did the task-index fixture fail from a clean checkout?
   - Why did the old partition gate miss a staged task-ID deletion?
   - Can generated task indexes be force-added to Git?
 date: 2026-11-19
@@ -36,6 +37,17 @@ owned/fixed by GENERATED-TASK-INDEX.1.1; full canonical admission is required be
 landing. Broad native/OS/toolchain/per-read/source-origin closure stays TYPE4.2 and
 SESSION5-owned, including the original source-preparation lookups that were not
 independently faulted at their historical boundary.
+
+## Clean checkout fixture (2026-12-26)
+
+`HOSTED-CI.2.2.1` reproduced the failure on a clean `HEAD`. The copied private
+index had no staged differences, so the generator rejected a nested source
+directory before it could exercise the nested output guard. The fixture now
+stages its own comment in a private `.gitignore`, restores the working bytes,
+and checks that the staged control exists. The native output guard and the
+real-index preservation are verified through the normal fixture command.
+Historical replay supplies the exact earlier fixture to the source checks
+that pin it.
 
 Dated intake at161e580792: all1294 TYPE index bytes derive from authored constants
 and four parts (SHA25696860cf0a743580f786f678795d918500845ce5a2562cec33acd23114efd7197).

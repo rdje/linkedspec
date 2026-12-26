@@ -1220,13 +1220,15 @@ The `ci` workflow runs on pushes to `main`, pull requests, and manual dispatch. 
 
 GitHub also requires Actions to be enabled under **Settings → Actions → General** for the repository. If a push has no run, check that setting and confirm the workflow is active. A push made while repository Actions is disabled needs a later push to exercise the restored `push` trigger. A manual run can test the existing commit after activation. [GitHub repository Actions permissions](https://docs.github.com/en/rest/actions/permissions#get-github-actions-permissions-for-a-repository)
 
-The hosted job uses an arm64 macOS runner. Its disposable checkout volume gives the shared process-locality test a separate filesystem from the runner's temporary directories. The setup step prepares Perl, Rust, Dart, Julia, PUC Lua 5.4.8, LuaJIT, native dependencies, and the locked package inputs. It uses full Git ancestry and fetches historical file contents on demand. It also fetches the task-index inputs that the gate reads offline.
+The hosted job uses an arm64 macOS runner. Its disposable checkout volume gives the shared process-locality test a separate filesystem from the runner's temporary directories. The setup step prepares Perl, Rust, Dart, Julia, PUC Lua 5.4.8, LuaJIT, native dependencies, and the locked package inputs. It fetches complete Git history for claim verification, task indexes, and historical replay. The Knowledge Map checker uses explicit paths under managed temporary storage on macOS and other supported systems.
 
 For external testing, subscribe to GitHub's `workflow_run` event and accept the `completed` action. For example, to start work on the exact revision from a push, select `workflow_run.event == "push"` and `workflow_run.head_branch == "main"` for the `ci` workflow, then test `workflow_run.head_sha`. Dispatch on the completed action for every conclusion, including `success` and `failure`. GitHub reports the conclusion separately. External delivery requires a subscription. [GitHub webhook event and payload](https://docs.github.com/en/webhooks/webhook-events-and-payloads#workflow_run)
 
 GitHub lists three CPU cores, 7 GB of RAM, and 14 GB of storage for the standard arm64 macOS runner. The six-hour job limit covers setup and the gate. The sparse checkout volume uses physical storage from that same runner. The Actions run page shows the failing step when setup, resources, or a regression prevents the gate from passing. [Runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) [Job limits](https://docs.github.com/en/actions/reference/limits)
 
 ## What the local gate checks
+
+The task-index test stages an input in its private Git index. This exercises the same output guard on a clean hosted checkout and when validating staged work locally. The test verifies that the real index is unchanged.
 
 `tools/run_ci_local.sh` currently does the following:
 

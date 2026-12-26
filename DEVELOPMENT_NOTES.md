@@ -10,6 +10,21 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Verify clean checkout and native temporary-file behavior
+
+The clean pre-push run reproduced a fixture mismatch. With no staged
+differences in the copied index, the nested source guard fired before the
+output guard. A staged comment in the fixture's private `.gitignore` selects
+the intended mode while leaving its working bytes identical. Historical replay
+binds the changed fixture and retains the exact earlier source.
+
+The hosted retry proved fresh checkout and dependency setup. It reached the
+shared gate and exposed missing historical Git objects and the system
+`mktemp` behavior on a separately mounted checkout. Explicit templates keep
+verification files on the checkout volume. Full checkout supplies claim and
+replay inputs. RGX bootstrap logging stays in managed scratch and a failure
+prints its tail to Actions.
+
 ## 2026-12-26 — Verify repository activation independently of workflow state
 
 GitHub reported `ci.yml` as active and returned no run for the initial

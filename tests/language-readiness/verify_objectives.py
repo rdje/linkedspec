@@ -1941,9 +1941,30 @@ def owned_hosted_ci_doctrine_stage(read=None):
     return HostedCIDoctrineStage(raw, digest(raw), owner, activation, git, read)
 
 
+def owned_hosted_task_index_stage(read=None):
+    """Restore the task-index fixture before its clean-checkout repair."""
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+    name = 'tools/test_task_tree_index.py'
+
+    class HostedTaskIndexStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = (name,)
+        SUPPORT = ()
+
+    owner = 'HOSTED-CI.2.2.1'
+    activation = 'cd28087bd78d0eb7442547f9a575d249e2deb649'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[], sources=[dict(
+        path=name,
+        before_sha256='e6f204ce91e06dae9f442b8723fd570c6d305c206b8ba387b9a526a64b2c2343',
+        current_sha256='aa93537718dac02f0dc5bd55321de6638377e1afb06d6698bc4e56bc211edbb4')])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return HostedTaskIndexStage(raw, digest(raw), owner, activation, git, read)
+
+
 def owned_reference_scope_migration_stage(read=None):
     """Expose the exact predecessor of the reference-scope source migration."""
-    hosted = owned_hosted_ci_doctrine_stage(read)
+    task_index = owned_hosted_task_index_stage(read)
+    hosted = owned_hosted_ci_doctrine_stage(task_index.read_before)
     task_store = owned_unbounded_task_store_stage(hosted.read_before)
     mdbook = owned_mdbook_reference_scope_stage(task_store.read_before)
     artifacts = owned_bare_edge_artifact_stage(mdbook.read_before)

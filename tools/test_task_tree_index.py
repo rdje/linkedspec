@@ -97,6 +97,15 @@ def main():
     output_bytes = {}
     git('add', '--', *sorted(names))
     git('update-index', '--force-remove', '--', *generated)
+    # Make the private staged view independent of the outer index. The
+    # comment leaves the ignore rules and the authored task inputs intact.
+    ignore_file = view / '.gitignore'
+    ignore_bytes = ignore_file.read_bytes()
+    ignore_file.write_bytes(ignore_bytes + b'\n# Private task-index staged control\n')
+    git('add', '--', '.gitignore')
+    ignore_file.write_bytes(ignore_bytes)
+    require(b'.gitignore' in git('diff', '--cached', '--name-only', '-z').split(b'\0'),
+            'private fixture lacks a staged source control')
     absent_lookups = 0
     for tree, name in zip(TREES, generated):
         result = native(['python3', '-I', '-B', 'tools/task_tree_index.py', '--tree', tree])
@@ -131,7 +140,7 @@ def main():
     try:
         refused = native(['perl', 'tools/update_task_tree_index.pl', '--tree', TREES[0]])
         require(refused.returncode == 1 and b'nested repository task output parent' in refused.stderr,
-                'nested output repository boundary was crossed')
+                'nested output boundary did not reject specifically: ' + refused.stderr.decode())
         require(all((view / name).read_bytes() == output_bytes[name] for name in generated),
                 'nested-boundary refusal changed output')
     finally:

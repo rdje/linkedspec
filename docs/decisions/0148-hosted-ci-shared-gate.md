@@ -24,12 +24,14 @@ The next push after activation supplies the event for hosted push verification.
 
 Use the GitHub-hosted arm64 `macos-26` image, whose Command Line Tools and
 `sandbox-exec` support the process-locality test. The disposable checkout volume
-lets that test exercise its real off-volume controls. CI uses full commit
-ancestry with lazy historical blobs and prepares the exact inputs required by
-offline task-index checks. The runner uses system Perl and the public RGX
+lets that test exercise its real off-volume controls. CI fetches complete Git
+history so the shared gate can read the original blobs for claims and replay.
+The runner uses system Perl and the public RGX
 bootstrap. Project packages and outputs stay in the checkout volume. The
 disposable runner installs Dart and Julia SDKs under its system toolchain prefix
 so their executables remain accessible to the contained process probe.
+`HOSTED-CI.2.2.1` records the failure from an incomplete history checkout and
+the explicit repository-volume templates for Knowledge Map verification.
 
 ## Consequences
 

@@ -59,7 +59,13 @@ fi
 ids_file=""; tmpmap=""
 cleanup() { [ -n "$ids_file" ] && rm -f "$ids_file"; [ -n "$tmpmap" ] && rm -f "$tmpmap"; }
 trap cleanup EXIT
-ids_file="$(mktemp)"; tmpmap="$(mktemp)"
+if [ -n "${TMPDIR:-}" ]; then
+  ids_file="$(mktemp "$TMPDIR/knowledge-check-ids.XXXXXXXX")"
+  tmpmap="$(mktemp "$TMPDIR/knowledge-check-map.XXXXXXXX")"
+else
+  ids_file="$(mktemp)"
+  tmpmap="$(mktemp)"
+fi
 
 # --- 1 + 2: per-file required-field validation; collect ids ---
 for d in $KM_SCAN_DIRS; do

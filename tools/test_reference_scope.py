@@ -123,10 +123,15 @@ def historical_source_controls():
     for name in artifact.SOURCES:
         assert artifact.read_before(name) == audit.git("show", f"7186055aa^:{name}")
     assert len(audit.falsify_current_source_stage(audit.owned_bare_edge_artifact_stage)) == 8
-    task_store = audit.owned_unbounded_task_store_stage()
+    task_index = audit.owned_hosted_task_index_stage()
+    for name in task_index.SOURCES:
+        assert task_index.read_before(name) == audit.git("show", f"cd28087bd:{name}")
+    assert len(audit.falsify_current_source_stage(audit.owned_hosted_task_index_stage)) == 4
+    task_store = audit.owned_unbounded_task_store_stage(task_index.read_before)
     for name in task_store.SOURCES:
         assert task_store.read_before(name) == audit.git("show", f"6900504ff:{name}")
-    assert len(audit.falsify_current_source_stage(audit.owned_unbounded_task_store_stage)) == 16
+    assert len(audit.falsify_current_source_stage(
+        audit.owned_unbounded_task_store_stage, task_index.read_before)) == 16
     mdbook = audit.owned_mdbook_reference_scope_stage(task_store.read_before)
     for name in mdbook.SOURCES:
         assert mdbook.read_before(name) == audit.git("show", f"ce6c65b3a:{name}")

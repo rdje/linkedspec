@@ -78,31 +78,20 @@ rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustf
 export CARGO_BUILD_JOBS=1 RUST_TEST_THREADS=2 CARGO_INCREMENTAL=0
 export CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0
 
-python3 - <<'PYTHON'
-import json
-from pathlib import Path
-import subprocess
-import sys
-
-sys.path.insert(0, 'tools')
-from test_task_tree_index import BASE
-
-# These authored inputs are used by task-index tests with lazy fetching off.
-sources = [f'{BASE}:scripts/check_task_tree_partitions.pl',
-           f'{BASE}:doctrine/readme_stability/routes.jsonl']
-for path in sorted(Path('doctrine/task_partitions').glob('*.json')):
-    source = json.loads(path.read_text(encoding='utf-8')).get('source')
-    if source:
-        sources.append(f"{source['commit']}:{source['path']}")
-for source in sources:
-    subprocess.run(['git', 'cat-file', 'blob', source], stdout=subprocess.DEVNULL, check=True)
-PYTHON
-
 git submodule update --init --depth 1 -- rgx
 # RGX owns transitive preparation. Keep its extra dependency downloads outside
 # the LinkedSpec Cargo cache, whose offline check counts its locked crates.
-CARGO_HOME="$hosted_data/rgx-cargo" CARGO_NET_OFFLINE=false \
- env -u CARGO_TARGET_DIR make -C rgx bootstrap
+bootstrap_log="$LINKEDSPEC_RUN_DIR/rgx-bootstrap.log"
+if CARGO_HOME="$hosted_data/rgx-cargo" CARGO_NET_OFFLINE=false \
+  env -u CARGO_TARGET_DIR make -C rgx bootstrap > "$bootstrap_log" 2>&1; then
+ printf '[hosted-ci] RGX bootstrap passed\n'
+ rm -- "$bootstrap_log"
+else
+ status=$?
+ printf '[hosted-ci] RGX bootstrap failed with status %s\n' "$status" >&2
+ tail -n 80 "$bootstrap_log" >&2
+ exit "$status"
+fi
 CARGO_NET_OFFLINE=false bash tools/run_cargo_local.sh fetch --locked --manifest-path rust/Cargo.toml
 (cd dart && bash ../tools/run_dart_project_data.sh pub get --enforce-lockfile)
 JULIA_PKG_OFFLINE=false bash tools/run_julia_project_data.sh --project=julia -e 'using Pkg; Pkg.instantiate()'

@@ -68,10 +68,48 @@ the independent testing campaign.
   Commit: `HOSTED-CI.2.1: record repository Actions activation`.
 
 - ID: `HOSTED-CI.2.2`
-  Status: `pending`
+  Status: `active`
+  Children: `.2.2.1`, `.2.2.2`
   Goal: Fast-forward `main` with Actions enabled and verify the resulting hosted push run through completion.
   Acceptance: Observe `event: push` for the exact published SHA, branch, and workflow. Record the conclusion,
     runner evidence, and GitHub completion semantics.
+
+- ID: `HOSTED-CI.2.2.1`
+  Status: `done`
+  Activation commit: `cd28087bd78d0eb7442547f9a575d249e2deb649`.
+  Goal: Run the canonical gate from a clean hosted checkout.
+  Issue: With a clean outer index, the private fixture starts clean. The nested-repository control then
+    rejects the nested source directory before exercising the output boundary it intends to test.
+    The hosted retry installed the runtime dependencies and reached the gate. Claim verification could
+    not read a historical blob from the partial checkout. The hosted Knowledge Map verifier failed when
+    the system `mktemp` allocated outside the repository volume despite its managed temporary root.
+  Acceptance: Observe the old failure on clean HEAD. Stage an explicit private input for the existing
+    output and staged-input controls. Preserve the authored inputs, the real index, and historical replay.
+    Fetch the historical objects used by the shared gate and give Knowledge Map verification explicit
+    managed scratch templates. Run canonical CI and recheck the fixture on the committed clean checkout.
+  Verification tier: `canonical`
+  Focused checks: Native task-index fixture, exact historical source controls, hosted workflow syntax, native BSD
+    `mktemp` containment, tool storage checks, `git diff --check`, and rendered book.
+  Canonical trigger: Repair of a canonical CI fixture for the clean pre-push and hosted boundaries.
+  Claim verification: none: Exact staged, working, and Git index boundary observations.
+  Commit: `HOSTED-CI.2.2.1: fix canonical CI on clean checkouts`.
+
+  Acceptance Checklist (.2.2.1):
+
+  - [x] **REPRODUCE / ISSUE** — `bash tools/run_python_project_data.sh tools/test_task_tree_index.py` fails in canonical CI on the clean activation commit.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The copied index could match `HEAD`, the runner had only a subset of historical blobs, and BSD `mktemp` used the system temporary root for an implicit template.
+  - [x] **FIX** — Stage a fixture-only Git input, check out full Git history, and provide explicit scratch templates to the Knowledge Map verifier. Use Checkout v6 and keep RGX bootstrap output in managed scratch, surfacing its tail on failure.
+  - [x] **ADDRESSED (verified)** — The clean-index control and source-scope checks PASS. The workflow retains its exact triggers and asks Git for full history. Native BSD `mktemp` passes inside a repository-only sandbox after the scratch template repair.
+  - [x] **NO REGRESSION** — Native output refusal, staged lookup, generated-output rejection, and the original index preservation PASS. Historical inputs and the shared canonical entry point retain their checks. The canonical receipt governs landing.
+  - [x] **LOCKSTEP** — The task, Knowledge Map fact, and rendered mdBook describe the same fixture boundary.
+
+- ID: `HOSTED-CI.2.2.2`
+  Status: `pending`
+  Goal: Publish the fixture repair and watch the resulting `main` push workflow through completion.
+  Runner evidence: Manual run `51862070691` first completed with failure after GitHub declined to assign
+    a macOS arm64 runner and reported capacity constraints. The retry mounted its checkout volume,
+    completed checkout, and provisioned Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT. It reported failure
+    at the Knowledge Map, routing, and claim checks. Those failures inform `.2.2.1`.
 
 - ID: `HOSTED-CI.3`
   Status: `pending`
@@ -86,14 +124,9 @@ the independent testing campaign.
 ## Current Frontier
 
 `HOSTED-CI.2.1` records repository activation and acceptance of the initial
-manual run. `HOSTED-CI.2.2` owns the manual setup outcome and the next `main`
-push through hosted completion. The
-disposable runner must demonstrate that it can mount the checkout volume,
-prepare cold dependencies, and run the canonical command. A local unprivileged
-mount trial was denied. The workflow uses the GitHub-hosted runner's sudo for
-the mount and Command Line Tools selection, and fails visibly if setup fails.
-Check free backing storage in the hosted setup log. Lazy history avoids an
-initial download of every historical blob. The current tree still includes
-tracked checkpoint payloads, and the canonical relocation check reads the
-current tree. `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` owns the remaining review of
-tracked checkpoint artifacts.
+manual run. `HOSTED-CI.2.2.1` repairs the clean-checkout and hosted-input
+failures. `HOSTED-CI.2.2.2` owns the next `main` push through its hosted
+completion. The retry verified the checkout mount and dependency setup.
+Full Git history is required by claims and historical replay. Check backing
+storage in the hosted setup log. `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` owns the
+remaining review of tracked checkpoint artifacts.

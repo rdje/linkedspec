@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Verify GitHub-hosted CI after enabling Actions in the repository settings.
+Verify GitHub-hosted CI after repository activation and the clean-checkout fixture repair.
 
 ## Latest Completed Slice
 
-HOSTED-CI.2.1 enables repository Actions and confirms acceptance of the first hosted manual run.
+HOSTED-CI.2.2.1 fixes clean-checkout fixture staging, historical input retrieval, and Knowledge Map scratch allocation.
 
 ## Next Action
 
-Check the manual setup, then verify the enabled repository creates a completed hosted run for the next `main` push.
+Recheck the fixture on the committed clean checkout, then push and observe GitHub Actions through completion.
 
 ## Recent Completions
 
+- HOSTED-CI.2.2.1 — Clean hosted CI inputs and managed Knowledge Map scratch repaired.
 - HOSTED-CI.2.1 — GitHub Actions enabled in repository settings and manual run accepted.
 - HOSTED-CI.1 — Hosted workflow delegates to the canonical gate after toolchain setup.
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18 — Bounded task views over a growing task store.
@@ -29,7 +30,6 @@ Check the manual setup, then verify the enabled repository creates a completed h
 - SESSION-STARTUP-READING.59.4 — The examples, book and historical source replay pass.
 - SESSION-STARTUP-READING.59.3.3 — PUC Lua and LuaJIT pass the scoped checks.
 - SESSION-STARTUP-READING.59.3.2 — Julia passes scoped native, generated and emitted checks.
-- REPO-HYGIENE.42 — Remote SHA verified and 500-commit cadence recorded.
 
 ## History
 

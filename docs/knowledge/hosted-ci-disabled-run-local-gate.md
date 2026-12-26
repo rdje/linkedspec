@@ -26,6 +26,11 @@ workflow triggers. An active workflow file can have zero runs when that
 setting is off. Check the repository settings before investigating YAML or
 runner setup.
 
+HOSTED-CI.2.2.1 records two further hosted prerequisites. Fetch the complete
+Git object history used by claims and replay. Give Knowledge Map verification
+explicit managed temporary-file templates so BSD `mktemp` stays on the
+checkout volume. The launch still delegates to the canonical command.
+
 The hosted run records a GitHub conclusion and emits `workflow_run` `completed`.
 See `docs/decisions/0148-hosted-ci-shared-gate.md` and the mdBook chapter
 `docs/linkedspec-book/src/development/local-ci-and-regression.md` for the current
