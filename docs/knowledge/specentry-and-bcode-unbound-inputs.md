@@ -6,10 +6,10 @@ answers:
   - "does SpecEntry AND_BCODE depend on package globals"
   - "where are the AND_BCODE REs and and_icode handoff repaired"
 date: 2026-09-06
-status: confirmed private handoff defect; repair owned by SESSION-STARTUP-READING.10 after required reading
+status: public blind AND handoff repaired by SESSION-STARTUP-READING.10.1; broader optional-emitter review remains with .10
 tags: [perl, specentry, handler-ir, diagnostics, defect, continuity]
 evidence: "SESSION-STARTUP-READING.3.2.8 read all 600 SpecEntry lines at unchanged baeb984e, intercepted emitted HandlerIR with a process-local callback, compared absent versus localized package globals, and inspected a public Get descriptor/source control. Normal AND_BCODE omits both optional fields; local package state injects both despite unchanged explicit arguments. No public result defect or intended semantic repair is claimed."
-reverify: "rg -n 'REs =>|defined[(][$]and_icode|my [$]and_icode_arg|my @REs|my [$]and_icode|sub _build_and_bcode' perl/LinkedSpec/SpecEntry.pm perl/LinkedSpec/HandlerVariantEmitter.pm"
+reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/perl_blind_scalar_declarations.t"
 ---
 
 `SpecEntry::_build_handler_variants` passes `REs => \@REs` and conditionally passes `$and_icode`
@@ -52,3 +52,13 @@ lock state independence while preserving entry and blind-call semantics. It must
 fields to revive an obsolete match path. Full reading precedes that implementation and public-book review.
 Related: [[specentry-perl-coupling-inventory]], [[top-rule-is-ordinary-rule-entered-first]],
 [[rule-local-cursor-and-bare-edge-contract]].
+
+## Public generated-source repair
+
+`SESSION-STARTUP-READING.10.1` reproduces a public failure by compiling the
+same blind AND rule while seeding the package regex list and per-regex I-block.
+The seeded emission adds a parent regex section and independently loaded
+execution fails. The unseeded emission calls the blind edge at the entry cursor.
+`SpecEntry` now builds the public `and_bcode` variant from the authored child
+calls and rule lifecycle. Individually and jointly seeded cases produce the
+same source, execution results and cursors as the unseeded case.

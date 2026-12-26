@@ -57,4 +57,51 @@ subtest 'Perl declaration context preserves diagnostic IR' => sub {
  unlike($with,qr/my \$Probe;/,'supplied declaration context owns the scalar');
  is($json->encode($ir),$before,'caller IR is not mutated by source rendering');
 };
+
+subtest 'blind AND generation is independent of package values' => sub {
+ no warnings 'once';
+ my $spec = <<'SPEC';
+Top::AND
+ /a/ I { return("parent") }
+ => Child { return("edge") }
+
+Child:
+ I { return("child") }
+SPEC
+
+ my $reference;
+ my $package_number = 0;
+ for my $case (['unseeded',0,0], ['regex seed',1,0], ['I-block seed',0,1], ['both seeds',1,1]) {
+  my ($name, $seed_regex, $seed_icode) = @$case;
+  local @LinkedSpec::SpecEntry::REs = $seed_regex ? (qr/z/) : ();
+  local $LinkedSpec::SpecEntry::and_icode = $seed_icode ? 'die "seeded lifecycle"' : undef;
+  my @warnings;
+  local $SIG{__WARN__} = sub { push @warnings, @_ };
+
+  my $parser = LinkedSpec::Get(\$spec, trace_level => -1);
+  ok(ref($parser) eq 'CODE', "$name native parser builds") or next;
+  my $source = eval {
+   LinkedSpec::emit_generated_source(\$spec, trace_level => -1, source_identity => 'blind-package-scope.spec')
+  };
+  ok(defined($source) && length($source), "$name emits source") or next;
+  $reference = $source unless defined $reference;
+  ok($source eq $reference, "$name emits identical source");
+
+  my $package = 'LinkedSpec::BlindPackageStateTest'.++$package_number;
+  my $loaded = eval "package $package;\n$source\n1";
+  ok($loaded, "$name source loads independently") or next;
+  for my $route (['native', $parser], ['emitted', $package->can('Execute')]) {
+   my ($route_name, $execute) = @$route;
+   for my $input ('a', 'z') {
+    my $text = $input;
+    my $value = eval { $execute->(\$text) };
+    is("$@", '', "$name $route_name $input has no invocation error");
+    is($value, 'edge', "$name $route_name $input invokes the blind edge");
+    is(pos($text), 0, "$name $route_name $input preserves the entry cursor");
+   }
+  }
+  is_deeply(\@warnings, [], "$name compiles and executes without warnings");
+ }
+};
+
 done_testing();

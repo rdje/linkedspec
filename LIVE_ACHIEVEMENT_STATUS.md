@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair Perl action return lowering and blind AND source generation.
+Repair Perl action capture when a working variable shares the rule label.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.1.1 preserves literal data and nested subroutine returns during Perl action result capture.
+SESSION-STARTUP-READING.10.1 isolates generated Perl blind AND handlers from package state.
 
 ## Next Action
 
-Remove the package-state dependency in blind AND source generation under SESSION-STARTUP-READING.10.
+Isolate capture from authored rule-name variables under SESSION-STARTUP-READING.14.2.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.10.1 — Seeded and unseeded blind AND compilation produce the same Perl source and results.
 - SESSION-STARTUP-READING.14.1.1 — Literal results, regex behavior and callable returns agree across native and independently loaded Perl.
 - SESSION-STARTUP-READING.14.3 — Native and independently loaded Perl handlers preserve seeded package scalars.
 - SUPPORTING-SOURCE-READING.2.20 — The composed historical gap-capture reader initializes from a fresh import and restores the predecessor.
@@ -29,7 +30,6 @@ Remove the package-state dependency in blind AND source generation under SESSION
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18 — Bounded task views over a growing task store.
 - SESSION-STARTUP-READING.60.3 — Reviewed Lua interpreter and shared slice examples recorded.
 - SESSION-STARTUP-READING.60.2.5 — Perl source starts beyond the input return null in Get, emitted code and CLI.
-- SESSION-STARTUP-READING.60.2.4 — Perl array bounds pass Get, emitted, CLI and selected Phase 0 checks.
 
 ## History
 

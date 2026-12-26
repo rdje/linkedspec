@@ -77,6 +77,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Eliminate unbound package-variable inputs from the AND_BCODE variant handoff.
   Dependencies: `.3`, `.4`, `.5` required-reading completion; repairs `.7`–`.9` precede this repair.
+  Children: `.10.1`
   Acceptance: Reproduce the isolated argument/global differential from `.3.2.8`; the builder must depend only
     on explicit current inputs. Trace whether the legacy regex/I-block extension has any supported caller and
     either remove its dead handoff or wire supported data at the correct semantic boundary. Preserve ADR 0010
@@ -84,8 +85,30 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     by forwarding the missing fields. Lock private-state independence and relevant live/generated AND controls,
     reconcile accepted attached I-block behavior, update book/Knowledge as warranted, and commit before mutation
     setup. Split scope before implementation if cross-backend/public contract work is required.
-  Verification: `pending` — `.3.2.8` proves the private handoff defect; no public result defect is yet claimed.
+  Verification: `pending` — `.3.2.8` proves the private handoff defect. `.10.1` repairs the public compilation failure with seeded package values.
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.10.1`
+  Status: `done`
+  Activation commit: `3e11891d6c61b04e6681f52e4ac97570914d2666`.
+  Goal: Make public Perl blind AND compilation independent of package values.
+  Dependencies: `.14.1.1` owns the preceding active-handler capture repair. This child isolates public variant assembly. The legacy optional emitter path and broader reconciliation remain with `.10` and `.14.1`.
+  Acceptance: Seed the package regex list and per-regex I-block individually and together. Preserve exact generated source, native and independently loaded results and the blind entry cursor. Exercise inputs matching the authored and seeded parent regexes.
+  Verification tier: `focused`
+  Focused checks: `perl -c -Iperl perl/LinkedSpec/SpecEntry.pm`; `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/perl_blind_scalar_declarations.t t/generated_source_contract.t t/rule_local_cursor_perl_execution.t t/blind_child_retv.t t/referenced_blind_intermediate.t t/and_per_regex_lifecycle.t`; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs generated source for an existing Perl handler family.
+  Claim verification: none: Exact source equality, expected edge result, and cursor assertions across package states.
+  Verification: The parent source fails the new seeded compiler and runtime subtest. All six final Perl suites and mdBook rendering pass.
+  Commit: `SESSION-STARTUP-READING.10.1: isolate blind AND generation from package state`.
+
+  Acceptance Checklist (.10.1):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::emit_generated_source` adds a parent match section when the package regex list is seeded. The jointly seeded case changes native results and raises errors in independently loaded source.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `SpecEntry::_build_handler_variants` passes unbound `@REs` and `$and_icode` references to the public AND_BCODE builder.
+  - [x] **FIX** — Build the blind AND variant with the current rule context and authored child calls.
+  - [x] **ADDRESSED (verified)** — Individual and combined package seeds produce byte-identical source, correct blind-edge results and the same entry cursor for both inputs.
+  - [x] **NO REGRESSION** — Native, generated, cursor ownership, per-regex lifecycle and blind-call suites pass.
+  - [x] **LOCKSTEP** — Clarify the public compiler and explicit low-level emitter boundaries in the mdBook and Knowledge card.
+
 - ID: `SESSION-STARTUP-READING.11`
   Status: `pending`
   Goal: Correct validation diagnostic source context and rule attribution.

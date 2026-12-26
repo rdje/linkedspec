@@ -192,8 +192,6 @@ sub _build_handler_variants {
  if ($isAND && $has_bcodes) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_and_bcode_variant(
    %ir_args, bcodes_ref => $bcodes_ref, bcalls_ref => $bcalls_ref,
-   REs => \@REs,
-   defined($and_icode) ? (and_icode => $and_icode) : (),
   );
   $handlers{AND_BCODE} = $emit_handler->($ir_v, 'AND_BCODE') if defined $ir_v;
  }

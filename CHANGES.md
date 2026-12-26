@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-26 — Isolate generated Perl blind AND handlers from package state
+
+SESSION-STARTUP-READING.10.1 builds blind AND handlers from the authored
+child calls and rule lifecycle. Generated source stays identical across
+seeded and unseeded compiler package state.
+
 ## 2026-12-26 — Preserve Perl action literals during result capture
 
 SESSION-STARTUP-READING.14.1.1 preserves strings, pattern contents and

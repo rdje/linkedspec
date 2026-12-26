@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Derive blind AND source from the current rule
+
+`SpecEntry` used package regex and I-block values when assembling a blind
+AND variant. The focused case seeds each value and both together, checks
+exact source equality, and exercises matching inputs through native and
+independently loaded handlers.
+
 ## 2026-12-26 — Capture complete executable Perl returns
 
 Three active handler templates now share a token-aware capture pass over

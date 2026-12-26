@@ -542,7 +542,11 @@ For AND rules that combine a regex match with per-regex I-block code, `HandlerVa
 2. `return` statements in the I-block code are rewritten to `$label =` assignments, so the handler collects the result in `@collect` instead of exiting early.
 3. The collected value is pushed onto `@collect` after the I-block code runs.
 
-This mechanism avoids `MIXED_ACTIONS` and is supported in `and_bcode`, `and_single_acode`, and `and_acode_seq` variant kinds.
+The Perl compiler uses this mechanism in `and_single_acode` and `and_acode_seq`
+to avoid `MIXED_ACTIONS`. For blind AND, `SpecEntry` builds `and_bcode` from the
+authored child calls and the rule lifecycle. Entry starts the child-call sequence
+at the current cursor. The low-level `and_bcode` emitter can render a regex
+section when its HandlerIR explicitly supplies one.
 
 The single-action AND and repeated-action templates reuse a preamble declaration for the
 rule result scalar when present. Otherwise they declare it in the generated handler so
