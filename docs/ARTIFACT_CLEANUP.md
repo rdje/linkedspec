@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-12-25T19:10:24Z
-- Summary: HOSTED-CI.1 removed stale historical recovery fixtures after matching their generated payloads to the committed archive manifest. Other scratch entries were retained.
+- Date: 2026-12-26T04:48:01Z
+- Summary: REPO-HYGIENE.44 removed idle Rust builds, exact restored copies, verified replay fixtures and superseded CI logs. Locked offline Cargo resolution was unchanged.

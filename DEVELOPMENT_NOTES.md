@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Verify local cleanup against retained Git inputs
+
+The guarded cleanup removed the idle Cargo target and old CI logs. It matched
+portable chunks and restored executables against committed objects and matched
+completed replay files against the archive manifest. Selected output was
+absent after removal and the locked offline Cargo metadata matched exactly.
+The vendor replay contains a separate Git checkout. Two older candidate patches
+reference versions outside current Git refs and remain available.
+
 ## 2026-12-26 — Verify clean checkout and native temporary-file behavior
 
 The clean pre-push run reproduced a fixture mismatch. With no staged

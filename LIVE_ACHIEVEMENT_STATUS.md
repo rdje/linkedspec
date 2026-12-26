@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Verify GitHub-hosted CI after repository activation and the clean-checkout fixture repair.
+Observe the GitHub Actions run triggered by the verified push of the CI repair.
 
 ## Latest Completed Slice
 
-HOSTED-CI.2.2.1 fixes clean-checkout fixture staging, historical input retrieval, and Knowledge Map scratch allocation.
+REPO-HYGIENE.44 cleaned idle builds and verified local copies after the local gate finished.
 
 ## Next Action
 
-Recheck the fixture on the committed clean checkout, then push and observe GitHub Actions through completion.
+Observe GitHub Actions run `51898180251` through completion, then repair the Perl string-literal parity defect.
 
 ## Recent Completions
 
+- REPO-HYGIENE.44 — Idle Rust builds, exact copies, complete replay fixtures and superseded logs reclaimed.
 - HOSTED-CI.2.2.1 — Clean hosted CI inputs and managed Knowledge Map scratch repaired.
 - HOSTED-CI.2.1 — GitHub Actions enabled in repository settings and manual run accepted.
 - HOSTED-CI.1 — Hosted workflow delegates to the canonical gate after toolchain setup.
@@ -29,7 +30,6 @@ Recheck the fixture on the committed clean checkout, then push and observe GitHu
 - SESSION-STARTUP-READING.59.5 — Rust and Dart substitution flag regressions pass focused checks.
 - SESSION-STARTUP-READING.59.4 — The examples, book and historical source replay pass.
 - SESSION-STARTUP-READING.59.3.3 — PUC Lua and LuaJIT pass the scoped checks.
-- SESSION-STARTUP-READING.59.3.2 — Julia passes scoped native, generated and emitted checks.
 
 ## History
 

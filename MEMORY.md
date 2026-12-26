@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `cd28087bd78d0eb7442547f9a575d249e2deb649` — clean activation for HOSTED-CI.2.2.1.
-- latest_completed_leaf: `HOSTED-CI.2.2.1`, subject `HOSTED-CI.2.2.1: fix canonical CI on clean checkouts`.
-- active_work_unit: `HOSTED-CI.2.2.1` clean-hosted canonical CI repair.
+- activation_commit: `300a954d31b894cce774d931f16273c5d10246a6` — clean activation for REPO-HYGIENE.44.
+- latest_completed_leaf: `REPO-HYGIENE.44`, subject `REPO-HYGIENE.44: clean idle CI outputs and verified copies`.
+- active_work_unit: `REPO-HYGIENE.44` verified idle output disposal.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Verify the task-index fixture from clean HEAD, push the canonically verified commit, and monitor the resulting run under `HOSTED-CI.2.2.2`. Manual run `51862070691` is a separate hosted check.
+- next_action: Monitor `main` push run `51898180251` for `300a954d3` under `HOSTED-CI.2.2.2`, then repair the Dot escape-parity report in `SUPPORTING-SOURCE-READING.2.4`.
 - in_flight_uncommitted: none.
-- publication: Verified fast-forward from `a4eabffcd` to `9a1b13340d888ba5e6844c83afe9b5a9311bfe4d`. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
+- publication: Verified fast-forward to `300a954d31b894cce774d931f16273c5d10246a6` after local CI and the clean fixture. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.
@@ -27,7 +27,7 @@
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: Dot's confirmed escape-parity report belongs to `SUPPORTING-SOURCE-READING.2.4`. Check the slice receipt against deferred substitution verification `.59.7` after the requested work. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4906 matches `5955c0a90:DEVELOPMENT_NOTES.md` lines 246–460 and the indexed reader byte for byte. Earlier rollovers remain in Git.
-- cleanup: HOSTED-CI.1 records removal of verified stale recovery fixtures in `docs/ARTIFACT_CLEANUP.md`. HOSTED-CI.3 owns collision-safe scratch allocation. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
+- cleanup: REPO-HYGIENE.44 records the idle build and copy cleanup in `docs/ARTIFACT_CLEANUP.md`. HOSTED-CI.3 owns collision-safe scratch allocation. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. Preserve existing Git history. Push only after publication prerequisites and authority are satisfied.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.44",
+  "claims": [
+    {
+      "name": "december-twenty-six-idle-output",
+      "statement": "The cleanup removed 16,244,690,944 allocated file bytes. Locked offline Cargo metadata matched byte for byte before and after the operation.",
+      "scope": "LinkedSpec at 300a954d3. Unique Cargo build inodes, single-link verified copies and superseded logs, and four complete managed replay views. File blocks exclude any independent change in free space on the shared volume.",
+      "rederive": {
+        "status": "checked",
+        "command": "Compare du -x -k -s rust/target with docs/checkpoints/REPO-HYGIENE.38/rust_cleanup.py. Run docs/checkpoints/REPO-HYGIENE.44/cleanup.py and docs/checkpoints/REPO-HYGIENE.38/copies_cleanup.py replays through tools/run_python_project_data.sh in check mode before and after the guarded removal. Compare locked offline Cargo metadata with CARGO_CACHE_RUSTC_INFO=0.",
+        "granularity": "Allocated blocks per Cargo inode, verified duplicate or log, and complete archived replay copy.",
+        "result": "The Cargo target census and du agreed on 14,441,029,632 bytes. Verified copies and logs accounted for 1,463,463,936 bytes. The four complete replay copies accounted for 340,197,376 bytes. All three groups passed the residue checks. The target was empty after the normal wrapper prepared it for locked offline metadata. The metadata matched exactly."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Cargo's per-name total is the allocated byte count of the build target.",
+        "oracle": "Compare native Cargo dry-run output with du and the inode census, including external-link checks.",
+        "red_control": "Cargo reported 30.8 GiB for 106,458 names. The independent census found 32,291 unique file inodes with no external links and the same 14,441,029,632 allocated bytes as du."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "Tracked guard recipes and the committed replay inputs remain available. Exact old inode allocation, process state and discarded log bytes cannot be reconstructed."
+      }
+    }
+  ]
+}

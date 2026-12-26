@@ -1401,6 +1401,15 @@ An old test tree can contain both generated copies and unique inputs. Match
 copied documents to their source path, mode and blob in Git before removing
 them. Keep the files that differ and the paths still used by a reader.
 
+The December 26 cleanup compared the ignored portable chunks with their
+committed parts and rebuilt both archived executable byte streams for the
+comparison. It checked the historical replay directories against their archive
+manifest. For example, the cleanup's read-only selection can be checked with
+`bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.44/cleanup.py`.
+An RGX checkout inside scratch has its own Git root and remains outside the
+cleanup. Preserve older candidate patches if they contain versions absent from
+reachable Git history.
+
 An explicitly requested November18 cleanup removes only inactive, unbound, fully closed compiler-cache groups from the two current incremental directories. Opaque compiler headers, payload hashes, all-mode claim bindings and successful alias-aware process inspection qualify the selection. Both old caches are quarantined before one offline Rust target passes all six tests. The actual disposal removes 1,410 inodes totaling 6,588,628,992 allocated metadata bytes and retains 25,720 other entries; those totals do not establish physical/APFS free-space causality. Original disposable bytes are not archived. A cache recreated during verification remains retained separately.
 
 A passing rebuild can remove outside hardlinks of a retained cache inode. In this cleanup, eight files keep their mode, device, inode, size, modification time and allocated blocks while link count decreases and ctime changes. A same-volume hardlink control distinguishes that transition from payload or selected-inode movement. The post-Rust retained metadata epoch is sealed before disposal, independently reconciled afterward, and both original roots are restored with no quarantine residue. This describes the earlier compiler-cache slice; the subsequent monitor disposition is recorded below. Larger source/proof views remain separately owned.

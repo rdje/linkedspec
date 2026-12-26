@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-26 — Reclaim idle builds and verified local copies
+
+REPO-HYGIENE.44 removed 16.24 GB of allocated local files while preserving
+offline dependency resolution. The hosted check continued independently.
+
 ## 2026-12-26 — Repair canonical CI on clean hosted checkouts
 
 HOSTED-CI.2.2.1 stages a private task-index control, fetches the Git objects

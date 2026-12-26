@@ -32,7 +32,19 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.43`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.44`.
+
+- ID: `REPO-HYGIENE.44`
+  Status: `done`
+  Activation commit: `300a954d31b894cce774d931f16273c5d10246a6`.
+  Goal: Reclaim idle build outputs and verified copies in the mixed local data directory after the requested disk review.
+  Acceptance: Verify Cargo target and each disposable copy against its owner and producer. Preserve the active hosted run, local receipts, offline dependency resolution, historical readers, distinct source versions and other repositories.
+  Verification tier: `focused`
+  Focused checks: Local volume, Git boundaries, process liveness, allocation accounting, committed-byte comparison, residue and offline Cargo metadata.
+  Canonical trigger: Next clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.44.json`
+  Outcome: Removed 16,244,690,944 allocated file bytes from the idle Cargo target, verified copies, completed replay fixtures and superseded logs. Offline metadata matched and all selected files were absent. The independent hosted run continued. Keep the separately rooted RGX replay checkout and the older candidate patches with object versions outside current refs.
+  Commit: `REPO-HYGIENE.44: clean idle CI outputs and verified copies`.
 
 - ID: `REPO-HYGIENE.43`
   Status: `done`
@@ -582,6 +594,7 @@ the durable handoff state current.
 | 19 | `REPO-HYGIENE.16` | `done` | Due October11 retained review verified; readonly claim-census .3.2.1.10 precedes cache .9 and giant kind .3. |
 | 20 | `REPO-HYGIENE.17` | `done` | October16 metadata/full channels/zero removals verified; attached parser .5.1.1 follows. |
 | 21 | `REPO-HYGIENE.18` | `done` | Dated metadata and full historical custody verified; readonly155/full40701 passes; resume if/while .5.2 after clean commit. |
+| 22 | `REPO-HYGIENE.44` | `done` | Requested local cleanup completed after the verified main push. |
 
 ## Decisions
 
