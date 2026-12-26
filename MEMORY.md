@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `5f37d0821cfdc359eb2696c4cf93e08220faa9cb` — clean activation for HOSTED-CI.2.2.3.
-- latest_completed_leaf: `HOSTED-CI.2.2.3`, subject `HOSTED-CI.2.2.3: use managed scratch for task-narrative controls`.
-- active_work_unit: `HOSTED-CI.2.2.3` clean-runner fixture workspace repair.
+- activation_commit: `845ff51da8cfe30e4d546abd64d81197f3aa3c78` — clean activation for SUPPORTING-SOURCE-READING.2.4.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.4`, subject `SUPPORTING-SOURCE-READING.2.4: preserve DSL string values in generated Perl`.
+- active_work_unit: `SUPPORTING-SOURCE-READING.2.4` Perl string escape parity.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Fix Dot's reproduced Perl escape-parity report in `SUPPORTING-SOURCE-READING.2.4`. `HOSTED-CI.2.2.4` owns the next hosted run after exact pre-push CI.
+- next_action: Activate `HOSTED-CI.2.2.4` for exact canonical verification at the next publication boundary and observe the resulting hosted run.
 - in_flight_uncommitted: none.
 - publication: Verified fast-forward to `300a954d31b894cce774d931f16273c5d10246a6` after local CI and the clean fixture. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
@@ -25,7 +25,7 @@
 - discussion_intake_2026_12_08: Graphical `.spec` review and authoring is a long-term direction after current roadmap work. See `docs/knowledge/parser-authoring-dbinp-intake.md` for a source-linked review view and later diff-previewed edits.
 - discussion_intake_2026_12_15: The mdBook must stand alone and teach through progressively richer worked examples. Format .1 and book .41.8 own the missing readiness view. The director delegates pace and priority. LinkedSpec is a work in progress with the director as its sole user. Compatibility alone does not justify retaining superseded paths. Migrate active uses and docs before retiring an old path. Lispish illustrated the principle.
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
-- maintenance: Dot's confirmed escape-parity report belongs to `SUPPORTING-SOURCE-READING.2.4`. Check the slice receipt against deferred substitution verification `.59.7` after the requested work. Managed-wrapper setpgid remains SESSION.7-owned.
+- maintenance: Dot's escape-parity repair is in `SUPPORTING-SOURCE-READING.2.4`. Check the slice receipt against deferred substitution verification `.59.7` after the requested work. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4906 matches `5955c0a90:DEVELOPMENT_NOTES.md` lines 246–460 and the indexed reader byte for byte. Earlier rollovers remain in Git.
 - cleanup: REPO-HYGIENE.45 records authorized replay clone removal in `docs/ARTIFACT_CLEANUP.md`. `.44` records idle build and copy cleanup. HOSTED-CI.3 owns collision-safe scratch allocation. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. Preserve existing Git history. Push only after publication prerequisites and authority are satisfied.

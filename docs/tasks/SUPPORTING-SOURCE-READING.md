@@ -463,10 +463,25 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Commit: Included in parent `.2.3` canonical closeout.
 
 - ID: `SUPPORTING-SOURCE-READING.2.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `845ff51da8cfe30e4d546abd64d81197f3aa3c78`.
   Goal: Preserve sigils, quotes, backslashes and supported escapes for both Perl quote styles across directive, aggregate, runtime and emitted values.
-  Dependencies: Deferred. `.1.18`, startup .3/.4/.5 and the grammar-drift card's `@capture_gaps` controls.
-  Commit: `pending`
+  Issue: Dot's standalone double-quoted `return("a\r\nb")` yields physical CR/LF on Perl. Rust, Dart, Julia, PUC Lua and LuaJIT all return the authored backslashes and letters. The Perl AST preserves those bytes before its generated host literal reinterprets them. Directives and aggregate values expose the same divergence.
+  Dependencies: `.1.18`, startup .3/.4/.5 and the grammar-drift card's `@capture_gaps` controls.
+  Verification tier: `focused`
+  Focused checks: Native, emitted and loaded Perl values. Original Dot CLI case, self-hosted directive, multiline quote controls, ActionIR suite, Phase 0 and mdBook.
+  Canonical trigger: Next clean push, alongside the hosted recheck.
+  Claim verification: none: Exact returned string values and authored character sequences.
+  Commit: `SUPPORTING-SOURCE-READING.2.4: preserve DSL string values in generated Perl`.
+
+  Acceptance Checklist (.2.4):
+
+  - [x] **REPRODUCE / ISSUE** — `bin/linkedspec` and the new generated-source regression returned CR/LF where the typed string and the peer CLI routes retained written backslashes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `LinkedSpec::call_spec_handler_subst` showed that typed and fallback lowering passed the DSL quote token into Perl string interpolation.
+  - [x] **FIX** — Emit a Perl literal from the parsed value for strings and typed keys. Keep the DSL reconstruction path separate. Use physical line endings in the multiline regex tests that check them.
+  - [x] **ADDRESSED (verified)** — The Dot `bin/linkedspec` case agrees with PUC Lua and LuaJIT. The native and loaded generated-source test preserves the expected strings, and the explicit `capture_gaps_directive` CLI entry retains `@capture_gaps`.
+  - [x] **NO REGRESSION** — Perl syntax checks, `prove -Iperl t/actionir_ast_parser.t t/multiline_helper_pattern_validation.t t/generated_source_contract.t`, historical source controls, and `prove -v -Iperl t/phase0_regression.t` PASS. Full canonical pre-push CI remains separately scheduled.
+  - [x] **LOCKSTEP** — The mdBook teaches the same quote and backslash behavior. Its complete regex examples pass through the public loader and fresh generated processes.
 
 - ID: `SUPPORTING-SOURCE-READING.2.5`
   Status: `done`
@@ -843,6 +858,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
 | 1 | `SUPPORTING-SOURCE-READING.2.16.3` | `done` | Result sent. Dart .2.21.1 is the next product repair. |
+| 2 | `SUPPORTING-SOURCE-READING.2.4` | `done` | Perl escape parity verified. HOSTED-CI.2.2.4 owns the next publication check. |
 
 ## Decisions
 

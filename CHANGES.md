@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-26 — Preserve DSL string values in Perl
+
+SUPPORTING-SOURCE-READING.2.4 preserves parsed strings through native and
+generated Perl. Quote escapes, literal backslashes and sigils now agree with
+the DSL's parsed values in returns, bindings and aggregate fields.
+
 ## 2026-12-26 — Route task-narrative fixtures to managed scratch
 
 HOSTED-CI.2.2.3 moves both scratch allocations into the existing Python

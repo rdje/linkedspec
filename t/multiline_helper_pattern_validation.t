@@ -18,8 +18,7 @@ sub source_for {
 
 for my $separator ("\n", "\r\n") {
  subtest $separator eq "\n" ? 'LF helper pattern' : 'CRLF helper pattern' => sub {
-  my $escaped_separator = $separator eq "\n" ? '\n' : '\r\n';
-  my $action = 'return(matches(cat("x", "' . $escaped_separator . '", "y"), /(x)' . "\n" . 'y/))';
+  my $action = qq{return(matches(cat("x", "\n", "y"), /(x)\ny/))};
   my $source = source_for($action, $separator);
   my $original = $source;
   ok(LinkedSpec::Validation::validate_dsl_syntax(\$source, {}), 'whole source validates');
@@ -66,12 +65,12 @@ subtest 'division newline compatibility' => sub {
 
 subtest 'helper families and nested action contexts' => sub {
  my @cases = (
-  ['split', 'return(split("aX\nYb", /X' . "\n" . 'Y/))', ['a', 'b']],
-  ['receiver filter', 'return(["x\ny", "z"].filter_match(/x' . "\n" . 'y/))', ["x\ny"]],
+  ['split', qq{return(split("aX\nYb", /X\nY/))}, ['a', 'b']],
+  ['receiver filter', qq{return(["x\ny", "z"].filter_match(/x\ny/))}, ["x\ny"]],
   ['substitution', 'text = match_text(); regex_subst(text, /x' . "\n" . 'y/, "ok", g); return(text)', 'ok', "x\ny"],
-  ['following statement', 'hit = matches("x\ny", /x' . "\n" . 'y/)' . "\n" . 'note = 7; return(array(hit, note))', [1, 7]],
-  ['escaped delimiter', 'return(matches("a/\nb", /a\/' . "\n" . 'b/))', 1],
-  ['argument on next line', 'return(matches("x\ny",' . "\n" . '/x' . "\n" . 'y/))', 1],
+  ['following statement', qq{hit = matches("x\ny", /x\ny/)\nnote = 7; return(array(hit, note))}, [1, 7]],
+  ['escaped delimiter', 'return(matches("a/' . "\n" . 'b", /a\/' . "\n" . 'b/))', 1],
+  ['argument on next line', qq{return(matches("x\ny",\n/x\ny/))}, 1],
  );
  for my $case (@cases) {
   my ($name, $action, $expected, $subject) = @$case;
@@ -93,7 +92,7 @@ subtest 'helper families and nested action contexts' => sub {
  }
  for my $prefix ('Top:: I { ', "Top::\n I { ", "Top::\n I { if(true); ") {
   my $suffix = $prefix =~ /if/ ? '; endif }' : ' }';
-  my $source = $prefix . 'hit = matches("x\ny", /x' . "\n" . 'y/)' . $suffix
+  my $source = $prefix . qq{hit = matches("x\ny", /x\ny/)} . $suffix
    . "\n -> Done { return(hit) }\nDone:\n /x/\n";
   my %context;
   my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
@@ -677,11 +676,11 @@ subtest 'full-source slash retry preserves regexes and publishes only selected d
    ['assigned brace', "rx = /(14,2) }\ntext/; return(7)", 7, undef],
    ['assigned brace and spaces', "rx = /(14,2) }  \ntext/; return(7)", 7, undef],
    ['escaped brace', "rx = /(14,2) \\}\ntext/; return(7)", 7, undef],
-   ['helper brace', "return(matches(\"14,2 }\\ntext\", /(14,2) }\ntext/))", $separator eq "\n" ? 1 : 0, undef],
+   ['helper brace', "return(matches(match_text(), /(14,2) }\ntext/))", $separator eq "\n" ? 1 : 0, undef, "14,2 }\ntext"],
    ['explicit host brace', "rx = qr/(14,2) }\ntext/; return(7)", 7, undef],
   ) {
-   my ($name, $action, $expected, $stage) = @$case;
-   my $source = source_for($action, $separator);
+   my ($name, $action, $expected, $stage, $subject) = @$case;
+   my $source = source_for($action, $separator, defined($subject) ? '[\s\S]+' : undef);
    my $original = $source;
    my @failures;
    ok(LinkedSpec::Validation::validate_dsl_syntax(\$source, {
@@ -691,11 +690,11 @@ subtest 'full-source slash retry preserves regexes and publishes only selected d
    my %context;
    my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
    ok($parser, "$name retains its public build boundary");
-   my $input = 'x';
+   my $input = $subject // 'x';
    # Outer capture54.1 now retains these complete patterns. Their authored
    # values replace the dated bootstrap-defect outcomes; regex-first structure
    # and diagnostic selection remain part of this validation contract.
-   # The helper subject has escaped LF; the pattern uses the physical
+   # The helper input has physical LF; the pattern uses the source's physical
    # separator, so CRLF intentionally does not match that LF-only subject.
    is($parser ? $parser->(\$input) : undef, $expected, "$name matches its authored value after complete capture");
    is(($context{last_error} || {})->{stage}, $stage, "$name retains its error owner");

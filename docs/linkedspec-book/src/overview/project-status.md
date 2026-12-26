@@ -466,14 +466,10 @@ Perl diagnoses direct function statement controls before emission. Returned
 conditional value blocks keep their returns local to the function result.
 [Function definitions](../appendix/formal-grammar.md#12-top-level-function-definitions)
 
-**Known Perl string-literal fidelity gap (September 13):** a primary action
-returning `"@capture_gaps"` currently returns an empty string; returning the
-single-quoted `'@capture_gaps'` preserves its text. Generated Perl interpolates
-the double-quoted token. This also empties the self-hosted directive node's
-`directive` value. Both quote styles remain scalar-string language syntax;
-supporting `.2.4` owns the general literal repair and directive verification.
-This probe does not show a failure of gap capture execution. Exact causes and
-dated controls are retained in the self-hosted grammar AST drift knowledge card.
+Perl preserves the parsed DSL string through native and standalone generated
+execution. For example, `"@capture_gaps"` retains its text in the self-hosted
+directive node, and `"a\r\nb"` retains the written backslashes in a return,
+assignment, or aggregate. [Action string values](../dsl/values-containers-and-flow-helpers.md)
 
 The dedicated function-definition grammar separately passes 44 maintained AST
 assertions, including 13 ordered definitions, nested/quoted/regex braces and

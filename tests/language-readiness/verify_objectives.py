@@ -1981,9 +1981,30 @@ def owned_hosted_task_narrative_stage(read=None):
     return HostedTaskNarrativeStage(raw, digest(raw), owner, activation, git, read)
 
 
+def owned_perl_string_fixture_stage(read=None):
+    """Retain the generated-source fixture before the string-value regression."""
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+    name = 't/generated_source_contract.t'
+
+    class PerlStringFixtureStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = (name,)
+        SUPPORT = ()
+
+    owner = 'SUPPORTING-SOURCE-READING.2.4'
+    activation = '845ff51da8cfe30e4d546abd64d81197f3aa3c78'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[], sources=[dict(
+        path=name,
+        before_sha256='9c16c786c37ea96cb74f82c6e6b95d05fb083f04990c1139732f9082866c545e',
+        current_sha256='bfd0f3850de17fc7c3137bf46c90546c571abb714b96bafab76416b964b23da9')])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return PerlStringFixtureStage(raw, digest(raw), owner, activation, git, read)
+
+
 def owned_reference_scope_migration_stage(read=None):
     """Expose the exact predecessor of the reference-scope source migration."""
-    task_narrative = owned_hosted_task_narrative_stage(read)
+    string_fixture = owned_perl_string_fixture_stage(read)
+    task_narrative = owned_hosted_task_narrative_stage(string_fixture.read_before)
     task_index = owned_hosted_task_index_stage(task_narrative.read_before)
     hosted = owned_hosted_ci_doctrine_stage(task_index.read_before)
     task_store = owned_unbounded_task_store_stage(hosted.read_before)

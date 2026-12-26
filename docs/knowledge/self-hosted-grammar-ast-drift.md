@@ -278,6 +278,12 @@ belongs to literal lowering and emitted values, not to gap execution semantics.
 Other sigils, escapes and affected lowering routes are explicit repair verification
 work, not already measured claims.
 
+`SUPPORTING-SOURCE-READING.2.4` repaired this at the Perl string emission
+boundary. The explicit `capture_gaps_directive` CLI entry now returns
+`{"directive":"@capture_gaps","type":"capture_gaps"}`. The historical probes
+below record the earlier defective outputs. See
+[[single-quoted-action-strings-variant-contract]].
+
 # Exact dated reproductions
 
 The four blocks intentionally assert the current defective results alongside

@@ -102,6 +102,27 @@ sub emit_decimal_literal {
  return $source
 }
 
+sub emit_string_literal {
+ my ($value, $quote) = @_;
+ $value = '' unless defined $value;
+ if (defined($quote) && $quote eq "'") {
+  $value =~ s/([\\'])/\\$1/g;
+  return "'".$value."'";
+ }
+ # A final at-sign cannot start interpolation before the closing quote.
+ $value =~ s/([\\"\$]|\@(?!\z))/\\$1/g;
+ return '"'.$value.'"'
+}
+
+sub _emit_dsl_string_token {
+ my ($source) = @_;
+ return undef unless $source =~ /\A['"]/;
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::AST');
+ my $node = LinkedSpec::ActionIR::AST::parse_action_expr($source);
+ return undef unless ref($node) eq 'HASH' && ($node->{kind} // '') eq 'string';
+ return emit_string_literal($node->{value}, $node->{quote})
+}
+
 #------------------------------------------------------------------------------
 # Function: _lower_primitive_literal_expr
 # Purpose : Lower primitive DSL literals to backend-visible Perl values.
@@ -142,7 +163,8 @@ sub _lower_primitive_literal_expr {
 
  return $finish->(emit_decimal_literal($trimmed), 'number_literal', { expr => $trimmed })
   if $trimmed =~ /^-?\d+(?:\.\d+)?$/o;
- return $finish->($trimmed, 'string_literal', { expr => $trimmed }) if $trimmed =~ /^\"(?:\\.|[^\"])*\"$/s || $trimmed =~ /^'(?:\\.|[^'])*'$/s;
+ my $string_expr = _emit_dsl_string_token($trimmed);
+ return $finish->($string_expr, 'string_literal', { expr => $trimmed }) if defined $string_expr;
  return $finish->('undef', 'undef_literal', { expr => $trimmed }) if $trimmed eq 'undef';
  return $finish->('do { require JSON::PP; JSON::PP::true }', 'true_literal', { expr => $trimmed }) if $trimmed eq 'true';
  return $finish->('do { require JSON::PP; JSON::PP::false }', 'false_literal', { expr => $trimmed }) if $trimmed eq 'false';

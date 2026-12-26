@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair the Perl string-literal escape-parity defect reported by Dot.
+Prepare the next exact pre-push verification and hosted recheck.
 
 ## Latest Completed Slice
 
-HOSTED-CI.2.2.3 routed the task-narrative fixtures into shared managed scratch and verified the historical predecessor.
+SUPPORTING-SOURCE-READING.2.4 preserves parsed DSL strings through native and loaded Perl execution.
 
 ## Next Action
 
-Repair Perl string-literal parity. At the next verified push, observe hosted CI under HOSTED-CI.2.2.4.
+Run exact canonical CI before the next verified push, then observe hosted CI under HOSTED-CI.2.2.4.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.4 — Dot's Perl string-literal parity repair verified through direct, aggregate, and generated execution.
 - HOSTED-CI.2.2.3 — Fresh-runner task-narrative fixture workspace repaired and focused checks passed.
 - HOSTED-CI.2.2.2 — The exact main push reached the shared gate and completed with the diagnosed fixture failure.
 - REPO-HYGIENE.45 — Authorized standalone RGX replay checkout removed and the registered revision verified.
@@ -29,7 +30,6 @@ Repair Perl string-literal parity. At the next verified push, observe hosted CI 
 - REPO-HYGIENE.43 — Idle Rust build output and a superseded test log reclaimed.
 - SESSION-STARTUP-READING.60.2.2 — Both Lua ABIs pass array clipping and shared signed-maximum checks.
 - SESSION-STARTUP-READING.60.2.1 — Rust array slice, take and drop examples pass focused carrier checks.
-- SESSION-STARTUP-READING.59.6 — The reviewed Rust and Dart images pass historical replay.
 
 ## History
 

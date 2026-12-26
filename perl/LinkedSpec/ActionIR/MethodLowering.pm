@@ -485,7 +485,9 @@ sub _normalize_method_tag_expr {
  return undef unless defined $tag;
  $tag = $trim_action_ir_value->($tag);
  return undef unless defined($tag) && length($tag);
- return $tag if $tag =~ /^\".*\"$/s || $tag =~ /^'.*'$/s;
+ if ($tag =~ /^\".*\"$/s || $tag =~ /^'.*'$/s) {
+  return LinkedSpec::ActionIR::ValueExpr::_emit_dsl_string_token($tag) // $tag;
+ }
  return "\"$tag\"" if $tag =~ /^\w+$/o;
  return $tag
 }
@@ -5485,11 +5487,9 @@ my $lower_numeric_array_reducer_source_expr = sub {
   foreach my $segment (@segments) {
    my $segment_kind = $segment->{kind} // '';
    if ($segment_kind eq 'key') {
-    my $segment_source = $segment->{source};
-    return undef unless defined($segment_source) && length($segment_source) >= 2;
-    my $key_source = substr($segment_source, 1, length($segment_source) - 2);
-    return undef unless defined($key_source) && length($key_source);
-    push @read_segments, { kind => 'HASH', expr => $key_source };
+    my ($quote) = ($segment->{source} // '') =~ /\A\[\s*(['"])/;
+    my $key_expr = LinkedSpec::ActionIR::ValueExpr::emit_string_literal($segment->{value}, $quote);
+    push @read_segments, { kind => 'HASH', expr => $key_expr };
     next;
    }
    return undef unless $segment_kind eq 'index';
@@ -5754,7 +5754,8 @@ my $lower_numeric_array_reducer_source_expr = sub {
    }
    return defined($node->{value}) ? (''.$node->{value}) : undef;
   }
-  return $ast_string_source_node->($node) if $kind eq 'string';
+  return LinkedSpec::ActionIR::ValueExpr::emit_string_literal($node->{value}, $node->{quote})
+   if $kind eq 'string';
   return $ast_regex_source_node->($node) if $kind eq 'regex';
   return 'undef' if $kind eq 'undef';
   return $node->{value} ? 'do { require JSON::PP; JSON::PP::true }' : 'do { require JSON::PP; JSON::PP::false }'
@@ -5805,7 +5806,7 @@ my $lower_numeric_array_reducer_source_expr = sub {
     my $segment_kind = $segment->{kind} // '';
     my $expression;
     if ($segment_kind eq 'key') {
-     $expression = _actionir_ast_quote_string_source($segment->{value}, '"');
+     $expression = LinkedSpec::ActionIR::ValueExpr::emit_string_literal($segment->{value});
     } elsif ($segment_kind eq 'index') {
      $expression = $lower_ast_value_node->($segment->{expr}, { bare_scalar_read => 1 });
     } else {

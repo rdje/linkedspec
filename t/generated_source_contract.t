@@ -243,6 +243,30 @@ SPEC
  ok($module->{validate_plan}->($plan), 'complete emitted all-family plan validates');
 };
 
+subtest 'quoted DSL values survive native and loaded Perl execution' => sub {
+ my $spec = <<'SPEC';
+Top::
+ I {
+  word = "a\r\nb";
+  meta = { "a\r\nb" : "selected" };
+  return([word, 'a\r\nb', cat("a", "\r\n", "b"),
+          hash("a\r\nb", "@capture_gaps"), meta['a\r\nb'],
+          "$/", 'double quote: \"', "single quote: \'", "\\", "\s"]);
+ }
+SPEC
+ my $escaped = 'a\r\nb';
+ my $expected = [$escaped, $escaped, $escaped,
+                 {$escaped => '@capture_gaps'}, 'selected',
+                 '$/', 'double quote: "', "single quote: '", chr(92), '\s'];
+ my $input = '';
+ is_deeply(LinkedSpec::Get(\$spec)->(\$input), $expected, 'native result preserves exact string values');
+
+ my $source = capture_source($spec, source_identity => 'quoted-values.spec');
+ my $module = load_generated_source($source, 'QuotedValues');
+ $input = '';
+ is_deeply($module->{execute}->(\$input), $expected, 'loaded source preserves the same values');
+};
+
 subtest 'neutral direct result, deterministic source, metadata, trace, and errors' => sub {
  my $spec = read_text(File::Spec->catfile($fixture_dir, 'input.spec'));
  my $input = read_text(File::Spec->catfile($fixture_dir, 'input.txt'));
@@ -514,7 +538,7 @@ subtest 'integration book regex examples execute through loader and fresh genera
  return unless defined($section);
  my @sources = $section =~ /^```text\n(.*?)^```\s*$/msg;
  my @cases = (
-  ['multiline pattern', 'x', 1],
+  ['multiline pattern', "x\ny", 1],
   ['captured subject substitution', "x\ny", 'ok'],
   ['quoted multiline subject', 'x', 'ok'],
   ['grouped pattern continuation', 'x,y', [1, 'ok']],

@@ -234,15 +234,16 @@ lowers that standalone expression to a host match against implicit `$_`, storing
 `1` or the empty string. That compatibility behavior is different from a helper
 matching its explicit subject. See [regex patterns and variable values](../dsl/value-container-flow-helper-reference.md#regex-patterns-and-variable-values).
 
-Multiline helper patterns retain their physical line endings. This complete
-example returns `1`, and the following `Done` rule remains a separate rule:
+Multiline helper patterns retain their physical line endings. With input
+containing `x`, a physical LF, then `y`, this parser returns `1`. The following
+`Done` rule remains a separate rule:
 
 ```text
 Top::
- -> Done { return(matches(cat("x", "\n", "y"), /(x)
+ -> Done { return(matches(match_text(), /(x)
 y/)) }
 Done:
- /x/
+ /[\s\S]+/
 ```
 
 For a physical CRLF inside the pattern, use a CRLF subject when that exact

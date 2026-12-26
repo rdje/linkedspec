@@ -7,6 +7,7 @@ answers:
   - is single quote syntax Julia specific
   - which quote style should be used around a pattern containing double quotes
   - why does Perl newline escape decoding depend on the helper or assignment route
+  - how does Perl preserve backslash escapes and sigils in generated DSL string literals
 date: 2026-09-23
 status: current
 tags: [dsl, strings, quotes, perl, rust, dart, julia, variants]
@@ -50,3 +51,14 @@ its repair; neither route is silently promoted into a new portable rule here.
 Physical multiline quoted-subject validation is repaired separately by
 `.86.4.7`; its public/generated proof and unchanged escape boundary are recorded
 in [[perl-multiline-helper-pattern-validation]].
+
+## December 26 repair
+
+`SUPPORTING-SOURCE-READING.2.4` gives parsed strings an explicit Perl emission
+boundary. Source reconstruction keeps DSL spellings for callers that parse
+them again. The emitted expression preserves the parsed value, including
+backslashes, quotes, and sigils. `"a\r\nb"` keeps the backslash characters in
+Perl as in the other runtimes. `"@capture_gaps"` retains the directive text.
+The generated-source contract exercises native and independently loaded
+execution. The multiline regex controls supply physical LF or CRLF when a
+physical line ending is part of the subject.

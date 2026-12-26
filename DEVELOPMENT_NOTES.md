@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Emit the parsed string value across Perl lowering routes
+
+Dot's original CRLF literal reaches the Perl AST with both authored
+backslashes. Reusing the DSL token in generated Perl reinterpreted those
+bytes, and host interpolation also changed the self-hosted directive text.
+The Perl emitter now quotes the parsed value for both typed and fallback
+string routes. Source reconstruction keeps its DSL spelling. The multiline
+regex controls use physical input or literal line endings for their subjects.
+
 ## 2026-12-26 — Remove the task-narrative fixture's legacy scratch dependency
 
 The original control raised `FileNotFoundError` against a fixture checkout

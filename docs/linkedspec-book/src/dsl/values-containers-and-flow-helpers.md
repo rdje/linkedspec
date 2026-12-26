@@ -17,6 +17,20 @@ These are DSL spellings. They are not Perl sigils. Public examples and migrated 
 
 `items` reads the array/list value currently bound to `items`, and `meta` reads the harray value currently bound to `meta`. Quoted strings are literal values, not variable-name aliases: `array("items")` constructs an array payload containing the string `"items"`, and `hash("key", value)` constructs a key/value hash. Prefer direct shape literals (`["literal"]`, `{ "key" : value }`, `[]`, `{}`) as the terse constructor spellings in new examples.
 
+Single and double quotes have the same value rules. Within either form, `\\`,
+`\"`, and `\'` insert a backslash or quote. Other backslash sequences keep the
+backslash and the following character. For example, `\r` and `\n` keep their
+written characters, and `\s` retains its meaning when a helper uses the string
+as a regex pattern. Dollar signs and at-signs are literal inside either quote
+style.
+
+```text
+Top::
+ I { return(["a\r\nb", 'a\r\nb', "@capture_gaps"]) }
+```
+
+The JSON result is `["a\\r\\nb","a\\r\\nb","@capture_gaps"]`.
+
 Multi-argument constructors read values inside user functions too: `array(value, value)` and `[value, value]` produce the same pair. See the
 [complete function example](value-container-flow-helper-reference.md#array-constructors-inside-functions), including a local assignment separated from its return by a newline.
 ## Value kinds, numeric notation and callable results
