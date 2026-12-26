@@ -1236,6 +1236,14 @@ GitHub lists three CPU cores, 7 GB of RAM, and 14 GB of storage for the standard
 
 The task-index test stages an input in its private Git index. This exercises the same output guard on a clean hosted checkout and when validating staged work locally. The test verifies that the real index is unchanged.
 
+The task-narrative controls allocate temporary fixtures in the managed Python
+run. A fresh checkout can run the test without preparing a scratch directory
+from an earlier hook-restoration exercise.
+
+```bash
+bash tools/run_python_project_data.sh tools/test_task_narrative.py
+```
+
 `tools/run_ci_local.sh` currently does the following:
 
 - verifies `git`, `perl`, `prove`, `python3`, `dart`, and `julia` are available and initializes the macOS sandbox,

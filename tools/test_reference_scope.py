@@ -127,6 +127,10 @@ def historical_source_controls():
     for name in task_index.SOURCES:
         assert task_index.read_before(name) == audit.git("show", f"cd28087bd:{name}")
     assert len(audit.falsify_current_source_stage(audit.owned_hosted_task_index_stage)) == 4
+    narrative = audit.owned_hosted_task_narrative_stage()
+    for name in narrative.SOURCES:
+        assert narrative.read_before(name) == audit.git("show", f"5f37d0821:{name}")
+    assert len(audit.falsify_current_source_stage(audit.owned_hosted_task_narrative_stage)) == 4
     task_store = audit.owned_unbounded_task_store_stage(task_index.read_before)
     for name in task_store.SOURCES:
         assert task_store.read_before(name) == audit.git("show", f"6900504ff:{name}")

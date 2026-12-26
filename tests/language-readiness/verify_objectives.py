@@ -1961,9 +1961,30 @@ def owned_hosted_task_index_stage(read=None):
     return HostedTaskIndexStage(raw, digest(raw), owner, activation, git, read)
 
 
+def owned_hosted_task_narrative_stage(read=None):
+    """Restore the task-narrative fixture before its managed scratch repair."""
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+    name = 'tools/test_task_narrative.py'
+
+    class HostedTaskNarrativeStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = (name,)
+        SUPPORT = ()
+
+    owner = 'HOSTED-CI.2.2.3'
+    activation = '5f37d0821cfdc359eb2696c4cf93e08220faa9cb'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[], sources=[dict(
+        path=name,
+        before_sha256='4104b965f2c155ec637b89e492988c8b327e04f81956b9afffcb2e3e31128cb3',
+        current_sha256='9d8f9273980b1de4c5736d012a67c321bfc93db10be6f154265d8baa7dfa1f4b')])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return HostedTaskNarrativeStage(raw, digest(raw), owner, activation, git, read)
+
+
 def owned_reference_scope_migration_stage(read=None):
     """Expose the exact predecessor of the reference-scope source migration."""
-    task_index = owned_hosted_task_index_stage(read)
+    task_narrative = owned_hosted_task_narrative_stage(read)
+    task_index = owned_hosted_task_index_stage(task_narrative.read_before)
     hosted = owned_hosted_ci_doctrine_stage(task_index.read_before)
     task_store = owned_unbounded_task_store_stage(hosted.read_before)
     mdbook = owned_mdbook_reference_scope_stage(task_store.read_before)

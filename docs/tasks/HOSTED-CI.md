@@ -69,7 +69,7 @@ the independent testing campaign.
 
 - ID: `HOSTED-CI.2.2`
   Status: `active`
-  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`
+  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`
   Goal: Fast-forward `main` with Actions enabled and verify the resulting hosted push run through completion.
   Acceptance: Observe `event: push` for the exact published SHA, branch, and workflow. Record the conclusion,
     runner evidence, and GitHub completion semantics.
@@ -119,10 +119,30 @@ the independent testing campaign.
   Commit: `HOSTED-CI.2.2.2: record the first completed main push run`.
 
 - ID: `HOSTED-CI.2.2.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `5f37d0821cfdc359eb2696c4cf93e08220faa9cb`.
   Goal: Make both task-narrative controls allocate their fixture workspace in the managed run on a fresh checkout.
   Issue: Run `51898180251` reaches `controls()` in `tools/test_task_narrative.py`. `tempfile.TemporaryDirectory` fails because `.linkedspec-data/normal-hook-restoration` is absent. `epoch_controls()` uses the same legacy parent. Local CI had preexisting output at that path.
-  Acceptance: Exercise the original failure through the Python wrapper with the legacy parent absent. Run both controls in managed same-volume scratch and preserve the historical source identity used by replay. Recheck the shared gate and observe a new hosted completion after the next verified push.
+  Acceptance: Exercise the original failure through the Python wrapper with the legacy parent absent. Run both controls in managed same-volume scratch and preserve the historical source identity used by replay.
+  Verification tier: `focused`
+  Focused checks: Fresh-parent failure reproduction, native task-narrative controls, maintained historical replay and book.
+  Canonical trigger: Next clean push, followed by observation of GitHub Actions through completion.
+  Claim verification: none: Exact paths, failure diagnostic and predecessor source identity.
+  Commit: `HOSTED-CI.2.2.3: use managed scratch for task-narrative controls`.
+
+  Acceptance Checklist (.2.2.3):
+
+  - [x] **REPRODUCE / ISSUE** — `bash tools/project_data_run.sh` running the original `controls()` against a view without the legacy parent reproduces the hosted `FileNotFoundError`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Both task-narrative controls set `TemporaryDirectory` to an ignored parent created by earlier hook-restoration work.
+  - [x] **FIX** — Give both controls `LINKEDSPEC_RUN_DIR` from the managed Python wrapper. Retain the exact old test source for historical CI support.
+  - [x] **ADDRESSED (verified)** — `bash tools/run_python_project_data.sh tools/test_task_narrative.py` passes. Both allocations were independently observed inside the managed run.
+  - [x] **NO REGRESSION** — `bash tools/run_python_project_data.sh tools/test_reference_scope.py` passes, and the historical CI support accepts the exact Git predecessor through `ram_ci_inverse()`.
+  - [x] **LOCKSTEP** — The mdBook includes the normal task-narrative command. `.2.2.4` tracks full pre-push CI and the next hosted run.
+
+- ID: `HOSTED-CI.2.2.4`
+  Status: `pending`
+  Goal: At the next verified push, observe a fresh hosted run through the canonical task-narrative controls and report its final conclusion.
+  Priority: At the next publication boundary after the outstanding Perl product repair.
 
 - ID: `HOSTED-CI.3`
   Status: `pending`
@@ -139,7 +159,8 @@ the independent testing campaign.
 `HOSTED-CI.2.1` records repository activation and acceptance of the initial
 manual run. `HOSTED-CI.2.2.1` repairs the clean-checkout and hosted-input
 failures. `HOSTED-CI.2.2.2` verifies the `main` push through its completed failure.
-`HOSTED-CI.2.2.3` owns repair of the task-narrative scratch dependency.
+`HOSTED-CI.2.2.3` repairs the task-narrative scratch dependency. `.2.2.4`
+owns the next hosted check at the verified publication boundary.
 The push run verified the checkout mount, full Git history, and dependency setup.
 Full Git history is required by claims and historical replay. Check backing
 storage in the hosted setup log. `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` owns the

@@ -41,4 +41,6 @@ policy. ADR `0004` records the previous disabled configuration.
 matched the `main` push at `300a954d3`. Full checkout, toolchain preparation,
 the doctrine pass, and the task-index fixture succeeded. The task-narrative
 fixture then failed because it opened a temporary directory under the absent
-legacy `normal-hook-restoration` path. `HOSTED-CI.2.2.3` owns that repair.
+legacy `normal-hook-restoration` path. `HOSTED-CI.2.2.3` moves both controls to
+the managed Python run and retains the exact predecessor for historical replay.
+`HOSTED-CI.2.2.4` owns the next hosted verification.

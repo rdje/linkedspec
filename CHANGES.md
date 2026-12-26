@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-26 — Route task-narrative fixtures to managed scratch
+
+HOSTED-CI.2.2.3 moves both scratch allocations into the existing Python
+managed run. Focused fixture and historical-source checks pass.
+
 ## 2026-12-26 — Observe the hosted main push through completion
 
 HOSTED-CI.2.2.2 verifies the automatic `main` run through completion. The

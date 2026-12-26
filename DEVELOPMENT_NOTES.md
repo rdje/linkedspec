@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Remove the task-narrative fixture's legacy scratch dependency
+
+The original control raised `FileNotFoundError` against a fixture checkout
+with the old parent absent. Both controls pass with their temporary directories
+under the managed Python run. The historical CI support verifies the new test
+source and reads the activation bytes for its earlier source binding.
+
 ## 2026-12-26 — Locate the fresh runner's task-narrative failure
 
 Actions run `51898180251` was triggered by the push of `300a954d3` to `main`.

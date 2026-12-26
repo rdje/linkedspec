@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair the task-narrative fixture's scratch allocation on a fresh checkout.
+Repair the Perl string-literal escape-parity defect reported by Dot.
 
 ## Latest Completed Slice
 
-HOSTED-CI.2.2.2 verified the automatic `main` push run through completion and located the shared-gate failure.
+HOSTED-CI.2.2.3 routed the task-narrative fixtures into shared managed scratch and verified the historical predecessor.
 
 ## Next Action
 
-Run the task-narrative controls in managed scratch under HOSTED-CI.2.2.3, then repair Perl string-literal parity.
+Repair Perl string-literal parity. At the next verified push, observe hosted CI under HOSTED-CI.2.2.4.
 
 ## Recent Completions
 
+- HOSTED-CI.2.2.3 — Fresh-runner task-narrative fixture workspace repaired and focused checks passed.
 - HOSTED-CI.2.2.2 — The exact main push reached the shared gate and completed with the diagnosed fixture failure.
 - REPO-HYGIENE.45 — Authorized standalone RGX replay checkout removed and the registered revision verified.
 - REPO-HYGIENE.44 — Idle Rust builds, exact copies, complete replay fixtures and superseded logs reclaimed.
@@ -29,7 +30,6 @@ Run the task-narrative controls in managed scratch under HOSTED-CI.2.2.3, then r
 - SESSION-STARTUP-READING.60.2.2 — Both Lua ABIs pass array clipping and shared signed-maximum checks.
 - SESSION-STARTUP-READING.60.2.1 — Rust array slice, take and drop examples pass focused carrier checks.
 - SESSION-STARTUP-READING.59.6 — The reviewed Rust and Dart images pass historical replay.
-- SESSION-STARTUP-READING.59.5 — Rust and Dart substitution flag regressions pass focused checks.
 
 ## History
 

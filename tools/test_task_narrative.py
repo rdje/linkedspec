@@ -2,6 +2,7 @@
 """Independent current-contract oracle and corrupt retained-source controls."""
 import gzip
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -69,7 +70,7 @@ def rejects(function):
 
 def controls():
     tree = subject.TREES[0]
-    with tempfile.TemporaryDirectory(dir=ROOT/'.linkedspec-data/normal-hook-restoration') as temporary:
+    with tempfile.TemporaryDirectory(dir=os.environ["LINKEDSPEC_RUN_DIR"]) as temporary:
         fixture = Path(temporary)
         directory = f'docs/history/task-narrative/{tree}'
         shutil.copytree(ROOT/directory, fixture/directory)
@@ -187,7 +188,7 @@ def epoch_controls():
         else:
             raise AssertionError('epoch control accepted: ' + name)
 
-    with tempfile.TemporaryDirectory(dir=ROOT / '.linkedspec-data/normal-hook-restoration') as temporary:
+    with tempfile.TemporaryDirectory(dir=os.environ["LINKEDSPEC_RUN_DIR"]) as temporary:
         fixture = Path(temporary)
         shutil.copytree(ROOT / subject.EPOCH_DIRECTORY, fixture / subject.EPOCH_DIRECTORY)
         copy_epoch_current_sources(fixture)
@@ -254,7 +255,6 @@ def epoch_controls():
             # only controlled files on this repository's volume. No other Git
             # repository is initialized or touched by these fixtures.
             import importlib.util
-            import os
             from unittest.mock import patch
             spec = importlib.util.spec_from_file_location('epoch_writer_fixture',
                                                          ROOT / 'tools/migrate_task_narrative.py')
