@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair Perl action capture when a working variable shares the rule label.
+Repair return capture in explicitly supplied Perl blind AND match sections.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.10.1 isolates generated Perl blind AND handlers from package state.
+SESSION-STARTUP-READING.14.2.1 preserves authored rule-name variables during Perl action result capture.
 
 ## Next Action
 
-Isolate capture from authored rule-name variables under SESSION-STARTUP-READING.14.2.
+Use literal-safe return capture for the explicit low-level blind AND match section under SESSION-STARTUP-READING.14.1.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.2.1 — Perl AND and repetition preserve authored variables during native and emitted capture.
 - SESSION-STARTUP-READING.10.1 — Seeded and unseeded blind AND compilation produce the same Perl source and results.
 - SESSION-STARTUP-READING.14.1.1 — Literal results, regex behavior and callable returns agree across native and independently loaded Perl.
 - SESSION-STARTUP-READING.14.3 — Native and independently loaded Perl handlers preserve seeded package scalars.
@@ -29,7 +30,6 @@ Isolate capture from authored rule-name variables under SESSION-STARTUP-READING.
 - HOSTED-CI.1 — Hosted workflow delegates to the canonical gate after toolchain setup.
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18 — Bounded task views over a growing task store.
 - SESSION-STARTUP-READING.60.3 — Reviewed Lua interpreter and shared slice examples recorded.
-- SESSION-STARTUP-READING.60.2.5 — Perl source starts beyond the input return null in Get, emitted code and CLI.
 
 ## History
 

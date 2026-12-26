@@ -763,6 +763,15 @@ sub _capture_action_returns {
     return $code;
 }
 
+# Slot presence records a return even when its value is undef.
+sub _isolated_action_capture {
+    my ($ir) = @_;
+    my $capture = substr(_private_handler_variable($ir, '__ls_action_capture'), 1);
+    my $target = '$' . $capture . '[0]';
+    my $value = '(@' . $capture . ' ? ' . $target . ' : $' . $ir->{label} . ')';
+    return ($target, $value, 'my @' . $capture . ';');
+}
+
 sub _recognition_miss_statement {
     my ($label) = @_;
     return 'LinkedSpec::RecognitionTransactionRuntime::note_miss($descr, $STRING, '
@@ -1003,7 +1012,7 @@ sub _private_handler_variable {
     my ($ir, $base_name) = @_;
     # These variables span authored hooks, so choose unused spellings.
     my $authored_code = join("\n", map { $_ // '' }
-        @{$ir}{qw(_source_preamble lscode lecode itcode excode lxcode ecode)},
+        @{$ir}{qw(_source_preamble and_icode lscode lecode itcode excode lxcode ecode)},
         @{$ir->{acodes_ref} // []});
     my %used_names = map { $_ => 1 } $authored_code =~ /\b(\Q$base_name\E(?:_[0-9]+)?)\b/g;
     my $name = $base_name;
@@ -1282,8 +1291,15 @@ sub _emit_and_single_acode_handler {
     my $collect = !$ir->{structural_and_lifecycle} || defined($and_icode);
     my $collection_declaration = $collect ? 'my @' . $label . '_collect;' : '';
     my $result = $collect ? '\@' . $label . '_collect' : 'undef';
+    my $rule_scalar = '';
     if (defined($and_icode) && length($and_icode)) {
-        my $transformed = _capture_action_returns($and_icode, '$' . $label);
+        my $return_target = '$' . $label;
+        my $collected_value = $return_target;
+        $rule_scalar = _rule_scalar_declaration($ir);
+        unless (length($rule_scalar)) {
+            ($return_target, $collected_value, $rule_scalar) = _isolated_action_capture($ir);
+        }
+        my $transformed = _capture_action_returns($and_icode, $return_target);
         $and_icode_block = '
    # IMATCH←LMATCH bridge — let I-block code read regex captures
    $IMATCH      = $LMATCH;
@@ -1296,11 +1312,10 @@ sub _emit_and_single_acode_handler {
 
    ' . $transformed . ';
 
-   push @' . $label . '_collect, $' . $label . ';
+   push @' . $label . '_collect, ' . $collected_value . ';
 ';
     }
 
-    my $rule_scalar = length($and_icode_block) ? _rule_scalar_declaration($ir) : '';
     $rule_scalar .= "\n " if length($rule_scalar);
     return '
 
@@ -2115,7 +2130,15 @@ sub _emit_rep_acode_handler {
     my $lscode     = $ir->{lscode} || '';
     my $lecode     = $ir->{lecode} || '';
     my $default_result = $local_regexes ? 'return undef;' : 'return \@' . $label . '_collect;';
-    my $collect = $local_regexes ? '' : 'push @' . $label . '_collect, $' . $label;
+    my $rule_scalar = _rule_scalar_declaration($ir);
+    my $return_target = '$' . $label;
+    my $collected_value = $return_target;
+    my $private_capture = '';
+    if (!length($rule_scalar) && @{$ir->{acodes_ref}}) {
+        ($return_target, $collected_value, $private_capture) = _isolated_action_capture($ir);
+        $private_capture = "    $private_capture\n";
+    }
+    my $collect = $local_regexes ? '' : 'push @' . $label . '_collect, ' . $collected_value;
     my $entry_only_indices = $ir->{entry_only_acode_indices} // [];
     my $entry_only_flag = length($collect) && !$ir->{itcode} && @$entry_only_indices
         ? _private_handler_variable($ir, '__ls_entry_only_action')
@@ -2161,7 +2184,7 @@ sub _emit_rep_acode_handler {
             . _quote_perl_string($label) . ', "IT");'
         : '';
 
-    my @acodes_transformed = map { _capture_action_returns($_, '$' . $label, 1) } @{$ir->{acodes_ref}};
+    my @acodes_transformed = map { _capture_action_returns($_, $return_target, 1) } @{$ir->{acodes_ref}};
     my $entry_only_declaration = '';
     if (length($entry_only_flag)) {
         # A child-entry-only action has no caller result to collect.
@@ -2238,7 +2261,7 @@ sub _emit_rep_acode_handler {
             [ rep_max => '$max' ],
             [ pos => 'pos($$STRING)' ],
         ],
-        details_expr => 'sub { "return_ref=" . (ref($' . $label . ') || "") }',
+        details_expr => 'sub { "return_ref=" . (ref(' . $collected_value . ') || "") }',
     );
     my $slot_trace = _choice_slot_observation_and_trace($ir, '    ');
     my $max_continue_trace = _trace_branch_statement(
@@ -2259,7 +2282,6 @@ sub _emit_rep_acode_handler {
 
     my $miss = _recognition_miss_statement($label);
     my $before_attempt = _private_handler_variable($ir, '__ls_before_attempt');
-    my $rule_scalar = _rule_scalar_declaration($ir);
     $rule_scalar = "   $rule_scalar\n" if length($rule_scalar);
 
     return <<"PERL";
@@ -2285,7 +2307,7 @@ ${rule_scalar}   my \$min = $min;
     $gap_ls
     $lscode
     $gap_edge
-${entry_only_declaration}    $acodes
+${private_capture}${entry_only_declaration}    $acodes
     $gap_le
     $lecode
     $gap_commit

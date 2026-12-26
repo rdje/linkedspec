@@ -211,6 +211,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Make generated single-acode AND I-block and repeated-acode result storage invocation-local.
   Dependencies: `.14.1`
+  Children: `.14.2.1`
   Acceptance: Give each invocation its own internal result slot without changing the rule accumulator or
     authored variable identity. Prove package-state independence, no writes to the SpecEntry package slot,
     repeated same-parser and cross-parser calls, recursion, Unicode labels, I-plus-edge collection, and all
@@ -218,6 +219,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     book/Knowledge, and commit before mutation setup. Preserve recognition/cursor and return-shape contracts.
   Verification: `pending` — `.3.2.14` proves I-block package dependency; `.3.2.15` also proves REP package writes on plain literals.
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.14.2.1`
+  Status: `done`
+  Activation commit: `131ee3e065be85a48ab0086c8f4bb281109efef0`.
+  Goal: Preserve authored working variables that share the rule label during Perl action result capture.
+  Dependencies: `.14.3` isolates package state and `.14.1.1` selects executable returns in the affected active variants. The legacy blind emitter and full carrier matrix remain with the parent tasks.
+  Acceptance: Preserve authored state across a single AND I-block and E or explicit edge, and across repeated returns and iteration hooks. Verify explicit null results, effects-only actions, and collision-free generated variable names through native and independently loaded Perl.
+  Verification tier: `focused`
+  Focused checks: `perl -c -Iperl perl/LinkedSpec/HandlerVariantEmitter.pm`; `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t t/generated_source_contract.t t/recognition_handler_effects.t t/sparse_and_action_slots_perl_regression.t t/perl_blind_scalar_declarations.t`; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs captured result storage in existing Perl handlers.
+  Claim verification: none: Exact expected values, cursors and diagnostics in the owned scopes.
+  Verification: The parent emitter overwrites the authored value in native and independently loaded E-block, edge and repetition routes. All six final Perl suites and mdBook rendering pass. Direct Perl CLI probes return the preserved authored state in both handler families.
+  Commit: `SESSION-STARTUP-READING.14.2.1: preserve authored Perl rule-name bindings`.
+
+  Acceptance Checklist (.14.2.1):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` and independently loaded `LinkedSpec::emit_generated_source` expose overwritten authored values in AND finalization and upon repeated action entry or iteration.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The selected `HandlerVariantEmitter` templates assign captured values to the rule-name scalar, including when a preamble already declares it as an authored working variable.
+  - [x] **FIX** — Select a separate capture slot for the authored-name collision. Slot presence preserves both explicit null and the effects-only collection fallback.
+  - [x] **ADDRESSED (verified)** — Native and loaded cases preserve authored values, exact collected values, cursor positions, and an authored spelling that overlaps a generator name.
+  - [x] **NO REGRESSION** — Lifecycle, repetition, recognition, sparse dispatch, blind-scalar, generated-source and direct CLI checks pass.
+  - [x] **LOCKSTEP** — Update the compiler and DSL book chapters and the canonical Knowledge card. Record the observed broader backend difference with `.14.1`.
+
 - ID: `SESSION-STARTUP-READING.14.3`
   Status: `done`
   Activation commit: `8c405575f14c393d5ba4deb6275c5c75b3572a66`.

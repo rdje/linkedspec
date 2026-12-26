@@ -548,9 +548,11 @@ authored child calls and the rule lifecycle. Entry starts the child-call sequenc
 at the current cursor. The low-level `and_bcode` emitter can render a regex
 section when its HandlerIR explicitly supplies one.
 
-The single-action AND and repeated-action templates reuse a preamble declaration for the
-rule result scalar when present. Otherwise they declare it in the generated handler so
-each invocation starts with its own result slot, even when two parsers use the same rule label.
+The single-action AND and repeated-action templates keep the result slot within the
+handler invocation. When an authored working variable has the rule's name, capture
+uses a separate slot. In that case each repeated iteration starts with an empty
+capture slot. Effects-only actions use the rule-variable fallback. A filled capture
+slot holds the returned value, including null.
 
 Single-slot and ordered AND I-blocks, and repeated edge actions, capture executable
 `return` tokens in the enclosing action. A capture supplies the value for the handler's

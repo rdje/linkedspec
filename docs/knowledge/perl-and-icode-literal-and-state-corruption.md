@@ -8,8 +8,10 @@ answers:
   - "where are per-regex I-block literal and result-scope repairs owned"
   - "why does a repeated action change a quoted return value"
   - "why does a repetition handler write LinkedSpec::SpecEntry package state"
+  - "can a Perl action return overwrite an authored variable named after its rule"
+  - "does a Perl action capture distinguish an explicit null from an effects-only action"
 date: 2026-09-06
-status: result storage repaired by SESSION-STARTUP-READING.14.3; active literal rewriting repaired by .14.1.1
+status: result storage repaired by SESSION-STARTUP-READING.14.3 and .14.2.1; active literal rewriting repaired by .14.1.1
 tags: [perl, emitter, and, repetition, lifecycle, literals, lexical-scope, defect]
 evidence: "SESSION-STARTUP-READING.3.2.14 proves quoted return/returning corruption and package-Top dependency in selected AND I-blocks. SESSION-STARTUP-READING.3.2.15 extends Get/source/package-seed controls to OR{2,2}: plain and return survive but return value becomes seed-dependent growing text; even the plain repetition writes package Top. Both single-acode AND and repeated-acode templates omit the scalar result lexical."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t"
@@ -127,3 +129,24 @@ A bounded CLI comparison returns `["return value","return value"]` for the
 repeated-action fixture in Perl and PUC Lua 5.4.8. The sole-regex AND fixture
 returns `["return"]` in Perl and `"return"` in PUC Lua. Both preserve the
 literal payload. Carrier shape reconciliation remains with `.14.1`.
+
+A two-slot inline CLI control uses `Top::AND` followed by
+`/x/ I { return("return") }` and `/y/ I { return("returning") }`.
+Perl returns `["return","returning"]` for `xy` and null for `x` and `z`.
+Dart, Julia, PUC Lua 5.4.8 and LuaJIT return `"return"` on the same
+inputs, including the first-slot miss `z`. This comparison also exposes
+a difference in when the I-block runs.
+
+## Authored working variable with the rule's name
+
+The remaining collision used the preamble's authored `Top` variable as the
+capture destination. A single AND I-block then changed the value read by `E`
+or the explicit edge. In repetition the first action result changed the working
+value subsequently read by the second action. Using a different authored name
+produced the expected results through the same parser routes.
+
+`SESSION-STARTUP-READING.14.2.1` captures into a separate slot when the preamble
+owns the rule-name scalar. Slot presence distinguishes a collected null from an
+effects-only action, which continues to use the rule-variable collection
+fallback. The repetition slot is declared inside the iteration. The generated
+name is selected against authored code including the per-regex I-block.

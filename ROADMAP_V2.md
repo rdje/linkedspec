@@ -1,6 +1,6 @@
 # ROADMAP V2
 
-`SESSION-STARTUP-READING.14.3` isolates the rule result scalar in the single-regex AND and repeated-action Perl handlers. `.14.1.1` preserves literal data and nested returns during result capture in single and ordered AND I-blocks and repeated actions. `.10.1` isolates public blind AND source generation from package state. The explicit optional match section and wider backend verification remain under `.14.1`.
+`SESSION-STARTUP-READING.14.3` isolates the rule result scalar in the single-regex AND and repeated-action Perl handlers. `.14.1.1` preserves literal data and nested returns during result capture. `.10.1` isolates public blind AND source generation from package state. `.14.2.1` preserves working variables that share the rule label. The explicit optional match section and wider backend verification remain under `.14.1`.
 
 `SESSION-STARTUP-READING.59.1` restores Perl statement regex substitution in ordinary actions and callbacks. Native and emitted checks cover flags, capture replacement and active receiver diagnostics. `.59.2` guards the Rust binding before substitution operands run. `.59.3.1` through `.59.3.3` resolve the Dart, Julia and Lua scoped targets and guard them in final and nonfinal callbacks. `.59.4` verifies the shared examples and historical sources. `.59.5` repairs Rust and Dart flag validation and Dart trailing `x` behavior. Focused checks and historical replay in `.59.6` pass. `.59.7` owns deferred canonical verification.
 

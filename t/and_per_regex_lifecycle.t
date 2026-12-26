@@ -246,7 +246,7 @@ PERL
  }
 };
 
-subtest 'action result capture preserves literal data and callable scope' => sub {
+subtest 'action result capture preserves literals and authored scope' => sub {
  my @cases = (
   ['single AND return word', q{value = "return"; return(value)}, ['return']],
   ['single AND escaped string', q{return("he said \"return\"")}, ['he said "return"']],
@@ -279,6 +279,44 @@ SPEC
 Top::AND
  /x/ I { value = "kept"; # preserve return in this comment
          return(value) }
+SPEC
+
+ push @cases,
+  ['AND end reads authored rule-name variable', <<'SPEC', 'x', 'authored'],
+Top::AND I { set(Top,"authored") }
+ /x/ I { return("captured") }
+ E { return(Top) }
+SPEC
+  ['AND edge reads authored rule-name variable', <<'SPEC', 'x', 'authored'],
+Top::AND I { set(Top,"authored") }
+ /x/ I { return("captured") }
+ -> Top { return(Top) }
+SPEC
+  ['AND capture avoids authored Perl array', <<'SPEC', 'x', ['chosen']],
+Top::AND I { set(Top,"authored") }
+ /x/ I { my @__ls_action_capture = ("chosen"); return $__ls_action_capture[0] }
+SPEC
+  ['AND effects-only block preserves collection fallback', <<'SPEC', 'x', ['authored']],
+Top::AND I { set(Top,"authored") }
+ /x/ I { set(seen,1) }
+SPEC
+  ['repeat reads authored rule-name variable each time', <<'SPEC', 'xx', ['step:authored','step:authored']],
+Top::OR{2,2} I { set(Top,"authored") }
+ /x/ -> Top { return(cat("step:", Top)) }
+SPEC
+  ['repeat collects explicit nulls', <<'SPEC', 'xx', [undef,undef]],
+Top::OR{2,2} I { set(Top,"authored") }
+ /x/ -> Top { return(undef) }
+SPEC
+  ['repeat effects-only action preserves collection fallback', <<'SPEC', 'xx', ['authored','authored']],
+Top::OR{2,2} I { set(Top,"authored") }
+ /x/ -> Top { set(seen,1) }
+SPEC
+  ['repeat iteration reads authored rule-name variable', <<'SPEC', 'xx', ['authored','authored']];
+Top::OR{2,2} I { set(Top,"authored"); set(output,array()) }
+ /x/ -> Top { return("captured") }
+ IT { push(output,Top) }
+ E { return(output) }
 SPEC
 
  for my $case (@cases) {

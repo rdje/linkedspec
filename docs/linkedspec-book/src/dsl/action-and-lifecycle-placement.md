@@ -1800,12 +1800,12 @@ In a non-repeating Perl AND rule, an `E` block written after a regex is the
 rule's finalizer. It runs after all required slots and their local hooks
 complete. An earlier explicit action return ends the rule at that point.
 
-This is focused Perl evidence. Wider backend and canonical verification remain
-separate. Existing Perl return-rewriting limitations can still alter quoted text
-containing `return`, and existing single/repeated handler result-scope defects
-remain tracked under SESSION-STARTUP-READING.14. The separate blind-call handoff
-repair is also open. Recipes and exact proof limits:
-`docs/knowledge/perl-and-per-regex-lifecycle-dispatch.md`.
+Focused Perl verification covers literal return values, nested subroutine
+returns, and authored variables that share the rule label. Public blind AND
+generation uses the authored child calls and rule lifecycle. Wider backend and
+canonical verification remain under `SESSION-STARTUP-READING.14`. The proof
+commands are in `docs/knowledge/perl-and-per-regex-lifecycle-dispatch.md` and
+`docs/knowledge/perl-and-icode-literal-and-state-corruption.md`.
 
 ## `IT { ... }`, `EX { ... }`, and `E { ... }`: iteration and finalization hooks
 

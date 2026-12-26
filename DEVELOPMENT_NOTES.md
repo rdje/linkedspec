@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Separate Perl action results from authored rule-name bindings
+
+When a preamble already declares the rule-name scalar, capture uses a
+private slot. A filled slot holds the returned value, including null.
+Effects-only actions keep the rule-variable fallback, and each repeated
+iteration gets its own capture slot.
+
 ## 2026-12-26 — Derive blind AND source from the current rule
 
 `SpecEntry` used package regex and I-block values when assembling a blind

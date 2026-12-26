@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `3e11891d6c61b04e6681f52e4ac97570914d2666` — clean activation for SESSION-STARTUP-READING.10.1.
-- latest_completed_leaf: `SESSION-STARTUP-READING.10.1`, subject `SESSION-STARTUP-READING.10.1: isolate blind AND generation from package state`.
-- active_work_unit: `SESSION-STARTUP-READING.14.2` Perl result isolation from authored rule-name variables.
+- activation_commit: `131ee3e065be85a48ab0086c8f4bb281109efef0` — clean activation for SESSION-STARTUP-READING.14.2.1.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.1`, subject `SESSION-STARTUP-READING.14.2.1: preserve authored Perl rule-name bindings`.
+- active_work_unit: `SESSION-STARTUP-READING.14.1` literal-safe return capture for the explicit low-level blind AND match section.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Apply the focused authored rule-name capture repair prepared in `.linkedspec-data/scratch/perl-action-binding-transfer.fIDnhi1p/staged.patch` and run the primary-checkout commit checks.
+- next_action: Apply the verified explicit blind AND return-capture repair prepared in `.linkedspec-data/scratch/perl-explicit-blind-transfer.Em9I0kDC/staged.patch` and run the primary-checkout commit checks.
 - in_flight_uncommitted: none.
 - publication: Verified `origin/main` at `8c405575f` after canonical CI. Hosted push run `52012666243` is in progress under `HOSTED-CI.2.2.4`. Normal cadence is 500 commits ahead of origin/main with a 1.5 GB early trigger.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

@@ -9,7 +9,7 @@ docs/linkedspec-book/src/architecture/owner-tree.md	TYPE-REFERENCE-BOOK.1.2.20.1
 docs/linkedspec-book/src/architecture/structured-format-program.md	LUA-STARTUP-READING.2.3.2	58e99fb163e1fb340ee20ce780f9e7d9c4b44519ed3cd82999de5f419fbb29fb
 docs/linkedspec-book/src/compiler/compiled-state-model.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2665d8ae4968dd6fc81fc649b15240adbaf73793bde555f35a65b723bb508312
 docs/linkedspec-book/src/compiler/diagnostics.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c056208de474cdaf6a385f14eb36421068f0bd9c970f7ef1f071a890159f4c24
-docs/linkedspec-book/src/compiler/generated-handlers-and-dispatch.md	SESSION-STARTUP-READING.10.1	5b30585c936beeaf154ddef189648e1e560b4af4ccf9ade2594b1e29e6ba29b8
+docs/linkedspec-book/src/compiler/generated-handlers-and-dispatch.md	SESSION-STARTUP-READING.14.2.1	94317ccc5835f6201e7f85f9c7d3592819f04d0e2aa0fff5a6728e1acf02c442
 docs/linkedspec-book/src/compiler/pipeline-overview.md	SESSION-STARTUP-READING.41.5	d01a3ddd80ae3924f7554da19abaff60239fed858aafbe506e31da3aa20631c6
 docs/linkedspec-book/src/compiler/staged-ast-enrichment.md	SESSION-STARTUP-READING.44.1	d04f7ece61e9a6b161a3e02c8ba3facc42712d76d350ee5af174e1cf91cb4fff
 docs/linkedspec-book/src/development/codegen-inspector.md	SESSION-STARTUP-READING.55.3.2	10cead04c345aaecb8a831eec17c26785e99d63c42178a62856246368479a95d
@@ -17,7 +17,7 @@ docs/linkedspec-book/src/development/documentation-workflow.md	REPO-HYGIENE.45	b
 docs/linkedspec-book/src/development/local-ci-and-regression.md	HOSTED-CI.2.2.3	47b2d3419c68d19253dbf521c57f67a17ceab74621c23a292e053b75afa829e4
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
 docs/linkedspec-book/src/development/regression-fixtures.md	SESSION-STARTUP-READING.26.4	a274b537b1576e6c501442c1d8b62b341ffd906f3acedb6ef9c82818cab829dd
-docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	SESSION-STARTUP-READING.58.3	fa6fb7fc8198bb923aad535ca819b83b6d4741dee0d8e98b3aa6f69013007c2e
+docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	SESSION-STARTUP-READING.14.2.1	f2801177d55955995cf3b5a88316cf6bfff9733c0cc6a331c082a5e47a8b5b21
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	SESSION-STARTUP-READING.59.4	8819473d42c32d07d6b3bd296ed8eac58be90a5790dfe8c1ce668e891521c6a5
 docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	JULIA-STARTUP-READING.2.16.11.3.1	6c52e3da3f1f58a419cce966c5c8b32ad48353806a220f29954d6c1636686c19
