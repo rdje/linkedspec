@@ -69,7 +69,7 @@ the independent testing campaign.
 
 - ID: `HOSTED-CI.2.2`
   Status: `active`
-  Children: `.2.2.1`, `.2.2.2`
+  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`
   Goal: Fast-forward `main` with Actions enabled and verify the resulting hosted push run through completion.
   Acceptance: Observe `event: push` for the exact published SHA, branch, and workflow. Record the conclusion,
     runner evidence, and GitHub completion semantics.
@@ -104,12 +104,25 @@ the independent testing campaign.
   - [x] **LOCKSTEP** — The task, Knowledge Map fact, and rendered mdBook describe the same fixture boundary.
 
 - ID: `HOSTED-CI.2.2.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `a3ce9174252c918a8f35f39c692fc8e8e67d11f2`.
   Goal: Publish the fixture repair and watch the resulting `main` push workflow through completion.
   Runner evidence: Manual run `51862070691` first completed with failure after GitHub declined to assign
     a macOS arm64 runner and reported capacity constraints. The retry mounted its checkout volume,
     completed checkout, and provisioned Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT. It reported failure
     at the Knowledge Map, routing, and claim checks. Those failures inform `.2.2.1`.
+  Push evidence: [Run 51898180251](https://github.com/rdje/linkedspec/actions/runs/51898180251) reports `push`, `main`, and `300a954d31b894cce774d931f16273c5d10246a6`. The macOS arm64 job mounted the checkout volume, fetched full history, installed the six runtimes, completed RGX bootstrap, and passed the doctrine and task-index checks. The workflow completed with `failure` at the canonical task-narrative fixture. GitHub documents `workflow_run.completed` for every conclusion. An external subscriber's delivery remains unverified.
+  Verification tier: `focused`
+  Focused checks: Remote SHA, push-run and job metadata, exact step log, and rendered mdBook.
+  Canonical trigger: Next clean push.
+  Claim verification: none: Exact GitHub metadata and failure evidence.
+  Commit: `HOSTED-CI.2.2.2: record the first completed main push run`.
+
+- ID: `HOSTED-CI.2.2.3`
+  Status: `pending`
+  Goal: Make both task-narrative controls allocate their fixture workspace in the managed run on a fresh checkout.
+  Issue: Run `51898180251` reaches `controls()` in `tools/test_task_narrative.py`. `tempfile.TemporaryDirectory` fails because `.linkedspec-data/normal-hook-restoration` is absent. `epoch_controls()` uses the same legacy parent. Local CI had preexisting output at that path.
+  Acceptance: Exercise the original failure through the Python wrapper with the legacy parent absent. Run both controls in managed same-volume scratch and preserve the historical source identity used by replay. Recheck the shared gate and observe a new hosted completion after the next verified push.
 
 - ID: `HOSTED-CI.3`
   Status: `pending`
@@ -125,8 +138,9 @@ the independent testing campaign.
 
 `HOSTED-CI.2.1` records repository activation and acceptance of the initial
 manual run. `HOSTED-CI.2.2.1` repairs the clean-checkout and hosted-input
-failures. `HOSTED-CI.2.2.2` owns the next `main` push through its hosted
-completion. The retry verified the checkout mount and dependency setup.
+failures. `HOSTED-CI.2.2.2` verifies the `main` push through its completed failure.
+`HOSTED-CI.2.2.3` owns repair of the task-narrative scratch dependency.
+The push run verified the checkout mount, full Git history, and dependency setup.
 Full Git history is required by claims and historical replay. Check backing
 storage in the hosted setup log. `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` owns the
 remaining review of tracked checkpoint artifacts.

@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Locate the fresh runner's task-narrative failure
+
+Actions run `51898180251` was triggered by the push of `300a954d3` to `main`.
+It passed full checkout, runtime setup, the E4 doctrine pass and the task-index
+fixture. The task-narrative fixture then passed its initial source checks and
+raised `FileNotFoundError` when opening a temporary directory under a legacy
+parent. The same parent occurs in both controls. HOSTED-CI.2.2.3 owns routing
+those fixtures to the managed run and preserving their historical source.
+
 ## 2026-12-26 — Retire the isolated RGX test checkout
 
 The standalone replay had already verified the published RGX fix. The replay

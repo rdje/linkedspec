@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `5b46f5bd1b987e51d39eb52c8ecceb0fc96bc41b` — clean activation for REPO-HYGIENE.45.
-- latest_completed_leaf: `REPO-HYGIENE.45`, subject `REPO-HYGIENE.45: remove the completed RGX replay checkout`.
-- active_work_unit: `REPO-HYGIENE.45` authorized replay checkout disposal.
+- activation_commit: `a3ce9174252c918a8f35f39c692fc8e8e67d11f2` — clean activation for HOSTED-CI.2.2.2.
+- latest_completed_leaf: `HOSTED-CI.2.2.2`, subject `HOSTED-CI.2.2.2: record the first completed main push run`.
+- active_work_unit: `HOSTED-CI.2.2.2` completion observation.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Inspect the shared-gate failure of completed `main` push run `51898180251` for `300a954d3` under `HOSTED-CI.2.2.2`, then repair Dot's escape-parity report in `SUPPORTING-SOURCE-READING.2.4`.
+- next_action: Repair the missing task-narrative fixture scratch in `HOSTED-CI.2.2.3`, then address Dot's escape-parity report in `SUPPORTING-SOURCE-READING.2.4`. Actions push run `51898180251` completed with the recorded failure.
 - in_flight_uncommitted: none.
 - publication: Verified fast-forward to `300a954d31b894cce774d931f16273c5d10246a6` after local CI and the clean fixture. Normal cadence is 500 commits ahead of origin/main. The 1.5 GB early trigger applies. Preserve existing Git history.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.

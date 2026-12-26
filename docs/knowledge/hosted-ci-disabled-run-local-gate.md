@@ -7,6 +7,7 @@ answers:
   - "why is .github/workflows/ci.yml guarded off (workflow_dispatch / if false)"
   - "what does green CI mean here"
   - "where does the memory-arch and knowledge-map check run"
+  - "why did the first LinkedSpec main push run fail"
 date: 2026-12-26
 status: current
 tags: [ci, environment]
@@ -35,3 +36,9 @@ The hosted run records a GitHub conclusion and emits `workflow_run` `completed`.
 See `docs/decisions/0148-hosted-ci-shared-gate.md` and the mdBook chapter
 `docs/linkedspec-book/src/development/local-ci-and-regression.md` for the current
 policy. ADR `0004` records the previous disabled configuration.
+
+[Run 51898180251](https://github.com/rdje/linkedspec/actions/runs/51898180251)
+matched the `main` push at `300a954d3`. Full checkout, toolchain preparation,
+the doctrine pass, and the task-index fixture succeeded. The task-narrative
+fixture then failed because it opened a temporary directory under the absent
+legacy `normal-hook-restoration` path. `HOSTED-CI.2.2.3` owns that repair.

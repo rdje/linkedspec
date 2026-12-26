@@ -1220,6 +1220,12 @@ The `ci` workflow runs on pushes to `main`, pull requests, and manual dispatch. 
 
 GitHub also requires Actions to be enabled under **Settings → Actions → General** for the repository. If a push has no run, check that setting and confirm the workflow is active. A push made while repository Actions is disabled needs a later push to exercise the restored `push` trigger. A manual run can test the existing commit after activation. [GitHub repository Actions permissions](https://docs.github.com/en/rest/actions/permissions#get-github-actions-permissions-for-a-repository)
 
+The verified `main` push of `300a954d3` started `ci` automatically. The job
+mounted the checkout volume, prepared the runtimes, and passed the doctrine and
+task-index checks. The job completed with a failure when the task-narrative
+fixture tried to create a temporary directory under an absent legacy parent.
+The run page identifies that failure in the shared CI step. [Example push run](https://github.com/rdje/linkedspec/actions/runs/51898180251)
+
 The hosted job uses an arm64 macOS runner. Its disposable checkout volume gives the shared process-locality test a separate filesystem from the runner's temporary directories. The setup step prepares Perl, Rust, Dart, Julia, PUC Lua 5.4.8, LuaJIT, native dependencies, and the locked package inputs. It fetches complete Git history for claim verification, task indexes, and historical replay. The Knowledge Map checker uses explicit paths under managed temporary storage on macOS and other supported systems.
 
 For external testing, subscribe to GitHub's `workflow_run` event and accept the `completed` action. For example, to start work on the exact revision from a push, select `workflow_run.event == "push"` and `workflow_run.head_branch == "main"` for the `ci` workflow, then test `workflow_run.head_sha`. Dispatch on the completed action for every conclusion, including `success` and `failure`. GitHub reports the conclusion separately. External delivery requires a subscription. [GitHub webhook event and payload](https://docs.github.com/en/webhooks/webhook-events-and-payloads#workflow_run)

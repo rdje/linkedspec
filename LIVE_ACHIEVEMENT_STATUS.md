@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Investigate the shared CI step failure in the completed GitHub Actions run triggered by the verified push.
+Repair the task-narrative fixture's scratch allocation on a fresh checkout.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.45 removed the director-authorized standalone RGX replay checkout and verified the registered pin.
+HOSTED-CI.2.2.2 verified the automatic `main` push run through completion and located the shared-gate failure.
 
 ## Next Action
 
-Inspect the shared CI step failure from run `51898180251`, then repair the Perl string-literal parity defect.
+Run the task-narrative controls in managed scratch under HOSTED-CI.2.2.3, then repair Perl string-literal parity.
 
 ## Recent Completions
 
+- HOSTED-CI.2.2.2 — The exact main push reached the shared gate and completed with the diagnosed fixture failure.
 - REPO-HYGIENE.45 — Authorized standalone RGX replay checkout removed and the registered revision verified.
 - REPO-HYGIENE.44 — Idle Rust builds, exact copies, complete replay fixtures and superseded logs reclaimed.
 - HOSTED-CI.2.2.1 — Clean hosted CI inputs and managed Knowledge Map scratch repaired.
@@ -29,7 +30,6 @@ Inspect the shared CI step failure from run `51898180251`, then repair the Perl 
 - SESSION-STARTUP-READING.60.2.1 — Rust array slice, take and drop examples pass focused carrier checks.
 - SESSION-STARTUP-READING.59.6 — The reviewed Rust and Dart images pass historical replay.
 - SESSION-STARTUP-READING.59.5 — Rust and Dart substitution flag regressions pass focused checks.
-- SESSION-STARTUP-READING.59.4 — The examples, book and historical source replay pass.
 
 ## History
 

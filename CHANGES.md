@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-26 — Observe the hosted main push through completion
+
+HOSTED-CI.2.2.2 verifies the automatic `main` run through completion. The
+shared gate reached the task-narrative fixture and detected a missing
+scratch parent. HOSTED-CI.2.2.3 owns the repair.
+
 ## 2026-12-26 — Remove the completed RGX replay checkout
 
 REPO-HYGIENE.45 removes the director-authorized disposable RGX replay checkout.
