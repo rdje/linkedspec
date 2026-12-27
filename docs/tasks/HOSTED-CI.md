@@ -69,7 +69,7 @@ the independent testing campaign.
 
 - ID: `HOSTED-CI.2.2`
   Status: `active`
-  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`, `.2.2.5`, `.2.2.6`
+  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`, `.2.2.5`, `.2.2.6`, `.2.2.7`
   Goal: Fast-forward `main` with Actions enabled and verify the resulting hosted push run through completion.
   Acceptance: Observe `event: push` for the exact published SHA, branch, and workflow. Record the conclusion,
     runner evidence, and GitHub completion semantics.
@@ -177,11 +177,25 @@ the independent testing campaign.
   - [x] **LOCKSTEP** — The hosted CI knowledge card explains both defaults and points to the shared replay command.
 
 - ID: `HOSTED-CI.2.2.6`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `3f567b6825fb61e2051595f41ee853852e3c412a`.
   Goal: Publish the selector gzip repair and observe the exact hosted run through completion.
   Dependencies: `.2.2.5` supplies the exact canonical receipt for the resulting revision.
   Acceptance: Push with an exact committed-HEAD receipt, check that the push SHA matches the hosted workflow, and record its terminal result and selector replay outcome.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Match the published Git SHA and canonical receipt to the GitHub push event, attempts and terminal job. Inspect the executed log through the first failing command and reproduce the Rust carrier under lockfile-only Cargo cache conditions.
+  Canonical trigger: Repair the carrier failure in `.2.2.7` and run the canonical gate before the next push.
+  Claim verification: none: Exact workflow and job identity, conclusion, command order and reproduced exit status.
+  Verification: Local canonical CI passed at `5c9dc0f0a954887e2bbc29deb22aa0ba414fe678`. Hosted run `52133155860` matches the push to `main`. GitHub assigned no macOS arm64 runner on attempt 1. Attempt 2 passed selector archive replay and the staged diagnostic byte controls, then failed with exit 101 in `tools/probe_staged_diagnostic_carriers.sh`. The failing child stderr was captured only on the runner. [Attempt 2 job](https://github.com/rdje/linkedspec/actions/runs/52133155860/job/161212357390)
+  Reproduction: Run the shipped Rust carrier with a Cargo cache restricted to registry archives from `rust/Cargo.lock`. The fresh emitted workspace fails offline because its unlocked resolver excludes the yanked locked version of `pin-project-lite`. Seed that workspace from `rust/Cargo.lock` and compare every JSON observation with a warm-cache run. The same example then succeeds and both runs agree.
+  Commit: `HOSTED-CI.2.2.6: record hosted diagnostic carrier failure`.
+
+- ID: `HOSTED-CI.2.2.7`
+  Status: `pending`
+  Priority: Blocks corrective hosted publication of the current fixes.
+  Goal: Run all required offline Rust generated-carrier workspaces with the repository's fetched dependencies and surface carrier failures in the hosted log.
+  Issue: `.2.2.6` reproduces the first carrier's exit 101 with only locked registry archives cached. The child has a new manifest and no lockfile. Several later required probes use the same offline child route. The carrier driver saves stderr locally without reporting it on failure.
+  Acceptance: Seed each affected required child workspace from the repository lockfile. Keep child builds offline, verify emitted observations against the warm-cache route and preserve original failure codes with bounded stderr in the parent log. Run exact canonical CI and observe the next hosted attempt through completion.
 
 - ID: `HOSTED-CI.3`
   Status: `pending`
@@ -200,8 +214,9 @@ manual run. `HOSTED-CI.2.2.1` repairs the clean-checkout and hosted-input
 failures. `HOSTED-CI.2.2.2` verifies the `main` push through its completed failure.
 `HOSTED-CI.2.2.3` repairs the task-narrative scratch dependency. `.2.2.4`
 confirms those controls pass on the hosted push and records the later selector
-failure. `.2.2.5` repairs exact gzip replay. `.2.2.6` owns corrective publication
-and the next hosted outcome.
+failure. `.2.2.5` repairs exact gzip replay. `.2.2.6` records that the next
+hosted run passed selector replay and failed in staged diagnostic carriers.
+`.2.2.7` owns offline carrier resolution and failure reporting.
 The push run verified the checkout mount, full Git history, and dependency setup.
 Full Git history is required by claims and historical replay. Check backing
 storage in the hosted setup log. `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` owns the

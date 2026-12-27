@@ -13,10 +13,12 @@ answers:
   - "why did local CI reject the Perl entry compiler successor in the selector repair batch"
   - "how does historical objective replay admit the Rust quoted-string repair"
   - "why did the Perl REP_ACODE collection seam check reject the result storage repair"
+  - "why did hosted staged diagnostic carriers fail with exit 101 after selector replay"
+  - "why can a new offline Rust carrier workspace fail with a locked Cargo cache"
 date: 2026-12-27
 status: current
 tags: [ci, environment]
-evidence: "HOSTED-CI.1 and ADR 0148 restore push to main, pull request, and dispatch. HOSTED-CI.2.1 verified the Actions setting and manual run acceptance. HOSTED-CI.2.2.4 records the hosted selector failure. HOSTED-CI.2.2.5 verifies exact gzip replay."
+evidence: "HOSTED-CI.1 and ADR 0148 restore push to main, pull request, and dispatch. HOSTED-CI.2.1 verified the Actions setting. HOSTED-CI.2.2.5 verifies exact gzip replay. HOSTED-CI.2.2.6 records hosted selector success and reproduces the later Rust carrier failure."
 reverify:
   - "gh api repos/rdje/linkedspec/actions/permissions --jq .enabled"
   - "gh run list --workflow ci.yml --branch main --event push"
@@ -24,6 +26,7 @@ reverify:
   - "bash tools/run_python_project_data.sh docs/checkpoints/document-pressure-restoration/review.py"
   - "bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py"
   - "bash tools/run_python_project_data.sh tools/check_repeated_action_result_contract.py"
+  - "gh api repos/rdje/linkedspec/actions/runs/52133155860/attempts/2"
 ---
 
 The canonical command is `bash tools/run_ci_local.sh`. GitHub Actions runs it on
@@ -63,7 +66,18 @@ defaults to compression level 6.
 `compact_selector_population.reconstruct` uses `gzip.GzipFile` with level 9,
 zero time and an empty filename. The writer emits OS byte 255, and replay checks
 each binary reference and the original archive length and SHA-256.
-`HOSTED-CI.2.2.6` owns the hosted recheck after publication.
+`HOSTED-CI.2.2.6` records the hosted recheck at `5c9dc0f0a`. Attempt 1 had no
+macOS arm64 runner. Attempt 2 passed selector replay and the staged diagnostic
+byte checks before the carrier command exited 101. The job log includes the
+exit code, while the child's stderr stayed in runner-local storage.
+[Hosted job](https://github.com/rdje/linkedspec/actions/runs/52133155860/job/161212357390)
+
+A local Cargo cache restricted to the same locked registry archives reproduced
+exit 101 through the ordinary Rust carrier example. The example creates an
+offline workspace for emitted code. Its resolver excludes the cached yanked
+`pin-project-lite` version in the absence of a lockfile. Seeding its lockfile
+from `rust/Cargo.lock` restores the exact warm-cache observations.
+`HOSTED-CI.2.2.7` owns the repair and a further hosted run.
 
 The local reference-scope test runs before that selector checkpoint.
 `perl_entry_compiler_predecessor` verifies the parent relationships and exact

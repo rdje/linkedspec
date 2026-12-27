@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Record the hosted selector replay result and diagnose the later staged diagnostic carrier failure.
+Repair offline dependency resolution in required Rust generated-carrier probes.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.22 preserves pinned rule names through the shared function shell and the Julia file loader.
+HOSTED-CI.2.2.6 records exact hosted selector replay success and the later staged diagnostic carrier failure.
 
 ## Next Action
 
-HOSTED-CI.2.2.6 records attempt 2, which passed selector replay and failed in a later carrier probe. SESSION-STARTUP-READING.14.2.3.9 owns Perl header admission.
+HOSTED-CI.2.2.7 seeds emitted workspaces and reports carrier failures. SESSION-STARTUP-READING.14.2.3.9 owns Perl header admission.
 
 ## Recent Completions
 
+- HOSTED-CI.2.2.6 — Hosted selector replay passes. The later offline Rust carrier failure has a local reproduction.
 - SUPPORTING-SOURCE-READING.2.22 — The Julia staged file loader accepts pinned Unicode rule headers and preserves function extraction.
 - SESSION-STARTUP-READING.14.2.3.8 — Blind edges, bare blind edges and `call(...)` preserve exact child keys.
 - SESSION-STARTUP-READING.14.2.3.7 — Blind-call handlers preserve exact parent labels and use private result storage.
@@ -29,7 +30,6 @@ HOSTED-CI.2.2.6 records attempt 2, which passed selector replay and failed in a 
 - SESSION-STARTUP-READING.14.2.3.1 — Default and single structural AND preserve exact public labels and legal private storage.
 - SESSION-STARTUP-READING.14.2.2 — Fresh Perl loads emitted UTF-8 bytes and retains metadata, result and cursor.
 - SESSION-STARTUP-READING.14.1.2 — The explicit Perl blind AND match section preserves its payload, capture and child result.
-- SESSION-STARTUP-READING.14.2.1 — Perl AND and repetition preserve authored variables during native and emitted capture.
 
 ## History
 
