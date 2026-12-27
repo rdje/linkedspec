@@ -28,6 +28,7 @@ answers:
   - "why does standalone generated Perl source declare UTF-8 for Unicode labels"
   - "how does Perl compile digit-leading or combining-mark-leading rule labels"
   - "why does the single underscore rule label use private Perl storage"
+  - "how do Perl blind-call handlers preserve host-incompatible parent labels"
 date: 2026-09-08
 status: current
 tags: [grammar, unicode, rule-labels, rust, dart, julia, lua, generated-data, validation, portability]
@@ -76,8 +77,12 @@ and `@_`. Native and standalone Default, AND, and repeated-choice cases
 preserve `_` as the exact rule label; the neighboring label `__` also works.
 `.14.2.3.6` uses the private storage name in repeated AND action collection
 and forwards it to the inner AND coderef. The exact rule label still owns the
-match slots. The parent leaf owns blind and the remaining handler and
-reference forms.
+match slots. `.14.2.3.7` chooses that name after lowering the authored blocks,
+then binds the compiler-owned blind child assignment and its `retv` copy to
+the same storage used by AND, single choice and repeated blind handlers.
+The emitted bridge prefix defines the rewrite boundary before authored
+post-call code. The exact parent label stays in descriptor and trace keys.
+The parent leaf owns the remaining handler and reference forms.
 Reverify with
 `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t`.
 

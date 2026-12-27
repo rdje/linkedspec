@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `5c9dc0f0a954887e2bbc29deb22aa0ba414fe678` — clean activation for REPO-HYGIENE.46.
-- latest_completed_leaf: `REPO-HYGIENE.46`, subject `REPO-HYGIENE.46: record verified idle artifact cleanup`.
-- active_work_unit: `HOSTED-CI.2.2.6` corrective publication and hosted outcome.
+- activation_commit: `795af446bf8286cbf0bbb94829d233f3138a5dc5` — clean activation for SESSION-STARTUP-READING.14.2.3.7.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.3.7`, subject `SESSION-STARTUP-READING.14.2.3.7: preserve Perl blind-call parent labels`.
+- active_work_unit: `SESSION-STARTUP-READING.14.2.3.8` exact blind child rule keys.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Observe hosted run `52133155860` for `5c9dc0f0a` and record its terminal result and selector replay outcome.
+- next_action: Repair the generated Perl blind child key for `009`, digit-leading and combining-mark-leading target labels.
 - in_flight_uncommitted: None in main.
-- publication: `origin/main` is `5c9dc0f0a` with local CI green. `HOSTED-CI.2.2.6` owns hosted run `52133155860`. Cadence is 500 commits or 1.5 GB.
+- publication: `origin/main` is `5c9dc0f0a` with local CI green. `HOSTED-CI.2.2.6` owns terminal observation of run `52133155860`, whose retry entered the shared gate. Cadence is 500 commits or 1.5 GB.
 - audit_intake: Dot’s `8c40557` v3 BUG-002 fixtures pass with repaired Rust. Focused native, reconstructed, generated-plan and fresh emitted checks pass.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

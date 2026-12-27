@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Verify the selector replay repair in hosted CI.
+Repair exact rule labels in generated Perl blind-call handlers. Hosted CI continues for the selector replay repair.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.46 verifies recovery and reclaims idle build and replay outputs.
+SESSION-STARTUP-READING.14.2.3.7 preserves the parent label and private blind-call storage across native and emitted Perl.
 
 ## Next Action
 
-Observe hosted CI for the published `5c9dc0f0a` revision under HOSTED-CI.2.2.6.
+SESSION-STARTUP-READING.14.2.3.8 repairs exact blind child keys. HOSTED-CI.2.2.6 owns the published run through completion.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.2.3.7 — Blind-call handlers preserve exact parent labels and use private result storage.
 - REPO-HYGIENE.46 — Verified idle artifacts and a recoverable duplicate checkout were removed.
 - HOSTED-CI.2.2.5 — Explicit gzip parameters reproduce the archived selector bytes.
 - HOSTED-CI.2.2.4 — The hosted task-narrative repair passes. The selector archive replay failure has a reproduction.
@@ -29,7 +30,6 @@ Observe hosted CI for the published `5c9dc0f0a` revision under HOSTED-CI.2.2.6.
 - SESSION-STARTUP-READING.14.2.1 — Perl AND and repetition preserve authored variables during native and emitted capture.
 - SESSION-STARTUP-READING.10.1 — Seeded and unseeded blind AND compilation produce the same Perl source and results.
 - SESSION-STARTUP-READING.14.1.1 — Literal results, regex behavior and callable returns agree across native and independently loaded Perl.
-- SESSION-STARTUP-READING.14.3 — Native and independently loaded Perl handlers preserve seeded package scalars.
 
 ## History
 

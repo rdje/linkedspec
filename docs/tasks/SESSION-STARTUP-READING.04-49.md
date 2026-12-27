@@ -288,7 +288,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.14.2.3`
   Status: `pending`
   Goal: Represent valid rule labels that Perl cannot use as lexical variable names.
-  Children: `.14.2.3.1`, `.14.2.3.2`, `.14.2.3.3`, `.14.2.3.4`, `.14.2.3.5`, `.14.2.3.6`
+  Children: `.14.2.3.1`, `.14.2.3.2`, `.14.2.3.3`, `.14.2.3.4`, `.14.2.3.5`, `.14.2.3.6`, `.14.2.3.7`, `.14.2.3.8`
   Acceptance: Preserve exact ADR0051 labels and references while assigning legal internal Perl symbols. Cover decimal and combining-mark starts, label identity, mode handlers, native and standalone generated execution. Split the name and descriptor migrations into owned slices before broad implementation.
   Verification: `pending` — Before `.14.2.3.1`, `LinkedSpec::Get` failed selected Default and AND compilation at the generated declaration for `9Top`, `9` or the leading combining mark. The remaining handler and reference families still need verification.
   Commit: `pending`
@@ -423,6 +423,37 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — Native and independently loaded cases preserve each action result, null groups, exact metadata labels, and authored overlapping variable names.
   - [x] **NO REGRESSION** — Lifecycle, repetition and rule-local cursor suites cover the directly affected behavior.
   - [x] **LOCKSTEP** — Update the mdBook and Unicode rule-label fact card. The parent owns blind and other remaining handler cases.
+
+- ID: `SESSION-STARTUP-READING.14.2.3.7`
+  Status: `done`
+  Activation commit: `795af446bf8286cbf0bbb94829d233f3138a5dc5`.
+  Goal: Preserve exact parent rule labels through generated Perl blind-call storage.
+  Dependencies: `.14.2.3.1` and `.14.2.3.5` select collision-free private names, and `.14.2.3.6` carries them through repeated AND action handlers.
+  Acceptance: Exercise ordered AND, single choice, repeated AND and repeated-choice blind calls with digit, single underscore and combining-mark parent labels in native and standalone emitted Perl. Preserve implicit child collection, authored post-call returns and exact metadata. Preserve cursor, miss handling and authored variable names.
+  Verification tier: `focused`
+  Focused checks: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/perl_blind_scalar_declarations.t t/blind_child_retv.t t/repeated_blind_falsey_group.t t/repeated_blind_parent_acceptance.t t/generated_source_contract.t`; `bash tools/run_mdbook_local.sh`; `bin/linkedspec` match and miss using the worked `_` entry.
+  Canonical trigger: Next clean publication boundary. This repairs generated Perl handlers for existing rule labels.
+  Claim verification: none: Exact expected result, cursor and label assertions through native and generated execution.
+  Verification: On the predecessor, native `LinkedSpec::Get` reports `rule_handler_compile` at generated blind-scalar, collector and bridge uses of labels such as `9Top`, `_`, and a leading U+0308. The ASCII controls pass. Native and fresh emitted checks preserve the exact parent label, implicit scalar/as-array results, authored names and post-call `retv`. Repeated minimum failure returns null at the consumed cursor.
+  Confirmatory check: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/phase0_regression.t` runs independently of the focused blind-call verification.
+  Commit: `SESSION-STARTUP-READING.14.2.3.7: preserve Perl blind-call parent labels`.
+
+  Acceptance Checklist (.14.2.3.7):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` and standalone emission reject the supported parent labels before the repair.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Get's generated handler diagnostic points to lexical declarations, blind assignment and collection references formed from the label.
+  - [x] **FIX** — Use the private storage name for the compiler-owned bridge and each blind-family emitter. Keep the authored code and exact entry metadata.
+  - [x] **ADDRESSED (verified)** — Native and independently loaded handlers preserve match, miss, cursor and label identity.
+  - [x] **NO REGRESSION** — ASCII controls and the existing blind-call and emitted-parser contracts pass.
+  - [x] **LOCKSTEP** — Update the mdBook, Knowledge Map fact and roadmap. Child-key addressing has its own next leaf.
+
+- ID: `SESSION-STARTUP-READING.14.2.3.8`
+  Status: `pending`
+  Goal: Address valid child labels exactly in generated Perl blind-call dispatch.
+  Dependencies: `.14.2.3.7` preserves blind parent storage and `.14.2.3.3` preserves exact dependency-slot keys.
+  Acceptance: Exercise blind and normalized bare targets with digit-only, digit-leading and combining-mark-leading labels in native and standalone generated Perl. Distinguish `009` from `9` and preserve match, miss, cursor, and logical source metadata. Keep call and dependency routes outside the demonstrated fault with their owners.
+  Verification: Pending. An ASCII blind parent reaches `rule_handler_compile` when targeting `009`, `9Child`, or a label beginning with U+0308. Native `LinkedSpec::Get` reports an illegal octal digit, a bareword syntax error and an unrecognized character in the generated descriptor lookup, respectively. Targets `9` and `_` compile and execute on the otherwise identical grammar.
+  Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.14.3`
   Status: `done`

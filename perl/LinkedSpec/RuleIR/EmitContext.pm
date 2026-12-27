@@ -17,6 +17,7 @@ BEGIN {
 
 use B ();
 use LinkedSpec::OwnerDispatch ();
+use LinkedSpec::PerlRuleLabel ();
 
 use constant {
  DUMP_LOW => 100,
@@ -1714,12 +1715,14 @@ sub _rewrite_bcode_entries {
 
  my @BCALLs;
  my %BCODEs;
+ my %compiled_bridges;
  my $source_index = 0;
  foreach my $bcode_entry (@$bcode_entries) {
+  my $call = $bcode_entry->{call};
   # Only the BCODE caller separates the exact Core-owned bridge. An authored
   # matching assignment after it remains part of the diagnostic action source.
   my $action_source = $bcode_entry->{code};
-  my $bridge = '$'.$label.' = call('.$bcode_entry->{call}.')';
+  my $bridge = '$'.$label.' = call('.$call.')';
   my $has_compiler_bridge = 0;
   if ($action_source eq $bridge) {
    $action_source = '';
@@ -1729,26 +1732,28 @@ sub _rewrite_bcode_entries {
    $has_compiler_bridge = 1;
   }
   my ($rewritten_bcode, $diag) = _rewrite_action_code_with_diagnostics($label, $bcode_entry->{code}, $rewrite_rules,
-   {kind => 'bcode', index => $source_index++, target => $bcode_entry->{call}, source => $action_source},
+   {kind => 'bcode', index => $source_index++, target => $call, source => $action_source},
    $has_compiler_bridge ? 1 : 0);
   _accumulate_action_rewrite_diagnostics($rewrite_diag_acc, $diag);
+  my $compiled_bridge;
   if ($has_compiler_bridge) {
    # Keep authored lowering/diagnostics unchanged. Compile the exact Core-owned
    # bridge through the same owner, then bind retv at that emission boundary.
    # A changed compiler prefix must fail closed rather than place the binding
    # after authored code (which may already have returned).
-   my ($compiled_bridge) = _rewrite_action_code_with_diagnostics(
+   ($compiled_bridge) = _rewrite_action_code_with_diagnostics(
     $label, $bridge, $rewrite_rules, {kind => 'bcode_bridge', source => ''});
-   die "BCODE compiler bridge emission mismatch for '$label' -> '$bcode_entry->{call}'\n"
+   die "BCODE compiler bridge emission mismatch for '$label' -> '$call'\n"
     unless defined($compiled_bridge) && length($compiled_bridge)
      && index($rewritten_bcode, $compiled_bridge) == 0;
    substr($rewritten_bcode, length($compiled_bridge), 0) = '; $retv = $'.$label.';';
   }
-  push @BCALLs, $bcode_entry->{call};
-  $BCODEs{$bcode_entry->{call}} = $rewritten_bcode;
+  push @BCALLs, $call;
+  $BCODEs{$call} = $rewritten_bcode;
+  $compiled_bridges{$call} = $compiled_bridge;
  }
 
- return (\@BCALLs, \%BCODEs)
+ return (\@BCALLs, \%BCODEs, \%compiled_bridges)
 }
 
 sub _normalize_rule_lifecycle_code {
@@ -2740,7 +2745,7 @@ sub build_rule_ir_emit_context {
   $rewrite_diag_acc,
   $preserve_entry_result,
  );
- my ($bcalls, $bcodes) = _rewrite_bcode_entries(
+ my ($bcalls, $bcodes, $compiled_bridges) = _rewrite_bcode_entries(
   $label,
   $rule_ir->{bcode_entries},
   $rewrite_rules,
@@ -2819,8 +2824,25 @@ sub build_rule_ir_emit_context {
   if ref($__ls_current_nested_write_targets) eq 'HASH'
   && keys %$__ls_current_nested_write_targets;
 
+ my $storage_name = LinkedSpec::PerlRuleLabel::storage_name($label, $lowered_text, @$auto_var_decls);
+ if ($storage_name ne $label) {
+  my $assignment = '$'.$label.' = ';
+  for my $call (keys %$compiled_bridges) {
+   my $bridge = $compiled_bridges->{$call};
+   next unless defined $bridge;
+   my $prefix = $bridge.'; $retv = $'.$label.';';
+   die "BCODE compiler bridge storage mismatch for '$label' -> '$call'\n"
+    unless index($bridge, $assignment) == 0 && index($bcodes->{$call}, $prefix) == 0;
+   # The bridge is compiler-owned. Leave the lowered post-call block intact.
+   my $call_expr = substr($bridge, length($assignment));
+   substr($bcodes->{$call}, 0, length($prefix)) =
+    '$'.$storage_name.' = '.$call_expr.'; $retv = $'.$storage_name.';';
+  }
+ }
+
  my $emit_context = {
   label     => $label,
+  storage_name => $storage_name,
   node_type => $rule_ir->{node_type},
   REs       => $rule_ir->{REs},
   ACODEs    => $acodes,

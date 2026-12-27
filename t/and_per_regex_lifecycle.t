@@ -496,6 +496,63 @@ PERL
  }
 };
 
+subtest 'blind-call storage preserves exact parent labels' => sub {
+ my $child = <<'SPEC';
+Child:AND
+ /x/ -> Child[0] { return("child") }
+SPEC
+ my @modes = (
+  ['AND', 'x', ['child'], 1],
+  ['|', 'x', 'child', 1],
+  ['AND{2,2}', 'xx', [['child'],['child']], 2],
+  ['OR{2,2}', 'xx', ['child','child'], 2],
+  ['', 'xx', ['child','child'], 2],
+ );
+ my @cases;
+ for my $mode (@modes) {
+  my ($operator, $input, $expected, $cursor) = @$mode;
+  for my $label ('Top', '9Top', '_', "\x{0308}Top") {
+   push @cases, [$label, "$label\::$operator\n => Child\n$child", $input, $expected, $cursor];
+  }
+ }
+ push @cases, ['9Top', <<'SPEC' . $child, 'x', ['authored','kept','child'], 1];
+9Top::AND I { set(__ls_rule_storage, "authored"); set(__ls_rule_storage_1_collect, "kept") }
+ => Child { return([__ls_rule_storage,__ls_rule_storage_1_collect,retv]) }
+SPEC
+ push @cases, ['_', "_::AND{2,2}\n => Child\n$child", 'x', undef, 1];
+
+ for my $case (@cases) {
+  my ($label, $spec, $input_text, $expected, $cursor) = @$case;
+  my ($header) = split /\n/, $spec;
+  my $name = JSON::PP->new->ascii->allow_nonref->encode($header);
+  my (@warnings, %context);
+  local $SIG{__WARN__} = sub { push @warnings, @_ };
+  my $parser = LinkedSpec::Get(\$spec, runtime_ctx_ref => \%context, trace_level => -1);
+  if (ok(ref($parser) eq 'CODE', "$name native parser compiles")) {
+   my $input = $input_text;
+   is_deeply($parser->(\$input), $expected, "$name native result");
+   is(pos($input), $cursor, "$name native cursor");
+   is($context{last_error}, undef, "$name native context is clear");
+  }
+  my $emitted = eval { LinkedSpec::emit_generated_source(\$spec, trace_level => -1) };
+  next unless ok(defined($emitted) && length($emitted), "$name emits source");
+  is_deeply(\@warnings, [], "$name compiles and runs without warnings");
+  my $program = "package FreshBlindLabel;\n" . $emitted . "\npackage main;\n" . <<'PERL';
+use JSON::PP ();
+my ($input) = @ARGV;
+my $value = FreshBlindLabel::Execute(\$input);
+my $metadata = FreshBlindLabel::LinkedSpecGeneratedMetadata();
+print JSON::PP->new->ascii->encode([$value, pos($input), $metadata->{entry_rules}[0]{label}]);
+PERL
+  utf8::encode($program);
+  my ($status, $out, $err) = run_child($program, $^X, '-I'.$Bin.'/../perl', '-', $input_text);
+  is($status, 0, "$name emitted source executes in a fresh Perl process") or diag $err;
+  is($err, '', "$name fresh process has no diagnostics");
+  my $result = eval { JSON::PP->new->decode($out) };
+  is_deeply($result, [$expected, $cursor, $label], "$name emitted result, cursor and label");
+ }
+};
+
 subtest 'normal file CLI preserves collections and policy rejection' => sub {
  my $scratch="$Bin/../.linkedspec-data/scratch";make_path($scratch);
  my $fixtures=tempdir('and-per-regex-XXXXXX',DIR=>$scratch,CLEANUP=>1);

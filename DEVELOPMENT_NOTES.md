@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Give Perl blind calls private result storage
+
+Select the internal name after lowering and resolving authored variables.
+Bind the exact compiler-owned assignment prefix and its `retv` copy before
+the post-call block. Single and repeated handler collectors share that name.
+Preserve the authored parent label in descriptors and trace events.
+
 ## 2026-12-27 — Verify local artifact and checkout recovery
 
 The secondary Perl worktree's staged patch reconstructs its exact index

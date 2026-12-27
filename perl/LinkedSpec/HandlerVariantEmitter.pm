@@ -149,6 +149,8 @@ sub _build_and_bcode_sequence_body {
         bcodes_ref => $bcodes_ref,
         bcalls_ref => $bcalls_ref,
     };
+    $ir->{storage_name} = $args{storage_name}
+        if defined($args{storage_name}) && $args{storage_name} ne $args{label};
     # Optional fields for AND rules that also have a regex + per-regex I-block:
     # REs (for match expression) and and_icode (IMATCH bridge + return->assignment).
     $ir->{REs} = $args{REs} if ref($args{REs}) eq 'ARRAY' && @{$args{REs}};
@@ -245,7 +247,7 @@ sub _build_or_bcode_choice_body {
     my $bcalls_ref = $args{bcalls_ref};
     return undef unless ref($bcodes_ref) eq 'HASH' && keys %$bcodes_ref;
     return undef unless ref($bcalls_ref) eq 'ARRAY' && @$bcalls_ref;
-    return {
+    my $ir = {
         kind       => 'or_bcode',
         label      => $args{label},
         preamble   => $args{preamble} // '',
@@ -254,6 +256,9 @@ sub _build_or_bcode_choice_body {
         bcodes_ref => $bcodes_ref,
         bcalls_ref => $bcalls_ref,
     };
+    $ir->{storage_name} = $args{storage_name}
+        if defined($args{storage_name}) && $args{storage_name} ne $args{label};
+    return $ir;
 }
 
 #------------------------------------------------------------------------------
@@ -313,7 +318,7 @@ sub _build_rep_bcode_variant {
     my $bcalls_ref = $args{bcalls_ref};
     return undef unless ref($bcodes_ref) eq 'HASH' && keys %$bcodes_ref;
     return undef unless ref($bcalls_ref) eq 'ARRAY' && @$bcalls_ref;
-    return {
+    my $ir = {
         kind       => 'rep_bcode',
         label      => $args{label},
         preamble   => $args{preamble} // '',
@@ -325,6 +330,9 @@ sub _build_rep_bcode_variant {
         rep_min    => $min,
         rep_max    => $max,
     };
+    $ir->{storage_name} = $args{storage_name}
+        if defined($args{storage_name}) && $args{storage_name} ne $args{label};
+    return $ir;
 }
 
 #------------------------------------------------------------------------------
@@ -338,7 +346,7 @@ sub _build_rep_and_bcode_variant {
     my $bcalls_ref = $args{bcalls_ref};
     return undef unless ref($bcodes_ref) eq 'HASH' && keys %$bcodes_ref;
     return undef unless ref($bcalls_ref) eq 'ARRAY' && @$bcalls_ref;
-    return {
+    my $ir = {
         kind       => 'rep_and_bcode',
         label      => $args{label},
         preamble   => $args{preamble} // '',
@@ -350,6 +358,9 @@ sub _build_rep_and_bcode_variant {
         rep_min    => $min,
         rep_max    => $max,
     };
+    $ir->{storage_name} = $args{storage_name}
+        if defined($args{storage_name}) && $args{storage_name} ne $args{label};
+    return $ir;
 }
 
 #------------------------------------------------------------------------------
@@ -1099,11 +1110,12 @@ sub _emit_and_bcode_handler {
     my ($ir, $miss_statement) = @_;
     $miss_statement //= '';
     my $label      = $ir->{label};
+    my $storage    = $ir->{storage_name} // $label;
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
     my $lxcode     = $miss_statement . _recognition_miss_statement($label) . ($ir->{lxcode} || 'return undef');
-    my $lecode     = $ir->{lecode} || 'push @' . $label . '_collect, $' . $label;
-    my $ecode      = $ir->{ecode}  || 'return \@' . $label . '_collect';
+    my $lecode     = $ir->{lecode} || 'push @' . $storage . '_collect, $' . $storage;
+    my $ecode      = $ir->{ecode}  || 'return \@' . $storage . '_collect';
     my $bcodes     = _build_bcodes_dispatch_block(
         $ir->{bcalls_ref},
         $ir->{bcodes_ref},
@@ -1117,12 +1129,12 @@ sub _emit_and_bcode_handler {
         label => $label,
         handler_kind => $handler_kind,
         branch => 'bcode_child_result',
-        taken_expr => 'LinkedSpec::RecognitionTransactionRuntime::result_is_match($descr, $STRING, $' . $label . ')',
+        taken_expr => 'LinkedSpec::RecognitionTransactionRuntime::result_is_match($descr, $STRING, $' . $storage . ')',
         meta => [
             [ call => '$current_call' ],
             [ pos => 'pos($$STRING)' ],
         ],
-        details_expr => 'sub { "return_ref=" . (ref($' . $label . ') || "") }',
+        details_expr => 'sub { "return_ref=" . (ref($' . $storage . ') || "") }',
     );
 
     # When REs + and_icode are present (AND rule with per-regex I-block), emit
@@ -1169,7 +1181,7 @@ sub _emit_and_bcode_handler {
         # Per-regex I-block: apply return->assignment + IMATCH bridge + push
         my $and_icode = $ir->{and_icode};
         if (defined($and_icode) && length($and_icode)) {
-            my $transformed = _capture_action_returns($and_icode, '$' . $label);
+            my $transformed = _capture_action_returns($and_icode, '$' . $storage);
             $match_section .= '
    # IMATCH bridge — let I-block code read the regex captures
    $IMATCH      = $LMATCH;
@@ -1182,7 +1194,7 @@ sub _emit_and_bcode_handler {
 
    ' . $transformed . ';
 
-   push @' . $label . '_collect, $' . $label . ';
+   push @' . $storage . '_collect, $' . $storage . ';
 ';
         }
     }
@@ -1190,7 +1202,7 @@ sub _emit_and_bcode_handler {
     return '
 
   ' . _rule_scalar_declaration($ir) . '
-  my @' . $label . '_collect;
+  my @' . $storage . '_collect;
  ' . $match_section . '
   foreach my $call (qw(' . $bcalls . ')) {
    my $current_call = $call;
@@ -1504,9 +1516,10 @@ sub _emit_or_bcode_handler {
     my ($ir, $miss_statement) = @_;
     $miss_statement //= '';
     my $label  = $ir->{label};
+    my $storage = $ir->{storage_name} // $label;
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
-    my $lxcode = $ir->{lxcode} || 'return $' . $label;
+    my $lxcode = $ir->{lxcode} || 'return $' . $storage;
     my $ecode  = $ir->{ecode}  || 'return undef';
     my $bcodes = _build_bcodes_dispatch_block(
         $ir->{bcalls_ref},
@@ -1521,12 +1534,12 @@ sub _emit_or_bcode_handler {
         label => $label,
         handler_kind => $handler_kind,
         branch => 'bcode_child_result',
-        taken_expr => 'LinkedSpec::RecognitionTransactionRuntime::result_is_match($descr, $STRING, $' . $label . ')',
+        taken_expr => 'LinkedSpec::RecognitionTransactionRuntime::result_is_match($descr, $STRING, $' . $storage . ')',
         meta => [
             [ call => '$current_call' ],
             [ pos => 'pos($$STRING)' ],
         ],
-        details_expr => 'sub { "return_ref=" . (ref($' . $label . ') || "") }',
+        details_expr => 'sub { "return_ref=" . (ref($' . $storage . ') || "") }',
     );
     my $no_child_trace = _trace_branch_statement(
         enabled => $trace_enabled,
@@ -1653,13 +1666,14 @@ PERL
 sub _emit_rep_bcode_handler {
     my ($ir) = @_;
     my $label  = $ir->{label};
+    my $storage = $ir->{storage_name} // $label;
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
     my $min    = $ir->{rep_min};
     my $max    = $ir->{rep_max};
-    my $excode = $ir->{excode} || 'return \@' . $label . '_collect';
-    my $ecode  = $ir->{ecode}  || 'return \@' . $label . '_collect';
-    my $itcode = $ir->{itcode} || 'push @' . $label . '_collect, $or_ret;';
+    my $excode = $ir->{excode} || 'return \@' . $storage . '_collect';
+    my $ecode  = $ir->{ecode}  || 'return \@' . $storage . '_collect';
+    my $itcode = $ir->{itcode} || 'push @' . $storage . '_collect, $or_ret;';
     my $acceptance = _recognition_acceptance_statement($label, '$ccount > 0');
     my $miss_acceptance = _recognition_acceptance_statement($label, '0');
     my $loop_enter_trace = _trace_branch_statement(
@@ -1755,7 +1769,7 @@ sub _emit_rep_bcode_handler {
         _source_preamble => '',
         kind   => 'or_bcode',
         ecode  => 'return undef',
-        lxcode => $ir->{lxcode} || 'return $' . $label,
+        lxcode => $ir->{lxcode} || 'return $' . $storage,
         trace_generated_handler_branches => 0,
     }, '${$_[0]} = 0; ');
     return undef unless defined $or_body;
@@ -1764,7 +1778,7 @@ sub _emit_rep_bcode_handler {
    my $min=' . $min . ';
    my $max=' . $max . ';
    ' . _rule_scalar_declaration($ir) . '
-   my @' . $label . '_collect;
+   my @' . $storage . '_collect;
 
    my $ccount = 0;
    my $or_code = sub {' . $or_body . '
@@ -1815,13 +1829,14 @@ sub _emit_rep_bcode_handler {
 sub _emit_rep_and_bcode_handler {
     my ($ir) = @_;
     my $label  = $ir->{label};
+    my $storage = $ir->{storage_name} // $label;
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
     my $min    = $ir->{rep_min};
     my $max    = $ir->{rep_max};
-    my $excode = $ir->{excode} || 'return \@' . $label . '_collect';
-    my $ecode  = $ir->{ecode}  || 'return \@' . $label . '_collect';
-    my $itcode = $ir->{itcode} || 'push @' . $label . '_collect, $and_ret;';
+    my $excode = $ir->{excode} || 'return \@' . $storage . '_collect';
+    my $ecode  = $ir->{ecode}  || 'return \@' . $storage . '_collect';
+    my $itcode = $ir->{itcode} || 'push @' . $storage . '_collect, $and_ret;';
     my $acceptance = _recognition_acceptance_statement($label, '$ccount > 0');
     my $miss_acceptance = _recognition_acceptance_statement($label, '0');
     my $loop_enter_trace = _trace_branch_statement(
@@ -1916,7 +1931,7 @@ sub _emit_rep_and_bcode_handler {
         # The outer preamble is not replayed inside this coderef.
         _source_preamble => '',
         kind  => 'and_bcode',
-        ecode => 'return \@' . $label . '_collect',
+        ecode => 'return \@' . $storage . '_collect',
         trace_generated_handler_branches => 0,
     }, '${$_[0]} = 0; ');
     return undef unless defined $and_body;
@@ -1925,7 +1940,7 @@ sub _emit_rep_and_bcode_handler {
    my $min=' . $min . ';
    my $max=' . $max . ';
    ' . _rule_scalar_declaration($ir) . '
-   my @' . $label . '_collect;
+   my @' . $storage . '_collect;
 
    my $ccount = 0;
    my $and_code = sub {' . $and_body . '

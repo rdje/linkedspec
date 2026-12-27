@@ -100,6 +100,19 @@ This is the central blind-call rule:
 
 Do not infer sequence semantics from the presence of `=>`. If you want sequence, write `:&`, `:AND`, `:AND+`, or `:AND{...}` explicitly.
 
+Perl preserves the exact parent name in native and generated blind-call handlers, including
+valid labels such as `9Top` and `_`. For example, this `_` entry returns `["child"]` on `x`.
+
+```text
+_::AND
+ => Child
+
+Child:AND
+ /x/ -> Child[0] { return("child") }
+```
+
+Regenerate standalone Perl sources to use the current compiler for these labels.
+
 ## Ordered wrapper rules
 
 Use `:AND` or `:&` when the parent exists to call child parsers in order.

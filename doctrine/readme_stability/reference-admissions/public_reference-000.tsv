@@ -50,7 +50,7 @@ docs/linkedspec-book/src/specs-and-corpora/pplugin-spec-walkthrough.md	TYPE-REFE
 docs/linkedspec-book/src/specs-and-corpora/sexpr-document-v1.md	SEXPR-DOCUMENT-INTEGRATION.3	7919dc04ae0aad48619cc71ab7cc98c64b42d5fda3dad487b04d705d30cd854b
 docs/linkedspec-book/src/specs-and-corpora/shipped-specs-and-corpora.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bd1667dd99133f5c6541eb9d6e127e8c529c05823b1e20829e78674d44ecad13
 docs/linkedspec-book/src/specs-and-corpora/tablegrep-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfbe3a28ec0e9edb53d0ccd2af5a36c4bfb5521a258e7a7d1afd22b135edc982
-docs/linkedspec-book/src/user-model/blind-calls-and-parser-orchestration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0ce7d3a854393ba7c06549b7d31ae2ea490fc1e73bc21030aa71bbfee2b8e223
+docs/linkedspec-book/src/user-model/blind-calls-and-parser-orchestration.md	SESSION-STARTUP-READING.14.2.3.7	53c4b38c4915180257a4ae25b9fc9f72788906e9549379aa55b3f00c57f44878
 docs/linkedspec-book/src/user-model/regex-in-spec.md	JULIA-STARTUP-READING.2.21.4	7150d94d93e433ba05d2b1eec8efda26ba835760918076470385c5b95788d250
 docs/linkedspec-book/src/user-model/rule-modes-and-parse-modes.md	SESSION-STARTUP-READING.34.1.3	7c3d37e72d89ef1ed4b0839a6683602b28897ac5e211ed34e62a7cb2ea033620
 docs/linkedspec-book/src/user-model/runtime-context-and-tracing.md	SESSION-STARTUP-READING.24	09b9c15be984153c8968e6ae51be00b3993e6c3e04e5505428b21c26418f7830

@@ -529,10 +529,7 @@ sub compile_spec_entry {
 
  my $capture_gaps = ref($rule_meta->{capture_gaps}) eq 'HASH'
   && $rule_meta->{capture_gaps}{enabled} ? 1 : 0;
- my $storage_name = LinkedSpec::PerlRuleLabel::storage_name(
-  $label, $actual_icode, $and_icode, $lscode, $lxcode, $lecode,
-  $actual_ecode, $actual_excode, $actual_itcode, @ACODEs, values %BCODEs,
- );
+ my $storage_name = $emit_ctx->{storage_name};
  my $handler_preamble = _build_handler_preamble($label, $actual_icode, $capture_gaps, $storage_name);
  my $handler = $handler_preamble;
 
