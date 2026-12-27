@@ -496,7 +496,7 @@ PERL
  }
 };
 
-subtest 'blind-call storage preserves exact parent labels' => sub {
+subtest 'blind-call storage and rule lookup preserve exact labels' => sub {
  my $child = <<'SPEC';
 Child:AND
  /x/ -> Child[0] { return("child") }
@@ -521,10 +521,39 @@ SPEC
 SPEC
  push @cases, ['_', "_::AND{2,2}\n => Child\n$child", 'x', undef, 1];
 
+ my @numeric_labels = ('009', '9', '010', '8');
+ my $numeric_children = join('', map { "$_:AND\n /x/ -> ${_}[0] { return(\"$_\") }\n" } @numeric_labels);
+ my $numeric_entries = ['Top', @numeric_labels];
+ push @cases,
+  ['Top', "Top::AND\n => 010\n$numeric_children", 'x', ['010'], 1, $numeric_entries],
+  ['Top', "Top::AND\n 010\n$numeric_children", 'x', ['010'], 1, $numeric_entries],
+  ['Top', "Top:: I { return(call(010)) }\n$numeric_children", 'x', '010', 1, $numeric_entries],
+  ['Top', "Top::AND\n => 009\n$numeric_children", 'x', ['009'], 1, $numeric_entries],
+  ['Top', "Top::AND\n => 009\n$numeric_children", 'z', undef, 0, $numeric_entries],
+  ['Top', "Top::AND\n => 9\n$numeric_children", 'x', ['9'], 1, $numeric_entries];
+ for my $action (q{my $result = call(010); return($result)}, q{my $result; $result = call(010); return($result)}) {
+  push @cases, ['Top', "Top:: I { $action }\n$numeric_children", 'x', '010', 1, $numeric_entries];
+ }
+ my $push_call = q{my @items; push @items, call(010); return([@items])};
+ push @cases, ['Top', "Top:: I { $push_call }\n$numeric_children", 'x', ['010'], 1, $numeric_entries];
+ my $indexed_child = <<'SPEC';
+Top:: I { my @items; push @items, call(010)->[1]; return([@items]) }
+010:AND
+ /x/ -> 010[0] { return(["chosen", "selected"]) }
+8:AND
+ /x/ -> 8[0] { return(["neighbor", "wrong"]) }
+SPEC
+ push @cases, ['Top', $indexed_child, 'x', ['selected'], 1, ['Top', '010', '8']];
+ for my $target ('9Child', "\x{0308}Child") {
+  my $target_rule = "$target:AND\n /x/ -> ${target}[0] { return(\"target\") }\n";
+  push @cases, ['Top', "Top::AND\n => $target\n$target_rule", 'x', ['target'], 1, ['Top', $target]];
+ }
+
  for my $case (@cases) {
-  my ($label, $spec, $input_text, $expected, $cursor) = @$case;
-  my ($header) = split /\n/, $spec;
-  my $name = JSON::PP->new->ascii->allow_nonref->encode($header);
+  my ($label, $spec, $input_text, $expected, $cursor, $entry_labels) = @$case;
+  $entry_labels //= [$label, 'Child'];
+  my @first_lines = (split /\n/, $spec)[0,1];
+  my $name = JSON::PP->new->ascii->encode([@first_lines, $input_text]);
   my (@warnings, %context);
   local $SIG{__WARN__} = sub { push @warnings, @_ };
   my $parser = LinkedSpec::Get(\$spec, runtime_ctx_ref => \%context, trace_level => -1);
@@ -541,15 +570,15 @@ SPEC
 use JSON::PP ();
 my ($input) = @ARGV;
 my $value = FreshBlindLabel::Execute(\$input);
-my $metadata = FreshBlindLabel::LinkedSpecGeneratedMetadata();
-print JSON::PP->new->ascii->encode([$value, pos($input), $metadata->{entry_rules}[0]{label}]);
+my @labels = map { $_->{label} } @{FreshBlindLabel::LinkedSpecGeneratedMetadata()->{entry_rules}};
+print JSON::PP->new->ascii->encode([$value, pos($input), \@labels]);
 PERL
   utf8::encode($program);
   my ($status, $out, $err) = run_child($program, $^X, '-I'.$Bin.'/../perl', '-', $input_text);
   is($status, 0, "$name emitted source executes in a fresh Perl process") or diag $err;
   is($err, '', "$name fresh process has no diagnostics");
   my $result = eval { JSON::PP->new->decode($out) };
-  is_deeply($result, [$expected, $cursor, $label], "$name emitted result, cursor and label");
+  is_deeply($result, [$expected, $cursor, $entry_labels], "$name emitted result, cursor and labels");
  }
 };
 

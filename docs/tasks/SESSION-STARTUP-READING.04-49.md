@@ -288,7 +288,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.14.2.3`
   Status: `pending`
   Goal: Represent valid rule labels that Perl cannot use as lexical variable names.
-  Children: `.14.2.3.1`, `.14.2.3.2`, `.14.2.3.3`, `.14.2.3.4`, `.14.2.3.5`, `.14.2.3.6`, `.14.2.3.7`, `.14.2.3.8`
+  Children: `.14.2.3.1`, `.14.2.3.2`, `.14.2.3.3`, `.14.2.3.4`, `.14.2.3.5`, `.14.2.3.6`, `.14.2.3.7`, `.14.2.3.8`, `.14.2.3.9`
   Acceptance: Preserve exact ADR0051 labels and references while assigning legal internal Perl symbols. Cover decimal and combining-mark starts, label identity, mode handlers, native and standalone generated execution. Split the name and descriptor migrations into owned slices before broad implementation.
   Verification: `pending` — Before `.14.2.3.1`, `LinkedSpec::Get` failed selected Default and AND compilation at the generated declaration for `9Top`, `9` or the leading combining mark. The remaining handler and reference families still need verification.
   Commit: `pending`
@@ -435,7 +435,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Canonical trigger: Next clean publication boundary. This repairs generated Perl handlers for existing rule labels.
   Claim verification: none: Exact expected result, cursor and label assertions through native and generated execution.
   Verification: On the predecessor, native `LinkedSpec::Get` reports `rule_handler_compile` at generated blind-scalar, collector and bridge uses of labels such as `9Top`, `_`, and a leading U+0308. The ASCII controls pass. Native and fresh emitted checks preserve the exact parent label, implicit scalar/as-array results, authored names and post-call `retv`. Repeated minimum failure returns null at the consumed cursor.
-  Confirmatory check: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/phase0_regression.t` runs independently of the focused blind-call verification.
+  Confirmatory check: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/phase0_regression.t` passes on this slice.
   Commit: `SESSION-STARTUP-READING.14.2.3.7: preserve Perl blind-call parent labels`.
 
   Acceptance Checklist (.14.2.3.7):
@@ -448,11 +448,34 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Update the mdBook, Knowledge Map fact and roadmap. Child-key addressing has its own next leaf.
 
 - ID: `SESSION-STARTUP-READING.14.2.3.8`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `58f2d999b041f621684f119aae150b35fc76d7c0`.
   Goal: Address valid child labels exactly in generated Perl blind-call dispatch.
   Dependencies: `.14.2.3.7` preserves blind parent storage and `.14.2.3.3` preserves exact dependency-slot keys.
-  Acceptance: Exercise blind and normalized bare targets with digit-only, digit-leading and combining-mark-leading labels in native and standalone generated Perl. Distinguish `009` from `9` and preserve match, miss, cursor, and logical source metadata. Keep call and dependency routes outside the demonstrated fault with their owners.
-  Verification: Pending. An ASCII blind parent reaches `rule_handler_compile` when targeting `009`, `9Child`, or a label beginning with U+0308. Native `LinkedSpec::Get` reports an illegal octal digit, a bareword syntax error and an unrecognized character in the generated descriptor lookup, respectively. Targets `9` and `_` compile and execute on the otherwise identical grammar.
+  Acceptance: Exercise blind edges, normalized bare edges and authored `call(...)` with digit-only, digit-leading and combining-mark-leading child labels in native and standalone generated Perl. Distinguish `009` from `9` and `010` from `8`, and preserve match, miss, cursor and logical source metadata.
+  Verification tier: `focused`
+  Focused checks: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl -j2 t/and_per_regex_lifecycle.t t/blind_child_retv.t t/actionir_contract_factory_capture.t t/actionir_raw_dependency_provenance.t t/actionir_raw_dependency_metadata.t t/actionir_raw_dependency_compatibility.t t/generated_source_contract.t`; final `t/and_per_regex_lifecycle.t` run; `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/phase0_regression.t`; `bash tools/run_mdbook_local.sh`; `bin/linkedspec` against the worked `_` and `010` entry and child.
+  Canonical trigger: Next clean publication boundary. This repairs generated Perl lookup for existing child rules.
+  Claim verification: none: Exact expected output, child identity and cursor in focused regression fixtures.
+  Verification: The predecessor reports `rule_handler_compile` for `009`, `9Child`, and a target beginning with U+0308. Native and standalone `010` silently selects the distinct `8` rule. The repaired compiler resolves each exact child label through blind, bare and authored calls, preserves assignment and indexed results, and retains the previously accepted miss and cursor. Direct, emitted-parser, raw-dependency and standard Perl regression suites pass.
+  Commit: `SESSION-STARTUP-READING.14.2.3.8: preserve exact Perl child rule keys`.
+
+  Acceptance Checklist (.14.2.3.8):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` rejects accepted targets with invalid Perl token spellings and dispatches `010` to rule `8`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The call lowerers interpolate the unquoted rule name into the generated descriptor lookup.
+  - [x] **FIX** — Emit exact keys through the common Perl renderer and invoke the coderef from either descriptor layout.
+  - [x] **ADDRESSED (verified)** — Native and standalone fixtures distinguish `010` from `8` and `009` from `9`, preserve caller arguments and report the correct cursor.
+  - [x] **NO REGRESSION** — ASCII controls and the existing call, diagnostic-source and generated-parser contracts pass.
+  - [x] **LOCKSTEP** — Update the mdBook example, Knowledge Map fact and roadmap. The separate header-admission failure has its own next leaf.
+
+- ID: `SESSION-STARTUP-READING.14.2.3.9`
+  Status: `pending`
+  Goal: Accept pinned Unicode 17 rule names in Perl rule headers when the host word class omits them.
+  Dependencies: ADR0051 defines label membership. `.14.2.3.1` and `.14.2.3.7` separate the logical label from compiler storage. `.14.2.3.8` supplies exact child lookup for admitted targets.
+  Acceptance: Exercise leading and interior U+00B7 and a supplementary pinned member through Perl rule declaration and entry selection in native and standalone generated execution. Preserve exact identity, results, cursors and typed rejection for a nonmember such as U+1F600. Use legal private storage when Perl cannot declare the name.
+  Verification: Pending. The pinned Perl classifier admits `·Top` and `Mid·Dot`; normal `LinkedSpec::Get` rejects both at `validate_spec_content` with the first-rule diagnostic. Replacing just `Validation::_parse_rule_label_line` in an isolated control lets both execute, with native descriptor and standalone metadata labels `Top` and `Dot`. `BootstrapSpec::Core` then seeks from the suffix because the entry-label token and header parser both use host `\w+`. The `Top` control executes and the pinned-negative `Top😀` control rejects in both runs.
+  Scoped control: An isolated bootstrap token that keeps ASCII token membership and considers additional non-ASCII candidates restores exact leading U+00B7 and supplementary U+1E6C0 labels. The interior U+00B7 reaches `rule_handler_compile`: the Perl lexical-name check accepts `Mid·Dot`, which the emitted declaration cannot compile. The header repair owns that final declaration boundary.
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.14.3`

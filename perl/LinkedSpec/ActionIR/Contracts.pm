@@ -15,6 +15,7 @@ BEGIN {
 }
 
 use LinkedSpec::OwnerDispatch ();
+use LinkedSpec::PerlRuleLabel ();
 use LinkedSpec::UnicodeXIDContinue ();
 use LinkedSpec::ActionIR::BoundaryLabels ();
 use LinkedSpec::ActionIR::ProgressiveSpanDispatch ();
@@ -56,7 +57,7 @@ sub _lower_two_bare_push_contract {
 
 sub _lower_child_call_push_builtin {
  my ($target, $callee, $index, $bare_symbol_kind) = @_;
- my $value = '&{$$descr{spec}{'.$callee.'}{handler}}($descr, $STRING, $minfo)';
+ my $value = LinkedSpec::PerlRuleLabel::handler_call_source($callee);
  $value .= '->['.$index.']' if defined $index;
  if (ref($bare_symbol_kind) eq 'CODE'
   && (($bare_symbol_kind->($target) // '') eq 'scalar')) {
@@ -512,7 +513,7 @@ sub _build_call_and_dispatch_contracts {
    unresolved_pattern => qr/\bcall\s*\(\s*\w+\s*\)/o,
    lower              => sub {
     my ($code) = @_;
-    $code =~ s/\bcall\s*\(\s*(\w+)\s*\)/&{\$\$descr{spec}{$1}{handler}}(\$descr, \$STRING, \$minfo)/g;
+    $code =~ s/\bcall\s*\(\s*(\w+)\s*\)/LinkedSpec::PerlRuleLabel::handler_call_source($1)/ge;
     return $code
    },
   },
@@ -579,7 +580,7 @@ sub _build_call_and_dispatch_contracts {
    unresolved_pattern => qr/\bmy\s+\$\w+\s*=\s*call\s*\(\s*\w+\s*\)/o,
    lower              => sub {
     my ($code) = @_;
-    $code =~ s/\bmy\s+(\$\w+)\s*=\s*call\s*\(\s*(\w+)\s*\)/my $1 = &{\$\$descr{spec}{$2}{handler}}(\$descr, \$STRING, \$minfo)/g;
+    $code =~ s/\bmy\s+(\$\w+)\s*=\s*call\s*\(\s*(\w+)\s*\)/'my '.$1.' = '.LinkedSpec::PerlRuleLabel::handler_call_source($2)/ge;
     return $code
    },
   },
@@ -591,7 +592,7 @@ sub _build_call_and_dispatch_contracts {
    unresolved_pattern => qr/\$\w+\s*=\s*call\s*\(\s*\w+\s*\)/o,
    lower              => sub {
     my ($code) = @_;
-    $code =~ s/(\$\w+)\s*=\s*call\s*\(\s*(\w+)\s*\)/$1 = &{\$\$descr{spec}{$2}{handler}}(\$descr, \$STRING, \$minfo)/g;
+    $code =~ s/(\$\w+)\s*=\s*call\s*\(\s*(\w+)\s*\)/$1.' = '.LinkedSpec::PerlRuleLabel::handler_call_source($2)/ge;
     return $code
    },
   },
@@ -627,7 +628,7 @@ sub _build_call_and_dispatch_contracts {
    unresolved_pattern => qr/\breturn\s+call\s*\(\s*\w+\s*\)/o,
    lower              => sub {
     my ($code) = @_;
-    $code =~ s/\breturn\s+call\s*\(\s*(\w+)\s*\)/return &{\$\$descr{spec}{$1}{handler}}(\$descr, \$STRING, \$minfo)/g;
+    $code =~ s/\breturn\s+call\s*\(\s*(\w+)\s*\)/'return '.LinkedSpec::PerlRuleLabel::handler_call_source($1)/ge;
     return $code
    },
   },

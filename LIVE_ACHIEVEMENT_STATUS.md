@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair exact rule labels in generated Perl blind-call handlers. Hosted CI continues for the selector replay repair.
+Align Perl rule header admission with pinned Unicode 17. Hosted CI continues for the selector replay repair.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.2.3.7 preserves the parent label and private blind-call storage across native and emitted Perl.
+SESSION-STARTUP-READING.14.2.3.8 preserves exact child rule keys in native and generated Perl.
 
 ## Next Action
 
-SESSION-STARTUP-READING.14.2.3.8 repairs exact blind child keys. HOSTED-CI.2.2.6 owns the published run through completion.
+SESSION-STARTUP-READING.14.2.3.9 repairs header validation for pinned labels such as `·Top`. HOSTED-CI.2.2.6 owns the published run through completion.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.2.3.8 — Blind edges, bare blind edges and `call(...)` preserve exact child keys.
 - SESSION-STARTUP-READING.14.2.3.7 — Blind-call handlers preserve exact parent labels and use private result storage.
 - REPO-HYGIENE.46 — Verified idle artifacts and a recoverable duplicate checkout were removed.
 - HOSTED-CI.2.2.5 — Explicit gzip parameters reproduce the archived selector bytes.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.14.2.3.8 repairs exact blind child keys. HOSTED-CI.2.2.6
 - SESSION-STARTUP-READING.14.1.2 — The explicit Perl blind AND match section preserves its payload, capture and child result.
 - SESSION-STARTUP-READING.14.2.1 — Perl AND and repetition preserve authored variables during native and emitted capture.
 - SESSION-STARTUP-READING.10.1 — Seeded and unseeded blind AND compilation produce the same Perl source and results.
-- SESSION-STARTUP-READING.14.1.1 — Literal results, regex behavior and callable returns agree across native and independently loaded Perl.
 
 ## History
 

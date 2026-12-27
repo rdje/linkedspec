@@ -100,16 +100,19 @@ This is the central blind-call rule:
 
 Do not infer sequence semantics from the presence of `=>`. If you want sequence, write `:&`, `:AND`, `:AND+`, or `:AND{...}` explicitly.
 
-Perl preserves the exact parent name in native and generated blind-call handlers, including
-valid labels such as `9Top` and `_`. For example, this `_` entry returns `["child"]` on `x`.
+Perl preserves the exact names of the parent and child in native and generated blind-call
+handlers. For example, this `_` entry calls the rule named `010` and returns `["child"]` on `x`.
 
 ```text
 _::AND
- => Child
+ => 010
 
-Child:AND
- /x/ -> Child[0] { return("child") }
+010:AND
+ /x/ -> 010[0] { return("child") }
 ```
+
+The child name `010` selects its own rule even if the spec also declares a rule named `8`.
+Bare child calls and `call(010)` in an action use the same exact rule name.
 
 Regenerate standalone Perl sources to use the current compiler for these labels.
 

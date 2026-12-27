@@ -29,6 +29,7 @@ answers:
   - "how does Perl compile digit-leading or combining-mark-leading rule labels"
   - "why does the single underscore rule label use private Perl storage"
   - "how do Perl blind-call handlers preserve host-incompatible parent labels"
+  - "how does a Perl blind edge or call helper resolve 010 as an exact child rule name"
 date: 2026-09-08
 status: current
 tags: [grammar, unicode, rule-labels, rust, dart, julia, lua, generated-data, validation, portability]
@@ -82,7 +83,11 @@ then binds the compiler-owned blind child assignment and its `retv` copy to
 the same storage used by AND, single choice and repeated blind handlers.
 The emitted bridge prefix defines the rewrite boundary before authored
 post-call code. The exact parent label stays in descriptor and trace keys.
-The parent leaf owns the remaining handler and reference forms.
+`.14.2.3.8` uses the exact key renderer for child calls. A name such as `010`
+previously became an octal Perl token and selected rule `8`. Quoted keys use
+the same lookup in native rule records and generated descriptor coderefs.
+The shared call renderer is used by blind edges, normalized bare edges and
+authored `call(...)` lowering. The parent leaf owns the remaining reference forms.
 Reverify with
 `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t`.
 

@@ -14,6 +14,18 @@ sub source_key {
  return _host_identifier($label) ? $label : B::perlstring($label);
 }
 
+sub handler_call_source {
+ my ($label) = @_;
+ my $key = source_key($label);
+ return '&{$$descr{spec}{'.$key.'}{handler}}($descr, $STRING, $minfo)' if $key eq $label;
+
+ # Quoted keys work in both descriptor layouts. Generated source stores a
+ # coderef directly, while the native descriptor stores a rule record.
+ return 'do { my $__ls_rule_entry = $$descr{spec}{'.$key.'}; '
+  .'(ref($__ls_rule_entry) eq "CODE" ? $__ls_rule_entry : $__ls_rule_entry->{handler})'
+  .'->($descr, $STRING, $minfo) }';
+}
+
 sub storage_name {
  my ($label, @code) = @_;
  # Perl reserves @_ and $_ even though _ is a valid rule label.

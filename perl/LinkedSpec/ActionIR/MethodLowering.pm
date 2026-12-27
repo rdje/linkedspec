@@ -13,6 +13,7 @@ use LinkedSpec::ActionIR::Trace ();
 use LinkedSpec::ActionIR::BoundaryLabels ();
 use LinkedSpec::ActionIR::ValueExpr ();
 use LinkedSpec::Numeric ();
+use LinkedSpec::PerlRuleLabel ();
 use LinkedSpec::ScalarText ();
 use LinkedSpec::UnicodeCaseMapping ();
 use LinkedSpec::UnicodeXIDContinue ();
@@ -7970,7 +7971,7 @@ my $lower_numeric_array_reducer_source_expr = sub {
    taken => 1,
    context => { callee => $callee },
   );
-  return '&{$$descr{spec}{'.$callee.'}{handler}}($descr, $STRING, $minfo)';
+  return LinkedSpec::PerlRuleLabel::handler_call_source($callee);
  }
  if ($method_call && $method_call->{method} =~ /^(?:entry_slot|gap_span|gap_text|gap_kind)$/o) {
   my $helper = $method_call->{method};

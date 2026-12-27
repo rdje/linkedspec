@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-27 — Preserve exact Perl child rule keys
+
+SESSION-STARTUP-READING.14.2.3.8 resolves child labels such as `009` and `010`
+in native and generated Perl. Blind edges, bare blind edges and authored
+`call(...)` select the written rule name.
+
 ## 2026-12-27 — Preserve Perl blind-call parent labels
 
 SESSION-STARTUP-READING.14.2.3.7 preserves parent labels such as `9Top` and `_`

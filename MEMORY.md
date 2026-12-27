@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `795af446bf8286cbf0bbb94829d233f3138a5dc5` — clean activation for SESSION-STARTUP-READING.14.2.3.7.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.3.7`, subject `SESSION-STARTUP-READING.14.2.3.7: preserve Perl blind-call parent labels`.
-- active_work_unit: `SESSION-STARTUP-READING.14.2.3.8` exact blind child rule keys.
+- activation_commit: `58f2d999b041f621684f119aae150b35fc76d7c0` — clean activation for SESSION-STARTUP-READING.14.2.3.8.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.3.8`, subject `SESSION-STARTUP-READING.14.2.3.8: preserve exact Perl child rule keys`.
+- active_work_unit: `SESSION-STARTUP-READING.14.2.3.9` pinned Perl rule header names.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Repair the generated Perl blind child key for `009`, digit-leading and combining-mark-leading target labels.
+- next_action: Repair Perl rule header admission for pinned Unicode scalars beyond the host word class. Start with leading and interior U+00B7.
 - in_flight_uncommitted: None in main.
 - publication: `origin/main` is `5c9dc0f0a` with local CI green. `HOSTED-CI.2.2.6` owns terminal observation of run `52133155860`, whose retry entered the shared gate. Cadence is 500 commits or 1.5 GB.
 - audit_intake: Dot’s `8c40557` v3 BUG-002 fixtures pass with repaired Rust. Focused native, reconstructed, generated-plan and fresh emitted checks pass.

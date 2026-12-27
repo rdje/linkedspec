@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Quote exact Perl child keys
+
+Use the common key renderer for the child lookup. Quoted labels resolve the
+native rule record or standalone coderef in the emitted expression. The
+lexical-key call form keeps its source. A `010` target with a distinct `8`
+rule exercises the silent octal misdispatch as well as compilation errors.
+
 ## 2026-12-27 — Give Perl blind calls private result storage
 
 Select the internal name after lowering and resolving authored variables.
