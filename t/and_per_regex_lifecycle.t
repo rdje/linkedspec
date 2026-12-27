@@ -401,6 +401,11 @@ subtest 'structural handlers preserve labels that cannot name a Perl lexical' =>
  /x/ I { return("bare") }
 SPEC
  my $combining = "\x{0308}Top";
+ my $ordered = <<'SPEC';
+::AND I { set(__ls_rule_storage_collect, "authored") }
+ /(a)/ I { return(array(__ls_rule_storage_collect,entry_group(0))) }
+ /(b)/ I { return(array(2,entry_group(0))) }
+SPEC
  my @cases = (
   ['digit-leading Default', "9Top::\n /x/\n", '', undef, ['9Top']],
   ['digit-leading AND', "9Top::AND\n /x/ I { return(\"hit\") }\n", '', ['hit'], ['9Top']],
@@ -412,35 +417,40 @@ SPEC
 9Top::AND I { set(__ls_rule_storage, "authored"); set(__ls_rule_storage_1_collect, "other") }
  /x/ I { return(__ls_rule_storage) }
 SPEC
+  ['digit-leading ordered AND', '9Top'.$ordered, '', [['authored','a'],[2,'b']], ['9Top'], 'ab', 2],
+  ['combining-mark-leading ordered AND', $combining.$ordered, '', [['authored','a'],[2,'b']], [$combining], 'ab', 2],
+  ['digit-leading ordered AND required miss', '9Top'.$ordered, '', undef, ['9Top'], 'a', 1],
+  ['ASCII ordered AND required miss', 'Top9'.$ordered, '', undef, ['Top9'], 'a', 1],
  );
 
  for my $case (@cases) {
-  my ($name, $spec, $selector, $expected, $labels) = @$case;
+  my ($name, $spec, $selector, $expected, $labels, $input_text, $cursor) = @$case;
+  $input_text //= 'x';
+  $cursor //= 1;
   utf8::upgrade($spec);
   my %options = length($selector) ? (top_rule => $selector) : ();
   my $parser = LinkedSpec::Get(\$spec, trace_level => -1, %options);
   ok(ref($parser) eq 'CODE', "$name native parser compiles");
   if (ref($parser) eq 'CODE') {
-   my $input = 'x';
+   my $input = $input_text;
    is_deeply($parser->(\$input), $expected, "$name native result");
-   is(pos($input), 1, "$name native cursor");
+   is(pos($input), $cursor, "$name native cursor");
   }
   my $emitted = eval { LinkedSpec::emit_generated_source(\$spec, trace_level => -1) };
   ok(defined($emitted) && length($emitted), "$name emits source") or next;
   my $program = "package FreshHostLabel;\n".$emitted."\npackage main;\n". <<'PERL';
 use JSON::PP ();
-my $selector = shift @ARGV;
-my $input = 'x';
+my ($selector, $input) = @ARGV;
 my $value = FreshHostLabel::Execute(\$input, length($selector) ? {top_rule => $selector} : {});
 my @labels = map { $_->{label} } @{FreshHostLabel::LinkedSpecGeneratedMetadata()->{entry_rules}};
 print JSON::PP->new->canonical->ascii->encode([$value, pos($input), \@labels]);
 PERL
   utf8::encode($program);
-  my ($status, $out, $err) = run_child($program, $^X, '-I'.$Bin.'/../perl', '-', $selector);
+  my ($status, $out, $err) = run_child($program, $^X, '-I'.$Bin.'/../perl', '-', $selector, $input_text);
   is($status, 0, "$name source executes in a fresh Perl process") or diag $err;
   is($err, '', "$name fresh process has no diagnostics");
   my $result = eval { JSON::PP->new->decode($out) };
-  is_deeply($result, [$expected, 1, $labels], "$name result, cursor and exact labels survive");
+  is_deeply($result, [$expected, $cursor, $labels], "$name result, cursor and exact labels survive");
  }
 };
 

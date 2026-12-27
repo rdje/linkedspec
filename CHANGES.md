@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-27 — Preserve ordered AND rule labels in generated Perl
+
+SESSION-STARTUP-READING.14.2.3.2 preserves rule labels with digit and
+combining-mark starts during ordered AND collection and required-slot matching.
+
 ## 2026-12-27 — Preserve rule labels that cannot name a Perl lexical
 
 SESSION-STARTUP-READING.14.2.3.1 makes the selected Default and AND

@@ -6,7 +6,7 @@ Extend exact Perl labels through the remaining handler and edge families.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.2.3.1 preserves digit-leading and combining-mark-leading labels in regex-only Default and single structural AND.
+SESSION-STARTUP-READING.14.2.3.2 preserves exact labels in ordered structural AND collection.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Verify the remaining Perl handler and reference families under SESSION-STARTUP-R
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.2.3.2 — Ordered structural AND preserves each I-block result and the required-miss cursor.
 - SESSION-STARTUP-READING.14.2.3.1 — Default and single structural AND preserve exact public labels and legal private storage.
 - SESSION-STARTUP-READING.14.2.2 — Fresh Perl loads emitted UTF-8 bytes and retains metadata, result and cursor.
 - SESSION-STARTUP-READING.14.1.2 — The explicit Perl blind AND match section preserves its payload, capture and child result.
@@ -29,7 +30,6 @@ Verify the remaining Perl handler and reference families under SESSION-STARTUP-R
 - REPO-HYGIENE.45 — Authorized standalone RGX replay checkout removed and the registered revision verified.
 - REPO-HYGIENE.44 — Idle Rust builds, exact copies, complete replay fixtures and superseded logs reclaimed.
 - HOSTED-CI.2.2.1 — Clean hosted CI inputs and managed Knowledge Map scratch repaired.
-- HOSTED-CI.2.1 — GitHub Actions enabled in repository settings and manual run accepted.
 
 ## History
 

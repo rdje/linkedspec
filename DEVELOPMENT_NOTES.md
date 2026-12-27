@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Use private collection storage in ordered Perl AND
+
+The ordered structural template uses the selected Perl storage name for
+collection declaration, each slot push, and the final returned array. Match
+and slot identity still use the authored label. When the second required
+match misses, the handler returns null at the first successful match cursor.
+
 ## 2026-12-27 — Separate Perl handler storage from public rule keys
 
 Regex-only Default and single structural AND emit a legal internal

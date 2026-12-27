@@ -217,6 +217,8 @@ sub _build_and_acode_sequence_body {
         acodes_ref  => $acodes_ref,
         acode_count => $acode_count,
     };
+    $ir->{storage_name} = $args{storage_name}
+        if defined($args{storage_name}) && $args{storage_name} ne $args{label};
     $ir->{required_slot_mode} = $args{required_slot_mode}
         if defined($args{required_slot_mode});
     $ir->{required_slot_count} = $args{required_slot_count}
@@ -1351,8 +1353,7 @@ sub _emit_and_single_acode_handler {
 # _build_and_icode_slot_dispatch — per-regex payloads before LS/action dispatch.
 #------------------------------------------------------------------------------
 sub _build_and_icode_slot_dispatch {
-    my ($ir) = @_;
-    my $label = $ir->{label};
+    my ($ir, $storage) = @_;
     my $code = '';
     for my $slot (@{$ir->{and_icode_slots} || []}) {
         next unless defined($slot->{code}) && length($slot->{code});
@@ -1368,7 +1369,7 @@ sub _build_and_icode_slot_dispatch {
     $info, $STRING, $LSPOS, "and_imatch_bridge"
    );
    ' . $transformed . ';
-   push @' . $label . '_collect, $__ls_and_icode_result;
+   push @' . $storage . '_collect, $__ls_and_icode_result;
   }
 ';
     }
@@ -1381,6 +1382,7 @@ sub _build_and_icode_slot_dispatch {
 sub _emit_and_acode_seq_handler {
     my ($ir, $on_miss) = @_;
     my $label       = $ir->{label};
+    my $storage     = $ir->{storage_name} // $label;
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
     my $uses_local_structural_slots = ($ir->{required_slot_mode} // '') eq 'local_structural';
@@ -1414,10 +1416,10 @@ sub _emit_and_acode_seq_handler {
         trace_enabled => $trace_enabled,
         dispatch_indices => $ir->{acode_dispatch_indices},
     );
-    my $and_icodes = _build_and_icode_slot_dispatch($ir);
+    my $and_icodes = _build_and_icode_slot_dispatch($ir, $storage);
     my $collect = !$ir->{structural_and_lifecycle} || length($and_icodes);
-    my $collection_declaration = $collect ? 'my @' . $label . '_collect;' : '';
-    my $result = $collect ? '\@' . $label . '_collect' : 'undef';
+    my $collection_declaration = $collect ? 'my @' . $storage . '_collect;' : '';
+    my $result = $collect ? '\@' . $storage . '_collect' : 'undef';
     my $lmatch = _build_lmatch_extraction(
         label => $label,
         handler_kind => $handler_kind,

@@ -156,6 +156,7 @@ sub _build_handler_variants {
  # Map caller arg names (actual_*) to HandlerIR field names
  my %ir_args = (
   label      => $label,
+  storage_name => $args{storage_name},
   cursor_policy => $args{cursor_policy} // 'seek',
   preamble   => $args{actual_icode} // '',
   lxcode     => $args{actual_lxcode} // '',
@@ -207,7 +208,6 @@ sub _build_handler_variants {
 	if ($isAND && $regex_count == 1 && ($has_acodes || $has_structural_lifecycle)) {
 	 my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_and_single_acode_variant(
 	  %ir_args, acodes_ref => $acodes_ref,
-	  storage_name => $args{storage_name},
 	  defined($and_icode_arg) ? (and_icode => $and_icode_arg) : (),
 	  $sole_and_lifecycle ? (required_slot_mode => 'local_structural') : (),
 	 );

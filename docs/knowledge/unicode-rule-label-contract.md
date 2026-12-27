@@ -58,8 +58,13 @@ matched `Top9` control compiled in Default and AND. `.14.2.3.1` gives regex-only
 Default and single structural AND compiler-selected storage names when the
 label cannot name a Perl lexical. The name avoids authored storage and
 collection spellings. Runtime, descriptor and standalone metadata keys
-preserve the exact label; selectors `009` and `9` remain distinct. The parent
-leaf owns the remaining handler and reference forms. Reverify with
+preserve the exact label; selectors `009` and `9` remain distinct.
+`.14.2.3.2` applies the same private name to ordered structural AND
+collection declaration, slot pushes and returned array. Native and standalone
+execution retain slot order and authored collection names. A second-slot
+miss returns null at the same cursor as the ASCII control, after the first
+slot. The parent leaf owns the remaining handler and reference
+forms. Reverify with
 `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t`.
 
 `unicode_case/generate_unicode_rule_label_contract.py` verifies the pinned upstream hashes and deterministically

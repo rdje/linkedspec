@@ -288,7 +288,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.14.2.3`
   Status: `pending`
   Goal: Represent valid rule labels that cannot start a Perl lexical identifier.
-  Children: `.14.2.3.1`
+  Children: `.14.2.3.1`, `.14.2.3.2`
   Acceptance: Preserve exact ADR0051 labels and references while assigning legal internal Perl symbols. Cover decimal and combining-mark starts, label identity, mode handlers, native and standalone generated execution. Split the name and descriptor migrations into owned slices before broad implementation.
   Verification: `pending` — Before `.14.2.3.1`, `LinkedSpec::Get` failed selected Default and AND compilation at the generated declaration for `9Top`, `9` or the leading combining mark. The remaining handler and reference families still need verification.
   Commit: `pending`
@@ -313,6 +313,29 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — Native and independently loaded handlers preserve digit and combining-mark starts, distinct numeric selectors and authored variable names.
   - [x] **NO REGRESSION** — File CLI selection, generated-source contracts, Unicode identity, cursor and blind-scalar checks cover the directly affected behavior.
   - [x] **LOCKSTEP** — Update the mdBook and Unicode rule-label fact card. The parent owns additional handler forms and reference tests.
+
+- ID: `SESSION-STARTUP-READING.14.2.3.2`
+  Status: `done`
+  Activation commit: `d66307d875b8b07aac4590718fd899d5449078bd`.
+  Goal: Preserve exact rule labels through ordered structural AND result collection in Perl.
+  Dependencies: `.14.2.3.1` separates private storage and descriptor identity.
+  Acceptance: Preserve each I-block result, rule and slot identity, and cursor for the full match and required miss in native and standalone generated Perl. Exercise digit-leading and combining-mark-leading labels and collisions with authored collection names. Keep indexed or blind edges and repeated families under `.14.2.3`.
+  Verification tier: `focused`
+  Focused checks: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/generated_source_contract.t t/sparse_and_action_slots_perl_regression.t t/duplicate_regex_slot_identity_perl_contract.t`; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs generated Perl collection storage for existing ordered AND rules.
+  Claim verification: none: Exact expected payload, cursor, and rule metadata with a predecessor control.
+  Verification: Parent compilation fails for `9Top` and the leading combining mark. The repaired cases return authored payloads in slot order. The exact predecessor `Top9` control establishes that a second-slot miss retains cursor 1 after the first slot matches. The three direct-dependent files pass. The lifecycle file passes after aligning the miss assertion with the predecessor; production sources did not change between runs.
+  Commit: `SESSION-STARTUP-READING.14.2.3.2: preserve ordered AND labels during Perl collection`.
+
+  Acceptance Checklist (.14.2.3.2):
+
+  - [x] **REPRODUCE / ISSUE** — Native parser and standalone source generation reject an ordered structural AND with a digit or leading combining mark in its label.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The ordered AND template places the exact label directly in the collection variable declaration, pushes, and final return.
+  - [x] **FIX** — Pass the chosen legal storage name through the ordered handler IR and use it in all three collection sites.
+  - [x] **ADDRESSED (verified)** — Native and independently loaded cases preserve result order, regex captures, exact labels, and authored variables with overlapping collection names. The required miss retains the cursor of the ASCII control.
+  - [x] **NO REGRESSION** — Lifecycle, generated contracts, sparse edges and duplicate-slot identity cover the affected emitter.
+  - [x] **LOCKSTEP** — Update the mdBook and Unicode rule-label fact card. The parent owns indexed and blind references and repeated handler modes.
+
 - ID: `SESSION-STARTUP-READING.14.3`
   Status: `done`
   Activation commit: `8c405575f14c393d5ba4deb6275c5c75b3572a66`.
