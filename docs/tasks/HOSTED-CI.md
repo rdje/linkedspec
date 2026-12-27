@@ -69,7 +69,7 @@ the independent testing campaign.
 
 - ID: `HOSTED-CI.2.2`
   Status: `active`
-  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`
+  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`, `.2.2.5`
   Goal: Fast-forward `main` with Actions enabled and verify the resulting hosted push run through completion.
   Acceptance: Observe `event: push` for the exact published SHA, branch, and workflow. Record the conclusion,
     runner evidence, and GitHub completion semantics.
@@ -140,9 +140,24 @@ the independent testing campaign.
   - [x] **LOCKSTEP** — The mdBook includes the normal task-narrative command. `.2.2.4` tracks full pre-push CI and the next hosted run.
 
 - ID: `HOSTED-CI.2.2.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `76ce790ee6218b544747fa013a5f5b2fe7d7467b`.
   Goal: At the next verified push, observe a fresh hosted run through the canonical task-narrative controls and report its final conclusion.
-  Priority: At the next publication boundary after the outstanding Perl product repair.
+  Acceptance: Observe the exact push revision, completion status, successful task-narrative controls and earliest failing step.
+  Verification tier: `focused`
+  Focused checks: Compare the GitHub push event and job result to the exact local verification receipt, independently inspect the diagnostic and reproduce selector archive encoding variance with the pinned inputs.
+  Canonical trigger: Repair the fresh hosted failure in `.2.2.5` and run the canonical gate before the next push.
+  Claim verification: none: Exact workflow identity, conclusion, command order and reproduced failure.
+  Verification: Local canonical CI passed at `8c405575f14c393d5ba4deb6275c5c75b3572a66`. Hosted run `52012666243` on `main` completed with failure. Checkout, dependency preparation and both task-narrative controls passed. The selector reader then failed with `selector population reconstruction differs`. Independently reconstructed pinned binary inputs and the uncompressed payload match their original fingerprints. Gzip header and compression defaults explain distinct local reproductions of the failed identity check. [Hosted job](https://github.com/rdje/linkedspec/actions/runs/52012666243/job/160818444741)
+  Commit: `HOSTED-CI.2.2.4: record hosted selector checkpoint failure`.
+
+- ID: `HOSTED-CI.2.2.5`
+  Status: `pending`
+  Goal: Restore byte-exact selector archive replay on the hosted workflow.
+  Dependencies: `.2.2.4` identifies the hosted gate failure on `8c405575f`.
+  Issue: Selector reconstruction uses gzip settings that can differ by Python version or platform. On Python 3.12 the default writer may vary the OS byte. Python 3.15 changes the default compression level. The original verified stream requires level 9 and OS byte 255.
+  Acceptance: Reproduce the encoding differences with the pinned inputs, supply explicit gzip settings, check the exact original length and SHA-256, and confirm a modified input still rejects. Verify the selector reader through the shared gate and observe the next hosted run through completion.
+  Commit: `pending`
 
 - ID: `HOSTED-CI.3`
   Status: `pending`
@@ -160,7 +175,8 @@ the independent testing campaign.
 manual run. `HOSTED-CI.2.2.1` repairs the clean-checkout and hosted-input
 failures. `HOSTED-CI.2.2.2` verifies the `main` push through its completed failure.
 `HOSTED-CI.2.2.3` repairs the task-narrative scratch dependency. `.2.2.4`
-owns the next hosted check at the verified publication boundary.
+confirms those controls pass on the hosted push and records the later selector
+failure. `.2.2.5` owns the exact gzip replay repair and the next hosted check.
 The push run verified the checkout mount, full Git history, and dependency setup.
 Full Git history is required by claims and historical replay. Check backing
 storage in the hosted setup log. `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` owns the

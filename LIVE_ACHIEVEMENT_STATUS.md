@@ -6,14 +6,15 @@ Restore the hosted selector checkpoint’s exact archive replay.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.21 decodes the three supported Rust action string escape pairs under both delimiters.
+HOSTED-CI.2.2.4 records the hosted task-narrative pass and later selector archive failure.
 
 ## Next Action
 
-Resolve the hosted selector archive replay failure recorded by HOSTED-CI.2.2.4.
+Repair exact selector gzip replay under HOSTED-CI.2.2.5.
 
 ## Recent Completions
 
+- HOSTED-CI.2.2.4 — The hosted task-narrative repair passes. The selector archive replay failure has a reproduction.
 - SUPPORTING-SOURCE-READING.2.21 — Rust action values decode supported pairs and preserve written unknown escapes.
 - SESSION-STARTUP-READING.14.2.3.6 — Repeated AND preserves exact labels and each group result, including null.
 - SESSION-STARTUP-READING.14.2.3.5 — Native and standalone Perl preserve `_` without declaring a reserved variable.
@@ -29,7 +30,6 @@ Resolve the hosted selector archive replay failure recorded by HOSTED-CI.2.2.4.
 - SESSION-STARTUP-READING.14.3 — Native and independently loaded Perl handlers preserve seeded package scalars.
 - SUPPORTING-SOURCE-READING.2.20 — The composed historical gap-capture reader initializes from a fresh import and restores the predecessor.
 - SUPPORTING-SOURCE-READING.2.19 — The current Perl gap-capture AST expectation and its historical fixture agree with their respective source revisions.
-- SUPPORTING-SOURCE-READING.2.4 — Dot's Perl string-literal parity repair verified through direct, aggregate, and generated execution.
 
 ## History
 

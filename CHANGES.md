@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-27 — Record the hosted selector checkpoint failure
+
+HOSTED-CI.2.2.4 confirms the published task-narrative repair and follows
+the hosted run to its selector archive compression failure.
+
 ## 2026-12-27 — Decode documented Rust action string escapes
 
 SUPPORTING-SOURCE-READING.2.21 decodes the three documented escape pairs
