@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Seed each required offline Rust generated workspace
+
+The carrier helper copies the repository lock before Cargo resolves the synthetic
+package. The shared driver preserves the exit status while exposing bounded
+stderr. Historical replay validates the revised source and retains its Git preimage.
+
 ## 2026-12-27 — Reproduce hosted offline carrier resolution
 
 The emitted Rust workspace lacks a lockfile. With only the fetched locked

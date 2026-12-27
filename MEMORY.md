@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `3f567b6825fb61e2051595f41ee853852e3c412a` — clean activation for HOSTED-CI.2.2.6.
-- latest_completed_leaf: `HOSTED-CI.2.2.6`, subject `HOSTED-CI.2.2.6: record hosted diagnostic carrier failure`.
-- active_work_unit: `HOSTED-CI.2.2.7` offline Rust carrier resolution and failure reporting.
+- activation_commit: `011da93875acced4d7dd6c2b3d4d48a0edf58d11` — clean activation for HOSTED-CI.2.2.7.
+- latest_completed_leaf: `HOSTED-CI.2.2.7`, subject `HOSTED-CI.2.2.7: seed offline Rust carrier workspaces`.
+- active_work_unit: `HOSTED-CI.2.2.8` corrective push and terminal hosted outcome.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Seed required emitted Cargo workspaces and verify against a lockfile-only cache. Perl header admission stays assigned to SESSION-STARTUP-READING.14.2.3.9.
+- next_action: Publish the verified carrier repair and observe the hosted push. SESSION-STARTUP-READING.14.2.3.9 owns Perl header admission.
 - in_flight_uncommitted: None in main.
-- publication: `origin/main` is `5c9dc0f0a` with local CI green. Hosted run `52133155860` attempt 2 passed selector replay and failed in staged diagnostic carriers. Cadence is 500 commits or 1.5 GB.
+- publication: `origin/main` is `5c9dc0f0a`. Run `52133155860` passed selector replay and failed in staged diagnostic carriers. HOSTED-CI.2.2.8 owns verification of the corrective push.
 - audit_intake: Dot’s `5c9dc0f0a` audit confirms Rust BUG-002 and exposed Julia BUG-003. The isolated Julia controls and persisted generated Perl outputs independently replayed. SUPPORTING-SOURCE-READING.2.22 repairs the staged loader.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.

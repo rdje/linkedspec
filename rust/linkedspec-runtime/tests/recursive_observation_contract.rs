@@ -13,6 +13,9 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+#[path = "support/offline_cargo.rs"]
+mod offline_cargo;
+
 const AUTHORED_SOURCE: &str = r#"Top::
  I {
    value = observe_recognition(observation, call(Child))
@@ -429,6 +432,8 @@ fn independently_compiled_emitted_source_uses_the_same_private_runtime() {
         ),
     )
     .expect("write emitted observation manifest");
+    offline_cargo::seed_workspace_lock(&project.root)
+        .expect("seed emitted observation Cargo.lock");
     fs::write(
         project.root.join("src/main.rs"),
         format!(

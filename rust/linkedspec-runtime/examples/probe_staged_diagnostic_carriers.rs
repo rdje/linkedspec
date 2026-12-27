@@ -1,4 +1,6 @@
 // DART-STARTUP-READING.2.17.3: real diagnostic-budget carrier matrix.
+#[path = "../tests/support/offline_cargo.rs"]
+mod offline_cargo;
 #[path = "support/staged_diagnostic_carriers.rs"]
 mod support;
 use linkedspec_core::{compiler::compile, types::CompiledSpec, validation::validate};
@@ -37,6 +39,7 @@ fn main() {
     )));
     fs::create_dir_all(workspace.0.join("src")).expect("create workspace");
     fs::write(workspace.0.join("Cargo.toml"), "[package]\nname=\"diagnostic-carrier-host\"\nversion=\"0.0.0\"\nedition=\"2024\"\n[dependencies]\nlinkedspec-runtime={path=\"../../../linkedspec-runtime\"}\nserde_json=\"1\"\n[workspace]\n").expect("manifest");
+    offline_cargo::seed_workspace_lock(&workspace.0).expect("seed emitted carrier Cargo.lock");
     fs::copy(
         "rust/linkedspec-runtime/examples/support/staged_diagnostic_carriers.rs",
         workspace.0.join("src/support.rs"),

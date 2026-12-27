@@ -31,6 +31,9 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+#[path = "support/offline_cargo.rs"]
+mod offline_cargo;
+
 const CONTRACT_SOURCE: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../capability_conformance/staged_ast_enrichment_contract.json"
@@ -2081,6 +2084,7 @@ Child::
         ),
     )
     .expect("write emitted staged-AST manifest");
+    offline_cargo::seed_workspace_lock(&project.root).expect("seed emitted staged-AST Cargo.lock");
     fs::write(
         project.root.join("src/main.rs"),
         format!(

@@ -23,6 +23,9 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+#[path = "support/offline_cargo.rs"]
+mod offline_cargo;
+
 const CONTRACT_SOURCE: &str =
     include_str!("../../../capability_conformance/inter_match_gap_capture_contract.json");
 const CONTRACT_ID: &str = "linkedspec-inter-match-gap-capture-v1";
@@ -610,6 +613,7 @@ mod emitted_gap_contract {
         ),
     )
     .expect("write emitted gap manifest");
+    offline_cargo::seed_workspace_lock(&project.root).expect("seed emitted gap Cargo.lock");
     fs::write(project.root.join("src/lib.rs"), generated).expect("write emitted gap source");
 
     let output = Command::new("cargo")

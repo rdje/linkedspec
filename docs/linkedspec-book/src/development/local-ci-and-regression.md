@@ -21,6 +21,12 @@ This is the canonical regression gate for local development. For snippet-level l
 
 If the system `lua` differs from the declared PUC Lua 5.4.8 runtime, select the matching interpreter and development headers before running CI. Use the repository-local environment in the [Lua integration guide](../public-api/integration-lua.md#select-a-runtime-and-matching-native-products).
 
+Hosted CI fetches the Rust dependencies from `rust/Cargo.lock`. The required Rust
+carrier checks seed temporary Cargo workspaces from that lockfile before running
+emitted code offline. The diagnostic carrier driver captures stderr per backend
+under `.linkedspec-data/staged-diagnostic-carriers/`. On failure the CI log shows
+the backend, the original exit code and a bounded stderr tail.
+
 ## Verification tiers
 
 During the director’s feature-completion phase, compile and run a quick targeted check, commit, then implement the next feature. Broad suites, exhaustive proof and global registry scans are deferred until feature coverage is complete. Run the exact canonical gate at the boundaries below.

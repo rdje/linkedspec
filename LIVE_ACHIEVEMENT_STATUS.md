@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair offline dependency resolution in required Rust generated-carrier probes.
+Publish the offline Rust carrier repair and verify the corresponding hosted GitHub Actions run.
 
 ## Latest Completed Slice
 
-HOSTED-CI.2.2.6 records exact hosted selector replay success and the later staged diagnostic carrier failure.
+HOSTED-CI.2.2.7 seeds the required Rust generated workspaces and reports carrier failures in the job log.
 
 ## Next Action
 
-HOSTED-CI.2.2.7 seeds emitted workspaces and reports carrier failures. SESSION-STARTUP-READING.14.2.3.9 owns Perl header admission.
+HOSTED-CI.2.2.8 owns corrective publication and the hosted result. SESSION-STARTUP-READING.14.2.3.9 owns Perl header admission.
 
 ## Recent Completions
 
+- HOSTED-CI.2.2.7 — Required offline Rust carrier workspaces use the repository lockfile and failed probes expose stderr.
 - HOSTED-CI.2.2.6 — Hosted selector replay passes. The later offline Rust carrier failure has a local reproduction.
 - SUPPORTING-SOURCE-READING.2.22 — The Julia staged file loader accepts pinned Unicode rule headers and preserves function extraction.
 - SESSION-STARTUP-READING.14.2.3.8 — Blind edges, bare blind edges and `call(...)` preserve exact child keys.
@@ -29,7 +30,6 @@ HOSTED-CI.2.2.7 seeds emitted workspaces and reports carrier failures. SESSION-S
 - SESSION-STARTUP-READING.14.2.3.2 — Ordered structural AND preserves each I-block result and the required-miss cursor.
 - SESSION-STARTUP-READING.14.2.3.1 — Default and single structural AND preserve exact public labels and legal private storage.
 - SESSION-STARTUP-READING.14.2.2 — Fresh Perl loads emitted UTF-8 bytes and retains metadata, result and cursor.
-- SESSION-STARTUP-READING.14.1.2 — The explicit Perl blind AND match section preserves its payload, capture and child result.
 
 ## History
 

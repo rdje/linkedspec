@@ -69,7 +69,7 @@ the independent testing campaign.
 
 - ID: `HOSTED-CI.2.2`
   Status: `active`
-  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`, `.2.2.5`, `.2.2.6`, `.2.2.7`
+  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`, `.2.2.5`, `.2.2.6`, `.2.2.7`, `.2.2.8`
   Goal: Fast-forward `main` with Actions enabled and verify the resulting hosted push run through completion.
   Acceptance: Observe `event: push` for the exact published SHA, branch, and workflow. Record the conclusion,
     runner evidence, and GitHub completion semantics.
@@ -191,11 +191,32 @@ the independent testing campaign.
   Commit: `HOSTED-CI.2.2.6: record hosted diagnostic carrier failure`.
 
 - ID: `HOSTED-CI.2.2.7`
-  Status: `pending`
-  Priority: Blocks corrective hosted publication of the current fixes.
+  Status: `done`
+  Activation commit: `011da93875acced4d7dd6c2b3d4d48a0edf58d11`.
   Goal: Run all required offline Rust generated-carrier workspaces with the repository's fetched dependencies and surface carrier failures in the hosted log.
   Issue: `.2.2.6` reproduces the first carrier's exit 101 with only locked registry archives cached. The child has a new manifest and no lockfile. Several later required probes use the same offline child route. The carrier driver saves stderr locally without reporting it on failure.
-  Acceptance: Seed each affected required child workspace from the repository lockfile. Keep child builds offline, verify emitted observations against the warm-cache route and preserve original failure codes with bounded stderr in the parent log. Run exact canonical CI and observe the next hosted attempt through completion.
+  Scope: The hosted failure activates the required CI portion of `SUPPORTING-SOURCE-READING.2.17`. The independent source-image test remains deferred under `SUPPORTING-SOURCE-READING.2.18`.
+  Acceptance: Seed each affected required child workspace from the repository lockfile. Keep child builds offline, reproduce the warm-cache observations and preserve original failure codes with bounded stderr in the parent log. Run exact canonical CI for the corrective push.
+  Verification tier: `canonical`
+  Focused checks: Lockfile-only Cargo cache through the ordinary Rust carrier, equality with warm-cache observations, failure logging and original exit status, exact historical source replay, shell syntax and rendered book.
+  Canonical trigger: Repair of required probes in the shared CI gate, followed by corrective publication and hosted observation in `.2.2.8`.
+  Claim verification: none: Exact dependency resolution, observed exit codes, source identity and comparison of existing probe observations.
+  Commit: `HOSTED-CI.2.2.7: seed offline Rust carrier workspaces`.
+
+  Acceptance Checklist (.2.2.7):
+
+  - [x] **REPRODUCE / ISSUE** — `tools/run_cargo_local.sh` running the ordinary carrier example with only locked registry archives reproduces exit 101. The parent job fails without showing the redirected Rust stderr.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The emitted Cargo workspace lacks the parent lock. Offline resolution rejects the yanked locked `pin-project-lite` version. The carrier driver redirects child diagnostics to its local output directory.
+  - [x] **FIX** — Seed each affected required child workspace through a shared test helper. Keep Cargo offline and report a bounded stderr tail with the original exit status on carrier failure.
+  - [x] **ADDRESSED (verified)** — The lockfile-only Rust carrier observations match the warm-cache oracle. A failing command keeps its exit status and makes its backend and diagnostic tail visible.
+  - [x] **NO REGRESSION** — The diagnostic adoption and historical objective checks validate the exact tooling changes and recover prior source images. The historical verifier admits the exact committed Perl child-rule repair and rejects stale or altered inputs. The staged canonical receipt governs landing.
+  - [x] **LOCKSTEP** — The book and Knowledge Map explain offline carrier resolution and the hosted diagnostic output. `.2.2.8` owns the next hosted result.
+
+- ID: `HOSTED-CI.2.2.8`
+  Status: `pending`
+  Goal: Publish the offline carrier repair and observe the exact hosted run through completion.
+  Dependencies: `.2.2.7` supplies the exact canonical receipt.
+  Acceptance: Match the hosted push to the published SHA and record the first Rust carrier checkpoint and the final conclusion. Use the job log to capture the backend diagnostic if a carrier fails.
 
 - ID: `HOSTED-CI.3`
   Status: `pending`
@@ -216,7 +237,8 @@ failures. `HOSTED-CI.2.2.2` verifies the `main` push through its completed failu
 confirms those controls pass on the hosted push and records the later selector
 failure. `.2.2.5` repairs exact gzip replay. `.2.2.6` records that the next
 hosted run passed selector replay and failed in staged diagnostic carriers.
-`.2.2.7` owns offline carrier resolution and failure reporting.
+`.2.2.7` repairs offline carrier resolution and failure reporting.
+`.2.2.8` owns the next hosted outcome.
 The push run verified the checkout mount, full Git history, and dependency setup.
 Full Git history is required by claims and historical replay. Check backing
 storage in the hosted setup log. `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` owns the

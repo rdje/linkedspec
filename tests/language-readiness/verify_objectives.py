@@ -1163,9 +1163,33 @@ FACTORY_SOURCE_SUPPORT = (
 )
 
 
+OFFLINE_CARRIER_PREIMAGE = '3f567b6825fb61e2051595f41ee853852e3c412a'
+OFFLINE_CARRIER_IMAGES = {
+    'rust/linkedspec-runtime/tests/inter_match_gap_capture_contract.rs': ('source', '97b18f68a7bf1948ea1819b87118e178a230ca775b4096c44e33324ea77ed569'),
+    'rust/linkedspec-runtime/tests/progressive_span_dispatch_contract.rs': ('source', '5352be65b310d2010ed0e78799f9ef164fb2b9d74751323561d0579671047d68'),
+    'rust/linkedspec-runtime/tests/recursive_observation_contract.rs': ('source', 'bfe23c82cb20b3e1bdafa8544724dbb7cb1633b1c90e686a74d164b47bc6d4ac'),
+    'rust/linkedspec-runtime/tests/staged_ast_enrichment_contract.rs': ('source', '1a24a0457917447dac2eb9f33a64b54e9a0fbdcf7dfcee45af77c7389ab2f5bf'),
+    'tools/check_staged_diagnostic_adoption_sources.py': ('source', 'a0bc44480260c806793d70131f9468f33f29f355730f68e3ebbbaec721a45ee0'),
+    'tools/probe_staged_diagnostic_carriers.sh': ('support', '731b9564a29cc4aca20ed12aca6c052e9df731c1bdd13cad5539ad111f47a3a5'),
+}
+
+
+def offline_carrier_history(read, *paths):
+    """Verify offline carrier repairs before replaying their exact Git preimages."""
+    def previous(path):
+        contents = read(path)
+        if path not in paths:
+            return contents
+        kind, fingerprint = OFFLINE_CARRIER_IMAGES[path]
+        require(digest(contents) == fingerprint, f'unreviewed artifact CI {kind}: {path}')
+        return git('show', f'{OFFLINE_CARRIER_PREIMAGE}:{path}')
+    return previous
+
+
 def owned_staged_diagnostic_admission_stage(read=None):
     """Check current diagnostic wiring before exposing the committed CI predecessor."""
     read = read_relative if read is None else read
+    read = offline_carrier_history(read, 'tools/probe_staged_diagnostic_carriers.sh')
     current_image_admissions(read)
 
     class DiagnosticStage(_IMAGE_MODULE.SourceBackedCIStage):
@@ -1620,6 +1644,7 @@ def falsify_current_source_stage(stage_factory, read_input=None):
 def owned_staged_diagnostic_source_stage(read=None):
     """Preserve the historical staged inputs beneath exact hard-cap adoption."""
     read = read_relative if read is None else read
+    read = offline_carrier_history(read, 'rust/linkedspec-runtime/tests/staged_ast_enrichment_contract.rs')
     images = current_image_admissions(read)
     sources = (
         ('capability_conformance/staged_ast_enrichment_contract.json',
@@ -1807,6 +1832,7 @@ def owned_lua_diagnostic_consumer_stage(read=None):
     read = read_relative if read is None else read
     images = current_image_admissions(read)
     name = 'tools/check_staged_diagnostic_adoption_sources.py'
+    read = offline_carrier_history(read, name)
     activation = 'e8e70f99fcdb759cef028b35d6385410440390df'
     previous_commit = 'a68f8b141d4e808c2fc9431ae305b84ea0ccc7f7'
     previous_sha256 = '3c48e391077f012c77df34fed087f93c35cb600a6019f7950f55940180aecf26'
@@ -2561,6 +2587,7 @@ def owned_rust_observation_source_stage(read=None, images=None):
     read = read_relative if read is None else read
     images = current_image_admissions(read) if images is None else images
     name = 'rust/linkedspec-runtime/tests/recursive_observation_contract.rs'
+    read = offline_carrier_history(read, name)
     require(name not in images.rows, 'Rust observation source crosses image evolution')
     parent = '9f385ef63b9109ef5383f31391bc85b9a14ac541'
     commit = 'da42be2e949e55bf86680b0a2443c4339ddab06f'
@@ -2667,6 +2694,7 @@ def falsify_owned_rust_observation_source():
 
 def owned_progressive_source_stage(read=None, images=None):
     read = read_relative if read is None else read
+    read = offline_carrier_history(read, 'rust/linkedspec-runtime/tests/progressive_span_dispatch_contract.rs')
     images = current_image_admissions(read) if images is None else images
     names = tuple(row[0] for row in PROGRESSIVE_SOURCE_IMAGES)
     protected = set(images.rows) | set(RUST_NUMERIC_IMAGES) | {
@@ -3535,6 +3563,14 @@ def phase0_fixture_reader(read, images, expected_table=PHASE0_FIXTURE_SHA256):
 
 def owned_product_successor_reader(read, images):
     """Verify exact current sources before exposing the existing product images."""
+    read = offline_carrier_history(read, 'rust/linkedspec-runtime/tests/inter_match_gap_capture_contract.rs')
+    perl_contracts = 'perl/LinkedSpec/ActionIR/Contracts.pm'
+    perl_child_keys_commit = '23b8e1b7853c05a6e388a3555b32fecc25c07325'
+    perl_child_keys_parent = '58f2d999b041f621684f119aae150b35fc76d7c0'
+    require(git('rev-parse', perl_child_keys_commit + '^1').strip() == perl_child_keys_parent.encode(),
+            'Perl child-rule successor parent mismatch')
+    images.image(perl_child_keys_parent, perl_contracts,
+                 'fb82fe254c7cef42878044547b4f19045506f63ff547b9d1e56d46a8b25251c1')
     rust_expr = 'rust/linkedspec-core/src/expr.rs'
     rust_escape_commit = '76ce790ee6218b544747fa013a5f5b2fe7d7467b'
     rust_escape_parent = 'c882b8cac3cae1d258c683641ce85af77bde10ae'
@@ -3551,8 +3587,8 @@ def owned_product_successor_reader(read, images):
          '049c5874f4f0feaa7a16bb46b26c61041d6565de92f57aa292400d4cb2652d57'),
         ('julia/src/runtime/Interpreter.jl', 'c2b07c41d08dc449c3e96ae3261e2d579f8148fe',
          '270f0e5dc4b5b8d66de40eff7bface7bc074779004cc973cf2d8dd605621f02a'),
-        ('perl/LinkedSpec/ActionIR/Contracts.pm', '5955c0a9031f91f112c5cb0c65c106daa1aa6393',
-         'fb82fe254c7cef42878044547b4f19045506f63ff547b9d1e56d46a8b25251c1'),
+        (perl_contracts, perl_child_keys_commit,
+         '123b301281b4111bfa1c01d7984789454123266ff452eec5e716e2382262f2b3'),
         (rust_expr, rust_escape_commit,
          '70756284fa44698fe17b1a5b8857fccb26b78c4bdf7a679953ff9edd0bfae831'),
         ('rust/linkedspec-runtime/src/engine.rs', '0cce7be20a4ab2e868154302acd4049f17003d46',

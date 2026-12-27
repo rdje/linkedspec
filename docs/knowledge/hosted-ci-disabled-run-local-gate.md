@@ -15,10 +15,11 @@ answers:
   - "why did the Perl REP_ACODE collection seam check reject the result storage repair"
   - "why did hosted staged diagnostic carriers fail with exit 101 after selector replay"
   - "why can a new offline Rust carrier workspace fail with a locked Cargo cache"
+  - "where does hosted CI print Rust diagnostic carrier stderr on failure"
 date: 2026-12-27
 status: current
 tags: [ci, environment]
-evidence: "HOSTED-CI.1 and ADR 0148 restore push to main, pull request, and dispatch. HOSTED-CI.2.1 verified the Actions setting. HOSTED-CI.2.2.5 verifies exact gzip replay. HOSTED-CI.2.2.6 records hosted selector success and reproduces the later Rust carrier failure."
+evidence: "ADR 0148 restores hosted Actions. HOSTED-CI.2.2.5 verifies exact gzip replay. HOSTED-CI.2.2.6 records hosted selector success and reproduces the later Rust carrier failure. HOSTED-CI.2.2.7 fixes the offline carrier and exposes failed stderr."
 reverify:
   - "gh api repos/rdje/linkedspec/actions/permissions --jq .enabled"
   - "gh run list --workflow ci.yml --branch main --event push"
@@ -27,6 +28,7 @@ reverify:
   - "bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py"
   - "bash tools/run_python_project_data.sh tools/check_repeated_action_result_contract.py"
   - "gh api repos/rdje/linkedspec/actions/runs/52133155860/attempts/2"
+  - "bash tools/probe_staged_diagnostic_carriers.sh"
 ---
 
 The canonical command is `bash tools/run_ci_local.sh`. GitHub Actions runs it on
@@ -77,7 +79,13 @@ exit 101 through the ordinary Rust carrier example. The example creates an
 offline workspace for emitted code. Its resolver excludes the cached yanked
 `pin-project-lite` version in the absence of a lockfile. Seeding its lockfile
 from `rust/Cargo.lock` restores the exact warm-cache observations.
-`HOSTED-CI.2.2.7` owns the repair and a further hosted run.
+The required Rust carrier probes now seed their emitted workspaces from
+`rust/Cargo.lock` before invoking Cargo offline. Cargo resolves the synthetic
+package in the child workspace and updates that workspace's lockfile.
+`tools/probe_staged_diagnostic_carriers.sh` keeps each backend's stderr log
+under `.linkedspec-data/staged-diagnostic-carriers/` and prints the backend,
+exit code and a bounded tail on failure. `HOSTED-CI.2.2.8` verifies the next
+hosted run.
 
 The local reference-scope test runs before that selector checkpoint.
 `perl_entry_compiler_predecessor` verifies the parent relationships and exact

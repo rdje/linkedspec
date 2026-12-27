@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-27 — Make offline Rust carrier CI use the fetched dependency versions
+
+HOSTED-CI.2.2.7 seeds generated Rust workspaces from the repository lockfile.
+Failed diagnostic carriers print the backend, exit code and stderr tail.
+
 ## 2026-12-27 — Record hosted selector replay success
 
 HOSTED-CI.2.2.6 confirms exact selector replay on the corrective push.

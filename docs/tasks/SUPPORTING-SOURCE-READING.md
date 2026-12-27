@@ -817,7 +817,8 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Status: `deferred`
   Goal: Make offline emitted-host verification use reproducible dependencies.
   Reproduce: `tools/probe_staged_diagnostic_carriers.sh` cannot resolve a fresh host with only yanked `pin-project-lite` 0.2.17 cached.
-  Next: Verify with a fresh cache after the Dart fix. Local fetch of 0.2.19 restored the gate.
+  Prior local outcome: Fetching 0.2.19 restored the gate.
+  Next: `HOSTED-CI.2.2.7` owns the required CI probes after the fresh hosted failure. Other emitted-host verification remains deferred.
   Claim verification: none: Exact dependency resolution result.
   Commit: `pending`
 

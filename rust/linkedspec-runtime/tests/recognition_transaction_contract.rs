@@ -664,6 +664,9 @@ fn nesting_rejection_and_token_drop_restore_before_invalidation() {
         .expect("leave restored token-drop frame");
 }
 
+#[path = "support/offline_cargo.rs"]
+mod offline_cargo;
+
 mod integration {
     use super::*;
     use linkedspec_core::compiler::compile;
@@ -887,6 +890,8 @@ Child::AND
             ),
         )
         .expect("write emitted transaction manifest");
+        offline_cargo::seed_workspace_lock(&project.root)
+            .expect("seed emitted transaction Cargo.lock");
         fs::write(
             project.root.join("src/main.rs"),
             format!(

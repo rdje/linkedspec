@@ -27,7 +27,12 @@ MIGRATIONS = {
     'rust/linkedspec-runtime/tests/staged_ast_enrichment_contract.rs': [
         ('"diagnostics": 37,', '"diagnostics": 38,'), ('"mutations": 123,', '"mutations": 134,'),
         ('            "staged_diagnostic_truncated",\n',
-         '            "staged_diagnostic_truncated",\n            "staged_diagnostic_limit_exceeded",\n')],
+         '            "staged_diagnostic_truncated",\n            "staged_diagnostic_limit_exceeded",\n'),
+        ('use std::time::{SystemTime, UNIX_EPOCH};\n',
+         'use std::time::{SystemTime, UNIX_EPOCH};\n\n#[path = "support/offline_cargo.rs"]\nmod offline_cargo;\n'),
+        ('    .expect("write emitted staged-AST manifest");\n',
+         '    .expect("write emitted staged-AST manifest");\n'
+         '    offline_cargo::seed_workspace_lock(&project.root).expect("seed emitted staged-AST Cargo.lock");\n')],
     'dart/test/staged_ast_enrichment_contract_test.dart': [
         ("'diagnostics': 37,", "'diagnostics': 38,"), ("'mutations': 123,", "'mutations': 134,"),
         ("contract['expected_counts'])['mutations'], 123)", "contract['expected_counts'])['mutations'], 134)")],

@@ -35,7 +35,7 @@ Targeted startup follows ADR0123. Scanner parent .86.3, compact hash-key .50 and
 
 | Tree | Status | Roadmap lane | Current frontier | File |
 | --- | --- | --- | --- | --- |
-| `HOSTED-CI` | `active` | `Repository integration / canonical CI` | `.2.2.6` records hosted selector success and the later carrier failure. `.2.2.7` owns offline carrier resolution and failure reporting. | [docs/tasks/HOSTED-CI.md](docs/tasks/HOSTED-CI.md) |
+| `HOSTED-CI` | `active` | `Repository integration / canonical CI` | `.2.2.7` repairs offline Rust carrier resolution and failure reporting. `.2.2.8` owns the corrective push and hosted outcome. | [docs/tasks/HOSTED-CI.md](docs/tasks/HOSTED-CI.md) |
 | `GENERATED-TASK-INDEX` | `done` / source-index repair | `Generated artifacts / task continuity` | Capacity/source inputs and canonical integration complete; source-derived optional outputs/staged validation; continue TYPE45.3.2 after clean landing. | [docs/tasks/GENERATED-TASK-INDEX.md](docs/tasks/GENERATED-TASK-INDEX.md) |
 | `OPENAI-TOOL-API` | `deferred` / planning .1 complete | `Future conversational integration` | Director-requested deferred tool/API/UI plan; implementation order stays unchanged. | [docs/tasks/OPENAI-TOOL-API.md](docs/tasks/OPENAI-TOOL-API.md) |
 | `TYPE-REFERENCE-BOOK` | `active` / remaining reference work scheduled | `.spec documentation / complete type and fluent reference` | Selected output cleanup and the `.45.3.9` verifier repair published at `a4eabffcd`. | [docs/tasks/TYPE-REFERENCE-BOOK.md](docs/tasks/TYPE-REFERENCE-BOOK.md) |

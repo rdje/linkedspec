@@ -35,6 +35,9 @@ use std::process::Command;
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+#[path = "support/offline_cargo.rs"]
+mod offline_cargo;
+
 const CONTRACT_SOURCE: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../capability_conformance/progressive_span_dispatch_contract.json"
@@ -551,6 +554,7 @@ Child:: I { span = hash("source_id", "input", "start", 0, "end", 1, "provenance"
         ),
     )
     .expect("write emitted progressive manifest");
+    offline_cargo::seed_workspace_lock(&project.root).expect("seed emitted progressive Cargo.lock");
     fs::write(
         project.root.join("src/main.rs"),
         [
