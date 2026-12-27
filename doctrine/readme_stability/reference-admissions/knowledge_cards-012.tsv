@@ -90,7 +90,7 @@ docs/knowledge/sexpr-document-entry-prefix-validation.md	TYPE-REFERENCE-BOOK.1.2
 docs/knowledge/shared-host-ram-budget.md	TYPE-REFERENCE-BOOK.1.2.23.4.14	4ade2a571c0117a26b3f1d506e3fe0fe8c04d6c1ff508a54afe918c415946a8b
 docs/knowledge/short-wrapper-alias-retirement-policy.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e7869aef2373a7ad165b8fe9ae83e32c84227444d99ee23f8a53773e75f855b
 docs/knowledge/simenv-variable-dispatch-mismatch.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4687335776d8d9e699559fb611cf53b3bead6feb27ac591ae34c2689fee1873f
-docs/knowledge/single-quoted-action-strings-variant-contract.md	SUPPORTING-SOURCE-READING.2.4	3d9c089cb43968949250d39b33fdc407e33f0d8b301f52d3221205f02e4d0729
+docs/knowledge/single-quoted-action-strings-variant-contract.md	SUPPORTING-SOURCE-READING.2.21	d724fa708b3adf16d2c36cda1210afbff02a598f365d9bde3e27cc53d5aed4d8
 docs/knowledge/six-source-task-data-epoch-boundary.md	TYPE-REFERENCE-BOOK.1.2.23.4.42	9094767ddf2c6635e79b22fde37979f1ca7b1390bc462c2dfc473225c9ddd4c6
 docs/knowledge/six-variant-unicode-17-case-parity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	69a880919afc9db79fb64cde9c191edfc6444fea2c4fe6394156c803e7639ccd
 docs/knowledge/sparse-and-outgoing-edge-sequence-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0f7d8bd9dafc9443b95935110939b5f0b6224b9622a877c1c900544a12012be0

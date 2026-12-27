@@ -56,9 +56,10 @@ public example examples/compact-fluent-literals.spec also compiles and executes 
 independent emitted Rust. Existing spacing/source-fidelity checks protect direct
 dependents. Full admission is separate51.1; no proof archives are tracked.
 
-Escaped-string values remain unchanged: both current compact and braced CLI retain
-the backslash in the escaped-quote control. Existing SUPPORTING-SOURCE-READING.2.4
-owns decoding semantics; a nearby test does not reactivate it under rule24.
+At `.52.2`, both compact and braced CLI routes retained the backslash in the
+escaped-quote control. `SUPPORTING-SOURCE-READING.2.21` repairs the subsequently
+reproduced Rust value defect in the expression parser. The boundary logic still
+preserves the full quoted token before its three documented escape pairs decode.
 
 ## Perl compact-regex capture repair
 

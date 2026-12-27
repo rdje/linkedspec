@@ -31,6 +31,13 @@ Top::
 
 The JSON result is `["a\\r\\nb","a\\r\\nb","@capture_gaps"]`.
 
+```text
+Top::
+ I { return(["\\", "\"", '\'']) }
+```
+
+This returns a backslash, a double quote, and a single quote. The JSON result is `["\\","\"","'"]`.
+
 Multi-argument constructors read values inside user functions too: `array(value, value)` and `[value, value]` produce the same pair. See the
 [complete function example](value-container-flow-helper-reference.md#array-constructors-inside-functions), including a local assignment separated from its return by a newline.
 ## Value kinds, numeric notation and callable results

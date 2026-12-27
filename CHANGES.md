@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-27 — Decode documented Rust action string escapes
+
+SUPPORTING-SOURCE-READING.2.21 decodes the three documented escape pairs
+under either quote delimiter. Written unknown escapes retain their characters.
+
 ## 2026-12-27 — Preserve rule labels in Perl repeated AND actions
 
 SESSION-STARTUP-READING.14.2.3.6 preserves digit and combining-mark starts

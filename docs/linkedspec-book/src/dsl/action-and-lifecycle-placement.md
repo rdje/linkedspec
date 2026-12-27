@@ -917,7 +917,8 @@ chain executes as a lifecycle statement for the receiver marker.
 ### Literal parentheses in compact calls
 
 Rust, Perl and Dart find argument boundaries without counting parentheses inside single-quoted, double-quoted
-or supported regex-helper literals. Escaped quotes stay inside their literal; existing string-value interpretation is unchanged.
+or supported regex-helper literals. Escaped quotes stay inside their literal and decode according to the
+[DSL string value rules](values-containers-and-flow-helpers.md).
 Nested calls, multiline lifecycle arguments and attached `.when(...)` conditions use the same boundary rule.
 Division calls such as `/(9, 3)` retain their existing call syntax.
 

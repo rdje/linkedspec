@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Extend exact Perl labels through the remaining handler and edge families.
+Restore the hosted selector checkpoint’s exact archive replay.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.2.3.6 preserves exact labels in repeated AND action collection.
+SUPPORTING-SOURCE-READING.2.21 decodes the three supported Rust action string escape pairs under both delimiters.
 
 ## Next Action
 
-Verify the remaining Perl handler and reference families under SESSION-STARTUP-READING.14.2.3.
+Resolve the hosted selector archive replay failure recorded by HOSTED-CI.2.2.4.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.21 — Rust action values decode supported pairs and preserve written unknown escapes.
 - SESSION-STARTUP-READING.14.2.3.6 — Repeated AND preserves exact labels and each group result, including null.
 - SESSION-STARTUP-READING.14.2.3.5 — Native and standalone Perl preserve `_` without declaring a reserved variable.
 - SESSION-STARTUP-READING.14.2.3.4 — Repeated choices preserve labels, value collection and minimum-match behavior in native and standalone Perl.
@@ -29,7 +30,6 @@ Verify the remaining Perl handler and reference families under SESSION-STARTUP-R
 - SUPPORTING-SOURCE-READING.2.20 — The composed historical gap-capture reader initializes from a fresh import and restores the predecessor.
 - SUPPORTING-SOURCE-READING.2.19 — The current Perl gap-capture AST expectation and its historical fixture agree with their respective source revisions.
 - SUPPORTING-SOURCE-READING.2.4 — Dot's Perl string-literal parity repair verified through direct, aggregate, and generated execution.
-- HOSTED-CI.2.2.3 — Fresh-runner task-narrative fixture workspace repaired and focused checks passed.
 
 ## History
 

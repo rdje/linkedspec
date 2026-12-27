@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `7a17bf2fcfe53befa9d352a534bfecde5294bcbb` — clean activation for SESSION-STARTUP-READING.14.2.3.6.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.3.6`, subject `SESSION-STARTUP-READING.14.2.3.6: preserve rule labels in Perl repeated AND actions`.
-- active_work_unit: `SUPPORTING-SOURCE-READING.2` Rust quoted-string escape decoding.
+- activation_commit: `c882b8cac3cae1d258c683641ce85af77bde10ae` — clean activation for SUPPORTING-SOURCE-READING.2.21.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.21`, subject `SUPPORTING-SOURCE-READING.2.21: decode documented Rust action string escapes`.
+- active_work_unit: `HOSTED-CI.2.2.4` exact hosted selector checkpoint outcome.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Open `SUPPORTING-SOURCE-READING.2.21` for BUG-002, then repair Rust action literal decoding and test the native, reconstructed and generated routes.
-- in_flight_uncommitted: None in main. The ignored transfer queue contains the verified Perl patches now represented on main.
+- next_action: Record hosted run `52012666243` and repair the selector gzip replay with the exact level-9 writer.
+- in_flight_uncommitted: None in main.
 - publication: `origin/main` is `8c405575f` with local CI green. Hosted run `52012666243` passes task-narrative and fails selector gzip; exact level-9 replay passes. `HOSTED-CI.2.2.4` owns the outcome. Cadence is 500 commits or 1.5 GB.
-- audit_intake: Dot’s `8c40557` v3 BUG-002 reproduces in the Rust CLI, including compact fluent calls. The Perl CLI decodes the documented pairs and both preserve BUG-001 unknown pairs.
+- audit_intake: Dot’s `8c40557` v3 BUG-002 fixtures pass with repaired Rust. Focused native, reconstructed, generated-plan and fresh emitted checks pass.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.

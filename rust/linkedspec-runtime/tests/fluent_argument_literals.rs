@@ -15,7 +15,15 @@ fn cases() -> Vec<(&'static str, Value)> {
         (r#"")""#, json!(")")),
         (r#""(""#, json!("(")),
         (r#"')('"#, json!(")(")),
-        (r#""é🦀)\"(""#, json!(r#"é🦀)\"("#)),
+        (
+            r#"["\\", "\"", "\'", '\\', '\"', '\'']"#,
+            json!(["\\", "\"", "'", "\\", "\"", "'"]),
+        ),
+        (
+            r#"["a\r\nb", 'é\🦀\s$@', "\\\n"]"#,
+            json!([r"a\r\nb", r"é\🦀\s$@", r"\\n"]),
+        ),
+        (r#""é🦀)\"(""#, json!(r#"é🦀)"("#)),
         (r#"cat(")", "(")"#, json!(")(")),
         (r#"matches(")", /\)/)"#, json!(true)),
         (r#"matches("(", /[(]/)"#, json!(true)),
@@ -47,6 +55,7 @@ fn division_calls_keep_fluent_boundaries_and_values() {
 
 fn sources(argument: &str) -> Vec<String> {
     vec![
+        format!("Top::\n I {{ return({argument}) }}\n /x/\nChild: /y/\n"),
         format!("Top::\n I.return({argument})\n /x/\nChild: /y/\n"),
         format!("Top:: I.return({argument}) /x/\nChild: /y/\n"),
         format!("Top::\n /x/ -> Child .return({argument})\nChild: /y/\n"),

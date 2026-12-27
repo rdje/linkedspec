@@ -3884,7 +3884,20 @@ impl<'a> Parser<'a> {
                 continue;
             }
             if ch as char == quote {
-                let value = self.src[start..self.pos].to_string();
+                let raw = &self.src[start..self.pos];
+                let mut value = String::with_capacity(raw.len());
+                let mut chars = raw.chars().peekable();
+                while let Some(ch) = chars.next() {
+                    // Unknown pairs keep the backslash and the following character.
+                    let literal = if ch == '\\' {
+                        chars
+                            .next_if(|next| matches!(*next, '\\' | '"' | '\''))
+                            .unwrap_or(ch)
+                    } else {
+                        ch
+                    };
+                    value.push(literal);
+                }
                 self.advance(1); // consume closing quote
                 return Ok(Expr::StringLiteral { value });
             }

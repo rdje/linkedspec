@@ -8,6 +8,7 @@ answers:
   - which quote style should be used around a pattern containing double quotes
   - why does Perl newline escape decoding depend on the helper or assignment route
   - how does Perl preserve backslash escapes and sigils in generated DSL string literals
+  - which quoted escape pairs does the Rust action parser decode
 date: 2026-09-23
 status: current
 tags: [dsl, strings, quotes, perl, rust, dart, julia, variants]
@@ -62,3 +63,15 @@ Perl as in the other runtimes. `"@capture_gaps"` retains the directive text.
 The generated-source contract exercises native and independently loaded
 execution. The multiline regex controls supply physical LF or CRLF when a
 physical line ending is part of the subject.
+
+## December 27 Rust escape repair
+
+`SUPPORTING-SOURCE-READING.2.21` repairs BUG-002 reproduced in Dot's
+`8c40557` audit and the normal file and fluent Rust CLI routes. The Rust
+expression scanner already found the closing delimiter, but stored the
+original bytes inside the quotes. `parse_string` now decodes exactly `\\`,
+`\"`, and `\'` under either quote delimiter. Unknown pairs such as `\r`,
+`\n`, `\s`, and a backslash followed by a Unicode scalar keep their written
+characters. S-expression document parsing retains its raw lexemes. The
+runtime fluent and emitted-source suites check the action value through the
+public and reconstructed carriers.

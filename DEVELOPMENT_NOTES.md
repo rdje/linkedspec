@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Decode quoted values in the Rust expression parser
+
+The quote scanner identifies the original literal boundary. The expression
+parser decodes backslash, double quote and single quote into the stored
+string value. Native actions, fluent calls and compiled-state carriers
+read that value. The S-expression document reader keeps its raw lexemes.
+
 ## 2026-12-27 — Share the exact Perl repeated AND storage name
 
 Both the outer repetition and its local AND coderef receive the selected

@@ -328,7 +328,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Status: `pending`
   Goal: Repair and verify supporting-source findings.
   Dependencies: Source and tool evidence. ADR0123 governs scope.
-  Children: `.2.1` through `.2.20`.
+  Children: `.2.1` through `.2.21`.
   Verification: Leaf checks first. Close the parent after designated verification.
   Commit: `pending`
 
@@ -870,6 +870,29 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   - [x] **NO REGRESSION** — Exact predecessor reads, corrupt-current-source denials, deterministic capture and denied I/O controls pass.
   - [x] **LOCKSTEP** — The self-hosted grammar fact card records the initialization and the cold test route.
 
+- ID: `SUPPORTING-SOURCE-READING.2.21`
+  Status: `done`
+  Activation commit: `c882b8cac3cae1d258c683641ce85af77bde10ae`.
+  Goal: Decode the three documented quoted-string escape pairs in Rust action expressions.
+  Issue: On `8c40557`, Dot's audit and the local Rust CLI showed retained backslashes for all three documented pairs under either DSL delimiter. The Perl CLI decoded the six values. Both CLIs preserved the earlier unknown-escape regression. The compact Rust fluent-call test also expected a retained backslash.
+  Dependencies: `.2.4` owns the Perl string-literal parity repair. The DSL value chapter defines the exact three recognized escape pairs. The Rust action expression parser and runtime are the affected surface.
+  Acceptance: Preserve the six defined values, unknown escapes, literal `$` and `@`, mixed sequences and Unicode in normal action bodies and compact fluent calls. Check native execution, reconstructed compiled state, generated-plan execution, a freshly emitted Rust consumer and the primary Rust CLI. Preserve the S-expression document's original byte and raw lexeme contract.
+  Verification tier: `focused`
+  Focused checks: `bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-runtime --test fluent_argument_literals --test sexpr_document_v1`; `bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core --lib expr::tests::parse_string`; `bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-runtime --test source_emitter emitted_quoted_action_strings_apply_dsl_escapes -- --exact`; direct Rust CLI replay of the minimized and compound fixtures and book example; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs Rust action-expression values carried by existing parser routes and generated source.
+  Claim verification: none: Exact expected decoded and preserved values from authored assertions and the recorded audit fixtures.
+  Verification: The parent sources fail the new native action and primary CLI assertions for both quote styles. The repaired Rust CLI passes Dot's minimized fixture, both compound quote suites, and the original unknown-escape fixture. Focused native, reconstructed, generated-plan, freshly emitted Rust, strict S-expression, and book execution checks pass.
+  Commit: `SUPPORTING-SOURCE-READING.2.21: decode documented Rust action string escapes`.
+
+  Acceptance Checklist (.2.21):
+
+  - [x] **REPRODUCE / ISSUE** — The local Rust CLI and matching tests retain backslashes for all three defined pairs, including the compact fluent escaped-quote case.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `rust/linkedspec-core/src/expr.rs` locates the closing delimiter but stores the interior verbatim. `Expr::StringLiteral` passes that string to execution.
+  - [x] **FIX** — Decode only the three documented pairs at the Rust expression value boundary.
+  - [x] **ADDRESSED (verified)** — Dot's minimized and compound cases return the expected values through the normal Rust CLI. Braced and fluent actions, reconstructed state, generated plans and an independently compiled emitted module agree.
+  - [x] **NO REGRESSION** — Unknown pairs, Unicode, literal sigils, regex arguments, the original BUG-001 control and strict raw S-expression document replay pass.
+  - [x] **LOCKSTEP** — Update the mdBook examples, quote contract, historical compact-parser qualification, roadmap and resume pointer.
+
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
   Activation commit: `51fa104fe3b8cff023bb9272e17e4f2a222f9ecf`.
@@ -903,6 +926,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 | 2 | `SUPPORTING-SOURCE-READING.2.4` | `done` | Perl escape parity verified. |
 | 3 | `SUPPORTING-SOURCE-READING.2.19` | `done` | Gap directive expectation corrected. |
 | 4 | `SUPPORTING-SOURCE-READING.2.20` | `done` | Cold historical fixture replay verified. HOSTED-CI.2.2.4 owns the next publication check. |
+| 5 | `SUPPORTING-SOURCE-READING.2.21` | `done` | Rust action string escapes verified through native and generated routes. |
 
 ## Decisions
 

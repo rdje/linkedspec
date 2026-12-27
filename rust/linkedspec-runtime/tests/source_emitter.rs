@@ -406,6 +406,32 @@ mod literal_example {
 }
 
 #[test]
+fn emitted_quoted_action_strings_apply_dsl_escapes() {
+    let source = r#"Top::
+ I { return(["\\", "\"", "\'", '\\', '\"', '\'', "a\r\nb", "é🦀\s$@"]) }
+"#;
+    let parsed = parse_spec_with_user_functions(source).expect("parse quoted escape fixture");
+    validate(&parsed).expect("validate quoted escape fixture");
+    let compiled = compile(&parsed).expect("compile quoted escape fixture");
+    let generated = emit_rust_source_v2(&compiled, "quoted-escape-pairs.spec")
+        .expect("emit quoted escape fixture");
+    let checks = r#"
+#[cfg(test)]
+mod quoted_escapes {
+    #[test]
+    fn recognized_pairs_decode_and_unknown_pairs_survive() {
+        let expected = serde_json::json!(["\\", "\"", "'", "\\", "\"", "'", r"a\r\nb", r"é🦀\s$@"]);
+        assert_eq!(crate::execute("").unwrap(), expected);
+    }
+}
+"#;
+    run_generated_crate(
+        "linkedspec_quoted_escapes",
+        format!("{generated}\n{checks}"),
+    );
+}
+
+#[test]
 fn emitted_cat_arity_example_preserves_values_and_effects() {
     let source = include_str!("../../../examples/cat-arity.spec");
     let parsed = parse_spec_with_user_functions(source).expect("parse cat arity example");
