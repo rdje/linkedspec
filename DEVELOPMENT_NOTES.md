@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Verify local artifact and checkout recovery
+
+The secondary Perl worktree's staged patch reconstructs its exact index
+against the saved base. Its ignored files are backed up with their metadata.
+The guarded Cargo clean leaves locked offline metadata available and the
+canonical CI receipt continues to match the published revision.
+
 ## 2026-12-27 — Pin the selector checkpoint gzip writer
 
 The selector reader recreates historical sorted JSON from exact binary

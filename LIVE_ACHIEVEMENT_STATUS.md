@@ -6,14 +6,15 @@ Verify the selector replay repair in hosted CI.
 
 ## Latest Completed Slice
 
-HOSTED-CI.2.2.5 restores exact selector gzip replay across Python defaults.
+REPO-HYGIENE.46 verifies recovery and reclaims idle build and replay outputs.
 
 ## Next Action
 
-Publish the verified corrective revision and observe hosted CI under HOSTED-CI.2.2.6.
+Observe hosted CI for the published `5c9dc0f0a` revision under HOSTED-CI.2.2.6.
 
 ## Recent Completions
 
+- REPO-HYGIENE.46 — Verified idle artifacts and a recoverable duplicate checkout were removed.
 - HOSTED-CI.2.2.5 — Explicit gzip parameters reproduce the archived selector bytes.
 - HOSTED-CI.2.2.4 — The hosted task-narrative repair passes. The selector archive replay failure has a reproduction.
 - SUPPORTING-SOURCE-READING.2.21 — Rust action values decode supported pairs and preserve written unknown escapes.
@@ -29,7 +30,6 @@ Publish the verified corrective revision and observe hosted CI under HOSTED-CI.2
 - SESSION-STARTUP-READING.10.1 — Seeded and unseeded blind AND compilation produce the same Perl source and results.
 - SESSION-STARTUP-READING.14.1.1 — Literal results, regex behavior and callable returns agree across native and independently loaded Perl.
 - SESSION-STARTUP-READING.14.3 — Native and independently loaded Perl handlers preserve seeded package scalars.
-- SUPPORTING-SOURCE-READING.2.20 — The composed historical gap-capture reader initializes from a fresh import and restores the predecessor.
 
 ## History
 

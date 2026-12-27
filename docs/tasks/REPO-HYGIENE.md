@@ -6,7 +6,7 @@
 - Status: `active` / .24.1/.24.2 complete; remaining checker/residue work scheduled
 - Roadmap lane: `Overall roadmap — repository maintenance`
 - Created: `2026-06-16`
-- Last updated: `2026-12-23`
+- Last updated: `2026-12-27`
 - Owner: repo-local workflow
 
 ## Goal
@@ -32,7 +32,20 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.45`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.46`.
+
+- ID: `REPO-HYGIENE.46`
+  Status: `done`
+  Activation commit: `5c9dc0f0a954887e2bbc29deb22aa0ba414fe678`.
+  Goal: Reclaim the verified idle artifacts from the director's December 27 disk cleanup request and record their disposition.
+  Acceptance: Check ownership, liveness and recovery before removing any build output, completed replay, duplicate checkout or log. Verify the cleaned paths, locked offline dependency resolution and the exact published CI receipt.
+  Verification tier: `focused`
+  Focused checks: Scoped allocated-size checks, Git and nested repository boundaries, open files and inodes, archive member identity, secondary index reconstruction, residue, locked offline Cargo metadata and the committed CI receipt.
+  Canonical trigger: Next clean push.
+  Claim verification: none: Dated local disposal and exact recovery and residue observations.
+  Outcome: Removed idle primary Cargo products before and after canonical CI, archive-identical objective replays, intermediate compiler files and completed logs without maintained readers. Retired the secondary Perl worktree after comparing its product blobs with main and verifying exact reconstruction of its staged index. Its branch and ignored recovery copy retain the source needed to reconstruct the checkout. Offline Cargo metadata and the receipt for the published revision pass. `.26` retains historical reader custody.
+  Recovery: `.linkedspec-data/scratch/perl-worktree-preservation.xwbBRgnS` holds the base commit, binary-capable staged patch, archive of ignored files and checksums for `codex/perl-action-result-scope-20261226`.
+  Commit: `REPO-HYGIENE.46: record verified idle artifact cleanup`.
 
 - ID: `REPO-HYGIENE.45`
   Status: `done`
