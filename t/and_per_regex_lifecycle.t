@@ -406,6 +406,19 @@ SPEC
  /(a)/ I { return(array(__ls_rule_storage_collect,entry_group(0))) }
  /(b)/ I { return(array(2,entry_group(0))) }
 SPEC
+ my $numeric_target = <<'SPEC';
+::AND
+ /a/ -> 009 { return("009") }
+
+009: /a/
+9: /b/
+SPEC
+ my $numeric_parent = <<'SPEC';
+009::AND
+ /b/ -> 9 { return("9") }
+
+9: /b/
+SPEC
  my @cases = (
   ['digit-leading Default', "9Top::\n /x/\n", '', undef, ['9Top']],
   ['digit-leading AND', "9Top::AND\n /x/ I { return(\"hit\") }\n", '', ['hit'], ['9Top']],
@@ -421,6 +434,10 @@ SPEC
   ['combining-mark-leading ordered AND', $combining.$ordered, '', [['authored','a'],[2,'b']], [$combining], 'ab', 2],
   ['digit-leading ordered AND required miss', '9Top'.$ordered, '', undef, ['9Top'], 'a', 1],
   ['ASCII ordered AND required miss', 'Top9'.$ordered, '', undef, ['Top9'], 'a', 1],
+  ['digit-leading AND edge targets zero-prefixed label', '9Top'.$numeric_target, '', '009', ['9Top','009','9'], 'a', 1],
+  ['digit-leading AND edge misses the distinct target', '9Top'.$numeric_target, '', undef, ['9Top','009','9'], 'b', 0],
+  ['digit-only AND edge targets distinct label', $numeric_parent, '009', '9', ['009','9'], 'b', 1],
+  ['ASCII AND edge control targets zero-prefixed label', 'Top9'.$numeric_target, '', '009', ['Top9','009','9'], 'a', 1],
  );
 
  for my $case (@cases) {

@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Quote rule labels at Perl dependency-slot access
+
+The same key renderer covers the native compiled rule's dependency references
+and the standalone descriptor's dependency-slot map. LinkedRE receives the
+exact parent and target labels when matching a required slot.
+
 ## 2026-12-27 — Use private collection storage in ordered Perl AND
 
 The ordered structural template uses the selected Perl storage name for

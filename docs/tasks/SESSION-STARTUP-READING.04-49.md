@@ -288,7 +288,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.14.2.3`
   Status: `pending`
   Goal: Represent valid rule labels that cannot start a Perl lexical identifier.
-  Children: `.14.2.3.1`, `.14.2.3.2`
+  Children: `.14.2.3.1`, `.14.2.3.2`, `.14.2.3.3`
   Acceptance: Preserve exact ADR0051 labels and references while assigning legal internal Perl symbols. Cover decimal and combining-mark starts, label identity, mode handlers, native and standalone generated execution. Split the name and descriptor migrations into owned slices before broad implementation.
   Verification: `pending` — Before `.14.2.3.1`, `LinkedSpec::Get` failed selected Default and AND compilation at the generated declaration for `9Top`, `9` or the leading combining mark. The remaining handler and reference families still need verification.
   Commit: `pending`
@@ -335,6 +335,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — Native and independently loaded cases preserve result order, regex captures, exact labels, and authored variables with overlapping collection names. The required miss retains the cursor of the ASCII control.
   - [x] **NO REGRESSION** — Lifecycle, generated contracts, sparse edges and duplicate-slot identity cover the affected emitter.
   - [x] **LOCKSTEP** — Update the mdBook and Unicode rule-label fact card. The parent owns indexed and blind references and repeated handler modes.
+
+- ID: `SESSION-STARTUP-READING.14.2.3.3`
+  Status: `done`
+  Activation commit: `bd4b8e6b6eb3c1c8e8e4b19db71184c2cad0f790`.
+  Goal: Preserve exact rule labels through generated Perl AND dependency-slot addressing.
+  Dependencies: `.14.2.3.1` owns source keys and private symbol names, and `.14.2.3.2` owns ordered structural collection.
+  Acceptance: Exercise explicit AND action edges with host-incompatible parent labels and distinct numeric dependency labels through native and standalone generated Perl. Preserve matching and required misses, authored target identity, collection boundaries, and cursor. Keep blind and repetition generations with the parent.
+  Verification tier: `focused`
+  Focused checks: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/duplicate_regex_slot_identity_perl_contract.t t/actionir_contract_dependency_capture.t t/capture_boundary_quoted_labels.t`; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs generated Perl dependency-slot addressing for existing AND rules.
+  Claim verification: none: Exact expected edge results, match and miss cursors, and rule metadata with an ASCII control.
+  Verification: The parent sources fail the numeric parent cases at the generated dependency map access. Native and standalone handlers select the distinct numeric label and retain the exact match, required miss and cursor after the repair.
+  Commit: `SESSION-STARTUP-READING.14.2.3.3: preserve Perl AND dependency-slot rule labels`.
+
+  Acceptance Checklist (.14.2.3.3):
+
+  - [x] **REPRODUCE / ISSUE** — Native parser and standalone source generation reject an explicit AND edge with a digit-leading or digit-only parent label.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The emitted dependency reference uses the exact DSL label as an unquoted Perl key in both descriptor shapes.
+  - [x] **FIX** — Reuse the Perl rule-key renderer for dependency references and standalone slot mappings.
+  - [x] **ADDRESSED (verified)** — The selected native and standalone cases preserve the exact parent and target, consumed match, required miss and edge result.
+  - [x] **NO REGRESSION** — Lifecycle, duplicate-slot identity, authored dependency and quoted-label suites cover the changed surface.
+  - [x] **LOCKSTEP** — Update the mdBook and Unicode rule-label fact card. The parent owns additional modes and blind edges.
 
 - ID: `SESSION-STARTUP-READING.14.3`
   Status: `done`

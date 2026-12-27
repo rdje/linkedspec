@@ -484,11 +484,11 @@ sub _choice_match_source {
 
 sub _dependency_ref_expr {
     my (%args) = @_;
-    my $label = $args{label};
+    my $key = LinkedSpec::PerlRuleLabel::source_key($args{label});
     my $index_expr = $args{index_expr};
     return '(exists($$descr{dependency_slot_map})'
-        . ' ? $$descr{dependency_slot_map}{' . $label . '}[' . $index_expr . ']'
-        . ' : $$descr{spec}{' . $label . '}{dependency_refs}[' . $index_expr . '])';
+        . ' ? $$descr{dependency_slot_map}{' . $key . '}[' . $index_expr . ']'
+        . ' : $$descr{spec}{' . $key . '}{dependency_refs}[' . $index_expr . '])';
 }
 
 sub _linkedre_required_slot_expr {

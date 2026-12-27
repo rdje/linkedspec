@@ -68,6 +68,8 @@ labels and source identity. Regex-only Default and single or ordered
 structural AND preserve labels such as `9Top`, `009`, and `9` as exact descriptor keys.
 Their generated storage uses a legal internal Perl variable name when the
 rule label cannot name a lexical variable. Select `009` and `9` independently.
+Explicit AND action edges preserve the exact parent and target labels when
+addressing the dependency matcher.
 
 The shared five-backend capability ledger remains the version-1 convergence
 baseline while ADR `0044` rolls out in dependency order. The Perl reference has

@@ -63,8 +63,11 @@ preserve the exact label; selectors `009` and `9` remain distinct.
 collection declaration, slot pushes and returned array. Native and standalone
 execution retain slot order and authored collection names. A second-slot
 miss returns null at the same cursor as the ASCII control, after the first
-slot. The parent leaf owns the remaining handler and reference
-forms. Reverify with
+slot. `.14.2.3.3` uses the exact key renderer for explicit AND dependency
+lookup in native references and standalone slot maps. The `9Top` control
+matches a `009` target and misses an input accepted by the distinct `9`
+rule. The parent leaf owns the remaining handler and reference forms.
+Reverify with
 `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t`.
 
 `unicode_case/generate_unicode_rule_label_contract.py` verifies the pinned upstream hashes and deterministically
