@@ -69,7 +69,7 @@ the independent testing campaign.
 
 - ID: `HOSTED-CI.2.2`
   Status: `active`
-  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`, `.2.2.5`
+  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`, `.2.2.5`, `.2.2.6`
   Goal: Fast-forward `main` with Actions enabled and verify the resulting hosted push run through completion.
   Acceptance: Observe `event: push` for the exact published SHA, branch, and workflow. Record the conclusion,
     runner evidence, and GitHub completion semantics.
@@ -152,11 +152,35 @@ the independent testing campaign.
   Commit: `HOSTED-CI.2.2.4: record hosted selector checkpoint failure`.
 
 - ID: `HOSTED-CI.2.2.5`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `046d2b604cd2f286be9b73bae1cb8ee2935f6c19`.
   Goal: Restore byte-exact selector archive replay on the hosted workflow.
   Dependencies: `.2.2.4` identifies the hosted gate failure on `8c405575f`.
   Issue: Selector reconstruction uses gzip settings that can differ by Python version or platform. On Python 3.12 the default writer may vary the OS byte. Python 3.15 changes the default compression level. The original verified stream requires level 9 and OS byte 255.
-  Acceptance: Reproduce the encoding differences with the pinned inputs, supply explicit gzip settings, check the exact original length and SHA-256, and confirm a modified input still rejects. Verify the selector reader through the shared gate and observe the next hosted run through completion.
+  Local CI prerequisite: `tools/test_reference_scope.py` rejects the committed Perl compiler source before the gate reaches selector replay. Extend its existing historical source chain with the exact compiler changes from startup `.14.2.2` and `.14.2.3.1`.
+  Historical objective replay: After passing selector replay, local CI rejects the exact Rust expression source from Supporting `.2.21`. Bind the predecessor and the reviewed successor before exposing the older admitted image.
+  Repeated-action check: The structural CI verifier still searches for a removed return-rewrite comment and old collection expression. Check the current return-capture and private-storage wiring in the repeated-choice emitter.
+  Acceptance: Reproduce both encoding differences, match the archived length and SHA-256 with explicit gzip settings, and reject a changed binary input. Preserve exact historical Perl and Rust replay and reject unreviewed sources. Verify the current repeated-action collection paths.
+  Verification tier: `canonical`
+  Focused checks: Reconstruct the stored selector population on Python 3.12 and under a simulated level-6 default, and reject a changed binary. Run the selector reader, reference-scope controls, isolated historical objective audit and repeated-action contract through the managed Python wrapper. Run the repeated-action and AND lifecycle Perl fixtures.
+  Canonical trigger: Repair of an exact archive reader in the shared CI gate, followed by corrective publication and hosted observation in `.2.2.6`.
+  Claim verification: none: Exact archived identity, interpreter behavior and rejection controls.
+  Commit: `HOSTED-CI.2.2.5: pin selector archive gzip encoding`.
+
+  Acceptance Checklist (.2.2.5):
+
+  - [x] **REPRODUCE / ISSUE** — The old writer rejects the pinned archive on Python 3.12 and when Python 3.14 simulates the level-6 default. The first local canonical run rejects `perl/LinkedSpec/Compiler.pm` in the historical source controls before reaching selector replay.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `reconstruct` calls `gzip.compress` with zero time and relies on its compression level and OS-byte behavior. The Perl and Rust replay chains end before the corresponding product repairs. The repeated-action checker anchors an obsolete implementation comment and collection expression.
+  - [x] **FIX** — Write with `gzip.GzipFile`, an empty filename, zero time and level 9. Admit the exact Perl and Rust transitions before restoring historical sources. Check the current repeated-choice capture, storage, collection and return sites.
+  - [x] **ADDRESSED (verified)** — The pinned archive's original length and SHA-256 match on both tested paths.
+  - [x] **NO REGRESSION** — The selector reader rejects a changed binary. The historical audits reject stale and modified Perl and Rust images. The repeated-choice source guard rejects missing isolated capture, return capture and collection. The corresponding Perl behavioral fixtures cover native and generated repetition.
+  - [x] **LOCKSTEP** — The hosted CI knowledge card explains both defaults and points to the shared replay command.
+
+- ID: `HOSTED-CI.2.2.6`
+  Status: `pending`
+  Goal: Publish the selector gzip repair and observe the exact hosted run through completion.
+  Dependencies: `.2.2.5` supplies the exact canonical receipt for the resulting revision.
+  Acceptance: Push with an exact committed-HEAD receipt, check that the push SHA matches the hosted workflow, and record its terminal result and selector replay outcome.
   Commit: `pending`
 
 - ID: `HOSTED-CI.3`
@@ -176,7 +200,8 @@ manual run. `HOSTED-CI.2.2.1` repairs the clean-checkout and hosted-input
 failures. `HOSTED-CI.2.2.2` verifies the `main` push through its completed failure.
 `HOSTED-CI.2.2.3` repairs the task-narrative scratch dependency. `.2.2.4`
 confirms those controls pass on the hosted push and records the later selector
-failure. `.2.2.5` owns the exact gzip replay repair and the next hosted check.
+failure. `.2.2.5` repairs exact gzip replay. `.2.2.6` owns corrective publication
+and the next hosted outcome.
 The push run verified the checkout mount, full Git history, and dependency setup.
 Full Git history is required by claims and historical replay. Check backing
 storage in the hosted setup log. `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` owns the

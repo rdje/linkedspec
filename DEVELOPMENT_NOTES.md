@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Pin the selector checkpoint gzip writer
+
+The selector reader recreates historical sorted JSON from exact binary
+references. Write the gzip stream with level 9, zero time and an empty
+filename, then check the original archive length and SHA-256.
+Historical replay verifies both Perl compiler transitions and the Rust
+quoted-string source transition before restoring their prior source images.
+The repeated-action checker verifies the capture and collection wiring in
+the Perl repeated-choice emitter.
+
 ## 2026-12-27 — Decode quoted values in the Rust expression parser
 
 The quote scanner identifies the original literal boundary. The expression

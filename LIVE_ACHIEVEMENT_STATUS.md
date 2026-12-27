@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Restore the hosted selector checkpoint’s exact archive replay.
+Verify the selector replay repair in hosted CI.
 
 ## Latest Completed Slice
 
-HOSTED-CI.2.2.4 records the hosted task-narrative pass and later selector archive failure.
+HOSTED-CI.2.2.5 restores exact selector gzip replay across Python defaults.
 
 ## Next Action
 
-Repair exact selector gzip replay under HOSTED-CI.2.2.5.
+Publish the verified corrective revision and observe hosted CI under HOSTED-CI.2.2.6.
 
 ## Recent Completions
 
+- HOSTED-CI.2.2.5 — Explicit gzip parameters reproduce the archived selector bytes.
 - HOSTED-CI.2.2.4 — The hosted task-narrative repair passes. The selector archive replay failure has a reproduction.
 - SUPPORTING-SOURCE-READING.2.21 — Rust action values decode supported pairs and preserve written unknown escapes.
 - SESSION-STARTUP-READING.14.2.3.6 — Repeated AND preserves exact labels and each group result, including null.
@@ -29,7 +30,6 @@ Repair exact selector gzip replay under HOSTED-CI.2.2.5.
 - SESSION-STARTUP-READING.14.1.1 — Literal results, regex behavior and callable returns agree across native and independently loaded Perl.
 - SESSION-STARTUP-READING.14.3 — Native and independently loaded Perl handlers preserve seeded package scalars.
 - SUPPORTING-SOURCE-READING.2.20 — The composed historical gap-capture reader initializes from a fresh import and restores the predecessor.
-- SUPPORTING-SOURCE-READING.2.19 — The current Perl gap-capture AST expectation and its historical fixture agree with their respective source revisions.
 
 ## History
 

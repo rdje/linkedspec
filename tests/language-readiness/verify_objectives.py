@@ -2101,6 +2101,11 @@ def perl_entry_compiler_predecessor(read):
          '9f2ef2180537e44afaa2d1da1464c7928a5f53d3b4e717567d775e6f3cb2e35c'),
         ('b35a7f8c4abeebd8e8531c97d209b91667d3e413', 'e24def1b4ee0f4473548fdd1dbd7350029ff3528',
          'a19dcfe1c421c20c39692e50964c472355520eae14ba50e3c0ad6bffbff5447e'),
+        # Standalone UTF-8 output and exact structural rule labels.
+        ('1813b5f38f4268bc54c9d4396378709098ea7296', 'e8a9bb24045f5694fd88744cac6ae92f7df69cc3',
+         '5dfa0df7b0301498e20ff9b16598fbd6cc8cfd0b5d4b9df6a1385fcd27dee7cf'),
+        ('e8a9bb24045f5694fd88744cac6ae92f7df69cc3', 'd66307d875b8b07aac4590718fd899d5449078bd',
+         'dc0fd79576464a9fea386965c433c9acbe8c3ca2eb6227e83db758dc7c4ffa79'),
     )
     for predecessor, successor, fingerprint in transitions:
         require(git('rev-parse', successor + '^1').strip() == predecessor.encode(),
@@ -3530,6 +3535,15 @@ def phase0_fixture_reader(read, images, expected_table=PHASE0_FIXTURE_SHA256):
 
 def owned_product_successor_reader(read, images):
     """Verify exact current sources before exposing the existing product images."""
+    rust_expr = 'rust/linkedspec-core/src/expr.rs'
+    rust_escape_commit = '76ce790ee6218b544747fa013a5f5b2fe7d7467b'
+    rust_escape_parent = 'c882b8cac3cae1d258c683641ce85af77bde10ae'
+    previous_rust_expr = images.image('3b8e44481799069580ea1bf20b5f3305f215753b', rust_expr,
+                                      'e5e889dc7e2ea1cf2814266cda625113a09d5e79932320febd0214974165aabc')
+    require(git('rev-parse', rust_escape_commit + '^1').strip() == rust_escape_parent.encode(),
+            'Rust quoted string successor parent mismatch')
+    require(images.image(rust_escape_parent, rust_expr, digest(previous_rust_expr)) == previous_rust_expr,
+            'Rust quoted string successor preimage mismatch')
     reviewed = (
         ('dart/lib/src/action/action_contracts.dart', '73dcfea0d4805a2aefefb5f00cbf4cf0701fe28b',
          '1cf2ae7e71e4175d9ecb19595fe24f47c230f426379381e2f4479468579d7e9b'),
@@ -3539,8 +3553,8 @@ def owned_product_successor_reader(read, images):
          '270f0e5dc4b5b8d66de40eff7bface7bc074779004cc973cf2d8dd605621f02a'),
         ('perl/LinkedSpec/ActionIR/Contracts.pm', '5955c0a9031f91f112c5cb0c65c106daa1aa6393',
          'fb82fe254c7cef42878044547b4f19045506f63ff547b9d1e56d46a8b25251c1'),
-        ('rust/linkedspec-core/src/expr.rs', '3b8e44481799069580ea1bf20b5f3305f215753b',
-         'e5e889dc7e2ea1cf2814266cda625113a09d5e79932320febd0214974165aabc'),
+        (rust_expr, rust_escape_commit,
+         '70756284fa44698fe17b1a5b8857fccb26b78c4bdf7a679953ff9edd0bfae831'),
         ('rust/linkedspec-runtime/src/engine.rs', '0cce7be20a4ab2e868154302acd4049f17003d46',
          'a56509560e177093c5181804bdee0a537050148b2bf9ce8bc3c6f398efa68682'),
         ('rust/linkedspec-runtime/src/runtime.rs', 'e7eb81e9377a5cfc7a0ea571bbb57c6d1f97c62f',

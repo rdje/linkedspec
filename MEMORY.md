@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `76ce790ee6218b544747fa013a5f5b2fe7d7467b` — clean activation for HOSTED-CI.2.2.4.
-- latest_completed_leaf: `HOSTED-CI.2.2.4`, subject `HOSTED-CI.2.2.4: record hosted selector checkpoint failure`.
-- active_work_unit: `HOSTED-CI.2.2.5` exact selector gzip replay.
+- activation_commit: `046d2b604cd2f286be9b73bae1cb8ee2935f6c19` — clean activation for HOSTED-CI.2.2.5.
+- latest_completed_leaf: `HOSTED-CI.2.2.5`, subject `HOSTED-CI.2.2.5: pin selector archive gzip encoding`.
+- active_work_unit: `HOSTED-CI.2.2.6` corrective publication and hosted outcome.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Set explicit historical gzip parameters in selector reconstruction, run the focused replay and then the canonical pre-push gate.
+- next_action: Verify the exact committed canonical receipt, push main and observe hosted CI through completion.
 - in_flight_uncommitted: None in main.
-- publication: `origin/main` is `8c405575f` with local CI green. Hosted run `52012666243` passes task-narrative and fails selector gzip. `HOSTED-CI.2.2.5` owns the corrective push after local CI. Cadence is 500 commits or 1.5 GB.
+- publication: `origin/main` is `8c405575f`. Hosted run `52012666243` fails selector gzip. `HOSTED-CI.2.2.6` owns the corrective push. Cadence is 500 commits or 1.5 GB.
 - audit_intake: Dot’s `8c40557` v3 BUG-002 fixtures pass with repaired Rust. Focused native, reconstructed, generated-plan and fresh emitted checks pass.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
@@ -28,7 +28,7 @@
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: Dot's escape-parity repair is in `SUPPORTING-SOURCE-READING.2.4`. Check the slice receipt against deferred substitution verification `.59.7` after the requested work. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4906 matches `5955c0a90:DEVELOPMENT_NOTES.md` lines 246–460 and the indexed reader byte for byte. Earlier rollovers remain in Git.
-- cleanup: REPO-HYGIENE.45 records authorized replay clone removal in `docs/ARTIFACT_CLEANUP.md`. `.44` records idle build and copy cleanup. HOSTED-CI.3 owns collision-safe scratch allocation. TYPE-REFERENCE-BOOK.1.2.23.4.45.3 owns tracked checkpoint artifact review.
+- cleanup: December 27 idle artifact disposal and worktree recovery are recorded in `.linkedspec-data/scratch/perl-worktree-preservation.xwbBRgnS/cleanup-outcome.md`. Update the hygiene task and cleanup record after the corrective push. REPO-HYGIENE.26 owns retained historical readers.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. Preserve existing Git history. Push only after publication prerequisites and authority are satisfied.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

@@ -4,8 +4,9 @@ import copy
 import gzip
 import hashlib
 import json
-from pathlib import Path
 import os
+from io import BytesIO
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).parent
@@ -40,7 +41,12 @@ def reconstruct(envelope, read):
             raise ValueError('selector binary reference drift: '+name)
         row.pop('artifact_path')
         row['payload'] = packet(raw)
-    raw = gzip.compress(json.dumps(record, sort_keys=True).encode(), mtime=0)
+    # Preserve the archived stream across Python gzip defaults and OS headers.
+    buffer = BytesIO()
+    with gzip.GzipFile(filename='', fileobj=buffer, mode='wb',
+                       compresslevel=9, mtime=0) as archive:
+        archive.write(json.dumps(record, sort_keys=True).encode())
+    raw = buffer.getvalue()
     if (len(raw) != envelope['original_bytes']
             or hashlib.sha256(raw).hexdigest() != envelope['original_sha256']):
         raise ValueError('selector population reconstruction differs')

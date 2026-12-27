@@ -482,6 +482,21 @@ def validate_contract(contract: dict[str, Any], *, check_filesystem: bool = True
         validate_filesystem(contract)
 
 
+def validate_perl_repetition_emitter(source: str) -> None:
+    handler = re.search(r"^sub _emit_rep_acode_handler \{\n(.*?)^\}", source, re.M | re.S)
+    wiring = (
+        "$ir->{storage_name} // $label",
+        "_isolated_action_capture($ir)",
+        "_capture_action_returns($_, $return_target, 1)",
+        "'push @' . $storage . '_collect, ' . $collected_value",
+        "'return \\@' . $storage . '_collect;'",
+    )
+    require(
+        handler is not None and all(marker in handler[1] for marker in wiring),
+        "Perl REP_ACODE collection seam drifted",
+    )
+
+
 def validate_filesystem(contract: dict[str, Any]) -> None:
     decision_text = (ROOT / contract["decision"]).read_text(encoding="utf-8")
     require("Explicit repetition action returns are per-hit collection values" in decision_text, "ADR 0048 decision marker is missing")
@@ -667,7 +682,7 @@ def validate_filesystem(contract: dict[str, Any]) -> None:
         "recurring local-CI switch registration drifted",
     )
     emitter_text = (ROOT / "perl/LinkedSpec/HandlerVariantEmitter.pm").read_text(encoding="utf-8")
-    require("sub _emit_rep_acode_handler" in emitter_text and "REP: replace return with assignment so loop collects" in emitter_text and "_collect, $" in emitter_text, "Perl REP_ACODE collection seam drifted")
+    validate_perl_repetition_emitter(emitter_text)
 
     for document in PUBLIC_CONTRACT["documents"]:
         public_path = ROOT / document["path"]
