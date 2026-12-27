@@ -132,12 +132,13 @@ sub _generated_source_entry_rule_literal {
 }
 
 sub _generated_source_preamble {
- my ($source_identity) = @_;
+ my ($source_identity, $unicode_source) = @_;
  my $identity_literal = _quote_generated_source_string($source_identity);
  return "# LinkedSpec generated parser source.\n"
   . "# contract_id: linkedspec-generated-source-v2\n"
   . "# format_version: 2\n"
   . "# source_identity: LINKEDSPEC_GENERATED_SOURCE_IDENTITY\n"
+  . ($unicode_source ? "use utf8;\n" : '')
   . "no strict;\n"
   . "no warnings 'void';\n"
   . "use re 'eval';\n"
@@ -1787,6 +1788,10 @@ RULE_PROGRESS
     configured_entry_rule => $requested_top_rule,
    ),
   );
+  my $source_chunks = _call_runtime_ctx('get_runtime_ctx_parser_source_chunks_ref', $runtime_ctx);
+  if (ref($source_chunks) eq 'ARRAY' && grep { /[^\x00-\x7F]/ } @$source_chunks) {
+   $source_chunks->[0] = _generated_source_preamble($source_identity, 1);
+  }
   _call_runtime_ctx('flush_runtime_ctx_parser_source', $runtime_ctx, $parser_source_ref);
  }
 

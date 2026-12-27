@@ -233,7 +233,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Make generated single-acode AND I-block and repeated-acode result storage invocation-local.
   Dependencies: `.14.1`
-  Children: `.14.2.1`
+  Children: `.14.2.1`, `.14.2.2`, `.14.2.3`
   Acceptance: Give each invocation its own internal result slot without changing the rule accumulator or
     authored variable identity. Prove package-state independence, no writes to the SpecEntry package slot,
     repeated same-parser and cross-parser calls, recursion, Unicode labels, I-plus-edge collection, and all
@@ -263,6 +263,34 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Lifecycle, repetition, recognition, sparse dispatch, blind-scalar, generated-source and direct CLI checks pass.
   - [x] **LOCKSTEP** — Update the compiler and DSL book chapters and the canonical Knowledge card. Record the observed broader backend difference with `.14.1`.
 
+- ID: `SESSION-STARTUP-READING.14.2.2`
+  Status: `done`
+  Activation commit: `1813b5f38f4268bc54c9d4396378709098ea7296`.
+  Goal: Make generated Perl source with Unicode text independently loadable as UTF-8 bytes.
+  Dependencies: `.14.2.1` isolates the authored result slot. ADR0051 owns exact Unicode label identity.
+  Acceptance: Compile the UTF-8 bytes of a generated parser in a fresh Perl process. Preserve a Unicode rule label and source identity, exact result and cursor, and equality with the source captured by `LinkedSpec::Get`. Preserve the existing ASCII preamble.
+  Verification tier: `focused`
+  Focused checks: `perl -c -Iperl perl/LinkedSpec/Compiler.pm`; `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/generated_source_contract.t t/unicode_rule_recognition_runtime.t t/recognition_handler_effects.t`; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs generated Perl source loading with the existing format and metadata.
+  Claim verification: none: Exact label and source identity, parse output, cursor and preamble assertions.
+  Verification: Native and decoded eval routes accept `Töp::AND`. The parent emitter fails the fresh UTF-8 byte-stream control or corrupts the Unicode source identity. The corrected AND lifecycle suite and all three unchanged dependent suites pass. mdBook rendering and source capture agree with the documented boundary.
+  Commit: `SESSION-STARTUP-READING.14.2.2: declare UTF-8 in generated Perl source`.
+
+  Acceptance Checklist (.14.2.2):
+
+  - [x] **REPRODUCE / ISSUE** — A fresh Perl process rejects UTF-8 bytes from `LinkedSpec::emit_generated_source` for a Unicode rule label. An ASCII rule with Unicode source identity loads with altered metadata.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The Compiler preamble omits a UTF-8 declaration even when the assembled source includes non-ASCII text.
+  - [x] **FIX** — Select the UTF-8 preamble from the actual emitted chunks before returning or flushing the generated source.
+  - [x] **ADDRESSED (verified)** — Standalone UTF-8 files retain the exact label, source identity, parsed value and cursor. `LinkedSpec::Get` captures identical source.
+  - [x] **NO REGRESSION** — ASCII-only output retains its preamble, and the per-regex, generated-source and recognition suites pass.
+  - [x] **LOCKSTEP** — Update the mdBook and Unicode rule-label fact card. Track host-incompatible initial characters independently in `.14.2.3`.
+
+- ID: `SESSION-STARTUP-READING.14.2.3`
+  Status: `pending`
+  Goal: Represent valid rule labels that cannot start a Perl lexical identifier.
+  Acceptance: Preserve exact ADR0051 labels and references while assigning legal internal Perl symbols. Cover decimal and combining-mark starts, label identity, mode handlers, native and standalone generated execution. Split the name and descriptor migrations into owned slices before broad implementation.
+  Verification: `pending` — `LinkedSpec::Get` reports handler compilation failure at generated `my @9Top`, `my @9` or the leading combining mark. A trailing-digit `Top9` compiles in the default and AND variants.
+  Commit: `pending`
 - ID: `SESSION-STARTUP-READING.14.3`
   Status: `done`
   Activation commit: `8c405575f14c393d5ba4deb6275c5c75b3572a66`.

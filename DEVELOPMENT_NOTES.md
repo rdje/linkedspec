@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Make the generated Perl source encoding self-contained
+
+Once the compiler has collected the generated source chunks, it enables
+UTF-8 in the preamble if any chunk contains non-ASCII text. The captured
+and standalone sources share that preamble. The regression checks exact
+Unicode labels and source identity by executing the emitted bytes.
+
 ## 2026-12-26 — Use shared return capture in explicit Perl blind AND emission
 
 The optional regex section of `and_bcode` now captures executable returns

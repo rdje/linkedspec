@@ -348,6 +348,48 @@ PERL
  }
 };
 
+subtest 'standalone Perl source declares UTF-8 when it emits Unicode text' => sub {
+ my $and_body = "::AND\n /x/ I { return(\"hit\") }\n";
+ for my $case (
+  ['ASCII', 'Top', 'ascii-source.spec', "::\n /x/ -> Top { return(\"hit\") }\n", 'hit'],
+  ['Unicode rule label', "T\x{F6}p", 'unicode-label.spec', $and_body, ['hit']],
+  ['Unicode source identity', 'Top', "identit\x{E9}.spec", $and_body, ['hit']],
+ ) {
+  my ($name, $label, $identity, $body, $expected) = @$case;
+  utf8::upgrade($label);
+  utf8::upgrade($identity);
+  my $source = $label . $body;
+  my $emitted = LinkedSpec::emit_generated_source(\$source,
+   trace_level => -1, source_identity => $identity,
+  );
+  my $captured;
+  my $parser = LinkedSpec::Get(\$source,
+   trace_level => -1, generated_source_identity => $identity,
+   dump_parser_source => 1, parser_source_ref => \$captured,
+  );
+  ok(ref($parser) eq 'CODE', "$name native parser compiles");
+  is($captured, $emitted, "$name capture and emission agree");
+  like($emitted, qr/\# source_identity: LINKEDSPEC_GENERATED_SOURCE_IDENTITY\nno strict;\n/,
+   'ASCII source retains its preamble') if $name eq 'ASCII';
+
+  my $program = "package FreshUtf8Source;\n".$emitted."\npackage main;\n". <<'PERL';
+use JSON::PP ();
+my $input = 'x';
+my $value = FreshUtf8Source::Execute(\$input);
+my $metadata = FreshUtf8Source::LinkedSpecGeneratedMetadata();
+print JSON::PP->new->canonical->ascii->encode([
+ $value, pos($input), $metadata->{entry_rules}[0]{label}, $metadata->{source_identity},
+]);
+PERL
+  utf8::encode($program);
+  my ($status, $out, $err) = run_child($program, $^X, '-I'.$Bin.'/../perl', '-');
+  is($status, 0, "$name UTF-8 source executes in a fresh Perl process") or diag $err;
+  is($err, '', "$name fresh process has no diagnostics");
+  my $result = eval { JSON::PP->new->decode($out) };
+  is_deeply($result, [$expected, 1, $label, $identity], "$name result, cursor and identity survive");
+ }
+};
+
 subtest 'normal file CLI preserves collections and policy rejection' => sub {
  my $scratch="$Bin/../.linkedspec-data/scratch";make_path($scratch);
  my $fixtures=tempdir('and-per-regex-XXXXXX',DIR=>$scratch,CLEANUP=>1);

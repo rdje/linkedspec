@@ -62,6 +62,10 @@ named fixtures; Rust must broaden to the complete 105-case manifest, while new
 emitters prove the accepted subset plus every structural family. The interpreter
 manifest stays the primary correctness oracle.
 
+Generated Perl source declares UTF-8 before executable code when it contains
+non-ASCII text. Modules loaded from UTF-8 bytes preserve the decoded rule
+labels and source identity.
+
 The shared five-backend capability ledger remains the version-1 convergence
 baseline while ADR `0044` rolls out in dependency order. The Perl reference has
 now crossed its generated-source boundary: new Perl artifacts identify

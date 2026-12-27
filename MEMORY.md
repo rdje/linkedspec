@@ -1,12 +1,13 @@
 # MEMORY
 
-- activation_commit: `2bda2edc6a5fc4791cad03f6bca0decb3e303d72` — clean activation for SESSION-STARTUP-READING.14.1.2.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.1.2`, subject `SESSION-STARTUP-READING.14.1.2: preserve literal returns in explicit blind AND emission`.
-- active_work_unit: `SESSION-STARTUP-READING.14.2` standalone UTF-8 generated Perl source.
+- activation_commit: `1813b5f38f4268bc54c9d4396378709098ea7296` — clean activation for SESSION-STARTUP-READING.14.2.2.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.2`, subject `SESSION-STARTUP-READING.14.2.2: declare UTF-8 in generated Perl source`.
+- active_work_unit: `SESSION-STARTUP-READING.14.2.3` exact labels and private Perl storage.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Apply the verified standalone UTF-8 repair from `.linkedspec-data/scratch/perl-standalone-unicode-transfer.Mnx29l4g/staged.patch` and run the primary-checkout commit checks.
-- in_flight_uncommitted: Verified follow-up patches are in ignored same-volume scratch and the project worktree. The next patch is named above.
-- publication: Verified `origin/main` at `8c405575f` after local canonical CI. Hosted run `52012666243` passed task-narrative replay and failed at selector archive recompression. `HOSTED-CI.2.2.4` owns the outcome. The Python 3.15 gzip-default failure is reproducible locally. Cadence is 500 commits or a 1.5 GB pack.
+- next_action: Apply `.linkedspec-data/scratch/perl-structural-rule-label-transfer.pEpVgSyB/staged.patch` to main, then verify and commit.
+- in_flight_uncommitted: Verified Perl patches are queued in `.linkedspec-data/scratch/perl-rule-label-queue.Xcp1o4YA/patches.tsv`.
+- publication: `origin/main` is `8c405575f` with local CI green. Hosted run `52012666243` passes task-narrative and fails selector gzip; exact level-9 replay passes. `HOSTED-CI.2.2.4` owns the outcome. Cadence is 500 commits or 1.5 GB.
+- audit_intake: Dot’s `8c40557` v3 BUG-002 reproduced in the Rust CLI. Open `SUPPORTING-SOURCE-READING.2.21` for the escape repair after the label queue.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.

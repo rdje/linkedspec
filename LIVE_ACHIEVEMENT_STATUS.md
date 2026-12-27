@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Verify Perl action result scope across recursive and independently loaded handlers.
+Repair Perl code generation for contract-valid rule labels with host-incompatible initial characters.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.1.2 preserves literal and callable results in explicitly supplied Perl blind AND match sections.
+SESSION-STARTUP-READING.14.2.2 preserves Unicode labels and source identity in standalone generated Perl source.
 
 ## Next Action
 
-Exercise recursive named bindings and Unicode rule labels through the normal Perl carriers under SESSION-STARTUP-READING.14.2.
+Separate exact rule labels from Perl lexical names for digit and combining-mark starts under SESSION-STARTUP-READING.14.2.3.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.2.2 — Fresh Perl loads emitted UTF-8 bytes and retains metadata, result and cursor.
 - SESSION-STARTUP-READING.14.1.2 — The explicit Perl blind AND match section preserves its payload, capture and child result.
 - SESSION-STARTUP-READING.14.2.1 — Perl AND and repetition preserve authored variables during native and emitted capture.
 - SESSION-STARTUP-READING.10.1 — Seeded and unseeded blind AND compilation produce the same Perl source and results.
@@ -29,7 +30,6 @@ Exercise recursive named bindings and Unicode rule labels through the normal Per
 - HOSTED-CI.2.2.1 — Clean hosted CI inputs and managed Knowledge Map scratch repaired.
 - HOSTED-CI.2.1 — GitHub Actions enabled in repository settings and manual run accepted.
 - HOSTED-CI.1 — Hosted workflow delegates to the canonical gate after toolchain setup.
-- LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18 — Bounded task views over a growing task store.
 
 ## History
 

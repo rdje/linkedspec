@@ -25,6 +25,8 @@ answers:
   - "which backends still need Unicode rule label alignment"
   - "where is the Perl named-slot Unicode classifier generated"
   - "does the Perl XID classifier enforce the named-slot digit reservation"
+  - "why does standalone generated Perl source declare UTF-8 for Unicode labels"
+  - "why do digit-leading or combining-mark-leading rule labels fail Perl handler compilation"
 date: 2026-09-08
 status: current
 tags: [grammar, unicode, rule-labels, rust, dart, julia, lua, generated-data, validation, portability]
@@ -41,6 +43,19 @@ Identity is the exact decoded scalar sequence and remains case-sensitive and nor
 does no normalization, case mapping, or folding. Precomposed `Töp`, decomposed `To\u{0308}p`, and lowercase `töp`
 are valid but distinct declarations, references, selectors, compiled keys, descriptor entries, generated-plan
 labels, diagnostics, and trace identities. Strict UTF-8 decoding remains the boundary before scanning.
+
+## Perl generated-source boundaries
+
+`SESSION-STARTUP-READING.14.2.2` makes emitted modules declare UTF-8 when
+the generated source contains non-ASCII text. A `Töp` AND rule and a Unicode
+source identity retain their exact decoded values when a fresh Perl process
+loads the UTF-8 bytes. `LinkedSpec::Get` captures the same source.
+
+`SESSION-STARTUP-READING.14.2.3` owns a separate compiler defect. `LinkedSpec::Get`
+reports a rule handler compilation failure when the rule name is `9Top`, `9`
+or begins with U+0308. `SpecEntry` uses the label directly in a `my @...`
+declaration, whose identifier syntax differs from the accepted rule-label
+class. The matched `Top9` control compiles and executes in Default and AND.
 
 `unicode_case/generate_unicode_rule_label_contract.py` verifies the pinned upstream hashes and deterministically
 writes the neutral JSON, `linkedspec-core`'s range-table classifier, and one portable UTF-8 literal-range class in
