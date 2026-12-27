@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-27 — Compile the single-underscore rule label in Perl
+
+SESSION-STARTUP-READING.14.2.3.5 preserves `_` in Default, structural AND
+and repetition, using a distinct internal Perl variable name.
+
 ## 2026-12-27 — Preserve rule labels in Perl repeated-choice handlers
 
 SESSION-STARTUP-READING.14.2.3.4 preserves digit and combining-mark starts

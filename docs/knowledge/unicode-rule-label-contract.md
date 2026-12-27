@@ -27,6 +27,7 @@ answers:
   - "does the Perl XID classifier enforce the named-slot digit reservation"
   - "why does standalone generated Perl source declare UTF-8 for Unicode labels"
   - "how does Perl compile digit-leading or combining-mark-leading rule labels"
+  - "why does the single underscore rule label use private Perl storage"
 date: 2026-09-08
 status: current
 tags: [grammar, unicode, rule-labels, rust, dart, julia, lua, generated-data, validation, portability]
@@ -68,8 +69,13 @@ lookup in native references and standalone slot maps. The `9Top` control
 matches a `009` target and misses an input accepted by the distinct `9`
 rule. `.14.2.3.4` applies the exact matcher key and compiler-selected storage
 name to repeated-choice Perl handlers. Native and standalone regex-only
-and repeated-action controls preserve both label and cursor. The parent
-leaf owns repeated AND, blind, and the remaining handler and reference forms.
+and repeated-action controls preserve both label and cursor.
+`.14.2.3.5` selects private storage for `_` even though underscore is a
+valid Perl identifier character. Perl reserves the complete variables `$_`
+and `@_`. Native and standalone Default, AND, and repeated-choice cases
+preserve `_` as the exact rule label; the neighboring label `__` also works.
+The parent leaf owns repeated AND, blind, and the remaining handler and
+reference forms.
 Reverify with
 `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t`.
 

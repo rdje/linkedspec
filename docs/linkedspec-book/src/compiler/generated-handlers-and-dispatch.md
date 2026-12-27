@@ -68,6 +68,8 @@ labels and source identity. Regex-only Default and single or ordered
 structural AND preserve labels such as `9Top`, `009`, and `9` as exact descriptor keys.
 Their generated storage uses a legal internal Perl variable name when the
 rule label cannot name a lexical variable. Select `009` and `9` independently.
+The label `_` uses private storage because Perl reserves `$_` and `@_`.
+The selector and descriptor key remain `_`.
 Explicit AND action edges preserve the exact parent and target labels when
 addressing the dependency matcher. Repeated-choice handlers use the exact
 label for regex lookup and internal Perl names for their scalar and collection.

@@ -6,7 +6,7 @@ Extend exact Perl labels through the remaining handler and edge families.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.2.3.4 preserves exact labels in regex-only repetition and repeated-action collection.
+SESSION-STARTUP-READING.14.2.3.5 preserves the `_` rule label in supported Default, structural AND and repetition handlers.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Verify the remaining Perl handler and reference families under SESSION-STARTUP-R
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.2.3.5 — Native and standalone Perl preserve `_` without declaring a reserved variable.
 - SESSION-STARTUP-READING.14.2.3.4 — Repeated choices preserve labels, value collection and minimum-match behavior in native and standalone Perl.
 - SESSION-STARTUP-READING.14.2.3.3 — Matched and missed explicit AND edges preserve distinct numeric labels in native and standalone Perl.
 - SESSION-STARTUP-READING.14.2.3.2 — Ordered structural AND preserves each I-block result and the required-miss cursor.
@@ -29,7 +30,6 @@ Verify the remaining Perl handler and reference families under SESSION-STARTUP-R
 - SUPPORTING-SOURCE-READING.2.4 — Dot's Perl string-literal parity repair verified through direct, aggregate, and generated execution.
 - HOSTED-CI.2.2.3 — Fresh-runner task-narrative fixture workspace repaired and focused checks passed.
 - HOSTED-CI.2.2.2 — The exact main push reached the shared gate and completed with the diagnosed fixture failure.
-- REPO-HYGIENE.45 — Authorized standalone RGX replay checkout removed and the registered revision verified.
 
 ## History
 

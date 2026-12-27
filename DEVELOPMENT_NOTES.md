@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Reserve Perl argument and default variable spellings
+
+The single underscore is a valid rule label and a valid character in Perl
+identifiers. The complete spellings `@_` and `$_` are reserved Perl variables.
+Use private generated storage for `_` and preserve the label in descriptor
+keys and entry selection.
+
 ## 2026-12-27 — Use private storage for repeated Perl choices
 
 The repeated-choice template uses the compiler-selected name for its rule

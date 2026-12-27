@@ -449,6 +449,10 @@ SPEC
   ['combining-mark-leading regex-only repetition', $combining.$repeat_regexes, '', undef, [$combining], 'ab', 2],
   ['digit-leading repetition minimum miss', '9Top'.$repeat_regexes, '', undef, ['9Top'], 'z', 0],
   ['ASCII repetition minimum miss', 'Top9'.$repeat_regexes, '', undef, ['Top9'], 'z', 0],
+  ['single-underscore Default', "_::\n /x/\n", '', undef, ['_']],
+  ['single-underscore structural AND', "_::AND\n /x/ I { return(\"hit\") }\n", '', ['hit'], ['_']],
+  ['double-underscore structural AND control', "__::AND\n /x/ I { return(\"hit\") }\n", '', ['hit'], ['__']],
+  ['single-underscore repetition', '_'.$repeat_regexes, '', undef, ['_'], 'ab', 2],
  );
 
  for my $case (@cases) {

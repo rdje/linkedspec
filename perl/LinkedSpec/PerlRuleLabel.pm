@@ -16,7 +16,8 @@ sub source_key {
 
 sub storage_name {
  my ($label, @code) = @_;
- return $label if _host_identifier($label);
+ # Perl reserves @_ and $_ even though _ is a valid rule label.
+ return $label if $label ne '_' && _host_identifier($label);
 
  # Reserve both the generated storage name and its collection spelling.
  my $authored = join("\n", map { $_ // '' } @code);
