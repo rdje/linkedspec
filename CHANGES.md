@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-26 — Preserve literals in explicit Perl blind AND match sections
+
+SESSION-STARTUP-READING.14.1.2 applies literal-safe return capture when
+an explicitly supplied blind AND match section runs a per-regex I-block.
+
 ## 2026-12-26 — Preserve authored Perl variables during action result capture
 
 SESSION-STARTUP-READING.14.2.1 separates each captured result from an

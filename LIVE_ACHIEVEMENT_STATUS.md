@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair return capture in explicitly supplied Perl blind AND match sections.
+Verify Perl action result scope across recursive and independently loaded handlers.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.2.1 preserves authored rule-name variables during Perl action result capture.
+SESSION-STARTUP-READING.14.1.2 preserves literal and callable results in explicitly supplied Perl blind AND match sections.
 
 ## Next Action
 
-Use literal-safe return capture for the explicit low-level blind AND match section under SESSION-STARTUP-READING.14.1.
+Exercise recursive named bindings and Unicode rule labels through the normal Perl carriers under SESSION-STARTUP-READING.14.2.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.1.2 — The explicit Perl blind AND match section preserves its payload, capture and child result.
 - SESSION-STARTUP-READING.14.2.1 — Perl AND and repetition preserve authored variables during native and emitted capture.
 - SESSION-STARTUP-READING.10.1 — Seeded and unseeded blind AND compilation produce the same Perl source and results.
 - SESSION-STARTUP-READING.14.1.1 — Literal results, regex behavior and callable returns agree across native and independently loaded Perl.
@@ -29,7 +30,6 @@ Use literal-safe return capture for the explicit low-level blind AND match secti
 - HOSTED-CI.2.1 — GitHub Actions enabled in repository settings and manual run accepted.
 - HOSTED-CI.1 — Hosted workflow delegates to the canonical gate after toolchain setup.
 - LIVE-DOCUMENT-PRESSURE-CONTAINMENT.18 — Bounded task views over a growing task store.
-- SESSION-STARTUP-READING.60.3 — Reviewed Lua interpreter and shared slice examples recorded.
 
 ## History
 

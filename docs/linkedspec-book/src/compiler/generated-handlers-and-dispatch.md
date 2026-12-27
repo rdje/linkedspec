@@ -546,7 +546,8 @@ The Perl compiler uses this mechanism in `and_single_acode` and `and_acode_seq`
 to avoid `MIXED_ACTIONS`. For blind AND, `SpecEntry` builds `and_bcode` from the
 authored child calls and the rule lifecycle. Entry starts the child-call sequence
 at the current cursor. The low-level `and_bcode` emitter can render a regex
-section when its HandlerIR explicitly supplies one.
+section when its HandlerIR explicitly supplies one. Its I-block uses the
+same literal-safe return capture as the regex-slot handlers.
 
 The single-action AND and repeated-action templates keep the result slot within the
 handler invocation. When an authored working variable has the rule's name, capture

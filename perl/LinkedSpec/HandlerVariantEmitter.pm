@@ -1158,8 +1158,7 @@ sub _emit_and_bcode_handler {
         # Per-regex I-block: apply return->assignment + IMATCH bridge + push
         my $and_icode = $ir->{and_icode};
         if (defined($and_icode) && length($and_icode)) {
-            my $transformed = $and_icode;
-            $transformed =~ s/\breturn\s*/"\$" . $label . " = "/eg;
+            my $transformed = _capture_action_returns($and_icode, '$' . $label);
             $match_section .= '
    # IMATCH bridge — let I-block code read the regex captures
    $IMATCH      = $LMATCH;

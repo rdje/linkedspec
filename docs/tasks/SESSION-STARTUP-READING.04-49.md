@@ -175,7 +175,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.14.1`
   Status: `pending`
   Goal: Rewrite executable I-block/repeated-action returns without modifying literals, identifiers, or nested return scopes.
-  Children: `.14.1.1`
+  Children: `.14.1.1`, `.14.1.2`
   Acceptance: Lock selected per-regex I-block plain/return/returning payloads and explicit-edge controls, plus
     bounded REP plain/return/return-value cases. Cover all retained return-to-assignment emitter sites.
     Replace whole-string substitution with an appropriate structured or token-aware lowering boundary;
@@ -206,6 +206,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — Native and independently loaded Perl preserve literals and nested early returns with the correct cursor, AND capture bridge and repeated-action fallthrough.
   - [x] **NO REGRESSION** — Lifecycle, repetition, generated, recognition effects, planning, sparse action, duplicate-slot and blind-scalar suites pass.
   - [x] **LOCKSTEP** — Update the mdBook and Knowledge card. Record the bounded Perl/Lua CLI comparison and retain blind handoff ownership.
+
+- ID: `SESSION-STARTUP-READING.14.1.2`
+  Status: `done`
+  Activation commit: `2bda2edc6a5fc4791cad03f6bca0decb3e303d72`.
+  Goal: Preserve literal and callable results in an explicitly supplied Perl blind AND match section.
+  Dependencies: `.14.1.1` owns the shared return capture pass, and `.10.1` isolates public blind AND variant assembly.
+  Acceptance: Build the low-level handler with an explicit regex and per-regex I-block. Verify exact literal and nested return values, the capture bridge, child result, required match and cursor. Preserve public blind entry behavior.
+  Verification tier: `focused`
+  Focused checks: `perl -c -Iperl perl/LinkedSpec/HandlerVariantEmitter.pm`; `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/perl_blind_scalar_declarations.t t/generated_source_contract.t t/and_per_regex_lifecycle.t`; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs literal capture in an existing explicit Perl emitter path.
+  Claim verification: none: Exact expected match, miss, cursor and collected values in the explicit handler control.
+  Verification: The parent template fails the new emitted runtime subtest. All three Perl suites and mdBook rendering pass.
+  Commit: `SESSION-STARTUP-READING.14.1.2: preserve literal returns in explicit blind AND emission`.
+
+  Acceptance Checklist (.14.1.2):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::HandlerVariantEmitter::_emit_handler` renders a supplied `and_bcode` regex section that changes a quoted `returning` value and the scope of a nested return.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `_emit_and_bcode_handler` still substitutes over its complete lowered I-block string.
+  - [x] **FIX** — Capture executable returns with the same helper as the other AND templates.
+  - [x] **ADDRESSED (verified)** — The emitted handler collects the original literal, nested return, regex capture and child result. A required miss returns null at the original cursor.
+  - [x] **NO REGRESSION** — Public blind AND generation, scalar declarations, generated-source contracts and per-regex lifecycle pass.
+  - [x] **LOCKSTEP** — Connect the explicit emitter path to the shared capture behavior in the mdBook and Knowledge card.
 
 - ID: `SESSION-STARTUP-READING.14.2`
   Status: `pending`

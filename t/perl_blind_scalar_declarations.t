@@ -104,4 +104,50 @@ SPEC
  }
 };
 
+subtest 'explicit blind AND match capture preserves literal and callable results' => sub {
+ require LinkedRE;
+ require LinkedSpec::SourceLocation;
+ require LinkedSpec::RecognitionTransactionRuntime;
+ require LinkedSpec::Trace;
+
+ my $ir = LinkedSpec::HandlerVariantEmitter::_build_and_bcode_variant(
+  label => 'Probe',
+  cursor_policy => 'consume',
+  REs => [qr/x/],
+  and_icode => q{
+   my $reader = sub { return "nested return"; "late" };
+   return ["returning", $reader->(), $IMATCH];
+  },
+  bcodes_ref => {Child => q{$Probe = "child";}},
+  bcalls_ref => ['Child'],
+ );
+ my $body = LinkedSpec::HandlerVariantEmitter::_emit_handler($ir);
+ my $preamble = <<'PERL';
+sub {
+ my ($descr, $STRING, $info) = @_;
+ my ($IMATCH, $IINDEX, $IPOS);
+ my (@IMATCH_LIST, %IMATCH_HASH);
+ LinkedSpec::SourceLocation::Runtime::ensure_authority($info, $STRING);
+ $IPOS = LinkedSpec::SourceLocation::Runtime::capture_boundary_write_position(
+  $info, $STRING, pos($$STRING), 'handler_entry',
+ );
+ my $__ls_recognition_invocation = LinkedSpec::RecognitionTransactionRuntime::enter_invocation(
+  $descr, $STRING, $info, \$IPOS, 'Probe',
+ );
+PERL
+ my @warnings;
+ local $SIG{__WARN__} = sub { push @warnings, @_ };
+ my $execute = eval "$preamble\n$body\n}";
+ ok(ref($execute) eq 'CODE', 'emitted HandlerIR executes') or return;
+ my $descriptor = {dependency_regex_map => {Probe => LinkedRE::oredRE(qr/x/)}};
+ my $match = 'x';
+ is_deeply($execute->($descriptor, \$match, {}), [['returning','nested return','x'],'child'],
+  'I-block preserves its payload, reads its match, and collects the child result');
+ is(pos($match), 1, 'match consumes the explicitly supplied parent regex');
+ my $miss = 'z';
+ is($execute->($descriptor, \$miss, {}), undef, 'a required parent miss yields null');
+ is(pos($miss), 0, 'a required parent miss preserves the cursor');
+ is_deeply(\@warnings, [], 'explicit match and miss run without warnings');
+};
+
 done_testing();

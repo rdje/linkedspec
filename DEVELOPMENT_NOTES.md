@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-26 — Use shared return capture in explicit Perl blind AND emission
+
+The optional regex section of `and_bcode` now captures executable returns
+with the same pass as active AND slots. The low-level regression executes
+the emitted handler with an explicit match and a miss, exercising literal
+data, nested returns, the match bridge and child collection.
+
 ## 2026-12-26 — Separate Perl action results from authored rule-name bindings
 
 When a preamble already declares the rule-name scalar, capture uses a

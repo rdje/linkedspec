@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `131ee3e065be85a48ab0086c8f4bb281109efef0` — clean activation for SESSION-STARTUP-READING.14.2.1.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.1`, subject `SESSION-STARTUP-READING.14.2.1: preserve authored Perl rule-name bindings`.
-- active_work_unit: `SESSION-STARTUP-READING.14.1` literal-safe return capture for the explicit low-level blind AND match section.
+- activation_commit: `2bda2edc6a5fc4791cad03f6bca0decb3e303d72` — clean activation for SESSION-STARTUP-READING.14.1.2.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.1.2`, subject `SESSION-STARTUP-READING.14.1.2: preserve literal returns in explicit blind AND emission`.
+- active_work_unit: `SESSION-STARTUP-READING.14.2` standalone UTF-8 generated Perl source.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Apply the verified explicit blind AND return-capture repair prepared in `.linkedspec-data/scratch/perl-explicit-blind-transfer.Em9I0kDC/staged.patch` and run the primary-checkout commit checks.
-- in_flight_uncommitted: none.
-- publication: Verified `origin/main` at `8c405575f` after canonical CI. Hosted push run `52012666243` is in progress under `HOSTED-CI.2.2.4`. Normal cadence is 500 commits ahead of origin/main with a 1.5 GB early trigger.
+- next_action: Apply the verified standalone UTF-8 repair from `.linkedspec-data/scratch/perl-standalone-unicode-transfer.Mnx29l4g/staged.patch` and run the primary-checkout commit checks.
+- in_flight_uncommitted: Verified follow-up patches are in ignored same-volume scratch and the project worktree. The next patch is named above.
+- publication: Verified `origin/main` at `8c405575f` after local canonical CI. Hosted run `52012666243` passed task-narrative replay and failed at selector archive recompression. `HOSTED-CI.2.2.4` owns the outcome. The Python 3.15 gzip-default failure is reproducible locally. Cadence is 500 commits or a 1.5 GB pack.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.
