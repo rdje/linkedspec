@@ -390,6 +390,60 @@ PERL
  }
 };
 
+subtest 'structural handlers preserve labels that cannot name a Perl lexical' => sub {
+ no warnings 'once';
+ local $LinkedSpec::HandlerVariantEmitter::label = '__ls_rule_storage';
+ my $numeric_pair = <<'SPEC';
+009::AND
+ /x/ I { return("zero-prefixed") }
+
+9:AND
+ /x/ I { return("bare") }
+SPEC
+ my $combining = "\x{0308}Top";
+ my @cases = (
+  ['digit-leading Default', "9Top::\n /x/\n", '', undef, ['9Top']],
+  ['digit-leading AND', "9Top::AND\n /x/ I { return(\"hit\") }\n", '', ['hit'], ['9Top']],
+  ['zero-prefixed numeric label', $numeric_pair, '009', ['zero-prefixed'], ['009','9']],
+  ['bare numeric label', $numeric_pair, '9', ['bare'], ['009','9']],
+  ['combining-mark-leading AND', $combining."::AND\n /x/ I { return(\"hit\") }\n",
+   '', ['hit'], [$combining]],
+  ['authored storage spelling', <<'SPEC', '', ['authored'], ['9Top']],
+9Top::AND I { set(__ls_rule_storage, "authored"); set(__ls_rule_storage_1_collect, "other") }
+ /x/ I { return(__ls_rule_storage) }
+SPEC
+ );
+
+ for my $case (@cases) {
+  my ($name, $spec, $selector, $expected, $labels) = @$case;
+  utf8::upgrade($spec);
+  my %options = length($selector) ? (top_rule => $selector) : ();
+  my $parser = LinkedSpec::Get(\$spec, trace_level => -1, %options);
+  ok(ref($parser) eq 'CODE', "$name native parser compiles");
+  if (ref($parser) eq 'CODE') {
+   my $input = 'x';
+   is_deeply($parser->(\$input), $expected, "$name native result");
+   is(pos($input), 1, "$name native cursor");
+  }
+  my $emitted = eval { LinkedSpec::emit_generated_source(\$spec, trace_level => -1) };
+  ok(defined($emitted) && length($emitted), "$name emits source") or next;
+  my $program = "package FreshHostLabel;\n".$emitted."\npackage main;\n". <<'PERL';
+use JSON::PP ();
+my $selector = shift @ARGV;
+my $input = 'x';
+my $value = FreshHostLabel::Execute(\$input, length($selector) ? {top_rule => $selector} : {});
+my @labels = map { $_->{label} } @{FreshHostLabel::LinkedSpecGeneratedMetadata()->{entry_rules}};
+print JSON::PP->new->canonical->ascii->encode([$value, pos($input), \@labels]);
+PERL
+  utf8::encode($program);
+  my ($status, $out, $err) = run_child($program, $^X, '-I'.$Bin.'/../perl', '-', $selector);
+  is($status, 0, "$name source executes in a fresh Perl process") or diag $err;
+  is($err, '', "$name fresh process has no diagnostics");
+  my $result = eval { JSON::PP->new->decode($out) };
+  is_deeply($result, [$expected, 1, $labels], "$name result, cursor and exact labels survive");
+ }
+};
+
 subtest 'normal file CLI preserves collections and policy rejection' => sub {
  my $scratch="$Bin/../.linkedspec-data/scratch";make_path($scratch);
  my $fixtures=tempdir('and-per-regex-XXXXXX',DIR=>$scratch,CLEANUP=>1);

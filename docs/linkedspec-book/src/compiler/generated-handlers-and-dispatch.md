@@ -64,7 +64,10 @@ manifest stays the primary correctness oracle.
 
 Generated Perl source declares UTF-8 before executable code when it contains
 non-ASCII text. Modules loaded from UTF-8 bytes preserve the decoded rule
-labels and source identity.
+labels and source identity. Regex-only Default and single structural AND
+preserve labels such as `9Top`, `009`, and `9` as exact descriptor keys.
+Their generated storage uses a legal internal Perl variable name when the
+rule label cannot name a lexical variable. Select `009` and `9` independently.
 
 The shared five-backend capability ledger remains the version-1 convergence
 baseline while ADR `0044` rolls out in dependency order. The Perl reference has

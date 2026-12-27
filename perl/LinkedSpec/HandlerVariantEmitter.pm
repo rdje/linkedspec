@@ -62,6 +62,7 @@ package LinkedSpec::HandlerVariantEmitter;
 
 use 5.010;
 use B ();
+use LinkedSpec::PerlRuleLabel ();
 
 # REP node-type min/max bounds (used by _resolve_rep_bounds)
 my $rep_nodes_minmax = {
@@ -183,6 +184,8 @@ sub _build_and_single_acode_variant {
         ecode      => $args{ecode}    // '',
         acodes_ref => $acodes_ref,
     };
+    $ir->{storage_name} = $args{storage_name}
+        if defined($args{storage_name}) && $args{storage_name} ne $args{label};
     $ir->{and_icode} = $and_icode if defined($and_icode);
     $ir->{structural_and_lifecycle} = 1 if $args{structural_and_lifecycle};
     $ir->{required_slot_mode} = $args{required_slot_mode}
@@ -507,13 +510,14 @@ sub _linkedre_required_slot_expr {
 sub _linkedre_local_structural_slot_expr {
     my (%args) = @_;
     my $label = $args{label};
+    my $key = LinkedSpec::PerlRuleLabel::source_key($label);
     my $index_expr = $args{index_expr};
     my $cursor_policy = defined($args{cursor_policy}) && length($args{cursor_policy})
         ? $args{cursor_policy}
         : 'consume';
     my $slot_re = '(exists($$descr{dependency_slot_map})'
-        . ' ? $$descr{dependency_slot_map}{' . $label . '}[' . $index_expr . ']{re}'
-        . ' : $$descr{spec}{' . $label . '}{re}[' . $index_expr . '])';
+        . ' ? $$descr{dependency_slot_map}{' . $key . '}[' . $index_expr . ']{re}'
+        . ' : $$descr{spec}{' . $key . '}{re}[' . $index_expr . '])';
     return 'LinkedRE::match_slot($STRING, ' . $slot_re . ', ' . $index_expr . ', '
         . _quote_perl_string($label) . ', ' . _quote_perl_string($label) . ', '
         . $index_expr . ', ' . _quote_perl_string($cursor_policy) . ', $info)';
@@ -696,7 +700,7 @@ sub _build_lmatch_extraction {
 # that block, so text inside authored strings or nested code is never a declaration.
 sub _rule_scalar_declaration {
     my ($ir) = @_;
-    my $declaration = 'my $' . $ir->{label} . ';';
+    my $declaration = 'my $' . ($ir->{storage_name} // $ir->{label}) . ';';
     my $preamble = $ir->{_source_preamble} // '';
     while ($preamble =~ /\G(my [\$\@\%][^\s;]+;)\n/g) {
         return '' if $1 eq $declaration;
@@ -768,7 +772,7 @@ sub _isolated_action_capture {
     my ($ir) = @_;
     my $capture = substr(_private_handler_variable($ir, '__ls_action_capture'), 1);
     my $target = '$' . $capture . '[0]';
-    my $value = '(@' . $capture . ' ? ' . $target . ' : $' . $ir->{label} . ')';
+    my $value = '(@' . $capture . ' ? ' . $target . ' : $' . ($ir->{storage_name} // $ir->{label}) . ')';
     return ($target, $value, 'my @' . $capture . ';');
 }
 
@@ -1203,6 +1207,7 @@ sub _emit_and_bcode_handler {
 sub _emit_and_single_acode_handler {
     my ($ir) = @_;
     my $label      = $ir->{label};
+    my $storage = $ir->{storage_name} // $label;
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
     my $local_structural = ($ir->{required_slot_mode} // '') eq 'local_structural';
@@ -1288,11 +1293,11 @@ sub _emit_and_single_acode_handler {
     my $and_icode_block = '';
     my $and_icode = $ir->{and_icode};
     my $collect = !$ir->{structural_and_lifecycle} || defined($and_icode);
-    my $collection_declaration = $collect ? 'my @' . $label . '_collect;' : '';
-    my $result = $collect ? '\@' . $label . '_collect' : 'undef';
+    my $collection_declaration = $collect ? 'my @' . $storage . '_collect;' : '';
+    my $result = $collect ? '\@' . $storage . '_collect' : 'undef';
     my $rule_scalar = '';
     if (defined($and_icode) && length($and_icode)) {
-        my $return_target = '$' . $label;
+        my $return_target = '$' . $storage;
         my $collected_value = $return_target;
         $rule_scalar = _rule_scalar_declaration($ir);
         unless (length($rule_scalar)) {
@@ -1311,7 +1316,7 @@ sub _emit_and_single_acode_handler {
 
    ' . $transformed . ';
 
-   push @' . $label . '_collect, ' . $collected_value . ';
+   push @' . $storage . '_collect, ' . $collected_value . ';
 ';
     }
 

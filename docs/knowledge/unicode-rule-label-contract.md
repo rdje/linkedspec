@@ -26,7 +26,7 @@ answers:
   - "where is the Perl named-slot Unicode classifier generated"
   - "does the Perl XID classifier enforce the named-slot digit reservation"
   - "why does standalone generated Perl source declare UTF-8 for Unicode labels"
-  - "why do digit-leading or combining-mark-leading rule labels fail Perl handler compilation"
+  - "how does Perl compile digit-leading or combining-mark-leading rule labels"
 date: 2026-09-08
 status: current
 tags: [grammar, unicode, rule-labels, rust, dart, julia, lua, generated-data, validation, portability]
@@ -51,11 +51,16 @@ the generated source contains non-ASCII text. A `Töp` AND rule and a Unicode
 source identity retain their exact decoded values when a fresh Perl process
 loads the UTF-8 bytes. `LinkedSpec::Get` captures the same source.
 
-`SESSION-STARTUP-READING.14.2.3` owns a separate compiler defect. `LinkedSpec::Get`
-reports a rule handler compilation failure when the rule name is `9Top`, `9`
-or begins with U+0308. `SpecEntry` uses the label directly in a `my @...`
-declaration, whose identifier syntax differs from the accepted rule-label
-class. The matched `Top9` control compiles and executes in Default and AND.
+`SESSION-STARTUP-READING.14.2.3` owns a separate compiler defect. Earlier Perl
+sources failed to compile `9Top`, `9`, and labels beginning with U+0308 because
+`SpecEntry` placed the label directly in a Perl `my @...` declaration. The
+matched `Top9` control compiled in Default and AND. `.14.2.3.1` gives regex-only
+Default and single structural AND compiler-selected storage names when the
+label cannot name a Perl lexical. The name avoids authored storage and
+collection spellings. Runtime, descriptor and standalone metadata keys
+preserve the exact label; selectors `009` and `9` remain distinct. The parent
+leaf owns the remaining handler and reference forms. Reverify with
+`bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t`.
 
 `unicode_case/generate_unicode_rule_label_contract.py` verifies the pinned upstream hashes and deterministically
 writes the neutral JSON, `linkedspec-core`'s range-table classifier, and one portable UTF-8 literal-range class in

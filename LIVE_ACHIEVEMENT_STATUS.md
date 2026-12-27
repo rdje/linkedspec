@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair Perl code generation for contract-valid rule labels with host-incompatible initial characters.
+Extend exact Perl labels through the remaining handler and edge families.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.2.2 preserves Unicode labels and source identity in standalone generated Perl source.
+SESSION-STARTUP-READING.14.2.3.1 preserves digit-leading and combining-mark-leading labels in regex-only Default and single structural AND.
 
 ## Next Action
 
-Separate exact rule labels from Perl lexical names for digit and combining-mark starts under SESSION-STARTUP-READING.14.2.3.
+Verify the remaining Perl handler and reference families under SESSION-STARTUP-READING.14.2.3.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.2.3.1 — Default and single structural AND preserve exact public labels and legal private storage.
 - SESSION-STARTUP-READING.14.2.2 — Fresh Perl loads emitted UTF-8 bytes and retains metadata, result and cursor.
 - SESSION-STARTUP-READING.14.1.2 — The explicit Perl blind AND match section preserves its payload, capture and child result.
 - SESSION-STARTUP-READING.14.2.1 — Perl AND and repetition preserve authored variables during native and emitted capture.
@@ -29,7 +30,6 @@ Separate exact rule labels from Perl lexical names for digit and combining-mark 
 - REPO-HYGIENE.44 — Idle Rust builds, exact copies, complete replay fixtures and superseded logs reclaimed.
 - HOSTED-CI.2.2.1 — Clean hosted CI inputs and managed Knowledge Map scratch repaired.
 - HOSTED-CI.2.1 — GitHub Actions enabled in repository settings and manual run accepted.
-- HOSTED-CI.1 — Hosted workflow delegates to the canonical gate after toolchain setup.
 
 ## History
 

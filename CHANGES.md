@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-27 — Preserve rule labels that cannot name a Perl lexical
+
+SESSION-STARTUP-READING.14.2.3.1 makes the selected Default and AND
+handlers accept digit-leading, digit-only and combining-mark-leading labels.
+Native compilation and standalone sources preserve the authored selectors.
+
 ## 2026-12-27 — Declare UTF-8 in generated Perl modules with Unicode text
 
 SESSION-STARTUP-READING.14.2.2 lets a fresh Perl process load emitted

@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Separate Perl handler storage from public rule keys
+
+Regex-only Default and single structural AND emit a legal internal
+storage name when the rule label cannot name a Perl lexical. The name
+avoids authored storage and collection spellings. Descriptor keys quote
+such labels as strings, preserving distinct spellings such as `009` and
+`9` through entry selection and standalone execution.
+
 ## 2026-12-27 — Make the generated Perl source encoding self-contained
 
 Once the compiler has collected the generated source chunks, it enables

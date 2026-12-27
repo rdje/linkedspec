@@ -14,6 +14,7 @@ BEGIN {
 }
 
 use LinkedSpec::OwnerDispatch ();
+use LinkedSpec::PerlRuleLabel ();
 use LinkedSpec::RuntimeDiagnosticOutput ();
 use LinkedSpec::RuntimeSemanticObservation ();
 use LinkedSpec::EntryRuleSelection ();
@@ -1734,7 +1735,8 @@ if ($recognition_transaction_policy_error || ref($recognition_transaction_diagno
      . '; qr/$linkedspec_pattern/ }';
    }
    my $prefix = $i ? ",\n" : '';
-   _call_runtime_ctx('emit_runtime_ctx_parser_source_line', $runtime_ctx, $prefix . " $label\t=> $gregex");
+   my $key = LinkedSpec::PerlRuleLabel::source_key($label);
+   _call_runtime_ctx('emit_runtime_ctx_parser_source_line', $runtime_ctx, $prefix . " $key\t=> $gregex");
   }
   my $source_identity = _generated_source_identity($option, $runtime_ctx);
   my $plan = _generated_source_plan_rows($compiled_spec_state);
@@ -1747,10 +1749,11 @@ if ($recognition_transaction_policy_error || ref($recognition_transaction_diagno
    my $slot_rows = _dependency_slot_map_source_expression($compiled_spec_state, $label);
    next unless defined $slot_rows;
    my $prefix = $slot_once++ ? ",\n" : '';
+   my $key = LinkedSpec::PerlRuleLabel::source_key($label);
    _call_runtime_ctx(
     'emit_runtime_ctx_parser_source_line',
     $runtime_ctx,
-    $prefix . ' ' . $label . ' => ' . $slot_rows,
+    $prefix . ' ' . $key . ' => ' . $slot_rows,
    );
   }
   # Generated spec entries are CODE handlers. Preserve the complete private
@@ -1761,10 +1764,11 @@ if ($recognition_transaction_policy_error || ref($recognition_transaction_diagno
    for (my $i = 0; $i < @recognition_labels; ++$i) {
     my $label = $recognition_labels[$i];
     my $prefix = $i ? ",\n" : '';
+    my $key = LinkedSpec::PerlRuleLabel::source_key($label);
     _call_runtime_ctx(
      'emit_runtime_ctx_parser_source_line',
      $runtime_ctx,
-     $prefix.' '.$label.' => '._recognition_regex_source_expression($compiled_spec_state, $label),
+     $prefix.' '.$key.' => '._recognition_regex_source_expression($compiled_spec_state, $label),
     );
    }
   }

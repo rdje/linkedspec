@@ -288,9 +288,31 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.14.2.3`
   Status: `pending`
   Goal: Represent valid rule labels that cannot start a Perl lexical identifier.
+  Children: `.14.2.3.1`
   Acceptance: Preserve exact ADR0051 labels and references while assigning legal internal Perl symbols. Cover decimal and combining-mark starts, label identity, mode handlers, native and standalone generated execution. Split the name and descriptor migrations into owned slices before broad implementation.
-  Verification: `pending` — `LinkedSpec::Get` reports handler compilation failure at generated `my @9Top`, `my @9` or the leading combining mark. A trailing-digit `Top9` compiles in the default and AND variants.
+  Verification: `pending` — Before `.14.2.3.1`, `LinkedSpec::Get` failed selected Default and AND compilation at the generated declaration for `9Top`, `9` or the leading combining mark. The remaining handler and reference families still need verification.
   Commit: `pending`
+- ID: `SESSION-STARTUP-READING.14.2.3.1`
+  Status: `done`
+  Activation commit: `e8a9bb24045f5694fd88744cac6ae92f7df69cc3`.
+  Goal: Execute host-incompatible initial rule labels in regex-only Default and single structural AND Perl handlers.
+  Dependencies: `.14.2.2` owns standalone UTF-8 output. ADR0051 owns the accepted labels and exact identity.
+  Acceptance: Use legal internal variable names and preserve original rule keys. Cover digit-leading, digit-only and leading combining-mark labels, distinct numeric spellings, and authored collisions with the generated variable name through native and standalone emitted Perl. Other handler families remain with `.14.2.3`.
+  Verification tier: `focused`
+  Focused checks: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/generated_source_contract.t t/unicode_rule_recognition_runtime.t t/rule_local_cursor_perl_execution.t t/perl_blind_scalar_declarations.t`; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs generated Perl handlers and descriptor keys for existing rule labels.
+  Claim verification: none: Exact label, result, cursor and error assertions on the selected runtime routes.
+  Verification: The parent sources fail the new native and standalone tests. The repaired cases preserve authored storage, exact entry metadata and cursor positions. The Perl file CLI selects `9Top`, `009` and `9` independently.
+  Commit: `SESSION-STARTUP-READING.14.2.3.1: preserve structural Perl rule labels in generated handlers`.
+
+  Acceptance Checklist (.14.2.3.1):
+
+  - [x] **REPRODUCE / ISSUE** — Native parser and standalone source generation fail when a digit or leading combining mark is placed directly in a generated lexical name.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `SpecEntry` and the single structural AND emitter reuse the DSL label for Perl storage. Bare generated descriptor keys also interpret digit-only spellings as numbers.
+  - [x] **FIX** — Select a legal internal storage name and a quoted exact descriptor key when Perl cannot use the label as an identifier.
+  - [x] **ADDRESSED (verified)** — Native and independently loaded handlers preserve digit and combining-mark starts, distinct numeric selectors and authored variable names.
+  - [x] **NO REGRESSION** — File CLI selection, generated-source contracts, Unicode identity, cursor and blind-scalar checks cover the directly affected behavior.
+  - [x] **LOCKSTEP** — Update the mdBook and Unicode rule-label fact card. The parent owns additional handler forms and reference tests.
 - ID: `SESSION-STARTUP-READING.14.3`
   Status: `done`
   Activation commit: `8c405575f14c393d5ba4deb6275c5c75b3572a66`.

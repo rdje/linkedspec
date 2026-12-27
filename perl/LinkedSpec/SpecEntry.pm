@@ -15,6 +15,7 @@ BEGIN {
 
 use LinkedSpec::OwnerDispatch ();
 use LinkedSpec::HandlerVariantEmitter ();
+use LinkedSpec::PerlRuleLabel ();
 use LinkedSpec::RuntimeDiagnosticOutput ();
 use LinkedSpec::RuntimeSemanticObservation ();
 use LinkedSpec::RecognitionTransactionRuntime ();
@@ -104,7 +105,7 @@ sub _quote_source_label_for_line_directive {
 }
 
 sub _build_handler_preamble {
- my ($label, $actual_icode, $capture_gaps) = @_;
+ my ($label, $actual_icode, $capture_gaps, $storage_name) = @_;
  my $gap_activation = $capture_gaps
   ? 'LinkedSpec::InterMatchGapRuntime::activate($descr, $STRING, $info, "'.$label.'");' . "\n"
   : '';
@@ -130,7 +131,7 @@ my $__ls_recognition_invocation = LinkedSpec::RecognitionTransactionRuntime::ent
 );
 ' . $gap_activation . '
 
-my @'.$label.';
+my @'.($storage_name // $label).';
 
 '.$actual_icode;
 }
@@ -206,6 +207,7 @@ sub _build_handler_variants {
 	if ($isAND && $regex_count == 1 && ($has_acodes || $has_structural_lifecycle)) {
 	 my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_and_single_acode_variant(
 	  %ir_args, acodes_ref => $acodes_ref,
+	  storage_name => $args{storage_name},
 	  defined($and_icode_arg) ? (and_icode => $and_icode_arg) : (),
 	  $sole_and_lifecycle ? (required_slot_mode => 'local_structural') : (),
 	 );
@@ -527,7 +529,11 @@ sub compile_spec_entry {
 
  my $capture_gaps = ref($rule_meta->{capture_gaps}) eq 'HASH'
   && $rule_meta->{capture_gaps}{enabled} ? 1 : 0;
- my $handler_preamble = _build_handler_preamble($label, $actual_icode, $capture_gaps);
+ my $storage_name = LinkedSpec::PerlRuleLabel::storage_name(
+  $label, $actual_icode, $and_icode, $lscode, $lxcode, $lecode,
+  $actual_ecode, $actual_excode, $actual_itcode, @ACODEs, values %BCODEs,
+ );
+ my $handler_preamble = _build_handler_preamble($label, $actual_icode, $capture_gaps, $storage_name);
  my $handler = $handler_preamble;
 
  my $notvalid_lcodes = qr/^\s*$/o;
@@ -549,6 +555,7 @@ sub compile_spec_entry {
   my $actual_lecode = $lecode && "$lecode;" || "";
   my %variant_args = (
    label          => $label,
+   storage_name   => $storage_name,
    node_type      => $node_type,
    rep_min        => $rule_meta->{rep_min},
    rep_max        => $rule_meta->{rep_max},
@@ -611,7 +618,8 @@ sub compile_spec_entry {
  } else {
   my $external_handler = $handler;
   $external_handler =~ s/&\{\$\$descr\{spec\}\{(\w+)\}\{handler\}\}/&{\$\$descr{spec}{$1}}/g;
-  _call_runtime_ctx('emit_runtime_ctx_parser_source_line', $runtime_ctx, "\n $label => sub {\n$external_handler\n },\n");
+  my $key = LinkedSpec::PerlRuleLabel::source_key($label);
+  _call_runtime_ctx('emit_runtime_ctx_parser_source_line', $runtime_ctx, "\n $key => sub {\n$external_handler\n },\n");
 
   $info{handler} = _build_runtime_handler(
    label => $label,
