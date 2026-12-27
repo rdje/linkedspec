@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Align staged function-shell rule headers
+
+The paragraph entry and lookahead use the pinned label class. Its portable end assertion works in Unicode mode, and valid `fn` rule headers take precedence over the malformed-function pattern.
+
 ## 2026-12-27 — Quote exact Perl child keys
 
 Use the common key renderer for the child lookup. Quoted labels resolve the

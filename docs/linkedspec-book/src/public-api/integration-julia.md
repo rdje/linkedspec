@@ -173,6 +173,16 @@ independent input. Read `.value` for the direct native result; this grammar
 returns an array of strings without an extra collection envelope. Adapt the
 native value to your application model before serializing it.
 
+The file loader preserves rule labels with leading digits during staged function
+extraction. For example, save this grammar and load it the same way.
+
+```text
+9::
+ I { return("OK") }
+```
+
+`runtime_execute(engine, ""; top_rule = "9").value` returns `"OK"`.
+
 Empty input or digits alone produce `[]`. Other grammars can return `nothing`,
 numbers, booleans, dictionaries or nested arrays. JSON3 writes `nothing` as
 `null`; a successful null value is not a failure signal. The result also exposes

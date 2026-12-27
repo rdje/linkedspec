@@ -328,7 +328,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Status: `pending`
   Goal: Repair and verify supporting-source findings.
   Dependencies: Source and tool evidence. ADR0123 governs scope.
-  Children: `.2.1` through `.2.21`.
+  Children: `.2.1` through `.2.22`.
   Verification: Leaf checks first. Close the parent after designated verification.
   Commit: `pending`
 
@@ -893,6 +893,29 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   - [x] **NO REGRESSION** — Unknown pairs, Unicode, literal sigils, regex arguments, the original BUG-001 control and strict raw S-expression document replay pass.
   - [x] **LOCKSTEP** — Update the mdBook examples, quote contract, historical compact-parser qualification, roadmap and resume pointer.
 
+- ID: `SUPPORTING-SOURCE-READING.2.22`
+  Status: `done`
+  Activation commit: `23b8e1b7853c05a6e388a3555b32fecc25c07325`.
+  Goal: Recognize pinned Unicode rule headers while extracting staged user functions.
+  Issue: Dot's BUG-003 audit at `5c9dc0f0a` separates direct parser acceptance from staged Julia file-load rejection. Local Julia 1.12.7 reproduces the minimal `9`, `Δelta`, `a·b`, and combining-first failures and the two healthy controls. The `rule_paragraph` source uses an ASCII-first label both for paragraph entry and for the next-header boundary.
+  Dependencies: ADR0051 defines the pinned rule-label class. `specs/spec.spec` already consumes its portable representation. The supporting grammar is used by staged function consumers across backends.
+  Acceptance: Preserve exact positive rule names and return values through the Julia file loader, including a real function after a rule named `fn` or `fn·Rule`. Retain structured failures for invalid rule names and malformed functions. Verify function shell extraction in the other native consumers and retain the established function-name grammar.
+  Verification tier: `focused`
+  Focused checks: Julia `spec_loader_test.jl`, `user_function_parser_context_boundary_test.jl`, and `user_function_parser_state_boundary_test.jl`; Dart file-loader, function parser and shell tests; `t/user_function_parser_context_boundary.t`, `t/user_function_parser_state_boundary.t`, and `t/native_spec_resolution.t`; Rust `spec_loader`, `user_function_parser_context_boundary`, and `user_function_parser_state_boundary`; both Lua hosts' parser context and state boundary suites; `bash tools/run_python_project_data.sh tools/check_unicode_rule_label_contract.py`; normal Julia CLI and audit fixture replay; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. Align the existing rule-label contract in the shared supporting grammar.
+  Claim verification: none: Exact label, result, cursor and error assertions in authored fixtures and narrowly scoped audit replays.
+  Verification: The baseline Julia loader reproduces Dot's admissions and the new loader tests fail for the positive names. The shared shell uses the pinned class at both paragraph boundaries, a portable end assertion, and rule-header precedence over the malformed-function fallback. Native Julia loader, audit and CLI cases pass, including the supplementary label and function extraction after `fn` forms. Both header-position mutations fail the class gate. The direct Perl, Rust, Dart, Julia and both Lua shell suites pass.
+  Commit: `SUPPORTING-SOURCE-READING.2.22: preserve rule labels in the staged function shell`.
+
+  Acceptance Checklist (.2.22):
+
+  - [x] **REPRODUCE / ISSUE** — The normal Julia loader refuses the pinned labels even though direct parsing admits them.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The generated function-shell parser's `rule_paragraph` uses an ASCII-first expression at both header positions. Malformed-function precedence also consumes valid `fn` headers.
+  - [x] **FIX** — Use the pinned class, retain a portable end assertion, and select valid rule headers ahead of the malformed-function fallback.
+  - [x] **ADDRESSED (verified)** — The Julia file loader and CLI retain the written rule names and return their expected payloads.
+  - [x] **NO REGRESSION** — Native parser and shared shell contracts pass across the existing consumers. Malformed functions and invalid labels still reject.
+  - [x] **LOCKSTEP** — The Julia integration example, Knowledge Map fact and roadmap describe the staged file-loader behavior.
+
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
   Activation commit: `51fa104fe3b8cff023bb9272e17e4f2a222f9ecf`.
@@ -927,6 +950,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 | 3 | `SUPPORTING-SOURCE-READING.2.19` | `done` | Gap directive expectation corrected. |
 | 4 | `SUPPORTING-SOURCE-READING.2.20` | `done` | Cold historical fixture replay verified. HOSTED-CI.2.2.4 owns the next publication check. |
 | 5 | `SUPPORTING-SOURCE-READING.2.21` | `done` | Rust action string escapes verified through native and generated routes. |
+| 6 | `SUPPORTING-SOURCE-READING.2.22` | `done` | The staged user-function shell and normal Julia file loader preserve pinned labels. |
 
 ## Decisions
 

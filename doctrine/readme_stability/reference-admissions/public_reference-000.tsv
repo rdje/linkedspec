@@ -34,7 +34,7 @@ docs/linkedspec-book/src/overview/what-is-linkedspec.md	REPO-HYGIENE.28	7cdfddc3
 docs/linkedspec-book/src/public-api/descriptor-introspection.md	LUA-STARTUP-READING.2.1.12	f1b5ded6f4a81eed91140e0bc45de5dbbad44578ed6041d2a80285cae80229a2
 docs/linkedspec-book/src/public-api/get-and-get-parser.md	SESSION-STARTUP-READING.41.5	fe784d7a5ff2ecfd56a1fbdbaf17fa5518a2034214a5273bd6b1e8e9b8f1fcdb
 docs/linkedspec-book/src/public-api/integration-dart.md	DART-STARTUP-READING.2.25.3	52788024682605eb282aa4615dc01140eca54d0303a7afd2211623206d2e5b06
-docs/linkedspec-book/src/public-api/integration-julia.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b6c42ff4d60e18bd17beca4a27546276f15098d18a3370de5418f59f6d2559d0
+docs/linkedspec-book/src/public-api/integration-julia.md	SUPPORTING-SOURCE-READING.2.22	6e07edff9c8c8287c40ecea684daafd2547de1fed115fb6aaaeefec88cccb711
 docs/linkedspec-book/src/public-api/integration-lua.md	LUA-STARTUP-READING.2.7.3	6b3818cfd6630aa0534b71b09c83991532b0e9ca55cbd71441ad982656b2c9ca
 docs/linkedspec-book/src/public-api/integration-perl.md	SUPPORTING-SOURCE-READING.2.4	066e32f4892094696f9ba61be552d4d94dba82f209b48c2d1a3d7cecdd6fc003
 docs/linkedspec-book/src/public-api/integration-rust.md	SESSION-STARTUP-READING.58.2.1	9b678aade5f28065f186c1966f2be4732a967df171350c689790fe27b0745890

@@ -30,6 +30,7 @@ LUA_VALIDATION_PATH = ROOT / "lua" / "src" / "linkedspec" / "spec_validator.lua"
 LUA_BUILDER_PATH = ROOT / "tools" / "build_lua_native.sh"
 SELF_HOSTED_REGEX_PATH = ROOT / "unicode_case" / "unicode_rule_label_regex_class.txt"
 SELF_HOSTED_GRAMMAR_PATH = ROOT / "specs" / "spec.spec"
+FUNCTION_SHELL_GRAMMAR_PATH = ROOT / "specs" / "user_function_definition.spec"
 SELF_HOSTED_CLI_MANIFEST_PATH = (
     ROOT / "unicode_case" / "self_hosted_cli" / "manifest.json"
 )
@@ -454,6 +455,12 @@ def main() -> None:
             )
     if self_hosted_grammar.count(expected_class) != sum(expected_label_sites.values()):
         fail("self-hosted grammar has an unexpected generated label-class site")
+    function_shell = FUNCTION_SHELL_GRAMMAR_PATH.read_text(encoding="utf-8", errors="strict")
+    shell_paragraphs = [
+        line for line in function_shell.splitlines() if line.startswith("rule_paragraph: /")
+    ]
+    if len(shell_paragraphs) != 1 or shell_paragraphs[0].count(expected_class) != 2:
+        fail("function shell rule paragraph must use the pinned label class at both header positions")
     required_boundaries = {
         "rule_header": ("rule_header: /(?m:^[ \\t]*", "(?!:))/"),
         "action_bare": ("action_bare: /(?m:^[ \\t]*->", "[ \\t]*(?=\\r?$))/"),

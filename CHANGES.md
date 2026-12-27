@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-27 — Accept pinned Julia rule headers during staged loading
+
+SUPPORTING-SOURCE-READING.2.22 fixes BUG-003 in the shared function shell.
+Julia file loading recognizes leading digits, middle dots and other pinned
+rule-label characters while extracting top-level functions.
+
 ## 2026-12-27 — Preserve exact Perl child rule keys
 
 SESSION-STARTUP-READING.14.2.3.8 resolves child labels such as `009` and `010`

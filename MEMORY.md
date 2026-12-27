@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `58f2d999b041f621684f119aae150b35fc76d7c0` — clean activation for SESSION-STARTUP-READING.14.2.3.8.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.3.8`, subject `SESSION-STARTUP-READING.14.2.3.8: preserve exact Perl child rule keys`.
-- active_work_unit: `SESSION-STARTUP-READING.14.2.3.9` pinned Perl rule header names.
+- activation_commit: `23b8e1b7853c05a6e388a3555b32fecc25c07325` — clean activation for SUPPORTING-SOURCE-READING.2.22.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.22`, subject `SUPPORTING-SOURCE-READING.2.22: preserve rule labels in the staged function shell`.
+- active_work_unit: `HOSTED-CI.2.2.6` exact terminal result for the corrective GitHub run.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Repair Perl rule header admission for pinned Unicode scalars beyond the host word class. Start with leading and interior U+00B7.
+- next_action: Close the exact hosted observation and own its staged diagnostic carrier failure. Perl header admission stays assigned to SESSION-STARTUP-READING.14.2.3.9.
 - in_flight_uncommitted: None in main.
-- publication: `origin/main` is `5c9dc0f0a` with local CI green. `HOSTED-CI.2.2.6` owns terminal observation of run `52133155860`, whose retry entered the shared gate. Cadence is 500 commits or 1.5 GB.
-- audit_intake: Dot’s `8c40557` v3 BUG-002 fixtures pass with repaired Rust. Focused native, reconstructed, generated-plan and fresh emitted checks pass.
+- publication: `origin/main` is `5c9dc0f0a` with local CI green. Hosted run `52133155860` attempt 2 passed selector replay and failed in staged diagnostic carriers with exit 101. HOSTED-CI.2.2.6 owns the record. Cadence is 500 commits or 1.5 GB.
+- audit_intake: Dot’s `5c9dc0f0a` audit confirms Rust BUG-002 and exposed Julia BUG-003. The isolated Julia controls and persisted generated Perl outputs independently replayed. SUPPORTING-SOURCE-READING.2.22 repairs the staged loader.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
 - host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.

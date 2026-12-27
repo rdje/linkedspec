@@ -139,6 +139,36 @@ end
     end
 end
 
+@testset "Native staged loading preserves pinned Unicode rule labels" begin
+    mktempdir() do scratch
+        path = joinpath(scratch, "labels.spec")
+        options = SpecLoadOptions(scratch)
+        for label in ("9", "Δelta", "a·b", "\u0301Top", "\U0001e6c0New", "fn", "fn·Rule")
+            @testset "$label" begin
+                source = if startswith(label, "fn")
+                    "$label::\n I { return(answer()) }\nfn answer() { return(\"OK\") }\n"
+                else
+                    "$label::\n I { return(\"OK\") }\n"
+                end
+                write(path, source)
+                loaded = load_and_compile_spec(path_spec_request(path), options)
+                @test loaded.compiled.compiled_rule_order == [label]
+                result = runtime_execute(create_engine(loaded), ""; top_rule = label)
+                @test result.value == "OK"
+                @test result.cursor_codeunit == 0
+            end
+        end
+        for invalid_source in (
+            "fn😀::\n I { return(\"invalid label\") }\n",
+            "fn 9invalid() { return(7) }\nTop::\n I { return(\"invalid function\") }\n",
+        )
+            write(path, invalid_source)
+            failure = _native_spec_pipeline_failure(() -> load_and_compile_spec(path_spec_request(path), options))
+            @test failure.stage == ParseSpecStage
+        end
+    end
+end
+
 @testset "Native spec structured pipeline failures" begin
     mktempdir() do scratch
         write(joinpath(scratch, "parse.spec"), "not a spec\n")

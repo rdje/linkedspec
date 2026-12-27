@@ -12,6 +12,7 @@ answers:
   - "where is the user function definition spec file"
   - "how does Rust validate staged function payload and parse job metadata"
   - "how does Rust strip function definitions without moving scalar offsets"
+  - "why did the staged Julia file loader reject a rule label accepted by parse_spec"
 date: 2026-09-07
 status: current
 tags: [implementation, staged-parsing, user-functions, ast, diagnostics, language-neutral]
@@ -24,6 +25,14 @@ The user-function definition grammar is now a `.spec` file:
 shell and returns source-ordered `function_definition` AST nodes with parsed params,
 arity, exact source/body text, spans, source-slice provenance, and a neutral
 `body_payload`.
+
+The shell scans past ordinary rule paragraphs while extracting functions. The staged
+Julia loader previously failed before ordinary parsing when its first rule had a label
+such as `9` or `a·b`. `SUPPORTING-SOURCE-READING.2.22` uses the pinned Unicode rule-label
+class for the paragraph entry and the next-header lookahead. The function-definition
+rules and malformed-function fallback keep their function syntax. A valid rule
+header such as `fn::` is selected before the malformed-function fallback. The end
+assertion preserves the paragraph boundary in Dart's supplementary Unicode mode.
 
 The Perl reference registry and Rust runtime adapter consume that returned AST. They no
 longer own separate raw scanners for the definition shell. The bridge validates the AST,

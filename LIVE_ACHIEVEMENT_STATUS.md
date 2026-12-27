@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Align Perl rule header admission with pinned Unicode 17. Hosted CI continues for the selector replay repair.
+Record the hosted selector replay result and diagnose the later staged diagnostic carrier failure.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.2.3.8 preserves exact child rule keys in native and generated Perl.
+SUPPORTING-SOURCE-READING.2.22 preserves pinned rule names through the shared function shell and the Julia file loader.
 
 ## Next Action
 
-SESSION-STARTUP-READING.14.2.3.9 repairs header validation for pinned labels such as `·Top`. HOSTED-CI.2.2.6 owns the published run through completion.
+HOSTED-CI.2.2.6 records attempt 2, which passed selector replay and failed in a later carrier probe. SESSION-STARTUP-READING.14.2.3.9 owns Perl header admission.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.22 — The Julia staged file loader accepts pinned Unicode rule headers and preserves function extraction.
 - SESSION-STARTUP-READING.14.2.3.8 — Blind edges, bare blind edges and `call(...)` preserve exact child keys.
 - SESSION-STARTUP-READING.14.2.3.7 — Blind-call handlers preserve exact parent labels and use private result storage.
 - REPO-HYGIENE.46 — Verified idle artifacts and a recoverable duplicate checkout were removed.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.14.2.3.9 repairs header validation for pinned labels suc
 - SESSION-STARTUP-READING.14.2.2 — Fresh Perl loads emitted UTF-8 bytes and retains metadata, result and cursor.
 - SESSION-STARTUP-READING.14.1.2 — The explicit Perl blind AND match section preserves its payload, capture and child result.
 - SESSION-STARTUP-READING.14.2.1 — Perl AND and repetition preserve authored variables during native and emitted capture.
-- SESSION-STARTUP-READING.10.1 — Seeded and unseeded blind AND compilation produce the same Perl source and results.
 
 ## History
 
