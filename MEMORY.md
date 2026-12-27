@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `bd4b8e6b6eb3c1c8e8e4b19db71184c2cad0f790` — clean activation for SESSION-STARTUP-READING.14.2.3.3.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.3.3`, subject `SESSION-STARTUP-READING.14.2.3.3: preserve Perl AND dependency-slot rule labels`.
-- active_work_unit: `SESSION-STARTUP-READING.14.2.3` exact labels in repeated Perl choices.
+- activation_commit: `6f2b0cca4c6c04a85cbcd8eb7da5b1b262162fdd` — clean activation for SESSION-STARTUP-READING.14.2.3.4.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.3.4`, subject `SESSION-STARTUP-READING.14.2.3.4: preserve rule labels in Perl repeated choices`.
+- active_work_unit: `SESSION-STARTUP-READING.14.2.3` single-underscore Perl rule labels.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Apply `.linkedspec-data/scratch/perl-repeat-rule-label-transfer.TpYJf2tC/staged.patch` to main, then verify and commit.
+- next_action: Apply `.linkedspec-data/scratch/perl-underscore-rule-label-transfer.IDWK4kQj/staged.patch` to main, then verify and commit.
 - in_flight_uncommitted: Verified Perl patches are queued in `.linkedspec-data/scratch/perl-rule-label-queue.Xcp1o4YA/patches.tsv`.
 - publication: `origin/main` is `8c405575f` with local CI green. Hosted run `52012666243` passes task-narrative and fails selector gzip; exact level-9 replay passes. `HOSTED-CI.2.2.4` owns the outcome. Cadence is 500 commits or 1.5 GB.
 - audit_intake: Dot’s `8c40557` v3 BUG-002 reproduced in the Rust CLI. Open `SUPPORTING-SOURCE-READING.2.21` for the escape repair after the label queue.

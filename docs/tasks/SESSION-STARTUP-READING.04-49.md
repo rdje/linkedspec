@@ -288,7 +288,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.14.2.3`
   Status: `pending`
   Goal: Represent valid rule labels that cannot start a Perl lexical identifier.
-  Children: `.14.2.3.1`, `.14.2.3.2`, `.14.2.3.3`
+  Children: `.14.2.3.1`, `.14.2.3.2`, `.14.2.3.3`, `.14.2.3.4`
   Acceptance: Preserve exact ADR0051 labels and references while assigning legal internal Perl symbols. Cover decimal and combining-mark starts, label identity, mode handlers, native and standalone generated execution. Split the name and descriptor migrations into owned slices before broad implementation.
   Verification: `pending` — Before `.14.2.3.1`, `LinkedSpec::Get` failed selected Default and AND compilation at the generated declaration for `9Top`, `9` or the leading combining mark. The remaining handler and reference families still need verification.
   Commit: `pending`
@@ -357,6 +357,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — The selected native and standalone cases preserve the exact parent and target, consumed match, required miss and edge result.
   - [x] **NO REGRESSION** — Lifecycle, duplicate-slot identity, authored dependency and quoted-label suites cover the changed surface.
   - [x] **LOCKSTEP** — Update the mdBook and Unicode rule-label fact card. The parent owns additional modes and blind edges.
+
+- ID: `SESSION-STARTUP-READING.14.2.3.4`
+  Status: `done`
+  Activation commit: `6f2b0cca4c6c04a85cbcd8eb7da5b1b262162fdd`.
+  Goal: Preserve contract-valid rule labels in generated Perl repeated-choice handlers.
+  Dependencies: `.14.2.3.1` owns the Perl storage name and key renderer, and `.14.2.3.3` owns exact dependency reference keys.
+  Acceptance: Exercise regex-only repetition and repeated actions in native and standalone generated Perl. Preserve repeated results, null for a structural match, minimum-count miss, exact entry label and cursor. Exercise an authored variable that overlaps the generated storage spelling. Keep repeated AND and blind families under `.14.2.3`.
+  Verification tier: `focused`
+  Focused checks: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t t/generated_source_contract.t`; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs generated Perl repeated-choice storage and descriptors for existing rule labels.
+  Claim verification: none: Exact expected result, cursor and label assertions through native and standalone execution.
+  Verification: The parent sources reject digit and combining-mark starts in repeated choices. Repaired standalone and native cases preserve the authored result list, regex-only null, exact entry labels and minimum-count miss. The Perl file CLI returns `["authored","B"]` for the digit-leading action rule.
+  Commit: `SESSION-STARTUP-READING.14.2.3.4: preserve rule labels in Perl repeated choices`.
+
+  Acceptance Checklist (.14.2.3.4):
+
+  - [x] **REPRODUCE / ISSUE** — Native parser and standalone source generation reject a repeated-choice handler with digit or combining-mark starts.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The repeated-choice template reuses the label in the scalar and collection, and the matcher lookup interpolates it as a bare key.
+  - [x] **FIX** — Use the private storage alias for repeated results and the exact key renderer for the matcher table.
+  - [x] **ADDRESSED (verified)** — Both runtime routes preserve exact labels, ordered actions, regex-only nulls, authored storage names and the minimum-count miss cursor.
+  - [x] **NO REGRESSION** — Lifecycle, repeated-action and standalone source contracts cover the changed surface.
+  - [x] **LOCKSTEP** — Update the mdBook and Unicode rule-label fact card. The parent owns repeated AND, blind and remaining handler cases.
 
 - ID: `SESSION-STARTUP-READING.14.3`
   Status: `done`

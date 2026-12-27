@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-27 — Preserve rule labels in Perl repeated-choice handlers
+
+SESSION-STARTUP-READING.14.2.3.4 preserves digit and combining-mark starts
+when a Perl rule repeats regex-only matches or collects action results.
+
 ## 2026-12-27 — Preserve rule labels on explicit Perl AND edges
 
 SESSION-STARTUP-READING.14.2.3.3 uses exact labels when an AND action

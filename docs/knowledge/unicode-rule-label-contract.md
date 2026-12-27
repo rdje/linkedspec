@@ -66,7 +66,10 @@ miss returns null at the same cursor as the ASCII control, after the first
 slot. `.14.2.3.3` uses the exact key renderer for explicit AND dependency
 lookup in native references and standalone slot maps. The `9Top` control
 matches a `009` target and misses an input accepted by the distinct `9`
-rule. The parent leaf owns the remaining handler and reference forms.
+rule. `.14.2.3.4` applies the exact matcher key and compiler-selected storage
+name to repeated-choice Perl handlers. Native and standalone regex-only
+and repeated-action controls preserve both label and cursor. The parent
+leaf owns repeated AND, blind, and the remaining handler and reference forms.
 Reverify with
 `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t`.
 

@@ -419,6 +419,12 @@ SPEC
 
 9: /b/
 SPEC
+ my $repeat_actions = <<'SPEC';
+9Top::+ I { set(__ls_rule_storage, "authored") }
+ /a/ -> 9Top[0] { return(__ls_rule_storage) }
+ /b/ -> 9Top[1] { return("B") }
+SPEC
+ my $repeat_regexes = "::+\n /a/\n /b/\n";
  my @cases = (
   ['digit-leading Default', "9Top::\n /x/\n", '', undef, ['9Top']],
   ['digit-leading AND', "9Top::AND\n /x/ I { return(\"hit\") }\n", '', ['hit'], ['9Top']],
@@ -438,6 +444,11 @@ SPEC
   ['digit-leading AND edge misses the distinct target', '9Top'.$numeric_target, '', undef, ['9Top','009','9'], 'b', 0],
   ['digit-only AND edge targets distinct label', $numeric_parent, '009', '9', ['009','9'], 'b', 1],
   ['ASCII AND edge control targets zero-prefixed label', 'Top9'.$numeric_target, '', '009', ['Top9','009','9'], 'a', 1],
+  ['digit-leading repeated actions', $repeat_actions, '', ['authored','B'], ['9Top'], 'ab', 2],
+  ['digit-leading regex-only repetition', '9Top'.$repeat_regexes, '', undef, ['9Top'], 'ab', 2],
+  ['combining-mark-leading regex-only repetition', $combining.$repeat_regexes, '', undef, [$combining], 'ab', 2],
+  ['digit-leading repetition minimum miss', '9Top'.$repeat_regexes, '', undef, ['9Top'], 'z', 0],
+  ['ASCII repetition minimum miss', 'Top9'.$repeat_regexes, '', undef, ['Top9'], 'z', 0],
  );
 
  for my $case (@cases) {

@@ -397,7 +397,7 @@ sub _build_rep_acode_variant {
     return undef unless ref($acodes_ref) eq 'ARRAY' && (@$acodes_ref || $args{local_regexes});
     my ($min, $max) = _resolve_rep_bounds(%args);
     return undef unless defined $min && defined $max;
-    return {
+    my $ir = {
         kind       => 'rep_acode',
         label      => $args{label},
         cursor_policy => $args{cursor_policy} // 'seek',
@@ -416,6 +416,9 @@ sub _build_rep_acode_variant {
         rep_max    => $max,
         capture_gaps => $args{capture_gaps} ? 1 : 0,
     };
+    $ir->{storage_name} = $args{storage_name}
+        if defined($args{storage_name}) && $args{storage_name} ne $args{label};
+    return $ir;
 }
 
 #===========================================================================
@@ -428,13 +431,13 @@ sub _build_rep_acode_variant {
 #------------------------------------------------------------------------------
 sub _linkedre_or_expr {
     my (%args) = @_;
-    my $label      = $args{label};
+    my $key = LinkedSpec::PerlRuleLabel::source_key($args{label});
     my $cursor_policy = defined($args{cursor_policy}) && length($args{cursor_policy})
         ? $args{cursor_policy}
         : 'seek';
     return $cursor_policy eq 'consume'
-        ? "LinkedRE::or(\$STRING, \$\$descr{dependency_regex_map}{$label}, 'consume', \$info)"
-        : "LinkedRE::or(\$STRING, \$\$descr{dependency_regex_map}{$label}, \$info)";
+        ? "LinkedRE::or(\$STRING, \$\$descr{dependency_regex_map}{$key}, 'consume', \$info)"
+        : "LinkedRE::or(\$STRING, \$\$descr{dependency_regex_map}{$key}, \$info)";
 }
 
 sub _linkedre_local_choice_expr {
@@ -2127,6 +2130,7 @@ sub _emit_rep_and_acode_handler {
 sub _emit_rep_acode_handler {
     my ($ir) = @_;
     my $label      = $ir->{label};
+    my $storage    = $ir->{storage_name} // $label;
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
     my $local_regexes = $ir->{local_regexes};
@@ -2135,16 +2139,16 @@ sub _emit_rep_acode_handler {
     my $max        = $ir->{rep_max};
     my $lscode     = $ir->{lscode} || '';
     my $lecode     = $ir->{lecode} || '';
-    my $default_result = $local_regexes ? 'return undef;' : 'return \@' . $label . '_collect;';
+    my $default_result = $local_regexes ? 'return undef;' : 'return \@' . $storage . '_collect;';
     my $rule_scalar = _rule_scalar_declaration($ir);
-    my $return_target = '$' . $label;
+    my $return_target = '$' . $storage;
     my $collected_value = $return_target;
     my $private_capture = '';
     if (!length($rule_scalar) && @{$ir->{acodes_ref}}) {
         ($return_target, $collected_value, $private_capture) = _isolated_action_capture($ir);
         $private_capture = "    $private_capture\n";
     }
-    my $collect = $local_regexes ? '' : 'push @' . $label . '_collect, ' . $collected_value;
+    my $collect = $local_regexes ? '' : 'push @' . $storage . '_collect, ' . $collected_value;
     my $entry_only_indices = $ir->{entry_only_acode_indices} // [];
     my $entry_only_flag = length($collect) && !$ir->{itcode} && @$entry_only_indices
         ? _private_handler_variable($ir, '__ls_entry_only_action')
@@ -2293,7 +2297,7 @@ sub _emit_rep_acode_handler {
     return <<"PERL";
 ${rule_scalar}   my \$min = $min;
    my \$max = $max;
-   my \@${label}_collect;
+   my \@${storage}_collect;
    my \$ccount = 0;
    $entry_initialization
 
