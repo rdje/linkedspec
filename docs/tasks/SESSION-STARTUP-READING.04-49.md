@@ -288,7 +288,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.14.2.3`
   Status: `pending`
   Goal: Represent valid rule labels that Perl cannot use as lexical variable names.
-  Children: `.14.2.3.1`, `.14.2.3.2`, `.14.2.3.3`, `.14.2.3.4`, `.14.2.3.5`
+  Children: `.14.2.3.1`, `.14.2.3.2`, `.14.2.3.3`, `.14.2.3.4`, `.14.2.3.5`, `.14.2.3.6`
   Acceptance: Preserve exact ADR0051 labels and references while assigning legal internal Perl symbols. Cover decimal and combining-mark starts, label identity, mode handlers, native and standalone generated execution. Split the name and descriptor migrations into owned slices before broad implementation.
   Verification: `pending` — Before `.14.2.3.1`, `LinkedSpec::Get` failed selected Default and AND compilation at the generated declaration for `9Top`, `9` or the leading combining mark. The remaining handler and reference families still need verification.
   Commit: `pending`
@@ -401,6 +401,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — Native and independently loaded cases preserve `_` in Default, structural AND and repetition. The `__` control remains distinct.
   - [x] **NO REGRESSION** — Lifecycle, Unicode recognition and quoted-label suites cover the directly affected behavior.
   - [x] **LOCKSTEP** — Update the mdBook and Unicode rule-label fact card. The parent owns repeated AND, blind and remaining handler cases.
+
+- ID: `SESSION-STARTUP-READING.14.2.3.6`
+  Status: `done`
+  Activation commit: `7a17bf2fcfe53befa9d352a534bfecde5294bcbb`.
+  Goal: Preserve exact rule labels through generated Perl repeated AND action collection.
+  Dependencies: `.14.2.3.2` owns ordered inner collection names and `.14.2.3.3` owns exact dependency lookup.
+  Acceptance: Exercise digit and combining-mark starts in repeated AND actions through native and standalone generated Perl. Preserve collected authored values and null actions, the authored collection-name collision, minimum-count miss, exact label and cursor. Keep blind handler variants with the parent.
+  Verification tier: `focused`
+  Focused checks: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t t/rule_local_cursor_perl_execution.t`; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs generated Perl repeated AND collection storage for existing rule labels.
+  Claim verification: none: Exact expected result, cursor and label assertions through native and generated execution.
+  Verification: The parent sources reject the digit and combining-mark labels at handler compilation. Repaired native and standalone handlers preserve each successful action outcome, including null, and keep the original cursor on the minimum-count miss.
+  Commit: `SESSION-STARTUP-READING.14.2.3.6: preserve rule labels in Perl repeated AND actions`.
+
+  Acceptance Checklist (.14.2.3.6):
+
+  - [x] **REPRODUCE / ISSUE** — Native parser and standalone source generation reject repeated AND action rules with host-incompatible initial labels.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The outer repeated AND template uses the exact DSL rule label as the Perl collection variable name.
+  - [x] **FIX** — Carry the selected legal storage name through the repeated handler and its inner ordered coderef.
+  - [x] **ADDRESSED (verified)** — Native and independently loaded cases preserve each action result, null groups, exact metadata labels, and authored overlapping variable names.
+  - [x] **NO REGRESSION** — Lifecycle, repetition and rule-local cursor suites cover the directly affected behavior.
+  - [x] **LOCKSTEP** — Update the mdBook and Unicode rule-label fact card. The parent owns blind and other remaining handler cases.
 
 - ID: `SESSION-STARTUP-READING.14.3`
   Status: `done`

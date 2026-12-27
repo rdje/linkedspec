@@ -74,7 +74,9 @@ and repeated-action controls preserve both label and cursor.
 valid Perl identifier character. Perl reserves the complete variables `$_`
 and `@_`. Native and standalone Default, AND, and repeated-choice cases
 preserve `_` as the exact rule label; the neighboring label `__` also works.
-The parent leaf owns repeated AND, blind, and the remaining handler and
+`.14.2.3.6` uses the private storage name in repeated AND action collection
+and forwards it to the inner AND coderef. The exact rule label still owns the
+match slots. The parent leaf owns blind and the remaining handler and
 reference forms.
 Reverify with
 `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t`.

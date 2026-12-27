@@ -74,7 +74,10 @@ Explicit AND action edges preserve the exact parent and target labels when
 addressing the dependency matcher. Repeated-choice handlers use the exact
 label for regex lookup and internal Perl names for their scalar and collection.
 Regex-only repetition returns null after the matches. Repeated actions return
-the ordered list of action values.
+the ordered list of action values. In repeated AND action handlers, the
+result list includes each successful group value, including null. Internal
+collection names remain valid Perl even when the authored rule label
+begins with a digit or combining mark.
 
 The shared five-backend capability ledger remains the version-1 convergence
 baseline while ADR `0044` rolls out in dependency order. The Perl reference has

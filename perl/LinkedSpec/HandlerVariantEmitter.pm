@@ -379,6 +379,8 @@ sub _build_rep_and_acode_variant {
         rep_max     => $max,
         structural_and_lifecycle => $args{structural_and_lifecycle} ? 1 : 0,
     };
+    $ir->{storage_name} = $args{storage_name}
+        if defined($args{storage_name}) && $args{storage_name} ne $args{label};
     $ir->{required_slot_mode} = $args{required_slot_mode}
         if defined($args{required_slot_mode});
     $ir->{required_slot_count} = $args{required_slot_count}
@@ -1974,14 +1976,15 @@ sub _emit_rep_and_bcode_handler {
 sub _emit_rep_and_acode_handler {
     my ($ir) = @_;
     my $label  = $ir->{label};
+    my $storage = $ir->{storage_name} // $label;
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
     my $min    = $ir->{rep_min};
     my $max    = $ir->{rep_max};
     my $collect = !$ir->{structural_and_lifecycle};
-    my $declaration = $collect ? 'my @' . $label . '_collect;' : '';
-    my $default_result = $collect ? 'return \@' . $label . '_collect;' : 'return undef;';
-    my $itcode = $ir->{itcode} || ($collect ? 'push @' . $label . '_collect, $and_ret;' : '');
+    my $declaration = $collect ? 'my @' . $storage . '_collect;' : '';
+    my $default_result = $collect ? 'return \@' . $storage . '_collect;' : 'return undef;';
+    my $itcode = $ir->{itcode} || ($collect ? 'push @' . $storage . '_collect, $and_ret;' : '');
     my $miss = _recognition_miss_statement($label);
     my $acceptance = _recognition_acceptance_statement($label, '$ccount > 0');
     my $lscode = length($ir->{lscode}) ? $acceptance . $ir->{lscode} : '';

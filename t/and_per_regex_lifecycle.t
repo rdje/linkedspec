@@ -425,6 +425,12 @@ SPEC
  /b/ -> 9Top[1] { return("B") }
 SPEC
  my $repeat_regexes = "::+\n /a/\n /b/\n";
+ my $repeat_and_action = <<'SPEC';
+%s::AND+ I { set(__ls_rule_storage_collect, "authored") }
+ /a/ -> %s[0] { return(__ls_rule_storage_collect) }
+SPEC
+ my $numeric_repeat_and = sprintf($repeat_and_action, '9Top', '9Top');
+ my $combining_repeat_and = sprintf($repeat_and_action, $combining, $combining);
  my @cases = (
   ['digit-leading Default', "9Top::\n /x/\n", '', undef, ['9Top']],
   ['digit-leading AND', "9Top::AND\n /x/ I { return(\"hit\") }\n", '', ['hit'], ['9Top']],
@@ -453,6 +459,10 @@ SPEC
   ['single-underscore structural AND', "_::AND\n /x/ I { return(\"hit\") }\n", '', ['hit'], ['_']],
   ['double-underscore structural AND control', "__::AND\n /x/ I { return(\"hit\") }\n", '', ['hit'], ['__']],
   ['single-underscore repetition', '_'.$repeat_regexes, '', undef, ['_'], 'ab', 2],
+  ['digit-leading repeated AND', $numeric_repeat_and, '', ['authored','authored'], ['9Top'], 'aa', 2],
+  ['combining-mark-leading repeated AND', $combining_repeat_and, '', ['authored','authored'], [$combining], 'aa', 2],
+  ['digit-leading repeated AND minimum miss', $numeric_repeat_and, '', undef, ['9Top'], 'z', 0],
+  ['digit-leading repeated AND null actions', "9Top::AND+\n /a/ -> 9Top[0] { return(undef) }\n", '', [undef,undef], ['9Top'], 'aa', 2],
  );
 
  for my $case (@cases) {

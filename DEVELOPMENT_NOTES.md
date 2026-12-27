@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-27 — Share the exact Perl repeated AND storage name
+
+Both the outer repetition and its local AND coderef receive the selected
+legal storage name. Slot matching still uses the authored rule key, and a
+successful group can contribute a null action result.
+
 ## 2026-12-27 — Reserve Perl argument and default variable spellings
 
 The single underscore is a valid rule label and a valid character in Perl
