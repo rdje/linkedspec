@@ -799,10 +799,11 @@ sub _capture_action_returns {
 
 # Slot presence records a return even when its value is undef.
 sub _isolated_action_capture {
-    my ($ir) = @_;
+    my ($ir, $fallback) = @_;
+    $fallback //= '$' . ($ir->{storage_name} // $ir->{label});
     my $capture = substr(_private_handler_variable($ir, '__ls_action_capture'), 1);
     my $target = '$' . $capture . '[0]';
-    my $value = '(@' . $capture . ' ? ' . $target . ' : $' . ($ir->{storage_name} // $ir->{label}) . ')';
+    my $value = '(@' . $capture . ' ? ' . $target . ' : ' . $fallback . ')';
     return ($target, $value, 'my @' . $capture . ';');
 }
 
@@ -2175,11 +2176,19 @@ sub _emit_rep_acode_handler {
     my $lecode     = $ir->{lecode} || '';
     my $default_result = $local_regexes ? 'return undef;' : 'return \@' . $storage . '_collect;';
     my $rule_scalar = _rule_scalar_declaration($ir);
-    my $return_target = '$' . $storage;
+    my $result_binding = '$' . $storage;
+    my $result_alias = '';
+    if ($storage eq 'minfo') {
+        # A rule named minfo has a result scalar outside the per-match lexical.
+        my $result_ref = _private_handler_variable($ir, '__ls_choice_result_ref');
+        $result_alias = "   my $result_ref = \\$result_binding;\n";
+        $result_binding = '$' . $result_ref;
+    }
+    my $return_target = $result_binding;
     my $collected_value = $return_target;
     my $private_capture = '';
     if (!length($rule_scalar) && @{$ir->{acodes_ref}}) {
-        ($return_target, $collected_value, $private_capture) = _isolated_action_capture($ir);
+        ($return_target, $collected_value, $private_capture) = _isolated_action_capture($ir, $result_binding);
         $private_capture = "    $private_capture\n";
     }
     my $collect = $local_regexes ? '' : 'push @' . $storage . '_collect, ' . $collected_value;
@@ -2330,7 +2339,7 @@ sub _emit_rep_acode_handler {
     $rule_scalar = "   $rule_scalar\n" if length($rule_scalar);
 
     return <<"PERL";
-${rule_scalar}   my \$min = $min;
+${rule_scalar}${result_alias}   my \$min = $min;
    my \$max = $max;
    my \@${storage}_collect;
    my \$ccount = 0;
@@ -2339,15 +2348,13 @@ ${rule_scalar}   my \$min = $min;
    LINKEDSPEC_REPEATED_CHOICE: while (\$ccount < \$max) {
     $loop_enter_trace
     my $before_attempt = pos(\$\$STRING) // 0;
-    {
-     my \$minfo = $match_expr;
-     unless ($match_condition) {
-      last LINKEDSPEC_REPEATED_CHOICE if $miss_min_condition;
-      ${miss}return undef;
-     }
-     $slot_trace$lmatch
-     $gap_candidate
+    my \$minfo = $match_expr;
+    unless ($match_condition) {
+     last LINKEDSPEC_REPEATED_CHOICE if $miss_min_condition;
+     ${miss}return undef;
     }
+    $slot_trace$lmatch
+    $gap_candidate
 
     $gap_ls
     $lscode

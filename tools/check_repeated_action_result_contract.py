@@ -486,7 +486,7 @@ def validate_perl_repetition_emitter(source: str) -> None:
     handler = re.search(r"^sub _emit_rep_acode_handler \{\n(.*?)^\}", source, re.M | re.S)
     wiring = (
         "$ir->{storage_name} // $label",
-        "_isolated_action_capture($ir)",
+        "_isolated_action_capture($ir, $result_binding)",
         "_capture_action_returns($_, $return_target, 1)",
         "'push @' . $storage . '_collect, ' . $collected_value",
         "'return \\@' . $storage . '_collect;'",

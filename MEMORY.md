@@ -1,17 +1,17 @@
 # MEMORY
 
-- activation_commit: `9cd4230f8ef859ec8ace1997d3b4293d789846fe` — clean activation for SESSION-STARTUP-READING.14.6.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.6`, subject `SESSION-STARTUP-READING.14.6: pass the selected Perl pipe match to the child`.
-- active_work_unit: `SESSION-STARTUP-READING.14.7` preserve the matched entry handed to a child by a Perl repeated-choice action.
+- activation_commit: `8f2044b5d4cb916a40a7de7fd8fc82e28843d55d` — clean activation for SESSION-STARTUP-READING.14.7.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.7`, subject `SESSION-STARTUP-READING.14.7: pass each Perl repeated-choice match to its child`.
+- active_work_unit: `SESSION-STARTUP-READING.14.8` admit the static rule-call parser repairs to the historical-source CI audit.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Forward each repeated-choice match to its child call and verify exact entry spans, per-iteration result storage and finalizers. `HOSTED-CI.2.2.11` awaits arm64 runner capacity for a debug retry.
+- next_action: Run the historical audit and bind the exact parser successors needed for the canonical gate. `.14.9` owns Perl entry spans after earlier input consumption. `HOSTED-CI.2.2.11` awaits arm64 runner capacity for a debug retry.
 - in_flight_uncommitted: None in main.
 - publication: `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f` is published with an exact local canonical receipt. Run `52314496351` attempt 2 passed the earlier checkpoints and exited 101 during a Rust MCP build. The exact local Rust MCP library suite passes. Debug attempts 3 and 4 ended without a macOS arm64 runner.
-- audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005 for native and emitted Perl root choices. `.14.5` repairs BUG-006 across Rust, Dart, Julia and Lua. `.14.6` repairs the Perl pipe child handoff, and `.14.7` owns the repeated-choice child handoff.
+- audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005 for native and emitted Perl root choices. `.14.5` repairs BUG-006 across Rust, Dart, Julia and Lua. `.14.6` and `.14.7` repair the Perl pipe and repeated-choice child handoffs.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
+- current_home: Knowledge Map routes Perl E and Default finalization, Julia repeated LX, Dart child entry, and Rust runtime observation. Julia .2.18.2 and .2.16.2 require canonical receipts. Startup .14.2 owns Perl result isolation. The Julia and Dart startup trees retain the broader verification work.
 - host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.
-- dependency_reuse: PGEN published f04f5b807. RGX public main at 14:39 UTC remained 5f12a381. RGX replied that its candidate check and publication remain pending (`msg_01a2608bf7c877f1b54cda6c4264e88e`, acknowledged 15:33 UTC). .80.2.1 owns downstream replay; see `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`.
+- dependency_reuse: .80.2.1 awaits the RGX publication for downstream replay. See `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
@@ -27,8 +27,8 @@
 - discussion_intake_2026_12_15: The mdBook must stand alone and teach through progressively richer worked examples. Format .1 and book .41.8 own the missing readiness view. The director delegates pace and priority. LinkedSpec is a work in progress with the director as its sole user. Compatibility alone does not justify retaining superseded paths. Migrate active uses and docs before retiring an old path. Lispish illustrated the principle.
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: Dot's escape-parity repair is in `SUPPORTING-SOURCE-READING.2.4`. Check the slice receipt against deferred substitution verification `.59.7` after the requested work. Managed-wrapper setpgid remains SESSION.7-owned.
-- history_intake: Rollover segments change history 4913 and engineering notes 4904 match their indexed reader and exact source ranges in `3f567b682`.
+- history_intake: `3f567b682` verifies the latest recorded change-history and engineering-notes rollovers against their source ranges.
 - cleanup: REPO-HYGIENE.46 and `docs/ARTIFACT_CLEANUP.md` record the December 27 disposal. Recovery is under `.linkedspec-data/scratch/perl-worktree-preservation.xwbBRgnS/`. REPO-HYGIENE.26 owns retained readers and .47 owns generated Unicode classifier retirement.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. Preserve existing Git history. Push only after publication prerequisites and authority are satisfied.
-- history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
+- history: Older checkpoint identities and producer epochs live in Git, knowledge cards and task trees.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

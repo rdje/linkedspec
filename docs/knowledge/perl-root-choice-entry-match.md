@@ -7,10 +7,12 @@ answers:
   - "does a repeated Perl root choice update its entry text on later matches"
   - "why can a Perl pipe action lose the match it passes to a child"
   - "how does a Perl pipe action pass its selected match into call(Child)"
+  - "how do Perl repeated-choice actions pass a fresh match to each child call"
+  - "why can a later Perl child have the right named capture but the wrong entry span"
 date: 2026-12-28
 status: current
 tags: [perl, matching, captures, entry-match, generated-source]
-evidence: "SESSION-STARTUP-READING.14.4 repairs root choice entry capture. .14.6 repairs the pipe child handoff and .14.7 owns the distinct repeated parent handoff. Dot BUG-005 reproduces on published e9151ecae08afa3e303ccbf24f07b83904822a36 and 2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f."
+evidence: "SESSION-STARTUP-READING.14.4 repairs root choice entry capture. .14.6 repairs the pipe child handoff, .14.7 repairs the repeated parent handoff, and .14.9 owns the later child entry span. Dot BUG-005 reproduces on published e9151ecae08afa3e303ccbf24f07b83904822a36 and 2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t"
 ---
 
@@ -31,5 +33,14 @@ The pipe's selected match record stays in lexical scope from the matcher
 through action dispatch. Previously the matcher declared `$minfo` inside its
 `do` block, where the generated child call could not reach it. A pipe caller
 now passes the same `A` entry and capture positions as the default caller
-while the child locally matches `b` and `c`. The repeated parent variant has
-its own match lifetime and repair owner.
+while the child locally matches `b` and `c`.
+
+In `_emit_rep_acode_handler`, the matcher, action, `LS`, `LE` and `IT` code
+share the iteration's match lexical. The generated handler keeps a private
+reference to the result scalar for a parent named `minfo` so return capture
+and collection use that scalar while child calls use the match record.
+
+The generated preamble currently initializes the entry endpoint from the
+invocation cursor. When a first child consumes `x` and an `LE` child receives
+the original `A` match, the second child reads `A` from its named captures
+and `x` from its entry span. `.14.9` owns the boundary repair.

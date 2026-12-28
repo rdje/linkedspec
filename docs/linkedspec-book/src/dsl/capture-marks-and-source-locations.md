@@ -1918,7 +1918,20 @@ Child:OR
 
 The result is `[["A","b"],["A","c"]]`.
 
-They **diverge** when a rule's action runs against a local match that is not the match that dispatched into it. Consider a top dispatcher that enters a seeking child through the first slot (`name`) and returns from a later local slot (`Alpha`):
+A child called by a Perl repeated-choice action receives the selected match
+for that iteration. On `AxBy`, `Child` receives `A` on the first call and `B`
+on the second.
+
+```text
+Top::OR{1,2}
+ /[AB]/ -> Top[0] { return(call(Child)) }
+Child:
+ /[xy]/ -> Child[0] { return([entry_text(), match_text()]) }
+```
+
+The result is `[["A","x"],["B","y"]]`.
+
+Entry and local values also diverge when a top dispatcher enters a seeking child through the first slot (`name`) and the child returns from a later local slot (`Alpha`):
 
 ```text
 Top::

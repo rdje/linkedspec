@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-28 — Pass each repeated Perl choice match to its child call
+
+SESSION-STARTUP-READING.14.7 makes each repeated-choice action forward its
+selected match to its child. A parent rule named `minfo` can collect returned
+values and still pass the selected captures to an `LE` child.
+
 ## 2026-12-28 — Pass the selected Perl pipe match to a child call
 
 SESSION-STARTUP-READING.14.6 preserves the entry text, groups and coordinates

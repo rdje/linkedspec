@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-28 — Keep the Perl repeated choice match through the iteration
+
+The repeated-choice template declares `$minfo` in the iteration so the
+action and its lifecycle callbacks can pass the selected record into calls.
+A rule whose result scalar is also named `$minfo` uses a private reference
+for return capture and collection. `.14.9` owns a separate span defect when
+a later child receives that record after an earlier child consumes input.
+
 ## 2026-12-28 — Keep the Perl pipe's selected match through dispatch
 
 The single-choice emitter declares the reserved match record in handler

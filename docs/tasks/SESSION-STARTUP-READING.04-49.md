@@ -634,11 +634,41 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — The rendered mdBook shows the pipe action and its child match. The fact card records the newly valid lifetime and `.14.7` owns the repeated parent case.
 
 - ID: `SESSION-STARTUP-READING.14.7`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `8f2044b5d4cb916a40a7de7fd8fc82e28843d55d`.
   Goal: Forward each selected match from a Perl repeated-choice action to its child call.
   Priority: After the single-choice repair in `.14.6`.
   Issue: With input `AxBy`, a repeated parent selecting `/[AB]/` and calling a child which selects `/[xy]/` returns child entry text null on both iterations. The child correctly returns `x` and `y` locally. `LinkedSpec::emit_generated_source` shows the per-attempt `$minfo` inside the matcher block and the call outside that block.
   Acceptance: Preserve the selected match from each repetition in native and freshly emitted Perl. Check distinct incoming captures and cursors across iterations and preserve the rule result, collection bindings and finalizer behavior, including a parent rule named `minfo`.
+  Verification tier: `focused`
+  Focused checks: Run `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t t/recognition_handler_effects.t`, then run `bash tools/run_python_project_data.sh tools/check_repeated_action_result_contract.py`, the ordinary file CLI example and the rendered mdBook.
+  Canonical trigger: Next clean push. This restores the existing selected-match handoff in ordinary Perl repeated-choice actions.
+  Claim verification: none: Exact match fields and return payloads from authored regression inputs.
+  Verification: The selected Perl lifecycle, repeated-action results and recognition handler suites pass, as does the neutral repeated-action result contract. The ordinary file CLI and rendered book agree on the documented example. The exact predecessor and the separately loaded result-shadowing control both lose the later child's incoming groups.
+  Commit: `SESSION-STARTUP-READING.14.7: pass each Perl repeated-choice match to its child`.
+
+  Acceptance Checklist (.14.7):
+
+  - [x] **REPRODUCE / ISSUE** — The existing native and fresh standalone handlers lose the selected text and groups in child calls on `AxBy`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `_emit_rep_acode_handler` declares `$minfo` inside its matcher block. The following action and lifecycle callbacks lower calls outside that lexical scope.
+  - [x] **FIX** — Move the matcher record to the iteration's scope and capture returns into the rule result using a private reference for the label `minfo`.
+  - [x] **ADDRESSED (verified)** — Native and independently loaded handlers pass each iteration's match. A generated control that assigns the result to the match lexical loses both incoming groups for the `LE` child.
+  - [x] **NO REGRESSION** — Native and emitted checks agree on child-local values, final cursors, repeated return collection and parent finalization. Direct-dependent recognition and repeated-action contracts pass.
+  - [x] **LOCKSTEP** — The rendered mdBook and normal file CLI agree on the repeated-choice example. The fact card records both the repaired lifetime and the later entry span owned by `.14.9`.
+
+- ID: `SESSION-STARTUP-READING.14.8`
+  Status: `pending`
+  Goal: Admit the verified static rule-call parser repairs to the historical-source CI audit.
+  Priority: After the Perl repeated-choice handoff in `.14.7` and before the next canonical publication check.
+  Issue: `bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py` exits 1 on the current product sources. The first rejection is `unreviewed artifact CI source: lua/src/linkedspec/action_parser.lua` in `owned_lua_classifier_migration_stage`. The audit still expects the source before `SESSION-STARTUP-READING.14.5`.
+  Acceptance: Identify each affected source admission, bind the reviewed successor and its exact predecessor, preserve historical restoration and rejection controls, and run the canonical audit against the actual candidate.
+
+- ID: `SESSION-STARTUP-READING.14.9`
+  Status: `pending`
+  Goal: Preserve the incoming match span for a later Perl child call after the cursor advances.
+  Priority: After `.14.8` reopens the canonical verification route.
+  Issue: A repeated parent matches `A` at `[0,1)` in `Ax!`, its first child consumes `x`, and `LE` calls another child. The later child receives named capture `A` from the parent's match, but `entry_text()` returns `x` over `[1,2)`. The compiled handler preamble seeds `$IPOS` from the current cursor while the capture values come from the supplied match record.
+  Acceptance: Preserve the carried match's text, groups and span across earlier input consumption while keeping the invocation cursor, recursion and explicit capture-slice behavior correct. Compare native and emitted handlers and verify a deliberately advanced input with distinct adjacent text.
 
 - ID: `SESSION-STARTUP-READING.15`
   Status: `pending`
