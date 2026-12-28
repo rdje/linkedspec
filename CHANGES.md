@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-28 — Record the hosted corrective checkpoints
+
+HOSTED-CI.2.2.10 confirms the hosted Rust diagnostic carriers and Perl staged
+AST suites pass on the corrective push. A later Rust MCP build exits 101.
+The focused local replay passes, and both hosted debug retries stop at runner acquisition.
+
 ## 2026-12-28 — Keep digit-leading static rule calls exact
 
 SESSION-STARTUP-READING.14.5 preserves exact rule labels such as `010` in

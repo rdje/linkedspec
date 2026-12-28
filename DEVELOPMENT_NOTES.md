@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-28 — Isolate a later failure in the corrective hosted run
+
+The job on published `2e3272e327` advances through the repaired Rust carrier
+and Perl staged-marker checks. Its later Rust MCP build fails before a test
+result appears. An isolated local build of the published sources, using the
+hosted Cargo profile settings and exact lockfile, passes the MCP unit tests.
+GitHub canceled both debug retries during macOS arm64 runner acquisition.
+
 ## 2026-12-28 — Resolve bare digit-leading rule operands before numeric parsing
 
 The first bare operand of `call` uses its full pinned rule label when it starts

@@ -17,10 +17,12 @@ answers:
   - "why can a new offline Rust carrier workspace fail with a locked Cargo cache"
   - "where does hosted CI print Rust diagnostic carrier stderr on failure"
   - "why did hosted Perl staged marker address reuse fail after Rust carriers passed"
-date: 2026-12-27
+  - "what happened after the corrective staged marker push passed its earlier checkpoints"
+  - "did the Rust MCP build failure reproduce locally or on a debug-enabled retry"
+date: 2026-12-28
 status: current
 tags: [ci, environment]
-evidence: "ADR 0148 restores hosted Actions. HOSTED-CI.2.2.5 verifies exact gzip replay. HOSTED-CI.2.2.6 records hosted selector success and reproduces the later Rust carrier failure. HOSTED-CI.2.2.7 fixes the offline carrier and exposes failed stderr."
+evidence: "ADR 0148 restores hosted Actions. HOSTED-CI.2.2.7 fixes offline carrier resolution and exposes failed stderr. HOSTED-CI.2.2.10 verifies the corrective push checkpoints and records the later Rust MCP build failure."
 reverify:
   - "gh api repos/rdje/linkedspec/actions/permissions --jq .enabled"
   - "gh run list --workflow ci.yml --branch main --event push"
@@ -31,6 +33,7 @@ reverify:
   - "gh api repos/rdje/linkedspec/actions/runs/52133155860/attempts/2"
   - "bash tools/probe_staged_diagnostic_carriers.sh"
   - "gh api repos/rdje/linkedspec/actions/runs/52189561330/attempts/1"
+  - "gh api repos/rdje/linkedspec/actions/runs/52314496351/attempts/2"
 ---
 
 The canonical command is `bash tools/run_ci_local.sh`. GitHub Actions runs it on
@@ -95,6 +98,14 @@ failure locally. Scalar::Util 1.70 uses the builtin for `refaddr` on this
 version. The direct calls bypass the test's local replacement. The dynamic
 call control reaches that same replacement. `HOSTED-CI.2.2.9` owns the repair.
 [Corrective hosted job](https://github.com/rdje/linkedspec/actions/runs/52189561330/job/161385809682)
+
+Run `52314496351` attempt 2 passes the diagnostic-carrier and Perl staged-AST
+checkpoints on `2e3272e327`. The shared gate exits 101 during the later Rust
+MCP library build. The exported job log gives compiler warnings and the exit
+code. The exact published Rust library suite passes locally with the hosted
+Cargo settings and a fresh target. Attempts 3 and 4 with debug logging end
+before runner assignment. `HOSTED-CI.2.2.11` owns the next debug-enabled run.
+[Attempt 2 job](https://github.com/rdje/linkedspec/actions/runs/52314496351/job/161805272552)
 
 The local reference-scope test runs before that selector checkpoint.
 `perl_entry_compiler_predecessor` verifies the parent relationships and exact

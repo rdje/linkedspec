@@ -266,10 +266,25 @@ the independent testing campaign.
   Verification: All 12 affected subtests pass in isolation on Perl 5.34.1 and 5.44.0. The historical verifier restores the committed assertion fixture and rejects its old source as current input, appended bytes and missing source.
 
 - ID: `HOSTED-CI.2.2.10`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `64eeb7da0456367d8dda13e8b6625ac92ef264e0`.
   Goal: Publish the verified Perl staged-marker repair and confirm its hosted result.
   Dependencies: `.2.2.9` supplies the exact canonical receipt.
   Acceptance: Observe the push run at the exact published SHA, confirm the prior Rust carrier and Perl staged-AST checkpoints, and record the terminal conclusion and any subsequent failure.
+  Verification tier: `focused`
+  Focused checks: Match authenticated run, job and annotation metadata and the completed job log. Replay the first Rust MCP command from the published sources with Rust 1.95.0, the pinned lockfile, a fresh target and the hosted job, test-thread, incremental and debug settings.
+  Canonical trigger: Next clean corrective publication if `.2.2.11` identifies a source or CI change.
+  Claim verification: none: Exact run identities, checkpoint results, exit status and local replay outcome.
+  Verification: The corrective push reused its local canonical receipt and triggered run `52314496351` at `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f`. Attempt 1 ended before runner acquisition. Attempt 2 completed the diagnostic-carrier checkpoint and the Perl staged-AST and diagnostic byte-limit suites on Perl 5.44.0. It later exited 101 during `cargo test --manifest-path rust/Cargo.toml -p linkedspec-runtime --lib mcp_`. The exported shared step ends after dependency compiler warnings and exit status, before Phase 0. [Attempt 2 job](https://github.com/rdje/linkedspec/actions/runs/52314496351/job/161805272552)
+  Replay: The first Rust MCP library command passes locally on the published source and exact RGX pin with Rust 1.95.0. The clean target uses `CARGO_BUILD_JOBS=1`, `RUST_TEST_THREADS=2`, `CARGO_INCREMENTAL=0`, `CARGO_PROFILE_DEV_DEBUG=0` and `CARGO_PROFILE_TEST_DEBUG=0`. Replay uses the existing locked dependency cache with `--locked --offline`. The hosted failure remains unexplained.
+  Commit: `HOSTED-CI.2.2.10: record the corrective run and later Rust build failure`.
+
+- ID: `HOSTED-CI.2.2.11`
+  Status: `blocked`
+  Goal: Obtain a debug-enabled hosted completion or the missing diagnostic for the Rust MCP build stage.
+  Issue: Debug-enabled attempts 3 and 4 targeted the same published SHA. Both had an empty runner assignment and no job steps. GitHub annotated both with hosted runner acquisition failure and an arm64 capacity notice. [Attempt 3 job](https://github.com/rdje/linkedspec/actions/runs/52314496351/job/161926061228) [Attempt 4 job](https://github.com/rdje/linkedspec/actions/runs/52314496351/job/161936447684)
+  Resume trigger: A macOS arm64 hosted runner can acquire a retry. Prepare a bounded build diagnostic if the failure recurs. Keep current product fixes moving while capacity is unavailable.
+  Acceptance: Observe the exact hosted Rust MCP step and the terminal shared gate. If it fails, retain the first actionable Cargo diagnostic in ignored storage, reproduce the responsible path and verify any corrective change through the canonical gate.
 
 - ID: `HOSTED-CI.3`
   Status: `pending`
@@ -293,7 +308,8 @@ hosted run passed selector replay and failed in staged diagnostic carriers.
 `.2.2.7` repairs offline carrier resolution and failure reporting.
 `.2.2.8` confirms hosted carrier success and records the later Perl failure.
 `.2.2.9` repairs the Perl staged-marker test on the hosted interpreter.
-`.2.2.10` owns the next hosted outcome.
+`.2.2.10` confirms both repairs on the corrective push and records the later
+Rust MCP build failure. `.2.2.11` owns the next debug-enabled hosted result.
 The push run verified the checkout mount, full Git history, and dependency setup.
 Full Git history is required by claims and historical replay. Check backing
 storage in the hosted setup log. `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` owns the

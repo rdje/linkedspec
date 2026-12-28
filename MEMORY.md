@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `767fa2c6404d53f865a34e628347eb987666a5ff` — clean activation for SESSION-STARTUP-READING.14.5.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.5`, subject `SESSION-STARTUP-READING.14.5: preserve digit-leading static rule calls`.
-- active_work_unit: `HOSTED-CI.2.2.10` record the exact hosted checkpoints and new Rust build failure.
+- activation_commit: `64eeb7da0456367d8dda13e8b6625ac92ef264e0` — clean activation for HOSTED-CI.2.2.10.
+- latest_completed_leaf: `HOSTED-CI.2.2.10`, subject `HOSTED-CI.2.2.10: record the corrective run and later Rust build failure`.
+- active_work_unit: `SESSION-STARTUP-READING.14.6` preserve the matched entry handed to a child by a Perl pipe action.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Record the terminal result of GitHub run `52314496351` attempt 2 and reproduce the Rust MCP build failure. `SESSION-STARTUP-READING.14.6` owns the Perl pipe child's entry match.
+- next_action: Carry the Perl pipe action's selected match into its child invocation and verify native and fresh Perl. `HOSTED-CI.2.2.11` awaits arm64 runner capacity for a debug retry.
 - in_flight_uncommitted: None in main.
-- publication: `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f` is published with an exact local canonical receipt. GitHub run `52314496351` attempt 2 passed the earlier diagnostic and Perl staged-AST checkpoints, then exited 101 during a Rust MCP build. The retained GitHub job log reports the stage and exit code.
+- publication: `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f` is published with an exact local canonical receipt. Run `52314496351` attempt 2 passed the earlier checkpoints and exited 101 during a Rust MCP build. The exact local Rust MCP library suite passes. Debug attempts 3 and 4 ended without a macOS arm64 runner.
 - audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005 for native and emitted Perl root choices. `.14.5` repairs BUG-006 across Rust, Dart, Julia and Lua. `.14.6` owns the separate Perl pipe child handoff.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
