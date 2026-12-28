@@ -781,6 +781,9 @@ subtest 'choice root entry registers keep the first selected match' => sub {
  my $accented = "\x{E9}abc";
  my $first = ['abc', 'abc', 'abc', 1, 4, 'abc', 4];
  my $child = "Child:OR\n /(?<head>[bc])/ -> Child[0] { $read }\n";
+ my $pipe_match = '/(?<head>A)/ -> Top[0]';
+ my $pipe_input = "\x{E9}Abc";
+ my $pipe_child = [['A', 'A', 'A', 1, 2, 'b', 3], ['A', 'A', 'A', 1, 2, 'c', 4]];
 
  for my $case (
   ['default action', "Top::\n $pattern -> Top[0] { $read }\n",
@@ -796,6 +799,11 @@ subtest 'choice root entry registers keep the first selected match' => sub {
    [['!', undef, 0]]],
   ['child with an incoming match', "Top::\n /(?<head>A)/ -> Top[0] { return(call(Child)) }\n$child",
    [['Abc', [['A', 'A', 'A', 0, 1, 'b', 2], ['A', 'A', 'A', 0, 1, 'c', 3]], 3]]],
+  ['pipe child with an incoming match', "Top::|\n $pipe_match { return(call(Child)) }\n$child",
+   [[$pipe_input, $pipe_child, 4], ['bc', undef, 0]]],
+  ['pipe child when the parent has a finalizer',
+   "Top::|\n $pipe_match { result=call(Child) }\n E { return(result) }\n$child",
+   [[$pipe_input, $pipe_child, 4]]],
   ['blind child without an incoming match', "Top::AND\n => Child\n$child",
    [['bc', [[[undef, undef, undef, 0, 0, 'b', 1], [undef, undef, undef, 0, 0, 'c', 2]]], 2]]],
  ) {

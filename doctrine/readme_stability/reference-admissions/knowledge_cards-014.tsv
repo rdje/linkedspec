@@ -6,7 +6,7 @@ docs/knowledge/julia-typed-ast-integer-bounds.md	JULIA-STARTUP-READING.2.28	40cd
 docs/knowledge/lua-declared-runtime-package-failures.md	LUA-STARTUP-READING.2.2.2	63296825aa3b6dd4b4383d8ab7eedf373c4f2ef1b22f9a4ab2250b7765cab00d
 docs/knowledge/perl-actionir-method-lowering-callback-lifetime.md	SESSION-STARTUP-READING.55.3.2	cb5b43719e304d96ff14be878f947c2886fefd47c33928d89d63f5d05984a4b6
 docs/knowledge/perl-native-trace-unicode-sink.md	PERL-TRACE-UNICODE-SINK.2	811e0336c0ed038c98d804b1b83adcf436eb642578eb5d62b3f41988e17353d5
-docs/knowledge/perl-root-choice-entry-match.md	SESSION-STARTUP-READING.14.4	7c0ad0447eb35b6c991583877428e5d14e59dc065073405d7f8768bac4ed165c
+docs/knowledge/perl-root-choice-entry-match.md	SESSION-STARTUP-READING.14.6	48a5d9c63dad5638f8e7d174b02a45bd92bce70c072f58193de09a61af035745
 docs/knowledge/repo-mixed-data-cleanup-boundaries.md	REPO-HYGIENE.45	24eee8ade9ae275e8e1f726b351e6b1c6bcde8884fb33778846b4245a875d9fc
 docs/knowledge/static-numeric-rule-call-parity.md	SESSION-STARTUP-READING.14.5	d6a6cc55b2f6497d2dc3c8e5961e4167aa7d68deb6d611e6207c9868312094f7
 docs/knowledge/trace-parity-proof-closed.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ea435b5bed05d513bc4d91e1680baae077125f6eb01fa15352fbf9166751a87a

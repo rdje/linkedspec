@@ -610,12 +610,35 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — The mdBook shows the distinct `010` and `10` rules. The fact card records the ordinary call and its exact symbolic representation.
 
 - ID: `SESSION-STARTUP-READING.14.6`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `9cd4230f8ef859ec8ace1997d3b4293d789846fe`.
   Goal: Forward the selected match from a Perl single-choice action to its child call.
   Priority: After `.14.5`.
   Issue: With input `Abc`, the default caller `/A/ -> Top[0] { return(call(Child)) }` supplies `A` to the repeated child's entry readers. The same action in a pipe caller supplies null while the child correctly matches `b` and `c`. Both forms were exercised through public `LinkedSpec::Get`.
-  Evidence: `LinkedSpec::emit_generated_source` places the pipe match in a lexical `$minfo` inside the matcher `do` block. The subsequent emitted child call uses `$minfo` outside that scope. `.14.4` owns the root's independent entry registers.
+  Evidence: `LinkedSpec::emit_generated_source` places the pipe match in a lexical `$minfo` inside the matcher `do` block. The subsequent emitted child call uses `$minfo` outside that scope. An ordinary finalizer reproduces the same loss, and the default action supplies all entry captures on the same Unicode input. `.14.4` owns the root's independent entry registers.
   Acceptance: Preserve the selected match through the single-choice action and its child invocation. Verify native and fresh standalone execution with incoming capture groups, scope and cursor, the default caller control, and a miss with no selected match.
+  Verification tier: `focused`
+  Focused checks: Reproduce with `LinkedSpec::Get` and `LinkedSpec::emit_generated_source`. Run `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/rule_call_result_selection.t t/recognition_handler_effects.t`, then run the ordinary UTF-8 CLI example and render the book.
+  Canonical trigger: Next clean push. This restores the existing selected-match handoff in ordinary Perl pipe actions.
+  Claim verification: none: Exact Perl child entry and local values, fixture positions and native/emitted agreement.
+  Verification: The selected lifecycle, typed rule-call result and recognition handler suites pass. Independent native and separately loaded Perl probes reproduce the old null and verify the corrected entry capture, local values and cursors. The normal file CLI returns the documented payload and the mdBook renders the example.
+  Commit: `SESSION-STARTUP-READING.14.6: pass the selected Perl pipe match to the child`.
+
+  Acceptance Checklist (.14.6):
+
+  - [x] **REPRODUCE / ISSUE** — Native `LinkedSpec::Get` and separately loaded emitted Perl reproduce the lost `A` capture in the child. The default action already passes it.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The emitted `do` block declares `$minfo` only for matching, while action dispatch calls the child outside that scope.
+  - [x] **FIX** — Declare the reserved match record in handler scope in both single-choice templates and set it from the selected match.
+  - [x] **ADDRESSED (verified)** — Both templates pass `A` and its capture endpoints through the child preamble. The same child matches `b` and `c` locally. Native and fresh emitted execution agree.
+  - [x] **NO REGRESSION** — The selected cursor and default caller agree with the baseline. A miss returns null at cursor zero. Existing typed call-result and pure-function controls pass.
+  - [x] **LOCKSTEP** — The rendered mdBook shows the pipe action and its child match. The fact card records the newly valid lifetime and `.14.7` owns the repeated parent case.
+
+- ID: `SESSION-STARTUP-READING.14.7`
+  Status: `pending`
+  Goal: Forward each selected match from a Perl repeated-choice action to its child call.
+  Priority: After the single-choice repair in `.14.6`.
+  Issue: With input `AxBy`, a repeated parent selecting `/[AB]/` and calling a child which selects `/[xy]/` returns child entry text null on both iterations. The child correctly returns `x` and `y` locally. `LinkedSpec::emit_generated_source` shows the per-attempt `$minfo` inside the matcher block and the call outside that block.
+  Acceptance: Preserve the selected match from each repetition in native and freshly emitted Perl. Check distinct incoming captures and cursors across iterations and preserve the rule result, collection bindings and finalizer behavior, including a parent rule named `minfo`.
 
 - ID: `SESSION-STARTUP-READING.15`
   Status: `pending`

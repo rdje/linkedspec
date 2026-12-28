@@ -1906,6 +1906,18 @@ The result is `[["abc","abc",1,4,4],["abc","q",1,4,6]]`. The first entry span
 remains `[1,4)` while the second action reads `q` as its local match. An `I`
 block before the root's first selection has no entry text.
 
+A Perl pipe action also passes its selected match to a child called from the
+action. On `Abc`, the child below reads `A` as its entry text on both matches.
+
+```text
+Top::|
+ /A/ -> Top[0] { return(call(Child)) }
+Child:OR
+ /[bc]/ -> Child[0] { return([entry_text(), match_text()]) }
+```
+
+The result is `[["A","b"],["A","c"]]`.
+
 They **diverge** when a rule's action runs against a local match that is not the match that dispatched into it. Consider a top dispatcher that enters a seeking child through the first slot (`name`) and returns from a later local slot (`Alpha`):
 
 ```text

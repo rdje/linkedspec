@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-28 — Keep the Perl pipe's selected match through dispatch
+
+The single-choice emitter declares the reserved match record in handler
+scope. The matcher sets the record and the same lexical supplies child call
+arguments. The matcher `do` block previously hid the record from the
+subsequent dispatch.
+
 ## 2026-12-28 — Isolate a later failure in the corrective hosted run
 
 The job on published `2e3272e327` advances through the repaired Rust carrier

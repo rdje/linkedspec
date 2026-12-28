@@ -1635,7 +1635,7 @@ sub _emit_or_acode_handler {
     );
     my $selected = <<"PERL";
  do {
-   my \$minfo = $match_expr;
+   \$minfo = $match_expr;
    $match_trace
    if (\$minfo) {
     $slot_trace$lmatch
@@ -1646,6 +1646,7 @@ PERL
     if ($ir->{has_rule_end}) {
         return <<"PERL";
  $entry_initialization
+ my \$minfo;
  if ($selected) {
   $acodes
   $ir->{lecode}
@@ -1666,6 +1667,7 @@ PERL
         : 'return undef;';
     return <<"PERL";
  $entry_initialization
+ my \$minfo;
  unless ($selected) {
   $lx_trace
   $miss$lxcode

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair the Perl pipe action's child-entry handoff.
+Repair the Perl repeated-choice action's child-entry handoff.
 
 ## Latest Completed Slice
 
-HOSTED-CI.2.2.10 confirms the corrective hosted checkpoints and records the later Rust MCP build failure.
+SESSION-STARTUP-READING.14.6 preserves the selected match passed by a Perl pipe action to its child.
 
 ## Next Action
 
-SESSION-STARTUP-READING.14.6 owns the selected match handed to a child by a Perl pipe action. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
+SESSION-STARTUP-READING.14.7 owns the selected match handed to a child in each repeated-choice iteration. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.6 — Perl pipe actions pass the selected match, captures and coordinates to the child.
 - HOSTED-CI.2.2.10 — The corrective run passes the earlier checks and records the later Rust MCP build exit.
 - SESSION-STARTUP-READING.14.5 — Bare static rule calls preserve written digit-leading labels, including `010` and `10`.
 - SESSION-STARTUP-READING.14.4 — The first selected Perl root choice match supplies entry text, captures and coordinates.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.14.6 owns the selected match handed to a child by a Perl
 - SESSION-STARTUP-READING.14.2.3.7 — Blind-call handlers preserve exact parent labels and use private result storage.
 - REPO-HYGIENE.46 — Verified idle artifacts and a recoverable duplicate checkout were removed.
 - HOSTED-CI.2.2.5 — Explicit gzip parameters reproduce the archived selector bytes.
-- HOSTED-CI.2.2.4 — The hosted task-narrative repair passes. The selector archive replay failure has a reproduction.
 
 ## History
 
