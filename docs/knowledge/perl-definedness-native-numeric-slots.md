@@ -7,6 +7,7 @@ answers:
   - "does copying Perl definedness false preserve numeric behavior"
   - "why do native predicate false and typed false differ in Perl arithmetic"
   - "does is_undefined false preserve native numeric slots"
+  - "why does ordinary Perl is_undefined in with serialize as true or 1"
 date: 2026-10-31
 status: dated finite Perl5.34.1 capture; existing compatibility preserved
 tags: [perl, definedness, numeric, scalar, copy]
@@ -41,3 +42,18 @@ regression checks behavior, not machine-specific flag totals. The negative
 JSON-kind hypothesis is observed RED (review exit1); capture verification exits0.
 This is existing Perl compatibility, with no new cross-backend kind normalization
 or claim about other Perl versions, all scalar domains or general host isolation.
+
+## December 28 ordinary contextual result
+
+`HOSTED-CI.2.2.9.1` verifies ordinary `is_undefined(undef)` and
+`with() { return(is_undefined(value)) }` against the host predicate.
+JSON::PP 4.06 on Perl 5.34.1 renders both values as `1`. JSON::PP 4.16
+on Perl 5.44.0 renders both values as `true`. The scope fixture derives
+that ordinary slot from the host predicate and checks the entire result.
+The deferred and emitted deferred fixtures retain the numeric `1` expectation.
+
+`HOSTED-CI.2.2.9.2` applies the same distinction to the Phase 0 fixture.
+Raw numeric flow comparisons compare against a serialized Perl comparison
+of known truth value. Ordinary block and invalid tree-receiver checks derive
+their expected definedness values from `!defined(undef)`. The checks retain
+the exact warnings and callback observables.

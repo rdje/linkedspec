@@ -232,6 +232,9 @@ PERL_STORAGE_ADDITIONS = (
 )
 PHASE0_FIXTURE_OWNER = 'TYPE-REFERENCE-BOOK.1.2.20.1.21'
 PHASE0_FIXTURE = 't/phase0_regression.t'
+PHASE0_HOST_PREDICATE_BASE = 'a01638d1198c50f586edf4bd8158d9a3468fbd6a'
+PHASE0_HOST_PREDICATE_BEFORE = '21c4ce4593e9a87381f18576091e210ae221782aac4c2991d87738b4cd5a912e'
+PHASE0_HOST_PREDICATE_AFTER = 'd5cd7d90b97e61616052e245e8909ebbb1da4bcbb07d6037d9475370c76e1af0'
 PHASE0_FIXTURE_TABLE = 'tests/language-readiness/phase0-fixture-calibration.json.gz'
 PHASE0_FIXTURE_SHA256 = '4d16bd8b938d30f5f5fa7885931242ea195ed8316be60e36d54d282b452ef45e'
 PHASE0_VALUE_OWNER = 'TYPE-REFERENCE-BOOK.1.2.23.4.18.1'
@@ -1186,6 +1189,25 @@ def offline_carrier_history(read, *paths):
     return previous
 
 
+PERL_MARKER_DISPATCH_BASE = 'e9151ecae08afa3e303ccbf24f07b83904822a36'
+PERL_MARKER_DISPATCH_IMAGES = {
+    'perl/LinkedSpec/StagedASTEnrichment.pm': '0748c85796710b8887cf20b37b093054d172b5cdef14eca6f9db246e412110ce',
+    'tools/check_staged_diagnostic_adoption_sources.py': '6bf09affcbb1059e03bca69550355c216d71be8a34b749d9cce5ade3017e3f5c',
+}
+
+
+def perl_marker_dispatch_history(read, path):
+    """Verify the marker compatibility repair before serving its committed preimage."""
+    def previous(name):
+        contents = read(name)
+        if name != path:
+            return contents
+        require(digest(contents) == PERL_MARKER_DISPATCH_IMAGES[path],
+                'unreviewed artifact CI source: ' + path)
+        return git('show', f'{PERL_MARKER_DISPATCH_BASE}:{path}')
+    return previous
+
+
 def owned_staged_diagnostic_admission_stage(read=None):
     """Check current diagnostic wiring before exposing the committed CI predecessor."""
     read = read_relative if read is None else read
@@ -1644,6 +1666,7 @@ def falsify_current_source_stage(stage_factory, read_input=None):
 def owned_staged_diagnostic_source_stage(read=None):
     """Preserve the historical staged inputs beneath exact hard-cap adoption."""
     read = read_relative if read is None else read
+    read = perl_marker_dispatch_history(read, 'perl/LinkedSpec/StagedASTEnrichment.pm')
     read = offline_carrier_history(read, 'rust/linkedspec-runtime/tests/staged_ast_enrichment_contract.rs')
     images = current_image_admissions(read)
     sources = (
@@ -1832,6 +1855,7 @@ def owned_lua_diagnostic_consumer_stage(read=None):
     read = read_relative if read is None else read
     images = current_image_admissions(read)
     name = 'tools/check_staged_diagnostic_adoption_sources.py'
+    read = perl_marker_dispatch_history(read, name)
     read = offline_carrier_history(read, name)
     activation = 'e8e70f99fcdb759cef028b35d6385410440390df'
     previous_commit = 'a68f8b141d4e808c2fc9431ae305b84ea0ccc7f7'
@@ -3412,6 +3436,8 @@ def _phase0_subtest_inverse(actual, committed, subtests, stage):
 def phase0_assertion_fixture_reader(read, images):
     """Restore the prior complete fixture beneath the guarded helper assertions."""
     actual = read(PHASE0_FIXTURE)
+    require(digest(actual) == PHASE0_HOST_PREDICATE_AFTER,
+            'unreviewed current Phase0 assertion fixture')
     transitions = (
         ('e66cedc37d5ad7b7ba7ecc85a068e544792ead65', 'b50bed512330c2120b9ecd3bc2900b224d1a00b2',
          '91bdd1401896e226ee11bbd99ddd30f479fe11af89f7b81991c4ebc6f95c31ee'),
@@ -3460,8 +3486,8 @@ def phase0_assertion_fixture_reader(read, images):
         require(images.image(parent, PHASE0_FIXTURE, digest(expected)) == expected,
                 'Phase0 array count fixture successor preimage mismatch')
         expected = images.image(commit, PHASE0_FIXTURE, fingerprint)
-    require(actual == expected,
-            'unreviewed current Phase0 assertion fixture')
+    predicate_preimage = images.image(PHASE0_HOST_PREDICATE_BASE, PHASE0_FIXTURE, PHASE0_HOST_PREDICATE_BEFORE)
+    require(predicate_preimage == expected, 'Phase0 host-predicate fixture preimage mismatch')
     committed = images.image(PHASE0_ASSERTION_ACTIVATION, PHASE0_FIXTURE, PHASE0_RUNTIME_AFTER)
     restored = _phase0_subtest_inverse(assertion_source, committed, PHASE0_ASSERTION_SUBTESTS, 'assertion')
 
@@ -3471,7 +3497,9 @@ def phase0_assertion_fixture_reader(read, images):
     return prior_stage, dict(owner=PHASE0_ASSERTION_OWNER, path=PHASE0_FIXTURE,
         prior_commit=PHASE0_ASSERTION_ACTIVATION, preserved_committed_sha256=digest(committed),
         actual_current_sha256=digest(actual), subtests=list(PHASE0_ASSERTION_SUBTESTS),
-        scope='Guarded Array helper source assertions and exact multiline regex group count')
+        host_predicate_preimage_commit=PHASE0_HOST_PREDICATE_BASE,
+        host_predicate_preimage_sha256=PHASE0_HOST_PREDICATE_BEFORE,
+        scope='Guarded Array assertions, exact multiline regex groups and host predicate expectations')
 
 
 def phase0_runtime_fixture_reader(read, images):
@@ -3862,9 +3890,11 @@ def falsify_phase0_runtime_fixture(images):
 def falsify_phase0_assertion_fixture(images):
     prior, _ = phase0_assertion_fixture_reader(read_relative, images)
     actual = read_relative(PHASE0_FIXTURE)
+    predicate_preimage = images.image(PHASE0_HOST_PREDICATE_BASE, PHASE0_FIXTURE, PHASE0_HOST_PREDICATE_BEFORE)
     rejected = []
     for label, value in (('source-appended', actual + b'# unreviewed\n'),
                          ('source-missing', b''),
+                         ('pre-host-predicate-stage', predicate_preimage),
                          ('prior-committed-stage', prior(PHASE0_FIXTURE))):
         try:
             phase0_assertion_fixture_reader(

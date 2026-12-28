@@ -167,8 +167,10 @@ sub enrich_recursively {
  while (1) {
   my @all_discovered;
   _discover_current_depth($working, [], \@all_discovered);
+  # Keep the recursive marker identity calls dynamic for the address-reuse
+  # model even when Scalar::Util exports Perl's optimizable builtin.
   my @discovered = grep {
-   !defined($processed_marker{refaddr($_->{marker})})
+   !defined($processed_marker{&refaddr($_->{marker})})
   } @all_discovered;
   last unless @discovered;
 
@@ -191,7 +193,7 @@ sub enrich_recursively {
   );
   for my $plan (@$plans) {
    my $marker = $plan->{marker};
-   my $address = refaddr($marker);
+   my $address = &refaddr($marker);
    # An address identifies the processed marker only while that object lives.
    $processed_marker{$address} = $marker;
    weaken($processed_marker{$address});
@@ -401,7 +403,7 @@ sub _prepare_depth {
    backend_capabilities => $effective->{capabilities},
   };
   my $cache_key = cache_identity(__PACKAGE__, $cache_fields);
-  my $marker_address = refaddr($row->{marker});
+  my $marker_address = &refaddr($row->{marker});
   my $stage_chain = $stage_depth == 1
    ? []
    : $lineage_by_marker->{$marker_address};
@@ -817,7 +819,7 @@ sub _execution_safe_point {
 sub _collect_new_marker_lineage {
  my ($value, $chain, $processed_marker, $out) = @_;
  if (LinkedSpec::StagedParseJob::is_marker($value)) {
-  my $address = refaddr($value);
+  my $address = &refaddr($value);
   return if defined($processed_marker->{$address});
   if (exists($out->{$address})) {
    _internal_error('one returned marker acquired conflicting recursive lineages')

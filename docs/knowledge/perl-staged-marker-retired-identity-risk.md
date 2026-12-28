@@ -5,6 +5,7 @@ answers:
   - "can staged recursion confuse a new marker with a retired marker identity"
   - "what proves the Perl staged marker address-reuse risk"
   - "which task makes recursive staged marker identity lifetime safe"
+  - "why does the Perl staged marker identity model require dynamic refaddr calls"
 date: 2026-09-06
 status: Perl scheduler repaired with weak processed-marker references and depth-local lineage
 tags: [perl, staged-parsing, recursion, marker-identity, lifecycle, startup-reading]
@@ -71,6 +72,15 @@ results in their respective staged-enrichment modules. The inspected
 loops do not retain Perl's address-keyed set across depths. This source
 census covers the identity mechanism. Startup .44.2 retains composed
 carrier verification.
+
+## December 28 interpreter compatibility
+
+Perl 5.44.0 with Scalar::Util 1.70 compiles direct `refaddr` calls as builtin
+operations. The former direct calls bypass the test's localized address model.
+`HOSTED-CI.2.2.9` makes the four recursive marker address reads dynamic.
+The same model exercises reuse and preserves complete lineage on Perl 5.34.1
+and 5.44.0. A permanent processed-address control still stops early and
+misses final stitching.
 
 ## Exact controls
 

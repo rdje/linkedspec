@@ -27,6 +27,21 @@ emitted code offline. The diagnostic carrier driver captures stderr per backend
 under `.linkedspec-data/staged-diagnostic-carriers/`. On failure the CI log shows
 the backend, the original exit code and a bounded stderr tail.
 
+The Perl staged-AST gate exercises recycled marker identities through a
+controlled model. The scheduler calls `refaddr` dynamically at the recursive
+identity boundaries so the model also runs on Perl versions that optimize
+the imported builtin. Run the focused contract and diagnostic checks with
+the Perl interpreter used by the workflow.
+
+```bash
+prove -Iperl t/staged_ast_enrichment_perl_contract.t t/staged_diagnostic_byte_limits_perl.t
+```
+
+The ordinary Perl `with` fixture derives its definedness value from the host
+predicate. The JSON encoder can render that value as `1` or `true`.
+The deferred fixture expects a numeric `1`. Phase 0 uses the host form for
+raw numeric flow comparisons and definedness in the receiver fixtures.
+
 ## Verification tiers
 
 During the director’s feature-completion phase, compile and run a quick targeted check, commit, then implement the next feature. Broad suites, exhaustive proof and global registry scans are deferred until feature coverage is complete. Run the exact canonical gate at the boundaries below.

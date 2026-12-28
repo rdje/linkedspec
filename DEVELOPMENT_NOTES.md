@@ -10,6 +10,17 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-28 — Exercise recursive marker identity through dynamic calls
+
+The four recursive identity reads use dynamic `refaddr` dispatch.
+The original model now runs on both tested Perl interpreters.
+Historical diagnostic replay validates the revised runtime and verifier
+before restoring their committed source preimages.
+The ordinary `with` fixture derives the definedness expectation from Perl's
+native scalar. The deferred result has its own numeric expectation.
+Phase 0 uses native predicate expectations in the affected raw comparison
+and receiver assertions and retains its exact historical source preimage.
+
 ## 2026-12-28 — Reproduce the hosted Perl address-model failure
 
 Perl 5.44.0 compiles the imported `refaddr` into a builtin operation.

@@ -16128,14 +16128,14 @@ my ($total, $scaled, $floor_value, $bucket, $bounded);};
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr(q{num_gt(num_add(coalesce(length(trim(name)), 0), offset), 3)}), $numeric_setup,
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'num_add(...) composes inside numeric flow comparisons'
     );
     is(
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr(q{num_eq(num_sub(num_add(count(parts), offset), 1), 4)}), $numeric_setup,
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'num_sub(...) composes inside numeric flow comparisons'
     );
     is(
@@ -16163,14 +16163,14 @@ my ($total, $scaled, $floor_value, $bucket, $bounded);};
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr(q{num_gt(num_mul(coalesce(length(trim(name)), 0), factor), 3)}), $numeric_setup,
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'num_mul(...) composes inside numeric flow comparisons'
     );
     is(
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr(q{num_eq(num_div(num_mul(count(parts), factor), 2), 3)}), $numeric_setup,
         ),
-        q#{"value":"","warnings":[]}#,
+        expected_native_comparison_json(0),
         'num_div(...) composes inside numeric flow comparisons'
     );
     is(
@@ -16191,14 +16191,14 @@ my ($total, $scaled, $floor_value, $bucket, $bounded);};
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr(q{num_gt(num_max(coalesce(length(trim(name)), 0), limit, 2), 3)}), $numeric_setup,
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'num_max(...) composes inside numeric flow comparisons'
     );
     is(
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr(q{num_eq(num_min(num_add(count(parts), offset), limit, 10), 4)}), $numeric_setup,
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'num_min(...) composes inside numeric flow comparisons'
     );
     is(
@@ -16219,7 +16219,7 @@ my ($total, $scaled, $floor_value, $bucket, $bounded);};
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr(q{num_eq(num_mod(num_add(count(parts), offset), divisor), 1)}), $numeric_setup,
         ),
-        q#{"value":"","warnings":[]}#,
+        expected_native_comparison_json(0),
         'num_mod(...) composes inside numeric flow comparisons over integer-like values'
     );
     is(
@@ -16238,7 +16238,7 @@ my ($total, $scaled, $floor_value, $bucket, $bounded);};
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr(q{num_eq(num_clamp(num_add(count(parts), offset), lower_limit, upper_limit), 5)}), $numeric_setup,
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'num_clamp(...) composes inside numeric flow comparisons'
     );
     is(
@@ -16257,7 +16257,7 @@ my ($total, $scaled, $floor_value, $bucket, $bounded);};
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr(q{num_gt(num_round(num_add(coalesce(length(trim(name)), 0), 0.5)), 3)}), $numeric_setup,
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'num_round(...) composes inside numeric flow comparisons over normalized scalar expressions'
     );
     is(
@@ -38451,7 +38451,7 @@ subtest 'emit_context_lowers_concat_arrays_value_helpers' => sub {
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('num_gt(count(concat_arrays(parts, take(sorted_keys(meta), 2), ["tail"])), 3)'),
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'concat_arrays(...) composes inside array reducers and numeric flow comparisons'
     );
     is(
@@ -38565,7 +38565,7 @@ subtest 'emit_context_lowers_sorted_array_value_helpers' => sub {
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('num_gt(count(sorted(concat_arrays(parts, ["delta"], ["alpha"]))), 2)'),
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'sorted(...) composes inside array reducers and numeric flow comparisons'
     );
     is(
@@ -38679,7 +38679,7 @@ subtest 'emit_context_lowers_reversed_array_value_helpers' => sub {
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('num_gt(count(reversed(concat_arrays(parts, ["delta"], ["tail"]))), 2)'),
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'reversed(...) composes inside array reducers and numeric flow comparisons'
     );
     is(
@@ -38793,7 +38793,7 @@ subtest 'emit_context_lowers_num_sum_value_helpers' => sub {
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('num_gt(num_sum(concat_arrays(parts, array(4, 5))), 10)'),
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'num_sum(...) composes inside numeric flow comparisons'
     );
     is(
@@ -38909,7 +38909,7 @@ subtest 'emit_context_lowers_num_avg_value_helpers' => sub {
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('num_gt(num_avg(concat_arrays(parts, array(4, 8))), 3)'),
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'num_avg(...) composes inside numeric flow comparisons'
     );
     is(
@@ -39025,7 +39025,7 @@ subtest 'emit_context_lowers_num_median_value_helpers' => sub {
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('num_gt(num_median(concat_arrays(parts, array(4, 8, 10))), 4)'),
         ),
-        q#{"value":1,"warnings":[]}#,
+        expected_native_comparison_json(1),
         'num_median(...) composes inside numeric flow comparisons'
     );
     is(
@@ -39141,7 +39141,7 @@ subtest 'emit_context_lowers_num_range_value_helpers' => sub {
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('num_eq(num_range(concat_arrays(parts, array(4, 8, 10))), 6)'),
         ),
-        q#{"value":"","warnings":[]}#,
+        expected_native_comparison_json(0),
         'num_range(...) composes inside numeric flow comparisons'
     );
     is(
@@ -39264,14 +39264,14 @@ subtest 'emit_context_lowers_num_minmax_array_reducer_helpers' => sub {
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('num_eq(num_min(concat_arrays(parts, array(4, 8, 10))), 4)'),
         ),
-        q#{"value":"","warnings":[]}#,
+        expected_native_comparison_json(0),
         'num_min(...) unary array-reducer mode composes inside numeric flow comparisons'
     );
     is(
         evaluate_lowered_json(
             LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('num_eq(num_max(concat_arrays(parts, array(4, 8, 10))), 10)'),
         ),
-        q#{"value":"","warnings":[]}#,
+        expected_native_comparison_json(0),
         'num_max(...) unary array-reducer mode composes inside numeric flow comparisons'
     );
     is(
@@ -48768,7 +48768,7 @@ subtest 'spec_format_terse_14_2_perl_helper_trailing_block_arguments' => sub {
     my $zero_parser = eval { LinkedSpec::Get(\$zero_spec) };
     ok(ref($zero_parser) eq 'CODE', 'with() trailing-block spec compiles')
         or diag(normalize_error($@));
-    is($run->($zero_parser, 'xhello'), '1',
+    is($run->($zero_parser, 'xhello'), $J->encode(!defined(undef)),
         'with() trailing block observes undef value');
 
     my $scope_spec = "Top::\n"
@@ -48949,7 +48949,7 @@ subtest 'spec_format_terse_12_2_perl_hash_tree_traversal_receiver_blocks' => sub
     my $invalid_parser = eval { LinkedSpec::Get(\$invalid_spec) };
     ok(ref($invalid_parser) eq 'CODE', 'non-hash receiver traversal spec compiles')
         or diag(normalize_error($@));
-    is($run->($invalid_parser, 'xhello'), '[1,1,1]',
+    is($run->($invalid_parser, 'xhello'), $J->encode([(!defined(undef)) x 3]),
         'non-hash scalar receivers return undef without running callbacks');
 
     my $scope_spec = "Top::\n"
@@ -49037,7 +49037,7 @@ subtest 'spec_format_terse_13_2_perl_array_tree_traversal_receiver_blocks' => su
     my $invalid_parser = eval { LinkedSpec::Get(\$invalid_spec) };
     ok(ref($invalid_parser) eq 'CODE', 'non-array scalar receiver traversal spec compiles')
         or diag(normalize_error($@));
-    is($run->($invalid_parser, 'xhello'), '[1,1,1,[]]',
+    is($run->($invalid_parser, 'xhello'), $J->encode([(!defined(undef)) x 3, []]),
         'non-array scalar receivers return undef without running callbacks');
 
     my $scope_spec = "Top::\n"
@@ -49212,6 +49212,12 @@ subtest 'admitted Perl staged-AST enrichment contract' => sub {
 
 done_testing();
 
+
+sub expected_native_comparison_json {
+    my ($expected_truth) = @_;
+    my $comparison = $expected_truth ? q{1 > 0} : q{0 > 1};
+    return evaluate_lowered_json($comparison, '');
+}
 
 # Evaluate emitted fragments against explicit finite compatibility fixtures.
 # Errors and compiler/runtime diagnostics cannot satisfy a value-only result.

@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `334bd0c858b1f91aeea6abb5f5662e89a4f59454` — clean activation for HOSTED-CI.2.2.8.
-- latest_completed_leaf: `HOSTED-CI.2.2.8`, subject `HOSTED-CI.2.2.8: record hosted carrier success and Perl failure`.
-- active_work_unit: `HOSTED-CI.2.2.9` Perl 5.44 staged-marker test compatibility.
+- activation_commit: `a01638d1198c50f586edf4bd8158d9a3468fbd6a` — clean activation for HOSTED-CI.2.2.9.
+- latest_completed_leaf: `HOSTED-CI.2.2.9`, subject `HOSTED-CI.2.2.9: preserve the Perl staged marker address model`.
+- active_work_unit: `HOSTED-CI.2.2.10` publish and observe the Perl staged-marker repair.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Repair the model's dynamic marker address calls and run canonical verification. SESSION-STARTUP-READING.14.2.3.11 owns declarative edge targets.
+- next_action: Push the receipt-bound Perl compatibility repair and observe the hosted result. SESSION-STARTUP-READING.14.2.3.11 owns declarative edge targets.
 - in_flight_uncommitted: None in main.
 - publication: Run `52189561330` at `origin/main` `e9151ecae` passed the Rust carrier checkpoint and failed Perl staged-AST test 136. Exact Perl 5.44.0 reproduction confirmed.
 - audit_intake: Dot’s `5c9dc0f0a` audit confirms Rust BUG-002 and exposed Julia BUG-003. The isolated Julia controls and persisted generated Perl outputs independently replayed. SUPPORTING-SOURCE-READING.2.22 repairs the staged loader.

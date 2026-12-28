@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-28 — Preserve the staged-marker test on Perl 5.44
+
+HOSTED-CI.2.2.9 keeps the modeled recursive marker address lookup effective
+on the hosted interpreter. The ordinary `with` fixture also compares its
+definedness result against the host predicate.
+
 ## 2026-12-28 — Confirm the hosted Rust carrier checkpoint
 
 HOSTED-CI.2.2.8 records the successful carrier checkpoint and the later

@@ -14,7 +14,7 @@ docs/linkedspec-book/src/compiler/pipeline-overview.md	SESSION-STARTUP-READING.4
 docs/linkedspec-book/src/compiler/staged-ast-enrichment.md	SESSION-STARTUP-READING.44.1	d04f7ece61e9a6b161a3e02c8ba3facc42712d76d350ee5af174e1cf91cb4fff
 docs/linkedspec-book/src/development/codegen-inspector.md	SESSION-STARTUP-READING.55.3.2	10cead04c345aaecb8a831eec17c26785e99d63c42178a62856246368479a95d
 docs/linkedspec-book/src/development/documentation-workflow.md	REPO-HYGIENE.45	b4f420f4afc6185d96f4cb2b76339f6b15cd5d60faf4e4ae99bdeaf0067b5e56
-docs/linkedspec-book/src/development/local-ci-and-regression.md	HOSTED-CI.2.2.7	2e0f59b7a9d42f8b795000555ffa61ccd1ea882698950f85204325fd89e3e733
+docs/linkedspec-book/src/development/local-ci-and-regression.md	HOSTED-CI.2.2.9	d8ed4ab8403549c0d4a8625f6899865d8fb37d0ff998dc720093390e0e9c199e
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
 docs/linkedspec-book/src/development/regression-fixtures.md	SESSION-STARTUP-READING.26.4	a274b537b1576e6c501442c1d8b62b341ffd906f3acedb6ef9c82818cab829dd
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	SUPPORTING-SOURCE-READING.2.21	39413ed0217a50c00e3f8fb27ddad053031efab91d2ad7480f292c40bcba97ba

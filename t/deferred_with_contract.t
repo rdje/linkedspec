@@ -24,11 +24,14 @@ my $body = <<'BODY';
 BODY
 
 my $expected = [7,'x!?',[2,3],1,9,5,6,8,'outer','a',undef,undef];
+my $ordinary_expected = [@$expected];
+# The ordinary predicate keeps Perl's native scalar, including its JSON kind.
+$ordinary_expected->[3] = !defined(undef);
 my $json = JSON::PP->new->canonical;
 my $ordinary = "Top:: I { $body }";
 my $deferred = 'fn relay_block(callback: codeblock) { return(callback()) }' . "\n" .
     "Top:: I { trial = {|| $body }; return([trial(),relay_block(trial)]) }";
-for my $case ([$ordinary,$expected,'ordinary'], [$deferred,[$expected,$expected],'deferred']) {
+for my $case ([$ordinary,$ordinary_expected,'ordinary'], [$deferred,[$expected,$expected],'deferred']) {
     my %context;
     my $parser = LinkedSpec::Get(\$case->[0], runtime_ctx_ref => \%context);
     my $input = 'x';

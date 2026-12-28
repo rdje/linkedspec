@@ -43,13 +43,16 @@ MIGRATIONS = {
 }
 PERL_MARKER_PARENT = 'f317a7f137f9239d64ff53a1da390bdc76f63233'
 PERL_MARKER_COMMIT = '87c6c4619262de95a738ccde2fc0ce972a231ac6'
+PERL_MARKER_SOURCE = 'perl/LinkedSpec/StagedASTEnrichment.pm'
+PERL_MARKER_DISPATCH_BASE = 'e9151ecae08afa3e303ccbf24f07b83904822a36'
+PERL_MARKER_DISPATCH_SHA256 = '0748c85796710b8887cf20b37b093054d172b5cdef14eca6f9db246e412110ce'
 JULIA_STAGED_PARENT = '0464344d469b8441624773aa269a2af9e80ae765'
 JULIA_STAGED_COMMIT = '01ef62e3151c10be4325fda775c1e5e1549b7187'
 STAGED_SUCCESSORS = {
     't/staged_ast_enrichment_perl_contract.t': (
         (PERL_MARKER_PARENT, PERL_MARKER_COMMIT,
          '0d3889b281ed9e257ebf117d5aa2cb6e459bf3045dab504a5ed962629835f176'),),
-    'perl/LinkedSpec/StagedASTEnrichment.pm': (
+    PERL_MARKER_SOURCE: (
         (PERL_MARKER_PARENT, PERL_MARKER_COMMIT,
          '24e54ff47b7704d914e7ade95292e3d0f7a4b0c647a771c77f5c6afab098621c'),),
     'julia/test/staged_ast_enrichment_contract_test.jl': (
@@ -154,7 +157,7 @@ def main():
     assert new == expected, 'original neutral inputs or contracts changed'
     native_inputs = [
         'tests/fixtures/staged_diagnostic_byte_cases.json',
-        'perl/LinkedSpec/StagedASTEnrichment.pm',
+        PERL_MARKER_SOURCE,
         'rust/linkedspec-runtime/src/staged_ast_enrichment.rs',
         'dart/lib/src/runtime/staged_ast_enrichment.dart',
         'julia/src/runtime/StagedAstEnrichment.jl',
@@ -166,6 +169,11 @@ def main():
         if path == LUA_SEED_PATHS[0]:
             images = tuple(hashlib.sha256(value.encode()).hexdigest() for value in (expected, actual))
             assert images == LUA_STAGED_NATIVE_SHA256, path + ': unreviewed Lua staged source transition'
+        elif path == PERL_MARKER_SOURCE:
+            assert reviewed_successor(path, expected) == baseline(path, PERL_MARKER_DISPATCH_BASE), (
+                path + ': Perl marker dispatch preimage changed')
+            assert hashlib.sha256(actual.encode()).hexdigest() == PERL_MARKER_DISPATCH_SHA256, (
+                path + ': unreviewed Perl marker dispatch')
         else:
             assert actual == reviewed_successor(path, expected), path + ': unreviewed diagnostic implementation/input change'
     print(f'PASS: five whole consumers, exact inventory and reviewed Perl, Julia and Lua transitions, {controls} corruption rejections, '

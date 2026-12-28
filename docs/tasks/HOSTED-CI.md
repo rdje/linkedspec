@@ -69,7 +69,7 @@ the independent testing campaign.
 
 - ID: `HOSTED-CI.2.2`
   Status: `active`
-  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`, `.2.2.5`, `.2.2.6`, `.2.2.7`, `.2.2.8`, `.2.2.9`
+  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`, `.2.2.5`, `.2.2.6`, `.2.2.7`, `.2.2.8`, `.2.2.9`, `.2.2.10`
   Goal: Fast-forward `main` with Actions enabled and verify the resulting hosted push run through completion.
   Acceptance: Observe `event: push` for the exact published SHA, branch, and workflow. Record the conclusion,
     runner evidence, and GitHub completion semantics.
@@ -227,11 +227,49 @@ the independent testing campaign.
   Commit: `HOSTED-CI.2.2.8: record hosted carrier success and Perl failure`.
 
 - ID: `HOSTED-CI.2.2.9`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `a01638d1198c50f586edf4bd8158d9a3468fbd6a`.
   Goal: Keep the recursive staged-marker identity model effective on the hosted Perl version.
+  Children: `.2.2.9.1`, `.2.2.9.2`
   Dependencies: `.2.2.8` pins the failing run and reproduction. `SESSION-STARTUP-READING.44.1` supplies the weak-reference scheduler and original controls.
   Issue: With Perl 5.44.0 and Scalar::Util 1.70, a direct `refaddr` call becomes a builtin operation and bypasses the local test replacement.
+  Scope: The first canonical candidate passed the Rust carrier and repaired marker checkpoints. The required callable-codeblock consumer exposed a host predicate representation mismatch in `.2.2.9.1`. The Perl 5.44 Phase 0 preflight found the same mismatch in `.2.2.9.2`.
   Acceptance: Preserve dynamic dispatch in the marker identity paths used by the model. The same test must pass on Perl 5.34.1 and 5.44.0, reject the permanent-address control, and keep the exact historical diagnostic-source checks. Run canonical CI before corrective publication.
+  Verification tier: `canonical`
+  Focused checks: Run `prove -q -Iperl t/staged_ast_enrichment_perl_contract.t t/staged_diagnostic_byte_limits_perl.t` and `prove -q -Iperl t/deferred_with_contract.t t/callable_codeblock_literal_contract.t` on Perl 5.34.1 and 5.44.0. Check the affected Phase 0 groups on both interpreters. Exercise the permanent-address control, the historical verifiers and their corruption controls, and the rendered book.
+  Canonical trigger: Required hosted consumer compatibility repair. Use system Perl for the full local gate because its process-locality proof requires the Perl executable in an external tool root. Bind the exact staged receipt before landing. Observe the corrective push in `.2.2.10`.
+  Claim verification: none: Exact test outcomes, interpreter versions and historical source hashes.
+  Commit: `HOSTED-CI.2.2.9: preserve the Perl staged marker address model`.
+
+  Acceptance Checklist (.2.2.9):
+
+  - [x] **REPRODUCE / ISSUE** — `prove -v -Iperl t/staged_ast_enrichment_perl_contract.t` reproduces hosted assertion 136 on Perl 5.44.0.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The imported builtin bypasses the localized `refaddr` in the direct call control on Perl 5.44.0. The dynamic call reaches the same substitute.
+  - [x] **FIX** — Call the imported function dynamically at recursive discovery, processed-marker recording, lineage preparation and returned-marker lineage.
+  - [x] **ADDRESSED (verified)** — The staged enrichment and diagnostic Perl suites pass on both tested Perl versions.
+  - [x] **NO REGRESSION** — The permanent-address mutation loses lineage and fails to stitch the final result. Exact historical replay checks the current runtime and adoption verifier before using the Git preimages. The canonical receipt binds this candidate.
+  - [x] **LOCKSTEP** — Update the mdBook and Knowledge Map. `.2.2.10` owns the hosted result.
+
+- ID: `HOSTED-CI.2.2.9.1`
+  Status: `done`
+  Goal: Make the required contextual `with` fixture compare the correct native definedness result on both Perl versions.
+  Issue: The Perl 5.44.0 canonical gate passes the Rust carriers and staged-AST marker suite, then fails `t/callable_codeblock_literal_contract.t` subtest 31. In `t/deferred_with_contract.t`, ordinary `with` returns JSON `true` for `is_undefined(value)`. The assertion expects the Perl 5.34.1 JSON result `1`. The deferred route passes.
+  Attribution: A native `LinkedSpec::Get` parser returns the same definedness result directly and from ordinary `with()`. Both encode as JSON `1` with Perl 5.34.1 and JSON::PP 4.06. Both encode as JSON `true` with Perl 5.44.0 and JSON::PP 4.16. The matching host `!defined(undef)` gives the same result in each run.
+  Acceptance: Preserve the exact ordinary result by deriving only its predicate slot from the host operation. Retain the expected full deferred and emitted values. Pass the callable-codeblock consumer on Perl 5.34.1 and 5.44.0. Use the same canonical candidate and receipt owner as `.2.2.9`.
+  Verification: `prove -q -Iperl t/deferred_with_contract.t t/callable_codeblock_literal_contract.t` yields `Result: PASS` on both tested Perl versions.
+
+- ID: `HOSTED-CI.2.2.9.2`
+  Status: `done`
+  Goal: Check Phase 0 raw numeric comparison results against the Perl host representation.
+  Issue: `prove -q -Iperl t/phase0_regression.t` completes its whole plan on Perl 5.44.0 and exposes 21 assertions in 12 groups. JSON::PP renders native predicate values as `true` and `false`. The historical comparisons hard-code `1` and the empty string. The other failures are native definedness results in the ordinary `with` and tree-receiver fixtures.
+  Acceptance: Preserve the exact comparison outcomes and warning expectations through host-operation oracles. Keep the historical fixture replay bound to the committed preimage. Use the same canonical candidate and receipt owner as `.2.2.9`.
+  Verification: All 12 affected subtests pass in isolation on Perl 5.34.1 and 5.44.0. The historical verifier restores the committed assertion fixture and rejects its old source as current input, appended bytes and missing source.
+
+- ID: `HOSTED-CI.2.2.10`
+  Status: `pending`
+  Goal: Publish the verified Perl staged-marker repair and confirm its hosted result.
+  Dependencies: `.2.2.9` supplies the exact canonical receipt.
+  Acceptance: Observe the push run at the exact published SHA, confirm the prior Rust carrier and Perl staged-AST checkpoints, and record the terminal conclusion and any subsequent failure.
 
 - ID: `HOSTED-CI.3`
   Status: `pending`
@@ -254,7 +292,8 @@ failure. `.2.2.5` repairs exact gzip replay. `.2.2.6` records that the next
 hosted run passed selector replay and failed in staged diagnostic carriers.
 `.2.2.7` repairs offline carrier resolution and failure reporting.
 `.2.2.8` confirms hosted carrier success and records the later Perl failure.
-`.2.2.9` owns the compatibility repair.
+`.2.2.9` repairs the Perl staged-marker test on the hosted interpreter.
+`.2.2.10` owns the next hosted outcome.
 The push run verified the checkout mount, full Git history, and dependency setup.
 Full Git history is required by claims and historical replay. Check backing
 storage in the hosted setup log. `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` owns the
