@@ -36,7 +36,7 @@ docs/linkedspec-book/src/public-api/get-and-get-parser.md	SESSION-STARTUP-READIN
 docs/linkedspec-book/src/public-api/integration-dart.md	DART-STARTUP-READING.2.25.3	52788024682605eb282aa4615dc01140eca54d0303a7afd2211623206d2e5b06
 docs/linkedspec-book/src/public-api/integration-julia.md	SUPPORTING-SOURCE-READING.2.22	6e07edff9c8c8287c40ecea684daafd2547de1fed115fb6aaaeefec88cccb711
 docs/linkedspec-book/src/public-api/integration-lua.md	LUA-STARTUP-READING.2.7.3	6b3818cfd6630aa0534b71b09c83991532b0e9ca55cbd71441ad982656b2c9ca
-docs/linkedspec-book/src/public-api/integration-perl.md	SUPPORTING-SOURCE-READING.2.4	066e32f4892094696f9ba61be552d4d94dba82f209b48c2d1a3d7cecdd6fc003
+docs/linkedspec-book/src/public-api/integration-perl.md	SESSION-STARTUP-READING.14.2.3.9	1fb3d2873c95b9b6373654836a8bee8ce7e2edd82d2adb1b11e483f6b306c68d
 docs/linkedspec-book/src/public-api/integration-rust.md	SESSION-STARTUP-READING.58.2.1	9b678aade5f28065f186c1966f2be4732a967df171350c689790fe27b0745890
 docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b707048024addf7702807fcc36d20c9d074ce1e25802c188c534a01e3e11fe2f
 docs/linkedspec-book/src/public-api/native-spec-loading.md	SESSION-STARTUP-READING.58.2.8.5	5ac621da9f56b6c1c5894d16e7375598de9a9be99be3ea42fd5d3ba1318ff7a9

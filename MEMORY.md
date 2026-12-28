@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `011da93875acced4d7dd6c2b3d4d48a0edf58d11` — clean activation for HOSTED-CI.2.2.7.
-- latest_completed_leaf: `HOSTED-CI.2.2.7`, subject `HOSTED-CI.2.2.7: seed offline Rust carrier workspaces`.
-- active_work_unit: `HOSTED-CI.2.2.8` corrective push and terminal hosted outcome.
+- activation_commit: `e9151ecae08afa3e303ccbf24f07b83904822a36` — clean activation for SESSION-STARTUP-READING.14.2.3.9.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.3.9`, subject `SESSION-STARTUP-READING.14.2.3.9: admit pinned Unicode labels in Perl headers`.
+- active_work_unit: `HOSTED-CI.2.2.8` terminal result for corrective push run `52189561330`.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Publish the verified carrier repair and observe the hosted push. SESSION-STARTUP-READING.14.2.3.9 owns Perl header admission.
+- next_action: Observe GitHub run `52189561330`, verify its carrier checkpoint and record the exact conclusion. The current Perl header scope passes focused checks.
 - in_flight_uncommitted: None in main.
-- publication: `origin/main` is `5c9dc0f0a`. Run `52133155860` passed selector replay and failed in staged diagnostic carriers. HOSTED-CI.2.2.8 owns verification of the corrective push.
+- publication: `e9151ecae` is on `origin/main` with an exact committed canonical receipt. GitHub accepted push run `52189561330`. HOSTED-CI.2.2.8 owns observation through completion.
 - audit_intake: Dot’s `5c9dc0f0a` audit confirms Rust BUG-002 and exposed Julia BUG-003. The isolated Julia controls and persisted generated Perl outputs independently replayed. SUPPORTING-SOURCE-READING.2.22 repairs the staged loader.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/perl-lifecycle-final-value-e-drift.md` records ordered E and Default finalization. `docs/knowledge/julia-semantic-static-correlation-gaps.md` records repeated LX. The Dart observation card records repaired child entry, and `docs/knowledge/rust-semantic-runtime-observation.md` owns the Perl and bare-return controls. Julia .2.18.2 and .2.16.2 require canonical receipts, and startup .14.2 owns Perl result isolation. Broader Julia .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2, .2.2.2 and Dart .2.21.2 retain owners.
@@ -28,7 +28,7 @@
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: Dot's escape-parity repair is in `SUPPORTING-SOURCE-READING.2.4`. Check the slice receipt against deferred substitution verification `.59.7` after the requested work. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Rollover segments change history 4913 and engineering notes 4904 match their indexed reader and exact source ranges in `3f567b682`.
-- cleanup: REPO-HYGIENE.46 and `docs/ARTIFACT_CLEANUP.md` record the December 27 disposal. Recovery files and local measurements are under `.linkedspec-data/scratch/perl-worktree-preservation.xwbBRgnS/`. REPO-HYGIENE.26 owns retained historical readers.
+- cleanup: REPO-HYGIENE.46 and `docs/ARTIFACT_CLEANUP.md` record the December 27 disposal. Recovery is under `.linkedspec-data/scratch/perl-worktree-preservation.xwbBRgnS/`. REPO-HYGIENE.26 owns retained readers and .47 owns generated Unicode classifier retirement.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. Preserve existing Git history. Push only after publication prerequisites and authority are satisfied.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

@@ -154,6 +154,27 @@ loader's complete resolution and error contract is described in
 [Native Spec Loading](native-spec-loading.md). The lower-level inline API remains
 documented in [`Get(...)` and `get_parser(...)`](get-and-get-parser.md).
 
+## Select a Unicode rule label
+
+Perl rule headers follow the repository's pinned Unicode 17 label class.
+Save this grammar as UTF-8 in `labels.spec`.
+
+```text
+Fallback::AND
+ /x/ I { return("fallback") }
+
+Mid·Dot:AND
+ /x/ I { return("selected") }
+```
+
+```sh
+bin/linkedspec --spec-file labels.spec --top-rule 'Mid·Dot' --input x
+```
+
+The command returns `["selected"]`. The selector preserves the exact middle
+dot in `Mid·Dot`. Standalone generated Perl modules preserve the same rule
+name in their metadata and entry selection.
+
 ## Parse complete s-expression documents
 
 Load `specs/SExprDocumentV1.spec` from your pinned checkout when every character

@@ -32,7 +32,14 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.46`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.47`.
+
+- ID: `REPO-HYGIENE.47`
+  Status: `pending`
+  Goal: Retire Git tracking of regeneratable Unicode rule-label classifier outputs.
+  Issue: `unicode_case/generate_unicode_rule_label_contract.py` names tracked generated destinations including `perl/LinkedSpec/UnicodeXIDContinue.pm` and `unicode_case/unicode_rule_label_regex_class.txt`. Runtime entry points and the neutral contract checker currently consume these outputs.
+  Acceptance: Inventory the producer's outputs and retain the pinned input data, source recipes and canonical contract. Regenerate products into ignored same-volume storage, verify fresh-checkout runtime and test entry points, remove current output tracking and reject forced additions. Preserve published Git history.
+  Priority: After current product defects unless a normal entry point requires this migration.
 
 - ID: `REPO-HYGIENE.46`
   Status: `done`

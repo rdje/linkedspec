@@ -582,6 +582,71 @@ PERL
  }
 };
 
+subtest 'header admission preserves pinned Unicode names in Perl' => sub {
+ my $fallback = "Fallback::AND\n /x/ I { return(\"fallback\") }\n";
+ my $body = "AND\n /x/ I { return(\"selected\") }\n";
+ for my $case (
+  ['Top', 0],
+  ["\x{00B7}Top", 0],
+  ["Mid\x{00B7}Dot", 1],
+  ["\x{1E6C0}New", 1],
+ ) {
+  my ($label, $explicit) = @$case;
+  my $source = $explicit ? "$fallback\n$label:$body" : "$label\::$body";
+  utf8::upgrade($source);
+  my @labels = $explicit ? ('Fallback', $label) : ($label);
+  my %options = $explicit ? (top_rule => $label) : ();
+  my $name = JSON::PP->new->ascii->allow_nonref->encode($label);
+  my %context;
+  my $descriptor = LinkedSpec::Get(\$source,
+   return_descriptor => 1, runtime_ctx_ref => \%context, trace_level => -1, %options);
+  if (ok(ref($descriptor) eq 'HASH', "$name header is admitted")) {
+   is_deeply([sort keys %{$descriptor->{spec}}], [sort @labels], "$name native declaration is exact");
+  } else {
+   diag explain $context{last_error};
+  }
+  my $parser = LinkedSpec::Get(\$source, trace_level => -1, %options);
+  if (ok(ref($parser) eq 'CODE', "$name selects a native rule")) {
+   my $input = 'x';
+   is_deeply($parser->(\$input), ['selected'], "$name native result");
+   is(pos($input), 1, "$name native cursor");
+  }
+
+  my $emitted = eval { LinkedSpec::emit_generated_source(\$source, trace_level => -1) };
+  next unless ok(defined($emitted) && length($emitted), "$name emits source");
+  my $program = "package FreshUnicodeHeader;\n".$emitted."\npackage main;\n". <<'PERL';
+use Encode qw(decode FB_CROAK);
+use JSON::PP ();
+my $selector = decode('UTF-8', $ARGV[0], FB_CROAK);
+my $input = 'x';
+my $result = FreshUnicodeHeader::Execute(\$input, length($selector) ? {top_rule => $selector} : {});
+my @labels = map { $_->{label} } @{FreshUnicodeHeader::LinkedSpecGeneratedMetadata()->{entry_rules}};
+print JSON::PP->new->ascii->encode([$result, pos($input), \@labels]);
+PERL
+  my $selector = $explicit ? $label : '';
+  utf8::encode($program);
+  utf8::encode($selector);
+  my ($status, $out, $err) = run_child($program, $^X, '-I'.$Bin.'/../perl', '-', $selector);
+  is($status, 0, "$name runs in a fresh Perl process") or diag $err;
+  is($err, '', "$name fresh process has no diagnostics");
+  is_deeply(eval { JSON::PP->new->decode($out) }, [['selected'], 1, \@labels],
+   "$name fresh result, cursor and declaration");
+ }
+
+ for my $case (
+  ["Top\x{1F600}\::$body", 'validate_spec_content', 'Spec file must start with a rule definition'],
+  ["$fallback\nBad\x{1F600}Tail:$body", 'validate_dsl_syntax', 'Unsupported top-level rule paragraph content'],
+ ) {
+  my ($source, $stage, $summary) = @$case;
+  my %context;
+  my $descriptor = LinkedSpec::Get(\$source,
+   return_descriptor => 1, runtime_ctx_ref => \%context, trace_level => -1);
+  ok(!defined($descriptor), "$stage rejects the nonmember label");
+  is_deeply([@{$context{last_error} // {}}{qw/type stage summary/}],
+   ['compiler_pipeline', $stage, $summary], "$stage preserves the typed diagnostic");
+ }
+};
+
 subtest 'normal file CLI preserves collections and policy rejection' => sub {
  my $scratch="$Bin/../.linkedspec-data/scratch";make_path($scratch);
  my $fixtures=tempdir('and-per-regex-XXXXXX',DIR=>$scratch,CLEANUP=>1);

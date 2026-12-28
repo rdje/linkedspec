@@ -13,6 +13,9 @@ BEGIN {
  unshift @INC, $perl_root unless grep { defined($_) && $_ eq $perl_root } @INC;
 }
 use LinkedSpec::OwnerDispatch ();
+use LinkedSpec::PerlRuleLabel ();
+
+my $rule_label_token = LinkedSpec::PerlRuleLabel::header_token_pattern();
 
 # Each full-source syntax attempt owns its diagnostics. A rejected lexical
 # alternative must not notify callers or write misleading trace errors.
@@ -51,11 +54,12 @@ sub _looks_like_slash_symbol_call_at {
 sub _parse_rule_label_line {
  my ($line) = @_;
  return undef unless defined $line;
- return undef unless $line =~ /\A\s*(?<LABEL>\w+)\s*(?<COLON>::|:)(?<TAIL>.*)\z/o;
+ return undef unless $line =~ /\A\s*(?<LABEL>$rule_label_token)\s*(?<COLON>::|:)(?<TAIL>.*)\z/o;
 
- my $label = $+{LABEL};
- my $is_top = $+{COLON} eq '::' ? 1 : 0;
- my $tail = defined($+{TAIL}) ? $+{TAIL} : '';
+ my ($label, $colon, $tail) = @+{qw/LABEL COLON TAIL/};
+ return undef unless LinkedSpec::PerlRuleLabel::is_header_label($label);
+ my $is_top = $colon eq '::' ? 1 : 0;
+ $tail //= '';
  $tail =~ s/^\s+//o;
 
  my ($mode, $rhs, $invalid_mode) = ('', $tail, 0);

@@ -3,10 +3,25 @@ package LinkedSpec::PerlRuleLabel;
 use strict;
 use warnings;
 use B ();
+use LinkedSpec::UnicodeXIDContinue ();
+
+# Keep ASCII token boundaries. The pinned classifier decides membership for
+# the non-ASCII candidates admitted by this lexical search.
+sub header_token_pattern {
+ return qr/(?:[A-Za-z0-9_]|[^\x00-\x7F\s])+/;
+}
+
+sub is_header_label {
+ my ($label) = @_;
+ return 0 unless defined($label) && !ref($label);
+ return $label =~ /\A[A-Za-z0-9_]+\z/
+  || LinkedSpec::UnicodeXIDContinue::is_xid_continue_string($label);
+}
 
 sub _host_identifier {
  my ($label) = @_;
- return $label =~ /\A(?:_|\p{XID_Start})\p{XID_Continue}*\z/;
+ return $label =~ /\A\w+\z/
+  && $label =~ /\A(?:_|\p{XID_Start})\p{XID_Continue}*\z/;
 }
 
 sub source_key {

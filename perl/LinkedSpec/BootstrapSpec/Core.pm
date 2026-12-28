@@ -8,6 +8,9 @@ BEGIN {
  unshift @INC, $perl_root unless grep { defined($_) && $_ eq $perl_root } @INC;
 }
 use LinkedSpec::OwnerDispatch ();
+use LinkedSpec::PerlRuleLabel ();
+
+my $rule_label_token = LinkedSpec::PerlRuleLabel::header_token_pattern();
 
 #------------------------------------------------------------------------------
 # Package : LinkedSpec::BootstrapSpec::Core
@@ -584,9 +587,10 @@ sub _parse_entry_label_token {
  my ($text, $ctx) = @_;
  return undef unless defined $text;
  return undef unless ref($ctx) eq 'HASH';
- return undef unless $text =~ /\A(?<LABEL>\w+)\s*(?<COLON>::|:)\s*(?<MODE>(?:[&|\+\*\?]|OR(?:\+|\s*\{[^}]+\})?|AND(?:\+|\s*\{[^}]+\})?)?)\z/o;
+ return undef unless $text =~ /\A(?<LABEL>$rule_label_token)\s*(?<COLON>::|:)\s*(?<MODE>(?:[&|\+\*\?]|OR(?:\+|\s*\{[^}]+\})?|AND(?:\+|\s*\{[^}]+\})?)?)\z/o;
 
  my ($label, $colons, $mode) = @+{qw/LABEL COLON MODE/};
+ return undef unless LinkedSpec::PerlRuleLabel::is_header_label($label);
  my $target = $colons eq '::' ? '_INITIAL' : '';
  my $node_type = 'default';
  my ($rep_min, $rep_max);
@@ -696,7 +700,7 @@ sub _build_entry_label_rule {
  return {
   id => 'ENTRY_LABEL',
   tags => { start_token => 1 },
-  re=> [qr/\w+[ \t]*::?[ \t]*(?:(?:&|\||\+|\*|\?|OR(?:\+|[ \t]*\{[^}]+\})?|AND(?:\+|[ \t]*\{[^}]+\})?)|(?!(?:OR|AND)\b))/o],
+  re=> [qr/${rule_label_token}[ \t]*::?[ \t]*(?:(?:&|\||\+|\*|\?|OR(?:\+|[ \t]*\{[^}]+\})?|AND(?:\+|[ \t]*\{[^}]+\})?)|(?!(?:OR|AND)\b))/o],
   handler=> sub {
    my ($info, $rule_descriptors, $string, $dispatch_state) = @_;
    my $parsed = _parse_entry_label_token($$info{match}, $ctx);

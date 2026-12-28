@@ -30,6 +30,7 @@ answers:
   - "why does the single underscore rule label use private Perl storage"
   - "how do Perl blind-call handlers preserve host-incompatible parent labels"
   - "how does a Perl blind edge or call helper resolve 010 as an exact child rule name"
+  - "how do Perl headers preserve middle dots and supplementary Unicode rule labels"
 date: 2026-09-08
 status: current
 tags: [grammar, unicode, rule-labels, rust, dart, julia, lua, generated-data, validation, portability]
@@ -88,6 +89,17 @@ previously became an octal Perl token and selected rule `8`. Quoted keys use
 the same lookup in native rule records and generated descriptor coderefs.
 The shared call renderer is used by blind edges, normalized bare edges and
 authored `call(...)` lowering. The parent leaf owns the remaining reference forms.
+
+`SESSION-STARTUP-READING.14.2.3.9` shares a header token between validation and
+the native bootstrap. The token keeps the ASCII identifier boundaries and
+collects the complete non-ASCII candidate. The pinned classifier decides
+membership before the header is admitted. Previously, a native header containing
+U+00B7 could be rejected or, with validation bypassed, read from its ASCII suffix.
+The host lexical check separately determines whether emitted Perl can declare a
+variable using the label. The first and explicitly selected rule routes preserve
+`·Top`, `Mid·Dot`, and the tested U+1E6C0 prefix in native and standalone metadata,
+results and cursors. A U+1F600 nonmember still produces a typed diagnostic in the
+first and subsequent header positions.
 Reverify with
 `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t`.
 

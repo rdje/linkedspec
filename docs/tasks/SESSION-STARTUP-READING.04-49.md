@@ -470,13 +470,27 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Update the mdBook example, Knowledge Map fact and roadmap. The separate header-admission failure has its own next leaf.
 
 - ID: `SESSION-STARTUP-READING.14.2.3.9`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `e9151ecae08afa3e303ccbf24f07b83904822a36`.
   Goal: Accept pinned Unicode 17 rule names in Perl rule headers when the host word class omits them.
   Dependencies: ADR0051 defines label membership. `.14.2.3.1` and `.14.2.3.7` separate the logical label from compiler storage. `.14.2.3.8` supplies exact child lookup for admitted targets.
   Acceptance: Exercise leading and interior U+00B7 and a supplementary pinned member through Perl rule declaration and entry selection in native and standalone generated execution. Preserve exact identity, results, cursors and typed rejection for a nonmember such as U+1F600. Use legal private storage when Perl cannot declare the name.
-  Verification: Pending. The pinned Perl classifier admits `·Top` and `Mid·Dot`; normal `LinkedSpec::Get` rejects both at `validate_spec_content` with the first-rule diagnostic. Replacing just `Validation::_parse_rule_label_line` in an isolated control lets both execute, with native descriptor and standalone metadata labels `Top` and `Dot`. `BootstrapSpec::Core` then seeks from the suffix because the entry-label token and header parser both use host `\w+`. The `Top` control executes and the pinned-negative `Top😀` control rejects in both runs.
+  Baseline: The pinned Perl classifier admits `·Top` and `Mid·Dot`. The old `LinkedSpec::Get` rejects both at `validate_spec_content` with the first-rule diagnostic. Replacing just `Validation::_parse_rule_label_line` in an isolated control lets both execute, with native descriptor and standalone metadata labels `Top` and `Dot`. `BootstrapSpec::Core` then seeks from the suffix because the entry-label token and header parser both use host `\w+`. The `Top` control executes and the pinned-negative `Top😀` control rejects in both runs.
   Scoped control: An isolated bootstrap token that keeps ASCII token membership and considers additional non-ASCII candidates restores exact leading U+00B7 and supplementary U+1E6C0 labels. The interior U+00B7 reaches `rule_handler_compile`: the Perl lexical-name check accepts `Mid·Dot`, which the emitted declaration cannot compile. The header repair owns that final declaration boundary.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Native descriptor, compiled parser and fresh standalone Perl with exact label, result and cursor. Exercise typed first and subsequent header rejections, the Unicode file CLI, the pinned label checker, Perl Phase 0 and rendered book.
+  Canonical trigger: Next clean push.
+  Claim verification: none: Exact admission, metadata, runtime values, cursors and diagnostic fields.
+  Commit: `SESSION-STARTUP-READING.14.2.3.9: admit pinned Unicode labels in Perl headers`.
+
+  Acceptance Checklist (.14.2.3.9):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` and `return_descriptor` reject leading or interior U+00B7 and leading U+1E6C0 at the old first-rule check. The ASCII control passes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The validator and native bootstrap use host `\w` to recognize a rule header. The emitted lexical-name check separately permits an interior middle dot that a Perl variable cannot use.
+  - [x] **FIX** — Share the header token across validation and bootstrap and check pinned membership before admission. Require host lexical compatibility for direct storage names and use existing private storage for the other labels.
+  - [x] **ADDRESSED (verified)** — Native descriptors and fresh generated metadata retain the exact tested labels. Default and explicit entry paths return the expected value at the expected cursor. The file CLI selects `Mid·Dot` from UTF-8 source.
+  - [x] **NO REGRESSION** — Perl Phase 0 passes. ASCII labels, existing numeric and combining-label suites, and first and subsequent U+1F600 rejections preserve their results and diagnostic stages.
+  - [x] **LOCKSTEP** — The mdBook shows exact Unicode selection. The Knowledge Map and roadmap record the header and storage boundaries.
 
 - ID: `SESSION-STARTUP-READING.14.3`
   Status: `done`
