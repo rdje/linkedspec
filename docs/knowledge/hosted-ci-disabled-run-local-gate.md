@@ -16,6 +16,7 @@ answers:
   - "why did hosted staged diagnostic carriers fail with exit 101 after selector replay"
   - "why can a new offline Rust carrier workspace fail with a locked Cargo cache"
   - "where does hosted CI print Rust diagnostic carrier stderr on failure"
+  - "why did hosted Perl staged marker address reuse fail after Rust carriers passed"
 date: 2026-12-27
 status: current
 tags: [ci, environment]
@@ -29,6 +30,7 @@ reverify:
   - "bash tools/run_python_project_data.sh tools/check_repeated_action_result_contract.py"
   - "gh api repos/rdje/linkedspec/actions/runs/52133155860/attempts/2"
   - "bash tools/probe_staged_diagnostic_carriers.sh"
+  - "gh api repos/rdje/linkedspec/actions/runs/52189561330/attempts/1"
 ---
 
 The canonical command is `bash tools/run_ci_local.sh`. GitHub Actions runs it on
@@ -84,8 +86,15 @@ The required Rust carrier probes now seed their emitted workspaces from
 package in the child workspace and updates that workspace's lockfile.
 `tools/probe_staged_diagnostic_carriers.sh` keeps each backend's stderr log
 under `.linkedspec-data/staged-diagnostic-carriers/` and prints the backend,
-exit code and a bounded tail on failure. `HOSTED-CI.2.2.8` verifies the next
-hosted run.
+exit code and a bounded tail on failure.
+
+`HOSTED-CI.2.2.8` records the hosted pass of the required carrier checkpoint
+at `e9151ecae`. Perl staged-AST test 136 subsequently failed because its
+modeled retired-address reuse count was zero. Perl 5.44.0 reproduces the
+failure locally. Scalar::Util 1.70 uses the builtin for `refaddr` on this
+version. The direct calls bypass the test's local replacement. The dynamic
+call control reaches that same replacement. `HOSTED-CI.2.2.9` owns the repair.
+[Corrective hosted job](https://github.com/rdje/linkedspec/actions/runs/52189561330/job/161385809682)
 
 The local reference-scope test runs before that selector checkpoint.
 `perl_entry_compiler_predecessor` verifies the parent relationships and exact

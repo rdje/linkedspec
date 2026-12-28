@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-28 — Confirm the hosted Rust carrier checkpoint
+
+HOSTED-CI.2.2.8 records the successful carrier checkpoint and the later
+Perl staged-AST failure in the corrective push run.
+
 ## 2026-12-28 — Call pinned Unicode rule labels in Perl actions
 
 SESSION-STARTUP-READING.14.2.3.10 preserves the full child name in calls,

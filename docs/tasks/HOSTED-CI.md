@@ -69,7 +69,7 @@ the independent testing campaign.
 
 - ID: `HOSTED-CI.2.2`
   Status: `active`
-  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`, `.2.2.5`, `.2.2.6`, `.2.2.7`, `.2.2.8`
+  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`, `.2.2.5`, `.2.2.6`, `.2.2.7`, `.2.2.8`, `.2.2.9`
   Goal: Fast-forward `main` with Actions enabled and verify the resulting hosted push run through completion.
   Acceptance: Observe `event: push` for the exact published SHA, branch, and workflow. Record the conclusion,
     runner evidence, and GitHub completion semantics.
@@ -213,10 +213,25 @@ the independent testing campaign.
   - [x] **LOCKSTEP** — The book and Knowledge Map explain offline carrier resolution and the hosted diagnostic output. `.2.2.8` owns the next hosted result.
 
 - ID: `HOSTED-CI.2.2.8`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `334bd0c858b1f91aeea6abb5f5662e89a4f59454`.
   Goal: Publish the offline carrier repair and observe the exact hosted run through completion.
   Dependencies: `.2.2.7` supplies the exact canonical receipt.
   Acceptance: Match the hosted push to the published SHA and record the first Rust carrier checkpoint and the final conclusion. Use the job log to capture the backend diagnostic if a carrier fails.
+  Verification tier: `focused`
+  Focused checks: Match the authenticated GitHub Actions run and job logs to the exact push. Reproduce the first later failure with the staged-AST suite on Perl 5.44.0, then distinguish a direct and dynamic `refaddr` call under the same local replacement.
+  Canonical trigger: Repair the Perl test compatibility failure in `.2.2.9` before the next corrective push.
+  Claim verification: none: Exact workflow identity, terminal assertion, interpreter version and replay outcomes.
+  Verification: Hosted run `52189561330` attempt 1 matched the push of `e9151ecae08afa3e303ccbf24f07b83904822a36` to `main`. The normal diagnostic carrier checkpoint passed all reported observations. The job next failed the Perl staged-AST suite at test 136 because the modeled address recycle counter stayed zero. The job exits 1. [Attempt 1 job](https://github.com/rdje/linkedspec/actions/runs/52189561330/job/161385809682)
+  Reproduction: Perl 5.44.0 and Scalar::Util 1.70 reproduce the exact failing assertion through `prove -v -Iperl t/staged_ast_enrichment_perl_contract.t`. The imported builtin ignores the local replacement for a direct call. Both call forms honor it on Perl 5.34.1. On 5.44.0, an isolated copy using dynamic marker address calls passes. Restoring a permanent processed-address flag in that copy causes early termination and failure to stitch the final result.
+  Commit: `HOSTED-CI.2.2.8: record hosted carrier success and Perl failure`.
+
+- ID: `HOSTED-CI.2.2.9`
+  Status: `pending`
+  Goal: Keep the recursive staged-marker identity model effective on the hosted Perl version.
+  Dependencies: `.2.2.8` pins the failing run and reproduction. `SESSION-STARTUP-READING.44.1` supplies the weak-reference scheduler and original controls.
+  Issue: With Perl 5.44.0 and Scalar::Util 1.70, a direct `refaddr` call becomes a builtin operation and bypasses the local test replacement.
+  Acceptance: Preserve dynamic dispatch in the marker identity paths used by the model. The same test must pass on Perl 5.34.1 and 5.44.0, reject the permanent-address control, and keep the exact historical diagnostic-source checks. Run canonical CI before corrective publication.
 
 - ID: `HOSTED-CI.3`
   Status: `pending`
@@ -238,7 +253,8 @@ confirms those controls pass on the hosted push and records the later selector
 failure. `.2.2.5` repairs exact gzip replay. `.2.2.6` records that the next
 hosted run passed selector replay and failed in staged diagnostic carriers.
 `.2.2.7` repairs offline carrier resolution and failure reporting.
-`.2.2.8` owns the next hosted outcome.
+`.2.2.8` confirms hosted carrier success and records the later Perl failure.
+`.2.2.9` owns the compatibility repair.
 The push run verified the checkout mount, full Git history, and dependency setup.
 Full Git history is required by claims and historical replay. Check backing
 storage in the hosted setup log. `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` owns the

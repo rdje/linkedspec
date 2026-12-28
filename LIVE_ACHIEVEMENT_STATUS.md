@@ -2,19 +2,19 @@
 
 ## Current Activity
 
-Verify the corrective GitHub Actions push run for the offline Rust carrier fix.
+Repair the Perl staged-marker test on the hosted interpreter.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.2.3.10 preserves symbolic Unicode child calls in native and standalone Perl actions.
+HOSTED-CI.2.2.8 confirms the hosted Rust carrier checkpoint and reproduces the later Perl test failure.
 
 ## Next Action
 
-HOSTED-CI.2.2.8 owns the carrier checkpoint and terminal conclusion of run `52189561330` at `e9151ecae`.
-SESSION-STARTUP-READING.14.2.3.11 owns the remaining declarative Perl edge targets.
+HOSTED-CI.2.2.9 owns the Perl 5.44.0 compatibility repair and next canonical verification.
 
 ## Recent Completions
 
+- HOSTED-CI.2.2.8 — Hosted diagnostic carriers pass before the Perl staged-marker test failure.
 - SESSION-STARTUP-READING.14.2.3.10 — Perl action calls preserve the full pinned Unicode callee.
 - SESSION-STARTUP-READING.14.2.3.9 — Native and standalone Perl preserve pinned Unicode rule headers and exact selection.
 - HOSTED-CI.2.2.7 — Required offline Rust carrier workspaces use the repository lockfile and failed probes expose stderr.
@@ -30,7 +30,6 @@ SESSION-STARTUP-READING.14.2.3.11 owns the remaining declarative Perl edge targe
 - SESSION-STARTUP-READING.14.2.3.5 — Native and standalone Perl preserve `_` without declaring a reserved variable.
 - SESSION-STARTUP-READING.14.2.3.4 — Repeated choices preserve labels, value collection and minimum-match behavior in native and standalone Perl.
 - SESSION-STARTUP-READING.14.2.3.3 — Matched and missed explicit AND edges preserve distinct numeric labels in native and standalone Perl.
-- SESSION-STARTUP-READING.14.2.3.2 — Ordered structural AND preserves each I-block result and the required-miss cursor.
 
 ## History
 

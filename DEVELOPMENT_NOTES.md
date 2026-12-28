@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-28 — Reproduce the hosted Perl address-model failure
+
+Perl 5.44.0 compiles the imported `refaddr` into a builtin operation.
+The direct call bypasses the local substitution used by the staged-marker
+test. The dynamic call control reaches the substitute and the isolated
+staged-AST suite passes. The permanent-address control still fails.
+
 ## 2026-12-28 — Resolve exact Unicode rule names in Perl action calls
 
 The method-value path and compatibility contracts use pinned rule-label
