@@ -562,11 +562,44 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — The mdBook describes invocation-local result storage and the fact card retains the original reproduction and remaining literal-rewrite scope.
 
 - ID: `SESSION-STARTUP-READING.14.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `8b94921597ae36c90f073f83b3aba73f0e7a7c82`.
   Goal: Preserve the first selected entry match in Perl root explicit-choice actions.
-  Issue: Dot BUG-005 reproduces in public `LinkedSpec::Get` and freshly emitted Perl at `e9151ecae08afa3e303ccbf24f07b83904822a36` and current `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f`. A root pipe with `/[a-z]+/ -> Top[0] { return([entry_text(),match_text(),cursor_pos()]) }` returns `[null,"abc",3]` on `abc`. The documented result is `["abc","abc",3]`.
+  Issue: Dot BUG-005 reproduces in public `LinkedSpec::Get` and freshly emitted Perl at published `e9151ecae08afa3e303ccbf24f07b83904822a36` and `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f`. A root pipe with `/[a-z]+/ -> Top[0] { return([entry_text(),match_text(),cursor_pos()]) }` returns `[null,"abc",3]` on `abc`. The documented result is `["abc","abc",3]`.
   Evidence: The native and freshly emitted probes match Dot's focused inputs. Self and external targets lose the first entry text in single and repeated choice. The emitted preamble loads `$IMATCH` from incoming info, while the successful local selection fills `$LMATCH`. Literal function and no-match controls return their expected values.
   Acceptance: Initialize the root invocation's entry registers on its first successful selection. Preserve later local matches, incoming child entries, participating empty captures and the no-match outcome. Exercise selected slot, captures and text/span coordinates with self and external targets, Unicode offsets, repeated hits, literal and entry-derived function arguments, and native and independently loaded emitted execution.
+  Attribution: Public native probes isolate the behavior in the default, OR_ACODE and REP_ACODE action handlers. The recognition invocation identity already records the parent. Shared local-match extraction initializes the root's entry text, groups, index and validated end offset on its first selection. The same source emitter serves native and standalone execution.
+  Verification tier: `focused`
+  Focused checks: Native Dot BUG-005 replay and independently loaded emitted cases. Run `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t t/recognition_transaction_perl_contract.t t/typed_source_location_perl_contract.t t/capture_boundary_number_results.t`, the repeated-action and duplicate-slot neutral checkers, and the UTF-8 CLI example and mdBook render.
+  Canonical trigger: Next clean push.
+  Claim verification: none: Exact entry text, captures, offsets, descendants' entry behavior, local values and cursors.
+  Verification: The selected lifecycle, repeated-action, recognition-transaction, typed-location and capture-boundary suites pass. The original BUG-005 native and fresh emitted cases pass, and the UTF-8 file CLI returns the documented entry and local coordinates. The neutral repeated-action and duplicate-slot checkers and mdBook render pass.
+  Commit: `SESSION-STARTUP-READING.14.4: preserve the first Perl root choice match`.
+
+  Acceptance Checklist (.14.4):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` and freshly loaded emitted Perl reproduce the lost entry text with the original fixture and distinguish it from the correct local text and cursor.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The emitted entry registers read incoming info before the root has selected a regex. Successful default, pipe and repeated-action paths then populate only the local registers.
+  - [x] **FIX** — Use the recognition guard's parent identity and initialize the root entry registers after the first actual selection.
+  - [x] **ADDRESSED (verified)** — The Dot fixtures and file CLI return the expected entry values, function payloads and coordinates. Fresh emitted Perl agrees with native execution.
+  - [x] **NO REGRESSION** — Later local captures, participating empty and falsey entry text, the named-slot miss, the incoming default child match and the blind child's absent entry pass.
+  - [x] **LOCKSTEP** — The mdBook shows the UTF-8 repeated-choice example. The fact card records the shared initializer and the separately owned pipe child handoff.
+
+- ID: `SESSION-STARTUP-READING.14.5`
+  Status: `pending`
+  Goal: Preserve exact digit-only static rule-call operands on Rust, Dart, Julia and Lua.
+  Priority: Follow the Perl root entry-match repair in `.14.4`.
+  Issue: Dot BUG-006 independently reproduces on published `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f`. The static `call(010)` returns `"ten"` in Rust, Dart and Julia when `010` and `10` are both declared. PUC Lua and LuaJIT report the numeric operand error. Perl selects `010`, and both direct selectors work on all six observed routes. A fresh macOS replay matches the entire focused result set, using rebuilt Rust and matching PUC and LuaJIT adapters.
+  Attribution: Rust, Dart and Julia preserve the name of a variable-shaped static operand and otherwise dispatch using its evaluated text. The numeric action expression has already lost its spelling. Lua requires a variable or String operand. Rule dispatch needs the authored label from the call site.
+  Acceptance: Preserve `010` and `10` through static call parse, storage, validation and execution. Cover `8`, leading-digit labels, a missing static target, and direct selectors. Verify ordinary numeric expressions and the documented quoted-call controls. Own native, reconstructed, generated-plan and fresh emitted checks for the changed carriers. Qualify specialized observation and selector compositions from the ordinary static-call contract before admitting them.
+
+- ID: `SESSION-STARTUP-READING.14.6`
+  Status: `pending`
+  Goal: Forward the selected match from a Perl single-choice action to its child call.
+  Priority: After `.14.5`.
+  Issue: With input `Abc`, the default caller `/A/ -> Top[0] { return(call(Child)) }` supplies `A` to the repeated child's entry readers. The same action in a pipe caller supplies null while the child correctly matches `b` and `c`. Both forms were exercised through public `LinkedSpec::Get`.
+  Evidence: `LinkedSpec::emit_generated_source` places the pipe match in a lexical `$minfo` inside the matcher `do` block. The subsequent emitted child call uses `$minfo` outside that scope. `.14.4` owns the root's independent entry registers.
+  Acceptance: Preserve the selected match through the single-choice action and its child invocation. Verify native and fresh standalone execution with incoming capture groups, scope and cursor, the default caller control, and a miss with no selected match.
 
 - ID: `SESSION-STARTUP-READING.15`
   Status: `pending`

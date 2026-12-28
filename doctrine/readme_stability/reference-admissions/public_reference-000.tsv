@@ -20,7 +20,7 @@ docs/linkedspec-book/src/development/regression-fixtures.md	SESSION-STARTUP-READ
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	SUPPORTING-SOURCE-READING.2.21	39413ed0217a50c00e3f8fb27ddad053031efab91d2ad7480f292c40bcba97ba
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	SESSION-STARTUP-READING.59.4	8819473d42c32d07d6b3bd296ed8eac58be90a5790dfe8c1ce668e891521c6a5
-docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	JULIA-STARTUP-READING.2.16.11.3.1	6c52e3da3f1f58a419cce966c5c8b32ad48353806a220f29954d6c1636686c19
+docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	SESSION-STARTUP-READING.14.4	0c15e8c31ba64f5607b2b99e6985fa7badfcad57ee89acf97fa8592eee87fa84
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	SESSION-STARTUP-READING.58.2.10	64a0c1f024108714361f27e17f40f0f28bbad71c272805fe8ecd308f388adac3
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	SESSION-STARTUP-READING.60.2.5	caaf9d28747053e5c2773955f45370851b43e3895f805427dcc5c3a7790e24c7

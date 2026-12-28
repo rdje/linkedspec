@@ -158,6 +158,11 @@ sub entry_regex_index {
  return $entry->[1]
 }
 
+sub is_root_invocation {
+ my ($guard) = @_;
+ return !defined $guard->{identity}{parent_invocation_id};
+}
+
 sub begin {
  my ($descr, $string_ref, $info, $boundary_ref, $rule, $token_slot) = @_;
  my $guard = _current_guard($descr, $string_ref, $rule);

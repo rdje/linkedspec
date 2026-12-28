@@ -775,6 +775,65 @@ PERL
  }
 };
 
+subtest 'choice root entry registers keep the first selected match' => sub {
+ my $read = 'return([entry_text(),entry_group(0),entry_named(head),entry_start_pos(),entry_end_pos(),match_text(),cursor_pos()])';
+ my $pattern = '/(?<head>[a-z]+|0)/';
+ my $accented = "\x{E9}abc";
+ my $first = ['abc', 'abc', 'abc', 1, 4, 'abc', 4];
+ my $child = "Child:OR\n /(?<head>[bc])/ -> Child[0] { $read }\n";
+
+ for my $case (
+  ['default action', "Top::\n $pattern -> Top[0] { $read }\n",
+   [[$accented, $first, 4]]],
+  ['pipe action on a named child slot', "Top::|\n -> Child[head_slot] { $read }\nChild: /Z/ head_slot=$pattern\n",
+   [[$accented, $first, 4], ['Z', undef, 0]]],
+  ['repeated action', "Top::OR{1,2}\n $pattern -> Top[0] { $read }\n",
+   [["$accented-q", [$first, ['abc', 'abc', 'abc', 1, 4, 'q', 6]], 6],
+    ['0-q', [['0', '0', '0', 0, 1, '0', 1], ['0', '0', '0', 0, 1, 'q', 3]], 3]]],
+  ['participating empty match', "Top::|\n /(?<head>)/ -> Top[0] { $read }\n",
+   [['x', ['', '', '', 0, 0, '', 0], 0]]],
+  ['miss with an entry read in LX', "Top::|\n $pattern -> Top[0] { $read }\n LX { return(entry_text()) }\n",
+   [['!', undef, 0]]],
+  ['child with an incoming match', "Top::\n /(?<head>A)/ -> Top[0] { return(call(Child)) }\n$child",
+   [['Abc', [['A', 'A', 'A', 0, 1, 'b', 2], ['A', 'A', 'A', 0, 1, 'c', 3]], 3]]],
+  ['blind child without an incoming match', "Top::AND\n => Child\n$child",
+   [['bc', [[[undef, undef, undef, 0, 0, 'b', 1], [undef, undef, undef, 0, 0, 'c', 2]]], 2]]],
+ ) {
+  my ($name, $spec, $trials) = @$case;
+  my %context;
+  my $parser = LinkedSpec::Get(\$spec, runtime_ctx_ref => \%context, trace_level => -1);
+  if (ok(ref($parser) eq 'CODE', "$name compiles")) {
+   for my $trial (@$trials) {
+    my ($input, $expected, $cursor) = @$trial;
+    is_deeply($parser->(\$input), $expected, "$name returns the exact entry and local values");
+    is(pos($input), $cursor, "$name preserves the live cursor");
+    is($context{last_error}, undef, "$name completes without a runtime diagnostic");
+   }
+  } else {
+   diag explain $context{last_error};
+  }
+
+  my $emitted = eval { LinkedSpec::emit_generated_source(\$spec, trace_level => -1) };
+  next unless ok(defined($emitted) && length($emitted), "$name emits standalone source");
+  my $program = "package FreshRootEntry;\n" . $emitted . "\npackage main;\n" . <<'PERL';
+use JSON::PP ();
+my $inputs = JSON::PP->new->decode($ARGV[0]);
+my @results = map {
+ my $input = $_;
+ [FreshRootEntry::Execute(\$input), pos($input)]
+} @$inputs;
+print JSON::PP->new->ascii->encode(\@results);
+PERL
+  utf8::encode($program);
+  my $inputs = JSON::PP->new->ascii->encode([map { $_->[0] } @$trials]);
+  my ($status, $out, $err) = run_child($program, $^X, '-I'.$Bin.'/../perl', '-', $inputs);
+  is($status, 0, "$name runs in a fresh Perl process") or diag $err;
+  is($err, '', "$name fresh process reports no diagnostics");
+  is_deeply(eval { JSON::PP->new->decode($out) }, [map { [$_->[1], $_->[2]] } @$trials],
+   "$name fresh entry and local values agree with the native contract");
+ }
+};
+
 subtest 'normal file CLI preserves collections and policy rejection' => sub {
  my $scratch="$Bin/../.linkedspec-data/scratch";make_path($scratch);
  my $fixtures=tempdir('and-per-regex-XXXXXX',DIR=>$scratch,CLEANUP=>1);

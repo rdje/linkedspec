@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair Perl root entry-match initialization while observing the corrective GitHub run.
+Repair exact static numeric rule calls while observing the corrective GitHub run.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.2.3.11 preserves pinned Unicode rule names in Perl edge targets.
+SESSION-STARTUP-READING.14.4 preserves the first selected entry match in Perl root choice actions.
 
 ## Next Action
 
-SESSION-STARTUP-READING.14.4 owns root entry-match initialization. HOSTED-CI.2.2.10 owns the terminal hosted result for run `52314496351`.
+SESSION-STARTUP-READING.14.5 owns digit-only static calls on Rust, Dart, Julia and Lua. HOSTED-CI.2.2.10 owns the terminal hosted result for run `52314496351`.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.4 — The first selected Perl root choice match supplies entry text, captures and coordinates.
 - SESSION-STARTUP-READING.14.2.3.11 — Perl action, blind and bare edges accept pinned Unicode rule labels.
 - HOSTED-CI.2.2.9 — Recursive marker identity uses dynamic address calls on both tested Perl versions.
 - HOSTED-CI.2.2.8 — Hosted diagnostic carriers pass before the Perl staged-marker test failure.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.14.4 owns root entry-match initialization. HOSTED-CI.2.2
 - HOSTED-CI.2.2.4 — The hosted task-narrative repair passes. The selector archive replay failure has a reproduction.
 - SUPPORTING-SOURCE-READING.2.21 — Rust action values decode supported pairs and preserve written unknown escapes.
 - SESSION-STARTUP-READING.14.2.3.6 — Repeated AND preserves exact labels and each group result, including null.
-- SESSION-STARTUP-READING.14.2.3.5 — Native and standalone Perl preserve `_` without declaring a reserved variable.
 
 ## History
 

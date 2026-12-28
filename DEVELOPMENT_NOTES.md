@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-28 — Initialize entry registers after a root choice selects a match
+
+The Perl emitter uses the invocation's parent identity and initializes its
+entry registers from the first selected match. Definedness keeps empty captures
+and falsey text available to later actions. The existing source-location
+boundary writer records the selected end offset.
+Dot BUG-006 has a separate owner for exact digit-only static calls across
+Rust, Dart, Julia and Lua. The Perl pipe child handoff has its own task.
+
 ## 2026-12-28 — Share pinned rule-label validation across Perl edge forms
 
 The Perl validator and bootstrap use the same complete target token as

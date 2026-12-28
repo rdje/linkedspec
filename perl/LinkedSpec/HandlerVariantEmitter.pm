@@ -702,6 +702,18 @@ sub _build_lmatch_extraction {
     my $label = _quote_perl_string($args{label});
     my $handler_kind = _quote_perl_string($args{handler_kind});
     my $declaration = $args{reuse_preamble_locals} ? '' : 'my ';
+    # The first selected match supplies the entry registers of a root choice.
+    my $root_entry = $args{seed_root_entry} ? '
+   if (!defined($IMATCH) && LinkedSpec::RecognitionTransactionRuntime::is_root_invocation(
+          $__ls_recognition_invocation)) {
+    $IMATCH      = $LMATCH;
+    @IMATCH_LIST = @LMATCH_LIST;
+    %IMATCH_HASH = %LMATCH_HASH;
+    $IINDEX      = $LINDEX;
+    $IPOS        = LinkedSpec::SourceLocation::Runtime::capture_boundary_write_position(
+     $info, $STRING, $LSPOS, "root_choice_entry"
+    );
+   }' : '';
     return '
    ' . $declaration . '$LMATCH      = $$minfo{match};
    ' . $declaration . '@LMATCH_LIST = @{$$minfo{match_list} // []};
@@ -711,7 +723,7 @@ sub _build_lmatch_extraction {
    LinkedSpec::RecognitionTransactionRuntime::note_match(
     $descr, $STRING, ' . $label . ', ' . $handler_kind . ',
     $LSPOS - length($LMATCH // ""), $LSPOS
-   );';
+   );' . $root_entry;
 }
 
 # The leading preamble declaration block is emitted before I-code. Inspect only
@@ -946,6 +958,7 @@ sub _emit_default_handler {
         label => $label,
         handler_kind => $handler_kind,
         reuse_preamble_locals => $has_finalizer,
+        seed_root_entry => 1,
     );
     my $gap_candidate = $ir->{capture_gaps}
         ? 'LinkedSpec::InterMatchGapRuntime::install_candidate($descr, $STRING, $minfo, '
@@ -1593,6 +1606,7 @@ sub _emit_or_acode_handler {
         label => $label,
         handler_kind => $handler_kind,
         reuse_preamble_locals => 1,
+        seed_root_entry => scalar @{$ir->{acodes_ref} || []},
     );
     my $match_trace = _trace_branch_statement(
         enabled => $trace_enabled,
@@ -2231,6 +2245,7 @@ sub _emit_rep_acode_handler {
     );
     my $lmatch = _build_lmatch_extraction(
         label => $label, handler_kind => $handler_kind, reuse_preamble_locals => 1,
+        seed_root_entry => scalar @{$ir->{acodes_ref} || []},
     );
     my $loop_enter_trace = _trace_branch_statement(
         enabled => $trace_enabled,

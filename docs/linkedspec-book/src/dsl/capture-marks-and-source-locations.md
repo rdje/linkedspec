@@ -1891,6 +1891,21 @@ Use `match_*` when the action wants the local match currently being processed, n
 
 For a simple single-regex rule, the match that *entered* the rule and the rule's *local* match are the same span, so `entry_*` and `match_*` agree — use whichever reads best.
 
+In a root Perl choice action, the first selected match supplies the entry
+text, captures and coordinates. Later matches update the local values. This
+bounded repeated choice shows the difference on `éabc-q`.
+
+```text
+Top::OR{1,2}
+ /[a-z]+/ -> Top[0] {
+   return([entry_text(), match_text(), entry_start_pos(), entry_end_pos(), cursor_pos()])
+ }
+```
+
+The result is `[["abc","abc",1,4,4],["abc","q",1,4,6]]`. The first entry span
+remains `[1,4)` while the second action reads `q` as its local match. An `I`
+block before the root's first selection has no entry text.
+
 They **diverge** when a rule's action runs against a local match that is not the match that dispatched into it. Consider a top dispatcher that enters a seeking child through the first slot (`name`) and returns from a later local slot (`Alpha`):
 
 ```text
