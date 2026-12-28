@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-28 — Accept pinned Unicode Perl edge targets
+
+SESSION-STARTUP-READING.14.2.3.11 extends pinned Unicode rule-label admission
+to Perl explicit action, explicit blind and bare edges. Indexed and grouped
+action targets preserve the written label and their selector.
+
 ## 2026-12-28 — Preserve the staged-marker test on Perl 5.44
 
 HOSTED-CI.2.2.9 keeps the modeled recursive marker address lookup effective

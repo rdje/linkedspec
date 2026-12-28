@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-28 — Share pinned rule-label validation across Perl edge forms
+
+The Perl validator and bootstrap use the same complete target token as
+declarations. Pinned membership rejects invalid non-ASCII candidates before
+lowering. Explicit and bare action blocks share target-list parsing, and
+selector and fluent method parsing use their own syntax. Empty action edges
+call the exact child key through the common renderer with the existing
+entry-only flag. The original Dot BUG-004 inputs now pass through the normal
+Perl compiler.
+
 ## 2026-12-28 — Exercise recursive marker identity through dynamic calls
 
 The four recursive identity reads use dynamic `refaddr` dispatch.

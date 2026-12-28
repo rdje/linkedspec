@@ -16,6 +16,8 @@ use LinkedSpec::OwnerDispatch ();
 use LinkedSpec::PerlRuleLabel ();
 
 my $rule_label_token = LinkedSpec::PerlRuleLabel::rule_label_token_pattern();
+my $bare_selector = qr/(?:\s*\[\s*[^\]\s]+\s*\])?/;
+my $bare_target_group = qr/$rule_label_token$bare_selector(?:\s*\|\s*$rule_label_token$bare_selector)+/;
 
 # Each full-source syntax attempt owns its diagnostics. A rejected lexical
 # alternative must not notify callers or write misleading trace errors.
@@ -1316,8 +1318,10 @@ sub _looks_like_supported_rule_paragraph_member_line {
  my ($line, $at_member_start) = @_;
  return 0 unless defined $line;
  # Attached indexed bare edges may begin a body line or the header's first member.
- return 1 if $at_member_start && $line =~ /^\s*\w+\s*\[\s*[^\]\s]+\s*\]\s*[.{]/o;
- return 1 if $at_member_start && $line =~ /^\s*\w+(?:\s*\[\s*[^\]\s]+\s*\])?[ \t]*#/o;
+ if ($at_member_start && ($line =~ /^\s*($rule_label_token)\s*\[\s*[^\]\s]+\s*\]\s*[.{]/o
+      || $line =~ /^\s*($rule_label_token)$bare_selector[ \t]*#/o)) {
+  return LinkedSpec::PerlRuleLabel::is_rule_label($1);
+ }
  while (1) {
   return 1 if $line =~ /^\s*$/o;
   return 1 if $line =~ /^\s*#/o;
@@ -1337,10 +1341,11 @@ sub _looks_like_supported_rule_paragraph_member_line {
  return 1 if $line =~ /^\s*\.\s*\w/o;
  return 1 if $line =~ /^\s*\{/o;
  return 1 if $line =~ /^\s*\w+\s*\(/o;
- return 1 if $line =~ /^\s*\w+\s*\{/o;
- return 1 if $line =~ /^\s*\w+\s*\./o;
- return 1 if $line =~ /^\s*\w+(?:\s*\[\s*[^\]\s]+\s*\])?\s*$/o;
- return 1 if $line =~ /^\s*\w+(?:\s*\[\s*[^\]\s]+\s*\])?(?:\s*\|\s*\w+(?:\s*\[\s*[^\]\s]+\s*\])?)+(?:\s*\{|\s*$)/o;
+ if ($line =~ /^\s*($rule_label_token)\s*[.{]/o
+     || $line =~ /^\s*($rule_label_token)$bare_selector\s*$/o) {
+  return LinkedSpec::PerlRuleLabel::is_rule_label($1);
+ }
+ return defined _bare_group_labels($1) if $line =~ /^\s*($bare_target_group)(?:\s*\{|\s*$)/o;
  return 0;
 }
 
@@ -1434,10 +1439,15 @@ sub _report_unsupported_lifecycle_block_remainder {
 sub _bare_group_targets_without_block {
  my ($line) = @_;
  return undef unless defined $line;
- return undef unless $line =~ /^\s*(\w+(?:\s*\[\s*[^\]\s]+\s*\])?(?:\s*\|\s*\w+(?:\s*\[\s*[^\]\s]+\s*\])?)+)\s*$/o;
- my $targets_text = $1;
- my @targets = $targets_text =~ /(\w+)\s*(?:\[\s*[^\]\s]+\s*\])?/go;
- return @targets > 1 ? \@targets : undef
+ return undef unless $line =~ /^\s*($bare_target_group)\s*$/o;
+ return _bare_group_labels($1);
+}
+
+sub _bare_group_labels {
+ my ($targets_text) = @_;
+ my @targets = $targets_text =~ /($rule_label_token)$bare_selector/go;
+ return undef if grep { !LinkedSpec::PerlRuleLabel::is_rule_label($_) } @targets;
+ return \@targets;
 }
 
 sub _report_bare_group_without_block {
@@ -1671,10 +1681,9 @@ sub _scan_rule_edges_in_fragment {
     my ($target_cursor) = @_;
 
     ++$target_cursor while $target_cursor < $len && substr($fragment, $target_cursor, 1) =~ /\s/;
-    my $label_start = $target_cursor;
-    ++$target_cursor while $target_cursor < $len && substr($fragment, $target_cursor, 1) =~ /\w/;
+    my ($label) = substr($fragment, $target_cursor) =~ /\A($rule_label_token)/o;
 
-    if ($target_cursor == $label_start) {
+    unless (defined $label) {
      return {
       error => {
        kind   => $kind,
@@ -1682,8 +1691,17 @@ sub _scan_rule_edges_in_fragment {
       },
      };
     }
+    unless (LinkedSpec::PerlRuleLabel::is_rule_label($label)) {
+     return {
+      error => {
+       kind => $kind,
+       reason => 'malformed_target_suffix',
+       label => $label,
+      },
+     };
+    }
 
-    my $label = substr($fragment, $label_start, $target_cursor - $label_start);
+    $target_cursor += length($label);
     my $suffix_cursor = $target_cursor;
     ++$target_cursor while $target_cursor < $len && substr($fragment, $target_cursor, 1) =~ /\s/;
 
@@ -2063,7 +2081,7 @@ sub _report_edge_target_syntax_error {
    $spec_content,
    $position,
    "Malformed blind-call target syntax",
-   "Use '=> RuleName' or '=> RuleName { ... }'; blind-call target names use word characters only and cannot have glued punctuation suffixes",
+   "Use '=> RuleName' or '=> RuleName { ... }'. Blind-call targets must use Unicode 17 XID_Continue characters.",
    $option,
    summary => 'Malformed blind-call target syntax',
    rule_label => $rule_label,
@@ -2087,7 +2105,7 @@ sub _report_edge_target_syntax_error {
   $spec_content,
   $position,
   "Malformed action-edge target syntax",
-   "Use '-> RuleName', '-> RuleName[idx]', '-> RuleA | RuleB { ... }', '-> RuleName { ... }', or a supported fluent suffix like '-> RuleName.method'; action-edge target names use word characters only",
+   "Use '-> RuleName', '-> RuleName[idx]', '-> RuleA | RuleB { ... }', '-> RuleName { ... }', or '-> RuleName.method'. Action targets must use Unicode 17 XID_Continue characters.",
   $option,
   summary => 'Malformed action-edge target syntax',
   rule_label => $rule_label,

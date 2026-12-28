@@ -281,10 +281,12 @@ sub _parse_action_edge_targets {
 
  my @targets;
  pos($trimmed) = 0;
- while ($trimmed =~ /\G\s*(\w+)\s*(?:\[\s*([^\]\s]+)\s*\]\s*)?\s*(?:\||\z)/gc) {
-  my $selector = _selector_fields($2);
+ while ($trimmed =~ /\G\s*($rule_label_token)\s*(?:\[\s*([^\]\s]+)\s*\]\s*)?\s*(?:\||\z)/gc) {
+  my ($label, $authored_selector) = ($1, $2);
+  return undef unless LinkedSpec::PerlRuleLabel::is_rule_label($label);
+  my $selector = _selector_fields($authored_selector);
   push @targets, {
-   label => $1,
+   label => $label,
    %$selector,
   };
  }
@@ -777,7 +779,7 @@ sub _build_action_code_block_rule {
  return {
   id => 'ACTION_CODE_BLOCK',
   tags => { start_token => 1 },
-  re=> [qr/->\s*(?<TARGETS>(?:\w+\s*(?:\[\s*[^\]\s]+\s*\]\s*)?)(?:\s*\|\s*\w+\s*(?:\[\s*[^\]\s]+\s*\]\s*)?)*)\s*\{/o, qr/\}/o],
+  re=> [qr/->\s*(?<TARGETS>(?:$rule_label_token\s*(?:\[\s*[^\]\s]+\s*\]\s*)?)(?:\s*\|\s*$rule_label_token\s*(?:\[\s*[^\]\s]+\s*\]\s*)?)*)\s*\{/o, qr/\}/o],
   handler=> sub {
    my ($info, $rule_descriptors, $string, $dispatch_state) = @_;
 
@@ -815,12 +817,14 @@ sub _build_method_empty_action_code_block_rule {
  return {
   id => 'METHOD_EMPTY_ACTION_CODE_BLOCK',
   tags => { start_token => 1 },
-  re=> [qr/->\s*(?<ENTRY_LABEL>\w+)\s*(?:\[\s*(?<SELECTOR>[^\]\s]+)\s*\]\s*)?(?<CHAIN>\s*\.\s*\w+)/o],
+  re=> [qr/->\s*(?<ENTRY_LABEL>$rule_label_token)\s*(?:\[\s*(?<SELECTOR>[^\]\s]+)\s*\]\s*)?(?<CHAIN>\s*\.\s*\w+)/o],
   handler=> sub {
    my ($info, undef, $string) = @_;
+   my $entry_label = $$info{match_hash}{ENTRY_LABEL};
+   return undef unless LinkedSpec::PerlRuleLabel::is_rule_label($entry_label);
    return undef unless _capture_method_call_chain($info, $string, 0);
    my $line = _line_number_for_match($string, $info);
-   my ($entry_label, $authored_selector, $chain, $block) = @{$$info{match_hash}}{qw/ENTRY_LABEL SELECTOR CHAIN BLOCK/};
+   my ($authored_selector, $chain, $block) = @{$$info{match_hash}}{qw/SELECTOR CHAIN BLOCK/};
    my $selector = _selector_fields($authored_selector);
    my $code = _render_method_call_chain($entry_label, $chain, $block);
    return undef unless defined $code;
@@ -862,11 +866,12 @@ sub _build_empty_action_code_block_rule {
  return {
   id => 'EMPTY_ACTION_CODE_BLOCK',
   tags => { start_token => 1 },
-  re=> [qr/->\s*\w+(?:\s*\[\s*[^\]\s]+\s*\])?/o],
+  re=> [qr/->\s*(?<ENTRY_LABEL>$rule_label_token)(?:\s*\[\s*(?<SELECTOR>[^\]\s]+)\s*\])?/o],
   handler=> sub {
    my ($info, undef, $string) = @_;
 
-   my ($entry_label, $authored_selector) = $$info{match} =~ /->\s*(\w+)(?:\s*\[\s*([^\]\s]+)\s*\])?/o;
+   my ($entry_label, $authored_selector) = @{$$info{match_hash}}{qw/ENTRY_LABEL SELECTOR/};
+   return undef unless LinkedSpec::PerlRuleLabel::is_rule_label($entry_label);
    my $selector = _selector_fields($authored_selector);
    return ['ACODE', {
     relabel => $entry_label,
@@ -983,12 +988,13 @@ sub _build_blind_call_code_block_rule {
  return {
   id => 'BLIND_CALL_CODE_BLOCK',
   tags => { start_token => 1 },
-  re=> [qr/=>\s*\w+\s*\{/o, qr/\}/o],
+  re=> [qr/=>\s*(?<CALL>$rule_label_token)\s*\{/o, qr/\}/o],
   handler=> sub {
    my ($info, $rule_descriptors, $string, $dispatch_state) = @_;
 
    my $ipos = pos($$string);
-   my ($call) = $$info{match} =~ /(\w+)/o;
+   my $call = $$info{match_hash}{CALL};
+   return undef unless LinkedSpec::PerlRuleLabel::is_rule_label($call);
 
    while (1) {
     my $minfo = _next_rule_brace_token($string, $dispatch_state);
@@ -1020,12 +1026,14 @@ sub _build_method_empty_blind_code_block_rule {
  return {
   id => 'METHOD_EMPTY_BLIND_CODE_BLOCK',
   tags => { start_token => 1 },
-  re=> [qr/=>\s*(?<CALL>\w+)(?<CHAIN>\s*\.\s*\w+)/o],
+  re=> [qr/=>\s*(?<CALL>$rule_label_token)(?<CHAIN>\s*\.\s*\w+)/o],
   handler=> sub {
    my ($info, undef, $string, $dispatch_state) = @_;
+   my $call = $$info{match_hash}{CALL};
+   return undef unless LinkedSpec::PerlRuleLabel::is_rule_label($call);
    return undef unless _capture_method_call_chain($info, $string, 0);
    my $line = _line_number_for_match($string, $info);
-   my ($call, $chain, $block) = @{$$info{match_hash}}{qw/CALL CHAIN BLOCK/};
+   my ($chain, $block) = @{$$info{match_hash}}{qw/CHAIN BLOCK/};
    my $code = _render_method_call_chain($dispatch_state->{current_rule_label}, $chain, $block);
    return undef unless defined $code;
    my $calls = _parse_method_call_chain($chain);
@@ -1076,11 +1084,12 @@ sub _build_empty_blind_code_block_rule {
  return {
   id => 'EMPTY_BLIND_CODE_BLOCK',
   tags => { start_token => 1 },
-  re=> [qr/=>\s*\w+/o],
+  re=> [qr/=>\s*(?<CALL>$rule_label_token)/o],
   handler=> sub {
    my ($info, undef, undef, $dispatch_state) = @_;
 
-   my ($call) = $$info{match} =~ /(\w+)/o;
+   my $call = $$info{match_hash}{CALL};
+   return undef unless LinkedSpec::PerlRuleLabel::is_rule_label($call);
    return ['BCODE', {
     call => $call,
     code => "\$$dispatch_state->{current_rule_label} = call($call)",
@@ -1138,26 +1147,18 @@ sub _build_empty_non_action_code_block_rule {
 
 sub _bare_edge_targets_from_text {
  my ($targets_text) = @_;
- my $trimmed = _trim_bootstrap_value($targets_text);
- return undef unless defined($trimmed) && length($trimmed);
- my @targets;
- pos($trimmed) = 0;
- while ($trimmed =~ /\G\s*(\w+)\s*(?:\[\s*([^\]\s]+)\s*\]\s*)?\s*(?:\||\z)/gc) {
-  my $selector = _selector_fields($2);
-  push @targets, {
-   label => $1,
-   index => $selector->{selector_kind} eq 'unindexed' ? undef : $selector->{reidx},
-   selector_kind => $selector->{selector_kind},
-   authored_selector => $selector->{authored_selector},
-  };
- }
- return undef unless @targets;
- return undef unless defined(pos($trimmed)) && pos($trimmed) == length($trimmed);
- return \@targets
+ my $targets = _parse_action_edge_targets($targets_text);
+ return undef unless defined $targets;
+ return [map { +{
+  label => $_->{label},
+  index => $_->{selector_kind} eq 'unindexed' ? undef : $_->{reidx},
+  selector_kind => $_->{selector_kind},
+  authored_selector => $_->{authored_selector},
+ } } @$targets];
 }
 
 sub _build_bare_edge_block_rule {
- my $member_re = qr/[ \t]*(?<TARGETS>\w+[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?(?:[ \t]*\|[ \t]*\w+[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?)*)[ \t]*\{/o;
+ my $member_re = qr/[ \t]*(?<TARGETS>$rule_label_token[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?(?:[ \t]*\|[ \t]*$rule_label_token[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?)*)[ \t]*\{/o;
  return {
   id => 'BARE_EDGE_BLOCK',
   tags => { start_token => 1 },
@@ -1197,7 +1198,7 @@ sub _build_bare_edge_block_rule {
 }
 
 sub _build_bare_edge_fluent_rule {
- my $member_re = qr/[ \t]*(?<TARGET>\w+)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?(?<CHAIN>\s*\.\s*\w+)/o;
+ my $member_re = qr/[ \t]*(?<TARGET>$rule_label_token)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?(?<CHAIN>\s*\.\s*\w+)/o;
  return {
   id => 'BARE_EDGE_FLUENT',
   tags => { start_token => 1 },
@@ -1205,8 +1206,10 @@ sub _build_bare_edge_fluent_rule {
   header_bare_re => $member_re,
   handler => sub {
    my ($info, undef, $string, $dispatch_state) = @_;
+   my $target = $$info{match_hash}{TARGET};
+   return undef unless LinkedSpec::PerlRuleLabel::is_rule_label($target);
    return undef unless _capture_method_call_chain($info, $string, 1);
-   my ($target, $authored_selector, $chain, $block) = @{$$info{match_hash}}{qw/TARGET SELECTOR CHAIN BLOCK/};
+   my ($authored_selector, $chain, $block) = @{$$info{match_hash}}{qw/SELECTOR CHAIN BLOCK/};
    my $selector = _selector_fields($authored_selector);
    my $action_code = _render_method_call_chain($target, $chain, $block);
    my $blind_tail = _render_method_call_chain($dispatch_state->{current_rule_label}, $chain, $block);
@@ -1231,7 +1234,7 @@ sub _build_bare_edge_fluent_rule {
 }
 
 sub _build_bare_edge_plain_rule {
- my $member_re = qr/[ \t]*(?<TARGET>\w+)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?[ \t]*$BARE_MEMBER_END_RE/o;
+ my $member_re = qr/[ \t]*(?<TARGET>$rule_label_token)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?[ \t]*$BARE_MEMBER_END_RE/o;
  return {
   id => 'BARE_EDGE_PLAIN',
   tags => { start_token => 1 },
@@ -1240,6 +1243,7 @@ sub _build_bare_edge_plain_rule {
   handler => sub {
    my ($info, undef, $string, $dispatch_state) = @_;
    my ($target, $authored_selector) = @{$$info{match_hash}}{qw/TARGET SELECTOR/};
+   return undef unless LinkedSpec::PerlRuleLabel::is_rule_label($target);
    my $selector = _selector_fields($authored_selector);
    return ['BARE_EDGE', {
     targets => [{

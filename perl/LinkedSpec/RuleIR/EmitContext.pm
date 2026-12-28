@@ -1682,7 +1682,7 @@ sub _rewrite_acode_entries {
   _accumulate_action_rewrite_diagnostics($rewrite_diag_acc, $diag);
   if ($acode_entry->{entry_only_call}) {
    my $target = $acode_entry->{relabel};
-   $rewritten_acode = '&{$$descr{spec}{'.$target.'}{handler}}($descr, $STRING, $minfo, 1)';
+   $rewritten_acode = LinkedSpec::PerlRuleLabel::handler_call_source($target, 1);
    $rewritten_acode = '$retv = ' . $rewritten_acode if $preserve_entry_result;
   }
   if (($acode_entry->{reidx} // 0) > 0) {

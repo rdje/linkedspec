@@ -193,6 +193,23 @@ The command returns `["called"]`. Assignments, result indexing and array
 operations also use the exact callee label. A string such as
 `"call(Mid·Dot)"` is ordinary text.
 
+Declarative edges use the same labels. In this UTF-8 grammar, `=> Mid·Dot`
+calls the child and `-> Mid·Dot[0]` selects its first regex slot.
+
+```text
+Top::AND
+ => Mid·Dot
+
+Mid·Dot:AND
+ /x/ -> Mid·Dot[0] { return("called") }
+```
+
+Save this grammar as `edges.spec` and run `bin/linkedspec --spec-file edges.spec --input x`.
+The result is `["called"]`. A bare `Mid·Dot` member in this AND rule has the
+same blind-call ownership. Named slots and grouped action targets also retain
+the exact written label. Perl compares the exact Unicode scalar sequence, so
+case and normalization differences distinguish labels.
+
 ## Parse complete s-expression documents
 
 Load `specs/SExprDocumentV1.spec` from your pinned checkout when every character

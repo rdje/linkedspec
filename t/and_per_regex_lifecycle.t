@@ -687,6 +687,94 @@ PERL
  }
 };
 
+subtest 'declarative edges retain pinned Unicode rule labels' => sub {
+ my $middle = "Mid\x{00B7}Dot";
+ my $supplementary = "\x{1E6C0}New";
+ my $choice_rules = "$middle: slot=/x/\n$supplementary: /y/\n";
+ my $blind_rule = "$middle:AND\n /x/ -> ${middle}[0] { return(\"child\") }\n";
+ my $bare_rule = "$supplementary:AND\n /x/ -> ${supplementary}[0] { return(\"child\") }\n";
+ my $entry_rule = "$middle: /x/\n I { return(entry_text()) }\n";
+
+ for my $case (
+  ['grouped explicit action',
+   "Top::|\n -> ${middle}[slot] | ${supplementary}[0] { return(match_text()) }\n$choice_rules",
+   [[$middle, 'action', 'explicit', 0], [$supplementary, 'action', 'explicit', 0]],
+   ['Top', $middle, $supplementary], [['x', 'x'], ['y', 'y']]],
+  ['grouped bare action',
+   "Top::|\n ${middle}[slot] | ${supplementary}[0] { return(match_text()) }\n$choice_rules",
+   [[$middle, 'action', 'bare', 0], [$supplementary, 'action', 'bare', 0]],
+   ['Top', $middle, $supplementary], [['x', 'x'], ['y', 'y']]],
+  ['explicit blind block',
+   "Top::AND\n => $middle { return(\"blind\") }\n$blind_rule",
+   [[$middle, 'blind', 'explicit', undef]], ['Top', $middle], [['x', 'blind']]],
+  ['bare blind on the header',
+   "Top::AND $supplementary # first member\n$bare_rule",
+   [[$supplementary, 'blind', 'bare', undef]],
+   ['Top', $supplementary], [['x', ['child']]]],
+  ['explicit implicit-call action',
+   "Top::|\n -> ${middle}[0]\n$entry_rule",
+   [[$middle, 'action', 'explicit', 0]], ['Top', $middle], [['x', undef]]],
+  ['bare implicit-call action',
+   "Top::|\n ${middle}[0]\n$entry_rule",
+   [[$middle, 'action', 'bare', 0]], ['Top', $middle], [['x', undef]]],
+ ) {
+  my ($name, $source, $expected_edges, $labels, $trials) = @$case;
+  my %context;
+  my $descriptor = LinkedSpec::Get(\$source,
+   return_descriptor => 1, runtime_ctx_ref => \%context, trace_level => -1);
+  if (ok(ref($descriptor) eq 'HASH', "$name compiles a descriptor")) {
+   my $meta = $descriptor->{spec}{Top}{meta};
+   is_deeply([map { [@{$_}{qw/target ownership source_form regex_index/}] } @{$meta->{resolved_edges}}],
+    $expected_edges, "$name preserves target, ownership and slot");
+   if (@$expected_edges > 1) {
+    is_deeply([map { [@{$_}{qw/target_rule selector_kind authored_selector/}] } @{$meta->{resolved_slot_edges}}],
+     [[$middle, 'named', 'slot'], [$supplementary, 'numeric', 0]], "$name preserves authored selectors");
+   }
+  } else {
+   diag explain $context{last_error};
+  }
+
+  my $parser = LinkedSpec::Get(\$source, trace_level => -1);
+  if (ok(ref($parser) eq 'CODE', "$name compiles a parser")) {
+   for my $trial (@$trials) {
+    my ($input, $expected) = @$trial;
+    is_deeply($parser->(\$input), $expected, "$name native value for $input");
+    is(pos($input), 1, "$name native cursor for $input");
+   }
+  }
+
+  my $emitted = eval { LinkedSpec::emit_generated_source(\$source, trace_level => -1) };
+  next unless ok(defined($emitted) && length($emitted), "$name emits standalone source");
+  my $program = "package FreshUnicodeEdges;\n" . $emitted . "\npackage main;\n" . <<'PERL';
+use JSON::PP ();
+my @labels = map { $_->{label} } @{FreshUnicodeEdges::LinkedSpecGeneratedMetadata()->{entry_rules}};
+my @results = map {
+ my $input = $_;
+ [FreshUnicodeEdges::Execute(\$input), pos($input)]
+} @ARGV;
+print JSON::PP->new->ascii->encode([\@labels, \@results]);
+PERL
+  utf8::encode($program);
+  my ($status, $out, $err) = run_child($program, $^X, '-I'.$Bin.'/../perl', '-', map { $_->[0] } @$trials);
+  is($status, 0, "$name runs in a fresh Perl process") or diag $err;
+  is($err, '', "$name fresh process has no diagnostics");
+  is_deeply(eval { JSON::PP->new->decode($out) }, [$labels, [map { [$_->[1], 1] } @$trials]],
+   "$name fresh labels, values and cursors");
+ }
+
+ for my $invalid ("Bad\x{20DD}Tail", "Bad\x{1F600}Tail") {
+  for my $edge ("-> ${invalid}[0] { return(0) }", "=> $invalid", "$invalid", "$middle | $invalid { return(0) }") {
+   my $source = "Top::AND\n $edge\n$middle: /x/\nBadTail: /x/\n";
+   my %context;
+   my $name = JSON::PP->new->ascii->allow_nonref->encode($edge);
+   my $descriptor = LinkedSpec::Get(\$source,
+    return_descriptor => 1, runtime_ctx_ref => \%context, trace_level => -1);
+   ok(!defined($descriptor), "$name rejects the whole invalid target");
+   is($context{last_error}{stage}, 'validate_dsl_syntax', "$name rejects before lowering");
+  }
+ }
+};
+
 subtest 'normal file CLI preserves collections and policy rejection' => sub {
  my $scratch="$Bin/../.linkedspec-data/scratch";make_path($scratch);
  my $fixtures=tempdir('and-per-regex-XXXXXX',DIR=>$scratch,CLEANUP=>1);

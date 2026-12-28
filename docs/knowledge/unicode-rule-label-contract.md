@@ -32,6 +32,7 @@ answers:
   - "how does a Perl blind edge or call helper resolve 010 as an exact child rule name"
   - "how do Perl headers preserve middle dots and supplementary Unicode rule labels"
   - "how does Perl lower a symbolic call to a pinned Unicode rule label"
+  - "how does Perl validate pinned Unicode explicit and bare edge targets"
 date: 2026-09-08
 status: current
 tags: [grammar, unicode, rule-labels, rust, dart, julia, lua, generated-data, validation, portability]
@@ -48,6 +49,20 @@ Identity is the exact decoded scalar sequence and remains case-sensitive and nor
 does no normalization, case mapping, or folding. Precomposed `Töp`, decomposed `To\u{0308}p`, and lowercase `töp`
 are valid but distinct declarations, references, selectors, compiled keys, descriptor entries, generated-plan
 labels, diagnostics, and trace identities. Strict UTF-8 decoding remains the boundary before scanning.
+
+## Perl declarative edge targets
+
+`SESSION-STARTUP-READING.14.2.3.11` routes explicit action, explicit blind and
+bare targets through `LinkedSpec::PerlRuleLabel`. The lexical search retains
+each complete candidate and the pinned predicate decides membership. The
+bootstrap shares grouped-target parsing for explicit and bare action blocks.
+Selectors keep their own fields, and a bare member's ownership still follows
+its rule family. Empty action edges use the exact handler-key renderer and
+retain the entry-only call flag. Method names, mark names and function
+identifiers each use their grammar-specific scanners.
+`t/and_per_regex_lifecycle.t` exercises these paths through native descriptors
+and fresh generated Perl. Dot BUG-004's minimized native cases distinguish
+this repair from the earlier header and symbolic-call fixes.
 
 ## Perl generated-source boundaries
 

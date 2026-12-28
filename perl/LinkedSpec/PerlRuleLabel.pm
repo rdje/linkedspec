@@ -30,15 +30,16 @@ sub source_key {
 }
 
 sub handler_call_source {
- my ($label) = @_;
+ my ($label, $entry_only) = @_;
  my $key = source_key($label);
- return '&{$$descr{spec}{'.$key.'}{handler}}($descr, $STRING, $minfo)' if $key eq $label;
+ my $arguments = '$descr, $STRING, $minfo' . ($entry_only ? ', 1' : '');
+ return '&{$$descr{spec}{'.$key.'}{handler}}('.$arguments.')' if $key eq $label;
 
  # Quoted keys work in both descriptor layouts. Generated source stores a
  # coderef directly, while the native descriptor stores a rule record.
  return 'do { my $__ls_rule_entry = $$descr{spec}{'.$key.'}; '
   .'(ref($__ls_rule_entry) eq "CODE" ? $__ls_rule_entry : $__ls_rule_entry->{handler})'
-  .'->($descr, $STRING, $minfo) }';
+  .'->('.$arguments.') }';
 }
 
 sub storage_name {

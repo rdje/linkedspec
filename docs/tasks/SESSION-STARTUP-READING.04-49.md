@@ -516,11 +516,29 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — The mdBook shows the UTF-8 call example, and `.14.2.3.11` owns declarative edge targets.
 
 - ID: `SESSION-STARTUP-READING.14.2.3.11`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f`.
   Goal: Admit pinned Unicode names at Perl explicit action, explicit blind and bare edge targets.
   Dependencies: `.14.2.3.10` covers the compiler-owned blind `call(...)` bridge.
   Issue: After `.14.2.3.9`, `LinkedSpec::Get` still rejects `Mid·Dot` and a U+1E6C0-leading label in the three edge routes at `validate_dsl_syntax`. The corresponding ASCII routes return the expected child values with cursor 1.
   Acceptance: Preserve the complete pinned target through validation, bootstrap, descriptor edges and native and standalone execution. Cover selector, grouping and placement controls without broadening the neighboring identifier grammar.
+  Intake: Dot BUG-004 reproduces the header and three edge failures at published `e9151ecae08afa3e303ccbf24f07b83904822a36`. A fresh macOS Perl replay from that Git revision matches its archived results. At activation the local compiler accepted the `a·b` header and rejected the three edge fixtures. The entry-text defect from the same audit belongs to `.14.4`.
+  Attribution: The paragraph and edge validators used the host word class, and the bootstrap repeated that class for edge targets. After source admission, public execution of an empty explicit or bare action failed at `rule_handler_compile`. The generated child call in `_rewrite_acode_entries` embedded the raw `Mid·Dot` key. The common key renderer accepts the entry-only call flag and selects the exact native or standalone handler.
+  Verification tier: `focused`
+  Focused checks: `bash tools/project_data_run.sh env PERL5LIB= prove -v -Iperl t/and_per_regex_lifecycle.t t/rule_local_cursor_perl_contract.t`; exact Dot BUG-004 native replay and four previously blocked source admissions; native and fresh empty-edge probes; neutral Unicode contract; UTF-8 CLI examples and mdBook rendering.
+  Canonical trigger: Next clean push.
+  Claim verification: none: Exact label identity, selectors, values, cursors and rejection stage.
+  Verification: Both selected suites passed all 318 top-level tests. The original BUG-004 native replay passed all eight cases. The three broad target-list fixtures compiled with exact ordered targets and the `fn·name` fixture compiled and ran through the file CLI. The Unicode source authority and rendered CLI example passed.
+  Commit: `SESSION-STARTUP-READING.14.2.3.11: admit pinned Unicode labels on Perl edges`.
+
+  Acceptance Checklist (.14.2.3.11):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` rejects the minimized pre-repair explicit action, blind and bare inputs and accepts their ASCII controls.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The validator and bootstrap use the host word class for targets. With source admission fixed, the emitted empty action still embeds an unquoted child key.
+  - [x] **FIX** — Reuse complete pinned candidates and membership, share parsing of grouped targets, and use the exact handler-key renderer for entry-only calls.
+  - [x] **ADDRESSED (verified)** — Descriptors and fresh generated modules preserve grouped and indexed targets, label metadata, payloads and cursors. The normal UTF-8 file example returns its documented value.
+  - [x] **NO REGRESSION** — ASCII controls, the entry-only null result, ownership and selector diagnostics, and rejection of U+20DD and U+1F600 pass.
+  - [x] **LOCKSTEP** — The mdBook shows declarative edges and the Knowledge Map records the token, membership and renderer boundaries.
 
 - ID: `SESSION-STARTUP-READING.14.3`
   Status: `done`
@@ -542,6 +560,13 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — The package-seed cases pass across successive calls, and native and freshly loaded Perl preserve the collected values and consumed input.
   - [x] **NO REGRESSION** — Lifecycle, repetition, recognition effects and generated-source suites pass.
   - [x] **LOCKSTEP** — The mdBook describes invocation-local result storage and the fact card retains the original reproduction and remaining literal-rewrite scope.
+
+- ID: `SESSION-STARTUP-READING.14.4`
+  Status: `pending`
+  Goal: Preserve the first selected entry match in Perl root explicit-choice actions.
+  Issue: Dot BUG-005 reproduces in public `LinkedSpec::Get` and freshly emitted Perl at `e9151ecae08afa3e303ccbf24f07b83904822a36` and current `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f`. A root pipe with `/[a-z]+/ -> Top[0] { return([entry_text(),match_text(),cursor_pos()]) }` returns `[null,"abc",3]` on `abc`. The documented result is `["abc","abc",3]`.
+  Evidence: The native and freshly emitted probes match Dot's focused inputs. Self and external targets lose the first entry text in single and repeated choice. The emitted preamble loads `$IMATCH` from incoming info, while the successful local selection fills `$LMATCH`. Literal function and no-match controls return their expected values.
+  Acceptance: Initialize the root invocation's entry registers on its first successful selection. Preserve later local matches, incoming child entries, participating empty captures and the no-match outcome. Exercise selected slot, captures and text/span coordinates with self and external targets, Unicode offsets, repeated hits, literal and entry-derived function arguments, and native and independently loaded emitted execution.
 
 - ID: `SESSION-STARTUP-READING.15`
   Status: `pending`
