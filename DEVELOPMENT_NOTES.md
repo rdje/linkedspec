@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-28 — Resolve exact Unicode rule names in Perl action calls
+
+The method-value path and compatibility contracts use pinned rule-label
+membership when lowering a static callee. The exact rule key reaches the
+handler in either descriptor layout. Historical objective replay checks
+the current compatibility source and restores its committed preimage.
+
 ## 2026-12-28 — Use pinned Unicode membership during Perl header admission
 
 Validation and bootstrap share the complete header token. The pinned

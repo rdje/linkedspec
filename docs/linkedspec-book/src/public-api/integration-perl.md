@@ -175,6 +175,24 @@ The command returns `["selected"]`. The selector preserves the exact middle
 dot in `Mid·Dot`. Standalone generated Perl modules preserve the same rule
 name in their metadata and entry selection.
 
+The same rule names work as bare operands of `call(...)` in Perl actions.
+For example, save this grammar as UTF-8 in `calls.spec`.
+
+```text
+Top:: I { return(call(Mid·Dot)) }
+
+Mid·Dot:AND
+ /x/ { return("called") }
+```
+
+```sh
+bin/linkedspec --spec-file calls.spec --input x
+```
+
+The command returns `["called"]`. Assignments, result indexing and array
+operations also use the exact callee label. A string such as
+`"call(Mid·Dot)"` is ordinary text.
+
 ## Parse complete s-expression documents
 
 Load `specs/SExprDocumentV1.spec` from your pinned checkout when every character

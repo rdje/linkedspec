@@ -7,11 +7,11 @@ use LinkedSpec::UnicodeXIDContinue ();
 
 # Keep ASCII token boundaries. The pinned classifier decides membership for
 # the non-ASCII candidates admitted by this lexical search.
-sub header_token_pattern {
+sub rule_label_token_pattern {
  return qr/(?:[A-Za-z0-9_]|[^\x00-\x7F\s])+/;
 }
 
-sub is_header_label {
+sub is_rule_label {
  my ($label) = @_;
  return 0 unless defined($label) && !ref($label);
  return $label =~ /\A[A-Za-z0-9_]+\z/

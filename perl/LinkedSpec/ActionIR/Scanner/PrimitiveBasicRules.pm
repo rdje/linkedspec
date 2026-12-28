@@ -10,6 +10,9 @@ BEGIN {
  unshift @INC, $perl_root unless grep { defined($_) && $_ eq $perl_root } @INC;
 }
 use LinkedSpec::ActionIR::ScannerCore ();
+use LinkedSpec::PerlRuleLabel ();
+
+my $rule_label_token = LinkedSpec::PerlRuleLabel::rule_label_token_pattern();
 
 sub try_scan_contract_ir_events {
  my ($id, $code) = @_;
@@ -54,7 +57,8 @@ sub _scan_contract_zero_arg_gap_helper {
 sub _scan_contract_assign_call_my {
  my ($code) = @_;
  my @events;
-while ($code =~ /\bmy\s+(?<target>\$\w+)\s*=\s*call\s*\(\s*(?<callee>\w+)\s*\)/g) {
+while ($code =~ /\bmy\s+(?<target>\$\w+)\s*=\s*call\s*\(\s*(?<callee>$rule_label_token)\s*\)/g) {
+ next unless LinkedSpec::PerlRuleLabel::is_rule_label($+{callee});
  my ($source_start, $source_end) = ($-[0], $+[0]);
  push @events, LinkedSpec::ActionIR::ScannerCore::_record_scanned_source_event(
   {raw => $&, args => {target => $+{target}, callee => $+{callee}, scope => 'my'}},
@@ -66,7 +70,8 @@ while ($code =~ /\bmy\s+(?<target>\$\w+)\s*=\s*call\s*\(\s*(?<callee>\w+)\s*\)/g
 sub _scan_contract_assign_call {
  my ($code) = @_;
  my @events;
-while ($code =~ /(?<!\bmy\s)(?<target>\$\w+)\s*=\s*call\s*\(\s*(?<callee>\w+)\s*\)/g) {
+while ($code =~ /(?<!\bmy\s)(?<target>\$\w+)\s*=\s*call\s*\(\s*(?<callee>$rule_label_token)\s*\)/g) {
+ next unless LinkedSpec::PerlRuleLabel::is_rule_label($+{callee});
  my ($source_start, $source_end) = ($-[0], $+[0]);
  push @events, LinkedSpec::ActionIR::ScannerCore::_record_scanned_source_event(
   {raw => $&, args => {target => $+{target}, callee => $+{callee}, scope => 'existing'}},
@@ -78,7 +83,8 @@ while ($code =~ /(?<!\bmy\s)(?<target>\$\w+)\s*=\s*call\s*\(\s*(?<callee>\w+)\s*
 sub _scan_contract_push_child_call_indexed_builtin {
  my ($code) = @_;
  my @events;
-while ($code =~ /\bpush\s+\@(?<target>\w+)\s*,\s*call\s*\(\s*(?<callee>\w+)\s*\)\s*->\s*\[\s*(?<index>\d+)\s*\]/g) {
+while ($code =~ /\bpush\s+\@(?<target>\w+)\s*,\s*call\s*\(\s*(?<callee>$rule_label_token)\s*\)\s*->\s*\[\s*(?<index>\d+)\s*\]/g) {
+ next unless LinkedSpec::PerlRuleLabel::is_rule_label($+{callee});
  my ($source_start, $source_end) = ($-[0], $+[0]);
  push @events, LinkedSpec::ActionIR::ScannerCore::_record_scanned_source_event(
   {raw => $&, args => {target => $+{target}, callee => $+{callee}, index => $+{index}}},
@@ -90,7 +96,8 @@ while ($code =~ /\bpush\s+\@(?<target>\w+)\s*,\s*call\s*\(\s*(?<callee>\w+)\s*\)
 sub _scan_contract_push_child_call_builtin {
  my ($code) = @_;
  my @events;
-while ($code =~ /\bpush\s+\@(?<target>\w+)\s*,\s*call\s*\(\s*(?<callee>\w+)\s*\)(?!\s*->\s*\[)/g) {
+while ($code =~ /\bpush\s+\@(?<target>\w+)\s*,\s*call\s*\(\s*(?<callee>$rule_label_token)\s*\)(?!\s*->\s*\[)/g) {
+ next unless LinkedSpec::PerlRuleLabel::is_rule_label($+{callee});
  my ($source_start, $source_end) = ($-[0], $+[0]);
  push @events, LinkedSpec::ActionIR::ScannerCore::_record_scanned_source_event(
   {raw => $&, args => {target => $+{target}, callee => $+{callee}}},
@@ -102,7 +109,8 @@ while ($code =~ /\bpush\s+\@(?<target>\w+)\s*,\s*call\s*\(\s*(?<callee>\w+)\s*\)
 sub _scan_contract_return_call {
  my ($code) = @_;
  my @events;
-while ($code =~ /\breturn\s+call\s*\(\s*(?<callee>\w+)\s*\)/g) {
+while ($code =~ /\breturn\s+call\s*\(\s*(?<callee>$rule_label_token)\s*\)/g) {
+ next unless LinkedSpec::PerlRuleLabel::is_rule_label($+{callee});
  my ($source_start, $source_end) = ($-[0], $+[0]);
  push @events, LinkedSpec::ActionIR::ScannerCore::_record_scanned_source_event(
   {raw => $&, args => {callee => $+{callee}, context => 'return'}},

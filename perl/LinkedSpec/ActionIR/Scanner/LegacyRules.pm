@@ -17,6 +17,9 @@ BEGIN {
 use LinkedSpec::ActionIR::MethodExpr ();
 use LinkedSpec::ActionIR::BoundaryLabels ();
 use LinkedSpec::ActionIR::ScannerCore ();
+use LinkedSpec::PerlRuleLabel ();
+
+my $rule_label_token = LinkedSpec::PerlRuleLabel::rule_label_token_pattern();
 
 sub _is_primitive_literal_token {
  my ($expr) = @_;
@@ -152,7 +155,8 @@ sub try_scan_contract_ir_events {
 sub _scan_contract_call {
  my ($code) = @_;
  my @events;
-while ($code =~ /\bcall\s*\(\s*(?<callee>\w+)\s*\)/g) {
+while ($code =~ /\bcall\s*\(\s*(?<callee>$rule_label_token)\s*\)/g) {
+ next unless LinkedSpec::PerlRuleLabel::is_rule_label($+{callee});
  my ($start, $end) = ($-[0], $+[0]);
  my $prefix = substr($code, 0, $-[0]);
  next if $prefix =~ /recognize_once\s*\(\s*[A-Za-z_][A-Za-z0-9_]*\s*,\s*\z/o;

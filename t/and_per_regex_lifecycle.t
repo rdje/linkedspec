@@ -549,6 +549,31 @@ SPEC
   push @cases, ['Top', "Top::AND\n => $target\n$target_rule", 'x', ['target'], 1, ['Top', $target]];
  }
 
+ for my $target ('AsciiChild', "Mid\x{00b7}Dot", "\x{1e6c0}Child") {
+  my $target_rule = "$target:AND\n /x/ { return([\"first\", \"second\"]) }\n";
+  my $child_result = [['first', 'second']];
+  my @calls = (
+   ['call(LABEL); return("called")', 'called', 1],
+   ['return(call(LABEL))', $child_result, 1],
+   ['return call(LABEL)', $child_result, 1],
+   ['my $item = call(LABEL); return($item)', $child_result, 1],
+   ['my $item; $item = call(LABEL); return($item)', $child_result, 1],
+   ['retv = call(LABEL); return(retv)', $child_result, 1],
+   ['return(call(LABEL)->[0])', ['first', 'second'], 1],
+   ['return(call(LABEL)[0][1].uppercase())', 'SECOND', 1],
+   ['my @items; push @items, call(LABEL); return([@items])', [$child_result], 1],
+   ['my @items; push @items, call(LABEL)->[0]; return([@items])', [['first', 'second']], 1],
+   ['return("call(LABEL)")', "call($target)", 0],
+  );
+  for my $call (@calls) {
+   my ($source, $expected, $cursor) = @$call;
+   $source =~ s/LABEL/$target/g;
+   my $spec = "Top:: I { $source }\n$target_rule";
+   utf8::upgrade($spec);
+   push @cases, ['Top', $spec, 'x', $expected, $cursor, ['Top', $target]];
+  }
+ }
+
  for my $case (@cases) {
   my ($label, $spec, $input_text, $expected, $cursor, $entry_labels) = @$case;
   $entry_labels //= [$label, 'Child'];
@@ -579,6 +604,21 @@ PERL
   is($err, '', "$name fresh process has no diagnostics");
   my $result = eval { JSON::PP->new->decode($out) };
   is_deeply($result, [$expected, $cursor, $entry_labels], "$name emitted result, cursor and labels");
+ }
+};
+
+subtest 'invalid Unicode symbolic call does not select a rule' => sub {
+ for my $action (
+  "return(call(Bad\x{1f600}Tail))",
+  "return(call(Bad\x{20dd}Tail))",
+  "return(call(Bad\x{20dd}Tail)[0])",
+ ) {
+  my $spec = "Top:: I { $action }\nBadTail:AND\n /x/ { return(\"wrong child\") }\n";
+  my %context;
+  my $parser = LinkedSpec::Get(\$spec, runtime_ctx_ref => \%context, trace_level => -1);
+  my $name = JSON::PP->new->ascii->encode($action);
+  isnt(ref($parser), 'CODE', "$name rejects the whole operand");
+  is($context{last_error}{stage}, 'rule_handler_compile', "$name uses the existing handler diagnostic");
  }
 };
 

@@ -10,7 +10,7 @@ BEGIN {
 use LinkedSpec::OwnerDispatch ();
 use LinkedSpec::PerlRuleLabel ();
 
-my $rule_label_token = LinkedSpec::PerlRuleLabel::header_token_pattern();
+my $rule_label_token = LinkedSpec::PerlRuleLabel::rule_label_token_pattern();
 
 #------------------------------------------------------------------------------
 # Package : LinkedSpec::BootstrapSpec::Core
@@ -590,7 +590,7 @@ sub _parse_entry_label_token {
  return undef unless $text =~ /\A(?<LABEL>$rule_label_token)\s*(?<COLON>::|:)\s*(?<MODE>(?:[&|\+\*\?]|OR(?:\+|\s*\{[^}]+\})?|AND(?:\+|\s*\{[^}]+\})?)?)\z/o;
 
  my ($label, $colons, $mode) = @+{qw/LABEL COLON MODE/};
- return undef unless LinkedSpec::PerlRuleLabel::is_header_label($label);
+ return undef unless LinkedSpec::PerlRuleLabel::is_rule_label($label);
  my $target = $colons eq '::' ? '_INITIAL' : '';
  my $node_type = 'default';
  my ($rep_min, $rep_max);

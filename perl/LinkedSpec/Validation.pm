@@ -15,7 +15,7 @@ BEGIN {
 use LinkedSpec::OwnerDispatch ();
 use LinkedSpec::PerlRuleLabel ();
 
-my $rule_label_token = LinkedSpec::PerlRuleLabel::header_token_pattern();
+my $rule_label_token = LinkedSpec::PerlRuleLabel::rule_label_token_pattern();
 
 # Each full-source syntax attempt owns its diagnostics. A rejected lexical
 # alternative must not notify callers or write misleading trace errors.
@@ -57,7 +57,7 @@ sub _parse_rule_label_line {
  return undef unless $line =~ /\A\s*(?<LABEL>$rule_label_token)\s*(?<COLON>::|:)(?<TAIL>.*)\z/o;
 
  my ($label, $colon, $tail) = @+{qw/LABEL COLON TAIL/};
- return undef unless LinkedSpec::PerlRuleLabel::is_header_label($label);
+ return undef unless LinkedSpec::PerlRuleLabel::is_rule_label($label);
  my $is_top = $colon eq '::' ? 1 : 0;
  $tail //= '';
  $tail =~ s/^\s+//o;

@@ -55,8 +55,15 @@ sub _lower_two_bare_push_contract {
   .'} else { $'.$rule_or_target.' = LinkedSpec::BindingRuntime::push_value($'.$rule_or_target.', "'.$rule_or_target.'", $'.$destination_or_value.') } }'
 }
 
+sub _lower_rule_call {
+ my ($matched, $callee, $prefix) = @_;
+ return $matched unless LinkedSpec::PerlRuleLabel::is_rule_label($callee);
+ return $prefix.LinkedSpec::PerlRuleLabel::handler_call_source($callee);
+}
+
 sub _lower_child_call_push_builtin {
- my ($target, $callee, $index, $bare_symbol_kind) = @_;
+ my ($matched, $target, $callee, $index, $bare_symbol_kind) = @_;
+ return $matched unless LinkedSpec::PerlRuleLabel::is_rule_label($callee);
  my $value = LinkedSpec::PerlRuleLabel::handler_call_source($callee);
  $value .= '->['.$index.']' if defined $index;
  if (ref($bare_symbol_kind) eq 'CODE'
@@ -502,6 +509,7 @@ sub is_parser_state_helper {
 #------------------------------------------------------------------------------
 sub _build_call_and_dispatch_contracts {
  my ($label, $deps) = @_;
+ my $rule_label_token = LinkedSpec::PerlRuleLabel::rule_label_token_pattern();
  my $bare_symbol_kind = (ref($deps) eq 'HASH' && ref($deps->{bare_symbol_kind}) eq 'CODE')
   ? _bind_emission_dependency($deps->{bare_symbol_kind})
   : sub { return undef };
@@ -510,10 +518,10 @@ sub _build_call_and_dispatch_contracts {
    id                 => 'call',
    ir_node            => 'CALL',
    diag_name          => 'call',
-   unresolved_pattern => qr/\bcall\s*\(\s*\w+\s*\)/o,
+   unresolved_pattern => qr/\bcall\s*\(\s*$rule_label_token\s*\)/o,
    lower              => sub {
     my ($code) = @_;
-    $code =~ s/\bcall\s*\(\s*(\w+)\s*\)/LinkedSpec::PerlRuleLabel::handler_call_source($1)/ge;
+    $code =~ s/\bcall\s*\(\s*($rule_label_token)\s*\)/_lower_rule_call($&, $1, '')/ge;
     return $code
    },
   },
@@ -577,10 +585,10 @@ sub _build_call_and_dispatch_contracts {
    ir_node            => 'CALL',
    diag_name          => 'assign_call_my',
    compatibility_surface => 1,
-   unresolved_pattern => qr/\bmy\s+\$\w+\s*=\s*call\s*\(\s*\w+\s*\)/o,
+   unresolved_pattern => qr/\bmy\s+\$\w+\s*=\s*call\s*\(\s*$rule_label_token\s*\)/o,
    lower              => sub {
     my ($code) = @_;
-    $code =~ s/\bmy\s+(\$\w+)\s*=\s*call\s*\(\s*(\w+)\s*\)/'my '.$1.' = '.LinkedSpec::PerlRuleLabel::handler_call_source($2)/ge;
+    $code =~ s/\bmy\s+(\$\w+)\s*=\s*call\s*\(\s*($rule_label_token)\s*\)/_lower_rule_call($&, $2, 'my '.$1.' = ')/ge;
     return $code
    },
   },
@@ -589,10 +597,10 @@ sub _build_call_and_dispatch_contracts {
    ir_node            => 'CALL',
    diag_name          => 'assign_call',
    compatibility_surface => 1,
-   unresolved_pattern => qr/\$\w+\s*=\s*call\s*\(\s*\w+\s*\)/o,
+   unresolved_pattern => qr/\$\w+\s*=\s*call\s*\(\s*$rule_label_token\s*\)/o,
    lower              => sub {
     my ($code) = @_;
-    $code =~ s/(\$\w+)\s*=\s*call\s*\(\s*(\w+)\s*\)/$1.' = '.LinkedSpec::PerlRuleLabel::handler_call_source($2)/ge;
+    $code =~ s/(\$\w+)\s*=\s*call\s*\(\s*($rule_label_token)\s*\)/_lower_rule_call($&, $2, $1.' = ')/ge;
     return $code
    },
   },
@@ -601,10 +609,10 @@ sub _build_call_and_dispatch_contracts {
    ir_node            => 'CALL',
    diag_name          => 'push_child_call_indexed_builtin',
    compatibility_surface => 1,
-   unresolved_pattern => qr/\bpush\s+\@\w+\s*,\s*call\s*\(\s*\w+\s*\)\s*->\s*\[\s*\d+\s*\]/o,
+   unresolved_pattern => qr/\bpush\s+\@\w+\s*,\s*call\s*\(\s*$rule_label_token\s*\)\s*->\s*\[\s*\d+\s*\]/o,
    lower              => sub {
     my ($code) = @_;
-    $code =~ s/\bpush\s+\@(\w+)\s*,\s*call\s*\(\s*(\w+)\s*\)\s*->\s*\[\s*(\d+)\s*\]/_lower_child_call_push_builtin($1, $2, $3, $bare_symbol_kind)/ge;
+    $code =~ s/\bpush\s+\@(\w+)\s*,\s*call\s*\(\s*($rule_label_token)\s*\)\s*->\s*\[\s*(\d+)\s*\]/_lower_child_call_push_builtin($&, $1, $2, $3, $bare_symbol_kind)/ge;
     return $code
    },
   },
@@ -613,10 +621,10 @@ sub _build_call_and_dispatch_contracts {
    ir_node            => 'CALL',
    diag_name          => 'push_child_call_builtin',
    compatibility_surface => 1,
-   unresolved_pattern => qr/\bpush\s+\@\w+\s*,\s*call\s*\(\s*\w+\s*\)(?!\s*->\s*\[)/o,
+   unresolved_pattern => qr/\bpush\s+\@\w+\s*,\s*call\s*\(\s*$rule_label_token\s*\)(?!\s*->\s*\[)/o,
    lower              => sub {
     my ($code) = @_;
-    $code =~ s/\bpush\s+\@(\w+)\s*,\s*call\s*\(\s*(\w+)\s*\)(?!\s*->\s*\[)/_lower_child_call_push_builtin($1, $2, undef, $bare_symbol_kind)/ge;
+    $code =~ s/\bpush\s+\@(\w+)\s*,\s*call\s*\(\s*($rule_label_token)\s*\)(?!\s*->\s*\[)/_lower_child_call_push_builtin($&, $1, $2, undef, $bare_symbol_kind)/ge;
     return $code
    },
   },
@@ -625,10 +633,10 @@ sub _build_call_and_dispatch_contracts {
    ir_node            => 'CALL',
    diag_name          => 'return_call',
    compatibility_surface => 1,
-   unresolved_pattern => qr/\breturn\s+call\s*\(\s*\w+\s*\)/o,
+   unresolved_pattern => qr/\breturn\s+call\s*\(\s*$rule_label_token\s*\)/o,
    lower              => sub {
     my ($code) = @_;
-    $code =~ s/\breturn\s+call\s*\(\s*(\w+)\s*\)/'return '.LinkedSpec::PerlRuleLabel::handler_call_source($1)/ge;
+    $code =~ s/\breturn\s+call\s*\(\s*($rule_label_token)\s*\)/_lower_rule_call($&, $1, 'return ')/ge;
     return $code
    },
   },

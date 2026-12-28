@@ -2632,9 +2632,8 @@ sub _actionir_ast_computed_data_call_method {
    && ($call->{source_method} // 'call') eq 'call'
    && ref($call->{args}) eq 'ARRAY' && @{$call->{args}} == 1;
   my $label = $call->{args}[0];
-  return undef unless ref($label) eq 'HASH' && ($label->{kind} // '') eq 'variable'
-   && defined($label->{name}) && $label->{name} =~ /\A\w+\z/o
-   && defined($label->{source}) && $label->{source} eq $label->{name};
+  return undef unless ref($label) eq 'HASH'
+   && LinkedSpec::PerlRuleLabel::is_rule_label($label->{source});
   return 'call';
  }
  # Immediate contextual with has its own metadata-approved source role. Keep
@@ -7963,7 +7962,7 @@ my $lower_numeric_array_reducer_source_expr = sub {
   my $effective_args = $normalize_method_args_with_optional_scope->($method_call->{args} || [], 1, 1);
   return undef unless $effective_args;
   my $callee = $trim_action_ir_value->($effective_args->[0]);
-  return undef unless defined($callee) && $callee =~ /^\w+$/o;
+  return undef unless LinkedSpec::PerlRuleLabel::is_rule_label($callee);
   _trace_method_decision(
    phase => 'lower_method_value_expr',
    label => 'expr',

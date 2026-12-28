@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-28 — Call pinned Unicode rule labels in Perl actions
+
+SESSION-STARTUP-READING.14.2.3.10 preserves the full child name in calls,
+returns, assignments and indexed or pushed values in native and generated Perl.
+
 ## 2026-12-28 — Accept pinned Unicode rule headers in Perl
 
 SESSION-STARTUP-READING.14.2.3.9 preserves leading and interior middle dots

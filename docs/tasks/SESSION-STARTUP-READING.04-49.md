@@ -288,7 +288,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.14.2.3`
   Status: `pending`
   Goal: Represent valid rule labels that Perl cannot use as lexical variable names.
-  Children: `.14.2.3.1`, `.14.2.3.2`, `.14.2.3.3`, `.14.2.3.4`, `.14.2.3.5`, `.14.2.3.6`, `.14.2.3.7`, `.14.2.3.8`, `.14.2.3.9`
+  Children: `.14.2.3.1`, `.14.2.3.2`, `.14.2.3.3`, `.14.2.3.4`, `.14.2.3.5`, `.14.2.3.6`, `.14.2.3.7`, `.14.2.3.8`, `.14.2.3.9`, `.14.2.3.10`, `.14.2.3.11`
   Acceptance: Preserve exact ADR0051 labels and references while assigning legal internal Perl symbols. Cover decimal and combining-mark starts, label identity, mode handlers, native and standalone generated execution. Split the name and descriptor migrations into owned slices before broad implementation.
   Verification: `pending` — Before `.14.2.3.1`, `LinkedSpec::Get` failed selected Default and AND compilation at the generated declaration for `9Top`, `9` or the leading combining mark. The remaining handler and reference families still need verification.
   Commit: `pending`
@@ -491,6 +491,36 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — Native descriptors and fresh generated metadata retain the exact tested labels. Default and explicit entry paths return the expected value at the expected cursor. The file CLI selects `Mid·Dot` from UTF-8 source.
   - [x] **NO REGRESSION** — Perl Phase 0 passes. ASCII labels, existing numeric and combining-label suites, and first and subsequent U+1F600 rejections preserve their results and diagnostic stages.
   - [x] **LOCKSTEP** — The mdBook shows exact Unicode selection. The Knowledge Map and roadmap record the header and storage boundaries.
+
+- ID: `SESSION-STARTUP-READING.14.2.3.10`
+  Status: `done`
+  Activation commit: `551f7108d2dec6bba1d132e7924838268186b4ad`.
+  Goal: Lower symbolic Perl `call(...)` operands using the pinned rule-label contract.
+  Dependencies: `.14.2.3.8` provides exact native and standalone lookup. `.14.2.3.9` admits the previously rejected rule headers.
+  Issue: A normal parser containing `return(call(Mid·Dot))` fails at `rule_handler_compile` on U+00B7. The same occurs for a rule starting with U+1E6C0. `call_spec_handler_subst` leaves those calls in raw Perl and lowers the ASCII control.
+  Acceptance: Preserve exact symbolic rule labels through plain, returned, assigned and indexed or pushed calls in native and fresh standalone execution. Exercise an ASCII control, written literals and rejection of an invalid operand. Keep the existing runtime selector and diagnostic contracts.
+  Attribution: Replacing only the method-value guard repairs `return(call(...))`; standalone calls, bare return, assignments and indexed or pushed calls still fail. The compatibility scanners and lowering contracts independently limit the captured callee to host word characters. A second isolated control shows the computed-value source predicate separately declines `call(Mid·Dot)[0][1].uppercase()` while admitting the ASCII control.
+  Verification tier: `focused`
+  Focused checks: Native and emitted execution in `prove -q -Iperl t/and_per_regex_lifecycle.t t/computed_selection_helper_calls.t t/computed_selection_callable_compat.t` and `prove -q -Iperl t/phase0_regression.t` both yield `Result: PASS`. The file CLI example, rendered book, Perl syntax and historical successor controls also pass.
+  Canonical trigger: Next clean push.
+  Claim verification: none: Exact child selection, runtime values, cursors and diagnostic fields.
+  Commit: `SESSION-STARTUP-READING.14.2.3.10: call pinned Unicode rule labels in Perl actions`.
+
+  Acceptance Checklist (.14.2.3.10):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` and `call_spec_handler_subst` distinguish the ASCII control from the U+00B7 and U+1E6C0 operands.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Isolated method-value lowering leaves the compatibility scanner and lowering failures visible.
+  - [x] **FIX** — Those paths reuse the complete candidate and pinned membership for the callee and the exact handler key.
+  - [x] **ADDRESSED (verified)** — Native and standalone runtime calls preserve exact names, values and cursors. The normal file CLI returns the documented value.
+  - [x] **NO REGRESSION** — Phase 0, ASCII calls, quoted call text and rejection of U+1F600 and host word character U+20DD pass. The historical verifier rejects appended, stale and preimage sources.
+  - [x] **LOCKSTEP** — The mdBook shows the UTF-8 call example, and `.14.2.3.11` owns declarative edge targets.
+
+- ID: `SESSION-STARTUP-READING.14.2.3.11`
+  Status: `pending`
+  Goal: Admit pinned Unicode names at Perl explicit action, explicit blind and bare edge targets.
+  Dependencies: `.14.2.3.10` covers the compiler-owned blind `call(...)` bridge.
+  Issue: After `.14.2.3.9`, `LinkedSpec::Get` still rejects `Mid·Dot` and a U+1E6C0-leading label in the three edge routes at `validate_dsl_syntax`. The corresponding ASCII routes return the expected child values with cursor 1.
+  Acceptance: Preserve the complete pinned target through validation, bootstrap, descriptor edges and native and standalone execution. Cover selector, grouping and placement controls without broadening the neighboring identifier grammar.
 
 - ID: `SESSION-STARTUP-READING.14.3`
   Status: `done`

@@ -31,6 +31,7 @@ answers:
   - "how do Perl blind-call handlers preserve host-incompatible parent labels"
   - "how does a Perl blind edge or call helper resolve 010 as an exact child rule name"
   - "how do Perl headers preserve middle dots and supplementary Unicode rule labels"
+  - "how does Perl lower a symbolic call to a pinned Unicode rule label"
 date: 2026-09-08
 status: current
 tags: [grammar, unicode, rule-labels, rust, dart, julia, lua, generated-data, validation, portability]
@@ -100,6 +101,15 @@ variable using the label. The first and explicitly selected rule routes preserve
 `·Top`, `Mid·Dot`, and the tested U+1E6C0 prefix in native and standalone metadata,
 results and cursors. A U+1F600 nonmember still produces a typed diagnostic in the
 first and subsequent header positions.
+
+`SESSION-STARTUP-READING.14.2.3.10` applies pinned membership to the symbolic
+operand of ordinary Perl `call(...)`. The ActionIR method-value path and the
+compatibility scanner and lowering contracts preserve the complete label
+for native and standalone handler lookup. Computed value access checks the
+written operand before treating a child call as the receiver of a bracket read.
+Standalone calls, returns, assignments, indexed values and array pushes
+preserve the callee and cursor for the tested middle-dot and supplementary
+labels. Quoted text containing `call(...)` retains its authored value.
 Reverify with
 `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t`.
 

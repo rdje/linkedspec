@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `e9151ecae08afa3e303ccbf24f07b83904822a36` — clean activation for SESSION-STARTUP-READING.14.2.3.9.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.3.9`, subject `SESSION-STARTUP-READING.14.2.3.9: admit pinned Unicode labels in Perl headers`.
+- activation_commit: `551f7108d2dec6bba1d132e7924838268186b4ad` — clean activation for SESSION-STARTUP-READING.14.2.3.10.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.2.3.10`, subject `SESSION-STARTUP-READING.14.2.3.10: call pinned Unicode rule labels in Perl actions`.
 - active_work_unit: `HOSTED-CI.2.2.8` terminal result for corrective push run `52189561330`.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Observe GitHub run `52189561330`, verify its carrier checkpoint and record the exact conclusion. The current Perl header scope passes focused checks.
+- next_action: Observe GitHub run `52189561330` and record its carrier result. SESSION-STARTUP-READING.14.2.3.11 owns the next Perl declarative edge targets.
 - in_flight_uncommitted: None in main.
 - publication: `e9151ecae` is on `origin/main` with an exact committed canonical receipt. GitHub accepted push run `52189561330`. HOSTED-CI.2.2.8 owns observation through completion.
 - audit_intake: Dot’s `5c9dc0f0a` audit confirms Rust BUG-002 and exposed Julia BUG-003. The isolated Julia controls and persisted generated Perl outputs independently replayed. SUPPORTING-SOURCE-READING.2.22 repairs the staged loader.
