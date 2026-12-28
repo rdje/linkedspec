@@ -18,7 +18,7 @@ docs/linkedspec-book/src/development/local-ci-and-regression.md	HOSTED-CI.2.2.9	
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
 docs/linkedspec-book/src/development/regression-fixtures.md	SESSION-STARTUP-READING.26.4	a274b537b1576e6c501442c1d8b62b341ffd906f3acedb6ef9c82818cab829dd
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	SUPPORTING-SOURCE-READING.2.21	39413ed0217a50c00e3f8fb27ddad053031efab91d2ad7480f292c40bcba97ba
-docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
+docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	SESSION-STARTUP-READING.14.5	5cfd2ca8bd1131c18d67648fa8878bd9c6ebcc7236be457b9985513eb94a181b
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	SESSION-STARTUP-READING.59.4	8819473d42c32d07d6b3bd296ed8eac58be90a5790dfe8c1ce668e891521c6a5
 docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	SESSION-STARTUP-READING.14.4	0c15e8c31ba64f5607b2b99e6985fa7badfcad57ee89acf97fa8592eee87fa84
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a

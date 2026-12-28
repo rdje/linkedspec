@@ -44,6 +44,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 
 use crate::ast::CallableSignature;
+use crate::unicode_rule_label::take_rule_label_prefix;
 
 /// A complete lifecycle code block, parsed into a sequence of statements.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -1841,7 +1842,7 @@ impl<'a> Parser<'a> {
         let args = if self.peek() == Some(')') {
             Vec::new()
         } else {
-            self.parse_args_for_callee(&name)?
+            self.parse_args(false)?
         };
         if self.peek() != Some(')') {
             return Err(format!(
@@ -2412,7 +2413,7 @@ impl<'a> Parser<'a> {
             let args = if self.peek() == Some(')') {
                 Vec::new()
             } else {
-                self.parse_args_for_callee(&continuation_method)?
+                self.parse_args(false)?
             };
             if self.peek() != Some(')') {
                 return Err(format!(
@@ -3047,7 +3048,7 @@ impl<'a> Parser<'a> {
         let args = if self.peek() == Some(')') {
             Vec::new()
         } else {
-            self.parse_args_for_callee(&name)?
+            self.parse_args(false)?
         };
         if self.peek() != Some(')') {
             return Err(format!("expected ')' after args in symbol call '{}'", name));
@@ -3400,7 +3401,7 @@ impl<'a> Parser<'a> {
             let args = if self.peek() == Some(')') {
                 Vec::new()
             } else {
-                self.parse_args_for_callee(&name)?
+                self.parse_args(name == "call")?
             };
             if self.peek() != Some(')') {
                 return Err(format!("expected ')' after args in call to '{}'", name));
@@ -3687,7 +3688,7 @@ impl<'a> Parser<'a> {
             let args = if self.peek() == Some(')') {
                 Vec::new()
             } else {
-                self.parse_args_for_callee(&method)?
+                self.parse_args(false)?
             };
             if self.peek() != Some(')') {
                 return Err(format!(
@@ -3788,7 +3789,7 @@ impl<'a> Parser<'a> {
         )
     }
 
-    fn parse_args_for_callee(&mut self, _callee: &str) -> Result<Vec<Arg>, String> {
+    fn parse_args(&mut self, digit_rule_target: bool) -> Result<Vec<Arg>, String> {
         let mut args = Vec::new();
         loop {
             self.skip_whitespace();
@@ -3798,6 +3799,11 @@ impl<'a> Parser<'a> {
 
             if let Some(keyword) = self.try_parse_keyword_arg()? {
                 args.push(keyword);
+            } else if digit_rule_target
+                && args.is_empty()
+                && let Some(target) = self.try_parse_digit_rule_target()
+            {
+                args.push(Arg::Positional(target));
             } else {
                 let value_start = self.pos;
                 let value = self.parse_expr()?;
@@ -3813,6 +3819,20 @@ impl<'a> Parser<'a> {
             }
         }
         Ok(args)
+    }
+
+    fn try_parse_digit_rule_target(&mut self) -> Option<Expr> {
+        if !self.peek()?.is_ascii_digit() {
+            return None;
+        }
+        let (label, rest) = take_rule_label_prefix(self.remaining())?;
+        let rest = rest.trim_start_matches([' ', '\t', '\r', '\n']);
+        if !rest.starts_with([',', ')']) {
+            return None;
+        }
+        let name = label.to_owned();
+        self.advance(name.len());
+        Some(Expr::Variable { name })
     }
 
     fn try_parse_keyword_arg(&mut self) -> Result<Option<Arg>, String> {

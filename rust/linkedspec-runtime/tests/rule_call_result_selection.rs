@@ -28,6 +28,12 @@ fn routes(source: &str, input: &str) -> Vec<Result<Value, String>> {
                 "Empty" => "Empty",
                 "Object" => "Object",
                 "Wrong" => "Wrong",
+                "010" => "010",
+                "10" => "10",
+                "8" => "8",
+                "008" => "008",
+                "010Leaf" => "010Leaf",
+                "7" => "7",
                 other => panic!("unexpected fixture label {other}"),
             },
             family: classify_generated_rule_family(rule).contract_name(),
@@ -122,6 +128,30 @@ Wrong: I {return(["wrong"])}
         "x",
         json!("TAIL"),
     );
+}
+
+#[test]
+fn digit_leading_static_rule_labels_preserve_spelling() {
+    check(
+        include_str!("../../../tests/fixtures/rule_call_digit_label.spec"),
+        "",
+        json!([
+            "zero-padded",
+            "ten",
+            "eight",
+            "padded-eight",
+            "leaf",
+            "zero-padded",
+            "zero-padded",
+            12
+        ]),
+    );
+
+    let source = include_str!("../../../tests/fixtures/rule_call_missing_digit_label.spec");
+    for (route, result) in routes(source, "").into_iter().enumerate() {
+        let error = result.expect_err("missing rule 007 must not dispatch to rule 7");
+        assert!(error.contains("'007'"), "route{route}: {error}");
+    }
 }
 
 #[test]

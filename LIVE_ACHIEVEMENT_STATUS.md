@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair exact static numeric rule calls while observing the corrective GitHub run.
+Diagnose the later Rust MCP build failure in the corrective GitHub run.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.4 preserves the first selected entry match in Perl root choice actions.
+SESSION-STARTUP-READING.14.5 preserves exact digit-leading static rule targets on Rust, Dart, Julia and Lua.
 
 ## Next Action
 
-SESSION-STARTUP-READING.14.5 owns digit-only static calls on Rust, Dart, Julia and Lua. HOSTED-CI.2.2.10 owns the terminal hosted result for run `52314496351`.
+HOSTED-CI.2.2.10 owns the terminal hosted result for run `52314496351`. SESSION-STARTUP-READING.14.6 owns the selected match handed to a child by a Perl pipe action.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.5 — Bare static rule calls preserve written digit-leading labels, including `010` and `10`.
 - SESSION-STARTUP-READING.14.4 — The first selected Perl root choice match supplies entry text, captures and coordinates.
 - SESSION-STARTUP-READING.14.2.3.11 — Perl action, blind and bare edges accept pinned Unicode rule labels.
 - HOSTED-CI.2.2.9 — Recursive marker identity uses dynamic address calls on both tested Perl versions.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.14.5 owns digit-only static calls on Rust, Dart, Julia a
 - HOSTED-CI.2.2.5 — Explicit gzip parameters reproduce the archived selector bytes.
 - HOSTED-CI.2.2.4 — The hosted task-narrative repair passes. The selector archive replay failure has a reproduction.
 - SUPPORTING-SOURCE-READING.2.21 — Rust action values decode supported pairs and preserve written unknown escapes.
-- SESSION-STARTUP-READING.14.2.3.6 — Repeated AND preserves exact labels and each group result, including null.
 
 ## History
 

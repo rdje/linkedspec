@@ -2,6 +2,7 @@ import 'action_literal_scanner.dart';
 import 'action_ast.dart';
 import 'attached_switch_body.dart';
 import '../ast/spec_ast.dart' show CallableSignature;
+import '../parser/unicode_rule_label.dart' show isRuleLabel;
 
 ActionBlock parseActionBlock(String source) {
   return _parseWithSlashChoices(source, (parser) => parser.parseBlock()).node;
@@ -744,6 +745,7 @@ final class _ActionParser {
       final args = _parseArguments(
         parsed.payload,
         head.start + parsed.payloadStart,
+        digitRuleTarget: parsed.name == 'call',
       );
       final blockSource = text.substring(
         attached.openIndex,
@@ -776,7 +778,11 @@ final class _ActionParser {
     if (parsed == null) {
       return null;
     }
-    final args = _parseArguments(parsed.payload, start + parsed.payloadStart);
+    final args = _parseArguments(
+      parsed.payload,
+      start + parsed.payloadStart,
+      digitRuleTarget: parsed.name == 'call',
+    );
     final transaction = _recognitionTransactionExpr(
       name: parsed.name,
       args: args,
@@ -1679,7 +1685,11 @@ final class _ActionParser {
     );
   }
 
-  List<ActionArgument> _parseArguments(String payload, int start) {
+  List<ActionArgument> _parseArguments(
+    String payload,
+    int start, {
+    bool digitRuleTarget = false,
+  }) {
     final args = <ActionArgument>[];
     for (final part in _splitTopLevelCsv(
       payload,
@@ -1687,6 +1697,21 @@ final class _ActionParser {
       scope: _scope(start),
     )) {
       if (part.text.trim().isEmpty) {
+        continue;
+      }
+      if (digitRuleTarget &&
+          args.isEmpty &&
+          _isDigit(part.text[0]) &&
+          isRuleLabel(part.text)) {
+        args.add(
+          ActionPositionalArgument(
+            ActionVariableExpr(
+              source: part.text,
+              sourceSpan: _span(part.start, part.end),
+              name: part.text,
+            ),
+          ),
+        );
         continue;
       }
       final separator = _findTopLevelHashPairSeparator(

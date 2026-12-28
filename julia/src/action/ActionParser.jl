@@ -1011,7 +1011,9 @@ function _action_parse_call(text::String, start::Int)
         if parsed === nothing
             return nothing
         end
-        args = _action_parse_arguments(parsed.payload, head.start + parsed.payload_start)
+        args = _action_parse_arguments(
+            parsed.payload, head.start + parsed.payload_start; digit_rule_target = parsed.name == "call",
+        )
         block_source = _action_slice(text, attached.open_index, attached.close_index + 1)
         block_span = ActionSourceSpan(start + attached.open_index, start + attached.close_index + 1)
         push!(
@@ -1039,7 +1041,9 @@ function _action_parse_call(text::String, start::Int)
     if parsed === nothing
         return nothing
     end
-    args = _action_parse_arguments(parsed.payload, start + parsed.payload_start)
+    args = _action_parse_arguments(
+        parsed.payload, start + parsed.payload_start; digit_rule_target = parsed.name == "call",
+    )
     transaction = _action_recognition_transaction_expr(
         parsed.name,
         args,
@@ -1782,10 +1786,21 @@ function _action_parse_fluent_call_segment(
     )
 end
 
-function _action_parse_arguments(payload::String, start::Int)
+function _action_parse_arguments(payload::String, start::Int; digit_rule_target::Bool = false)
     args = ActionArgument[]
     for part in _action_split_top_level_csv(payload, start)
         if isempty(strip(part.text))
+            continue
+        end
+        if digit_rule_target && isempty(args) && '0' <= first(part.text) <= '9' && is_rule_label(part.text)
+            push!(
+                args,
+                ActionPositionalArgument(ActionVariableExpr(
+                    source = part.text,
+                    source_span = ActionSourceSpan(part.start, part.stop),
+                    name = part.text,
+                )),
+            )
             continue
         end
         separator = _action_find_top_level_hash_pair_separator(part.text)

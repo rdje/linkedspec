@@ -10,8 +10,8 @@ local function verify(valid, label)
   checks = checks + 1
   if not valid then failures[#failures + 1] = label end
 end
-local function fixture(extension)
-  local file = assert(io.open("tests/fixtures/rule_call_selection_values." .. extension, "r"))
+local function fixture(name)
+  local file = assert(io.open("tests/fixtures/" .. name, "r"))
   local value = file:read("*a"); assert(file:close()); return value
 end
 local function observe(source, input)
@@ -63,7 +63,7 @@ local function function_fence(label, source, helper)
       label .. " " .. route .. " authored helper diagnostic")
   end
 end
-check_value("shared", fixture("spec"), "αβ:ENDTAIL", fixture("json"))
+check_value("shared", fixture("rule_call_selection_values.spec"), "αβ:ENDTAIL", fixture("rule_call_selection_values.json"))
 check_value("selected_kinds",[=[
 Top:: I {return([call(Child)[0],call(Child)[1],call(Child)[2],call(Child)[3],call(Child)[4],call(Child)[5]])}
 Child: I {return([false,0,"0",undef,["a"],hash("name","b")])}
@@ -84,6 +84,14 @@ Top:: I {Child="Wrong";return(call(Child)[-1].uppercase())}
 Child: I {return(["red","tail"])}
 Wrong: I {return(["wrong"])}
 ]=],"x",[=["TAIL"]=])
+check_value("static_digit_leading_labels", fixture("rule_call_digit_label.spec"), "",
+  [=[["zero-padded","ten","eight","padded-eight","leaf","zero-padded","zero-padded",12]]=])
+local missing_digit_label = observe(fixture("rule_call_missing_digit_label.spec"), "")
+for _, route in ipairs({"native", "restored", "plan", "fresh"}) do
+  local row = missing_digit_label[route]
+  verify(row ~= nil and row.error ~= nil and row.error:find("007", 1, true) ~= nil,
+    "missing static rule 007 is diagnosed via " .. route)
+end
 function_fence("pure_function",[=[
 fn forbidden(){return(call(Child)[-1].uppercase())}
 Top:: I {return(forbidden())}

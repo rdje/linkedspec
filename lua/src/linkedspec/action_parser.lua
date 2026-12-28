@@ -1,5 +1,6 @@
 local action_ast = require("linkedspec.action_ast")
 local json = require("linkedspec.json")
+local unicode_rule_label = require("linkedspec.unicode_rule_label")
 
 local M = {}
 
@@ -635,7 +636,7 @@ local function parser(root_source)
     return nil
   end
 
-  local function parse_arguments(payload, payload_start)
+  local function parse_arguments(payload, payload_start, digit_rule_target)
     local args = {}
     for _, part in ipairs(split_top_level(payload, payload_start, { [","] = true })) do
       local colon = find_top_level_token(part.text, ":")
@@ -652,7 +653,14 @@ local function parser(root_source)
         end
       end
       if not keyword_added then
-        args[#args + 1] = action_ast.positional_argument(parse_expression(part.text, part.start))
+        local value
+        if digit_rule_target and #args == 0 and part.text:match("^[0-9]") and
+            unicode_rule_label.is_rule_label(part.text) then
+          value = action_ast.expr("variable", part.text, span(part.start, part["end"]), { name = part.text })
+        else
+          value = parse_expression(part.text, part.start)
+        end
+        args[#args + 1] = action_ast.positional_argument(value)
       end
     end
     return args
@@ -1431,7 +1439,7 @@ local function parser(root_source)
     local head_text, head_start = trim_offsets(head, start_byte)
     local callee = parse_callee(head_text, head_start)
     if not callee then return nil end
-    local args = parse_arguments(callee.payload, callee.payload_start)
+    local args = parse_arguments(callee.payload, callee.payload_start, callee.name == "call")
     local function invalid_recognition_form()
       error(
         "LINKEDSPEC_RECOGNITION_TRANSACTION_ERROR:" ..

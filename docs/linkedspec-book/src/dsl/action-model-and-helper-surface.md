@@ -203,6 +203,16 @@ Invoke child rules and handle results:
 - `call(RuleName)` — call a child rule and capture its return value
 - Combined with `retv = call(Child)` to store child results
 
+When a bare rule name starts with a digit, `call` preserves its exact spelling.
+
+```text
+Top:: I { return(call(010)) }
+010: I { return("zero-padded") }
+10: I { return("ten") }
+```
+
+Running `Top` returns `"zero-padded"`. Selecting `10` directly returns `"ten"`.
+
 Perl, Rust, Dart, Julia and the checked PUC Lua/LuaJIT hosts support compatible methods and typed Array/Hash brackets directly on an
 ordinary static rule call. A child Array result can feed
 `call(Child)[-1].uppercase()`; nested results compose in the same way:

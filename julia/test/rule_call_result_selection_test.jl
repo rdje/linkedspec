@@ -103,6 +103,16 @@ Child: I {return(["red","tail"])}
 Wrong: I {return(["wrong"])}
 ""","x","TAIL")
     end
+    @testset "Digit-leading static rule labels preserve spelling" begin
+        fixtures = joinpath(dirname(dirname(@__DIR__)), "tests", "fixtures")
+        source = read(joinpath(fixtures, "rule_call_digit_label.spec"), String)
+        check(source, "", Any["zero-padded", "ten", "eight", "padded-eight", "leaf", "zero-padded", "zero-padded", 12])
+
+        missing = read(joinpath(fixtures, "rule_call_missing_digit_label.spec"), String)
+        for (route, row) in observe(missing, "")
+            @test occursin("007", get(row, "error", ""))
+        end
+    end
     @testset "Pure function call fence and explicit value arguments stay distinct" begin
         function_fence(raw"""
 fn forbidden(){return(call(Child)[-1].uppercase())}

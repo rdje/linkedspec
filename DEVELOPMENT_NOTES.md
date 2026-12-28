@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-28 — Resolve bare digit-leading rule operands before numeric parsing
+
+The first bare operand of `call` uses its full pinned rule label when it starts
+with an ASCII digit. Rust, Dart, Julia and Lua already carry symbol names
+through the rule dispatcher and the compiled form. The action scanners keep
+the token on that existing path.
+Number parsing and ordinary argument parsing continue to handle arithmetic and
+quoted calls.
+
 ## 2026-12-28 — Initialize entry registers after a root choice selects a match
 
 The Perl emitter uses the invocation's parent identity and initializes its

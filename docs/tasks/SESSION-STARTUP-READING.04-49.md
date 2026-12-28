@@ -586,12 +586,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — The mdBook shows the UTF-8 repeated-choice example. The fact card records the shared initializer and the separately owned pipe child handoff.
 
 - ID: `SESSION-STARTUP-READING.14.5`
-  Status: `pending`
-  Goal: Preserve exact digit-only static rule-call operands on Rust, Dart, Julia and Lua.
+  Status: `done`
+  Activation commit: `767fa2c6404d53f865a34e628347eb987666a5ff`.
+  Goal: Preserve exact digit-leading static rule-call operands on Rust, Dart, Julia and Lua.
   Priority: Follow the Perl root entry-match repair in `.14.4`.
   Issue: Dot BUG-006 independently reproduces on published `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f`. The static `call(010)` returns `"ten"` in Rust, Dart and Julia when `010` and `10` are both declared. PUC Lua and LuaJIT report the numeric operand error. Perl selects `010`, and both direct selectors work on all six observed routes. A fresh macOS replay matches the entire focused result set, using rebuilt Rust and matching PUC and LuaJIT adapters.
   Attribution: Rust, Dart and Julia preserve the name of a variable-shaped static operand and otherwise dispatch using its evaluated text. The numeric action expression has already lost its spelling. Lua requires a variable or String operand. Rule dispatch needs the authored label from the call site.
   Acceptance: Preserve `010` and `10` through static call parse, storage, validation and execution. Cover `8`, leading-digit labels, a missing static target, and direct selectors. Verify ordinary numeric expressions and the documented quoted-call controls. Own native, reconstructed, generated-plan and fresh emitted checks for the changed carriers. Qualify specialized observation and selector compositions from the ordinary static-call contract before admitting them.
+  Verification tier: `focused`
+  Focused checks: Run `bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -p linkedspec-runtime --test rule_call_result_selection`, Dart `test/rule_call_result_selection_test.dart`, Julia `julia/test/rule_call_result_selection_test.jl`, and `lua/test/rule_call_result_selection_test.lua` with the matching PUC Lua and LuaJIT adapters. Run the exact Dot inputs through the normal file CLIs, exercise freshly emitted modules and the ordinary bracketed result, and render the book.
+  Canonical trigger: Next clean push. This restores the existing exact-label lookup through the existing symbolic expression format.
+  Claim verification: none: Exact target identity, typed lookup diagnostic, numeric result and recovered generated payload.
+  Verification: The focused Rust, Dart, Julia, PUC Lua and LuaJIT consumers pass their native, reconstructed and generated-plan checks. Fresh Rust and Dart child processes and fresh Julia and Lua modules execute the emitted parser. The original Dot fixtures and the ordinary bracketed read pass through each changed file CLI. The rendered example matches the focused inputs.
+  Commit: `SESSION-STARTUP-READING.14.5: preserve digit-leading static rule calls`.
+
+  Acceptance Checklist (.14.5):
+
+  - [x] **REPRODUCE / ISSUE** — The exact Dot file CLI probes and direct selectors distinguish wrong numeric dispatch, rejected operands and valid declarations. The missing `007` fixture exposes the silent lookup of `7` before the repair.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Argument parsing turns `010` into a Number before ordinary call lookup. The numeric value erases the authored label in Rust, Dart and Julia, and Lua's resolver rejects that expression kind.
+  - [x] **FIX** — Select the existing symbolic expression form for a complete pinned rule label starting with an ASCII digit in the first bare operand of `call`.
+  - [x] **ADDRESSED (verified)** — The original native calls and exact direct selections pass on each changed runtime. Restored and freshly emitted parsers preserve the written label.
+  - [x] **NO REGRESSION** — The absent target keeps its diagnostic, quoted operands keep their results, `add(010,2)` remains numeric on the changed hosts, and the ordinary bracketed read and pure-function boundary pass.
+  - [x] **LOCKSTEP** — The mdBook shows the distinct `010` and `10` rules. The fact card records the ordinary call and its exact symbolic representation.
 
 - ID: `SESSION-STARTUP-READING.14.6`
   Status: `pending`

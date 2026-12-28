@@ -4,6 +4,10 @@ import 'dart:io';
 import 'package:linkedspec_dart/linkedspec_dart.dart';
 import 'package:test/test.dart';
 
+String readFixture(String name) => File.fromUri(
+  Directory.current.parent.uri.resolve('tests/fixtures/$name'),
+).readAsStringSync();
+
 Map<String, Object? Function()> routes(String source, String input) {
   final parsed = parseSpecWithStagedUserFunctionDefinitions(source);
   final compiled = compileSpec(parsed);
@@ -74,12 +78,11 @@ void functionFence(String source, String helper) {
 
 void main() {
   test('frozen rule-call result selection target', () {
-    String fixture(String extension) => File.fromUri(
-      Directory.current.parent.uri.resolve(
-        'tests/fixtures/rule_call_selection_values.$extension',
-      ),
-    ).readAsStringSync();
-    check(fixture('spec'), 'αβ:ENDTAIL', jsonDecode(fixture('json')));
+    check(
+      readFixture('rule_call_selection_values.spec'),
+      'αβ:ENDTAIL',
+      jsonDecode(readFixture('rule_call_selection_values.json')),
+    );
   });
   test('selected child values preserve every ordinary kind', () {
     check(
@@ -131,6 +134,31 @@ Wrong: I {return(["wrong"])}
       'x',
       'TAIL',
     );
+  });
+  test('digit-leading static rule labels preserve spelling', () {
+    check(readFixture('rule_call_digit_label.spec'), '', [
+      'zero-padded',
+      'ten',
+      'eight',
+      'padded-eight',
+      'leaf',
+      'zero-padded',
+      'zero-padded',
+      12,
+    ]);
+
+    final missing = readFixture('rule_call_missing_digit_label.spec');
+    for (final route in routes(missing, '').entries) {
+      expect(
+        route.value,
+        throwsA(
+          predicate((Object error) {
+            return error.toString().contains('007');
+          }),
+        ),
+        reason: route.key,
+      );
+    }
   });
   test(
     'pure function call fence and explicit value arguments stay distinct',
