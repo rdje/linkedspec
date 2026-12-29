@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-29 — Supply the selected source origin to Perl nested-write lowering
+
+The ordinary assignment lowerer gives the typed nested-write parser the
+selected statement's original action offset. `BindingRuntime` receives each
+authored selector range from the generated handler, so its failure order and
+typed error fields continue to come from the same structural walk.
+
 ## 2026-12-29 — Carry the selected Perl endpoint through child calls
 
 The Perl emitter records the selected endpoint immediately after matching.

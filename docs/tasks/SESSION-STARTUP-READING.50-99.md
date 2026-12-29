@@ -794,11 +794,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: Receipt-bound `tools/run_ci_local.sh` with `LINKEDSPEC_RUN_MUTATION_MATRIX=1` and `LINKEDSPEC_RUN_CLI_MATRIX=1`.
   Commit: `SESSION-STARTUP-READING.58.3: close receiver write guard verification`.
 - ID: `SESSION-STARTUP-READING.58.6`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `3a1ec7cb7e15cda6e3ad30afda26ca77c95ab460`.
   Owner: LinkedSpec engineer.
   Goal: Preserve enclosing action spans for ordinary Perl signed-selector write errors.
   Reproduce: `write/ordinary/underflow` in `tests/numeric-codeblocks/signed-array-selectors.json` reports `[5,7)` in `action:Top`; the authored `-4` begins at 23. Native and emitted callers get an inaccurate highlight.
-  Schedule: Focused repair after .59.1. Preserve exact selector and binding behavior.
+  Acceptance: Preserve the full action-relative Unicode-scalar range for both a first selector and a later selector in a nested write. Verify native and freshly emitted failures, including earlier action statements with repeated or Unicode source text. Preserve successful writes, rollback and error details.
+  Verification tier: `focused`
+  Focused checks: Native `LinkedSpec::Get` with `runtime_ctx_ref` and `dump_parser_source`, isolated emitted `Execute`, signed-selector and computed-selection Perl suites, ActionIR source-frame/provenance suites, signed-selector neutral contract, mutation/public selector and callable checks, exact book example sources and `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This repairs Perl diagnostics within the existing selector contract.
+  Claim verification: none: Exact authored selector spans and diagnostic preservation assertions.
+  Verification: Baseline native/emitted diagnostics identify the wrong text. The repaired spans identify the independently located authored selectors, and the focused signed-selector, provenance, neutral contract and public documentation checks pass.
+  Commit: `SESSION-STARTUP-READING.58.6: locate Perl write selectors in action source`.
+
+  Acceptance Checklist (.58.6):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` and the saved generated handler both reported `[5,7)` for the `-4` token at `[23,25)` in an ordinary action.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Generated source from `dump_parser_source` carries `action:Top` with assignment-relative coordinates. `MethodLowering::_lower_hash_index_assignment_operator_statement` parsed the nested write without the selected origin.
+  - [x] **FIX** — Supply the existing `SourceOrigins` statement offset to the nested-write parse, so every segment retains its authored action coordinates.
+  - [x] **ADDRESSED (verified)** — Native and independently emitted errors PASS exact first and later selector spans, including a Unicode prefix with an earlier spelling of the failing selector.
+  - [x] **NO REGRESSION** — Native and emitted signed-selector tests PASS exact diagnostic details, rollback and successful writes. The neutral signed-selector contract and the ActionIR provenance checks pass.
+  - [x] **LOCKSTEP** — Both mdBook examples are the exact passing public Perl fixture sources. `bash tools/run_mdbook_local.sh` PASS.
+
 - ID: `SESSION-STARTUP-READING.59`
   Status: `active`
   Goal: Restore consistent statement regex substitution and active-receiver protection.

@@ -20,7 +20,8 @@ answers:
   - "which Perl readers govern negative array indexes"
   - "why do whole floats assigned inside Perl callbacks become integer indexes"
   - "why do deferred boolean literals become integer zero and one"
-date: "2026-10-24"
+  - "how are ordinary Perl indexed write error spans located in the enclosing action"
+date: "2026-12-29"
 status: current on the Perl reference under FUTURE-PARITY-BACKLOG.19.2.1; portable capability admitted under .19.7
 tags: [dsl, actionir, assignment, autovivification, diagnostics, perl, FUTURE-PARITY-BACKLOG]
 evidence: "FUTURE-PARITY-BACKLOG.19.2.1 and frozen v1 fixture; deferred extension TYPE-REFERENCE-BOOK.1.2.12. Prior card: git show 24e9c72a31b7eb31ce94b09beab9655ae85378cb:docs/knowledge/write-vivification-perl-reference.md."
@@ -114,3 +115,11 @@ validity rather than lossy private integer caches, excluding computed fractional
 selectors. [[perl-codeblock-boolean-literal-kind-drift]] owns source-bound causal
 facts and actual before/after/fault controls. Existing signed/v1 authorities and
 original17.2 observations stay unchanged; no other-backend admission is added.
+
+`SESSION-STARTUP-READING.58.6` fixes action-relative selector spans in ordinary
+Perl assignments. `ActionIR::MethodLowering` parses the nested assignment with
+the selected statement's start from `ActionIR::SourceOrigins`. The parser
+retains the Unicode-scalar range for each selector. Native and emitted handlers
+pass those ranges to `BindingRuntime` with the enclosing action's source ID.
+The Perl signed-selector suite includes a preceding string with the failing
+operand's spelling and Unicode in both the string and write path.

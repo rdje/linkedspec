@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `1d3855b3cf40a6c38c30416a90384e583d980279` — clean activation for SESSION-STARTUP-READING.14.9.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.9`, subject `SESSION-STARTUP-READING.14.9: preserve entry spans across later Perl calls`.
-- active_work_unit: `SESSION-STARTUP-READING.58.6` preserve enclosing action spans for ordinary Perl signed-selector write errors.
+- activation_commit: `3a1ec7cb7e15cda6e3ad30afda26ca77c95ab460` — clean activation for SESSION-STARTUP-READING.58.6.
+- latest_completed_leaf: `SESSION-STARTUP-READING.58.6`, subject `SESSION-STARTUP-READING.58.6: locate Perl write selectors in action source`.
+- active_work_unit: `SESSION-STARTUP-READING.11.1` report the actual next source line in Perl validation diagnostics.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce `write/ordinary/underflow` in `tests/numeric-codeblocks/signed-array-selectors.json`. Preserve the authored selector span in native and emitted Perl. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
+- next_action: Reproduce the repeated Next line and missing literal `0` in Perl validation diagnostics. Start with `docs/knowledge/perl-validation-diagnostic-source-drift.md`. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
 - in_flight_uncommitted: None in main.
 - publication: `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f` is published with an exact local canonical receipt. Run `52314496351` attempt 2 passed the earlier checkpoints and exited 101 during a Rust MCP build. The exact local Rust MCP library suite passes. Debug attempts 3 and 4 ended without a macOS arm64 runner.
 - audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005. `.14.5` repairs BUG-006 and `.14.8` verifies historical replay. `.14.6`, `.14.7` and `.14.9` preserve Perl child capture handoffs and spans.

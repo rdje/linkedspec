@@ -665,8 +665,8 @@
         "resolved_index": -1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 5,
-          "end": 7,
+          "start": 23,
+          "end": 25,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -713,8 +713,8 @@
         "resolved_index": -1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 5,
-          "end": 7,
+          "start": 15,
+          "end": 17,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -760,8 +760,8 @@
         "reason": "negative_integer",
         "source_span": {
           "source_id": "action:Top",
-          "start": 5,
-          "end": 7,
+          "start": 6,
+          "end": 8,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -808,8 +808,8 @@
         "reason": "negative_integer",
         "source_span": {
           "source_id": "action:Top",
-          "start": 12,
-          "end": 14,
+          "start": 22,
+          "end": 24,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -856,8 +856,8 @@
         "actual_kind": "null",
         "source_span": {
           "source_id": "action:Top",
-          "start": 5,
-          "end": 7,
+          "start": 18,
+          "end": 20,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -902,8 +902,8 @@
         "actual_kind": "harray",
         "source_span": {
           "source_id": "action:Top",
-          "start": 5,
-          "end": 7,
+          "start": 15,
+          "end": 17,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -950,8 +950,8 @@
         "actual_kind": "null",
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 11,
+          "start": 24,
+          "end": 26,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -998,8 +998,8 @@
         "length": 1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 5,
-          "end": 6,
+          "start": 17,
+          "end": 18,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1046,8 +1046,8 @@
         "length": 1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 10,
+          "start": 23,
+          "end": 24,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1097,8 +1097,8 @@
         "resolved_index": -1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 11,
+          "start": 23,
+          "end": 25,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1148,8 +1148,8 @@
         "reason": "kind_not_path_selector",
         "source_span": {
           "source_id": "action:Top",
-          "start": 9,
-          "end": 13,
+          "start": 19,
+          "end": 23,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1196,8 +1196,8 @@
         "reason": "kind_not_path_selector",
         "source_span": {
           "source_id": "action:Top",
-          "start": 5,
-          "end": 9,
+          "start": 18,
+          "end": 22,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1242,8 +1242,8 @@
         "reason": "fractional_number",
         "source_span": {
           "source_id": "action:Top",
-          "start": 5,
-          "end": 9,
+          "start": 17,
+          "end": 21,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1289,8 +1289,8 @@
         "resolved_index": -1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 5,
-          "end": 7,
+          "start": 56,
+          "end": 58,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1355,7 +1355,7 @@
     },
     {
       "id": "write/ordinary/unicode_span",
-      "source": "Top: /x/\n I { tree={\"é\":[1]}; tree[\"é\"][-2] = 99; return(tree) }\n",
+      "source": "Top: /x/\n I { note=\"é[-2]\"; tree={\"é\":[1]}; tree[\"é\"][-2] = 99; return(tree) }\n",
       "input": "x",
       "authority_case": "unicode_span",
       "error": {
@@ -1371,8 +1371,8 @@
         "resolved_index": -1,
         "source_span": {
           "source_id": "action:Top",
-          "start": 10,
-          "end": 12,
+          "start": 41,
+          "end": 43,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1607,8 +1607,8 @@
         "reason": "negative_integer",
         "source_span": {
           "source_id": "action:Top",
-          "start": 8,
-          "end": 10,
+          "start": 9,
+          "end": 11,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },
@@ -1631,8 +1631,8 @@
         "reason": "negative_integer",
         "source_span": {
           "source_id": "action:Top",
-          "start": 8,
-          "end": 10,
+          "start": 18,
+          "end": 20,
           "unit": "unicode_scalar",
           "provenance": "authored"
         },

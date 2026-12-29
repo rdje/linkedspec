@@ -10696,7 +10696,7 @@ sub _lower_hash_index_assignment_operator_statement {
   'assign_hash_index',
  );
  $ast_lowered = _lower_ast_assignment_operator_statement(
-  _parse_method_value_ast_expr($trimmed, $deps),
+  _parse_method_statement_ast_expr($expr, $trimmed, $deps),
   $deps,
   'assign_nested_access',
  ) unless defined($ast_lowered) && length($ast_lowered);

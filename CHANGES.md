@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-29 — Locate ordinary Perl write errors in the action source
+
+SESSION-STARTUP-READING.58.6 reports the failing selector's range in the
+enclosing action for native and emitted Perl. The range counts Unicode
+scalars and identifies the actual write even when earlier text repeats the
+same selector.
+
 ## 2026-12-29 — Preserve the Perl child entry span after earlier input consumption
 
 SESSION-STARTUP-READING.14.9 carries the selected match endpoint with its

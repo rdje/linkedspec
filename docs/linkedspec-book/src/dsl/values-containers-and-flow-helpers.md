@@ -963,17 +963,22 @@ Negative selectors resolve against the array encountered after selector and RHS 
 
 The active receiver identity guard still wins before expressions. Expression failures then precede invalid selector kinds; the structural walk reports its first kind conflict, positive gap, missing negative target or negative underflow. A negative integer is conditionally valid, so a later globally invalid boolean selector is reported before an earlier latent underflow. Underflow reports the authored negative `index`, encountered `length`, `resolved_index = length + index`, the zero-based failing segment, authored Unicode-scalar source span and detached authored-value path prefix. Unchanged v1 diagnostics retain their existing fields and wording. Unrelated read coercions and effectful read receiver ordering are outside this extension.
 
-In Perl, a write inside a callable reports its selector in the enclosing
-action. This example reports `[34, 36)` in `action:Top`. The span covers
-`-4`, counting from the space after the opening brace.
+Perl reports the selector's Unicode-scalar range within the enclosing action.
+Counting from the space after the opening brace, this direct assignment
+reports `[23, 25)` in `action:Top`, covering `-4`.
+
+```text
+Top: /x/
+ I { tree=[10,20,30]; tree[-4] = 99; return(tree) }
+```
+
+A write inside a callable uses the same coordinate system. This example
+reports `[34, 36)` in `action:Top`, also covering `-4`.
 
 ```text
 Top: /x/
  I { tree=[10,20,30]; runner={|| tree[-4] = 99; return(tree) }; return(runner()) }
 ```
-
-A direct assignment in an action can still report the selector offset
-from the assignment itself.
 
 The ordinary write example returns `[30,[10,99,30]]`:
 

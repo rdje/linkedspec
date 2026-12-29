@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair source locations for ordinary Perl signed-selector write errors.
+Repair the source lines included in Perl validation diagnostics.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.9 preserves the Perl entry span passed to a later child after the cursor advances.
+SESSION-STARTUP-READING.58.6 locates failing Perl write selectors in the enclosing action.
 
 ## Next Action
 
-SESSION-STARTUP-READING.58.6 owns the incorrect source span for an ordinary signed-selector write error. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
+SESSION-STARTUP-READING.11.1 owns incorrect Next lines and missing literal `0` in Perl validation errors. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.58.6 — Native and emitted Perl report the action-relative Unicode-scalar range of a failing write selector.
 - SESSION-STARTUP-READING.14.9 — A later Perl child reads, marks and rewinds to the original match after an earlier call consumes input.
 - SESSION-STARTUP-READING.14.8 — Historical replay verifies the exact parser successors from the digit-label call fix.
 - SESSION-STARTUP-READING.14.7 — Repeated-choice child calls receive each selected match and preserve return collection for a rule named `minfo`.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.58.6 owns the incorrect source span for an ordinary sign
 - HOSTED-CI.2.2.7 — Required offline Rust carrier workspaces use the repository lockfile and failed probes expose stderr.
 - HOSTED-CI.2.2.6 — Hosted selector replay passes. The later offline Rust carrier failure has a local reproduction.
 - SUPPORTING-SOURCE-READING.2.22 — The Julia staged file loader accepts pinned Unicode rule headers and preserves function extraction.
-- SESSION-STARTUP-READING.14.2.3.7 — Blind-call handlers preserve exact parent labels and use private result storage.
 
 ## History
 
