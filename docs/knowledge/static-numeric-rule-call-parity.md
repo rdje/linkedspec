@@ -6,7 +6,8 @@ answers:
   - "why do PUC Lua and LuaJIT reject a numeric static rule call"
   - "can the numeric rule labels 010 and 10 be selected directly"
   - "how does call resolve a rule name that starts with a digit"
-date: 2026-12-28
+  - "how does the historical readiness audit accept the digit-label parser repairs"
+date: 2026-12-29
 status: current
 tags: [rule-labels, action-ir, dispatch, rust, dart, julia, lua]
 evidence: "SESSION-STARTUP-READING.14.5 repairs Dot BUG-006. The independent macOS replay reproduced the original on published 2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f."
@@ -31,3 +32,8 @@ the existing symbolic expression form, which survives reconstruction and
 generated plans. A missing `007` raises the normal lookup error even if `7`
 is declared. Arithmetic operands still use number parsing. On the changed
 backends, the pre-existing quoted `call("010")` still selects `010`.
+
+The historical readiness audit binds the four parser sources to the exact
+Git transition in `.14.5`. Each reader checks the successor and its parent
+image, then returns the earlier source needed for historical replay.
+`SESSION-STARTUP-READING.14.8` owns this transition and its rejection checks.

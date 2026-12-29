@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-29 — Bind historical replay to the digit-label parser repair
+
+The audit verifies the parser sources in `.14.5` against their committed
+parent and exact successor images. The Lua, Julia, Dart and Rust readers
+restore the same historical inputs after checking those identities. The
+Rust corruption controls also reject the immediate pre-repair source.
+
 ## 2026-12-28 — Keep the Perl repeated choice match through the iteration
 
 The repeated-choice template declares `$minfo` in the iteration so the

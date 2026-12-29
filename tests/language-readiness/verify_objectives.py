@@ -276,6 +276,8 @@ PHASE0_ASSERTION_SUBTESTS = (
 # Authored source-identity declarations for already committed product work.
 # These do not replace any historical execution or claim current runtime parity.
 PRODUCT_IMAGE_COMMIT = 'e00770976328a86ec59590bdacd3c1a7aae80c5f'
+DIGIT_LABEL_CALL_PARENT = '767fa2c6404d53f865a34e628347eb987666a5ff'
+DIGIT_LABEL_CALL_COMMIT = '64eeb7da0456367d8dda13e8b6625ac92ef264e0'
 PRODUCT_IMAGE_TRANSITIONS = (
     ('dart/lib/src/action/action_parser.dart', '0db5e9e87b7c1cfaf09936b9629974787038f5e3',
      '86df15f3408ef87c0a41924274ec1b7ba9aac1a585185eca9aab047f37c37b5c',
@@ -1813,7 +1815,9 @@ def owned_lua_classifier_migration_stage(read=None):
         parser,
         'efb1f0afca5153d62aa7e5a8ef778f02e4e41482f02ca13a074e810efaa5e118',
         (('6db7bd9a7817657968c6345c576ee5a18cbcfa91', '5fd53ce31f26380b42169948073eb5e522a9d3c9',
-          '47ce899208d868706af71cdfc4265f89203d9e6efe2564ec07f8b5cc0cab09fc'),),
+          '47ce899208d868706af71cdfc4265f89203d9e6efe2564ec07f8b5cc0cab09fc'),
+         (DIGIT_LABEL_CALL_PARENT, DIGIT_LABEL_CALL_COMMIT,
+          '966035a4f8f78c7c19f95d1d0d8a65e3b44cf42782f9b7fb617d0abc153f2a29')),
         images,
     )
     require(read(ignore) == ignore_after, 'unreviewed artifact CI source: ' + ignore)
@@ -2359,6 +2363,8 @@ def julia_action_parser_predecessor(read):
          '2a768a858752920a8307b84c3b425024e112b66cac2ab9ebbe895bbd1794c1cd'),
         ('1a58c6b21a1d432e265a26c6f08e8760dea0f976', 'b9eda7d108a9ff211c40371aa6ebd313041843bd',
          'b0478777a020408b8ce38b3d4f0ff915c6257ac9f24c88d375b10302d34e6cba'),
+        (DIGIT_LABEL_CALL_PARENT, DIGIT_LABEL_CALL_COMMIT,
+         'e07ee5083b3fa09057b88614bdbc0e3aefedd7fd18c895be6249f38c783b9516'),
     )
     original = images.image(transitions[0][0], path, expected)
     current = original
@@ -2474,7 +2480,7 @@ def falsify_owned_factory_source():
 
 
 def owned_dart_action_source_stage(read=None, images=None):
-    """Retain alias/scanner stages beneath the committed control-head repair."""
+    """Retain the alias and scanner stages beneath the reviewed parser repairs."""
     read = read_relative if read is None else read
     images = current_image_admissions(read) if images is None else images
     name = 'dart/lib/src/action/action_parser.dart'
@@ -2493,6 +2499,8 @@ def owned_dart_action_source_stage(read=None, images=None):
          'b9eda7d108a9ff211c40371aa6ebd313041843bd', '29308e3e9e3617887802fc65a023385953c1dbe9399ebf938c71ab3d5005c612'),
         ('SESSION-STARTUP-READING.58.2.8.1', 'b9eda7d108a9ff211c40371aa6ebd313041843bd',
          'd575a21e96189ecdf73a8bbfd9d1b6a7d7d3d170', 'f84e42091653c9fb4a89daa7e04e290739033f0a5828ff5a685661e9163cf756'),
+        ('SESSION-STARTUP-READING.14.5', DIGIT_LABEL_CALL_PARENT, DIGIT_LABEL_CALL_COMMIT,
+         '856be998975d759d49d5074199bfd4317f90b1634db4cae3f48dc6b0d20b64e0'),
     )
     scope = 'Source identity only; all committed images and historical results retained; live runtime proof separate'
     alias_admission = dict(owner='DART-STARTUP-READING.2.24.2',
@@ -2519,7 +2527,7 @@ def owned_dart_action_source_stage(read=None, images=None):
 
         def report(self):
             return dict(super().report(),
-                source_stage='committed control-head successor above preserved scanner and alias stages',
+                source_stage='committed parser successors above preserved scanner and alias stages',
                 scope=scope,
                 previous_alias_admission=alias_admission,
                 committed_scanner_transition=scanner_transition,
@@ -3604,12 +3612,18 @@ def owned_product_successor_reader(read, images):
     rust_expr = 'rust/linkedspec-core/src/expr.rs'
     rust_escape_commit = '76ce790ee6218b544747fa013a5f5b2fe7d7467b'
     rust_escape_parent = 'c882b8cac3cae1d258c683641ce85af77bde10ae'
+    rust_escape_sha256 = '70756284fa44698fe17b1a5b8857fccb26b78c4bdf7a679953ff9edd0bfae831'
     previous_rust_expr = images.image('3b8e44481799069580ea1bf20b5f3305f215753b', rust_expr,
                                       'e5e889dc7e2ea1cf2814266cda625113a09d5e79932320febd0214974165aabc')
     require(git('rev-parse', rust_escape_commit + '^1').strip() == rust_escape_parent.encode(),
             'Rust quoted string successor parent mismatch')
     require(images.image(rust_escape_parent, rust_expr, digest(previous_rust_expr)) == previous_rust_expr,
             'Rust quoted string successor preimage mismatch')
+    require(git('rev-parse', DIGIT_LABEL_CALL_COMMIT + '^1').strip() == DIGIT_LABEL_CALL_PARENT.encode(),
+            'Rust digit-label call successor parent mismatch')
+    require(images.image(DIGIT_LABEL_CALL_PARENT, rust_expr, rust_escape_sha256) ==
+            images.image(rust_escape_commit, rust_expr, rust_escape_sha256),
+            'Rust digit-label call successor preimage mismatch')
     reviewed = (
         ('dart/lib/src/action/action_contracts.dart', '73dcfea0d4805a2aefefb5f00cbf4cf0701fe28b',
          '1cf2ae7e71e4175d9ecb19595fe24f47c230f426379381e2f4479468579d7e9b'),
@@ -3619,8 +3633,8 @@ def owned_product_successor_reader(read, images):
          '270f0e5dc4b5b8d66de40eff7bface7bc074779004cc973cf2d8dd605621f02a'),
         (perl_contracts, perl_child_keys_commit,
          '123b301281b4111bfa1c01d7984789454123266ff452eec5e716e2382262f2b3'),
-        (rust_expr, rust_escape_commit,
-         '70756284fa44698fe17b1a5b8857fccb26b78c4bdf7a679953ff9edd0bfae831'),
+        (rust_expr, DIGIT_LABEL_CALL_COMMIT,
+         'd47e4a98bbf9962e10aaa1dfbd5068b9abf18c4f90d76e7dec259cc1be443796'),
         ('rust/linkedspec-runtime/src/engine.rs', '0cce7be20a4ab2e868154302acd4049f17003d46',
          'a56509560e177093c5181804bdee0a537050148b2bf9ce8bc3c6f398efa68682'),
         ('rust/linkedspec-runtime/src/runtime.rs', 'e7eb81e9377a5cfc7a0ea571bbb57c6d1f97c62f',
@@ -3649,6 +3663,9 @@ def owned_product_successor_reader(read, images):
             actual_current_sha256=digest(current), prior_sha256=previous['current_sha256']))
         if path == perl_contracts:
             transitions[-1].update(reviewed_transition_base=perl_call_base, committed_successor_sha256=fingerprint)
+        if path == rust_expr:
+            transitions[-1].update(reviewed_transition_base=DIGIT_LABEL_CALL_PARENT,
+                                   committed_successor_sha256=rust_escape_sha256)
     def preceding(path):
         return predecessors[path] if path in predecessors else read(path)
     return preceding, transitions

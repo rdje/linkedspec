@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Admit the static rule-call parser repairs to the historical-source CI audit.
+Repair the Perl entry span passed to a later child after an earlier call advances the cursor.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.7 forwards each selected Perl repeated-choice match to its child calls.
+SESSION-STARTUP-READING.14.8 binds the static rule-call parser repairs to the historical-source audit.
 
 ## Next Action
 
-SESSION-STARTUP-READING.14.8 owns the historical-source admissions. .14.9 owns the later child span after earlier input consumption. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
+SESSION-STARTUP-READING.14.9 owns the later child span after earlier input consumption. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.8 — Historical replay verifies the exact parser successors from the digit-label call fix.
 - SESSION-STARTUP-READING.14.7 — Repeated-choice child calls receive each selected match and preserve return collection for a rule named `minfo`.
 - SESSION-STARTUP-READING.14.6 — Perl pipe actions pass the selected match, captures and coordinates to the child.
 - HOSTED-CI.2.2.10 — The corrective run passes the earlier checks and records the later Rust MCP build exit.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.14.8 owns the historical-source admissions. .14.9 owns t
 - SUPPORTING-SOURCE-READING.2.22 — The Julia staged file loader accepts pinned Unicode rule headers and preserves function extraction.
 - SESSION-STARTUP-READING.14.2.3.8 — Blind edges, bare blind edges and `call(...)` preserve exact child keys.
 - SESSION-STARTUP-READING.14.2.3.7 — Blind-call handlers preserve exact parent labels and use private result storage.
-- REPO-HYGIENE.46 — Verified idle artifacts and a recoverable duplicate checkout were removed.
 
 ## History
 

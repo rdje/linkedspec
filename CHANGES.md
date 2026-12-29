@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-29 — Replay historical readiness after the digit-label call repair
+
+SESSION-STARTUP-READING.14.8 records the exact Lua, Julia, Dart and Rust parser
+successors and preserves the earlier source images for historical replay.
+
 ## 2026-12-28 — Pass each repeated Perl choice match to its child call
 
 SESSION-STARTUP-READING.14.7 makes each repeated-choice action forward its

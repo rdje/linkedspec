@@ -657,11 +657,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — The rendered mdBook and normal file CLI agree on the repeated-choice example. The fact card records both the repaired lifetime and the later entry span owned by `.14.9`.
 
 - ID: `SESSION-STARTUP-READING.14.8`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `009d6f03eb4062673da08c166cfbf87f64325927`.
   Goal: Admit the verified static rule-call parser repairs to the historical-source CI audit.
   Priority: After the Perl repeated-choice handoff in `.14.7` and before the next canonical publication check.
-  Issue: `bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py` exits 1 on the current product sources. The first rejection is `unreviewed artifact CI source: lua/src/linkedspec/action_parser.lua` in `owned_lua_classifier_migration_stage`. The audit still expects the source before `SESSION-STARTUP-READING.14.5`.
+  Issue: At activation, `bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py` exited 1. The first rejection was `unreviewed artifact CI source: lua/src/linkedspec/action_parser.lua` in `owned_lua_classifier_migration_stage`. The audit expected the source before `SESSION-STARTUP-READING.14.5`.
+  Evidence: The baseline Lua classifier, Julia parser, Dart action and Rust product-image readers independently rejected their parser sources. Each source on the digit-label fix's Git parent matches the exact previously accepted image.
   Acceptance: Identify each affected source admission, bind the reviewed successor and its exact predecessor, preserve historical restoration and rejection controls, and run the canonical audit against the actual candidate.
+  Verification tier: `focused`
+  Focused checks: Exercise each historical-source reader with the exact current parser, its immediate predecessor and modified current bytes. Run `bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py`.
+  Canonical trigger: Next clean push. This updates the existing historical audit's source identities for an already-tested parser repair.
+  Claim verification: none: Exact source identities and replay behavior using existing historical inputs.
+  Verification: All four stage-specific checks pass on the current sources and reject both substituted sources. The full historical checkpoint passes with its original log reads denied and reports no tracked writes. It retains the Dart and Lua corruption controls and the Rust immediate predecessor control.
+  Commit: `SESSION-STARTUP-READING.14.8: replay the digit-label parser repairs`.
+
+  Acceptance Checklist (.14.8):
+
+  - [x] **REPRODUCE / ISSUE** — The canonical audit rejects the Lua parser. The actual stage readers also reject the Julia, Dart and Rust parsers changed by `.14.5`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The Lua classifier migration, Julia lexical repair, Dart action parser and Rust product successor readers bind current bytes to the last admitted parser repairs. The `.14.5` commit changes the four current images above those stages.
+  - [x] **FIX** — Accept the exact `.14.5` source images and check that its Git parent carries the earlier admitted bytes.
+  - [x] **ADDRESSED (verified)** — The focused source readers accept all four actual current images and restore their earlier source images. Each reader rejects both the immediate predecessor substituted for the current source and a current source with appended bytes.
+  - [x] **NO REGRESSION** — The historical checkpoint restores its isolated inputs, replays the prior audit without opening original logs and passes its existing recovery and corruption controls.
+  - [x] **LOCKSTEP** — The task tree, roadmap and Knowledge Map connect this replay to the Dot BUG-006 repair in `.14.5`.
 
 - ID: `SESSION-STARTUP-READING.14.9`
   Status: `pending`

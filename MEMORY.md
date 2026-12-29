@@ -1,19 +1,19 @@
 # MEMORY
 
-- activation_commit: `8f2044b5d4cb916a40a7de7fd8fc82e28843d55d` — clean activation for SESSION-STARTUP-READING.14.7.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.7`, subject `SESSION-STARTUP-READING.14.7: pass each Perl repeated-choice match to its child`.
-- active_work_unit: `SESSION-STARTUP-READING.14.8` admit the static rule-call parser repairs to the historical-source CI audit.
+- activation_commit: `009d6f03eb4062673da08c166cfbf87f64325927` — clean activation for SESSION-STARTUP-READING.14.8.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.8`, subject `SESSION-STARTUP-READING.14.8: replay the digit-label parser repairs`.
+- active_work_unit: `SESSION-STARTUP-READING.14.9` preserve a Perl child's incoming match span after the cursor advances.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Run the historical audit and bind the exact parser successors needed for the canonical gate. `.14.9` owns Perl entry spans after earlier input consumption. `HOSTED-CI.2.2.11` awaits arm64 runner capacity for a debug retry.
+- next_action: Preserve the carried match span when one child advances the cursor before a later call. Check native and emitted handlers and the capture-slice controls. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
 - in_flight_uncommitted: None in main.
 - publication: `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f` is published with an exact local canonical receipt. Run `52314496351` attempt 2 passed the earlier checkpoints and exited 101 during a Rust MCP build. The exact local Rust MCP library suite passes. Debug attempts 3 and 4 ended without a macOS arm64 runner.
-- audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005 for native and emitted Perl root choices. `.14.5` repairs BUG-006 across Rust, Dart, Julia and Lua. `.14.6` and `.14.7` repair the Perl pipe and repeated-choice child handoffs.
+- audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005. `.14.5` repairs BUG-006 and `.14.8` verifies historical replay. `.14.6` and `.14.7` repair the Perl pipe and repeated-choice child handoffs.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: Knowledge Map routes Perl E and Default finalization, Julia repeated LX, Dart child entry, and Rust runtime observation. Julia .2.18.2 and .2.16.2 require canonical receipts. Startup .14.2 owns Perl result isolation. The Julia and Dart startup trees retain the broader verification work.
-- host_coordination: ReasonBraid is offline per director. Check host RAM before each heavy job and run at most one at a time.
-- dependency_reuse: .80.2.1 awaits the RGX publication for downstream replay. See `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`.
-- quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
-- receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
+- host_coordination: ReasonBraid is active with ignored state under `.linkedspec-data/.reasonbraid-cli/`. Follow announced quiet windows and check host RAM before starting heavy work. Run at most one heavy job at a time.
+- dependency_reuse: RGX reports `2b5aee14fc1eeb84c00a4e918ce267418aa700e2` on `candidate-2026-12-28`. `.80.2.1` owns downstream replay. See `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`.
+- quantifier_home: `docs/knowledge/dart-regex-quantifier-literal-corruption.md` records the repair and focused checks. Broader `.2.16.2` remains deferred.
+- receiver_home: `docs/knowledge/dart-input-slice-boundary-gaps.md` records the typed receiver repair and focused checks. Parent `.2.15.2` remains open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: S-expression .3 binds the long-string repair to canonical proof. Lua switch .2.7.2, carrier .2.24.6, shared parity .54.3 and Julia selector .2.23.2 retain separate verification.
