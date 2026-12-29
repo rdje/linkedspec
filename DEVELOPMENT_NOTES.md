@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-29 — Supply the actual carriage return in the Perl pattern regression
+
+The December quoted-value repair preserves backslash plus `r` in the inline
+subject. Source dumping and independent Perl matching confirm that this
+subject returns `0` for a literal-CR pattern. A subject containing the actual
+CR returns `1`, including when the statement ends in a comment.
+
 ## 2026-12-29 — Select adjacent Perl validation lines by their physical index
 
 `Validation::get_dsl_context` counts newlines before the reported position

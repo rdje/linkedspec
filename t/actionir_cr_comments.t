@@ -39,7 +39,10 @@ for my $case (
 
 check_execution('nested', "if(1) {\r name=\"ok\" # note; )\r return(name)\r}", 'ok');
 check_execution('quoted', "name=\"a#\rb\" # note\rreturn(name)", "a#\rb");
-check_execution('pattern', "name=matches(\"a#\\rb\", /a#\rb/) # note\rreturn(name)", 1);
+# The quoted DSL operand preserves a written backslash-r as two characters.
+check_execution('written escape with physical CR pattern', "name=matches(\"a#\\rb\", /a#\rb/) # note\rreturn(name)", 0);
+check_execution('physical CR pattern', "name=matches(\"a#\rb\", /a#\rb/) # note\rreturn(name)", 1);
+check_execution('case-insensitive physical CR pattern', "name=matches(\"A#\rB\", /a#\rb/i) # note\rreturn(name)", 1);
 is(LinkedSpec::call_spec_handler_subst('Top', "name=q#a\rb# # note\rreturn(name)"),
  "\$name = q#a\rb#; # note\nreturn \$name", 'a host hash quote retains its CR');
 is(LinkedSpec::call_spec_handler_subst('Top', 'return("ok") # eof'),

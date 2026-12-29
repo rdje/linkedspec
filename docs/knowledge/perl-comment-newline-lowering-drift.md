@@ -18,7 +18,8 @@ answers:
   - "which backends reject a tight comment that resembles a named regex"
   - "which backends require an arrow for named child selectors"
   - "how do Dart and Julia preserve named bare selectors and reject malformed unchecked edges"
-date: 2026-12-15
+  - "why does a Perl physical CR pattern return zero against a quoted backslash-r"
+date: 2026-12-29
 status: confirmed-open
 tags: [perl, actionir, statement-split, comments, newline, lowering, SESSION-STARTUP-READING]
 evidence: ".86.4.8.2 adds six exact public/lowered/fragment-depth cases: inline pattern/) comments reduce depth to0 and cause a later unexpected brace; no-comment and standalone-comment twins retain1. Existing .34.1 owns validation as well as separator repair. SESSION-STARTUP-READING.3.2.33: twelve distinct public Get/Core/substitution combinations; the three inline-comment cases repeated with dump_parser_source inspection. Source owners: StatementSplit/Mode.pm 21–29, StatementSplit/Core.pm, RewritePipeline.pm 189–203 and 519–527."
@@ -76,6 +77,14 @@ original source and decoded offsets stay intact.
 
 Run `prove -Iperl t/actionir_cr_comments.t t/actionir_statement_source_frames.t t/multiline_helper_pattern_validation.t`
 under the managed wrapper for live, emitted, source-frame and payload checks.
+
+`SESSION-STARTUP-READING.34.5` verifies the carriage-return pattern case against
+the quoted-value contract from `SUPPORTING-SOURCE-READING.2.4` (`b821596e5`). The
+written `\r` in the old test is two characters in the subject. A pattern with a
+physical carriage return correctly returns `0` for that subject and `1` for the
+physical-CR subject. Native and emitted execution agree with a direct Perl regex
+on both sides of the comparison, with and without a trailing comment. The Perl
+CR suite now tests both subject spellings and the case-insensitive pattern.
 
 `.34.3` owns the peer difference. Run the primary commands with
 `--inline-spec` containing `Top::\n /x/ -> Top {\nname="ok" # note\rreturn(name)\n }\n`

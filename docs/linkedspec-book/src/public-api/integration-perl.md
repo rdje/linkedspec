@@ -367,13 +367,11 @@ Recognition uses the helper's pattern position while preserving numeric slash
 calls and existing Perl compatibility expressions. It does not introduce a
 regex-valued variable type.
 
-An escape-lowering limitation remains: `"\n"` currently stays
-backslash-plus-`n` through ordinary assignment/return lowering,
-while the inline helper example above decodes it as LF
-(`SUPPORTING-SOURCE-READING.2.4`). The input-capture example uses `match_text()`
-to obtain exact subject bytes from input; the quoted-subject example uses an actual line
-ending in its quoted value. Check both failure channels described
-below; a returned parser alone does not establish successful execution.
+Quoted DSL values preserve `\n` and `\r` as a backslash followed by a letter,
+including when passed directly to a helper. To match a physical line ending,
+use `match_text()` to read it from the input or put the actual line ending in
+the quoted subject. The examples above show both approaches. Check both
+failure channels described below when invoking a parser.
 
 For arithmetic division, `div(14, 2)` works at the end of an action block.
 The equivalent slash call `/(14, 2)` also works before a block's closing brace,

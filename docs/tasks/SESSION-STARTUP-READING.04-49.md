@@ -187,7 +187,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Preserve literal data and invocation-local result state in I-block and repeated-action emission.
   Dependencies: `.3`, `.4`, `.5` required-reading completion; blind occurrence repair `.13` precedes this activity.
-  Children: `.14.1`, `.14.2`, `.14.3`
+  Children: `.14.1` through `.14.10`.
 - ID: `SESSION-STARTUP-READING.14.1`
   Status: `pending`
   Goal: Rewrite executable I-block/repeated-action returns without modifying literals, identifiers, or nested return scopes.
@@ -720,6 +720,13 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — Native and fresh emitted execution agree on the carried match, exact endpoints, marks, rewind, local captures, anonymous slices and final cursor. The exact current contracts source restores the historical predecessor and rejects modified or superseded inputs.
   - [x] **NO REGRESSION** — Lifecycle, anonymous capture, typed-source and recognition controls pass, including defined empty capture and existing cursor behavior.
   - [x] **LOCKSTEP** — The mdBook shows the later-child example and its verified output from the normal file CLI. The knowledge card records the marker and capture boundary ownership.
+
+- ID: `SESSION-STARTUP-READING.14.10`
+  Status: `pending`
+  Goal: Update the generated-source assertions for the selected Perl root entry match introduced by .14.4.
+  Reproduce: `t/generated_source_contract.t` expects absent text and an empty span in `root-edge` and `root-leading-trivia`, even though both actions run after `/x/` matches. Native and standalone runs return `x` with spans `[0,1)` and `[5,6)` respectively. The actual initial no-match control passes.
+  Acceptance: Derive the expected coordinates independently from the authored specs and input. Preserve the empty pre-selection entry, exact selected text, rewind and warning checks, and existing named, empty, zero and Unicode captures. Restore the complete generated-source suite.
+  Schedule: Next product verification repair after .34.5. Physical occurrence diagnostics remain queued under .11.2.
 
 - ID: `SESSION-STARTUP-READING.15`
   Status: `pending`
@@ -1804,11 +1811,26 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Book, Knowledge and roadmap.
 
 - ID: `SESSION-STARTUP-READING.34.5`
-  Status: `pending`
-  Goal: Restore the expected match result for a Perl regex containing a carriage return beside a CR-terminated comment.
+  Status: `done`
+  Activation commit: `b6f4416df478f161d0132e58a1edc8200778f153`.
+  Goal: Correct the Perl CR-pattern regression subject and public quoted-value guidance.
   Reproduce: `t/actionir_cr_comments.t` reports `0` for `pattern live result` and `pattern emitted result`, both expected `1`. The `.11.1` probe observes both failures with `Validation.pm` from `1bc0c93408dbfeae785a0ceedb61e6a78b4d981f` and with the physical-line repair. The parser and emitted program load and their context stays clear.
   Acceptance: Identify the failing operand with `LinkedSpec::Get`, source dumping and comment-free controls. Restore the authored match through native and freshly emitted Perl. Preserve comment boundaries, literal CR, pattern flags, and the quoted-string and host-quote controls.
-  Schedule: Next product repair after .11.1. Physical occurrence diagnostics remain queued under .11.2.
+  Verification tier: `focused`
+  Focused checks: Native `LinkedSpec::Get` with `dump_parser_source`, isolated `call_spec_handler_subst`, independently emitted execution and direct Perl regex oracle; CR comment, multiline regex and generated-source Perl suites; `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This corrects a stale test input and public explanation of the existing string contract.
+  Claim verification: none: Exact authored subject, pattern and match assertions.
+  Verification: CR-comment and multiline regex suites pass. The quoted-value checks in the generated-source suite pass. Its root-entry assertions fail with the existing .14.4 API behavior and belong to .14.10.
+  Commit: `SESSION-STARTUP-READING.34.5: test physical carriage returns in Perl regex subjects`.
+
+  Acceptance Checklist (.34.5):
+
+  - [x] **REPRODUCE / ISSUE** — Native `LinkedSpec::Get` and the emitted handler return `0` for the older test's written escape, where the fixture expects `1`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `call_spec_handler_subst` and generated source show that the quoted subject contains a backslash and `r` under the string contract. The pattern contains a physical carriage return.
+  - [x] **FIX** — Supply a physical carriage return for the matching test. Keep the written escape as a negative control and add a case-insensitive physical pattern.
+  - [x] **ADDRESSED (verified)** — Native and independently emitted execution match the direct Perl regex oracle for both subjects, with and without comments.
+  - [x] **NO REGRESSION** — `t/actionir_cr_comments.t` PASS, including original quote and comment behavior and the `i` flag with the physical pattern.
+  - [x] **LOCKSTEP** — The Perl integration chapter explains the same string rule for a direct helper operand. `bash tools/run_mdbook_local.sh` PASS.
 
 - ID: `SESSION-STARTUP-READING.35`
   Status: `done` / repaired through TYPE-REFERENCE-BOOK.1.2.22

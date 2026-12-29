@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair the Perl carriage-return regex case that returns the wrong match result.
+Verify the selected match span in generated Perl root actions.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.11.1 shows the correct adjacent source lines in Perl validation errors.
+SESSION-STARTUP-READING.34.5 verifies the physical carriage-return regex and the written escape in native and emitted Perl.
 
 ## Next Action
 
-SESSION-STARTUP-READING.34.5 owns the failing Perl carriage-return pattern test. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
+SESSION-STARTUP-READING.14.10 owns outdated selected-root expectations in the generated-source suite. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.34.5 — The Perl CR comment suite checks both a physical carriage return and a written backslash-r in a regex subject.
 - SESSION-STARTUP-READING.11.1 — Perl validation diagnostics show the actual following line and retain a line that consists of `0`.
 - SESSION-STARTUP-READING.58.6 — Native and emitted Perl report the action-relative Unicode-scalar range of a failing write selector.
 - SESSION-STARTUP-READING.14.9 — A later Perl child reads, marks and rewinds to the original match after an earlier call consumes input.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.34.5 owns the failing Perl carriage-return pattern test.
 - SESSION-STARTUP-READING.14.2.3.10 — Perl action calls preserve the full pinned Unicode callee.
 - SESSION-STARTUP-READING.14.2.3.9 — Native and standalone Perl preserve pinned Unicode rule headers and exact selection.
 - HOSTED-CI.2.2.7 — Required offline Rust carrier workspaces use the repository lockfile and failed probes expose stderr.
-- HOSTED-CI.2.2.6 — Hosted selector replay passes. The later offline Rust carrier failure has a local reproduction.
 
 ## History
 
