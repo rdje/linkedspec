@@ -32,7 +32,20 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.47`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.48`.
+
+- ID: `REPO-HYGIENE.48`
+  Status: `done`
+  Activation commit: `cf3819c69bf51efe4ad44be97121b18680ad9e70`.
+  Goal: Reclaim unused LinkedSpec build and scratch artifacts after the December 29 disk report.
+  Acceptance: Measure the candidate paths. Remove only ignored, idle and demonstrably regenerable products. Preserve source, recovery inputs, active work and caches required by offline workflows. Verify removal and record what can be rebuilt.
+  Verification tier: `focused`
+  Focused checks: Scoped `du`, Git ignore/index and repository-boundary checks, permitted host open-file and Cargo-lock checks, verified mdBook layouts, exact abandoned-run marker and group checks, gzip round-trip and residue, locked offline Cargo metadata and book rendering.
+  Canonical trigger: Next clean publication boundary. This records local disposal of ignored artifacts.
+  Claim verification: none: Exact disposal and recovery checks from a dated local cleanup, with changing volume totals kept out of the acceptance record.
+  Outcome: Removed `rust/target`, superseded rendered books, and the abandoned `pre-commit.ECakLF` scratch run. The same-volume Cargo dependency store, current mdBook render, and worktree recovery remain available. Historical fixture readers and monitor packs retain their original paths.
+  Recover the archived logs with `gzip -dk` on `.linkedspec-data/scratch/backend-integration22/clean-bootstrap.log.gz` or `.linkedspec-data/scratch/backend-integration83/public-interface/bootstrap.log.gz`. Their decompressed SHA-256 digests match the original logs. Build Rust again with the standard locked offline Cargo workflow. Render the book with `bash tools/run_mdbook_local.sh`.
+  Commit: `REPO-HYGIENE.48: record December 29 idle artifact cleanup`.
 
 - ID: `REPO-HYGIENE.47`
   Status: `pending`

@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-29 — Reclaim idle LinkedSpec artifacts
+
+REPO-HYGIENE.48 removed the idle Rust build target, superseded book renders,
+and one abandoned pre-commit workspace. The two archived bootstrap logs can
+be decompressed to recover their original bytes.
+
 ## 2026-12-29 — Distinguish a written escape from a physical CR in Perl regex tests
 
 SESSION-STARTUP-READING.34.5 tests the physical carriage-return match and

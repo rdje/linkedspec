@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-29 — Verify the December 29 cleanup boundaries
+
+The scratch cleanup checked open paths and the Cargo target lock before
+removal. Managed scratch was eligible only after its recorded process group
+had exited. Locked offline Cargo metadata passed with the dependency store
+still present.
+
 ## 2026-12-29 — Supply the actual carriage return in the Perl pattern regression
 
 The December quoted-value repair preserves backslash plus `r` in the inline

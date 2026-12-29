@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `b6f4416df478f161d0132e58a1edc8200778f153` — clean activation for SESSION-STARTUP-READING.34.5.
-- latest_completed_leaf: `SESSION-STARTUP-READING.34.5`, subject `SESSION-STARTUP-READING.34.5: test physical carriage returns in Perl regex subjects`.
+- activation_commit: `cf3819c69bf51efe4ad44be97121b18680ad9e70` — clean activation for REPO-HYGIENE.48.
+- latest_completed_leaf: `REPO-HYGIENE.48`, subject `REPO-HYGIENE.48: record December 29 idle artifact cleanup`.
 - active_work_unit: `SESSION-STARTUP-READING.14.10` align the generated-source regression with selected Perl root entry spans.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Verify the root and leading-trivia spans in `t/generated_source_contract.t` against `.14.4`. Repeated-occurrence diagnostics remain queued under `.11.2`. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
@@ -28,7 +28,7 @@
 - corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, acknowledged reply `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: Dot's escape-parity repair is in `SUPPORTING-SOURCE-READING.2.4`. Check the slice receipt against deferred substitution verification `.59.7` after the requested work. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: `3f567b682` verifies the latest recorded change-history and engineering-notes rollovers against their source ranges.
-- cleanup: REPO-HYGIENE.46 and `docs/ARTIFACT_CLEANUP.md` record the December 27 disposal. Recovery is under `.linkedspec-data/scratch/perl-worktree-preservation.xwbBRgnS/`. REPO-HYGIENE.26 owns retained readers and .47 owns generated Unicode classifier retirement.
+- cleanup: REPO-HYGIENE.48 and `docs/ARTIFACT_CLEANUP.md` record December 29 disposal. `.46` retains checkout recovery under `.linkedspec-data/scratch/perl-worktree-preservation.xwbBRgnS/`. `.26` owns retained readers and `.47` owns Unicode classifier retirement.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. Preserve existing Git history. Push only after publication prerequisites and authority are satisfied.
 - history: Older checkpoint identities and producer epochs live in Git, knowledge cards and task trees.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

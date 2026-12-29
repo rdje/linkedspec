@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-12-27T15:52:50Z
-- Summary: REPO-HYGIENE.46 removed idle Cargo products, archive-identical replays, compiler intermediates and completed logs, and retired a duplicate LinkedSpec checkout with independently verified recovery files. Locked offline Cargo metadata and the published CI receipt pass.
+- Date: 2026-12-29T07:07:37Z
+- Summary: REPO-HYGIENE.48 removed the idle Rust build target, obsolete mdBook renders, and an abandoned pre-commit run. Two bootstrap logs were replaced with byte-verified gzip copies. Locked offline Cargo metadata passes.
