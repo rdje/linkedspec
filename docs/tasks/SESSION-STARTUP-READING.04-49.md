@@ -681,11 +681,29 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — The task tree, roadmap and Knowledge Map connect this replay to the Dot BUG-006 repair in `.14.5`.
 
 - ID: `SESSION-STARTUP-READING.14.9`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `1d3855b3cf40a6c38c30416a90384e583d980279`.
   Goal: Preserve the incoming match span for a later Perl child call after the cursor advances.
   Priority: After `.14.8` reopens the canonical verification route.
   Issue: A repeated parent matches `A` at `[0,1)` in `Ax!`, its first child consumes `x`, and `LE` calls another child. The later child receives named capture `A` from the parent's match, but `entry_text()` returns `x` over `[1,2)`. The compiled handler preamble seeds `$IPOS` from the current cursor while the capture values come from the supplied match record.
   Acceptance: Preserve the carried match's text, groups and span across earlier input consumption while keeping the invocation cursor, recursion and explicit capture-slice behavior correct. Compare native and emitted handlers and verify a deliberately advanced input with distinct adjacent text.
+  Historical replay: If entry-helper lowering changes, bind the exact current Perl contracts source while retaining the admitted symbolic-call and child-key history.
+  Attribution: After carrying the selected offset, the emitted marks, numeric entry readers and rewind point at the parent's match. The emitted `entry_text()` in assignments and return arrays still uses the cursor-relative body from `MethodLowering.pm`. Route that typed value and the contract lowering through the same entry-span reader.
+  Verification tier: `focused`
+  Focused checks: Native and freshly loaded emitted Perl over an advanced Unicode cursor, including entry text, coordinates, named groups, marks, rewind, anonymous slices and a control with the carried endpoint removed. Run `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/capture_boundary_number_results.t t/capture_boundary_text_results.t t/typed_source_location_perl_contract.t t/recognition_handler_effects.t`, the typed source and gap contract checks, the historical Perl source controls, the ordinary file CLI example and book rendering.
+  Canonical trigger: Next clean push. This repairs the source location of an already supported Perl entry match.
+  Claim verification: none: Exact expected spans, values and cursor offsets from authored regression inputs.
+  Verification: The focused lifecycle, numeric and text capture, typed-location and recognition suites pass. Native and standalone probes agree on both late child matches. The neutral source and gap checks, historical source controls, file CLI example and rendered book also pass.
+  Commit: `SESSION-STARTUP-READING.14.9: preserve entry spans across later Perl calls`.
+
+  Acceptance Checklist (.14.9):
+
+  - [x] **REPRODUCE / ISSUE** — Native and independently loaded handlers read the advanced input through `entry_text()` when the later child still receives the earlier named group. Removing the carried endpoint from fresh emitted source reproduces this on both repetitions.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The Perl preamble establishes `$IPOS` from the invocation position. Entry projections and their typed and contract lowerings used that boundary instead of the selected match endpoint.
+  - [x] **FIX** — Record the selected endpoint immediately after matching. Reuse it for entry text, numeric coordinates, entry marks and rewind while keeping `$IPOS` for anonymous capture-slice operations.
+  - [x] **ADDRESSED (verified)** — Native and fresh emitted execution agree on the carried match, exact endpoints, marks, rewind, local captures, anonymous slices and final cursor. The exact current contracts source restores the historical predecessor and rejects modified or superseded inputs.
+  - [x] **NO REGRESSION** — Lifecycle, anonymous capture, typed-source and recognition controls pass, including defined empty capture and existing cursor behavior.
+  - [x] **LOCKSTEP** — The mdBook shows the later-child example and its verified output from the normal file CLI. The knowledge card records the marker and capture boundary ownership.
 
 - ID: `SESSION-STARTUP-READING.15`
   Status: `pending`

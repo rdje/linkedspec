@@ -708,20 +708,31 @@ sub _build_return_contracts {
  ])
 }
 
+use constant ENTRY_MATCH_END_EXPR => q{($$info{__linkedspec_selected_match_end} // $IPOS)};
+
+sub _with_entry_match_end {
+ my ($body) = @_;
+ return 'do { my $__ls_entry_end = ' . ENTRY_MATCH_END_EXPR . '; ' . $body . ' }';
+}
+
+sub _entry_text_value_expr {
+ return _with_entry_match_end(q{defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $__ls_entry_end - length($IMATCH), $__ls_entry_end, "entry_text") : undef});
+}
+
 # Existing native getter expressions are also value operands before fluent
 # defaults/math are emitted. Keep projection labels and absence fallbacks exact.
 sub _readonly_entry_match_number_value_expr {
  my ($method) = @_;
  state $expressions = {
-  entry_len => q{do { defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_length($info, $STRING, $IPOS - length($IMATCH), $IPOS, "entry_len") : length($IMATCH) }},
-  entry_start_pos => q{do { LinkedSpec::SourceLocation::Runtime::span_start_offset($info, $STRING, $IPOS - length($IMATCH // ""), $IPOS, "entry_start_pos") }},
-  entry_end_pos => q{do { LinkedSpec::SourceLocation::Runtime::position_offset($info, $STRING, $IPOS, "entry_end_pos") }},
-  entry_line => q{do { LinkedSpec::SourceLocation::Runtime::span_start_line($info, $STRING, $IPOS - length($IMATCH // ""), $IPOS, "entry_line") }},
-  entry_start_line => q{do { LinkedSpec::SourceLocation::Runtime::span_start_line($info, $STRING, $IPOS - length($IMATCH // ""), $IPOS, "entry_start_line") }},
-  entry_end_line => q{do { LinkedSpec::SourceLocation::Runtime::position_line($info, $STRING, $IPOS, "entry_end_line") }},
-  entry_col => q{do { LinkedSpec::SourceLocation::Runtime::span_start_column($info, $STRING, $IPOS - length($IMATCH // ""), $IPOS, "entry_col") }},
-  entry_start_col => q{do { LinkedSpec::SourceLocation::Runtime::span_start_column($info, $STRING, $IPOS - length($IMATCH // ""), $IPOS, "entry_start_col") }},
-  entry_end_col => q{do { my $__ls_entry_end_col = LinkedSpec::SourceLocation::Runtime::position_column($info, $STRING, $IPOS, "entry_end_col"); defined($__ls_entry_end_col) ? $__ls_entry_end_col : 0 }},
+  entry_len => _with_entry_match_end(q{defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_length($info, $STRING, $__ls_entry_end - length($IMATCH), $__ls_entry_end, "entry_len") : length($IMATCH)}),
+  entry_start_pos => _with_entry_match_end(q{LinkedSpec::SourceLocation::Runtime::span_start_offset($info, $STRING, $__ls_entry_end - length($IMATCH // ""), $__ls_entry_end, "entry_start_pos")}),
+  entry_end_pos => _with_entry_match_end(q{LinkedSpec::SourceLocation::Runtime::position_offset($info, $STRING, $__ls_entry_end, "entry_end_pos")}),
+  entry_line => _with_entry_match_end(q{LinkedSpec::SourceLocation::Runtime::span_start_line($info, $STRING, $__ls_entry_end - length($IMATCH // ""), $__ls_entry_end, "entry_line")}),
+  entry_start_line => _with_entry_match_end(q{LinkedSpec::SourceLocation::Runtime::span_start_line($info, $STRING, $__ls_entry_end - length($IMATCH // ""), $__ls_entry_end, "entry_start_line")}),
+  entry_end_line => _with_entry_match_end(q{LinkedSpec::SourceLocation::Runtime::position_line($info, $STRING, $__ls_entry_end, "entry_end_line")}),
+  entry_col => _with_entry_match_end(q{LinkedSpec::SourceLocation::Runtime::span_start_column($info, $STRING, $__ls_entry_end - length($IMATCH // ""), $__ls_entry_end, "entry_col")}),
+  entry_start_col => _with_entry_match_end(q{LinkedSpec::SourceLocation::Runtime::span_start_column($info, $STRING, $__ls_entry_end - length($IMATCH // ""), $__ls_entry_end, "entry_start_col")}),
+  entry_end_col => _with_entry_match_end(q{my $__ls_entry_end_col = LinkedSpec::SourceLocation::Runtime::position_column($info, $STRING, $__ls_entry_end, "entry_end_col"); defined($__ls_entry_end_col) ? $__ls_entry_end_col : 0}),
   match_len => q{do { defined($LMATCH) && defined($LSPOS) ? LinkedSpec::SourceLocation::Runtime::span_length($info, $STRING, $LSPOS - length($LMATCH), $LSPOS, "match_len") : undef }},
   match_start_pos => q{do { defined($LMATCH) && defined($LSPOS) ? LinkedSpec::SourceLocation::Runtime::span_start_offset($info, $STRING, $LSPOS - length($LMATCH), $LSPOS, "match_start_pos") : undef }},
   match_end_pos => q{do { defined($LMATCH) && defined($LSPOS) ? LinkedSpec::SourceLocation::Runtime::position_offset($info, $STRING, $LSPOS, "match_end_pos") : undef }},
@@ -767,7 +778,8 @@ sub _cursor_compatibility_value_expr {
  my %values = (
   save_cursor => q{do { LinkedSpec::SourceLocation::Runtime::cursor_checkpoint_compatibility($info, $STRING, pos($$STRING), "save_cursor") }},
   restore_cursor => q{do { my $__ls_cursor_stack = ref($$info{cursor_stack}) eq 'ARRAY' ? $$info{cursor_stack} : undef; if ($__ls_cursor_stack && @{$__ls_cursor_stack}) { my $__ls_saved_cursor = pop @{$__ls_cursor_stack}; LinkedSpec::SourceLocation::Runtime::cursor_state_write_compatibility($info, $STRING, $__ls_saved_cursor, "restore_cursor") if defined($__ls_saved_cursor); } undef }},
-  rewind_entry_start => q{LinkedSpec::SourceLocation::Runtime::cursor_state_write_compatibility($info, $STRING, $IPOS - length($IMATCH // ""), "rewind_entry_start")},
+  rewind_entry_start => q{LinkedSpec::SourceLocation::Runtime::cursor_state_write_compatibility($info, $STRING, }
+   . ENTRY_MATCH_END_EXPR . q{ - length($IMATCH // ""), "rewind_entry_start")},
   rewind_match_start => q{LinkedSpec::SourceLocation::Runtime::cursor_state_write_compatibility($info, $STRING, $LSPOS - length($LMATCH), "rewind_match_start")},
  );
  return $values{$method}
@@ -1018,7 +1030,8 @@ sub _named_mark_write_statement_body_expr {
   mark_input_start => '0',
   mark_input_end => 'LinkedSpec::SourceLocation::Runtime::source_length($info, $STRING, "mark_input_end")',
   mark_here => 'pos $$STRING',
-  mark_entry_start => '$IPOS - length($IMATCH // "")', mark_entry_end => '$IPOS',
+  mark_entry_start => ENTRY_MATCH_END_EXPR . ' - length($IMATCH // "")',
+  mark_entry_end => ENTRY_MATCH_END_EXPR,
   mark_match_start => '$LSPOS - length($LMATCH)', mark_match_end => '$LSPOS',
  };
  my $result = $method =~ /\Amark_input_/o ? '1' : '$__ls_mark';
@@ -2142,7 +2155,7 @@ sub _build_capture_and_cursor_contracts {
    unresolved_pattern => qr/\bentry_text\s*\(\s*\)/o,
    lower              => sub {
     my ($code) = @_;
-    $code =~ s/\bentry_text\s*\(\s*\)/do { defined(\$IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text(\$info, \$STRING, \$IPOS - length(\$IMATCH), \$IPOS, "entry_text") : undef }/g;
+    $code =~ s/\bentry_text\s*\(\s*\)/_entry_text_value_expr()/ge;
     return $code
    },
   },

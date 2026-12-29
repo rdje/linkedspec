@@ -3604,7 +3604,10 @@ def owned_product_successor_reader(read, images):
     perl_child_keys_commit = '23b8e1b7853c05a6e388a3555b32fecc25c07325'
     perl_child_keys_parent = '58f2d999b041f621684f119aae150b35fc76d7c0'
     perl_call_base = '551f7108d2dec6bba1d132e7924838268186b4ad'
+    perl_call_commit = '334bd0c858b1f91aeea6abb5f5662e89a4f59454'
     perl_call_sha256 = '0429447a5c081311daf0fc2cd89ec14f445c3224945ffde60631c7974f20d1df'
+    perl_entry_span_base = '1d3855b3cf40a6c38c30416a90384e583d980279'
+    perl_entry_span_sha256 = 'e4076836e26137f709d63976c18a09038318b48c593eba7238a86403040dc0f5'
     require(git('rev-parse', perl_child_keys_commit + '^1').strip() == perl_child_keys_parent.encode(),
             'Perl child-rule successor parent mismatch')
     images.image(perl_child_keys_parent, perl_contracts,
@@ -3654,7 +3657,13 @@ def owned_product_successor_reader(read, images):
             require(git('merge-base', commit, perl_call_base).strip() == commit.encode() and
                     images.image(perl_call_base, path, fingerprint) == committed,
                     'Perl symbolic call successor preimage mismatch')
-            admitted_current = digest(current) == perl_call_sha256
+            require(git('rev-parse', perl_call_commit + '^1').strip() == perl_call_base.encode(),
+                    'Perl symbolic call successor parent mismatch')
+            require(git('merge-base', perl_call_commit, perl_entry_span_base).strip() == perl_call_commit.encode() and
+                    images.image(perl_entry_span_base, path, perl_call_sha256) ==
+                    images.image(perl_call_commit, path, perl_call_sha256),
+                    'Perl entry span successor preimage mismatch')
+            admitted_current = digest(current) == perl_entry_span_sha256
         else:
             admitted_current = current == committed
         require(admitted_current, 'unreviewed current product successor: ' + path)
@@ -3662,7 +3671,9 @@ def owned_product_successor_reader(read, images):
         transitions.append(dict(path=path, source_commit=commit, prior_commit=prior,
             actual_current_sha256=digest(current), prior_sha256=previous['current_sha256']))
         if path == perl_contracts:
-            transitions[-1].update(reviewed_transition_base=perl_call_base, committed_successor_sha256=fingerprint)
+            transitions[-1].update(reviewed_transition_base=perl_call_base, committed_successor_sha256=fingerprint,
+                                   entry_span_transition_base=perl_entry_span_base,
+                                   entry_span_preimage_sha256=perl_call_sha256)
         if path == rust_expr:
             transitions[-1].update(reviewed_transition_base=DIGIT_LABEL_CALL_PARENT,
                                    committed_successor_sha256=rust_escape_sha256)
@@ -3681,6 +3692,9 @@ def falsify_product_successors(read, images, transitions):
         if 'reviewed_transition_base' in row:
             preimage = images.image(row['reviewed_transition_base'], source, row['committed_successor_sha256'])
             controls.append(('transition-preimage', preimage))
+        if 'entry_span_transition_base' in row:
+            preimage = images.image(row['entry_span_transition_base'], source, row['entry_span_preimage_sha256'])
+            controls.append(('entry-span-preimage', preimage))
         for label, candidate in controls:
             def corrupt(path):
                 return candidate if source == path else read(path)

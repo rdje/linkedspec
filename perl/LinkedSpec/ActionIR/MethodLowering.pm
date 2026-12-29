@@ -8012,7 +8012,9 @@ my $lower_numeric_array_reducer_source_expr = sub {
   return $trimmed
    if ref($deps->{__user_function_call_stack}) eq 'ARRAY'
    && @{$deps->{__user_function_call_stack}};
-  return 'do { defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $IPOS - length($IMATCH), $IPOS, "entry_text") : undef }';
+  return LinkedSpec::OwnerDispatch::dispatch_owner_call(
+   __PACKAGE__, 'LinkedSpec::ActionIR::Contracts', '_entry_text_value_expr',
+  );
  }
  if ($method_call && $method_call->{method} eq 'entry_group') {
   my $entry_group_args = $normalize_method_args_with_optional_scope->($method_call->{args} || [], 1, 1);

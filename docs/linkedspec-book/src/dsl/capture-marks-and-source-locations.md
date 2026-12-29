@@ -1931,6 +1931,28 @@ Child:
 
 The result is `[["A","x"],["B","y"]]`.
 
+A later child can read that same entry span after an earlier child consumes
+input. Here `Body` consumes `x` or `y` before `LE` calls `Tail`.
+
+```text
+Top::OR{1,2}
+ I { entries=[] }
+ /[AB]/ -> Top[0] { call(Body) }
+ LE { item=call(Tail); push(entries,item) }
+ E { return(entries) }
+Body:
+ /[xy]/ -> Body[0] { return(match_text()) }
+Tail:
+ /[!?]/ -> Tail[0] {
+   return([entry_text(), entry_start_pos(), entry_end_pos(), match_text(), cursor_pos()])
+ }
+```
+
+On `Ax!By?`, the result is `[["A",0,1,"!",3],["B",3,4,"?",6]]`.
+`Tail` gets its entry text and offsets from the selected parent match.
+`cursor_pos()` reports where `Tail` finishes, and the anonymous capture-slice
+helpers use their own boundary.
+
 Entry and local values also diverge when a top dispatcher enters a seeking child through the first slot (`name`) and the child returns from a later local slot (`Alpha`):
 
 ```text

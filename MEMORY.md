@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `009d6f03eb4062673da08c166cfbf87f64325927` — clean activation for SESSION-STARTUP-READING.14.8.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.8`, subject `SESSION-STARTUP-READING.14.8: replay the digit-label parser repairs`.
-- active_work_unit: `SESSION-STARTUP-READING.14.9` preserve a Perl child's incoming match span after the cursor advances.
+- activation_commit: `1d3855b3cf40a6c38c30416a90384e583d980279` — clean activation for SESSION-STARTUP-READING.14.9.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.9`, subject `SESSION-STARTUP-READING.14.9: preserve entry spans across later Perl calls`.
+- active_work_unit: `SESSION-STARTUP-READING.58.6` preserve enclosing action spans for ordinary Perl signed-selector write errors.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Preserve the carried match span when one child advances the cursor before a later call. Check native and emitted handlers and the capture-slice controls. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
+- next_action: Reproduce `write/ordinary/underflow` in `tests/numeric-codeblocks/signed-array-selectors.json`. Preserve the authored selector span in native and emitted Perl. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
 - in_flight_uncommitted: None in main.
 - publication: `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f` is published with an exact local canonical receipt. Run `52314496351` attempt 2 passed the earlier checkpoints and exited 101 during a Rust MCP build. The exact local Rust MCP library suite passes. Debug attempts 3 and 4 ended without a macOS arm64 runner.
-- audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005. `.14.5` repairs BUG-006 and `.14.8` verifies historical replay. `.14.6` and `.14.7` repair the Perl pipe and repeated-choice child handoffs.
+- audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005. `.14.5` repairs BUG-006 and `.14.8` verifies historical replay. `.14.6`, `.14.7` and `.14.9` preserve Perl child capture handoffs and spans.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: Knowledge Map routes Perl E and Default finalization, Julia repeated LX, Dart child entry, and Rust runtime observation. Julia .2.18.2 and .2.16.2 require canonical receipts. Startup .14.2 owns Perl result isolation. The Julia and Dart startup trees retain the broader verification work.
 - host_coordination: ReasonBraid is active with ignored state under `.linkedspec-data/.reasonbraid-cli/`. Follow announced quiet windows and check host RAM before starting heavy work. Run at most one heavy job at a time.

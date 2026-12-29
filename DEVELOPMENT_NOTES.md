@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-29 — Carry the selected Perl endpoint through child calls
+
+The Perl emitter records the selected endpoint immediately after matching.
+The entry readers, marks and rewind resolve that endpoint from the incoming
+match. Anonymous capture-slice operations advance `$IPOS` as their own
+boundary, and recognition bookkeeping reads the invocation cursor.
+
 ## 2026-12-29 — Bind historical replay to the digit-label parser repair
 
 The audit verifies the parser sources in `.14.5` against their committed

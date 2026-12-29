@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-29 — Preserve the Perl child entry span after earlier input consumption
+
+SESSION-STARTUP-READING.14.9 carries the selected match endpoint with its
+captures. A later child reads, marks and rewinds to the original entry span
+even after an earlier child has advanced the cursor.
+
 ## 2026-12-29 — Replay historical readiness after the digit-label call repair
 
 SESSION-STARTUP-READING.14.8 records the exact Lua, Julia, Dart and Rust parser

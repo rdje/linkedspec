@@ -720,6 +720,7 @@ sub _build_lmatch_extraction {
    ' . $declaration . '%LMATCH_HASH = %{$$minfo{match_hash} // {}};
    ' . $declaration . '$LINDEX      = $$minfo{index};
    ' . $declaration . '$LSPOS       = pos $$STRING;
+   $$minfo{__linkedspec_selected_match_end} = $LSPOS;
    LinkedSpec::RecognitionTransactionRuntime::note_match(
     $descr, $STRING, ' . $label . ', ' . $handler_kind . ',
     $LSPOS - length($LMATCH // ""), $LSPOS

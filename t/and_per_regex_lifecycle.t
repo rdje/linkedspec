@@ -785,7 +785,17 @@ subtest 'choice root entry registers keep the first selected match' => sub {
  my $pipe_input = "\x{E9}Abc";
  my $pipe_child = [['A', 'A', 'A', 1, 2, 'b', 3], ['A', 'A', 'A', 1, 2, 'c', 4]];
  my $repeated_child = "Child:\n /[xy]/ -> Child[0] { $read }\n";
- my $tail_child = "Tail:\n /[!?]/ -> Tail[0] { return([entry_group(0), entry_named(head), match_text(), cursor_pos()]) }\n";
+ my $tail_child = <<'SPEC';
+Tail:
+ /[!?]/ -> Tail[0] {
+   initial=entry_text();
+   mark_entry_start(first); mark_entry_end(last);
+   part=capture_take_until_cursor();
+   save_cursor(); rewind_entry_start(); restored_start=cursor_pos(); restore_cursor();
+   return([initial,entry_text(),entry_group(0),entry_named(head),entry_start_pos(),entry_end_pos(),
+           part,mark_pos(first),mark_pos(last),restored_start,match_text(),cursor_pos()]);
+ }
+SPEC
 
  for my $case (
   ['default action', "Top::\n $pattern -> Top[0] { $read }\n",
@@ -812,10 +822,11 @@ subtest 'choice root entry registers keep the first selected match' => sub {
   ['repeated rule named minfo collects return values',
    "minfo::OR{1,2}\n /(?<head>[AB])/ -> minfo[0] { return(call(Child)) }\n$repeated_child",
    [['AxBy', [['A', 'A', 'A', 0, 1, 'x', 2], ['B', 'B', 'B', 2, 3, 'y', 4]], 4]]],
-  ['repeated rule named minfo keeps its selected match for LE',
+  ['repeated rule named minfo preserves the selected span in a later child',
    "minfo::OR{1,2}\n I { other=[] }\n /(?<head>[AB])/ -> minfo[0] { return(call(Child)) }\n"
     ." LE { captured=call(Tail); push(other,captured) }\n E { return(other) }\n$repeated_child$tail_child",
-   [['Ax!By?', [['A', 'A', '!', 3], ['B', 'B', '?', 6]], 6]]],
+   [["\x{E9}Ax!By?", [['A', 'A', 'A', 'A', 1, 2, '!', 1, 2, 1, '!', 4],
+                        ['B', 'B', 'B', 'B', 4, 5, '?', 4, 5, 4, '?', 7]], 7]]],
   ['blind child without an incoming match', "Top::AND\n => Child\n$child",
    [['bc', [[[undef, undef, undef, 0, 0, 'b', 1], [undef, undef, undef, 0, 0, 'c', 2]]], 2]]],
  ) {
