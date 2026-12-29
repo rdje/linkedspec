@@ -1,20 +1,28 @@
 ---
 id: perl-validation-diagnostic-source-drift
-title: Perl validation diagnostics repeat the current line and can misidentify the failing occurrence or rule
+title: Perl validation source context and failing occurrence attribution
 answers:
   - "why does a DSL error repeat the current line as Next"
   - "why does get_dsl_context erase a line containing zero"
   - "why does a duplicate rule error point to the first definition"
   - "why is an invalid regex attributed to the last rule"
   - "which tasks repair Perl validation diagnostic source context"
-date: 2026-09-06
-status: confirmed diagnostic defects; SESSION-STARTUP-READING.11.1-.11.3 own repair after required reading
+date: 2026-12-29
+status: SESSION-STARTUP-READING.11.1 repairs adjacent lines; .11.2 and .11.3 own occurrence and rule attribution
 tags: [perl, validation, diagnostics, source-location, defect, continuity]
 evidence: "SESSION-STARTUP-READING.3.2.9 read Validation.pm 1–1320 at unchanged baeb984e and ran direct context/formatter, validator callback, and public LinkedSpec::Get runtime-context probes. Three-line controls repeat current text as Next; literal zero becomes empty current text; line-4 duplicate reports line 1; Top regex error carries Next as rule_label. Invalid specs remain rejected."
-reverify: "rg -n 'sub get_dsl_context|my [$]current_line|my [$]next_line|index[(][$][$]spec_content, [$]line|my [$]regex_depth|Invalid regex pattern' perl/LinkedSpec/Validation.pm"
+reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/action_delimiter_validation.t"
 ---
 
-These are separate causal defects in one validation diagnostic surface. Reading did not change source.
+## Current Perl source context
+
+`Validation::get_dsl_context` derives a line index by counting newlines before
+the reported position. It selects the adjacent rows and preserves a defined
+line containing `0`. The formatter shows nonempty adjacent lines, including
+`0`. Both `validate_dsl_syntax` and `LinkedSpec::Get` include the same formatted
+detail for the mismatched-delimiter example in the diagnostics chapter.
+
+## Historical probes
 
 | Probe | Observed result | Cause | Repair |
 | --- | --- | --- | --- |
@@ -30,11 +38,10 @@ public `LinkedSpec::Get(..., runtime_ctx_ref => ...)`: parser result is undefine
 `compiler_pipeline`, and stage is `validate_dsl_syntax`. The public context preserves the same wrong line/rule.
 No change to valid parsing or failure acceptance is implied by these observations.
 
-The bounded repairs must preserve position units, existing codes, strict validation, and rule/edge semantics.
-Occurrence repair must carry physical offsets through callers instead of searching by line content. Regex
-attribution must follow its own pass's containing rule. Context tests include blank/trailing lines, literal
-zero, Unicode and CRLF where relevant; direct callbacks and public diagnostics must agree. Book and Knowledge
-updates follow implementation under `.11.1`–`.11.3` after required reading and repairs `.7`–`.10`.
+The remaining repairs preserve position units, existing codes, strict validation, and rule/edge semantics.
+Occurrence repair must carry physical offsets through callers. Regex attribution must follow its own
+pass's containing rule. The `.11.1` context tests cover blank and trailing lines, literal zero, Unicode,
+CRLF, and agreement between the validation callback and public `Get`.
 
 Related: [[rule-starts-open-block-validation]], [[perl-compiler-pipeline-stage-and-mode-boundaries]],
 [[runtimecontext-boundary]].

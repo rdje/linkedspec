@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair the source lines included in Perl validation diagnostics.
+Repair the Perl carriage-return regex case that returns the wrong match result.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.58.6 locates failing Perl write selectors in the enclosing action.
+SESSION-STARTUP-READING.11.1 shows the correct adjacent source lines in Perl validation errors.
 
 ## Next Action
 
-SESSION-STARTUP-READING.11.1 owns incorrect Next lines and missing literal `0` in Perl validation errors. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
+SESSION-STARTUP-READING.34.5 owns the failing Perl carriage-return pattern test. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.11.1 — Perl validation diagnostics show the actual following line and retain a line that consists of `0`.
 - SESSION-STARTUP-READING.58.6 — Native and emitted Perl report the action-relative Unicode-scalar range of a failing write selector.
 - SESSION-STARTUP-READING.14.9 — A later Perl child reads, marks and rewinds to the original match after an earlier call consumes input.
 - SESSION-STARTUP-READING.14.8 — Historical replay verifies the exact parser successors from the digit-label call fix.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.11.1 owns incorrect Next lines and missing literal `0` i
 - SESSION-STARTUP-READING.14.2.3.9 — Native and standalone Perl preserve pinned Unicode rule headers and exact selection.
 - HOSTED-CI.2.2.7 — Required offline Rust carrier workspaces use the repository lockfile and failed probes expose stderr.
 - HOSTED-CI.2.2.6 — Hosted selector replay passes. The later offline Rust carrier failure has a local reproduction.
-- SUPPORTING-SOURCE-READING.2.22 — The Julia staged file loader accepts pinned Unicode rule headers and preserves function extraction.
 
 ## History
 

@@ -115,13 +115,29 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Dependencies: `.3`, `.4`, `.5` required-reading completion; repair `.10` precedes this activity.
   Children: `.11.1`, `.11.2`, `.11.3`
 - ID: `SESSION-STARTUP-READING.11.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `1bc0c93408dbfeae785a0ceedb61e6a78b4d981f`.
   Goal: Return the actual next source line and preserve zero-valued text in DSL error context.
   Acceptance: Lock first/middle/last/empty/trailing-newline controls and the literal line `0`; correct
     get_dsl_context and its formatter without changing diagnostic position units or validation acceptance.
     Cover direct context, callback detail, and public Get runtime context; update book/Knowledge and commit.
-  Verification: `pending` — `.3.2.9` proves current-line repetition and loss of literal `0`.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Before/after validator and public `LinkedSpec::Get` context; `t/action_delimiter_validation.t`, `t/actionir_cr_comments.t`, `t/native_spec_resolution.t`; diagnostic-output contract and `bash tools/run_mdbook_local.sh`.
+  Canonical trigger: Next clean publication boundary. This corrects Perl diagnostic text within the existing validation contract.
+  Claim verification: none: Exact authored diagnostic and compatibility assertions.
+  Baseline: Current-line repetition and loss of literal `0` reproduce through direct context and public compiler details.
+  Verification: The delimiter and native loader suites pass. `t/actionir_cr_comments.t` passes its validation assertions and returns the same two CR-pattern execution failures with both the committed and repaired validators. `.34.5` owns that existing defect.
+  Commit: `SESSION-STARTUP-READING.11.1: preserve physical lines in Perl validation context`.
+
+  Acceptance Checklist (.11.1):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` reports the failing source again as `Next` and omits the neighboring `0` from the error detail.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `Validation::get_dsl_context` selected the current index again for the next row. It used truthiness for the current text, and the formatter used truthiness for adjacent rows.
+  - [x] **FIX** — Select adjacent rows by their physical indexes and use definedness and line length to retain literal zero.
+  - [x] **ADDRESSED (verified)** — Direct context and `LinkedSpec::Get` regressions PASS. The validation callback and `last_error` agree on `Previous: 0` and `Next: 0`.
+  - [x] **NO REGRESSION** — The delimiter checks PASS. The regression keeps the failure at `validate_dsl_syntax` and exercises original positions with Unicode and CRLF, including first, last, blank and trailing lines.
+  - [x] **LOCKSTEP** — The mdBook example is the tested rejected input, and `bash tools/run_mdbook_local.sh` PASS. The Knowledge card preserves the remaining attribution defects.
+
 - ID: `SESSION-STARTUP-READING.11.2`
   Status: `pending`
   Goal: Report the actual physical occurrence of repeated source lines in validation failures.
@@ -1601,7 +1617,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Preserve executable statements across line comments and every supported newline spelling.
   Dependencies: `.3`/`.4`/`.5`.
-  Children: `.34.1`–`.34.4`. Replay and causes in docs/knowledge/perl-comment-newline-lowering-drift.md.
+  Children: `.34.1`–`.34.5`. Replay and causes in docs/knowledge/perl-comment-newline-lowering-drift.md.
 
 - ID: `SESSION-STARTUP-READING.34.1`
   Status: `active`
@@ -1786,6 +1802,13 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — prove -Iperl t/action_delimiter_validation.t PASS.
   - [x] **NO REGRESSION** — Helper, quote and CR controls pass.
   - [x] **LOCKSTEP** — Book, Knowledge and roadmap.
+
+- ID: `SESSION-STARTUP-READING.34.5`
+  Status: `pending`
+  Goal: Restore the expected match result for a Perl regex containing a carriage return beside a CR-terminated comment.
+  Reproduce: `t/actionir_cr_comments.t` reports `0` for `pattern live result` and `pattern emitted result`, both expected `1`. The `.11.1` probe observes both failures with `Validation.pm` from `1bc0c93408dbfeae785a0ceedb61e6a78b4d981f` and with the physical-line repair. The parser and emitted program load and their context stays clear.
+  Acceptance: Identify the failing operand with `LinkedSpec::Get`, source dumping and comment-free controls. Restore the authored match through native and freshly emitted Perl. Preserve comment boundaries, literal CR, pattern flags, and the quoted-string and host-quote controls.
+  Schedule: Next product repair after .11.1. Physical occurrence diagnostics remain queued under .11.2.
 
 - ID: `SESSION-STARTUP-READING.35`
   Status: `done` / repaired through TYPE-REFERENCE-BOOK.1.2.22

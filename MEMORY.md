@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `3a1ec7cb7e15cda6e3ad30afda26ca77c95ab460` — clean activation for SESSION-STARTUP-READING.58.6.
-- latest_completed_leaf: `SESSION-STARTUP-READING.58.6`, subject `SESSION-STARTUP-READING.58.6: locate Perl write selectors in action source`.
-- active_work_unit: `SESSION-STARTUP-READING.11.1` report the actual next source line in Perl validation diagnostics.
+- activation_commit: `1bc0c93408dbfeae785a0ceedb61e6a78b4d981f` — clean activation for SESSION-STARTUP-READING.11.1.
+- latest_completed_leaf: `SESSION-STARTUP-READING.11.1`, subject `SESSION-STARTUP-READING.11.1: preserve physical lines in Perl validation context`.
+- active_work_unit: `SESSION-STARTUP-READING.34.5` repair the Perl CR-pattern match regression.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce the repeated Next line and missing literal `0` in Perl validation diagnostics. Start with `docs/knowledge/perl-validation-diagnostic-source-drift.md`. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
+- next_action: Inspect the failing native/emitted pattern in `t/actionir_cr_comments.t` using `LinkedSpec::Get` and source dumping. Repeated-occurrence diagnostics remain queued under `.11.2`. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
 - in_flight_uncommitted: None in main.
 - publication: `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f` is published with an exact local canonical receipt. Run `52314496351` attempt 2 passed the earlier checkpoints and exited 101 during a Rust MCP build. The exact local Rust MCP library suite passes. Debug attempts 3 and 4 ended without a macOS arm64 runner.
 - audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005. `.14.5` repairs BUG-006 and `.14.8` verifies historical replay. `.14.6`, `.14.7` and `.14.9` preserve Perl child capture handoffs and spans.

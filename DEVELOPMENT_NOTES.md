@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-29 — Select adjacent Perl validation lines by their physical index
+
+`Validation::get_dsl_context` counts newlines before the reported position
+and reads adjacent source rows by index. The formatter checks line length so
+a neighboring `0` is included in the callback and public compiler detail.
+
 ## 2026-12-29 — Supply the selected source origin to Perl nested-write lowering
 
 The ordinary assignment lowerer gives the typed nested-write parser the

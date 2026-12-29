@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-29 — Show the correct source lines in Perl validation errors
+
+SESSION-STARTUP-READING.11.1 reports the actual following line and preserves
+a source line containing only `0` in compiler diagnostic detail.
+
 ## 2026-12-29 — Locate ordinary Perl write errors in the action source
 
 SESSION-STARTUP-READING.58.6 reports the failing selector's range in the

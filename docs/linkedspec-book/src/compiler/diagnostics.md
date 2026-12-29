@@ -217,6 +217,19 @@ Common compiler stages include:
 - `build_final_descriptor`
 - `validate_dependency_regex_references`
 
+Perl DSL validation includes the failing source line in `last_error->{detail}`.
+It also shows the immediately preceding and following lines when they contain
+text. In this invalid spec, the extra `)` on line 3 produces a diagnostic with
+`Previous: 0` and `Next: 0`.
+
+```text
+Top:: I {
+0
+ return(1))
+0
+}
+```
+
 Common parser-factory stages include:
 
 - `prepare_parser_factory`

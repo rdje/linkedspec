@@ -114,19 +114,14 @@ sub get_dsl_context {
  my ($spec_content, $position) = @_;
 
  my $before_pos = substr($$spec_content, 0, $position);
- my $line_number = 1 + ($before_pos =~ tr/\n//);
-
- my @lines = split(/\n/, $$spec_content);
- my $current_line = $lines[$line_number - 1] || "";
-
- my $prev_line = $line_number > 1 ? $lines[$line_number - 2] : "";
- my $next_line = $line_number < @lines ? $lines[$line_number - 1] : "";
+ my $line_index = ($before_pos =~ tr/\n//);
+ my @lines = split(/\n/, $$spec_content, -1);
 
  return {
-  line_number => $line_number,
-  current_line => $current_line,
-  prev_line => $prev_line,
-  next_line => $next_line,
+  line_number => $line_index + 1,
+  current_line => $lines[$line_index] // "",
+  prev_line => $line_index > 0 ? ($lines[$line_index - 1] // "") : "",
+  next_line => $lines[$line_index + 1] // "",
   position => $position
  };
 }
@@ -140,10 +135,10 @@ sub _build_dsl_error_message {
  $error .= "  $error_msg\n";
  $error .= "  Line: $context->{current_line}\n";
 
- if ($context->{prev_line}) {
+ if (length($context->{prev_line})) {
   $error .= "  Previous: $context->{prev_line}\n";
  }
- if ($context->{next_line}) {
+ if (length($context->{next_line})) {
   $error .= "  Next: $context->{next_line}\n";
  }
 

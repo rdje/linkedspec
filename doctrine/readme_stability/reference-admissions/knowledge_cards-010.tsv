@@ -31,7 +31,7 @@ docs/knowledge/perl-unicode-artifact-filename-aliases.md	TYPE-REFERENCE-BOOK.1.2
 docs/knowledge/perl-unicode-recognition-operand-extraction.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4df1d2dbd521d5294f2373a3c5b43f90675d12aa6114546cfc711a98c36fcb81
 docs/knowledge/perl-uniform-binding-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c9dd64a353925b8362f02a2a103a554ba54c291f19801df2d8bfbdd4252cd950
 docs/knowledge/perl-user-function-caller-shadowing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	122ce9aede690546f1bce499f32adcb3ab9e8cd87159aa667237cd398f1be6bf
-docs/knowledge/perl-validation-diagnostic-source-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2312b25002947fb7448e15664297ec92b37d272b44f1cbf1d67f60262fa6de18
+docs/knowledge/perl-validation-diagnostic-source-drift.md	SESSION-STARTUP-READING.11.1	29939ea9bc2aacceda6ab29d5890f5401c1e19f08d8a563aebacc47402143440
 docs/knowledge/perl-variadic-user-functions.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0fc45642937bb9596b2d9a54cec7a3dd4ef41a005dfda486096a411726e38341
 docs/knowledge/perl-with-callback-identity-and-snapshot.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ee7e410e3317a6f037aa177640375fd60ffcb877cdfa8561a003f4d35eb6a19f
 docs/knowledge/perl-wrong-kind-collection-host-slot-drift.md	TYPE-REFERENCE-BOOK.1.2.23.3.77.0	bc902492c194b635e35d009400470c29a657d13377c7fd48a123b5953baf1b7c
