@@ -1427,7 +1427,7 @@ NUMERIC_RUNNER
  };
 };
 
-subtest 'absent entry boundaries preserve values without warnings in fresh emitted parsers' => sub {
+subtest 'entry boundaries preserve absent and selected matches without warnings' => sub {
  require Cwd;
  my $root = Cwd::abs_path($repo_root);
  my $scratch = tempdir(CLEANUP => 1);
@@ -1452,11 +1452,15 @@ ACTION
   end_line=>1, end_col=>1, len=>undef, text=>undef, groups=>[], named=>{},
   mark=>0, before=>0, after=>0,
  };
+ my $selected_entry = {
+  %$empty_entry, end=>1, end_col=>2, len=>1, text=>'x', before=>1,
+ };
  my @cases = (
   {id=>'root-initial', source=>$root_initial, input=>'', expected=>{%$empty_entry}},
-  {id=>'root-edge', source=>$root_edge, input=>'x', expected=>{%$empty_entry,before=>1}},
+  {id=>'root-edge', source=>$root_edge, input=>'x', expected=>$selected_entry},
+  # The five-scalar prefix occupies two lines, including a non-ASCII comment.
   {id=>'root-leading-trivia', source=>$root_edge, input=>"\n# β\nx", expected=>{
-   %$empty_entry,start=>5,end=>5,line=>3,start_line=>3,end_line=>3,mark=>5,before=>6,after=>5,
+   %$selected_entry,start=>5,end=>6,line=>3,start_line=>3,end_line=>3,mark=>5,before=>6,after=>5,
   }},
   {id=>'matched-unicode', source=>$child_prefix."Token: /(?<word>🙂\\nβ)/\nI {\n$action}\n",
    input=>"🙂\nβ", expected=>{

@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-31 — Check selected root spans in generated Perl
+
+SESSION-STARTUP-READING.14.10 checks the root entry text and span after `/x/`
+matches in native and independently loaded Perl. It covers both bare input
+and a Unicode comment before the match.
+
 ## 2026-12-29 — Reclaim idle LinkedSpec artifacts
 
 REPO-HYGIENE.48 removed the idle Rust build target, superseded book renders,

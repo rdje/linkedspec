@@ -722,11 +722,26 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — The mdBook shows the later-child example and its verified output from the normal file CLI. The knowledge card records the marker and capture boundary ownership.
 
 - ID: `SESSION-STARTUP-READING.14.10`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `259b61521675c77187353511ecd76dd13bad3060`.
   Goal: Update the generated-source assertions for the selected Perl root entry match introduced by .14.4.
   Reproduce: `t/generated_source_contract.t` expects absent text and an empty span in `root-edge` and `root-leading-trivia`, even though both actions run after `/x/` matches. Native and standalone runs return `x` with spans `[0,1)` and `[5,6)` respectively. The actual initial no-match control passes.
   Acceptance: Derive the expected coordinates independently from the authored specs and input. Preserve the empty pre-selection entry, exact selected text, rewind and warning checks, and existing named, empty, zero and Unicode captures. Restore the complete generated-source suite.
-  Schedule: Next product verification repair after .34.5. Physical occurrence diagnostics remain queued under .11.2.
+  Verification tier: `focused`
+  Focused checks: `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/generated_source_contract.t t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t t/typed_source_location_perl_contract.t`.
+  Canonical trigger: Next clean publication boundary.
+  Claim verification: none: Exact authored fixture assertions for selected and unselected entry values.
+  Verification: The original assertions fail on the root edge with and without leading trivia in native and independently loaded Perl. `/x/` consumes one Unicode scalar. The leading prefix `\n# β\n` adds five scalars and two lines, so the selected match is on line 3, columns 1–2. The focused run passes with the corrected spans and the existing pre-selection, rewind and capture controls.
+  Commit: `SESSION-STARTUP-READING.14.10: check selected root spans in generated Perl`.
+
+  Acceptance Checklist (.14.10):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` and independently loaded emitted Perl both disagree with the old expectations for the selected root edge.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The generated-source fixture uses the pre-selection entry values for an action that runs after selection.
+  - [x] **FIX** — Expect the text and one-scalar span selected by `/x/` at each authored input position.
+  - [x] **ADDRESSED (verified)** — The complete generated-source suite passes on the corrected expectations.
+  - [x] **NO REGRESSION** — Lifecycle, repeated-choice and typed source-location suites pass.
+  - [x] **LOCKSTEP** — The Knowledge Map card records the fixture against the existing book contract and has a refreshed admission fingerprint.
 
 - ID: `SESSION-STARTUP-READING.15`
   Status: `pending`

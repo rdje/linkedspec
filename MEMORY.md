@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `cf3819c69bf51efe4ad44be97121b18680ad9e70` — clean activation for REPO-HYGIENE.48.
-- latest_completed_leaf: `REPO-HYGIENE.48`, subject `REPO-HYGIENE.48: record December 29 idle artifact cleanup`.
-- active_work_unit: `SESSION-STARTUP-READING.14.10` align the generated-source regression with selected Perl root entry spans.
+- activation_commit: `259b61521675c77187353511ecd76dd13bad3060` — clean activation for SESSION-STARTUP-READING.14.10.
+- latest_completed_leaf: `SESSION-STARTUP-READING.14.10`, subject `SESSION-STARTUP-READING.14.10: check selected root spans in generated Perl`.
+- active_work_unit: `SESSION-STARTUP-READING.11.2` preserve physical source occurrence positions in Perl validation diagnostics.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Verify the root and leading-trivia spans in `t/generated_source_contract.t` against `.14.4`. Repeated-occurrence diagnostics remain queued under `.11.2`. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
+- next_action: Reproduce repeated-header position drift in the validator callback and public Perl API, then correct current-line source offsets under `.11.2`. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
 - in_flight_uncommitted: None in main.
 - publication: `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f` is published with an exact local canonical receipt. Run `52314496351` attempt 2 passed the earlier checkpoints and exited 101 during a Rust MCP build. The exact local Rust MCP library suite passes. Debug attempts 3 and 4 ended without a macOS arm64 runner.
 - audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005. `.14.5` repairs BUG-006 and `.14.8` verifies historical replay. `.14.6`, `.14.7` and `.14.9` preserve Perl child capture handoffs and spans.

@@ -13,7 +13,7 @@ date: 2026-12-29
 status: current
 tags: [perl, matching, captures, entry-match, generated-source]
 evidence: "SESSION-STARTUP-READING.14.4 repairs root choice entry capture. .14.6 repairs the pipe child handoff, .14.7 repairs the repeated parent handoff, and .14.9 preserves the later child entry span. Dot BUG-005 reproduces on published e9151ecae08afa3e303ccbf24f07b83904822a36 and 2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f."
-reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t"
+reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/and_per_regex_lifecycle.t t/repeated_action_result_perl_contract.t t/generated_source_contract.t"
 ---
 
 A root Perl choice invocation enters without a dispatch match. The emitted
@@ -28,6 +28,12 @@ Default, pipe and repeated-action native routes exercise the initializer.
 The focused fixtures check Unicode coordinates, an empty capture, a miss and
 the separate child-entry controls. Native and standalone Perl share the
 emitted handler path.
+
+The generated-source regression compares the absent entry in the root `I`
+block with the selected `/x/` span in a root edge action. The same selection
+after `\n# β\n` starts at scalar offset 5, line 3, column 1 and ends at offset
+6, column 2. Rewinding restores the selected start in both native and
+independently loaded Perl.
 
 The pipe's selected match record stays in lexical scope from the matcher
 through action dispatch. Previously the matcher declared `$minfo` inside its

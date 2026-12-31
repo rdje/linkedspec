@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Verify the selected match span in generated Perl root actions.
+Preserve physical source positions in Perl validation for repeated lines.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.48 reclaims idle build output, obsolete book renders and one abandoned verification workspace.
+SESSION-STARTUP-READING.14.10 checks the selected root entry span in native and independently loaded generated Perl.
 
 ## Next Action
 
-SESSION-STARTUP-READING.14.10 owns outdated selected-root expectations in the generated-source suite. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
+SESSION-STARTUP-READING.11.2 owns repeated-line diagnostic position drift. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.14.10 — Generated-source regression checks the selected root entry spans on bare input and after Unicode trivia.
 - REPO-HYGIENE.48 — The Rust target is cleared, two logs have verified gzip copies, and locked offline Cargo metadata passes.
 - SESSION-STARTUP-READING.34.5 — The Perl CR comment suite checks both a physical carriage return and a written backslash-r in a regex subject.
 - SESSION-STARTUP-READING.11.1 — Perl validation diagnostics show the actual following line and retain a line that consists of `0`.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.14.10 owns outdated selected-root expectations in the ge
 - HOSTED-CI.2.2.9 — Recursive marker identity uses dynamic address calls on both tested Perl versions.
 - HOSTED-CI.2.2.8 — Hosted diagnostic carriers pass before the Perl staged-marker test failure.
 - SESSION-STARTUP-READING.14.2.3.10 — Perl action calls preserve the full pinned Unicode callee.
-- SESSION-STARTUP-READING.14.2.3.9 — Native and standalone Perl preserve pinned Unicode rule headers and exact selection.
 
 ## History
 

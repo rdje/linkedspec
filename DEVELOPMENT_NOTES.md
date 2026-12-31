@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-31 — Derive the root entry span from the generated-source fixtures
+
+The root `I` fixture observes entry state before selection. In the action
+fixture `/x/` selects one scalar, so the entry ends one position past its
+start. The `\n# β\n` prefix contributes five scalar positions and two line
+breaks. Both execution routes check selection, the entry mark and rewind.
+
 ## 2026-12-29 — Verify the December 29 cleanup boundaries
 
 The scratch cleanup checked open paths and the Cargo target lock before
