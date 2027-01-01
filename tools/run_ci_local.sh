@@ -345,6 +345,8 @@ require_tracked_file tools/check_standalone_lifecycle_block_contract.py
 require_tracked_file tools/check_standalone_lifecycle_block_five_backend.sh
 require_tracked_file tools/check_sexpr_document_v1.sh
 require_tracked_file specs/SExprDocumentV1.spec
+require_tracked_file specs/LispishStrict.spec
+require_tracked_file t/lispish_strict_perl.t
 require_tracked_file tests/sexpr-document-v1/contract.json
 require_tracked_file t/sexpr_document_v1.t
 require_tracked_file rust/linkedspec-runtime/tests/sexpr_document_v1.rs
@@ -1099,6 +1101,9 @@ PERL5LIB= prove -Iperl t/standalone_lifecycle_block_self_hosted_contract.t
 
 log "checking the SExprDocumentV1 authored contract across all six runtimes"
 bash tools/check_sexpr_document_v1.sh
+
+log "running strict Perl Lispish document and cursor contract"
+PERL5LIB= prove -Iperl t/lispish_strict_perl.t
 
 log "running focused Perl root-rule selection core consumer"
 PERL5LIB= prove -Iperl t/root_rule_selection_perl_core.t

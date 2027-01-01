@@ -109,11 +109,13 @@ sub _build_handler_preamble {
  my $gap_activation = $capture_gaps
   ? 'LinkedSpec::InterMatchGapRuntime::activate($descr, $STRING, $info, "'.$label.'");' . "\n"
   : '';
+ # An entry endpoint belongs to this invocation, even when the caller reuses $info.
  return
 'my ($descr, $STRING, $info) = @_;
 $info = {} unless ref($info) eq "HASH";
 require LinkedSpec::SourceLocation;
 LinkedSpec::SourceLocation::Runtime::ensure_authority($info, $STRING);
+local $$info{__linkedspec_selected_match_end} = $$info{__linkedspec_selected_match_end};
 my $IMATCH      = $$info{match};
 my @IMATCH_LIST = @{$$info{match_list} // []};
 my %IMATCH_HASH = %{$$info{match_hash} // {}};

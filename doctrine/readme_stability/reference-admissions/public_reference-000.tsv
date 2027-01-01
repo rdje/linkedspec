@@ -23,7 +23,7 @@ docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	SESSION-STARTUP-R
 docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	SESSION-STARTUP-READING.14.9	fbd32ab0d6a528766f6a0c7b3f68b5ceab990a99fbcd8febf90e0287b50b3fa8
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	SESSION-STARTUP-READING.58.2.10	64a0c1f024108714361f27e17f40f0f28bbad71c272805fe8ecd308f388adac3
-docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	SESSION-STARTUP-READING.60.2.5	caaf9d28747053e5c2773955f45370851b43e3895f805427dcc5c3a7790e24c7
+docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	SEXPR-DOCUMENT-INTEGRATION.4	67a9b3f2537a3b91a8dd5156bf41d58156134bd61c5b58ff8a87d715fb2263a4
 docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	SESSION-STARTUP-READING.60.3	815137e7fc613177eb2fdd379cee4f2c3e656c254a63c53009b639725a73be5c
 docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	SESSION-STARTUP-READING.58.6	e08642038913b94efe1b90b0bc9172ee5ab7ba20c6f08a0caa74712072d6acf0
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
@@ -36,7 +36,7 @@ docs/linkedspec-book/src/public-api/get-and-get-parser.md	SESSION-STARTUP-READIN
 docs/linkedspec-book/src/public-api/integration-dart.md	DART-STARTUP-READING.2.25.3	52788024682605eb282aa4615dc01140eca54d0303a7afd2211623206d2e5b06
 docs/linkedspec-book/src/public-api/integration-julia.md	SUPPORTING-SOURCE-READING.2.22	6e07edff9c8c8287c40ecea684daafd2547de1fed115fb6aaaeefec88cccb711
 docs/linkedspec-book/src/public-api/integration-lua.md	LUA-STARTUP-READING.2.7.3	6b3818cfd6630aa0534b71b09c83991532b0e9ca55cbd71441ad982656b2c9ca
-docs/linkedspec-book/src/public-api/integration-perl.md	SESSION-STARTUP-READING.34.5	20704b0fe43fb40a49c1cc53d3f8d9279751ea4288e561756a2803c67b9f52ec
+docs/linkedspec-book/src/public-api/integration-perl.md	SEXPR-DOCUMENT-INTEGRATION.4	e2c10e97fa26332203ab4651eb18aca1be1803ea5bc8ccaed01662d0916d30c8
 docs/linkedspec-book/src/public-api/integration-rust.md	SESSION-STARTUP-READING.58.2.1	9b678aade5f28065f186c1966f2be4732a967df171350c689790fe27b0745890
 docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b707048024addf7702807fcc36d20c9d074ce1e25802c188c534a01e3e11fe2f
 docs/linkedspec-book/src/public-api/native-spec-loading.md	SESSION-STARTUP-READING.58.2.8.5	5ac621da9f56b6c1c5894d16e7375598de9a9be99be3ea42fd5d3ba1318ff7a9

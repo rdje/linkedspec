@@ -627,10 +627,12 @@ the saved cursor leaves it at character 5 after the local match.
 
 ### Perl entry boundaries without an incoming match
 
-Selecting the root rule directly does not give it an entry match. In Perl, `entry_text()` and `entry_len()`
-therefore remain `undef`, while its entry start/end coordinates identify the cursor at rule entry. A later outgoing
-match can advance the live cursor without replacing that root entry. `mark_entry_start(saved)` records the entry
-boundary, and `rewind_entry_start()` moves back to it.
+A direct Perl root invocation starts without an incoming match. Its `I` block sees `undef` for
+`entry_text()` and `entry_len()`, and its entry coordinates identify the cursor at rule entry.
+In a root choice action, the first selected local match supplies the entry span. Later selections advance
+the live cursor while the entry span stays on the first selection. `mark_entry_start(saved)` records
+the entry start, and `rewind_entry_start()` moves back to it. A rule using legacy `@move_pos` still
+captures the prefix before its first match and the text between matches with `capture_slice()`.
 
 These examples are checked through native and freshly emitted Perl parsers, with repeated executions and warnings
 enabled in the emitted host. Positions count Unicode scalars; lines and columns are one-based.
@@ -638,8 +640,8 @@ enabled in the emitted host. Positions count Unicode scalars; lines and columns 
 | Context and input | Entry text / width | Entry start / end | Cursor before / after entry rewind |
 | --- | --- | --- | --- |
 | Root `I`, empty input | `undef` / `undef` | `0` / `0` | `0` / `0` |
-| Root edge matches `x` | `undef` / `undef` | `0` / `0` | `1` / `0` |
-| Root edge matches `x` after input `\n# β\nx` | `undef` / `undef` | `5` / `5` | `6` / `5` |
+| Root edge matches `x` | `"x"` / `1` | `0` / `1` | `1` / `0` |
+| Root edge matches `x` after input `\n# β\nx` | `"x"` / `1` | `5` / `6` | `6` / `5` |
 | Child entered by a match of `🙂\nβ` | `"🙂\nβ"` / `3` | `0` / `3` | `3` / `0` |
 | Child entered by a named empty capture | `""` / `0` | `0` / `0` | `0` / `0` |
 | Child entered by a named capture of `0` | `"0"` / `1` | `0` / `1` | `1` / `0` |

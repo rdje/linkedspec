@@ -3,17 +3,19 @@
 ## Metadata
 
 - Tree ID: `SEXPR-DOCUMENT-INTEGRATION`
-- Status: `done`
+- Status: `blocked`
 - Roadmap lane: `Native integration / ARCHOGEN and SEMULITH document reports`
 - Created: `2026-09-23`
-- Last updated: `2026-12-06`
+- Last updated: `2027-01-01`
 - Owner: repo-local workflow
 - Intake owners: `SESSION-STARTUP-READING.83.2.3` and `.83.3`
 
 ## Goal
 
 Deliver and verify ADR0124's typed document grammar and native file integration.
-.1 and .2 close the original reports. .3 verifies the ARCHWRIGHT long-string repair.
+.1 and .2 close the original reports. .3 verifies the ARCHWRIGHT long-string
+repair. `.4` delivers strict Perl Lispish for FSMGEN and `.4.1` tracks downstream
+acceptance.
 
 ## Non-Goals
 
@@ -29,9 +31,9 @@ Deliver and verify ADR0124's typed document grammar and native file integration.
 ## Task Tree
 
 - ID: `SEXPR-DOCUMENT-INTEGRATION`
-  Status: `done`
+  Status: `blocked`
   Goal: Preserve native complete-document parsing.
-  Children: `.1`, `.2`, `.3`
+  Children: `.1`, `.2`, `.3`, `.4`, `.4.1`, `.4.2`
 
 - ID: `SEXPR-DOCUMENT-INTEGRATION.1`
   Status: `done`
@@ -119,11 +121,48 @@ Deliver and verify ADR0124's typed document grammar and native file integration.
   - [x] **NO REGRESSION** — Native files, malformed long input and relocation pass.
   - [x] **LOCKSTEP** — Handbook and shared authored recurrence.
 
+- ID: `SEXPR-DOCUMENT-INTEGRATION.4`
+  Status: `done`
+  Activation commit: `400a1f97ec8596ad7510535b56c266e835018a06`.
+  Goal: Deliver the strict Perl Lispish grammar and a reusable verifier for the FSMGEN migration.
+  Verification tier: `canonical`
+  Focused checks: Run `t/lispish_strict_perl.t`, `t/sexpr_document_v1.t`, `t/inter_match_gap_capture_perl_contract.t`, and entry-boundary tests with `bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl`. Run `bash tools/run_python_project_data.sh tools/test_reference_scope.py` and render the mdBook. Compare the FSMGEN legacy AST at `67911ef1b10f42f73916d34d39b7694c01319a22` on raw ISF/PPIF and SourceFrontend-prepared FSM.
+  Canonical trigger: Admit new public grammar entries and their direct main publication.
+  Publication: The director authorized publication directly to `origin/main` after the local gate. Send the verified published SHA and cursor contract to FSMGEN through the existing ReasonBraid thread.
+  Canonical repair: The first run rejected the generated-source fixture successor from `400a1f97e`. The next run reached the document-pressure storage census and rejected the verifier's unregistered temporary directory. Register the verifier and admit the exact newer fixture, runner, and inventory sources before the older inverse stages. Recheck the historical reference-scope driver, the live storage census, and `bash tools/run_python_project_data.sh docs/checkpoints/document-pressure-restoration/review.py` before retrying canonical CI.
+  Publication blocker: `t/inter_match_gap_capture_perl_contract.t` caught a regression from `767fa2c6404d53f865a34e628347eb987666a5ff`. The root entry initializer moved the legacy slice boundary before the first edge action. Preserve the selected entry endpoint independently of the rolling capture boundary. Keep this repair in the current publication slice so the direct push preserves both contracts.
+  Phase 0 follow-up: `t/phase0_regression.t` still expected the immediate-entry helpers to emit the `$IPOS`-only expressions from before `3a1ec7cb7`. Update the source assertions for explicit selected endpoints with the existing fallback. Keep returned-value oracles and exact historical source replay.
+  Claim verification: none: Exact fixture AST, source-authority and typed-offset assertions. Host timings and peer corpus results are local verification.
+  Verification: Both grammar entries match the authored AST cases, use typed syntax rejection at exact absolute offsets and preserve empty output and fresh working-directory contents. The optimized grammar agrees with the legacy AST on the full selected peer corpus under its raw or prepared input conventions. The pinned FSMGEN LTE CLI independently passes the Lispish stage and reports its expected composition diagnostic.
+  Commit: `SEXPR-DOCUMENT-INTEGRATION.4: add strict Perl Lispish document and cursor entries`.
+
+  Acceptance Checklist (.4):
+
+  - [x] **REPRODUCE / ISSUE** — `LinkedSpec::Get` and the public loader demonstrate historical Lispish can accept the unclosed-quote model, and the public parser restarts on each call.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Historical choice may seek past bad characters. A two-argument descriptor root also rebuilds the full source position authority on every invocation.
+  - [x] **FIX** — Introduce a dedicated grammar with contiguous dispatch, explicit syntax errors, and a tested per-stream match-info hash for the OneForm cursor.
+  - [x] **ADDRESSED (verified)** — The standalone fixture verifier checks exact ASTs, typed errors, EOF, absolute offsets, shared source authority and quiet execution.
+  - [x] **NO REGRESSION** — Pinned FSMGEN legacy ASTs agree on the prepared FSM and raw ISF/PPIF corpus inputs. Historical grammar and native tagged-document grammar retain their existing files and tests.
+  - [x] **LOCKSTEP** — Perl integration documents entry selection, cursor ownership and the status/offset mapping. FSMGEN owns wrapper adoption and post-publication verification.
+
+- ID: `SEXPR-DOCUMENT-INTEGRATION.4.1`
+  Status: `blocked`
+  Goal: Confirm the FSMGEN wrapper and downstream verification on the exact published LinkedSpec pin.
+  Blocker: FSMGEN must fetch the published main commit and run its adapter, corpus, and CLI checks before reporting acceptance in the ReasonBraid thread.
+
+- ID: `SEXPR-DOCUMENT-INTEGRATION.4.2`
+  Status: `pending`
+  Goal: Restore the optional current-objective-image test's historical Perl storage comparison.
+  Reproduce: `bash tools/run_python_project_data.sh tools/test_current_objective_images.py` fails at the diagnostic stage comparison. Loading the audit and all source inputs from `259b61521675c77187353511ecd76dd13bad3060` reproduces the mismatch specifically on `doctrine/project_data_storage/perl_temporary_owners.json`. The constructor's Perl temporary-owner predecessor has already removed the later `t/ptchange.t` registration.
+  Acceptance: Compare the exact predecessor at the diagnostic stage, preserve the current registration, and rerun the complete optional verifier and its mutation controls.
+  Schedule: After strict Lispish publication and the active product frontier. The canonical gate runs the maintained reference-scope driver separately.
+
 ## Current Frontier
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SEXPR-DOCUMENT-INTEGRATION.3` | `done` | Long-string repair and verification complete. |
+| 1 | `SEXPR-DOCUMENT-INTEGRATION.4.1` | `blocked` | FSMGEN validates the published strict grammar and wrapper. |
+| 2 | `SEXPR-DOCUMENT-INTEGRATION.4.2` | `pending` | Repair the separate historical Perl storage comparison after product work. |
 
 ## History
 

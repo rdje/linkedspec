@@ -15,6 +15,7 @@
     "t/knowledge_map_header_lists.t",
     "t/legacy_pathsearch_fallback.t",
     "t/lib/TestHelpers.pm",
+    "t/lispish_strict_perl.t",
     "t/literal_predicate_admission.t",
     "t/lua_legacy_temp_residue.t",
     "t/mixed_marker_control_perl.t",

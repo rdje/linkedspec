@@ -710,7 +710,7 @@ sub _build_lmatch_extraction {
     @IMATCH_LIST = @LMATCH_LIST;
     %IMATCH_HASH = %LMATCH_HASH;
     $IINDEX      = $LINDEX;
-    $IPOS        = LinkedSpec::SourceLocation::Runtime::capture_boundary_write_position(
+    $$info{__linkedspec_selected_match_end} = LinkedSpec::SourceLocation::Runtime::capture_boundary_write_position(
      $info, $STRING, $LSPOS, "root_choice_entry"
     );
    }' : '';

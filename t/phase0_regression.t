@@ -13645,12 +13645,12 @@ subtest 'emit_context_pipeline_helper_substitutions' => sub {
     );
     is(
         LinkedSpec::call_spec_handler_subst($label, 'mark_entry_start(entry_start)'),
-        q#do { my $__ls_mark = LinkedSpec::SourceLocation::Runtime::mark_write_position($info, $STRING, 'Top', 'entry_start', $IPOS - length($IMATCH // ""), "mark_entry_start"); _trace_runtime_mark_event(operation => 'mark_entry_start', rule_label => 'Top', mark_name => 'entry_start', string_ref => $STRING, mark_pos => $__ls_mark, left_edge => (defined($LSPOS) && defined($LMATCH) ? $LSPOS - length $LMATCH : pos $$STRING), parser_pos => pos $$STRING); $__ls_mark }#,
+        q#do { my $__ls_mark = LinkedSpec::SourceLocation::Runtime::mark_write_position($info, $STRING, 'Top', 'entry_start', ($$info{__linkedspec_selected_match_end} // $IPOS) - length($IMATCH // ""), "mark_entry_start"); _trace_runtime_mark_event(operation => 'mark_entry_start', rule_label => 'Top', mark_name => 'entry_start', string_ref => $STRING, mark_pos => $__ls_mark, left_edge => (defined($LSPOS) && defined($LMATCH) ? $LSPOS - length $LMATCH : pos $$STRING), parser_pos => pos $$STRING); $__ls_mark }#,
         'mark_entry_start(name) helper rewrite preserves explicit immediate-entry left-edge semantics'
     );
     is(
         LinkedSpec::call_spec_handler_subst($label, 'mark_entry_end(entry_end)'),
-        q#do { my $__ls_mark = LinkedSpec::SourceLocation::Runtime::mark_write_position($info, $STRING, 'Top', 'entry_end', $IPOS, "mark_entry_end"); _trace_runtime_mark_event(operation => 'mark_entry_end', rule_label => 'Top', mark_name => 'entry_end', string_ref => $STRING, mark_pos => $__ls_mark, left_edge => (defined($LSPOS) && defined($LMATCH) ? $LSPOS - length $LMATCH : pos $$STRING), parser_pos => pos $$STRING); $__ls_mark }#,
+        q#do { my $__ls_mark = LinkedSpec::SourceLocation::Runtime::mark_write_position($info, $STRING, 'Top', 'entry_end', ($$info{__linkedspec_selected_match_end} // $IPOS), "mark_entry_end"); _trace_runtime_mark_event(operation => 'mark_entry_end', rule_label => 'Top', mark_name => 'entry_end', string_ref => $STRING, mark_pos => $__ls_mark, left_edge => (defined($LSPOS) && defined($LMATCH) ? $LSPOS - length $LMATCH : pos $$STRING), parser_pos => pos $$STRING); $__ls_mark }#,
         'mark_entry_end(name) helper rewrite preserves explicit immediate-entry right-edge semantics'
     );
     is(
@@ -13730,7 +13730,7 @@ subtest 'emit_context_pipeline_helper_substitutions' => sub {
     );
     is(
         LinkedSpec::call_spec_handler_subst($label, 'entry_text()'),
-        q#do { defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $IPOS - length($IMATCH), $IPOS, "entry_text") : undef }#,
+        q#do { my $__ls_entry_end = ($$info{__linkedspec_selected_match_end} // $IPOS); defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $__ls_entry_end - length($IMATCH), $__ls_entry_end, "entry_text") : undef }#,
         'entry_text() helper rewrite preserves explicit current-immediate-match text semantics'
     );
     is(
@@ -13765,17 +13765,17 @@ subtest 'emit_context_pipeline_helper_substitutions' => sub {
     );
     is(
         LinkedSpec::call_spec_handler_subst($label, 'entry_len()'),
-        q#do { defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_length($info, $STRING, $IPOS - length($IMATCH), $IPOS, "entry_len") : length($IMATCH) }#,
+        q#do { my $__ls_entry_end = ($$info{__linkedspec_selected_match_end} // $IPOS); defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_length($info, $STRING, $__ls_entry_end - length($IMATCH), $__ls_entry_end, "entry_len") : length($IMATCH) }#,
         'entry_len() helper rewrite preserves explicit current-immediate-match width semantics'
     );
     is(
         LinkedSpec::call_spec_handler_subst($label, 'entry_start_pos()'),
-        q#do { LinkedSpec::SourceLocation::Runtime::span_start_offset($info, $STRING, $IPOS - length($IMATCH // ""), $IPOS, "entry_start_pos") }#,
+        q#do { my $__ls_entry_end = ($$info{__linkedspec_selected_match_end} // $IPOS); LinkedSpec::SourceLocation::Runtime::span_start_offset($info, $STRING, $__ls_entry_end - length($IMATCH // ""), $__ls_entry_end, "entry_start_pos") }#,
         'entry_start_pos() helper rewrite preserves explicit current-immediate-match left-edge position semantics'
     );
     is(
         LinkedSpec::call_spec_handler_subst($label, 'entry_end_pos()'),
-        q#do { LinkedSpec::SourceLocation::Runtime::position_offset($info, $STRING, $IPOS, "entry_end_pos") }#,
+        q#do { my $__ls_entry_end = ($$info{__linkedspec_selected_match_end} // $IPOS); LinkedSpec::SourceLocation::Runtime::position_offset($info, $STRING, $__ls_entry_end, "entry_end_pos") }#,
         'entry_end_pos() helper rewrite preserves explicit current-immediate-match right-edge position semantics'
     );
     is(
@@ -13859,7 +13859,7 @@ subtest 'emit_context_pipeline_helper_substitutions' => sub {
     );
     is(
         LinkedSpec::call_spec_handler_subst($label, 'rewind_entry_start()'),
-        q#LinkedSpec::SourceLocation::Runtime::cursor_state_write_compatibility($info, $STRING, $IPOS - length($IMATCH // ""), "rewind_entry_start")#,
+        q#LinkedSpec::SourceLocation::Runtime::cursor_state_write_compatibility($info, $STRING, ($$info{__linkedspec_selected_match_end} // $IPOS) - length($IMATCH // ""), "rewind_entry_start")#,
         'rewind_entry_start() helper rewrite preserves entry-anchor rewind semantics'
     );
     is(
@@ -15328,7 +15328,7 @@ SPEC
     my $text_rewrite = LinkedSpec::call_spec_handler_subst('Child', 'entry_text()');
     like($text_rewrite, qr/\$IMATCH/, 'entry_text() lowering reads the current immediate match text directly without consulting stored marks');
 
-    is(LinkedSpec::call_spec_handler_subst('Child', 'return(entry_text())'), q#return do { defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $IPOS - length($IMATCH), $IPOS, "entry_text") : undef }#, 'return(entry_text()) enters generalized return lowering instead of raw fallback');
+    is(LinkedSpec::call_spec_handler_subst('Child', 'return(entry_text())'), q#return do { my $__ls_entry_end = ($$info{__linkedspec_selected_match_end} // $IPOS); defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $__ls_entry_end - length($IMATCH), $__ls_entry_end, "entry_text") : undef }#, 'return(entry_text()) enters generalized return lowering instead of raw fallback');
 };
 subtest 'entry_and_match_column_helpers_read_immediate_and_local_match_columns' => sub {
     plan tests => 5;
@@ -15878,10 +15878,10 @@ SPEC
     ok(!defined($runtime_ctx{last_error}), 'entry/match boundary mark parse leaves runtime_ctx last_error clear on success');
 
     my $entry_start_rewrite = LinkedSpec::call_spec_handler_subst('Child', 'mark_entry_start(entry_start)');
-    like($entry_start_rewrite, qr{mark_write_position\([^\n]*\$IPOS - length\(\$IMATCH // ""\)}, 'mark_entry_start(name) lowers the immediate-entry left edge with an explicit absent width through a typed mark projection');
+    like($entry_start_rewrite, qr{mark_write_position\([^\n]*\(\$\$info\{__linkedspec_selected_match_end\} // \$IPOS\) - length\(\$IMATCH // ""\)}, 'mark_entry_start(name) lowers the immediate-entry left edge with an explicit absent width through a typed mark projection');
 
     my $entry_end_rewrite = LinkedSpec::call_spec_handler_subst('Child', 'mark_entry_end(entry_end)');
-    like($entry_end_rewrite, qr/mark_write_position\(\$info, \$STRING, 'Child', 'entry_end', \$IPOS/, 'mark_entry_end(name) lowers the immediate-entry right edge through a typed mark projection');
+    like($entry_end_rewrite, qr{mark_write_position\(\$info, \$STRING, 'Child', 'entry_end', \(\$\$info\{__linkedspec_selected_match_end\} // \$IPOS\)}, 'mark_entry_end(name) lowers the immediate-entry right edge through a typed mark projection');
 
     my $match_end_rewrite = LinkedSpec::call_spec_handler_subst('Child', 'mark_match_end(body_end)');
     like($match_end_rewrite, qr/mark_write_position\(\$info, \$STRING, 'Child', 'body_end', \$LSPOS/, 'mark_match_end(name) lowers the current-match right edge through a typed mark projection');
@@ -36136,7 +36136,7 @@ subtest 'emit_context_lowers_coalesce_value_helpers' => sub {
 
     is(
         LinkedSpec::call_spec_handler_subst('Top', 'set(name, coalesce(retv["content"], entry_text(), "UNKNOWN"))'),
-        q#$name = do { my $__ls_coalesce = do { my $__ls_read_value = $retv; my $__ls_read_index; $__ls_read_index = "content"; $__ls_read_value = ref($__ls_read_value) eq "HASH" ? $__ls_read_value->{$__ls_read_index} : undef; $__ls_read_value }; defined($__ls_coalesce) ? $__ls_coalesce : do { my $__ls_coalesce = do { defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $IPOS - length($IMATCH), $IPOS, "entry_text") : undef }; defined($__ls_coalesce) ? $__ls_coalesce : "UNKNOWN" } }#,
+        q#$name = do { my $__ls_coalesce = do { my $__ls_read_value = $retv; my $__ls_read_index; $__ls_read_index = "content"; $__ls_read_value = ref($__ls_read_value) eq "HASH" ? $__ls_read_value->{$__ls_read_index} : undef; $__ls_read_value }; defined($__ls_coalesce) ? $__ls_coalesce : do { my $__ls_coalesce = do { my $__ls_entry_end = ($$info{__linkedspec_selected_match_end} // $IPOS); defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $__ls_entry_end - length($IMATCH), $__ls_entry_end, "entry_text") : undef }; defined($__ls_coalesce) ? $__ls_coalesce : "UNKNOWN" } }#,
         'coalesce(...) lowers scalar fallback chains into nested first-defined value expressions'
     );
     is(
@@ -36360,7 +36360,7 @@ subtest 'emit_context_lowers_definedness_flow_helpers' => sub {
     );
     is(
         LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('is_undefined(coalesce(retv["type"], entry_text()))'),
-        '(!defined(do { my $__ls_coalesce = do { my $__ls_read_value = $retv; my $__ls_read_index; $__ls_read_index = "type"; $__ls_read_value = ref($__ls_read_value) eq "HASH" ? $__ls_read_value->{$__ls_read_index} : undef; $__ls_read_value }; defined($__ls_coalesce) ? $__ls_coalesce : do { defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $IPOS - length($IMATCH), $IPOS, "entry_text") : undef } }))',
+        '(!defined(do { my $__ls_coalesce = do { my $__ls_read_value = $retv; my $__ls_read_index; $__ls_read_index = "type"; $__ls_read_value = ref($__ls_read_value) eq "HASH" ? $__ls_read_value->{$__ls_read_index} : undef; $__ls_read_value }; defined($__ls_coalesce) ? $__ls_coalesce : do { my $__ls_entry_end = ($$info{__linkedspec_selected_match_end} // $IPOS); defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $__ls_entry_end - length($IMATCH), $__ls_entry_end, "entry_text") : undef } }))',
         'is_undefined(...) lowers parser-oriented fallback chains into a negated defined() check'
     );
 
@@ -36380,7 +36380,7 @@ subtest 'emit_context_lowers_definedness_flow_helpers' => sub {
     );
     like(
         $undefined_if,
-        qr/^if \(do \{ require LinkedSpec::RuntimeLogical; LinkedSpec::RuntimeLogical::truthy\(\(!defined\(do \{ my \$__ls_coalesce = do \{ my \$__ls_read_value = \$retv;.* = "type";.*eq "HASH".*\$__ls_read_value \}; defined\(\$__ls_coalesce\) \? \$__ls_coalesce : do \{ defined\(\$IMATCH\) \? LinkedSpec::SourceLocation::Runtime::span_text\(\$info, \$STRING, \$IPOS - length\(\$IMATCH\), \$IPOS, "entry_text"\) : undef \} \}\)\)\) \}\) \{/s,
+        qr/^if \(do \{ require LinkedSpec::RuntimeLogical; LinkedSpec::RuntimeLogical::truthy\(\(!defined\(do \{ my \$__ls_coalesce = do \{ my \$__ls_read_value = \$retv;.* = "type";.*eq "HASH".*\$__ls_read_value \}; defined\(\$__ls_coalesce\) \? \$__ls_coalesce : do \{ my \$__ls_entry_end = \(\$\$info\{__linkedspec_selected_match_end\} \/\/ \$IPOS\); defined\(\$IMATCH\) \? LinkedSpec::SourceLocation::Runtime::span_text\(\$info, \$STRING, \$__ls_entry_end - length\(\$IMATCH\), \$__ls_entry_end, "entry_text"\) : undef \} \}\)\)\) \}\) \{/s,
         'if(is_undefined(...)) lowers nested coalesce(...) targets inside the same canonical flow-expression path'
     );
 };
@@ -36612,7 +36612,7 @@ subtest 'emit_context_lowers_scalar_normalization_value_helpers' => sub {
     );
     is(
         LinkedSpec::RuleIR::EmitContext::_lower_method_value_expr('lowercase(trim(entry_text()))'),
-        'do { my $__ls_lower = do { my $__ls_trim = do { defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $IPOS - length($IMATCH), $IPOS, "entry_text") : undef }; if (defined($__ls_trim)) { $__ls_trim =~ s/^\s+|\s+$//g; } $__ls_trim }; defined($__ls_lower) ? LinkedSpec::UnicodeCaseMapping::lowercase($__ls_lower) : $__ls_lower }',
+        'do { my $__ls_lower = do { my $__ls_trim = do { my $__ls_entry_end = ($$info{__linkedspec_selected_match_end} // $IPOS); defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $__ls_entry_end - length($IMATCH), $__ls_entry_end, "entry_text") : undef }; if (defined($__ls_trim)) { $__ls_trim =~ s/^\s+|\s+$//g; } $__ls_trim }; defined($__ls_lower) ? LinkedSpec::UnicodeCaseMapping::lowercase($__ls_lower) : $__ls_lower }',
         'lowercase(...) composes directly with trim(...) inside scalar value lowering'
     );
     is(
@@ -36863,7 +36863,7 @@ subtest 'emit_context_lowers_matches_value_helpers' => sub {
     );
     is(
         LinkedSpec::RuleIR::EmitContext::_lower_method_value_expr('matches(coalesce(retv["type"], entry_text()), /^[A-Z_]+$/)'),
-        'do { my $__ls_matches_value = do { my $__ls_coalesce = do { my $__ls_read_value = $retv; my $__ls_read_index; $__ls_read_index = "type"; $__ls_read_value = ref($__ls_read_value) eq "HASH" ? $__ls_read_value->{$__ls_read_index} : undef; $__ls_read_value }; defined($__ls_coalesce) ? $__ls_coalesce : do { defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $IPOS - length($IMATCH), $IPOS, "entry_text") : undef } }; defined($__ls_matches_value) ? (($__ls_matches_value =~ /^[A-Z_]+$/) ? 1 : 0) : 0 }',
+        'do { my $__ls_matches_value = do { my $__ls_coalesce = do { my $__ls_read_value = $retv; my $__ls_read_index; $__ls_read_index = "type"; $__ls_read_value = ref($__ls_read_value) eq "HASH" ? $__ls_read_value->{$__ls_read_index} : undef; $__ls_read_value }; defined($__ls_coalesce) ? $__ls_coalesce : do { my $__ls_entry_end = ($$info{__linkedspec_selected_match_end} // $IPOS); defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $__ls_entry_end - length($IMATCH), $__ls_entry_end, "entry_text") : undef } }; defined($__ls_matches_value) ? (($__ls_matches_value =~ /^[A-Z_]+$/) ? 1 : 0) : 0 }',
         'matches(...) lowers composed fallback expressions into guarded regex-membership checks'
     );
     is(
@@ -36889,7 +36889,7 @@ subtest 'emit_context_lowers_contains_substr_value_helpers' => sub {
     );
     is(
         LinkedSpec::RuleIR::EmitContext::_lower_method_value_expr('contains_substr(coalesce(retv["type"], entry_text()), "WORD")'),
-        'do { my $__ls_contains_substr_value = do { my $__ls_coalesce = do { my $__ls_read_value = $retv; my $__ls_read_index; $__ls_read_index = "type"; $__ls_read_value = ref($__ls_read_value) eq "HASH" ? $__ls_read_value->{$__ls_read_index} : undef; $__ls_read_value }; defined($__ls_coalesce) ? $__ls_coalesce : do { defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $IPOS - length($IMATCH), $IPOS, "entry_text") : undef } }; my $__ls_contains_substr_needle = "WORD"; (defined($__ls_contains_substr_value) && defined($__ls_contains_substr_needle) && index($__ls_contains_substr_value, $__ls_contains_substr_needle) >= 0) ? 1 : 0 }',
+        'do { my $__ls_contains_substr_value = do { my $__ls_coalesce = do { my $__ls_read_value = $retv; my $__ls_read_index; $__ls_read_index = "type"; $__ls_read_value = ref($__ls_read_value) eq "HASH" ? $__ls_read_value->{$__ls_read_index} : undef; $__ls_read_value }; defined($__ls_coalesce) ? $__ls_coalesce : do { my $__ls_entry_end = ($$info{__linkedspec_selected_match_end} // $IPOS); defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $__ls_entry_end - length($IMATCH), $__ls_entry_end, "entry_text") : undef } }; my $__ls_contains_substr_needle = "WORD"; (defined($__ls_contains_substr_value) && defined($__ls_contains_substr_needle) && index($__ls_contains_substr_value, $__ls_contains_substr_needle) >= 0) ? 1 : 0 }',
         'contains_substr(...) lowers composed fallback expressions into guarded substring-membership checks'
     );
     is(
@@ -36915,7 +36915,7 @@ subtest 'emit_context_lowers_replace_substr_value_helpers' => sub {
     );
     is(
         LinkedSpec::RuleIR::EmitContext::_lower_method_value_expr('replace_substr(coalesce(retv["type"], entry_text()), " ", "_")'),
-        'do { my $__ls_replace_substr_value = do { my $__ls_coalesce = do { my $__ls_read_value = $retv; my $__ls_read_index; $__ls_read_index = "type"; $__ls_read_value = ref($__ls_read_value) eq "HASH" ? $__ls_read_value->{$__ls_read_index} : undef; $__ls_read_value }; defined($__ls_coalesce) ? $__ls_coalesce : do { defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $IPOS - length($IMATCH), $IPOS, "entry_text") : undef } }; my $__ls_replace_substr_needle = " "; my $__ls_replace_substr_replacement = "_"; if (defined($__ls_replace_substr_value) && defined($__ls_replace_substr_needle) && defined($__ls_replace_substr_replacement)) { length($__ls_replace_substr_needle) ? join($__ls_replace_substr_replacement, split(/\Q$__ls_replace_substr_needle\E/, $__ls_replace_substr_value, -1)) : $__ls_replace_substr_value } else { undef } }',
+        'do { my $__ls_replace_substr_value = do { my $__ls_coalesce = do { my $__ls_read_value = $retv; my $__ls_read_index; $__ls_read_index = "type"; $__ls_read_value = ref($__ls_read_value) eq "HASH" ? $__ls_read_value->{$__ls_read_index} : undef; $__ls_read_value }; defined($__ls_coalesce) ? $__ls_coalesce : do { my $__ls_entry_end = ($$info{__linkedspec_selected_match_end} // $IPOS); defined($IMATCH) ? LinkedSpec::SourceLocation::Runtime::span_text($info, $STRING, $__ls_entry_end - length($IMATCH), $__ls_entry_end, "entry_text") : undef } }; my $__ls_replace_substr_needle = " "; my $__ls_replace_substr_replacement = "_"; if (defined($__ls_replace_substr_value) && defined($__ls_replace_substr_needle) && defined($__ls_replace_substr_replacement)) { length($__ls_replace_substr_needle) ? join($__ls_replace_substr_replacement, split(/\Q$__ls_replace_substr_needle\E/, $__ls_replace_substr_value, -1)) : $__ls_replace_substr_value } else { undef } }',
         'replace_substr(...) lowers composed fallback expressions into guarded literal substring rewrites'
     );
     is(
@@ -41017,7 +41017,7 @@ SPEC
     my $rewritten = LinkedSpec::call_spec_handler_subst('Top', 'return(hash("cursor_pos", cursor_pos(), "cursor_line", cursor_line(), "entry", entry_line(), "match", match_line()))');
     ok(index($rewritten, 'LinkedSpec::SourceLocation::Runtime::cursor_position') >= 0, 'cursor_pos() lowers through the typed live-cursor projection');
     ok(index($rewritten, 'my $__ls_cursor_pos = pos $$STRING;') >= 0 && index($rewritten, 'defined($__ls_cursor_pos) ? $__ls_cursor_pos : 0') >= 0, 'cursor_line() lowers to a direct live current-cursor line-number read');
-    ok(index($rewritten, 'LinkedSpec::SourceLocation::Runtime::span_start_line($info, $STRING, $IPOS') >= 0, 'entry_line() lowers through the typed immediate-match line projection');
+    ok(index($rewritten, 'LinkedSpec::SourceLocation::Runtime::span_start_line($info, $STRING, $__ls_entry_end') >= 0, 'entry_line() lowers through the typed immediate-match line projection');
     ok(index($rewritten, 'LinkedSpec::SourceLocation::Runtime::span_start_line($info, $STRING, $LSPOS') >= 0, 'match_line() lowers through the typed local-match line projection');
     is($meta->{language_agnostic_action_ir_ready}, 1, 'explicit cursor/line helper rule remains language-agnostic action-IR ready');
 };
@@ -41046,7 +41046,7 @@ SPEC
     ok(index($rewritten, 'LinkedSpec::SourceLocation::Runtime::span_start_column($info, $STRING, defined($IPOS)') >= 0, 'capture_slice_col() lowers through the typed anonymous-boundary column projection');
     ok(index($rewritten, 'LinkedSpec::SourceLocation::Runtime::mark_read_column') >= 0, 'mark_col(name) lowers through the typed rule-local mark-column projection');
     ok(index($rewritten, 'LinkedSpec::SourceLocation::Runtime::position_column($info, $STRING, defined($__ls_cursor_pos)') >= 0, 'cursor_col() lowers through the typed live-cursor column projection');
-    ok(index($rewritten, 'LinkedSpec::SourceLocation::Runtime::span_start_column($info, $STRING, $IPOS') >= 0, 'entry_col() lowers through the typed immediate-match column projection');
+    ok(index($rewritten, 'LinkedSpec::SourceLocation::Runtime::span_start_column($info, $STRING, $__ls_entry_end') >= 0, 'entry_col() lowers through the typed immediate-match column projection');
     ok(index($rewritten, 'LinkedSpec::SourceLocation::Runtime::span_start_column($info, $STRING, $LSPOS') >= 0, 'match_col() lowers through the typed local-match column projection');
     is($meta->{language_agnostic_action_ir_ready}, 1, 'explicit column helper rule remains language-agnostic action-IR ready');
 };
@@ -41071,8 +41071,8 @@ SPEC
     ok(grep { $_ eq 'MATCH_START_COL_READ' } @{$meta->{canonical_action_ir_nodes}}, 'canonical action-IR nodes include MATCH_START_COL_READ');
 
     my $rewritten = LinkedSpec::call_spec_handler_subst('Top', 'return(hash("entry_start_line", entry_start_line(), "entry_start_col", entry_start_col(), "match_start_line", match_start_line(), "match_start_col", match_start_col()))');
-    ok(index($rewritten, 'span_start_line($info, $STRING, $IPOS') >= 0, 'entry_start_line() lowers through the typed immediate-match left-edge line projection');
-    ok(index($rewritten, 'span_start_column($info, $STRING, $IPOS') >= 0, 'entry_start_col() lowers through the typed immediate-match left-edge column projection');
+    ok(index($rewritten, 'span_start_line($info, $STRING, $__ls_entry_end') >= 0, 'entry_start_line() lowers through the typed immediate-match left-edge line projection');
+    ok(index($rewritten, 'span_start_column($info, $STRING, $__ls_entry_end') >= 0, 'entry_start_col() lowers through the typed immediate-match left-edge column projection');
     ok(index($rewritten, 'span_start_line($info, $STRING, $LSPOS') >= 0, 'match_start_line() lowers through the typed local-match left-edge line projection');
     ok(index($rewritten, 'span_start_column($info, $STRING, $LSPOS') >= 0, 'match_start_col() lowers through the typed local-match left-edge column projection');
     is($meta->{language_agnostic_action_ir_ready}, 1, 'explicit start-edge line/column helper rule remains language-agnostic action-IR ready');
@@ -41418,8 +41418,8 @@ SPEC
     ok(grep { $_ eq 'MARK_MATCH_END' } @{$meta->{canonical_action_ir_nodes}}, 'canonical action-IR nodes include MARK_MATCH_END');
 
     my $rewritten = LinkedSpec::call_spec_handler_subst('Top', 'return(hash("entry_start", mark_entry_start(entry_start), "entry_end", mark_entry_end(entry_end), "match_end", mark_match_end(match_end)))');
-    ok(index($rewritten, q{mark_write_position($info, $STRING, 'Top', 'entry_start', $IPOS}) >= 0, 'mark_entry_start(name) lowers through the typed immediate-entry left-edge mark projection');
-    ok(index($rewritten, q{mark_write_position($info, $STRING, 'Top', 'entry_end', $IPOS}) >= 0, 'mark_entry_end(name) lowers through the typed immediate-entry right-edge mark projection');
+    ok(index($rewritten, q{mark_write_position($info, $STRING, 'Top', 'entry_start', ($$info{__linkedspec_selected_match_end} // $IPOS)}) >= 0, 'mark_entry_start(name) lowers through the typed immediate-entry left-edge mark projection');
+    ok(index($rewritten, q{mark_write_position($info, $STRING, 'Top', 'entry_end', ($$info{__linkedspec_selected_match_end} // $IPOS)}) >= 0, 'mark_entry_end(name) lowers through the typed immediate-entry right-edge mark projection');
     ok(index($rewritten, q{mark_write_position($info, $STRING, 'Top', 'match_end', $LSPOS}) >= 0, 'mark_match_end(name) lowers through the typed current-match right-edge mark projection');
     is($meta->{language_agnostic_action_ir_ready}, 1, 'explicit named-mark boundary write helper rule remains language-agnostic action-IR ready');
 };

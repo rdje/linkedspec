@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2027-01-01 — Reuse one source position index per Lispish stream
+
+Pass the same match-info hash on each descriptor call over one unchanged input scalar. The generated preamble creates the source authority on the first call. Document children share their parent's authority. The verifier checks the constructor count, absolute offsets and exact values across both strict Lispish entries.
+
 ## 2026-12-31 — Derive the root entry span from the generated-source fixtures
 
 The root `I` fixture observes entry state before selection. In the action

@@ -251,6 +251,120 @@ the original examples and expectations. These are text-argument checks; the Rust
 [file-consumer verifier](integration-rust.md#reproduce-the-integration-checks) separately
 covers document-file bytes and relocated bundles.
 
+## Parse complete Lispish documents on Perl
+
+Use `specs/LispishStrict.spec` for complete Lispish input with the historical
+head-and-tail array shape. Select `Document` to parse a whole input in one call.
+The parser returns an array reference of forms. For example, `(set out "x")`
+returns `[["set", ["out", "x"]]]`. An empty list returns `[undef]` as a form, a
+single head returns `[$head, undef]`, and an empty document returns `[]`.
+
+Adjacent word fragments are concatenated. `(node ab"cd"ef x[3] [a b] {a + b})`
+returns `[["node", ["abcdef", "x[3]", "[a b]", "a + b"]]]`. Double quotes
+contribute their exact interior. Brackets preserve both delimiters and the
+interior, including spaces and nested brackets. Braces contribute their
+exact interior. Semicolon comments end at LF or EOF and are consumed as
+trivia outside bracket and brace fragments.
+
+### Compile the document and cursor entries
+
+Set `$root` to the absolute path of the pinned LinkedSpec installation and
+put its `perl/` directory on Perl's module search path. For a quiet host, clear
+inherited trace configuration during initialization. Trace configuration is
+shared within the Perl process.
+
+```perl
+use LinkedSpec ();
+use LinkedSpec::SpecLoader ();
+
+my %quiet = (
+    trace_level => -1, trace_log_file => '', trace_log_mode => 'route',
+    trace_emoji => 0,
+);
+local %ENV = %ENV;
+delete @ENV{qw(LINKEDSPEC_TRACE_LEVEL LINKEDSPEC_DUMP_VERBOSITY
+    LINKEDSPEC_TRACE_FILE LINKEDSPEC_TRACE_MIRROR_STDOUT
+    LINKEDSPEC_TRACE_RESET_FILE LINKEDSPEC_TRACE_EMOJI)};
+local $main::LOG_FILE;
+LinkedSpec::configure_trace(%quiet);
+
+my $loaded = LinkedSpec::SpecLoader::load_and_compile_spec(
+    LinkedSpec::SpecLoader::path_request('specs/LispishStrict.spec'),
+    LinkedSpec::SpecLoader::load_options(cwd => $root, search_roots => []),
+    {top_rule => 'Document', %quiet},
+);
+my $document = $loaded->compiled;
+
+my $source = $loaded->loaded->source_text;
+my $descriptor = LinkedSpec::Get(
+    \$source, %quiet, top_rule => 'OneForm', return_descriptor => 1,
+);
+my $one_form = $descriptor->{spec}{OneForm}{handler};
+```
+
+Compile each entry once and retain the descriptor with its own handler. For whole
+documents call `$document->(\$text)`. Check both the caught exception and
+`$loaded->runtime_ctx->{last_error}` as with other native loaders. For sequential
+one-form reads, initialize `pos($text) = 0` once for a fresh input and keep the
+same scalar throughout. Pass one empty match-info hash for that stream to reuse
+its source position index. Create a fresh hash if you start a different input
+scalar or edit the source. Keep that scalar reference and its source text stable
+throughout the stream.
+
+```perl
+my $text = "(first a)\n(second b) ; trailing comment";
+pos($text) = 0;
+my (@forms, %stream_info);
+while (1) {
+    my $value = eval { $one_form->($descriptor, \$text, \%stream_info) };
+    my $error = $@;
+    die $error if ref($error) || length($error);
+    last unless defined $value;
+    push @forms, $value;
+}
+```
+
+`OneForm` returns the next complete form. At clean EOF it returns `undef`,
+after consuming any remaining whitespace or comments, with
+`pos($text) == length($text)`. Reuse the same descriptor and handler for
+later sequential inputs. Public document invocation starts at its own entry
+cursor each time.
+
+### Read syntax failures and offsets
+
+Syntax errors throw `LinkedSpec::RuntimeExitNow`, with `status()`, hash field
+`kind` equal to `runtime_exit_now`, and hash field `rule_label`. The grammar
+does not call process exit or send diagnostic events. Exact offsets below
+refer to the same input scalar the parser received.
+
+| Status | Error | Offending offset |
+| --- | --- | --- |
+| 20 | Invalid prefix skipped by the public document entry, such as a leading hash comment | First non-ASCII-whitespace scalar in the original prefix before `pos($text)` |
+| 21 | Unexpected token | `pos($text) - 1` |
+| 22 | Unclosed list | `length($text)` |
+| 23 | Unclosed double quote | `pos($text) - 1`, at the opening quote |
+| 24 | Unclosed bracket group | `length($text)` |
+| 25 | Unclosed brace group | `length($text)` |
+| 26 | Stray closing parenthesis | `pos($text) - 1` |
+| 27 | Stray closing bracket | `pos($text) - 1` |
+| 28 | Stray closing brace | `pos($text) - 1` |
+| 29 | Unclosed single quote inside a brace group | `pos($text) - 1`, at the opening quote |
+
+Positions count bytes on a raw byte string and Unicode scalars on decoded
+text. Convert a decoded prefix to UTF-8 bytes if your own API reports byte
+offsets. An invalid document returns no partial document. With `OneForm`,
+an earlier call can have returned a valid form before a later call encounters
+malformed input.
+
+Run the fixture verifier from the LinkedSpec checkout, or pass explicit
+paths when using the verifier with a deployed runtime:
+
+```sh
+bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/lispish_strict_perl.t
+perl -Ivendor/linkedspec/perl path/to/lispish_strict_perl.t \
+  vendor/linkedspec/specs/LispishStrict.spec
+```
+
 ## Verify the checked-in example
 
 From the LinkedSpec repository root:

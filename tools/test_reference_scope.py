@@ -132,6 +132,18 @@ def historical_source_controls():
     for name in narrative.SOURCES:
         assert narrative.read_before(name) == audit.git("show", f"5f37d0821:{name}")
     assert len(audit.falsify_current_source_stage(audit.owned_hosted_task_narrative_stage)) == 4
+    root_entry_fixture = audit.owned_perl_root_entry_fixture_stage()
+    for name in root_entry_fixture.SOURCES:
+        assert root_entry_fixture.read_before(name) == audit.git("show", f"259b61521:{name}")
+    assert len(audit.falsify_current_source_stage(audit.owned_perl_root_entry_fixture_stage)) == 4
+    phase0_entry_fixture = audit.owned_phase0_entry_fixture_stage()
+    for name in phase0_entry_fixture.SOURCES:
+        assert phase0_entry_fixture.read_before(name) == audit.git("show", f"400a1f97e:{name}")
+    assert len(audit.falsify_current_source_stage(audit.owned_phase0_entry_fixture_stage)) == 4
+    strict_ci = audit.owned_lispish_strict_ci_stage()
+    for name in strict_ci.SOURCES:
+        assert strict_ci.read_before(name) == audit.git("show", f"400a1f97e:{name}")
+    assert len(audit.falsify_current_source_stage(audit.owned_lispish_strict_ci_stage)) == 8
     string_fixture = audit.owned_perl_string_fixture_stage()
     for name in string_fixture.SOURCES:
         assert string_fixture.read_before(name) == audit.git("show", f"845ff51da:{name}")

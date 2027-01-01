@@ -1788,9 +1788,34 @@ def owned_staged_diagnostic_source_stage(read=None):
     return stage
 
 
+def owned_lispish_strict_ci_stage(read=None):
+    """Retain the runner and temporary owners before strict Lispish admission."""
+    read = read_relative if read is None else read
+
+    class LispishStrictCIStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = ('tools/run_ci_local.sh', PERL_STORAGE_MANIFEST)
+        SUPPORT = ()
+
+    owner = 'SEXPR-DOCUMENT-INTEGRATION.4'
+    activation = '400a1f97ec8596ad7510535b56c266e835018a06'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[], sources=[
+        dict(path='tools/run_ci_local.sh',
+             before_sha256='ab8d689001b7c3768c3d68404ee83fc52c6ca79c4b6799d67cff8f8381a08f0a',
+             current_sha256='b4de94a8b0f395ac0bd02b325ba24cbb000b801230ddc36b9b457ccb57e4772b'),
+        dict(path=PERL_STORAGE_MANIFEST,
+             before_sha256='f880551a5d22dc72cf08bcca71fab5bba743f1842a1950c74ca9fd43281d2a80',
+             current_sha256='36a39b3ea5caf3668dcbbf3c642bfaffb2d3d1a505f74fea0855349ac28a9733'),
+    ])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = LispishStrictCIStage(raw, digest(raw), owner, activation, git, read)
+    _storage_manifest_inverse(read(PERL_STORAGE_MANIFEST), stage.before[PERL_STORAGE_MANIFEST],
+                              ('t/lispish_strict_perl.t',), 'strict Lispish temporary owner addition')
+    return stage
+
+
 def owned_lua_classifier_migration_stage(read=None):
     """Preserve historical CI inputs beneath the Lua classifier migration."""
-    read = read_relative if read is None else read
+    read = owned_lispish_strict_ci_stage(read).read_before
     images = current_image_admissions(read)
     ignore = '.gitignore'
     ignore_before, ignore_after = lua_audit_images(
@@ -2035,9 +2060,28 @@ def owned_hosted_task_narrative_stage(read=None):
     return HostedTaskNarrativeStage(raw, digest(raw), owner, activation, git, read)
 
 
+def owned_perl_root_entry_fixture_stage(read=None):
+    """Retain the generated-source fixture before the root entry-span update."""
+    read = read_relative if read is None else read
+    name = 't/generated_source_contract.t'
+
+    class PerlRootEntryFixtureStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = (name,)
+        SUPPORT = ()
+
+    owner = 'SESSION-STARTUP-READING.14.10'
+    activation = '259b61521675c77187353511ecd76dd13bad3060'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[], sources=[dict(
+        path=name,
+        before_sha256='bfd0f3850de17fc7c3137bf46c90546c571abb714b96bafab76416b964b23da9',
+        current_sha256='45d6e0dbc07807ee92b19a8d3b4a20a5bc7b2b96fec92ad896405052773217de')])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return PerlRootEntryFixtureStage(raw, digest(raw), owner, activation, git, read)
+
+
 def owned_perl_string_fixture_stage(read=None):
     """Retain the generated-source fixture before the string-value regression."""
-    read = read_relative if read is None else read
+    read = owned_perl_root_entry_fixture_stage(read).read_before
     current_image_admissions(read)
     name = 't/generated_source_contract.t'
 
@@ -3582,19 +3626,39 @@ def phase0_value_fixture_reader(read, images, expected_table=PHASE0_VALUE_SHA256
         scope='Finite value/effect oracle calibration; every prior fixture/image stage remains; no historical runtime result change')
 
 
+def owned_phase0_entry_fixture_stage(read=None):
+    """Preserve Phase 0 before its entry-endpoint assertion updates."""
+    read = read_relative if read is None else read
+
+    class Phase0EntryFixtureStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = (PHASE0_FIXTURE,)
+        SUPPORT = ()
+
+    owner = 'SEXPR-DOCUMENT-INTEGRATION.4'
+    activation = '400a1f97ec8596ad7510535b56c266e835018a06'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[], sources=[dict(
+        path=PHASE0_FIXTURE,
+        before_sha256=PHASE0_HOST_PREDICATE_AFTER,
+        current_sha256='35b40a8f068af4f3559aee99eb81b0df107218ae2cc34360247651ba01c18489')])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return Phase0EntryFixtureStage(raw, digest(raw), owner, activation, git, read)
+
+
 def phase0_fixture_reader(read, images, expected_table=PHASE0_FIXTURE_SHA256):
-    prior, assertion_evolution = phase0_assertion_fixture_reader(read, images)
+    entry_fixture = owned_phase0_entry_fixture_stage(read)
+    prior, assertion_evolution = phase0_assertion_fixture_reader(entry_fixture.read_before, images)
     prior, runtime_evolution = phase0_runtime_fixture_reader(prior, images)
     prior, handler_evolution = phase0_handler_fixture_reader(prior, images)
     prior, value_evolution = phase0_value_fixture_reader(prior, images)
     effective, previous = _prior_phase0_fixture_reader(prior, images, expected_table)
     return effective, dict(previous, value_calibration=value_evolution,
         prior_fixture_sha256=previous['actual_current_sha256'],
-        actual_current_sha256=assertion_evolution['actual_current_sha256'],
+        actual_current_sha256=digest(entry_fixture.read(PHASE0_FIXTURE)),
+        entry_endpoint_assertions=entry_fixture.report(),
         current_assertions=assertion_evolution,
         runtime_diagnostics=runtime_evolution,
         handler_compilation=handler_evolution,
-        source_stage='actual current fixture; five assertion groups, nine runtime groups, two handler groups, twenty values and six initial assertions restored to committed images')
+        source_stage='actual current fixture; entry endpoint, earlier assertion, runtime, handler and value stages restored to committed images')
 
 
 def owned_product_successor_reader(read, images):
@@ -3754,7 +3818,7 @@ def _prior_phase0_fixture_reader(read, images, expected_table=PHASE0_FIXTURE_SHA
 
 
 def falsify_phase0_fixture(images):
-    prior, _ = phase0_assertion_fixture_reader(read_relative, images)
+    prior, _ = phase0_assertion_fixture_reader(owned_phase0_entry_fixture_stage().read_before, images)
     prior, _ = phase0_runtime_fixture_reader(prior, images)
     prior, _ = phase0_handler_fixture_reader(prior, images)
     read, _ = phase0_value_fixture_reader(prior, images)
@@ -3798,7 +3862,7 @@ def falsify_phase0_fixture(images):
 
 
 def falsify_phase0_value_fixture(images):
-    prior, _ = phase0_assertion_fixture_reader(read_relative, images)
+    prior, _ = phase0_assertion_fixture_reader(owned_phase0_entry_fixture_stage().read_before, images)
     prior, _ = phase0_runtime_fixture_reader(prior, images)
     prior, _ = phase0_handler_fixture_reader(prior, images)
     raw = prior(PHASE0_VALUE_TABLE)
@@ -3841,7 +3905,7 @@ def falsify_phase0_value_fixture(images):
 
 
 def falsify_phase0_handler_fixture(images):
-    prior, _ = phase0_assertion_fixture_reader(read_relative, images)
+    prior, _ = phase0_assertion_fixture_reader(owned_phase0_entry_fixture_stage().read_before, images)
     read, _ = phase0_runtime_fixture_reader(prior, images)
     actual = read(PHASE0_FIXTURE)
     committed = images.image(PHASE0_HANDLER_PARENT, PHASE0_FIXTURE, PHASE0_HANDLER_BEFORE)
@@ -3878,7 +3942,7 @@ def falsify_phase0_handler_fixture(images):
 
 
 def falsify_phase0_runtime_fixture(images):
-    prior, _ = phase0_assertion_fixture_reader(read_relative, images)
+    prior, _ = phase0_assertion_fixture_reader(owned_phase0_entry_fixture_stage().read_before, images)
     actual = prior(PHASE0_FIXTURE)
     committed = images.image(PHASE0_HANDLER_COMMIT, PHASE0_FIXTURE, PHASE0_HANDLER_AFTER)
     rejected = []
@@ -3919,8 +3983,9 @@ def falsify_phase0_runtime_fixture(images):
 
 
 def falsify_phase0_assertion_fixture(images):
-    prior, _ = phase0_assertion_fixture_reader(read_relative, images)
-    actual = read_relative(PHASE0_FIXTURE)
+    read = owned_phase0_entry_fixture_stage().read_before
+    prior, _ = phase0_assertion_fixture_reader(read, images)
+    actual = read(PHASE0_FIXTURE)
     predicate_preimage = images.image(PHASE0_HOST_PREDICATE_BASE, PHASE0_FIXTURE, PHASE0_HOST_PREDICATE_BEFORE)
     rejected = []
     for label, value in (('source-appended', actual + b'# unreviewed\n'),
@@ -3929,7 +3994,7 @@ def falsify_phase0_assertion_fixture(images):
                          ('prior-committed-stage', prior(PHASE0_FIXTURE))):
         try:
             phase0_assertion_fixture_reader(
-                lambda name: value if name == PHASE0_FIXTURE else read_relative(name), images)
+                lambda name: value if name == PHASE0_FIXTURE else read(name), images)
         except ValueError as error:
             require(str(error) == 'unreviewed current Phase0 assertion fixture',
                     'unrelated Phase0 assertion fixture rejection: ' + label)

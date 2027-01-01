@@ -6,7 +6,7 @@ Preserve physical source positions in Perl validation for repeated lines.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.14.10 checks the selected root entry span in native and independently loaded generated Perl.
+SEXPR-DOCUMENT-INTEGRATION.4 delivers strict whole-document and one-form Lispish on Perl. FSMGEN verifies the downstream wrapper in .4.1.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ SESSION-STARTUP-READING.11.2 owns repeated-line diagnostic position drift. HOSTE
 
 ## Recent Completions
 
+- SEXPR-DOCUMENT-INTEGRATION.4 — The Perl Lispish grammar validates whole files and advances a shared source cursor for one form at a time.
 - SESSION-STARTUP-READING.14.10 — Generated-source regression checks the selected root entry spans on bare input and after Unicode trivia.
 - REPO-HYGIENE.48 — The Rust target is cleared, two logs have verified gzip copies, and locked offline Cargo metadata passes.
 - SESSION-STARTUP-READING.34.5 — The Perl CR comment suite checks both a physical carriage return and a written backslash-r in a regex subject.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.11.2 owns repeated-line diagnostic position drift. HOSTE
 - SESSION-STARTUP-READING.14.2.3.11 — Perl action, blind and bare edges accept pinned Unicode rule labels.
 - HOSTED-CI.2.2.9 — Recursive marker identity uses dynamic address calls on both tested Perl versions.
 - HOSTED-CI.2.2.8 — Hosted diagnostic carriers pass before the Perl staged-marker test failure.
-- SESSION-STARTUP-READING.14.2.3.10 — Perl action calls preserve the full pinned Unicode callee.
 
 ## History
 

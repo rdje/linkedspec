@@ -5,8 +5,9 @@ docs/knowledge/julia-outer-regex-brace-collection.md	SESSION-STARTUP-READING.58.
 docs/knowledge/julia-typed-ast-integer-bounds.md	JULIA-STARTUP-READING.2.28	40cdbcad452470b64400b89ad526d612e0e04d51f385937c89ec83afca462cc1
 docs/knowledge/lua-declared-runtime-package-failures.md	LUA-STARTUP-READING.2.2.2	63296825aa3b6dd4b4383d8ab7eedf373c4f2ef1b22f9a4ab2250b7765cab00d
 docs/knowledge/perl-actionir-method-lowering-callback-lifetime.md	SESSION-STARTUP-READING.55.3.2	cb5b43719e304d96ff14be878f947c2886fefd47c33928d89d63f5d05984a4b6
+docs/knowledge/perl-lispish-strict-stream.md	SEXPR-DOCUMENT-INTEGRATION.4	2933f214c9a2dd7fcdb0e3126f19fbe4febda08aa6ee868ce44d76c32ad0cbe4
 docs/knowledge/perl-native-trace-unicode-sink.md	PERL-TRACE-UNICODE-SINK.2	811e0336c0ed038c98d804b1b83adcf436eb642578eb5d62b3f41988e17353d5
-docs/knowledge/perl-root-choice-entry-match.md	SESSION-STARTUP-READING.14.10	000b7aca08fbd75e41d1db03f0b747008571ef6c290f6b2d7250a7938c8e7fe7
+docs/knowledge/perl-root-choice-entry-match.md	SEXPR-DOCUMENT-INTEGRATION.4	af7f4e6a36fc8fedb798f06900ef5a09c2c787b0e0021da4b1a510901bffa4ae
 docs/knowledge/repo-mixed-data-cleanup-boundaries.md	REPO-HYGIENE.45	24eee8ade9ae275e8e1f726b351e6b1c6bcde8884fb33778846b4245a875d9fc
 docs/knowledge/static-numeric-rule-call-parity.md	SESSION-STARTUP-READING.14.8	aa635ec8ed6566d549fa039ee0cd123931bdd6a7de2240bce4a0ea3c04469cc7
 docs/knowledge/trace-parity-proof-closed.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ea435b5bed05d513bc4d91e1680baae077125f6eb01fa15352fbf9166751a87a

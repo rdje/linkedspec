@@ -9,6 +9,7 @@ answers:
   - "how does a Perl pipe action pass its selected match into call(Child)"
   - "how do Perl repeated-choice actions pass a fresh match to each child call"
   - "why can a later Perl child have the right named capture but the wrong entry span"
+  - "why did the first legacy Perl move_pos slice lose its prefix after root entry selection"
 date: 2026-12-29
 status: current
 tags: [perl, matching, captures, entry-match, generated-source]
@@ -23,6 +24,14 @@ identifies the root by its absent parent, so an explicitly selected unmarked
 rule follows the same path. Definedness distinguishes a participating empty
 match from an absent match. A repeated action advances the local match while
 the entry registers stay on the first selection.
+
+The selected endpoint is scoped to the invocation, even when a caller reuses
+its match-info hash. Commit `767fa2c6404d53f865a34e628347eb987666a5ff` initially
+wrote the selected endpoint into `$IPOS`, the anonymous capture boundary. That
+made the first `capture_slice()` on `preHgapSmoreFtail` return `undef` instead
+of `pre`. `SEXPR-DOCUMENT-INTEGRATION.4` keeps the selected endpoint for entry
+helpers and leaves the rolling prefix and gap checks to the independent
+capture boundary. Recheck `t/inter_match_gap_capture_perl_contract.t`.
 
 Default, pipe and repeated-action native routes exercise the initializer.
 The focused fixtures check Unicode coordinates, an empty capture, a miss and

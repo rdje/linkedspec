@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `259b61521675c77187353511ecd76dd13bad3060` — clean activation for SESSION-STARTUP-READING.14.10.
-- latest_completed_leaf: `SESSION-STARTUP-READING.14.10`, subject `SESSION-STARTUP-READING.14.10: check selected root spans in generated Perl`.
+- activation_commit: `400a1f97ec8596ad7510535b56c266e835018a06` — clean activation for SEXPR-DOCUMENT-INTEGRATION.4.
+- latest_completed_leaf: `SEXPR-DOCUMENT-INTEGRATION.4`, subject `SEXPR-DOCUMENT-INTEGRATION.4: add strict Perl Lispish document and cursor entries`.
 - active_work_unit: `SESSION-STARTUP-READING.11.2` preserve physical source occurrence positions in Perl validation diagnostics.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Reproduce repeated-header position drift in the validator callback and public Perl API, then correct current-line source offsets under `.11.2`. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
@@ -10,7 +10,7 @@
 - audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005. `.14.5` repairs BUG-006 and `.14.8` verifies historical replay. `.14.6`, `.14.7` and `.14.9` preserve Perl child capture handoffs and spans.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: Knowledge Map routes Perl E and Default finalization, Julia repeated LX, Dart child entry, and Rust runtime observation. Julia .2.18.2 and .2.16.2 require canonical receipts. Startup .14.2 owns Perl result isolation. The Julia and Dart startup trees retain the broader verification work.
-- host_coordination: ReasonBraid is active with ignored state under `.linkedspec-data/.reasonbraid-cli/`. Follow announced quiet windows and check host RAM before starting heavy work. Run at most one heavy job at a time.
+- host_coordination: ReasonBraid is active with ignored state under `.linkedspec-data/.reasonbraid-cli/`. Follow announced quiet windows, check host RAM before heavy work, and run at most one heavy job at a time. SEXPR-DOCUMENT-INTEGRATION.4.1 awaits FSMGEN verification of the published strict grammar.
 - dependency_reuse: RGX reports `2b5aee14fc1eeb84c00a4e918ce267418aa700e2` on `candidate-2026-12-28`. `.80.2.1` owns downstream replay. See `docs/upstream/rgx/repeated-cargo-build-missing-pgen-json-parser/`.
 - quantifier_home: `docs/knowledge/dart-regex-quantifier-literal-corruption.md` records the repair and focused checks. Broader `.2.16.2` remains deferred.
 - receiver_home: `docs/knowledge/dart-input-slice-boundary-gaps.md` records the typed receiver repair and focused checks. Parent `.2.15.2` remains open.
