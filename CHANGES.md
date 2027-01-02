@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2027-01-01 — Publish the LinkedSpec Book through GitHub Pages
+
+The Pages workflow builds the public book from `main`, uploads the rendered HTML, and deploys it to `https://rdje.github.io/linkedspec/`.
+
 ## 2027-01-01 — Parse complete Lispish input with the Perl runtime
 
 `specs/LispishStrict.spec` supplies whole-document and one-form Perl entries. It keeps Lispish form values while reporting malformed input through typed status and cursor positions.

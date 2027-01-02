@@ -691,7 +691,10 @@ This book is for:
 
 It should explain the project clearly and transparently.
 
-The public book lives at:
+The [LinkedSpec Book](https://rdje.github.io/linkedspec/) is published from `main`
+by `.github/workflows/pages.yml`. GitHub Pages uses GitHub Actions as its source.
+The workflow builds the book with the Pages base path and uploads the rendered
+HTML as a deployment artifact. The authored book lives at:
 
 ```text
 docs/linkedspec-book/

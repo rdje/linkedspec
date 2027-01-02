@@ -17,7 +17,7 @@ the independent testing campaign.
 
 - ID: `HOSTED-CI`
   Status: `active`
-  Children: `.1`, `.2`, `.3`
+  Children: `.1`, `.2`, `.3`, `.4`
 
 - ID: `HOSTED-CI.1`
   Status: `done`
@@ -296,7 +296,41 @@ the independent testing campaign.
   Acceptance: Demonstrate repeated runs and PID reuse without a collision, preserve exact restoration and denied
     IO controls, and bind the authored historical source transition without changing archived inputs.
 
+- ID: `HOSTED-CI.4`
+  Status: `active`
+  Goal: Publish the LinkedSpec Book at `https://rdje.github.io/linkedspec/`.
+  Children: `.4.1`, `.4.2`
+
+- ID: `HOSTED-CI.4.1`
+  Status: `done`
+  Activation commit: `3a4360bf59e46f6c094ed050b88015c7555cb294`.
+  Goal: Enable GitHub Pages with a workflow that builds and uploads the mdBook from public main.
+  Acceptance: Confirm the Pages source, verify the build for `/linkedspec/`, keep generated HTML in the deployment artifact, and verify the exact publication candidate.
+  Verification tier: `canonical`
+  Focused checks: Authenticated GitHub Pages and Actions state, workflow YAML and shell syntax, checked mdBook distribution, `bash tools/run_mdbook_local.sh` with the Pages base path, generated output exclusion, and `git diff --check`.
+  Canonical trigger: New hosted deployment workflow and publication to `main`.
+  Claim verification: none: Exact repository settings, artifact boundaries, generated links and HTTP outcomes.
+  Verification: GitHub now reports Pages with build type `workflow`, public visibility, and `https://rdje.github.io/linkedspec/`. The isolated book build uses `/linkedspec/` and the canonical repository link. The first hosted deploy and public HTTP proof are owned by `.4.2`.
+  Commit: `HOSTED-CI.4.1: deploy the LinkedSpec Book to GitHub Pages`.
+
+  Acceptance Checklist (.4.1):
+
+  - [x] **REPRODUCE / ISSUE** — An unauthenticated request for the book returned HTTP 404. The authenticated API showed `has_pages: false`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — GitHub had no Pages source. `.github/workflows/ci.yml` was the only registered workflow.
+  - [x] **FIX** — Select the workflow source and add the mdBook build, artifact upload, and deploy jobs in `.github/workflows/pages.yml`.
+  - [x] **ADDRESSED (verified)** — The Pages API returns the expected URL and source. YAML and shell syntax checks and the managed mdBook build pass.
+  - [x] **NO REGRESSION** — The published source renders with the Pages base path and repository link. The output remains ignored. `git diff --check` passes, and `bash tools/run_ci_local.sh` gates the exact candidate.
+  - [x] **LOCKSTEP** — The documentation workflow chapter and Knowledge card record the deployment and artifact paths.
+
+- ID: `HOSTED-CI.4.2`
+  Status: `pending`
+  Goal: Verify the first hosted deployment and the public site.
+  Dependencies: `.4.1`
+  Acceptance: Match the Pages workflow and deployment to the pushed commit. Verify anonymous requests for the book home, a chapter and a static asset. Observe the triggered canonical hosted CI run to completion.
+
 ## Current Frontier
+
+`HOSTED-CI.4.2` owns GitHub Pages deployment observation and the live book check.
 
 `HOSTED-CI.2.1` records repository activation and acceptance of the initial
 manual run. `HOSTED-CI.2.2.1` repairs the clean-checkout and hosted-input

@@ -1,0 +1,67 @@
+name: Publish LinkedSpec Book
+
+'on':
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out the book sources
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Read Pages configuration
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Build the book
+        shell: bash
+        env:
+          MDBOOK_URL: https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz
+          MDBOOK_SHA256: 3f28de05dafca9d0f2eab99c662116b0e37b89b1d96a08f8f430b9eeae958cd7
+          MDBOOK_OUTPUT__HTML__SITE_URL: ${{ steps.pages.outputs.base_path }}/
+          MDBOOK_OUTPUT__HTML__GIT_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p .linkedspec-data
+          tool_dir=$(mktemp -d "$PWD/.linkedspec-data/mdbook-pages.XXXXXX")
+          trap 'rm -rf -- "$tool_dir"' EXIT
+          archive="$tool_dir/mdbook.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 --max-time 120 \
+            "$MDBOOK_URL" --output "$archive"
+          printf '%s  %s\n' "$MDBOOK_SHA256" "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$tool_dir" mdbook
+          LINKEDSPEC_MDBOOK_CMD="$tool_dir/mdbook" bash tools/run_mdbook_local.sh
+          test -s docs/linkedspec-book/book/index.html
+          grep -Fq "<base href=\"$MDBOOK_OUTPUT__HTML__SITE_URL\">" docs/linkedspec-book/book/404.html
+      - name: Upload the book to GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs/linkedspec-book/book
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the book
+        id: deployment
+        uses: actions/deploy-pages@v4

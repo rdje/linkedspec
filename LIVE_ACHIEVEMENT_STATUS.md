@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Preserve physical source positions in Perl validation for repeated lines.
+Publish and verify the LinkedSpec Book on GitHub Pages.
 
 ## Latest Completed Slice
 
-SEXPR-DOCUMENT-INTEGRATION.4 delivers strict whole-document and one-form Lispish on Perl. FSMGEN verifies the downstream wrapper in .4.1.
+HOSTED-CI.4.1 enables the GitHub Pages workflow source and builds the book as a deployment artifact.
 
 ## Next Action
 
-SESSION-STARTUP-READING.11.2 owns repeated-line diagnostic position drift. HOSTED-CI.2.2.11 awaits a macOS arm64 runner for a debug retry.
+HOSTED-CI.4.2 owns verification of the deployed book and the triggered GitHub checks.
 
 ## Recent Completions
 
+- HOSTED-CI.4.1 — GitHub Pages builds the LinkedSpec Book from `main` with the project base path.
 - SEXPR-DOCUMENT-INTEGRATION.4 — The Perl Lispish grammar validates whole files and advances a shared source cursor for one form at a time.
 - SESSION-STARTUP-READING.14.10 — Generated-source regression checks the selected root entry spans on bare input and after Unicode trivia.
 - REPO-HYGIENE.48 — The Rust target is cleared, two logs have verified gzip copies, and locked offline Cargo metadata passes.
@@ -29,7 +30,6 @@ SESSION-STARTUP-READING.11.2 owns repeated-line diagnostic position drift. HOSTE
 - SESSION-STARTUP-READING.14.4 — The first selected Perl root choice match supplies entry text, captures and coordinates.
 - SESSION-STARTUP-READING.14.2.3.11 — Perl action, blind and bare edges accept pinned Unicode rule labels.
 - HOSTED-CI.2.2.9 — Recursive marker identity uses dynamic address calls on both tested Perl versions.
-- HOSTED-CI.2.2.8 — Hosted diagnostic carriers pass before the Perl staged-marker test failure.
 
 ## History
 

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2027-01-01 — Build the book with its GitHub Pages base path
+
+The Pages workflow reads the deployed base path and supplies it to the managed mdBook build. The generated 404 page uses that path for navigation and assets. The workflow uploads the ignored HTML directory using the Pages deployment action.
+
 ## 2027-01-01 — Reuse one source position index per Lispish stream
 
 Pass the same match-info hash on each descriptor call over one unchanged input scalar. The generated preamble creates the source authority on the first call. Document children share their parent's authority. The verifier checks the constructor count, absolute offsets and exact values across both strict Lispish entries.

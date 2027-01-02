@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `400a1f97ec8596ad7510535b56c266e835018a06` — clean activation for SEXPR-DOCUMENT-INTEGRATION.4.
-- latest_completed_leaf: `SEXPR-DOCUMENT-INTEGRATION.4`, subject `SEXPR-DOCUMENT-INTEGRATION.4: add strict Perl Lispish document and cursor entries`.
-- active_work_unit: `SESSION-STARTUP-READING.11.2` preserve physical source occurrence positions in Perl validation diagnostics.
+- activation_commit: `3a4360bf59e46f6c094ed050b88015c7555cb294` — clean activation for HOSTED-CI.4.1.
+- latest_completed_leaf: `HOSTED-CI.4.1`, subject `HOSTED-CI.4.1: deploy the LinkedSpec Book to GitHub Pages`.
+- active_work_unit: `HOSTED-CI.4.2` observe the first deployment of the LinkedSpec Book.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce repeated-header position drift in the validator callback and public Perl API, then correct current-line source offsets under `.11.2`. `HOSTED-CI.2.2.11` awaits arm64 runner capacity.
+- next_action: Publish the Pages workflow from the prepared public-main checkout, verify the site and observe the triggered GitHub runs under `HOSTED-CI.4.2`.
 - in_flight_uncommitted: None in main.
 - publication: `2e3272e327e5762c19cf5ea55be94dc3a7fe1b2f` is published with an exact local canonical receipt. Run `52314496351` attempt 2 passed the earlier checkpoints and exited 101 during a Rust MCP build. The exact local Rust MCP library suite passes. Debug attempts 3 and 4 ended without a macOS arm64 runner.
 - audit_intake: `.14.2.3.9` and `.14.2.3.11` repair Dot BUG-004. `.14.4` repairs BUG-005. `.14.5` repairs BUG-006 and `.14.8` verifies historical replay. `.14.6`, `.14.7` and `.14.9` preserve Perl child capture handoffs and spans.
